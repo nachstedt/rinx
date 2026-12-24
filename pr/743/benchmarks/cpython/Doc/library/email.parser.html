@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>email.parser: Parsing email messages — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -457,7 +459,7 @@
       
       <h1 id="email-parser-parsing-email-messages"><code class="xref py module docutils literal">email.parser</code>: Parsing email messages</h1>
 <dl class="py module">
-  <dt id="py:module:email.parser"><code class="sig-name">email.parser</code></dt>
+  <dt id="py:module:email.parser" data-pagefind-title="email.parser" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.parser</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/email/parser.py`</p>
@@ -514,7 +516,7 @@ problems it found in a message.  See the <a class="reference internal" href="ema
 list of defects that it can find.</p>
 <p>Here is the API for the <a class="reference internal" href="email.parser.html#py:class:email.parser.BytesFeedParser"><code class="xref py class docutils literal">BytesFeedParser</code></a>:</p>
 <dl class="py class">
-  <dt id="py:class:email.parser.BytesFeedParser"><em class="property">class</em> <code class="sig-name">BytesFeedParser(_factory=None, *, policy=policy.compat32)</code></dt>
+  <dt id="py:class:email.parser.BytesFeedParser" data-pagefind-title="email.parser.BytesFeedParser" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BytesFeedParser(_factory=None, *, policy=policy.compat32)</code></dt>
   <dd><p>Create a <a class="reference internal" href="email.parser.html#py:class:email.parser.BytesFeedParser"><code class="xref py class docutils literal">BytesFeedParser</code></a> instance.  Optional <em>_factory</em> is a
 no-argument callable; if not specified use the
 <a class="reference internal" href="email.policy.html#py:attribute:email.policy.Policy.message_factory"><code class="xref py attribute docutils literal">message_factory</code></a> from the <em>policy</em>.  Call
@@ -541,7 +543,7 @@ change to <a class="reference internal" href="email.policy.html#py:data:email.po
 <p><em>_factory</em> defaults to the policy <code>message_factory</code>.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:email.parser.BytesFeedParser.feed"><code class="sig-name">feed(data)</code></dt>
+  <dt id="py:method:email.parser.BytesFeedParser.feed" data-pagefind-title="email.parser.BytesFeedParser.feed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">feed(data)</code></dt>
   <dd><p>Feed the parser some more data.  <em>data</em> should be a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like
 object</span></a> containing one or more lines.  The lines can be partial and the
 parser will stitch such partial lines together properly.  The lines can
@@ -550,7 +552,7 @@ carriage return and newline (they can even be mixed).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.parser.BytesFeedParser.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:email.parser.BytesFeedParser.close" data-pagefind-title="email.parser.BytesFeedParser.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Complete the parsing of all previously fed data and return the root
 message object.  It is undefined what happens if <a class="reference internal" href="email.parser.html#py:method:email.parser.BytesFeedParser.feed"><code class="xref py method docutils literal">feed()</code></a> is called
 after this method has been called.</p>
@@ -559,7 +561,7 @@ after this method has been called.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:email.parser.FeedParser"><em class="property">class</em> <code class="sig-name">FeedParser(_factory=None, *, policy=policy.compat32)</code></dt>
+  <dt id="py:class:email.parser.FeedParser" data-pagefind-title="email.parser.FeedParser" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">FeedParser(_factory=None, *, policy=policy.compat32)</code></dt>
   <dd><p>Works like <a class="reference internal" href="email.parser.html#py:class:email.parser.BytesFeedParser"><code class="xref py class docutils literal">BytesFeedParser</code></a> except that the input to the
 <a class="reference internal" href="email.parser.html#py:method:email.parser.BytesFeedParser.feed"><code class="xref py method docutils literal">feed()</code></a> method must be a string.  This is of limited
 utility, since the only way for such a message to be valid is for it to
@@ -582,7 +584,7 @@ headers of the message.  <a class="reference internal" href="email.parser.html#p
 can be much faster in these situations, since they do not attempt to parse the
 message body, instead setting the payload to the raw body.</p>
 <dl class="py class">
-  <dt id="py:class:email.parser.BytesParser"><em class="property">class</em> <code class="sig-name">BytesParser(_class=None, *, policy=policy.compat32)</code></dt>
+  <dt id="py:class:email.parser.BytesParser" data-pagefind-title="email.parser.BytesParser" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BytesParser(_class=None, *, policy=policy.compat32)</code></dt>
   <dd><p>Create a <a class="reference internal" href="email.parser.html#py:class:email.parser.BytesParser"><code class="xref py class docutils literal">BytesParser</code></a> instance.  The <em>_class</em> and <em>policy</em>
 arguments have the same meaning and semantics as the <em>_factory</em>
 and <em>policy</em> arguments of <a class="reference internal" href="email.parser.html#py:class:email.parser.BytesFeedParser"><code class="xref py class docutils literal">BytesFeedParser</code></a>.</p>
@@ -598,7 +600,7 @@ change to <a class="reference internal" href="email.policy.html#py:data:email.po
 <p><em>_class</em> defaults to the policy <code>message_factory</code>.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:email.parser.BytesParser.parse"><code class="sig-name">parse(fp, headersonly=False)</code></dt>
+  <dt id="py:method:email.parser.BytesParser.parse" data-pagefind-title="email.parser.BytesParser.parse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parse(fp, headersonly=False)</code></dt>
   <dd><p>Read all the data from the binary file-like object <em>fp</em>, parse the
 resulting bytes, and return the message object.  <em>fp</em> must support
 both the <a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">readline()</code></a> and the <a href="#" class="broken-link"><code class="xref py method docutils literal">read()</code></a>
@@ -616,7 +618,7 @@ the entire contents of the file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.parser.BytesParser.parsebytes"><code class="sig-name">parsebytes(bytes, headersonly=False)</code></dt>
+  <dt id="py:method:email.parser.BytesParser.parsebytes" data-pagefind-title="email.parser.BytesParser.parsebytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parsebytes(bytes, headersonly=False)</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="email.parser.html#py:method:email.parser.BytesParser.parse"><code class="xref py method docutils literal">parse()</code></a> method, except it takes a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like
 object</span></a> instead of a file-like object.  Calling this method on a
 <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> is equivalent to wrapping <em>bytes</em> in a
@@ -630,7 +632,7 @@ object</span></a> instead of a file-like object.  Calling this method on a
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:email.parser.BytesHeaderParser"><em class="property">class</em> <code class="sig-name">BytesHeaderParser(_class=None, *, policy=policy.compat32)</code></dt>
+  <dt id="py:class:email.parser.BytesHeaderParser" data-pagefind-title="email.parser.BytesHeaderParser" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BytesHeaderParser(_class=None, *, policy=policy.compat32)</code></dt>
   <dd><p>Exactly like <a class="reference internal" href="email.parser.html#py:class:email.parser.BytesParser"><code class="xref py class docutils literal">BytesParser</code></a>, except that <em>headersonly</em>
 defaults to <code>True</code>.</p>
 <div class="versionadded">
@@ -639,7 +641,7 @@ defaults to <code>True</code>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:email.parser.Parser"><em class="property">class</em> <code class="sig-name">Parser(_class=None, *, policy=policy.compat32)</code></dt>
+  <dt id="py:class:email.parser.Parser" data-pagefind-title="email.parser.Parser" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Parser(_class=None, *, policy=policy.compat32)</code></dt>
   <dd><p>This class is parallel to <a class="reference internal" href="email.parser.html#py:class:email.parser.BytesParser"><code class="xref py class docutils literal">BytesParser</code></a>, but handles string input.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
@@ -650,7 +652,7 @@ defaults to <code>True</code>.</p>
 <p><em>_class</em> defaults to the policy <code>message_factory</code>.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:email.parser.Parser.parse"><code class="sig-name">parse(fp, headersonly=False)</code></dt>
+  <dt id="py:method:email.parser.Parser.parse" data-pagefind-title="email.parser.Parser.parse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parse(fp, headersonly=False)</code></dt>
   <dd><p>Read all the data from the text-mode file-like object <em>fp</em>, parse the
 resulting text, and return the root message object.  <em>fp</em> must support
 both the <a class="reference internal" href="io.html#py:method:io.TextIOBase.readline"><code class="xref py method docutils literal">readline()</code></a> and the
@@ -660,7 +662,7 @@ both the <a class="reference internal" href="io.html#py:method:io.TextIOBase.rea
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.parser.Parser.parsestr"><code class="sig-name">parsestr(text, headersonly=False)</code></dt>
+  <dt id="py:method:email.parser.Parser.parsestr" data-pagefind-title="email.parser.Parser.parsestr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parsestr(text, headersonly=False)</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="email.parser.html#py:method:email.parser.Parser.parse"><code class="xref py method docutils literal">parse()</code></a> method, except it takes a string object
 instead of a file-like object.  Calling this method on a string is
 equivalent to wrapping <em>text</em> in a <a class="reference internal" href="io.html#py:class:io.StringIO"><code class="xref py class docutils literal">StringIO</code></a> instance first
@@ -671,7 +673,7 @@ and calling <a class="reference internal" href="email.parser.html#py:method:emai
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:email.parser.HeaderParser"><em class="property">class</em> <code class="sig-name">HeaderParser(_class=None, *, policy=policy.compat32)</code></dt>
+  <dt id="py:class:email.parser.HeaderParser" data-pagefind-title="email.parser.HeaderParser" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HeaderParser(_class=None, *, policy=policy.compat32)</code></dt>
   <dd><p>Exactly like <a class="reference internal" href="email.parser.html#py:class:email.parser.Parser"><code class="xref py class docutils literal">Parser</code></a>, except that <em>headersonly</em>
 defaults to <code>True</code>.</p>
 </dd>
@@ -680,7 +682,7 @@ defaults to <code>True</code>.</p>
 a common task, four functions are provided as a convenience.  They are available
 in the top-level <a class="reference internal" href="email.html#py:module:email" title="email: Package supporting the parsing, manipulating, and generating email messages."><code class="xref py module docutils literal">email</code></a> package namespace.</p>
 <dl class="py function">
-  <dt id="py:function:email.message_from_bytes"><code class="sig-name">message_from_bytes(s, _class=None, *, policy=policy.compat32)</code></dt>
+  <dt id="py:function:email.message_from_bytes" data-pagefind-title="email.message_from_bytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">message_from_bytes(s, _class=None, *, policy=policy.compat32)</code></dt>
   <dd><p>Return a message object structure from a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>.  This is
 equivalent to <code>BytesParser().parsebytes(s)</code>.  Optional <em>_class</em> and
 <em>policy</em> are interpreted as with the <a class="reference internal" href="email.parser.html#py:class:email.parser.BytesParser"><code class="xref py class docutils literal">BytesParser</code></a> class
@@ -695,7 +697,7 @@ constructor.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:email.message_from_binary_file"><code class="sig-name">message_from_binary_file(fp, _class=None, *, policy=policy.compat32)</code></dt>
+  <dt id="py:function:email.message_from_binary_file" data-pagefind-title="email.message_from_binary_file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">message_from_binary_file(fp, _class=None, *, policy=policy.compat32)</code></dt>
   <dd><p>Return a message object structure tree from an open binary <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file
 object</span></a>.  This is equivalent to <code>BytesParser().parse(fp)</code>.  <em>_class</em> and
 <em>policy</em> are interpreted as with the <a class="reference internal" href="email.parser.html#py:class:email.parser.BytesParser"><code class="xref py class docutils literal">BytesParser</code></a> class
@@ -710,7 +712,7 @@ constructor.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:email.message_from_string"><code class="sig-name">message_from_string(s, _class=None, *, policy=policy.compat32)</code></dt>
+  <dt id="py:function:email.message_from_string" data-pagefind-title="email.message_from_string" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">message_from_string(s, _class=None, *, policy=policy.compat32)</code></dt>
   <dd><p>Return a message object structure from a string.  This is equivalent to
 <code>Parser().parsestr(s)</code>.  <em>_class</em> and <em>policy</em> are interpreted as
 with the <a class="reference internal" href="email.parser.html#py:class:email.parser.Parser"><code class="xref py class docutils literal">Parser</code></a> class constructor.</p>
@@ -721,7 +723,7 @@ with the <a class="reference internal" href="email.parser.html#py:class:email.pa
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:email.message_from_file"><code class="sig-name">message_from_file(fp, _class=None, *, policy=policy.compat32)</code></dt>
+  <dt id="py:function:email.message_from_file" data-pagefind-title="email.message_from_file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">message_from_file(fp, _class=None, *, policy=policy.compat32)</code></dt>
   <dd><p>Return a message object structure tree from an open <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>.
 This is equivalent to <code>Parser().parse(fp)</code>.  <em>_class</em> and <em>policy</em> are
 interpreted as with the <a class="reference internal" href="email.parser.html#py:class:email.parser.Parser"><code class="xref py class docutils literal">Parser</code></a> class constructor.</p>

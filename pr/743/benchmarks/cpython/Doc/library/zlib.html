@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>zlib — Compression compatible with gzip — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -358,7 +360,7 @@
       
       <h1 id="zlib-compression-compatible-with-gzip"><code class="xref py module docutils literal">zlib</code> — Compression compatible with <strong class="program">gzip</strong></h1>
 <dl class="py module">
-  <dt id="py:module:zlib"><code class="sig-name">zlib</code></dt>
+  <dt id="py:module:zlib" data-pagefind-title="zlib" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">zlib</code></dt>
   <dd></dd>
 </dl>
 <hr />
@@ -376,12 +378,12 @@ information.</p>
 <p>For reading and writing <code>.gz</code> files see the <a class="reference internal" href="gzip.html#py:module:gzip" title="gzip: Interfaces for gzip compression and decompression using file objects."><code class="xref py module docutils literal">gzip</code></a> module.</p>
 <p>The available exception and functions in this module are:</p>
 <dl class="py exception">
-  <dt id="py:exception:zlib.error"><em class="property">exception</em> <code class="sig-name">error</code></dt>
+  <dt id="py:exception:zlib.error" data-pagefind-title="zlib.error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">error</code></dt>
   <dd><p>Exception raised on compression and decompression errors.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:zlib.adler32"><code class="sig-name">adler32(data[, value])</code></dt>
+  <dt id="py:function:zlib.adler32" data-pagefind-title="zlib.adler32" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">adler32(data[, value])</code></dt>
   <dd><p>Computes an Adler-32 checksum of <em>data</em>.  (An Adler-32 checksum is almost as
 reliable as a CRC32 but can be computed much more quickly.)  The result
 is an unsigned 32-bit integer.  If <em>value</em> is present, it is used as
@@ -398,7 +400,7 @@ for use as a general hash algorithm.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:zlib.compress"><code class="sig-name">compress(data, /, level=Z_DEFAULT_COMPRESSION, wbits=MAX_WBITS)</code></dt>
+  <dt id="py:function:zlib.compress" data-pagefind-title="zlib.compress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compress(data, /, level=Z_DEFAULT_COMPRESSION, wbits=MAX_WBITS)</code></dt>
   <dd><p>Compresses the bytes in <em>data</em>, returning a bytes object containing compressed data.
 <em>level</em> is an integer from <code>0</code> to <code>9</code> or <code>-1</code> controlling the level of compression;
 See <a class="reference internal" href="zlib.html#py:data:zlib.Z_BEST_SPEED"><code class="xref py data docutils literal">Z_BEST_SPEED</code></a> (<code>1</code>), <a class="reference internal" href="zlib.html#py:data:zlib.Z_BEST_COMPRESSION"><code class="xref py data docutils literal">Z_BEST_COMPRESSION</code></a> (<code>9</code>),
@@ -437,7 +439,7 @@ compression type.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:zlib.compressobj"><code class="sig-name">compressobj(level=Z_DEFAULT_COMPRESSION, method=DEFLATED, wbits=MAX_WBITS, memLevel=DEF_MEM_LEVEL, strategy=Z_DEFAULT_STRATEGY[, zdict])</code></dt>
+  <dt id="py:function:zlib.compressobj" data-pagefind-title="zlib.compressobj" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compressobj(level=Z_DEFAULT_COMPRESSION, method=DEFLATED, wbits=MAX_WBITS, memLevel=DEF_MEM_LEVEL, strategy=Z_DEFAULT_STRATEGY[, zdict])</code></dt>
   <dd><p>Returns a compression object, to be used for compressing data streams that won’t
 fit into memory at once.</p>
 <p><em>level</em> is the compression level – an integer from <code>0</code> to <code>9</code> or <code>-1</code>.
@@ -466,7 +468,7 @@ that are expected to be most common should come at the end of the dictionary.</p
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:zlib.crc32"><code class="sig-name">crc32(data[, value])</code></dt>
+  <dt id="py:function:zlib.crc32" data-pagefind-title="zlib.crc32" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">crc32(data[, value])</code></dt>
   <dd><span id="index-0"></span>
 <p>Computes a CRC (Cyclic Redundancy Check) checksum of <em>data</em>. The
 result is an unsigned 32-bit integer. If <em>value</em> is present, it is used
@@ -483,7 +485,7 @@ for use as a general hash algorithm.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:zlib.decompress"><code class="sig-name">decompress(data, /, wbits=MAX_WBITS, bufsize=DEF_BUF_SIZE)</code></dt>
+  <dt id="py:function:zlib.decompress" data-pagefind-title="zlib.decompress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decompress(data, /, wbits=MAX_WBITS, bufsize=DEF_BUF_SIZE)</code></dt>
   <dd><p>Decompresses the bytes in <em>data</em>, returning a bytes object containing the
 uncompressed data.  The <em>wbits</em> parameter depends on
 the format of <em>data</em>, and is discussed further below.
@@ -529,7 +531,7 @@ to <a href="#" class="broken-link"><code class="xref c function docutils literal
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:zlib.decompressobj"><code class="sig-name">decompressobj(wbits=MAX_WBITS[, zdict])</code></dt>
+  <dt id="py:function:zlib.decompressobj" data-pagefind-title="zlib.decompressobj" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decompressobj(wbits=MAX_WBITS[, zdict])</code></dt>
   <dd><p>Returns a decompression object, to be used for decompressing data streams that
 won’t fit into memory at once.</p>
 <p>The <em>wbits</em> parameter controls the size of the history buffer (or the
@@ -552,7 +554,7 @@ call to the decompressor’s <code>decompress()</code> method.</p>
 </dl>
 <p>Compression objects support the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:zlib.Compress.compress"><code class="sig-name">Compress.compress(data)</code></dt>
+  <dt id="py:method:zlib.Compress.compress" data-pagefind-title="zlib.Compress.compress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Compress.compress(data)</code></dt>
   <dd><p>Compress <em>data</em>, returning a bytes object containing compressed data for at least
 part of the data in <em>data</em>.  This data should be concatenated to the output
 produced by any preceding calls to the <a class="reference internal" href="zlib.html#py:method:zlib.Compress.compress"><code class="xref py method docutils literal">compress()</code></a> method.  Some input may
@@ -560,7 +562,7 @@ be kept in internal buffers for later processing.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zlib.Compress.flush"><code class="sig-name">Compress.flush([mode])</code></dt>
+  <dt id="py:method:zlib.Compress.flush" data-pagefind-title="zlib.Compress.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Compress.flush([mode])</code></dt>
   <dd><p>All pending input is processed, and a bytes object containing the remaining compressed
 output is returned.  <em>mode</em> can be selected from the constants
 <a class="reference internal" href="zlib.html#py:data:zlib.Z_NO_FLUSH"><code class="xref py data docutils literal">Z_NO_FLUSH</code></a>, <a class="reference internal" href="zlib.html#py:data:zlib.Z_PARTIAL_FLUSH"><code class="xref py data docutils literal">Z_PARTIAL_FLUSH</code></a>, <a class="reference internal" href="zlib.html#py:data:zlib.Z_SYNC_FLUSH"><code class="xref py data docutils literal">Z_SYNC_FLUSH</code></a>,
@@ -573,7 +575,7 @@ the only realistic action is to delete the object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zlib.Compress.copy"><code class="sig-name">Compress.copy()</code></dt>
+  <dt id="py:method:zlib.Compress.copy" data-pagefind-title="zlib.Compress.copy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Compress.copy()</code></dt>
   <dd><p>Returns a copy of the compression object.  This can be used to efficiently
 compress a set of data that share a common initial prefix.</p>
 </dd>
@@ -585,7 +587,7 @@ objects.</p>
 </div>
 <p>Decompression objects support the following methods and attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:zlib.Decompress.unused_data"><code class="sig-name">Decompress.unused_data</code></dt>
+  <dt id="py:attribute:zlib.Decompress.unused_data" data-pagefind-title="zlib.Decompress.unused_data" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Decompress.unused_data</code></dt>
   <dd><p>A bytes object which contains any bytes past the end of the compressed data. That is,
 this remains <code>b""</code> until the last byte that contains compression data is
 available.  If the whole bytestring turned out to contain compressed data, this is
@@ -593,7 +595,7 @@ available.  If the whole bytestring turned out to contain compressed data, this 
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:zlib.Decompress.unconsumed_tail"><code class="sig-name">Decompress.unconsumed_tail</code></dt>
+  <dt id="py:attribute:zlib.Decompress.unconsumed_tail" data-pagefind-title="zlib.Decompress.unconsumed_tail" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Decompress.unconsumed_tail</code></dt>
   <dd><p>A bytes object that contains any data that was not consumed by the last
 <a class="reference internal" href="zlib.html#py:method:zlib.Decompress.decompress"><code class="xref py method docutils literal">decompress()</code></a> call because it exceeded the limit for the uncompressed data
 buffer.  This data has not yet been seen by the zlib machinery, so you must feed
@@ -602,7 +604,7 @@ it (possibly with further data concatenated to it) back to a subsequent
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:zlib.Decompress.eof"><code class="sig-name">Decompress.eof</code></dt>
+  <dt id="py:attribute:zlib.Decompress.eof" data-pagefind-title="zlib.Decompress.eof" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Decompress.eof</code></dt>
   <dd><p>A boolean indicating whether the end of the compressed data stream has been
 reached.</p>
 <p>This makes it possible to distinguish between a properly formed compressed
@@ -613,7 +615,7 @@ stream, and an incomplete or truncated one.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zlib.Decompress.decompress"><code class="sig-name">Decompress.decompress(data, max_length=0)</code></dt>
+  <dt id="py:method:zlib.Decompress.decompress" data-pagefind-title="zlib.Decompress.decompress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Decompress.decompress(data, max_length=0)</code></dt>
   <dd><p>Decompress <em>data</em>, returning a bytes object containing the uncompressed data
 corresponding to at least part of the data in <em>string</em>.  This data should be
 concatenated to the output produced by any preceding calls to the
@@ -632,7 +634,7 @@ then the whole input is decompressed, and <a class="reference internal" href="zl
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zlib.Decompress.flush"><code class="sig-name">Decompress.flush([length])</code></dt>
+  <dt id="py:method:zlib.Decompress.flush" data-pagefind-title="zlib.Decompress.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Decompress.flush([length])</code></dt>
   <dd><p>All pending input is processed, and a bytes object containing the remaining
 uncompressed output is returned.  After calling <a class="reference internal" href="zlib.html#py:method:zlib.Decompress.flush"><code class="xref py method docutils literal">flush()</code></a>, the
 <a class="reference internal" href="zlib.html#py:method:zlib.Decompress.decompress"><code class="xref py method docutils literal">decompress()</code></a> method cannot be called again; the only realistic action is
@@ -641,7 +643,7 @@ to delete the object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zlib.Decompress.copy"><code class="sig-name">Decompress.copy()</code></dt>
+  <dt id="py:method:zlib.Decompress.copy" data-pagefind-title="zlib.Decompress.copy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Decompress.copy()</code></dt>
   <dd><p>Returns a copy of the decompression object.  This can be used to save the state
 of the decompressor midway through the data stream in order to speed up random
 seeks into the stream at a future point.</p>
@@ -655,29 +657,29 @@ objects.</p>
 <p>The following constants are available to configure compression and decompression
 behavior:</p>
 <dl class="py data">
-  <dt id="py:data:zlib.DEFLATED"><code class="sig-name">DEFLATED</code></dt>
+  <dt id="py:data:zlib.DEFLATED" data-pagefind-title="zlib.DEFLATED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DEFLATED</code></dt>
   <dd><p>The deflate compression method.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.MAX_WBITS"><code class="sig-name">MAX_WBITS</code></dt>
+  <dt id="py:data:zlib.MAX_WBITS" data-pagefind-title="zlib.MAX_WBITS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAX_WBITS</code></dt>
   <dd><p>The maximum window size, expressed as a power of 2.
 For example, if <code class="xref py data docutils literal">MAX_WBITS</code> is <code>15</code> it results in a window size
 of <code>32 KiB</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.DEF_MEM_LEVEL"><code class="sig-name">DEF_MEM_LEVEL</code></dt>
+  <dt id="py:data:zlib.DEF_MEM_LEVEL" data-pagefind-title="zlib.DEF_MEM_LEVEL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DEF_MEM_LEVEL</code></dt>
   <dd><p>The default memory level for compression objects.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.DEF_BUF_SIZE"><code class="sig-name">DEF_BUF_SIZE</code></dt>
+  <dt id="py:data:zlib.DEF_BUF_SIZE" data-pagefind-title="zlib.DEF_BUF_SIZE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DEF_BUF_SIZE</code></dt>
   <dd><p>The default buffer size for decompression operations.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_NO_COMPRESSION"><code class="sig-name">Z_NO_COMPRESSION</code></dt>
+  <dt id="py:data:zlib.Z_NO_COMPRESSION" data-pagefind-title="zlib.Z_NO_COMPRESSION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_NO_COMPRESSION</code></dt>
   <dd><p>Compression level <code>0</code>; no compression.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
@@ -685,38 +687,38 @@ of <code>32 KiB</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_BEST_SPEED"><code class="sig-name">Z_BEST_SPEED</code></dt>
+  <dt id="py:data:zlib.Z_BEST_SPEED" data-pagefind-title="zlib.Z_BEST_SPEED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_BEST_SPEED</code></dt>
   <dd><p>Compression level <code>1</code>; fastest and produces the least compression.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_BEST_COMPRESSION"><code class="sig-name">Z_BEST_COMPRESSION</code></dt>
+  <dt id="py:data:zlib.Z_BEST_COMPRESSION" data-pagefind-title="zlib.Z_BEST_COMPRESSION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_BEST_COMPRESSION</code></dt>
   <dd><p>Compression level <code>9</code>; slowest and produces the most compression.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_DEFAULT_COMPRESSION"><code class="sig-name">Z_DEFAULT_COMPRESSION</code></dt>
+  <dt id="py:data:zlib.Z_DEFAULT_COMPRESSION" data-pagefind-title="zlib.Z_DEFAULT_COMPRESSION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_DEFAULT_COMPRESSION</code></dt>
   <dd><p>Default compression level (<code>-1</code>); a compromise between speed and
 compression. Currently equivalent to compression level <code>6</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_DEFAULT_STRATEGY"><code class="sig-name">Z_DEFAULT_STRATEGY</code></dt>
+  <dt id="py:data:zlib.Z_DEFAULT_STRATEGY" data-pagefind-title="zlib.Z_DEFAULT_STRATEGY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_DEFAULT_STRATEGY</code></dt>
   <dd><p>Default compression strategy, for normal data.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_FILTERED"><code class="sig-name">Z_FILTERED</code></dt>
+  <dt id="py:data:zlib.Z_FILTERED" data-pagefind-title="zlib.Z_FILTERED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_FILTERED</code></dt>
   <dd><p>Compression strategy for data produced by a filter (or predictor).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_HUFFMAN_ONLY"><code class="sig-name">Z_HUFFMAN_ONLY</code></dt>
+  <dt id="py:data:zlib.Z_HUFFMAN_ONLY" data-pagefind-title="zlib.Z_HUFFMAN_ONLY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_HUFFMAN_ONLY</code></dt>
   <dd><p>Compression strategy that forces Huffman coding only.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_RLE"><code class="sig-name">Z_RLE</code></dt>
+  <dt id="py:data:zlib.Z_RLE" data-pagefind-title="zlib.Z_RLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_RLE</code></dt>
   <dd><p>Compression strategy that limits match distances to one (run-length encoding).</p>
 <p>This constant is only available if Python was compiled with zlib
 1.2.0.1 or greater.</p>
@@ -726,7 +728,7 @@ compression. Currently equivalent to compression level <code>6</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_FIXED"><code class="sig-name">Z_FIXED</code></dt>
+  <dt id="py:data:zlib.Z_FIXED" data-pagefind-title="zlib.Z_FIXED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_FIXED</code></dt>
   <dd><p>Compression strategy that prevents the use of dynamic Huffman codes.</p>
 <p>This constant is only available if Python was compiled with zlib
 1.2.2.2 or greater.</p>
@@ -736,7 +738,7 @@ compression. Currently equivalent to compression level <code>6</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_NO_FLUSH"><code class="sig-name">Z_NO_FLUSH</code></dt>
+  <dt id="py:data:zlib.Z_NO_FLUSH" data-pagefind-title="zlib.Z_NO_FLUSH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_NO_FLUSH</code></dt>
   <dd><p>Flush mode <code>0</code>. No special flushing behavior.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
@@ -744,27 +746,27 @@ compression. Currently equivalent to compression level <code>6</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_PARTIAL_FLUSH"><code class="sig-name">Z_PARTIAL_FLUSH</code></dt>
+  <dt id="py:data:zlib.Z_PARTIAL_FLUSH" data-pagefind-title="zlib.Z_PARTIAL_FLUSH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_PARTIAL_FLUSH</code></dt>
   <dd><p>Flush mode <code>1</code>. Flush as much output as possible.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_SYNC_FLUSH"><code class="sig-name">Z_SYNC_FLUSH</code></dt>
+  <dt id="py:data:zlib.Z_SYNC_FLUSH" data-pagefind-title="zlib.Z_SYNC_FLUSH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_SYNC_FLUSH</code></dt>
   <dd><p>Flush mode <code>2</code>. All output is flushed and the output is aligned to a byte boundary.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_FULL_FLUSH"><code class="sig-name">Z_FULL_FLUSH</code></dt>
+  <dt id="py:data:zlib.Z_FULL_FLUSH" data-pagefind-title="zlib.Z_FULL_FLUSH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_FULL_FLUSH</code></dt>
   <dd><p>Flush mode <code>3</code>. All output is flushed and the compression state is reset.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_FINISH"><code class="sig-name">Z_FINISH</code></dt>
+  <dt id="py:data:zlib.Z_FINISH" data-pagefind-title="zlib.Z_FINISH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_FINISH</code></dt>
   <dd><p>Flush mode <code>4</code>. All pending input is processed, no more input is expected.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_BLOCK"><code class="sig-name">Z_BLOCK</code></dt>
+  <dt id="py:data:zlib.Z_BLOCK" data-pagefind-title="zlib.Z_BLOCK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_BLOCK</code></dt>
   <dd><p>Flush mode <code>5</code>. A deflate block is completed and emitted.</p>
 <p>This constant is only available if Python was compiled with zlib
 1.2.2.2 or greater.</p>
@@ -774,7 +776,7 @@ compression. Currently equivalent to compression level <code>6</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.Z_TREES"><code class="sig-name">Z_TREES</code></dt>
+  <dt id="py:data:zlib.Z_TREES" data-pagefind-title="zlib.Z_TREES" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Z_TREES</code></dt>
   <dd><p>Flush mode <code>6</code>, for inflate operations. Instructs inflate to return when
 it gets to the next deflate block boundary.</p>
 <p>This constant is only available if Python was compiled with zlib
@@ -787,14 +789,14 @@ it gets to the next deflate block boundary.</p>
 <p>Information about the version of the zlib library in use is available through
 the following constants:</p>
 <dl class="py data">
-  <dt id="py:data:zlib.ZLIB_VERSION"><code class="sig-name">ZLIB_VERSION</code></dt>
+  <dt id="py:data:zlib.ZLIB_VERSION" data-pagefind-title="zlib.ZLIB_VERSION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ZLIB_VERSION</code></dt>
   <dd><p>The version string of the zlib library that was used for building the module.
 This may be different from the zlib library actually used at runtime, which
 is available as <a class="reference internal" href="zlib.html#py:data:zlib.ZLIB_RUNTIME_VERSION"><code class="xref py data docutils literal">ZLIB_RUNTIME_VERSION</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.ZLIB_RUNTIME_VERSION"><code class="sig-name">ZLIB_RUNTIME_VERSION</code></dt>
+  <dt id="py:data:zlib.ZLIB_RUNTIME_VERSION" data-pagefind-title="zlib.ZLIB_RUNTIME_VERSION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ZLIB_RUNTIME_VERSION</code></dt>
   <dd><p>The version string of the zlib library actually loaded by the interpreter.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -802,7 +804,7 @@ is available as <a class="reference internal" href="zlib.html#py:data:zlib.ZLIB_
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:zlib.ZLIBNG_VERSION"><code class="sig-name">ZLIBNG_VERSION</code></dt>
+  <dt id="py:data:zlib.ZLIBNG_VERSION" data-pagefind-title="zlib.ZLIBNG_VERSION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ZLIBNG_VERSION</code></dt>
   <dd><p>The version string of the zlib-ng library that was used for building the
 module if zlib-ng was used. When present, the <a class="reference internal" href="zlib.html#py:data:zlib.ZLIB_VERSION"><code class="xref py data docutils literal">ZLIB_VERSION</code></a> and
 <a class="reference internal" href="zlib.html#py:data:zlib.ZLIB_RUNTIME_VERSION"><code class="xref py data docutils literal">ZLIB_RUNTIME_VERSION</code></a> constants reflect the version of the zlib API

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tty — Terminal control functions — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -368,7 +370,7 @@
       
       <h1 id="tty-terminal-control-functions"><code class="xref py module docutils literal">tty</code> — Terminal control functions</h1>
 <dl class="py module">
-  <dt id="py:module:tty"><code class="sig-name">tty</code></dt>
+  <dt id="py:module:tty" data-pagefind-title="tty" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tty</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -390,7 +392,7 @@ modes.</p>
 <p>Because it requires the <a class="reference internal" href="termios.html#py:module:termios" title="termios: POSIX style tty control. (Unix)"><code class="xref py module docutils literal">termios</code></a> module, it will work only on Unix.</p>
 <p>The <a class="reference internal" href="tty.html#py:module:tty" title="tty: Utility functions that perform common terminal control operations. (Unix)"><code class="xref py module docutils literal">tty</code></a> module defines the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:tty.cfmakeraw"><code class="sig-name">cfmakeraw(mode)</code></dt>
+  <dt id="py:function:tty.cfmakeraw" data-pagefind-title="tty.cfmakeraw" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cfmakeraw(mode)</code></dt>
   <dd><p>Convert the tty attribute list <em>mode</em>, which is a list like the one returned
 by <a class="reference internal" href="termios.html#py:function:termios.tcgetattr"><code class="xref py function docutils literal">termios.tcgetattr()</code></a>, to that of a tty in raw mode.</p>
 <div class="versionadded">
@@ -399,7 +401,7 @@ by <a class="reference internal" href="termios.html#py:function:termios.tcgetatt
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tty.cfmakecbreak"><code class="sig-name">cfmakecbreak(mode)</code></dt>
+  <dt id="py:function:tty.cfmakecbreak" data-pagefind-title="tty.cfmakecbreak" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cfmakecbreak(mode)</code></dt>
   <dd><p>Convert the tty attribute list <em>mode</em>, which is a list like the one returned
 by <a class="reference internal" href="termios.html#py:function:termios.tcgetattr"><code class="xref py function docutils literal">termios.tcgetattr()</code></a>, to that of a tty in cbreak mode.</p>
 <p>This clears the <code>ECHO</code> and <code>ICANON</code> local mode flags in <em>mode</em> as well
@@ -415,7 +417,7 @@ as setting the minimum input to 1 byte with no delay.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tty.setraw"><code class="sig-name">setraw(fd, when=termios.TCSAFLUSH)</code></dt>
+  <dt id="py:function:tty.setraw" data-pagefind-title="tty.setraw" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setraw(fd, when=termios.TCSAFLUSH)</code></dt>
   <dd><p>Change the mode of the file descriptor <em>fd</em> to raw. If <em>when</em> is omitted, it
 defaults to <a class="reference internal" href="termios.html#py:data:termios.TCSAFLUSH"><code class="xref py data docutils literal">termios.TCSAFLUSH</code></a>, and is passed to
 <a class="reference internal" href="termios.html#py:function:termios.tcsetattr"><code class="xref py function docutils literal">termios.tcsetattr()</code></a>. The return value of <a class="reference internal" href="termios.html#py:function:termios.tcgetattr"><code class="xref py function docutils literal">termios.tcgetattr()</code></a>
@@ -427,7 +429,7 @@ is saved before setting <em>fd</em> to raw mode; this value is returned.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tty.setcbreak"><code class="sig-name">setcbreak(fd, when=termios.TCSAFLUSH)</code></dt>
+  <dt id="py:function:tty.setcbreak" data-pagefind-title="tty.setcbreak" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setcbreak(fd, when=termios.TCSAFLUSH)</code></dt>
   <dd><p>Change the mode of file descriptor <em>fd</em> to cbreak. If <em>when</em> is omitted, it
 defaults to <a class="reference internal" href="termios.html#py:data:termios.TCSAFLUSH"><code class="xref py data docutils literal">termios.TCSAFLUSH</code></a>, and is passed to
 <a class="reference internal" href="termios.html#py:function:termios.tcsetattr"><code class="xref py function docutils literal">termios.tcsetattr()</code></a>. The return value of <a class="reference internal" href="termios.html#py:function:termios.tcgetattr"><code class="xref py function docutils literal">termios.tcgetattr()</code></a>

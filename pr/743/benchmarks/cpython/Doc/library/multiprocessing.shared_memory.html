@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>multiprocessing.shared_memory — Shared memory for direct access across processes — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -373,7 +375,7 @@
       
       <h1 id="multiprocessing-shared-memory-shared-memory-for-direct-access-across-processes"><code class="xref py module docutils literal">multiprocessing.shared_memory</code> — Shared memory for direct access across processes</h1>
 <dl class="py module">
-  <dt id="py:module:multiprocessing.shared_memory"><code class="sig-name">multiprocessing.shared_memory</code></dt>
+  <dt id="py:module:multiprocessing.shared_memory" data-pagefind-title="multiprocessing.shared_memory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">multiprocessing.shared_memory</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/multiprocessing/shared_memory.py`</p>
@@ -401,7 +403,7 @@ significant performance benefits compared to sharing data via disk or socket
 or other communications requiring the serialization/deserialization and
 copying of data.</p>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.shared_memory.SharedMemory"><em class="property">class</em> <code class="sig-name">SharedMemory(name=None, create=False, size=0, *, track=True)</code></dt>
+  <dt id="py:class:multiprocessing.shared_memory.SharedMemory" data-pagefind-title="multiprocessing.shared_memory.SharedMemory" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SharedMemory(name=None, create=False, size=0, *, track=True)</code></dt>
   <dd><p>Create an instance of the <code class="xref py class docutils literal">SharedMemory</code> class for either
 creating a new shared memory block or attaching to an existing shared
 memory block.  Each shared memory block is assigned a unique name.
@@ -459,7 +461,7 @@ automatically deletes shared memory when all handles to it have been closed.</p>
 <p>Added the <em>track</em> parameter.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.shared_memory.SharedMemory.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:multiprocessing.shared_memory.SharedMemory.close" data-pagefind-title="multiprocessing.shared_memory.SharedMemory.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Close the file descriptor/handle to the shared memory from this
 instance.  <a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.SharedMemory.close"><code class="xref py method docutils literal">close()</code></a> should be called once access to the shared
 memory block from this instance is no longer needed.  Depending
@@ -469,7 +471,7 @@ use the <a class="reference internal" href="multiprocessing.shared_memory.html#p
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.shared_memory.SharedMemory.unlink"><code class="sig-name">unlink()</code></dt>
+  <dt id="py:method:multiprocessing.shared_memory.SharedMemory.unlink" data-pagefind-title="multiprocessing.shared_memory.SharedMemory.unlink" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unlink()</code></dt>
   <dd><p>Delete the underlying shared memory block.  This should be called only
 once per shared memory block regardless of the number of handles to it,
 even in other processes.
@@ -481,17 +483,17 @@ shared memory block is to close all handles.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.shared_memory.SharedMemory.buf"><code class="sig-name">buf</code></dt>
+  <dt id="py:attribute:multiprocessing.shared_memory.SharedMemory.buf" data-pagefind-title="multiprocessing.shared_memory.SharedMemory.buf" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">buf</code></dt>
   <dd><p>A memoryview of contents of the shared memory block.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.shared_memory.SharedMemory.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:multiprocessing.shared_memory.SharedMemory.name" data-pagefind-title="multiprocessing.shared_memory.SharedMemory.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name</code></dt>
   <dd><p>Read-only access to the unique name of the shared memory block.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.shared_memory.SharedMemory.size"><code class="sig-name">size</code></dt>
+  <dt id="py:attribute:multiprocessing.shared_memory.SharedMemory.size" data-pagefind-title="multiprocessing.shared_memory.SharedMemory.size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">size</code></dt>
   <dd><p>Read-only access to size in bytes of the shared memory block.</p>
 </dd>
 </dl>
@@ -567,7 +569,7 @@ array([  1,   1,   2,   3,   5, 888])
 &gt;&gt;&gt; shm.close()
 &gt;&gt;&gt; shm.unlink()  # Free and release the shared memory block at the very end</pre></div>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.managers.SharedMemoryManager"><em class="property">class</em> <code class="sig-name">SharedMemoryManager([address[, authkey]])</code></dt>
+  <dt id="py:class:multiprocessing.managers.SharedMemoryManager" data-pagefind-title="multiprocessing.managers.SharedMemoryManager" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SharedMemoryManager([address[, authkey]])</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.BaseManager"><code class="xref py class docutils literal">multiprocessing.managers.BaseManager</code></a> which can be
 used for the management of shared memory blocks across processes.</p>
 <p>A call to <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.BaseManager.start"><code class="xref py method docutils literal">start()</code></a> on a
@@ -589,13 +591,13 @@ of the inherited <em>address</em> and <em>authkey</em> optional input arguments 
 they may be used to connect to an existing <code class="xref py class docutils literal">SharedMemoryManager</code> service
 from other processes.</p>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SharedMemoryManager.SharedMemory"><code class="sig-name">SharedMemory(size)</code></dt>
+  <dt id="py:method:multiprocessing.managers.SharedMemoryManager.SharedMemory" data-pagefind-title="multiprocessing.managers.SharedMemoryManager.SharedMemory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SharedMemory(size)</code></dt>
   <dd><p>Create and return a new <a href="#" class="broken-link"><code class="xref py class docutils literal">SharedMemory</code></a> object with the
 specified <em>size</em> in bytes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SharedMemoryManager.ShareableList"><code class="sig-name">ShareableList(sequence)</code></dt>
+  <dt id="py:method:multiprocessing.managers.SharedMemoryManager.ShareableList" data-pagefind-title="multiprocessing.managers.SharedMemoryManager.ShareableList" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ShareableList(sequence)</code></dt>
   <dd><p>Create and return a new <a href="#" class="broken-link"><code class="xref py class docutils literal">ShareableList</code></a> object, initialized
 by the values from the input <em>sequence</em>.</p>
 </dd>
@@ -636,7 +638,7 @@ in a :keyword:`with` statement, the shared memory blocks created using that
 manager are all released when the :keyword:`!with` statement’s code block
 finishes execution.</p>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.shared_memory.ShareableList"><em class="property">class</em> <code class="sig-name">ShareableList(sequence=None, *, name=None)</code></dt>
+  <dt id="py:class:multiprocessing.shared_memory.ShareableList" data-pagefind-title="multiprocessing.shared_memory.ShareableList" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ShareableList(sequence=None, *, name=None)</code></dt>
   <dd><p>Provide a mutable list-like object where all values stored within are
 stored in a shared memory block.
 This constrains storable values to the following built-in data types:</p>
@@ -693,24 +695,24 @@ b'\x03\x02\x01'
 b'\x03\x02\x01\x00\x00\x00'
 &gt;&gt;&gt; padded.shm.unlink()</pre></div>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.shared_memory.ShareableList.count"><code class="sig-name">count(value)</code></dt>
+  <dt id="py:method:multiprocessing.shared_memory.ShareableList.count" data-pagefind-title="multiprocessing.shared_memory.ShareableList.count" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">count(value)</code></dt>
   <dd><p>Return the number of occurrences of <em>value</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.shared_memory.ShareableList.index"><code class="sig-name">index(value)</code></dt>
+  <dt id="py:method:multiprocessing.shared_memory.ShareableList.index" data-pagefind-title="multiprocessing.shared_memory.ShareableList.index" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">index(value)</code></dt>
   <dd><p>Return first index position of <em>value</em>.
 Raise <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if <em>value</em> is not present.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.shared_memory.ShareableList.format"><code class="sig-name">format</code></dt>
+  <dt id="py:attribute:multiprocessing.shared_memory.ShareableList.format" data-pagefind-title="multiprocessing.shared_memory.ShareableList.format" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">format</code></dt>
   <dd><p>Read-only attribute containing the <a class="reference internal" href="struct.html#py:module:struct" title="struct: Interpret bytes as packed binary data."><code class="xref py module docutils literal">struct</code></a> packing format used by
 all currently stored values.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.shared_memory.ShareableList.shm"><code class="sig-name">shm</code></dt>
+  <dt id="py:attribute:multiprocessing.shared_memory.ShareableList.shm" data-pagefind-title="multiprocessing.shared_memory.ShareableList.shm" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shm</code></dt>
   <dd><p>The <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.SharedMemory"><code class="xref py class docutils literal">SharedMemory</code></a> instance where the values are stored.</p>
 </dd>
 </dl>

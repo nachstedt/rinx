@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>site — Site-specific configuration hook — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -430,7 +432,7 @@
       
       <h1 id="site-site-specific-configuration-hook"><code class="xref py module docutils literal">site</code> — Site-specific configuration hook</h1>
 <dl class="py module">
-  <dt id="py:module:site"><code class="sig-name">site</code></dt>
+  <dt id="py:module:site" data-pagefind-title="site" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">site</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/site.py`</p>
@@ -542,7 +544,7 @@ alphabetically before :file:`foo.pth`; and :file:`spam` is omitted because it is
 not mentioned in either path configuration file.</p>
 <h2 id="sitecustomize"><a class="reference internal" href="site.html#py:module:sitecustomize" title="sitecustomize"><code class="xref py module docutils literal">sitecustomize</code></a></h2>
 <dl class="py module">
-  <dt id="py:module:sitecustomize"><code class="sig-name">sitecustomize</code></dt>
+  <dt id="py:module:sitecustomize" data-pagefind-title="sitecustomize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sitecustomize</code></dt>
   <dd></dd>
 </dl>
 <p>After these path manipulations, an attempt is made to import a module named
@@ -557,7 +559,7 @@ attempted output from <a class="reference internal" href="site.html#py:module:si
 causes a silent and perhaps mysterious failure of the process.</p>
 <h2 id="usercustomize"><a class="reference internal" href="site.html#py:module:usercustomize" title="usercustomize"><code class="xref py module docutils literal">usercustomize</code></a></h2>
 <dl class="py module">
-  <dt id="py:module:usercustomize"><code class="sig-name">usercustomize</code></dt>
+  <dt id="py:module:usercustomize" data-pagefind-title="usercustomize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">usercustomize</code></dt>
   <dd></dd>
 </dl>
 <p>After this, an attempt is made to import a module named <a class="reference internal" href="site.html#py:module:usercustomize" title="usercustomize"><code class="xref py module docutils literal">usercustomize</code></a>,
@@ -586,12 +588,12 @@ override) the <a class="reference internal" href="sys.html#py:data:sys.__interac
 </div>
 <h2 id="module-contents">Module contents</h2>
 <dl class="py data">
-  <dt id="py:data:site.PREFIXES"><code class="sig-name">PREFIXES</code></dt>
+  <dt id="py:data:site.PREFIXES" data-pagefind-title="site.PREFIXES" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PREFIXES</code></dt>
   <dd><p>A list of prefixes for site-packages directories.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:site.ENABLE_USER_SITE"><code class="sig-name">ENABLE_USER_SITE</code></dt>
+  <dt id="py:data:site.ENABLE_USER_SITE" data-pagefind-title="site.ENABLE_USER_SITE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ENABLE_USER_SITE</code></dt>
   <dd><p>Flag showing the status of the user site-packages directory.  <code>True</code> means
 that it is enabled and was added to <code>sys.path</code>.  <code>False</code> means that it
 was disabled by user request (with <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-s"><code class="xref std cmdoption docutils literal">-s</code></a> or
@@ -601,7 +603,7 @@ administrator.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:site.USER_SITE"><code class="sig-name">USER_SITE</code></dt>
+  <dt id="py:data:site.USER_SITE" data-pagefind-title="site.USER_SITE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">USER_SITE</code></dt>
   <dd><p>Path to the user site-packages for the running Python.  Can be <code>None</code> if
 <a class="reference internal" href="site.html#py:function:site.getusersitepackages"><code class="xref py function docutils literal">getusersitepackages()</code></a> hasn’t been called yet.  Default value is
 :file:`~/.local/lib/python{X.Y}[t]/site-packages` for UNIX and non-framework
@@ -613,7 +615,7 @@ will be processed.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:site.USER_BASE"><code class="sig-name">USER_BASE</code></dt>
+  <dt id="py:data:site.USER_BASE" data-pagefind-title="site.USER_BASE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">USER_BASE</code></dt>
   <dd><p>Path to the base directory for the user site-packages.  Can be <code>None</code> if
 <a class="reference internal" href="site.html#py:function:site.getuserbase"><code class="xref py function docutils literal">getuserbase()</code></a> hasn’t been called yet.  Default value is
 :file:`~/.local` for UNIX and macOS non-framework builds,
@@ -625,7 +627,7 @@ See also :envvar:`PYTHONUSERBASE`.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:site.main"><code class="sig-name">main()</code></dt>
+  <dt id="py:function:site.main" data-pagefind-title="site.main" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">main()</code></dt>
   <dd><p>Adds all the standard site-specific directories to the module search
 path.  This function is called automatically when this module is imported,
 unless the Python interpreter was started with the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-S"><code class="xref std cmdoption docutils literal">-S</code></a> flag.</p>
@@ -636,13 +638,13 @@ unless the Python interpreter was started with the <a class="reference internal"
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:site.addsitedir"><code class="sig-name">addsitedir(sitedir, known_paths=None)</code></dt>
+  <dt id="py:function:site.addsitedir" data-pagefind-title="site.addsitedir" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">addsitedir(sitedir, known_paths=None)</code></dt>
   <dd><p>Add a directory to sys.path and process its :file:`.pth` files.  Typically
 used in <a class="reference internal" href="site.html#py:module:sitecustomize" title="sitecustomize"><code class="xref py module docutils literal">sitecustomize</code></a> or <a class="reference internal" href="site.html#py:module:usercustomize" title="usercustomize"><code class="xref py module docutils literal">usercustomize</code></a> (see above).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:site.getsitepackages"><code class="sig-name">getsitepackages()</code></dt>
+  <dt id="py:function:site.getsitepackages" data-pagefind-title="site.getsitepackages" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getsitepackages()</code></dt>
   <dd><p>Return a list containing all global site-packages directories.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -650,7 +652,7 @@ used in <a class="reference internal" href="site.html#py:module:sitecustomize" t
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:site.getuserbase"><code class="sig-name">getuserbase()</code></dt>
+  <dt id="py:function:site.getuserbase" data-pagefind-title="site.getuserbase" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getuserbase()</code></dt>
   <dd><p>Return the path of the user base directory, <a class="reference internal" href="site.html#py:data:site.USER_BASE"><code class="xref py data docutils literal">USER_BASE</code></a>.  If it is not
 initialized yet, this function will also set it, respecting
 :envvar:`PYTHONUSERBASE`.</p>
@@ -660,7 +662,7 @@ initialized yet, this function will also set it, respecting
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:site.getusersitepackages"><code class="sig-name">getusersitepackages()</code></dt>
+  <dt id="py:function:site.getusersitepackages" data-pagefind-title="site.getusersitepackages" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getusersitepackages()</code></dt>
   <dd><p>Return the path of the user-specific site-packages directory,
 <a class="reference internal" href="site.html#py:data:site.USER_SITE"><code class="xref py data docutils literal">USER_SITE</code></a>.  If it is not initialized yet, this function will also set
 it, respecting <a class="reference internal" href="site.html#py:data:site.USER_BASE"><code class="xref py data docutils literal">USER_BASE</code></a>.  To determine if the user-specific
@@ -685,12 +687,12 @@ $ python -m site --user-site
 <a class="reference internal" href="site.html#py:data:site.USER_BASE"><code class="xref py data docutils literal">USER_BASE</code></a> and whether the directory exists, then the same thing for
 <a class="reference internal" href="site.html#py:data:site.USER_SITE"><code class="xref py data docutils literal">USER_SITE</code></a>, and finally the value of <a class="reference internal" href="site.html#py:data:site.ENABLE_USER_SITE"><code class="xref py data docutils literal">ENABLE_USER_SITE</code></a>.</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:site.--user-base"><code class="sig-name">--user-base</code></dt>
+  <dt id="std:cmdoption:site.--user-base" data-pagefind-title="site.--user-base" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--user-base</code></dt>
   <dd><p>Print the path to the user base directory.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:site.--user-site"><code class="sig-name">--user-site</code></dt>
+  <dt id="std:cmdoption:site.--user-site" data-pagefind-title="site.--user-site" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--user-site</code></dt>
   <dd><p>Print the path to the user site-packages directory.</p>
 </dd>
 </dl>

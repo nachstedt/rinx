@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>email.generator: Generating MIME documents — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -435,7 +437,7 @@
       
       <h1 id="email-generator-generating-mime-documents"><code class="xref py module docutils literal">email.generator</code>: Generating MIME documents</h1>
 <dl class="py module">
-  <dt id="py:module:email.generator"><code class="sig-name">email.generator</code></dt>
+  <dt id="py:module:email.generator" data-pagefind-title="email.generator" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.generator</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/email/generator.py`</p>
@@ -469,7 +471,7 @@ over channels that are not “8 bit clean”.</p>
 <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a> disables header folding for message parts of type
 <code>multipart/signed</code> and all subparts.</p>
 <dl class="py class">
-  <dt id="py:class:email.generator.BytesGenerator"><em class="property">class</em> <code class="sig-name">BytesGenerator(outfp, mangle_from_=None, maxheaderlen=None, *, policy=None)</code></dt>
+  <dt id="py:class:email.generator.BytesGenerator" data-pagefind-title="email.generator.BytesGenerator" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BytesGenerator(outfp, mangle_from_=None, maxheaderlen=None, *, policy=None)</code></dt>
   <dd><p>Return a <a class="reference internal" href="email.generator.html#py:class:email.generator.BytesGenerator"><code class="xref py class docutils literal">BytesGenerator</code></a> object that will write any message provided
 to the <a class="reference internal" href="email.generator.html#py:method:email.generator.BytesGenerator.flatten"><code class="xref py method docutils literal">flatten()</code></a> method, or any surrogateescape encoded text provided
 to the <a class="reference internal" href="email.generator.html#py:method:email.generator.BytesGenerator.write"><code class="xref py method docutils literal">write()</code></a> method, to the <a class="reference internal" href="../glossary.html#term-file-like-object"><span class="xref std std-term">file-like object</span></a> <em>outfp</em>.
@@ -504,7 +506,7 @@ object passed to <code>flatten</code> to control the message generation.  See
 and <em>maxheaderlen</em> parameters is to follow the policy.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:email.generator.BytesGenerator.flatten"><code class="sig-name">flatten(msg, unixfrom=False, linesep=None)</code></dt>
+  <dt id="py:method:email.generator.BytesGenerator.flatten" data-pagefind-title="email.generator.BytesGenerator.flatten" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flatten(msg, unixfrom=False, linesep=None)</code></dt>
   <dd><p>Print the textual representation of the message object structure rooted
 at <em>msg</em> to the output file specified when the <a class="reference internal" href="email.generator.html#py:class:email.generator.BytesGenerator"><code class="xref py class docutils literal">BytesGenerator</code></a>
 instance was created.</p>
@@ -532,13 +534,13 @@ default), use the value specified in the <em>policy</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.generator.BytesGenerator.clone"><code class="sig-name">clone(fp)</code></dt>
+  <dt id="py:method:email.generator.BytesGenerator.clone" data-pagefind-title="email.generator.BytesGenerator.clone" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clone(fp)</code></dt>
   <dd><p>Return an independent clone of this <a class="reference internal" href="email.generator.html#py:class:email.generator.BytesGenerator"><code class="xref py class docutils literal">BytesGenerator</code></a> instance with
 the exact same option settings, and <em>fp</em> as the new <em>outfp</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.generator.BytesGenerator.write"><code class="sig-name">write(s)</code></dt>
+  <dt id="py:method:email.generator.BytesGenerator.write" data-pagefind-title="email.generator.BytesGenerator.write" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">write(s)</code></dt>
   <dd><p>Encode <em>s</em> using the <code>ASCII</code> codec and the <code>surrogateescape</code> error
 handler, and pass it to the <em>write</em> method of the <em>outfp</em> passed to the
 <a class="reference internal" href="email.generator.html#py:class:email.generator.BytesGenerator"><code class="xref py class docutils literal">BytesGenerator</code></a>’s constructor.</p>
@@ -559,7 +561,7 @@ RFCs, you can think of this as <a class="reference internal" href="email.generat
 that is not “8 bit clean”.  In other words, most applications will want
 to be using <a class="reference internal" href="email.generator.html#py:class:email.generator.BytesGenerator"><code class="xref py class docutils literal">BytesGenerator</code></a>, and not <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:email.generator.Generator"><em class="property">class</em> <code class="sig-name">Generator(outfp, mangle_from_=None, maxheaderlen=None, *, policy=None)</code></dt>
+  <dt id="py:class:email.generator.Generator" data-pagefind-title="email.generator.Generator" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Generator(outfp, mangle_from_=None, maxheaderlen=None, *, policy=None)</code></dt>
   <dd><p>Return a <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a> object that will write any message provided
 to the <a class="reference internal" href="email.generator.html#py:method:email.generator.Generator.flatten"><code class="xref py method docutils literal">flatten()</code></a> method, or any text provided to the <a class="reference internal" href="email.generator.html#py:method:email.generator.Generator.write"><code class="xref py method docutils literal">write()</code></a>
 method, to the <a class="reference internal" href="../glossary.html#term-file-like-object"><span class="xref std std-term">file-like object</span></a> <em>outfp</em>.  <em>outfp</em> must support a
@@ -591,7 +593,7 @@ object passed to <code>flatten</code> to control the message generation.  See
 and <em>maxheaderlen</em> parameters is to follow the policy.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:email.generator.Generator.flatten"><code class="sig-name">flatten(msg, unixfrom=False, linesep=None)</code></dt>
+  <dt id="py:method:email.generator.Generator.flatten" data-pagefind-title="email.generator.Generator.flatten" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flatten(msg, unixfrom=False, linesep=None)</code></dt>
   <dd><p>Print the textual representation of the message object structure rooted
 at <em>msg</em> to the output file specified when the <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a>
 instance was created.</p>
@@ -621,13 +623,13 @@ default), use the value specified in the <em>policy</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.generator.Generator.clone"><code class="sig-name">clone(fp)</code></dt>
+  <dt id="py:method:email.generator.Generator.clone" data-pagefind-title="email.generator.Generator.clone" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clone(fp)</code></dt>
   <dd><p>Return an independent clone of this <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a> instance with the
 exact same options, and <em>fp</em> as the new <em>outfp</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.generator.Generator.write"><code class="sig-name">write(s)</code></dt>
+  <dt id="py:method:email.generator.Generator.write" data-pagefind-title="email.generator.Generator.write" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">write(s)</code></dt>
   <dd><p>Write <em>s</em> to the <em>write</em> method of the <em>outfp</em> passed to the
 <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a>’s constructor.  This provides just enough file-like
 API for <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a> instances to be used in the <a class="reference internal" href="functions.html#py:function:print"><code class="xref py function docutils literal">print()</code></a>
@@ -647,7 +649,7 @@ except that non-:mimetype:`text` parts are not serialized, but are instead
 represented in the output stream by a string derived from a template filled
 in with information about the part.</p>
 <dl class="py class">
-  <dt id="py:class:email.generator.DecodedGenerator"><em class="property">class</em> <code class="sig-name">DecodedGenerator(outfp, mangle_from_=None, maxheaderlen=None, fmt=None, *, policy=None)</code></dt>
+  <dt id="py:class:email.generator.DecodedGenerator" data-pagefind-title="email.generator.DecodedGenerator" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DecodedGenerator(outfp, mangle_from_=None, maxheaderlen=None, fmt=None, *, policy=None)</code></dt>
   <dd><p>Act like <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a>, except that for any subpart of the message
 passed to <a class="reference internal" href="email.generator.html#py:method:email.generator.Generator.flatten"><code class="xref py method docutils literal">Generator.flatten()</code></a>, if the subpart is of main type
 :mimetype:`text`, print the decoded payload of the subpart, and if the main

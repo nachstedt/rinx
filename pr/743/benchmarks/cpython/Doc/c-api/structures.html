@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Common Object Structures — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -261,7 +263,7 @@ by the expansions of some macros also used, whether directly or indirectly, in
 the definition of all other Python objects.  Additional macros can be found
 under <a href="refcounting.html#countingrefs">reference counting</a>.</p>
 <dl class="c type">
-  <dt id="c:type:PyObject"><code class="sig-name">PyObject</code></dt>
+  <dt id="c:type:PyObject" data-pagefind-title="PyObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject</code></dt>
   <dd><p>All object types are extensions of this type.  This is a type which
 contains the information Python needs to treat a pointer to an object as an
 object.  In a normal “release” build, it contains only the object’s
@@ -271,7 +273,7 @@ to a Python object can be cast to a :c:expr:`PyObject*`.</p>
 <p>The members must not be accessed directly; instead use macros such as
 <a class="reference internal" href="refcounting.html#c:function:Py_REFCNT"><code class="xref c macro docutils literal">Py_REFCNT</code></a> and <a class="reference internal" href="structures.html#c:function:Py_TYPE"><code class="xref c macro docutils literal">Py_TYPE</code></a>.</p>
 <dl class="c member">
-  <dt id="c:member:PyObject.ob_refcnt"><code class="sig-name">Py_ssize_t ob_refcnt</code></dt>
+  <dt id="c:member:PyObject.ob_refcnt" data-pagefind-title="PyObject.ob_refcnt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t ob_refcnt</code></dt>
   <dd><p>The object’s reference count, as returned by <a class="reference internal" href="refcounting.html#c:function:Py_REFCNT"><code class="xref c macro docutils literal">Py_REFCNT</code></a>.
 Do not use this field directly; instead use functions and macros such as
 <code class="xref c macro docutils literal">Py_REFCNT</code>, <a class="reference internal" href="refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF()</code></a> and <a class="reference internal" href="refcounting.html#c:function:Py_DecRef"><code class="xref c function docutils literal">Py_DecRef()</code></a>.</p>
@@ -280,7 +282,7 @@ build configuration and platform.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyObject.ob_type"><code class="sig-name">PyTypeObject* ob_type</code></dt>
+  <dt id="c:member:PyObject.ob_type" data-pagefind-title="PyObject.ob_type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject* ob_type</code></dt>
   <dd><p>The object’s type.
 Do not use this field directly; use <a class="reference internal" href="structures.html#c:function:Py_TYPE"><code class="xref c macro docutils literal">Py_TYPE</code></a> and
 <a class="reference internal" href="structures.html#c:function:Py_SET_TYPE"><code class="xref c function docutils literal">Py_SET_TYPE()</code></a> instead.</p>
@@ -289,7 +291,7 @@ Do not use this field directly; use <a class="reference internal" href="structur
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyVarObject"><code class="sig-name">PyVarObject</code></dt>
+  <dt id="c:type:PyVarObject" data-pagefind-title="PyVarObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyVarObject</code></dt>
   <dd><p>An extension of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> that adds the
 <a class="reference internal" href="structures.html#c:member:PyVarObject.ob_size"><code class="xref c member docutils literal">ob_size</code></a> field.
 This is intended for objects that have some notion of <em>length</em>.</p>
@@ -297,7 +299,7 @@ This is intended for objects that have some notion of <em>length</em>.</p>
 instead use macros such as <a class="reference internal" href="structures.html#c:function:Py_SIZE"><code class="xref c macro docutils literal">Py_SIZE</code></a>, <a class="reference internal" href="refcounting.html#c:function:Py_REFCNT"><code class="xref c macro docutils literal">Py_REFCNT</code></a> and
 <a class="reference internal" href="structures.html#c:function:Py_TYPE"><code class="xref c macro docutils literal">Py_TYPE</code></a>.</p>
 <dl class="c member">
-  <dt id="c:member:PyVarObject.ob_size"><code class="sig-name">Py_ssize_t ob_size</code></dt>
+  <dt id="c:member:PyVarObject.ob_size" data-pagefind-title="PyVarObject.ob_size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t ob_size</code></dt>
   <dd><p>A size field, whose contents should be considered an object’s internal
 implementation detail.</p>
 <p>Do not use this field directly; use <a class="reference internal" href="structures.html#c:function:Py_SIZE"><code class="xref c macro docutils literal">Py_SIZE</code></a> instead.</p>
@@ -313,7 +315,7 @@ instead.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyObject_HEAD"><code class="sig-name">PyObject_HEAD</code></dt>
+  <dt id="c:macro:PyObject_HEAD" data-pagefind-title="PyObject_HEAD" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_HEAD</code></dt>
   <dd><p>This is a macro used when declaring new types which represent objects
 without a varying length.  The PyObject_HEAD macro expands to:</p>
 <div class="highlight hl-code"><pre>
@@ -322,7 +324,7 @@ without a varying length.  The PyObject_HEAD macro expands to:</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyObject_VAR_HEAD"><code class="sig-name">PyObject_VAR_HEAD</code></dt>
+  <dt id="c:macro:PyObject_VAR_HEAD" data-pagefind-title="PyObject_VAR_HEAD" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_VAR_HEAD</code></dt>
   <dd><p>This is a macro used when declaring new types which represent objects
 with a length that varies from instance to instance.
 The PyObject_VAR_HEAD macro expands to:</p>
@@ -332,12 +334,12 @@ The PyObject_VAR_HEAD macro expands to:</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyBaseObject_Type"><code class="sig-name">PyTypeObject PyBaseObject_Type</code></dt>
+  <dt id="c:member:PyBaseObject_Type" data-pagefind-title="PyBaseObject_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyBaseObject_Type</code></dt>
   <dd><p>The base class of all other objects, the same as <a class="reference internal" href="../library/functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a> in Python.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_Is"><code class="sig-name">int Py_Is(PyObject *x, PyObject *y)</code></dt>
+  <dt id="c:function:Py_Is" data-pagefind-title="Py_Is" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_Is(PyObject *x, PyObject *y)</code></dt>
   <dd><p>Test if the <em>x</em> object is the <em>y</em> object, the same as <code>x is y</code> in Python.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
@@ -345,7 +347,7 @@ The PyObject_VAR_HEAD macro expands to:</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_IsNone"><code class="sig-name">int Py_IsNone(PyObject *x)</code></dt>
+  <dt id="c:function:Py_IsNone" data-pagefind-title="Py_IsNone" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_IsNone(PyObject *x)</code></dt>
   <dd><p>Test if an object is the <code>None</code> singleton,
 the same as <code>x is None</code> in Python.</p>
 <div class="versionadded">
@@ -354,7 +356,7 @@ the same as <code>x is None</code> in Python.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_IsTrue"><code class="sig-name">int Py_IsTrue(PyObject *x)</code></dt>
+  <dt id="c:function:Py_IsTrue" data-pagefind-title="Py_IsTrue" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_IsTrue(PyObject *x)</code></dt>
   <dd><p>Test if an object is the <code>True</code> singleton,
 the same as <code>x is True</code> in Python.</p>
 <div class="versionadded">
@@ -363,7 +365,7 @@ the same as <code>x is True</code> in Python.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_IsFalse"><code class="sig-name">int Py_IsFalse(PyObject *x)</code></dt>
+  <dt id="c:function:Py_IsFalse" data-pagefind-title="Py_IsFalse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_IsFalse(PyObject *x)</code></dt>
   <dd><p>Test if an object is the <code>False</code> singleton,
 the same as <code>x is False</code> in Python.</p>
 <div class="versionadded">
@@ -372,7 +374,7 @@ the same as <code>x is False</code> in Python.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_TYPE"><code class="sig-name">PyTypeObject* Py_TYPE(PyObject *o)</code></dt>
+  <dt id="c:function:Py_TYPE" data-pagefind-title="Py_TYPE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject* Py_TYPE(PyObject *o)</code></dt>
   <dd><p>Get the type of the Python object <em>o</em>.</p>
 <p>The returned reference is <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed</span></a> from <em>o</em>.
 Do not release it with <a class="reference internal" href="refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF()</code></a> or similar.</p>
@@ -384,7 +386,7 @@ The parameter type is no longer :c:expr:`const PyObject*`.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_IS_TYPE"><code class="sig-name">int Py_IS_TYPE(PyObject *o, PyTypeObject *type)</code></dt>
+  <dt id="c:function:Py_IS_TYPE" data-pagefind-title="Py_IS_TYPE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_IS_TYPE(PyObject *o, PyTypeObject *type)</code></dt>
   <dd><p>Return non-zero if the object <em>o</em> type is <em>type</em>. Return zero otherwise.
 Equivalent to: <code>Py_TYPE(o) == type</code>.</p>
 <div class="versionadded">
@@ -393,7 +395,7 @@ Equivalent to: <code>Py_TYPE(o) == type</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_SET_TYPE"><code class="sig-name">void Py_SET_TYPE(PyObject *o, PyTypeObject *type)</code></dt>
+  <dt id="c:function:Py_SET_TYPE" data-pagefind-title="Py_SET_TYPE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void Py_SET_TYPE(PyObject *o, PyTypeObject *type)</code></dt>
   <dd><p>Set the type of object <em>o</em> to <em>type</em>, without any checking or reference
 counting.</p>
 <p>This is a very low-level operation.
@@ -410,7 +412,7 @@ a reference to that type.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_SIZE"><code class="sig-name">Py_ssize_t Py_SIZE(PyVarObject *o)</code></dt>
+  <dt id="c:function:Py_SIZE" data-pagefind-title="Py_SIZE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t Py_SIZE(PyVarObject *o)</code></dt>
   <dd><p>Get the <a class="reference internal" href="structures.html#c:member:PyVarObject.ob_size"><code class="xref c member docutils literal">ob_size</code></a> field of <em>o</em>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
@@ -420,7 +422,7 @@ The parameter type is no longer :c:expr:`const PyVarObject*`.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_SET_SIZE"><code class="sig-name">void Py_SET_SIZE(PyVarObject *o, Py_ssize_t size)</code></dt>
+  <dt id="c:function:Py_SET_SIZE" data-pagefind-title="Py_SET_SIZE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void Py_SET_SIZE(PyVarObject *o, Py_ssize_t size)</code></dt>
   <dd><p>Set the <a class="reference internal" href="structures.html#c:member:PyVarObject.ob_size"><code class="xref c member docutils literal">ob_size</code></a> field of <em>o</em> to <em>size</em>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
@@ -428,7 +430,7 @@ The parameter type is no longer :c:expr:`const PyVarObject*`.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyObject_HEAD_INIT"><code class="sig-name">PyObject_HEAD_INIT(type)</code></dt>
+  <dt id="c:macro:PyObject_HEAD_INIT" data-pagefind-title="PyObject_HEAD_INIT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_HEAD_INIT(type)</code></dt>
   <dd><p>This is a macro which expands to initialization values for a new
 <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> type.  This macro expands to:</p>
 <div class="highlight hl-code"><pre>
@@ -437,7 +439,7 @@ The parameter type is no longer :c:expr:`const PyVarObject*`.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyVarObject_HEAD_INIT"><code class="sig-name">PyVarObject_HEAD_INIT(type, size)</code></dt>
+  <dt id="c:macro:PyVarObject_HEAD_INIT" data-pagefind-title="PyVarObject_HEAD_INIT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyVarObject_HEAD_INIT(type, size)</code></dt>
   <dd><p>This is a macro which expands to initialization values for a new
 <a class="reference internal" href="structures.html#c:type:PyVarObject"><code class="xref c type docutils literal">PyVarObject</code></a> type, including the <a class="reference internal" href="structures.html#c:member:PyVarObject.ob_size"><code class="xref c member docutils literal">ob_size</code></a> field.
 This macro expands to:</p>
@@ -448,7 +450,7 @@ This macro expands to:</p>
 </dl>
 <h2 id="implementing-functions-and-methods">Implementing functions and methods</h2>
 <dl class="c type">
-  <dt id="c:type:PyCFunction"><code class="sig-name">PyCFunction</code></dt>
+  <dt id="c:type:PyCFunction" data-pagefind-title="PyCFunction" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCFunction</code></dt>
   <dd><p>Type of the functions used to implement most Python callables in C.
 Functions of this type take two :c:expr:`PyObject*` parameters and return
 one such value.  If the return value is <code>NULL</code>, an exception shall have
@@ -462,7 +464,7 @@ reference.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyCFunctionWithKeywords"><code class="sig-name">PyCFunctionWithKeywords</code></dt>
+  <dt id="c:type:PyCFunctionWithKeywords" data-pagefind-title="PyCFunctionWithKeywords" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCFunctionWithKeywords</code></dt>
   <dd><p>Type of the functions used to implement Python callables in C
 with signature <a href="structures.html#meth-varargs-meth-keywords">METH_VARARGS | METH_KEYWORDS</a>.
 The function signature is:</p>
@@ -473,7 +475,7 @@ The function signature is:</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyCFunctionFast"><code class="sig-name">PyCFunctionFast</code></dt>
+  <dt id="c:type:PyCFunctionFast" data-pagefind-title="PyCFunctionFast" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCFunctionFast</code></dt>
   <dd><p>Type of the functions used to implement Python callables in C
 with signature <a class="reference internal" href="structures.html#c:macro:METH_FASTCALL"><code class="xref c macro docutils literal">METH_FASTCALL</code></a>.
 The function signature is:</p>
@@ -484,7 +486,7 @@ The function signature is:</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyCFunctionFastWithKeywords"><code class="sig-name">PyCFunctionFastWithKeywords</code></dt>
+  <dt id="c:type:PyCFunctionFastWithKeywords" data-pagefind-title="PyCFunctionFastWithKeywords" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCFunctionFastWithKeywords</code></dt>
   <dd><p>Type of the functions used to implement Python callables in C
 with signature <a href="structures.html#meth-fastcall-meth-keywords">METH_FASTCALL | METH_KEYWORDS</a>.
 The function signature is:</p>
@@ -496,7 +498,7 @@ The function signature is:</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyCMethod"><code class="sig-name">PyCMethod</code></dt>
+  <dt id="c:type:PyCMethod" data-pagefind-title="PyCMethod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCMethod</code></dt>
   <dd><p>Type of the functions used to implement Python callables in C
 with signature <a href="structures.html#meth-method-meth-fastcall-meth-keywords">METH_METHOD | METH_FASTCALL | METH_KEYWORDS</a>.
 The function signature is:</p>
@@ -512,26 +514,26 @@ The function signature is:</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyMethodDef"><code class="sig-name">PyMethodDef</code></dt>
+  <dt id="c:type:PyMethodDef" data-pagefind-title="PyMethodDef" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyMethodDef</code></dt>
   <dd><p>Structure used to describe a method of an extension type.  This structure has
 four fields:</p>
 <dl class="c member">
-  <dt id="c:member:PyMethodDef.ml_name"><code class="sig-name">const char *ml_name</code></dt>
+  <dt id="c:member:PyMethodDef.ml_name" data-pagefind-title="PyMethodDef.ml_name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char *ml_name</code></dt>
   <dd><p>Name of the method.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyMethodDef.ml_meth"><code class="sig-name">PyCFunction ml_meth</code></dt>
+  <dt id="c:member:PyMethodDef.ml_meth" data-pagefind-title="PyMethodDef.ml_meth" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCFunction ml_meth</code></dt>
   <dd><p>Pointer to the C implementation.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyMethodDef.ml_flags"><code class="sig-name">int ml_flags</code></dt>
+  <dt id="c:member:PyMethodDef.ml_flags" data-pagefind-title="PyMethodDef.ml_flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int ml_flags</code></dt>
   <dd><p>Flags bits indicating how the call should be constructed.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyMethodDef.ml_doc"><code class="sig-name">const char *ml_doc</code></dt>
+  <dt id="c:member:PyMethodDef.ml_doc" data-pagefind-title="PyMethodDef.ml_doc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char *ml_doc</code></dt>
   <dd><p>Points to the contents of the docstring.</p>
 </dd>
 </dl>
@@ -550,7 +552,7 @@ The individual flags indicate either a calling convention or a binding
 convention.</p>
 <p>There are these calling conventions:</p>
 <dl class="c macro">
-  <dt id="c:macro:METH_VARARGS"><code class="sig-name">METH_VARARGS</code></dt>
+  <dt id="c:macro:METH_VARARGS" data-pagefind-title="METH_VARARGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">METH_VARARGS</code></dt>
   <dd><p>This is the typical calling convention, where the methods have the type
 <a class="reference internal" href="structures.html#c:type:PyCFunction"><code class="xref c type docutils literal">PyCFunction</code></a>. The function expects two :c:expr:`PyObject*` values.
 The first one is the <em>self</em> object for methods; for module functions, it is
@@ -560,7 +562,7 @@ using <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple">
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:METH_KEYWORDS"><code class="sig-name">METH_KEYWORDS</code></dt>
+  <dt id="c:macro:METH_KEYWORDS" data-pagefind-title="METH_KEYWORDS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">METH_KEYWORDS</code></dt>
   <dd><p>Can only be used in certain combinations with other flags:
 <a href="structures.html#meth-varargs-meth-keywords">METH_VARARGS | METH_KEYWORDS</a>,
 <a href="structures.html#meth-fastcall-meth-keywords">METH_FASTCALL | METH_KEYWORDS</a> and
@@ -578,7 +580,7 @@ using <a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAn
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:METH_FASTCALL"><code class="sig-name">METH_FASTCALL</code></dt>
+  <dt id="c:macro:METH_FASTCALL" data-pagefind-title="METH_FASTCALL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">METH_FASTCALL</code></dt>
   <dd><p>Fast calling convention supporting only positional arguments.
 The methods have the type <a class="reference internal" href="structures.html#c:type:PyCFunctionFast"><code class="xref c type docutils literal">PyCFunctionFast</code></a>.
 The first parameter is <em>self</em>, the second parameter is a C array
@@ -611,7 +613,7 @@ arguments are stored in the <em>args</em> array, after the positional arguments.
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:METH_METHOD"><code class="sig-name">METH_METHOD</code></dt>
+  <dt id="c:macro:METH_METHOD" data-pagefind-title="METH_METHOD" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">METH_METHOD</code></dt>
   <dd><p>Can only be used in the combination with other flags:
 <a href="structures.html#meth-method-meth-fastcall-meth-keywords">METH_METHOD | METH_FASTCALL | METH_KEYWORDS</a>.</p>
 </dd>
@@ -632,7 +634,7 @@ The defining class might be a superclass of <code>Py_TYPE(self)</code>.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:METH_NOARGS"><code class="sig-name">METH_NOARGS</code></dt>
+  <dt id="c:macro:METH_NOARGS" data-pagefind-title="METH_NOARGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">METH_NOARGS</code></dt>
   <dd><p>Methods without parameters don’t need to check whether arguments are given if
 they are listed with the <a class="reference internal" href="structures.html#c:macro:METH_NOARGS"><code class="xref c macro docutils literal">METH_NOARGS</code></a> flag.  They need to be of type
 <a class="reference internal" href="structures.html#c:type:PyCFunction"><code class="xref c type docutils literal">PyCFunction</code></a>.  The first parameter is typically named <em>self</em> and will
@@ -643,7 +645,7 @@ parameter will be <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:METH_O"><code class="sig-name">METH_O</code></dt>
+  <dt id="c:macro:METH_O" data-pagefind-title="METH_O" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">METH_O</code></dt>
   <dd><p>Methods with a single object argument can be listed with the <a class="reference internal" href="structures.html#c:macro:METH_O"><code class="xref c macro docutils literal">METH_O</code></a>
 flag, instead of invoking <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> with a <code>"O"</code> argument.
 They have the type <a class="reference internal" href="structures.html#c:type:PyCFunction"><code class="xref c type docutils literal">PyCFunction</code></a>, with the <em>self</em> parameter, and a
@@ -655,7 +657,7 @@ binding when use with methods of classes.  These may not be used for functions
 defined for modules.  At most one of these flags may be set for any given
 method.</p>
 <dl class="c macro">
-  <dt id="c:macro:METH_CLASS"><code class="sig-name">METH_CLASS</code></dt>
+  <dt id="c:macro:METH_CLASS" data-pagefind-title="METH_CLASS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">METH_CLASS</code></dt>
   <dd><span id="index-0"></span>
 <p>The method will be passed the type object as the first parameter rather
 than an instance of the type.  This is used to create <em>class methods</em>,
@@ -664,7 +666,7 @@ function.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:METH_STATIC"><code class="sig-name">METH_STATIC</code></dt>
+  <dt id="c:macro:METH_STATIC" data-pagefind-title="METH_STATIC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">METH_STATIC</code></dt>
   <dd><span id="index-1"></span>
 <p>The method will be passed <code>NULL</code> as the first parameter rather than an
 instance of the type.  This is used to create <em>static methods</em>, similar to
@@ -674,7 +676,7 @@ what is created when using the <a class="reference internal" href="../library/fu
 <p>One other constant controls whether a method is loaded in place of another
 definition with the same method name.</p>
 <dl class="c macro">
-  <dt id="c:macro:METH_COEXIST"><code class="sig-name">METH_COEXIST</code></dt>
+  <dt id="c:macro:METH_COEXIST" data-pagefind-title="METH_COEXIST" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">METH_COEXIST</code></dt>
   <dd><p>The method will be loaded in place of existing definitions.  Without
 <em>METH_COEXIST</em>, the default is to skip repeated definitions.  Since slot
 wrappers are loaded before the method table, the existence of a
@@ -687,25 +689,25 @@ than wrapper object calls.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyCMethod_Type"><code class="sig-name">PyTypeObject PyCMethod_Type</code></dt>
+  <dt id="c:member:PyCMethod_Type" data-pagefind-title="PyCMethod_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyCMethod_Type</code></dt>
   <dd><p>The type object corresponding to Python C method objects. This is
 available as <a href="#" class="broken-link"><code class="xref py class docutils literal">types.BuiltinMethodType</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCMethod_Check"><code class="sig-name">int PyCMethod_Check(PyObject *op)</code></dt>
+  <dt id="c:function:PyCMethod_Check" data-pagefind-title="PyCMethod_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCMethod_Check(PyObject *op)</code></dt>
   <dd><p>Return true if <em>op</em> is an instance of the <a href="#" class="broken-link"><code class="xref c type docutils literal">PyCMethod_Type</code></a> type
 or a subtype of it. This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCMethod_CheckExact"><code class="sig-name">int PyCMethod_CheckExact(PyObject *op)</code></dt>
+  <dt id="c:function:PyCMethod_CheckExact" data-pagefind-title="PyCMethod_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCMethod_CheckExact(PyObject *op)</code></dt>
   <dd><p>This is the same as <a class="reference internal" href="structures.html#c:function:PyCMethod_Check"><code class="xref c function docutils literal">PyCMethod_Check()</code></a>, but does not account for
 subtypes.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCMethod_New"><code class="sig-name">PyObject * PyCMethod_New(PyMethodDef *ml, PyObject *self, PyObject *module, PyTypeObject *cls)</code></dt>
+  <dt id="c:function:PyCMethod_New" data-pagefind-title="PyCMethod_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject * PyCMethod_New(PyMethodDef *ml, PyObject *self, PyObject *module, PyTypeObject *cls)</code></dt>
   <dd><p>Turn <em>ml</em> into a Python <a class="reference internal" href="../glossary.html#term-callable"><span class="xref std std-term">callable</span></a> object.
 The caller must ensure that <em>ml</em> outlives the <a class="reference internal" href="../glossary.html#term-callable"><span class="xref std std-term">callable</span></a>.
 Typically, <em>ml</em> is defined as a static variable.</p>
@@ -730,35 +732,35 @@ Must be set if <a class="reference internal" href="structures.html#c:macro:METH_
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyCFunction_Type"><code class="sig-name">PyTypeObject PyCFunction_Type</code></dt>
+  <dt id="c:member:PyCFunction_Type" data-pagefind-title="PyCFunction_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyCFunction_Type</code></dt>
   <dd><p>The type object corresponding to Python C function objects. This is
 available as <a href="#" class="broken-link"><code class="xref py class docutils literal">types.BuiltinFunctionType</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCFunction_Check"><code class="sig-name">int PyCFunction_Check(PyObject *op)</code></dt>
+  <dt id="c:function:PyCFunction_Check" data-pagefind-title="PyCFunction_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCFunction_Check(PyObject *op)</code></dt>
   <dd><p>Return true if <em>op</em> is an instance of the <a href="#" class="broken-link"><code class="xref c type docutils literal">PyCFunction_Type</code></a> type
 or a subtype of it. This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCFunction_CheckExact"><code class="sig-name">int PyCFunction_CheckExact(PyObject *op)</code></dt>
+  <dt id="c:function:PyCFunction_CheckExact" data-pagefind-title="PyCFunction_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCFunction_CheckExact(PyObject *op)</code></dt>
   <dd><p>This is the same as <a class="reference internal" href="structures.html#c:function:PyCFunction_Check"><code class="xref c function docutils literal">PyCFunction_Check()</code></a>, but does not account for
 subtypes.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCFunction_NewEx"><code class="sig-name">PyObject * PyCFunction_NewEx(PyMethodDef *ml, PyObject *self, PyObject *module)</code></dt>
+  <dt id="c:function:PyCFunction_NewEx" data-pagefind-title="PyCFunction_NewEx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject * PyCFunction_NewEx(PyMethodDef *ml, PyObject *self, PyObject *module)</code></dt>
   <dd><p>Equivalent to <code>PyCMethod_New(ml, self, module, NULL)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCFunction_New"><code class="sig-name">PyObject * PyCFunction_New(PyMethodDef *ml, PyObject *self)</code></dt>
+  <dt id="c:function:PyCFunction_New" data-pagefind-title="PyCFunction_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject * PyCFunction_New(PyMethodDef *ml, PyObject *self)</code></dt>
   <dd><p>Equivalent to <code>PyCMethod_New(ml, self, NULL, NULL)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCFunction_GetFlags"><code class="sig-name">int PyCFunction_GetFlags(PyObject *func)</code></dt>
+  <dt id="c:function:PyCFunction_GetFlags" data-pagefind-title="PyCFunction_GetFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCFunction_GetFlags(PyObject *func)</code></dt>
   <dd><p>Get the function’s flags on <em>func</em> as they were passed to
 <a class="reference internal" href="structures.html#c:member:PyMethodDef.ml_flags"><code class="xref c member docutils literal">ml_flags</code></a>.</p>
 <p>If <em>func</em> is not a C function object, this fails with an exception.
@@ -768,13 +770,13 @@ exception set on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCFunction_GET_FLAGS"><code class="sig-name">int PyCFunction_GET_FLAGS(PyObject *func)</code></dt>
+  <dt id="c:function:PyCFunction_GET_FLAGS" data-pagefind-title="PyCFunction_GET_FLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCFunction_GET_FLAGS(PyObject *func)</code></dt>
   <dd><p>This is the same as <a class="reference internal" href="structures.html#c:function:PyCFunction_GetFlags"><code class="xref c function docutils literal">PyCFunction_GetFlags()</code></a>, but without error
 or type checking.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCFunction_GetFunction"><code class="sig-name">PyCFunction PyCFunction_GetFunction(PyObject *func)</code></dt>
+  <dt id="c:function:PyCFunction_GetFunction" data-pagefind-title="PyCFunction_GetFunction" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCFunction PyCFunction_GetFunction(PyObject *func)</code></dt>
   <dd><p>Get the function pointer on <em>func</em> as it was passed to
 <a class="reference internal" href="structures.html#c:member:PyMethodDef.ml_meth"><code class="xref c member docutils literal">ml_meth</code></a>.</p>
 <p>If <em>func</em> is not a C function object, this fails with an exception.
@@ -784,13 +786,13 @@ exception set on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCFunction_GET_FUNCTION"><code class="sig-name">int PyCFunction_GET_FUNCTION(PyObject *func)</code></dt>
+  <dt id="c:function:PyCFunction_GET_FUNCTION" data-pagefind-title="PyCFunction_GET_FUNCTION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCFunction_GET_FUNCTION(PyObject *func)</code></dt>
   <dd><p>This is the same as <a class="reference internal" href="structures.html#c:function:PyCFunction_GetFunction"><code class="xref c function docutils literal">PyCFunction_GetFunction()</code></a>, but without error
 or type checking.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCFunction_GetSelf"><code class="sig-name">PyObject *PyCFunction_GetSelf(PyObject *func)</code></dt>
+  <dt id="c:function:PyCFunction_GetSelf" data-pagefind-title="PyCFunction_GetSelf" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *PyCFunction_GetSelf(PyObject *func)</code></dt>
   <dd><p>Get the “self” object on <em>func</em>. This is the object that would be passed
 to the first argument of a <a class="reference internal" href="structures.html#c:type:PyCFunction"><code class="xref c type docutils literal">PyCFunction</code></a>. For C function objects
 created through a <a class="reference internal" href="structures.html#c:type:PyMethodDef"><code class="xref c type docutils literal">PyMethodDef</code></a> on a <a class="reference internal" href="module.html#c:type:PyModuleDef"><code class="xref c type docutils literal">PyModuleDef</code></a>, this
@@ -802,44 +804,44 @@ on success, and <code>NULL</code> with an exception set on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCFunction_GET_SELF"><code class="sig-name">PyObject *PyCFunction_GET_SELF(PyObject *func)</code></dt>
+  <dt id="c:function:PyCFunction_GET_SELF" data-pagefind-title="PyCFunction_GET_SELF" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *PyCFunction_GET_SELF(PyObject *func)</code></dt>
   <dd><p>This is the same as <a class="reference internal" href="structures.html#c:function:PyCFunction_GetSelf"><code class="xref c function docutils literal">PyCFunction_GetSelf()</code></a>, but without error or
 type checking.</p>
 </dd>
 </dl>
 <h2 id="accessing-attributes-of-extension-types">Accessing attributes of extension types</h2>
 <dl class="c type">
-  <dt id="c:type:PyMemberDef"><code class="sig-name">PyMemberDef</code></dt>
+  <dt id="c:type:PyMemberDef" data-pagefind-title="PyMemberDef" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyMemberDef</code></dt>
   <dd><p>Structure which describes an attribute of a type which corresponds to a C
 struct member.
 When defining a class, put a NULL-terminated array of these
 structures in the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_members"><code class="xref c member docutils literal">tp_members</code></a> slot.</p>
 <p>Its fields are, in order:</p>
 <dl class="c member">
-  <dt id="c:member:PyMemberDef.name"><code class="sig-name">const char* name</code></dt>
+  <dt id="c:member:PyMemberDef.name" data-pagefind-title="PyMemberDef.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* name</code></dt>
   <dd><p>Name of the member.
 A NULL value marks the end of a <code>PyMemberDef[]</code> array.</p>
 <p>The string should be static, no copy is made of it.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyMemberDef.type"><code class="sig-name">int type</code></dt>
+  <dt id="c:member:PyMemberDef.type" data-pagefind-title="PyMemberDef.type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int type</code></dt>
   <dd><p>The type of the member in the C struct.
 See <a href="structures.html#pymemberdef-types">Member types</a> for the possible values.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyMemberDef.offset"><code class="sig-name">Py_ssize_t offset</code></dt>
+  <dt id="c:member:PyMemberDef.offset" data-pagefind-title="PyMemberDef.offset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t offset</code></dt>
   <dd><p>The offset in bytes that the member is located on the type’s object struct.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyMemberDef.flags"><code class="sig-name">int flags</code></dt>
+  <dt id="c:member:PyMemberDef.flags" data-pagefind-title="PyMemberDef.flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int flags</code></dt>
   <dd><p>Zero or more of the <a href="structures.html#pymemberdef-flags">Member flags</a>, combined using bitwise OR.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyMemberDef.doc"><code class="sig-name">const char* doc</code></dt>
+  <dt id="c:member:PyMemberDef.doc" data-pagefind-title="PyMemberDef.doc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* doc</code></dt>
   <dd><p>The docstring, or NULL.
 The string should be static, no copy is made of it.
 Typically, it is defined using <a class="reference internal" href="intro.html#c:macro:PyDoc_STR"><code class="xref c macro docutils literal">PyDoc_STR</code></a>.</p>
@@ -884,7 +886,7 @@ Previously, it required including <code>"structmember.h"</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMember_GetOne"><code class="sig-name">PyObject* PyMember_GetOne(const char *obj_addr, struct PyMemberDef *m)</code></dt>
+  <dt id="c:function:PyMember_GetOne" data-pagefind-title="PyMember_GetOne" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyMember_GetOne(const char *obj_addr, struct PyMemberDef *m)</code></dt>
   <dd><p>Get an attribute belonging to the object at address <em>obj_addr</em>.  The
 attribute is described by <code>PyMemberDef</code> <em>m</em>.  Returns <code>NULL</code>
 on error.</p>
@@ -896,7 +898,7 @@ Previously, it required including <code>"structmember.h"</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMember_SetOne"><code class="sig-name">int PyMember_SetOne(char *obj_addr, struct PyMemberDef *m, PyObject *o)</code></dt>
+  <dt id="c:function:PyMember_SetOne" data-pagefind-title="PyMember_SetOne" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyMember_SetOne(char *obj_addr, struct PyMemberDef *m, PyObject *o)</code></dt>
   <dd><p>Set an attribute belonging to the object at address <em>obj_addr</em> to object <em>o</em>.
 The attribute to set is described by <code>PyMemberDef</code> <em>m</em>.  Returns <code>0</code>
 if successful and a negative value on failure.</p>
@@ -911,18 +913,18 @@ Previously, it required including <code>"structmember.h"</code>.</p>
 <h3 id="member-flags">Member flags</h3>
 <p>The following flags can be used with <a class="reference internal" href="structures.html#c:member:PyMemberDef.flags"><code class="xref c member docutils literal">PyMemberDef.flags</code></a>:</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_READONLY"><code class="sig-name">Py_READONLY</code></dt>
+  <dt id="c:macro:Py_READONLY" data-pagefind-title="Py_READONLY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_READONLY</code></dt>
   <dd><p>Not writable.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_AUDIT_READ"><code class="sig-name">Py_AUDIT_READ</code></dt>
+  <dt id="c:macro:Py_AUDIT_READ" data-pagefind-title="Py_AUDIT_READ" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_AUDIT_READ</code></dt>
   <dd><p>Emit an <code>object.__getattr__</code> <a href="../library/audit_events.html#audit-events">audit event</a>
 before reading.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_RELATIVE_OFFSET"><code class="sig-name">Py_RELATIVE_OFFSET</code></dt>
+  <dt id="c:macro:Py_RELATIVE_OFFSET" data-pagefind-title="Py_RELATIVE_OFFSET" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_RELATIVE_OFFSET</code></dt>
   <dd><p>Indicates that the <a class="reference internal" href="structures.html#c:member:PyMemberDef.offset"><code class="xref c member docutils literal">offset</code></a> of this <code>PyMemberDef</code>
 entry indicates an offset from the subclass-specific data, rather than
 from <code>PyObject</code>.</p>
@@ -978,7 +980,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 <tbody>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_BYTE"><code class="sig-name">Py_T_BYTE</code></dt>
+  <dt id="c:macro:Py_T_BYTE" data-pagefind-title="Py_T_BYTE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_BYTE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -989,7 +991,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_SHORT"><code class="sig-name">Py_T_SHORT</code></dt>
+  <dt id="c:macro:Py_T_SHORT" data-pagefind-title="Py_T_SHORT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_SHORT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1000,7 +1002,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_INT"><code class="sig-name">Py_T_INT</code></dt>
+  <dt id="c:macro:Py_T_INT" data-pagefind-title="Py_T_INT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_INT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1011,7 +1013,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_LONG"><code class="sig-name">Py_T_LONG</code></dt>
+  <dt id="c:macro:Py_T_LONG" data-pagefind-title="Py_T_LONG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_LONG</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1022,7 +1024,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_LONGLONG"><code class="sig-name">Py_T_LONGLONG</code></dt>
+  <dt id="c:macro:Py_T_LONGLONG" data-pagefind-title="Py_T_LONGLONG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_LONGLONG</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1033,7 +1035,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_UBYTE"><code class="sig-name">Py_T_UBYTE</code></dt>
+  <dt id="c:macro:Py_T_UBYTE" data-pagefind-title="Py_T_UBYTE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_UBYTE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1044,7 +1046,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_UINT"><code class="sig-name">Py_T_UINT</code></dt>
+  <dt id="c:macro:Py_T_UINT" data-pagefind-title="Py_T_UINT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_UINT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1055,7 +1057,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_USHORT"><code class="sig-name">Py_T_USHORT</code></dt>
+  <dt id="c:macro:Py_T_USHORT" data-pagefind-title="Py_T_USHORT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_USHORT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1066,7 +1068,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_ULONG"><code class="sig-name">Py_T_ULONG</code></dt>
+  <dt id="c:macro:Py_T_ULONG" data-pagefind-title="Py_T_ULONG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_ULONG</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1077,7 +1079,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_ULONGLONG"><code class="sig-name">Py_T_ULONGLONG</code></dt>
+  <dt id="c:macro:Py_T_ULONGLONG" data-pagefind-title="Py_T_ULONGLONG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_ULONGLONG</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1088,7 +1090,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_PYSSIZET"><code class="sig-name">Py_T_PYSSIZET</code></dt>
+  <dt id="c:macro:Py_T_PYSSIZET" data-pagefind-title="Py_T_PYSSIZET" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_PYSSIZET</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1099,7 +1101,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_FLOAT"><code class="sig-name">Py_T_FLOAT</code></dt>
+  <dt id="c:macro:Py_T_FLOAT" data-pagefind-title="Py_T_FLOAT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_FLOAT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1110,7 +1112,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_DOUBLE"><code class="sig-name">Py_T_DOUBLE</code></dt>
+  <dt id="c:macro:Py_T_DOUBLE" data-pagefind-title="Py_T_DOUBLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_DOUBLE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1121,7 +1123,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_BOOL"><code class="sig-name">Py_T_BOOL</code></dt>
+  <dt id="c:macro:Py_T_BOOL" data-pagefind-title="Py_T_BOOL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_BOOL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1133,7 +1135,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_STRING"><code class="sig-name">Py_T_STRING</code></dt>
+  <dt id="c:macro:Py_T_STRING" data-pagefind-title="Py_T_STRING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_STRING</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1144,7 +1146,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_STRING_INPLACE"><code class="sig-name">Py_T_STRING_INPLACE</code></dt>
+  <dt id="c:macro:Py_T_STRING_INPLACE" data-pagefind-title="Py_T_STRING_INPLACE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_STRING_INPLACE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1155,7 +1157,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_CHAR"><code class="sig-name">Py_T_CHAR</code></dt>
+  <dt id="c:macro:Py_T_CHAR" data-pagefind-title="Py_T_CHAR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_CHAR</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1166,7 +1168,7 @@ using e.g. :keyword:`del` or <a class="reference internal" href="../library/func
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_T_OBJECT_EX"><code class="sig-name">Py_T_OBJECT_EX</code></dt>
+  <dt id="c:macro:Py_T_OBJECT_EX" data-pagefind-title="Py_T_OBJECT_EX" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_T_OBJECT_EX</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1196,53 +1198,53 @@ Reading a <code>NULL</code> pointer raises <a class="reference internal" href=".
 The header is still available and contains the old names, along with
 the following deprecated types:</p>
 <dl class="c macro">
-  <dt id="c:macro:T_OBJECT"><code class="sig-name">T_OBJECT</code></dt>
+  <dt id="c:macro:T_OBJECT" data-pagefind-title="T_OBJECT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">T_OBJECT</code></dt>
   <dd><p>Like <code>Py_T_OBJECT_EX</code>, but <code>NULL</code> is converted to <code>None</code>.
 This results in surprising behavior in Python: deleting the attribute
 effectively sets it to <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:T_NONE"><code class="sig-name">T_NONE</code></dt>
+  <dt id="c:macro:T_NONE" data-pagefind-title="T_NONE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">T_NONE</code></dt>
   <dd><p>Always <code>None</code>. Must be used with <a class="reference internal" href="structures.html#c:macro:Py_READONLY"><code class="xref c macro docutils literal">Py_READONLY</code></a>.</p>
 </dd>
 </dl>
 </div>
 <h3 id="defining-getters-and-setters">Defining Getters and Setters</h3>
 <dl class="c type">
-  <dt id="c:type:PyGetSetDef"><code class="sig-name">PyGetSetDef</code></dt>
+  <dt id="c:type:PyGetSetDef" data-pagefind-title="PyGetSetDef" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyGetSetDef</code></dt>
   <dd><p>Structure to define property-like access for a type. See also description of
 the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getset"><code class="xref c member docutils literal">PyTypeObject.tp_getset</code></a> slot.</p>
 <dl class="c member">
-  <dt id="c:member:PyGetSetDef.name"><code class="sig-name">const char* name</code></dt>
+  <dt id="c:member:PyGetSetDef.name" data-pagefind-title="PyGetSetDef.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* name</code></dt>
   <dd><p>attribute name</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyGetSetDef.get"><code class="sig-name">getter get</code></dt>
+  <dt id="c:member:PyGetSetDef.get" data-pagefind-title="PyGetSetDef.get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getter get</code></dt>
   <dd><p>C function to get the attribute.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyGetSetDef.set"><code class="sig-name">setter set</code></dt>
+  <dt id="c:member:PyGetSetDef.set" data-pagefind-title="PyGetSetDef.set" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setter set</code></dt>
   <dd><p>Optional C function to set or delete the attribute.
 If <code>NULL</code>, the attribute is read-only.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyGetSetDef.doc"><code class="sig-name">const char* doc</code></dt>
+  <dt id="c:member:PyGetSetDef.doc" data-pagefind-title="PyGetSetDef.doc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* doc</code></dt>
   <dd><p>optional docstring</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyGetSetDef.closure"><code class="sig-name">void* closure</code></dt>
+  <dt id="c:member:PyGetSetDef.closure" data-pagefind-title="PyGetSetDef.closure" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* closure</code></dt>
   <dd><p>Optional user data pointer, providing additional data for getter and setter.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:getter"><code class="sig-name">PyObject *(*getter)(PyObject *, void *)</code></dt>
+  <dt id="c:type:getter" data-pagefind-title="getter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *(*getter)(PyObject *, void *)</code></dt>
   <dd><p>The <code>get</code> function takes one :c:expr:`PyObject*` parameter (the
 instance) and a user data pointer (the associated <code>closure</code>):</p>
 <p>It should return a new reference on success or <code>NULL</code> with a set exception
@@ -1250,7 +1252,7 @@ on failure.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:setter"><code class="sig-name">int (*setter)(PyObject *, PyObject *, void *)</code></dt>
+  <dt id="c:type:setter" data-pagefind-title="setter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*setter)(PyObject *, PyObject *, void *)</code></dt>
   <dd><p><code>set</code> functions take two :c:expr:`PyObject*` parameters (the instance and
 the value to be set) and a user data pointer (the associated <code>closure</code>):</p>
 <p>In case the attribute should be deleted the second parameter is <code>NULL</code>.

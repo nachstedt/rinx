@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>atexit — Exit handlers — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -410,7 +412,7 @@
       
       <h1 id="atexit-exit-handlers"><code class="xref py module docutils literal">atexit</code> — Exit handlers</h1>
 <dl class="py module">
-  <dt id="py:module:atexit"><code class="sig-name">atexit</code></dt>
+  <dt id="py:module:atexit" data-pagefind-title="atexit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">atexit</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -439,7 +441,7 @@ a cleanup function is undefined.</p>
 are local to the interpreter they were registered in.</p>
 </div>
 <dl class="py function">
-  <dt id="py:function:atexit.register"><code class="sig-name">register(func, *args, **kwargs)</code></dt>
+  <dt id="py:function:atexit.register" data-pagefind-title="atexit.register" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">register(func, *args, **kwargs)</code></dt>
   <dd><p>Register <em>func</em> as a function to be executed at termination.  Any optional
 arguments that are to be passed to <em>func</em> must be passed as arguments to
 <a class="reference internal" href="atexit.html#py:function:atexit.register"><code class="xref py function docutils literal">register()</code></a>.  It is possible to register the same function and arguments
@@ -471,7 +473,7 @@ in a registered function now leads to <a class="reference internal" href="except
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:atexit.unregister"><code class="sig-name">unregister(func)</code></dt>
+  <dt id="py:function:atexit.unregister" data-pagefind-title="atexit.unregister" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unregister(func)</code></dt>
   <dd><p>Remove <em>func</em> from the list of functions to be run at interpreter shutdown.
 <a class="reference internal" href="atexit.html#py:function:atexit.unregister"><code class="xref py function docutils literal">unregister()</code></a> silently does nothing if <em>func</em> was not previously
 registered.  If <em>func</em> has been registered more than once, every occurrence

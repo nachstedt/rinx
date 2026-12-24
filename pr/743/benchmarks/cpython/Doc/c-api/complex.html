@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Complex Number Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -292,13 +294,13 @@ The API provides functions for working with both.</p>
 them as results do so <em>by value</em> rather than dereferencing them through
 pointers.  This is consistent throughout the API.</p>
 <dl class="c type">
-  <dt id="c:type:Py_complex"><code class="sig-name">Py_complex</code></dt>
+  <dt id="c:type:Py_complex" data-pagefind-title="Py_complex" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_complex</code></dt>
   <dd><p>The C structure which corresponds to the value portion of a Python complex
 number object.  Most of the functions for dealing with complex number objects
 use structures of this type as input or output values, as appropriate.</p>
 <dl class="c member">
-  <dt id="c:member:Py_complex.real"><code class="sig-name">double real</code></dt>
-  <dt id="c:member:Py_complex.imag"><code class="sig-name">double imag</code></dt>
+  <dt id="c:member:Py_complex.real" data-pagefind-title="Py_complex.real" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">double real</code></dt>
+  <dt id="c:member:Py_complex.imag" data-pagefind-title="Py_complex.imag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">double imag</code></dt>
   <dd></dd>
 </dl>
 <p>The structure is defined as:</p>
@@ -310,31 +312,31 @@ use structures of this type as input or output values, as appropriate.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:_Py_c_sum"><code class="sig-name">Py_complex _Py_c_sum(Py_complex left, Py_complex right)</code></dt>
+  <dt id="c:function:_Py_c_sum" data-pagefind-title="_Py_c_sum" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_complex _Py_c_sum(Py_complex left, Py_complex right)</code></dt>
   <dd><p>Return the sum of two complex numbers, using the C <a class="reference internal" href="complex.html#c:type:Py_complex"><code class="xref c type docutils literal">Py_complex</code></a>
 representation.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:_Py_c_diff"><code class="sig-name">Py_complex _Py_c_diff(Py_complex left, Py_complex right)</code></dt>
+  <dt id="c:function:_Py_c_diff" data-pagefind-title="_Py_c_diff" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_complex _Py_c_diff(Py_complex left, Py_complex right)</code></dt>
   <dd><p>Return the difference between two complex numbers, using the C
 <a class="reference internal" href="complex.html#c:type:Py_complex"><code class="xref c type docutils literal">Py_complex</code></a> representation.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:_Py_c_neg"><code class="sig-name">Py_complex _Py_c_neg(Py_complex num)</code></dt>
+  <dt id="c:function:_Py_c_neg" data-pagefind-title="_Py_c_neg" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_complex _Py_c_neg(Py_complex num)</code></dt>
   <dd><p>Return the negation of the complex number <em>num</em>, using the C
 <a class="reference internal" href="complex.html#c:type:Py_complex"><code class="xref c type docutils literal">Py_complex</code></a> representation.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:_Py_c_prod"><code class="sig-name">Py_complex _Py_c_prod(Py_complex left, Py_complex right)</code></dt>
+  <dt id="c:function:_Py_c_prod" data-pagefind-title="_Py_c_prod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_complex _Py_c_prod(Py_complex left, Py_complex right)</code></dt>
   <dd><p>Return the product of two complex numbers, using the C <a class="reference internal" href="complex.html#c:type:Py_complex"><code class="xref c type docutils literal">Py_complex</code></a>
 representation.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:_Py_c_quot"><code class="sig-name">Py_complex _Py_c_quot(Py_complex dividend, Py_complex divisor)</code></dt>
+  <dt id="c:function:_Py_c_quot" data-pagefind-title="_Py_c_quot" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_complex _Py_c_quot(Py_complex dividend, Py_complex divisor)</code></dt>
   <dd><p>Return the quotient of two complex numbers, using the C <a class="reference internal" href="complex.html#c:type:Py_complex"><code class="xref c type docutils literal">Py_complex</code></a>
 representation.</p>
 <p>If <em>divisor</em> is null, this method returns zero and sets
@@ -342,7 +344,7 @@ representation.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:_Py_c_pow"><code class="sig-name">Py_complex _Py_c_pow(Py_complex num, Py_complex exp)</code></dt>
+  <dt id="c:function:_Py_c_pow" data-pagefind-title="_Py_c_pow" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_complex _Py_c_pow(Py_complex num, Py_complex exp)</code></dt>
   <dd><p>Return the exponentiation of <em>num</em> by <em>exp</em>, using the C <a class="reference internal" href="complex.html#c:type:Py_complex"><code class="xref c type docutils literal">Py_complex</code></a>
 representation.</p>
 <p>If <em>num</em> is null and <em>exp</em> is not a positive real number,
@@ -352,42 +354,42 @@ this method returns zero and sets <a href="#" class="broken-link"><code class="x
 </dl>
 <h2 id="complex-numbers-as-python-objects">Complex Numbers as Python Objects</h2>
 <dl class="c type">
-  <dt id="c:type:PyComplexObject"><code class="sig-name">PyComplexObject</code></dt>
+  <dt id="c:type:PyComplexObject" data-pagefind-title="PyComplexObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyComplexObject</code></dt>
   <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represents a Python complex number object.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyComplex_Type"><code class="sig-name">PyTypeObject PyComplex_Type</code></dt>
+  <dt id="c:member:PyComplex_Type" data-pagefind-title="PyComplex_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyComplex_Type</code></dt>
   <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python complex number
 type. It is the same object as <a class="reference internal" href="../library/functions.html#py:class:complex"><code class="xref py class docutils literal">complex</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyComplex_Check"><code class="sig-name">int PyComplex_Check(PyObject *p)</code></dt>
+  <dt id="c:function:PyComplex_Check" data-pagefind-title="PyComplex_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyComplex_Check(PyObject *p)</code></dt>
   <dd><p>Return true if its argument is a <a class="reference internal" href="complex.html#c:type:PyComplexObject"><code class="xref c type docutils literal">PyComplexObject</code></a> or a subtype of
 <a class="reference internal" href="complex.html#c:type:PyComplexObject"><code class="xref c type docutils literal">PyComplexObject</code></a>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyComplex_CheckExact"><code class="sig-name">int PyComplex_CheckExact(PyObject *p)</code></dt>
+  <dt id="c:function:PyComplex_CheckExact" data-pagefind-title="PyComplex_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyComplex_CheckExact(PyObject *p)</code></dt>
   <dd><p>Return true if its argument is a <a class="reference internal" href="complex.html#c:type:PyComplexObject"><code class="xref c type docutils literal">PyComplexObject</code></a>, but not a subtype of
 <a class="reference internal" href="complex.html#c:type:PyComplexObject"><code class="xref c type docutils literal">PyComplexObject</code></a>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyComplex_FromCComplex"><code class="sig-name">PyObject* PyComplex_FromCComplex(Py_complex v)</code></dt>
+  <dt id="c:function:PyComplex_FromCComplex" data-pagefind-title="PyComplex_FromCComplex" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyComplex_FromCComplex(Py_complex v)</code></dt>
   <dd><p>Create a new Python complex number object from a C <a class="reference internal" href="complex.html#c:type:Py_complex"><code class="xref c type docutils literal">Py_complex</code></a> value.
 Return <code>NULL</code> with an exception set on error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyComplex_FromDoubles"><code class="sig-name">PyObject* PyComplex_FromDoubles(double real, double imag)</code></dt>
+  <dt id="c:function:PyComplex_FromDoubles" data-pagefind-title="PyComplex_FromDoubles" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyComplex_FromDoubles(double real, double imag)</code></dt>
   <dd><p>Return a new <a class="reference internal" href="complex.html#c:type:PyComplexObject"><code class="xref c type docutils literal">PyComplexObject</code></a> object from <em>real</em> and <em>imag</em>.
 Return <code>NULL</code> with an exception set on error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyComplex_RealAsDouble"><code class="sig-name">double PyComplex_RealAsDouble(PyObject *op)</code></dt>
+  <dt id="c:function:PyComplex_RealAsDouble" data-pagefind-title="PyComplex_RealAsDouble" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">double PyComplex_RealAsDouble(PyObject *op)</code></dt>
   <dd><p>Return the real part of <em>op</em> as a C :c:expr:`double`.</p>
 <p>If <em>op</em> is not a Python complex number object but has a
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__()</code></a> method, this method will first be called to
@@ -403,7 +405,7 @@ should call <a class="reference internal" href="exceptions.html#c:function:PyErr
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyComplex_ImagAsDouble"><code class="sig-name">double PyComplex_ImagAsDouble(PyObject *op)</code></dt>
+  <dt id="c:function:PyComplex_ImagAsDouble" data-pagefind-title="PyComplex_ImagAsDouble" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">double PyComplex_ImagAsDouble(PyObject *op)</code></dt>
   <dd><p>Return the imaginary part of <em>op</em> as a C :c:expr:`double`.</p>
 <p>If <em>op</em> is not a Python complex number object but has a
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__()</code></a> method, this method will first be called to
@@ -419,7 +421,7 @@ should call <a class="reference internal" href="exceptions.html#c:function:PyErr
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyComplex_AsCComplex"><code class="sig-name">Py_complex PyComplex_AsCComplex(PyObject *op)</code></dt>
+  <dt id="c:function:PyComplex_AsCComplex" data-pagefind-title="PyComplex_AsCComplex" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_complex PyComplex_AsCComplex(PyObject *op)</code></dt>
   <dd><p>Return the <a class="reference internal" href="complex.html#c:type:Py_complex"><code class="xref c type docutils literal">Py_complex</code></a> value of the complex number <em>op</em>.</p>
 <p>If <em>op</em> is not a Python complex number object but has a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__()</code></a>
 method, this method will first be called to convert <em>op</em> to a Python complex

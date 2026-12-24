@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>random — Generate pseudo-random numbers — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -420,7 +422,7 @@
       
       <h1 id="random-generate-pseudo-random-numbers"><code class="xref py module docutils literal">random</code> — Generate pseudo-random numbers</h1>
 <dl class="py module">
-  <dt id="py:module:random"><code class="sig-name">random</code></dt>
+  <dt id="py:module:random" data-pagefind-title="random" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">random</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/random.py`</p>
@@ -475,7 +477,7 @@ Consider using separate instances of <a class="reference internal" href="random.
 </div>
 <h2 id="bookkeeping-functions">Bookkeeping functions</h2>
 <dl class="py function">
-  <dt id="py:function:random.seed"><code class="sig-name">seed(a=None, version=2)</code></dt>
+  <dt id="py:function:random.seed" data-pagefind-title="random.seed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">seed(a=None, version=2)</code></dt>
   <dd><p>Initialize the random number generator.</p>
 <p>If <em>a</em> is omitted or <code>None</code>, the current system time is used.  If
 randomness sources are provided by the operating system, they are used
@@ -500,13 +502,13 @@ narrower range of seeds.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.getstate"><code class="sig-name">getstate()</code></dt>
+  <dt id="py:function:random.getstate" data-pagefind-title="random.getstate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getstate()</code></dt>
   <dd><p>Return an object capturing the current internal state of the generator.  This
 object can be passed to <a class="reference internal" href="random.html#py:function:random.setstate"><code class="xref py function docutils literal">setstate()</code></a> to restore the state.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.setstate"><code class="sig-name">setstate(state)</code></dt>
+  <dt id="py:function:random.setstate" data-pagefind-title="random.setstate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setstate(state)</code></dt>
   <dd><p><em>state</em> should have been obtained from a previous call to <a class="reference internal" href="random.html#py:function:random.getstate"><code class="xref py function docutils literal">getstate()</code></a>, and
 <a class="reference internal" href="random.html#py:function:random.setstate"><code class="xref py function docutils literal">setstate()</code></a> restores the internal state of the generator to what it was at
 the time <a class="reference internal" href="random.html#py:function:random.getstate"><code class="xref py function docutils literal">getstate()</code></a> was called.</p>
@@ -514,7 +516,7 @@ the time <a class="reference internal" href="random.html#py:function:random.gets
 </dl>
 <h2 id="functions-for-bytes">Functions for bytes</h2>
 <dl class="py function">
-  <dt id="py:function:random.randbytes"><code class="sig-name">randbytes(n)</code></dt>
+  <dt id="py:function:random.randbytes" data-pagefind-title="random.randbytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">randbytes(n)</code></dt>
   <dd><p>Generate <em>n</em> random bytes.</p>
 <p>This method should not be used for generating security tokens.
 Use <a class="reference internal" href="secrets.html#py:function:secrets.token_bytes"><code class="xref py function docutils literal">secrets.token_bytes()</code></a> instead.</p>
@@ -525,7 +527,7 @@ Use <a class="reference internal" href="secrets.html#py:function:secrets.token_b
 </dl>
 <h2 id="functions-for-integers">Functions for integers</h2>
 <dl class="py function">
-  <dt id="py:function:random.randrange"><code class="sig-name">randrange(stop)</code></dt>
+  <dt id="py:function:random.randrange" data-pagefind-title="random.randrange" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">randrange(stop)</code></dt>
   <dt><code class="sig-name">randrange(start, stop[, step])</code></dt>
   <dd><p>Return a randomly selected element from <code>range(start, stop, step)</code>.</p>
 <p>This is roughly equivalent to <code>choice(range(start, stop, step))</code> but
@@ -549,13 +551,13 @@ now raise a <a class="reference internal" href="exceptions.html#py:exception:Typ
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.randint"><code class="sig-name">randint(a, b)</code></dt>
+  <dt id="py:function:random.randint" data-pagefind-title="random.randint" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">randint(a, b)</code></dt>
   <dd><p>Return a random integer <em>N</em> such that <code>a &lt;= N &lt;= b</code>.  Alias for
 <code>randrange(a, b+1)</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.getrandbits"><code class="sig-name">getrandbits(k)</code></dt>
+  <dt id="py:function:random.getrandbits" data-pagefind-title="random.getrandbits" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getrandbits(k)</code></dt>
   <dd><p>Returns a non-negative Python integer with <em>k</em> random bits. This method
 is supplied with the Mersenne Twister generator and some other generators
 may also provide it as an optional part of the API. When available,
@@ -569,13 +571,13 @@ ranges.</p>
 </dl>
 <h2 id="functions-for-sequences">Functions for sequences</h2>
 <dl class="py function">
-  <dt id="py:function:random.choice"><code class="sig-name">choice(seq)</code></dt>
+  <dt id="py:function:random.choice" data-pagefind-title="random.choice" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">choice(seq)</code></dt>
   <dd><p>Return a random element from the non-empty sequence <em>seq</em>. If <em>seq</em> is empty,
 raises <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.choices"><code class="sig-name">choices(population, weights=None, *, cum_weights=None, k=1)</code></dt>
+  <dt id="py:function:random.choices" data-pagefind-title="random.choices" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">choices(population, weights=None, *, cum_weights=None, k=1)</code></dt>
   <dd><p>Return a <em>k</em> sized list of elements chosen from the <em>population</em> with replacement.
 If the <em>population</em> is empty, raises <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a>.</p>
 <p>If a <em>weights</em> sequence is specified, selections are made according to the
@@ -611,7 +613,7 @@ to avoid small biases from round-off error.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.shuffle"><code class="sig-name">shuffle(x)</code></dt>
+  <dt id="py:function:random.shuffle" data-pagefind-title="random.shuffle" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shuffle(x)</code></dt>
   <dd><p>Shuffle the sequence <em>x</em> in place.</p>
 <p>To shuffle an immutable sequence and return a new shuffled list, use
 <code>sample(x, k=len(x))</code> instead.</p>
@@ -627,7 +629,7 @@ can fit within the period of the Mersenne Twister random number generator.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.sample"><code class="sig-name">sample(population, k, *, counts=None)</code></dt>
+  <dt id="py:function:random.sample" data-pagefind-title="random.sample" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sample(population, k, *, counts=None)</code></dt>
   <dd><p>Return a <em>k</em> length list of unique elements chosen from the population
 sequence.  Used for random sampling without replacement.</p>
 <p>Returns a new list containing elements from the population while leaving the
@@ -660,7 +662,7 @@ to lists is no longer supported.</p>
 <h2 id="discrete-distributions">Discrete distributions</h2>
 <p>The following function generates a discrete distribution.</p>
 <dl class="py function">
-  <dt id="py:function:random.binomialvariate"><code class="sig-name">binomialvariate(n=1, p=0.5)</code></dt>
+  <dt id="py:function:random.binomialvariate" data-pagefind-title="random.binomialvariate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binomialvariate(n=1, p=0.5)</code></dt>
   <dd><p><a href="https://mathworld.wolfram.com/BinomialDistribution.html">Binomial distribution</a>.
 Return the number of successes for <em>n</em> independent trials with the
 probability of success in each trial being <em>p</em>:</p>
@@ -681,12 +683,12 @@ parameters are named after the corresponding variables in the distribution’s
 equation, as used in common mathematical practice; most of these equations can
 be found in any statistics text.</p>
 <dl class="py function">
-  <dt id="py:function:random.random"><code class="sig-name">random()</code></dt>
+  <dt id="py:function:random.random" data-pagefind-title="random.random" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">random()</code></dt>
   <dd><p>Return the next random floating-point number in the range <code>0.0 &lt;= X &lt; 1.0</code></p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.uniform"><code class="sig-name">uniform(a, b)</code></dt>
+  <dt id="py:function:random.uniform" data-pagefind-title="random.uniform" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">uniform(a, b)</code></dt>
   <dd><p>Return a random floating-point number <em>N</em> such that <code>a &lt;= N &lt;= b</code> for
 <code>a &lt;= b</code> and <code>b &lt;= N &lt;= a</code> for <code>b &lt; a</code>.</p>
 <p>The end-point value <code>b</code> may or may not be included in the range
@@ -695,7 +697,7 @@ depending on floating-point rounding in the expression
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.triangular"><code class="sig-name">triangular(low, high, mode)</code></dt>
+  <dt id="py:function:random.triangular" data-pagefind-title="random.triangular" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">triangular(low, high, mode)</code></dt>
   <dd><p>Return a random floating-point number <em>N</em> such that <code>low &lt;= N &lt;= high</code> and
 with the specified <em>mode</em> between those bounds.  The <em>low</em> and <em>high</em> bounds
 default to zero and one.  The <em>mode</em> argument defaults to the midpoint
@@ -703,13 +705,13 @@ between the bounds, giving a symmetric distribution.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.betavariate"><code class="sig-name">betavariate(alpha, beta)</code></dt>
+  <dt id="py:function:random.betavariate" data-pagefind-title="random.betavariate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">betavariate(alpha, beta)</code></dt>
   <dd><p>Beta distribution.  Conditions on the parameters are <code>alpha &gt; 0</code> and
 <code>beta &gt; 0</code>. Returned values range between 0 and 1.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.expovariate"><code class="sig-name">expovariate(lambd = 1.0)</code></dt>
+  <dt id="py:function:random.expovariate" data-pagefind-title="random.expovariate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">expovariate(lambd = 1.0)</code></dt>
   <dd><p>Exponential distribution.  <em>lambd</em> is 1.0 divided by the desired
 mean.  It should be nonzero.  (The parameter would be called
 “lambda”, but that is a reserved word in Python.)  Returned values
@@ -722,7 +724,7 @@ negative infinity to 0 if <em>lambd</em> is negative.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.gammavariate"><code class="sig-name">gammavariate(alpha, beta)</code></dt>
+  <dt id="py:function:random.gammavariate" data-pagefind-title="random.gammavariate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gammavariate(alpha, beta)</code></dt>
   <dd><p>Gamma distribution.  (<em>Not</em> the gamma function!)  The shape and
 scale parameters, <em>alpha</em> and <em>beta</em>, must have positive values.
 (Calling conventions vary and some sources define ‘beta’
@@ -735,7 +737,7 @@ as the inverse of the scale).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.gauss"><code class="sig-name">gauss(mu=0.0, sigma=1.0)</code></dt>
+  <dt id="py:function:random.gauss" data-pagefind-title="random.gauss" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gauss(mu=0.0, sigma=1.0)</code></dt>
   <dd><p>Normal distribution, also called the Gaussian distribution.
 <em>mu</em> is the mean,
 and <em>sigma</em> is the standard deviation.  This is slightly faster than
@@ -753,7 +755,7 @@ slower, but thread-safe <a class="reference internal" href="random.html#py:funct
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.lognormvariate"><code class="sig-name">lognormvariate(mu, sigma)</code></dt>
+  <dt id="py:function:random.lognormvariate" data-pagefind-title="random.lognormvariate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lognormvariate(mu, sigma)</code></dt>
   <dd><p>Log normal distribution.  If you take the natural logarithm of this
 distribution, you’ll get a normal distribution with mean <em>mu</em> and standard
 deviation <em>sigma</em>.  <em>mu</em> can have any value, and <em>sigma</em> must be greater than
@@ -761,7 +763,7 @@ zero.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.normalvariate"><code class="sig-name">normalvariate(mu=0.0, sigma=1.0)</code></dt>
+  <dt id="py:function:random.normalvariate" data-pagefind-title="random.normalvariate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">normalvariate(mu=0.0, sigma=1.0)</code></dt>
   <dd><p>Normal distribution.  <em>mu</em> is the mean, and <em>sigma</em> is the standard deviation.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
@@ -770,7 +772,7 @@ zero.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.vonmisesvariate"><code class="sig-name">vonmisesvariate(mu, kappa)</code></dt>
+  <dt id="py:function:random.vonmisesvariate" data-pagefind-title="random.vonmisesvariate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">vonmisesvariate(mu, kappa)</code></dt>
   <dd><p><em>mu</em> is the mean angle, expressed in radians between 0 and 2*<em>pi</em>, and <em>kappa</em>
 is the concentration parameter, which must be greater than or equal to zero.  If
 <em>kappa</em> is equal to zero, this distribution reduces to a uniform random angle
@@ -778,19 +780,19 @@ over the range 0 to 2*<em>pi</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.paretovariate"><code class="sig-name">paretovariate(alpha)</code></dt>
+  <dt id="py:function:random.paretovariate" data-pagefind-title="random.paretovariate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">paretovariate(alpha)</code></dt>
   <dd><p>Pareto distribution.  <em>alpha</em> is the shape parameter.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:random.weibullvariate"><code class="sig-name">weibullvariate(alpha, beta)</code></dt>
+  <dt id="py:function:random.weibullvariate" data-pagefind-title="random.weibullvariate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">weibullvariate(alpha, beta)</code></dt>
   <dd><p>Weibull distribution.  <em>alpha</em> is the scale parameter and <em>beta</em> is the shape
 parameter.</p>
 </dd>
 </dl>
 <h2 id="alternative-generator">Alternative Generator</h2>
 <dl class="py class">
-  <dt id="py:class:random.Random"><em class="property">class</em> <code class="sig-name">Random([seed])</code></dt>
+  <dt id="py:class:random.Random" data-pagefind-title="random.Random" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Random([seed])</code></dt>
   <dd><p>Class that implements the default pseudo-random number generator used by the
 <a class="reference internal" href="random.html#py:module:random" title="random: Generate pseudo-random numbers with various common distributions."><code class="xref py module docutils literal">random</code></a> module.</p>
 <div class="versionchanged">
@@ -802,38 +804,38 @@ parameter.</p>
 <p>Subclasses of <code class="xref py class docutils literal">Random</code> should override the following methods if they
 wish to make use of a different basic generator:</p>
 <dl class="py method">
-  <dt id="py:method:random.Random.seed"><code class="sig-name">Random.seed(a=None, version=2)</code></dt>
+  <dt id="py:method:random.Random.seed" data-pagefind-title="random.Random.seed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Random.seed(a=None, version=2)</code></dt>
   <dd><p>Override this method in subclasses to customise the <a href="#" class="broken-link"><code class="xref py method docutils literal">seed()</code></a>
 behaviour of <code class="xref py class docutils literal">Random</code> instances.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:random.Random.getstate"><code class="sig-name">Random.getstate()</code></dt>
+  <dt id="py:method:random.Random.getstate" data-pagefind-title="random.Random.getstate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Random.getstate()</code></dt>
   <dd><p>Override this method in subclasses to customise the <a href="#" class="broken-link"><code class="xref py method docutils literal">getstate()</code></a>
 behaviour of <code class="xref py class docutils literal">Random</code> instances.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:random.Random.setstate"><code class="sig-name">Random.setstate(state)</code></dt>
+  <dt id="py:method:random.Random.setstate" data-pagefind-title="random.Random.setstate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Random.setstate(state)</code></dt>
   <dd><p>Override this method in subclasses to customise the <a href="#" class="broken-link"><code class="xref py method docutils literal">setstate()</code></a>
 behaviour of <code class="xref py class docutils literal">Random</code> instances.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:random.Random.random"><code class="sig-name">Random.random()</code></dt>
+  <dt id="py:method:random.Random.random" data-pagefind-title="random.Random.random" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Random.random()</code></dt>
   <dd><p>Override this method in subclasses to customise the <a href="#" class="broken-link"><code class="xref py method docutils literal">random()</code></a>
 behaviour of <code class="xref py class docutils literal">Random</code> instances.</p>
 </dd>
 </dl>
 <p>Optionally, a custom generator subclass can also supply the following method:</p>
 <dl class="py method">
-  <dt id="py:method:random.Random.getrandbits"><code class="sig-name">Random.getrandbits(k)</code></dt>
+  <dt id="py:method:random.Random.getrandbits" data-pagefind-title="random.Random.getrandbits" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Random.getrandbits(k)</code></dt>
   <dd><p>Override this method in subclasses to customise the
 <a href="#" class="broken-link"><code class="xref py method docutils literal">getrandbits()</code></a> behaviour of <code class="xref py class docutils literal">Random</code> instances.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:random.Random.randbytes"><code class="sig-name">Random.randbytes(n)</code></dt>
+  <dt id="py:method:random.Random.randbytes" data-pagefind-title="random.Random.randbytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Random.randbytes(n)</code></dt>
   <dd><p>Override this method in subclasses to customise the
 <a href="#" class="broken-link"><code class="xref py method docutils literal">randbytes()</code></a> behaviour of <code class="xref py class docutils literal">Random</code> instances.</p>
 </dd>
@@ -841,7 +843,7 @@ behaviour of <code class="xref py class docutils literal">Random</code> instance
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:random.SystemRandom"><em class="property">class</em> <code class="sig-name">SystemRandom([seed])</code></dt>
+  <dt id="py:class:random.SystemRandom" data-pagefind-title="random.SystemRandom" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SystemRandom([seed])</code></dt>
   <dd><p>Class that uses the <a class="reference internal" href="os.html#py:function:os.urandom"><code class="xref py function docutils literal">os.urandom()</code></a> function for generating random numbers
 from sources provided by the operating system. Not available on all systems.
 Does not rely on software state, and sequences are not reproducible. Accordingly,
@@ -1079,25 +1081,25 @@ fine-grained floats than normally generated by <a class="reference internal" hre
 </div>
 <p>The following options are accepted:</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:random.-h"><a id="std:cmdoption:random.--help"></a><code class="sig-name">-h, --help</code></dt>
+  <dt id="std:cmdoption:random.-h" data-pagefind-title="random.-h" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:random.--help"></a><code class="sig-name">-h, --help</code></dt>
   <dd><p>Show the help message and exit.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:random.-c"><code class="sig-name">-c CHOICE [CHOICE ...]</code></dt>
-  <dt id="std:cmdoption:random.--choice"><code class="sig-name">--choice CHOICE [CHOICE ...]</code></dt>
+  <dt id="std:cmdoption:random.-c" data-pagefind-title="random.-c" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-c CHOICE [CHOICE ...]</code></dt>
+  <dt id="std:cmdoption:random.--choice" data-pagefind-title="random.--choice" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--choice CHOICE [CHOICE ...]</code></dt>
   <dd><p>Print a random choice, using <a href="#" class="broken-link"><code class="xref py method docutils literal">choice()</code></a>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:random.-i"><code class="sig-name">-i &lt;N&gt;</code></dt>
-  <dt id="std:cmdoption:random.--integer"><code class="sig-name">--integer &lt;N&gt;</code></dt>
+  <dt id="std:cmdoption:random.-i" data-pagefind-title="random.-i" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-i &lt;N&gt;</code></dt>
+  <dt id="std:cmdoption:random.--integer" data-pagefind-title="random.--integer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--integer &lt;N&gt;</code></dt>
   <dd><p>Print a random integer between 1 and N inclusive, using <a href="#" class="broken-link"><code class="xref py method docutils literal">randint()</code></a>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:random.-f"><code class="sig-name">-f &lt;N&gt;</code></dt>
-  <dt id="std:cmdoption:random.--float"><code class="sig-name">--float &lt;N&gt;</code></dt>
+  <dt id="std:cmdoption:random.-f" data-pagefind-title="random.-f" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-f &lt;N&gt;</code></dt>
+  <dt id="std:cmdoption:random.--float" data-pagefind-title="random.--float" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--float &lt;N&gt;</code></dt>
   <dd><p>Print a random floating-point number between 0 and N inclusive,
 using <a href="#" class="broken-link"><code class="xref py method docutils literal">uniform()</code></a>.</p>
 </dd>

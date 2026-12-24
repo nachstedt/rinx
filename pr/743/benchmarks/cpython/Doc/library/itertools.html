@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>itertools — Functions creating iterators for efficient looping — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -350,7 +352,7 @@
       
       <h1 id="itertools-functions-creating-iterators-for-efficient-looping"><code class="xref py module docutils literal">itertools</code> — Functions creating iterators for efficient looping</h1>
 <dl class="py module">
-  <dt id="py:module:itertools"><code class="sig-name">itertools</code></dt>
+  <dt id="py:module:itertools" data-pagefind-title="itertools" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">itertools</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -665,7 +667,7 @@ by combining <a class="reference internal" href="functions.html#py:function:map"
 streams of infinite length, so they should only be accessed by functions or
 loops that truncate the stream.</p>
 <dl class="py function">
-  <dt id="py:function:itertools.accumulate"><code class="sig-name">accumulate(iterable[, function, *, initial=None])</code></dt>
+  <dt id="py:function:itertools.accumulate" data-pagefind-title="itertools.accumulate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">accumulate(iterable[, function, *, initial=None])</code></dt>
   <dd><p>Make an iterator that returns accumulated sums or accumulated
 results from other binary functions.</p>
 <p>The <em>function</em> defaults to addition.  The <em>function</em> should accept
@@ -725,7 +727,7 @@ final accumulated value.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.batched"><code class="sig-name">batched(iterable, n, *, strict=False)</code></dt>
+  <dt id="py:function:itertools.batched" data-pagefind-title="itertools.batched" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">batched(iterable, n, *, strict=False)</code></dt>
   <dd><p>Batch data from the <em>iterable</em> into tuples of length <em>n</em>. The last
 batch may be shorter than <em>n</em>.</p>
 <p>If <em>strict</em> is true, will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if the final
@@ -760,7 +762,7 @@ iterable is exhausted:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.chain"><code class="sig-name">chain(*iterables)</code></dt>
+  <dt id="py:function:itertools.chain" data-pagefind-title="itertools.chain" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">chain(*iterables)</code></dt>
   <dd><p>Make an iterator that returns elements from the first iterable until
 it is exhausted, then proceeds to the next iterable, until all of the
 iterables are exhausted.  This combines multiple data sources into a
@@ -773,7 +775,7 @@ single iterator.  Roughly equivalent to:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:itertools.chain.from_iterable"><em class="property">classmethod</em> <code class="sig-name">chain.from_iterable(iterable)</code></dt>
+  <dt id="py:method:itertools.chain.from_iterable" data-pagefind-title="itertools.chain.from_iterable" data-pagefind-index-attrs="data-pagefind-title"><em class="property">classmethod</em> <code class="sig-name">chain.from_iterable(iterable)</code></dt>
   <dd><p>Alternate constructor for <a class="reference internal" href="itertools.html#py:function:itertools.chain"><code class="xref py function docutils literal">chain()</code></a>.  Gets chained inputs from a
 single iterable argument that is evaluated lazily.  Roughly equivalent to:</p>
 <div class="highlight hl-code"><pre>
@@ -784,7 +786,7 @@ single iterable argument that is evaluated lazily.  Roughly equivalent to:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.combinations"><code class="sig-name">combinations(iterable, r)</code></dt>
+  <dt id="py:function:itertools.combinations" data-pagefind-title="itertools.combinations" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">combinations(iterable, r)</code></dt>
   <dd><p>Return <em>r</em> length subsequences of elements from the input <em>iterable</em>.</p>
 <p>The output is a subsequence of <a class="reference internal" href="itertools.html#py:function:itertools.product"><code class="xref py function docutils literal">product()</code></a> keeping only entries that
 are subsequences of the <em>iterable</em>.  The length of the output is given
@@ -822,7 +824,7 @@ values within each combination.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.combinations_with_replacement"><code class="sig-name">combinations_with_replacement(iterable, r)</code></dt>
+  <dt id="py:function:itertools.combinations_with_replacement" data-pagefind-title="itertools.combinations_with_replacement" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">combinations_with_replacement(iterable, r)</code></dt>
   <dd><p>Return <em>r</em> length subsequences of elements from the input <em>iterable</em>
 allowing individual elements to be repeated more than once.</p>
 <p>The output is a subsequence of <a class="reference internal" href="itertools.html#py:function:itertools.product"><code class="xref py function docutils literal">product()</code></a> that keeps only entries
@@ -861,7 +863,7 @@ will also be unique.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.compress"><code class="sig-name">compress(data, selectors)</code></dt>
+  <dt id="py:function:itertools.compress" data-pagefind-title="itertools.compress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compress(data, selectors)</code></dt>
   <dd><p>Make an iterator that returns elements from <em>data</em> where the
 corresponding element in <em>selectors</em> is true.  Stops when either the
 <em>data</em> or <em>selectors</em> iterables have been exhausted.  Roughly
@@ -876,7 +878,7 @@ equivalent to:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.count"><code class="sig-name">count(start=0, step=1)</code></dt>
+  <dt id="py:function:itertools.count" data-pagefind-title="itertools.count" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">count(start=0, step=1)</code></dt>
   <dd><p>Make an iterator that returns evenly spaced values beginning with
 <em>start</em>. Can be used with <a class="reference internal" href="functions.html#py:function:map"><code class="xref py function docutils literal">map()</code></a> to generate consecutive data
 points or with <a class="reference internal" href="functions.html#py:function:zip"><code class="xref py function docutils literal">zip()</code></a> to add sequence numbers.  Roughly
@@ -899,7 +901,7 @@ for i in count())</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.cycle"><code class="sig-name">cycle(iterable)</code></dt>
+  <dt id="py:function:itertools.cycle" data-pagefind-title="itertools.cycle" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cycle(iterable)</code></dt>
   <dd><p>Make an iterator returning elements from the <em>iterable</em> and saving a
 copy of each.  When the iterable is exhausted, return elements from
 the saved copy.  Repeats indefinitely.  Roughly equivalent to:</p>
@@ -920,7 +922,7 @@ the length of the iterable).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.dropwhile"><code class="sig-name">dropwhile(predicate, iterable)</code></dt>
+  <dt id="py:function:itertools.dropwhile" data-pagefind-title="itertools.dropwhile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dropwhile(predicate, iterable)</code></dt>
   <dd><p>Make an iterator that drops elements from the <em>iterable</em> while the
 <em>predicate</em> is true and afterwards returns every element.  Roughly
 equivalent to:</p>
@@ -941,7 +943,7 @@ becomes false, so this itertool may have a lengthy start-up time.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.filterfalse"><code class="sig-name">filterfalse(predicate, iterable)</code></dt>
+  <dt id="py:function:itertools.filterfalse" data-pagefind-title="itertools.filterfalse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">filterfalse(predicate, iterable)</code></dt>
   <dd><p>Make an iterator that filters elements from the <em>iterable</em> returning
 only those for which the <em>predicate</em> returns a false value.  If
 <em>predicate</em> is <code>None</code>, returns the items that are false.  Roughly
@@ -959,7 +961,7 @@ equivalent to:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.groupby"><code class="sig-name">groupby(iterable, key=None)</code></dt>
+  <dt id="py:function:itertools.groupby" data-pagefind-title="itertools.groupby" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">groupby(iterable, key=None)</code></dt>
   <dd><p>Make an iterator that returns consecutive keys and groups from the <em>iterable</em>.
 The <em>key</em> is a function computing a key value for each element.  If not
 specified or is <code>None</code>, <em>key</em> defaults to an identity function and returns
@@ -1017,7 +1019,7 @@ is needed later, it should be stored as a list:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.islice"><code class="sig-name">islice(iterable, stop)</code></dt>
+  <dt id="py:function:itertools.islice" data-pagefind-title="itertools.islice" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">islice(iterable, stop)</code></dt>
   <dt><code class="sig-name">islice(iterable, start, stop[, step])</code></dt>
   <dd><p>Make an iterator that returns selected elements from the iterable.
 Works like sequence slicing but does not support negative values for
@@ -1056,7 +1058,7 @@ of the <em>step</em> value.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.pairwise"><code class="sig-name">pairwise(iterable)</code></dt>
+  <dt id="py:function:itertools.pairwise" data-pagefind-title="itertools.pairwise" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pairwise(iterable)</code></dt>
   <dd><p>Return successive overlapping pairs taken from the input <em>iterable</em>.</p>
 <p>The number of 2-tuples in the output iterator will be one fewer than the
 number of inputs.  It will be empty if the input iterable has fewer than
@@ -1078,7 +1080,7 @@ two values.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.permutations"><code class="sig-name">permutations(iterable, r=None)</code></dt>
+  <dt id="py:function:itertools.permutations" data-pagefind-title="itertools.permutations" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">permutations(iterable, r=None)</code></dt>
   <dd><p>Return successive <em>r</em> length <a href="https://www.britannica.com/science/permutation">permutations of elements</a> from the <em>iterable</em>.</p>
 <p>If <em>r</em> is not specified or is <code>None</code>, then <em>r</em> defaults to the length
 of the <em>iterable</em> and all possible full-length permutations
@@ -1125,7 +1127,7 @@ values within a permutation.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.product"><code class="sig-name">product(*iterables, repeat=1)</code></dt>
+  <dt id="py:function:itertools.product" data-pagefind-title="itertools.product" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">product(*iterables, repeat=1)</code></dt>
   <dd><p><a href="https://en.wikipedia.org/wiki/Cartesian_product">Cartesian product</a>
 of the input iterables.</p>
 <p>Roughly equivalent to nested for-loops in a generator expression. For example,
@@ -1160,7 +1162,7 @@ it is only useful with finite inputs.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.repeat"><code class="sig-name">repeat(object[, times])</code></dt>
+  <dt id="py:function:itertools.repeat" data-pagefind-title="itertools.repeat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">repeat(object[, times])</code></dt>
   <dd><p>Make an iterator that returns <em>object</em> over and over again. Runs indefinitely
 unless the <em>times</em> argument is specified.</p>
 <p>Roughly equivalent to:</p>
@@ -1181,7 +1183,7 @@ or <em>zip</em>:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.starmap"><code class="sig-name">starmap(function, iterable)</code></dt>
+  <dt id="py:function:itertools.starmap" data-pagefind-title="itertools.starmap" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">starmap(function, iterable)</code></dt>
   <dd><p>Make an iterator that computes the <em>function</em> using arguments obtained
 from the <em>iterable</em>.  Used instead of <a class="reference internal" href="functions.html#py:function:map"><code class="xref py function docutils literal">map()</code></a> when argument
 parameters have already been “pre-zipped” into tuples.</p>
@@ -1196,7 +1198,7 @@ equivalent to:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.takewhile"><code class="sig-name">takewhile(predicate, iterable)</code></dt>
+  <dt id="py:function:itertools.takewhile" data-pagefind-title="itertools.takewhile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">takewhile(predicate, iterable)</code></dt>
   <dd><p>Make an iterator that returns elements from the <em>iterable</em> as long as
 the <em>predicate</em> is true.  Roughly equivalent to:</p>
 <div class="highlight hl-code"><pre>
@@ -1215,7 +1217,7 @@ instead.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.tee"><code class="sig-name">tee(iterable, n=2)</code></dt>
+  <dt id="py:function:itertools.tee" data-pagefind-title="itertools.tee" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tee(iterable, n=2)</code></dt>
   <dd><p>Return <em>n</em> independent iterators from a single iterable.</p>
 <p>Roughly equivalent to:</p>
 <div class="highlight hl-code"><pre>
@@ -1281,7 +1283,7 @@ most or all of the data before another iterator starts, it is faster to use
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:itertools.zip_longest"><code class="sig-name">zip_longest(*iterables, fillvalue=None)</code></dt>
+  <dt id="py:function:itertools.zip_longest" data-pagefind-title="itertools.zip_longest" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">zip_longest(*iterables, fillvalue=None)</code></dt>
   <dd><p>Make an iterator that aggregates elements from each of the
 <em>iterables</em>.</p>
 <p>If the iterables are of uneven length, missing values are filled-in

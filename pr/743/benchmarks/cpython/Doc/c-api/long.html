@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Integer Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -287,30 +289,30 @@
 <p>On error, most <code>PyLong_As*</code> APIs return <code>(return type)-1</code> which cannot be
 distinguished from a number.  Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred()</code></a> to disambiguate.</p>
 <dl class="c type">
-  <dt id="c:type:PyLongObject"><code class="sig-name">PyLongObject</code></dt>
+  <dt id="c:type:PyLongObject" data-pagefind-title="PyLongObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyLongObject</code></dt>
   <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represents a Python integer object.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyLong_Type"><code class="sig-name">PyTypeObject PyLong_Type</code></dt>
+  <dt id="c:member:PyLong_Type" data-pagefind-title="PyLong_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyLong_Type</code></dt>
   <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python integer type.
 This is the same object as <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_Check"><code class="sig-name">int PyLong_Check(PyObject *p)</code></dt>
+  <dt id="c:function:PyLong_Check" data-pagefind-title="PyLong_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyLong_Check(PyObject *p)</code></dt>
   <dd><p>Return true if its argument is a <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> or a subtype of
 <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_CheckExact"><code class="sig-name">int PyLong_CheckExact(PyObject *p)</code></dt>
+  <dt id="c:function:PyLong_CheckExact" data-pagefind-title="PyLong_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyLong_CheckExact(PyObject *p)</code></dt>
   <dd><p>Return true if its argument is a <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, but not a subtype of
 <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_FromLong"><code class="sig-name">PyObject* PyLong_FromLong(long v)</code></dt>
+  <dt id="c:function:PyLong_FromLong" data-pagefind-title="PyLong_FromLong" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromLong(long v)</code></dt>
   <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from <em>v</em>, or <code>NULL</code> on failure.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'impl-detail'</p>
@@ -323,32 +325,32 @@ This is the same object as <a class="reference internal" href="../library/functi
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_FromUnsignedLong"><code class="sig-name">PyObject* PyLong_FromUnsignedLong(unsigned long v)</code></dt>
+  <dt id="c:function:PyLong_FromUnsignedLong" data-pagefind-title="PyLong_FromUnsignedLong" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromUnsignedLong(unsigned long v)</code></dt>
   <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a C :c:expr:`unsigned long`, or
 <code>NULL</code> on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_FromSsize_t"><code class="sig-name">PyObject* PyLong_FromSsize_t(Py_ssize_t v)</code></dt>
+  <dt id="c:function:PyLong_FromSsize_t" data-pagefind-title="PyLong_FromSsize_t" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromSsize_t(Py_ssize_t v)</code></dt>
   <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a C <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>, or
 <code>NULL</code> on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_FromSize_t"><code class="sig-name">PyObject* PyLong_FromSize_t(size_t v)</code></dt>
+  <dt id="c:function:PyLong_FromSize_t" data-pagefind-title="PyLong_FromSize_t" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromSize_t(size_t v)</code></dt>
   <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a C <a href="#" class="broken-link"><code class="xref c type docutils literal">size_t</code></a>, or
 <code>NULL</code> on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_FromLongLong"><code class="sig-name">PyObject* PyLong_FromLongLong(long long v)</code></dt>
+  <dt id="c:function:PyLong_FromLongLong" data-pagefind-title="PyLong_FromLongLong" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromLongLong(long long v)</code></dt>
   <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a C :c:expr:`long long`, or <code>NULL</code>
 on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_FromInt32"><code class="sig-name">PyObject* PyLong_FromInt32(int32_t value)</code></dt>
-  <dt id="c:function:PyLong_FromInt64"><code class="sig-name">PyObject* PyLong_FromInt64(int64_t value)</code></dt>
+  <dt id="c:function:PyLong_FromInt32" data-pagefind-title="PyLong_FromInt32" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromInt32(int32_t value)</code></dt>
+  <dt id="c:function:PyLong_FromInt64" data-pagefind-title="PyLong_FromInt64" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromInt64(int64_t value)</code></dt>
   <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a signed C
 :c:expr:`int32_t` or :c:expr:`int64_t`, or <code>NULL</code>
 with an exception set on failure.</p>
@@ -358,14 +360,14 @@ with an exception set on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_FromUnsignedLongLong"><code class="sig-name">PyObject* PyLong_FromUnsignedLongLong(unsigned long long v)</code></dt>
+  <dt id="c:function:PyLong_FromUnsignedLongLong" data-pagefind-title="PyLong_FromUnsignedLongLong" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromUnsignedLongLong(unsigned long long v)</code></dt>
   <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a C :c:expr:`unsigned long long`,
 or <code>NULL</code> on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_FromUInt32"><code class="sig-name">PyObject* PyLong_FromUInt32(uint32_t value)</code></dt>
-  <dt id="c:function:PyLong_FromUInt64"><code class="sig-name">PyObject* PyLong_FromUInt64(uint64_t value)</code></dt>
+  <dt id="c:function:PyLong_FromUInt32" data-pagefind-title="PyLong_FromUInt32" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromUInt32(uint32_t value)</code></dt>
+  <dt id="c:function:PyLong_FromUInt64" data-pagefind-title="PyLong_FromUInt64" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromUInt64(uint64_t value)</code></dt>
   <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from an unsigned C
 :c:expr:`uint32_t` or :c:expr:`uint64_t`, or <code>NULL</code>
 with an exception set on failure.</p>
@@ -375,13 +377,13 @@ with an exception set on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_FromDouble"><code class="sig-name">PyObject* PyLong_FromDouble(double v)</code></dt>
+  <dt id="c:function:PyLong_FromDouble" data-pagefind-title="PyLong_FromDouble" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromDouble(double v)</code></dt>
   <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from the integer part of <em>v</em>, or
 <code>NULL</code> on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_FromString"><code class="sig-name">PyObject* PyLong_FromString(const char *str, char **pend, int base)</code></dt>
+  <dt id="c:function:PyLong_FromString" data-pagefind-title="PyLong_FromString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromString(const char *str, char **pend, int base)</code></dt>
   <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> based on the string value in <em>str</em>, which
 is interpreted according to the radix in <em>base</em>, or <code>NULL</code> on failure.  If
 <em>pend</em> is non-<code>NULL</code>, <em>*pend</em> will point to the end of <em>str</em> on success or
@@ -401,7 +403,7 @@ a <a class="reference internal" href="long.html#c:type:PyLongObject"><code class
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_FromUnicodeObject"><code class="sig-name">PyObject* PyLong_FromUnicodeObject(PyObject *u, int base)</code></dt>
+  <dt id="c:function:PyLong_FromUnicodeObject" data-pagefind-title="PyLong_FromUnicodeObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromUnicodeObject(PyObject *u, int base)</code></dt>
   <dd><p>Convert a sequence of Unicode digits in the string <em>u</em> to a Python integer
 value.</p>
 <div class="versionadded">
@@ -410,13 +412,13 @@ value.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_FromVoidPtr"><code class="sig-name">PyObject* PyLong_FromVoidPtr(void *p)</code></dt>
+  <dt id="c:function:PyLong_FromVoidPtr" data-pagefind-title="PyLong_FromVoidPtr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromVoidPtr(void *p)</code></dt>
   <dd><p>Create a Python integer from the pointer <em>p</em>. The pointer value can be
 retrieved from the resulting value using <a class="reference internal" href="long.html#c:function:PyLong_AsVoidPtr"><code class="xref c function docutils literal">PyLong_AsVoidPtr()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_FromNativeBytes"><code class="sig-name">PyObject* PyLong_FromNativeBytes(const void* buffer, size_t n_bytes, int flags)</code></dt>
+  <dt id="c:function:PyLong_FromNativeBytes" data-pagefind-title="PyLong_FromNativeBytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromNativeBytes(const void* buffer, size_t n_bytes, int flags)</code></dt>
   <dd><p>Create a Python integer from the value contained in the first <em>n_bytes</em> of
 <em>buffer</em>, interpreted as a two’s-complement signed number.</p>
 <p><em>flags</em> are as for <a class="reference internal" href="long.html#c:function:PyLong_AsNativeBytes"><code class="xref c function docutils literal">PyLong_AsNativeBytes()</code></a>. Passing <code>-1</code> will select
@@ -430,7 +432,7 @@ most-significant bit is a sign bit. Passing
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_FromUnsignedNativeBytes"><code class="sig-name">PyObject* PyLong_FromUnsignedNativeBytes(const void* buffer, size_t n_bytes, int flags)</code></dt>
+  <dt id="c:function:PyLong_FromUnsignedNativeBytes" data-pagefind-title="PyLong_FromUnsignedNativeBytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_FromUnsignedNativeBytes(const void* buffer, size_t n_bytes, int flags)</code></dt>
   <dd><p>Create a Python integer from the value contained in the first <em>n_bytes</em> of
 <em>buffer</em>, interpreted as an unsigned number.</p>
 <p><em>flags</em> are as for <a class="reference internal" href="long.html#c:function:PyLong_AsNativeBytes"><code class="xref c function docutils literal">PyLong_AsNativeBytes()</code></a>. Passing <code>-1</code> will select
@@ -442,7 +444,7 @@ most-significant bit is not a sign bit. Flags other than endian are ignored.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyLong_FromPid"><code class="sig-name">PyLong_FromPid(pid)</code></dt>
+  <dt id="c:macro:PyLong_FromPid" data-pagefind-title="PyLong_FromPid" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyLong_FromPid(pid)</code></dt>
   <dd><p>Macro for creating a Python integer from a process identifier.</p>
 <p>This can be defined as an alias to <a class="reference internal" href="long.html#c:function:PyLong_FromLong"><code class="xref c function docutils literal">PyLong_FromLong()</code></a> or
 <a class="reference internal" href="long.html#c:function:PyLong_FromLongLong"><code class="xref c function docutils literal">PyLong_FromLongLong()</code></a>, depending on the size of the system’s
@@ -453,7 +455,7 @@ PID type.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsLong"><code class="sig-name">long PyLong_AsLong(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_AsLong" data-pagefind-title="PyLong_AsLong" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">long PyLong_AsLong(PyObject *obj)</code></dt>
   <dd><span id="index-1"></span>
 <p>Return a C :c:expr:`long` representation of <em>obj</em>.  If <em>obj</em> is not an
 instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a> method
@@ -470,7 +472,7 @@ instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><
 <p>This function will no longer use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__int__"><code class="xref py method docutils literal">__int__()</code></a>.</p>
 </div>
 <dl class="c function">
-  <dt id="c:function:PyLong_AS_LONG"><code class="sig-name">long PyLong_AS_LONG(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_AS_LONG" data-pagefind-title="PyLong_AS_LONG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">long PyLong_AS_LONG(PyObject *obj)</code></dt>
   <dd><p>A <a class="reference internal" href="../glossary.html#term-soft-deprecated"><span class="xref std std-term">soft deprecated</span></a> alias.
 Exactly equivalent to the preferred <code>PyLong_AsLong</code>. In particular,
 it can fail with <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> or another exception.</p>
@@ -483,7 +485,7 @@ it can fail with <a class="reference internal" href="../library/exceptions.html#
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsInt"><code class="sig-name">int PyLong_AsInt(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_AsInt" data-pagefind-title="PyLong_AsInt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyLong_AsInt(PyObject *obj)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="long.html#c:function:PyLong_AsLong"><code class="xref c function docutils literal">PyLong_AsLong()</code></a>, but store the result in a C
 :c:expr:`int` instead of a C :c:expr:`long`.</p>
 <div class="versionadded">
@@ -492,7 +494,7 @@ it can fail with <a class="reference internal" href="../library/exceptions.html#
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsLongAndOverflow"><code class="sig-name">long PyLong_AsLongAndOverflow(PyObject *obj, int *overflow)</code></dt>
+  <dt id="c:function:PyLong_AsLongAndOverflow" data-pagefind-title="PyLong_AsLongAndOverflow" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">long PyLong_AsLongAndOverflow(PyObject *obj, int *overflow)</code></dt>
   <dd><p>Return a C :c:expr:`long` representation of <em>obj</em>.  If <em>obj</em> is not an
 instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a>
 method (if present) to convert it to a <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
@@ -512,7 +514,7 @@ occurs set <em>*overflow</em> to <code>0</code> and return <code>-1</code> as us
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsLongLong"><code class="sig-name">long long PyLong_AsLongLong(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_AsLongLong" data-pagefind-title="PyLong_AsLongLong" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">long long PyLong_AsLongLong(PyObject *obj)</code></dt>
   <dd><span id="index-2"></span>
 <p>Return a C :c:expr:`long long` representation of <em>obj</em>.  If <em>obj</em> is not an
 instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a> method
@@ -531,7 +533,7 @@ instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsLongLongAndOverflow"><code class="sig-name">long long PyLong_AsLongLongAndOverflow(PyObject *obj, int *overflow)</code></dt>
+  <dt id="c:function:PyLong_AsLongLongAndOverflow" data-pagefind-title="PyLong_AsLongLongAndOverflow" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">long long PyLong_AsLongLongAndOverflow(PyObject *obj, int *overflow)</code></dt>
   <dd><p>Return a C :c:expr:`long long` representation of <em>obj</em>.  If <em>obj</em> is not an
 instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a> method
 (if present) to convert it to a <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
@@ -554,7 +556,7 @@ exception occurs set <em>*overflow</em> to <code>0</code> and return <code>-1</c
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsSsize_t"><code class="sig-name">Py_ssize_t PyLong_AsSsize_t(PyObject *pylong)</code></dt>
+  <dt id="c:function:PyLong_AsSsize_t" data-pagefind-title="PyLong_AsSsize_t" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyLong_AsSsize_t(PyObject *pylong)</code></dt>
   <dd><span id="index-3"></span>
 <p>Return a C <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> representation of <em>pylong</em>.  <em>pylong</em> must
 be an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
@@ -564,7 +566,7 @@ be an instance of <a class="reference internal" href="long.html#c:type:PyLongObj
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsUnsignedLong"><code class="sig-name">unsigned long PyLong_AsUnsignedLong(PyObject *pylong)</code></dt>
+  <dt id="c:function:PyLong_AsUnsignedLong" data-pagefind-title="PyLong_AsUnsignedLong" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned long PyLong_AsUnsignedLong(PyObject *pylong)</code></dt>
   <dd><span id="index-4"></span>
 <p>Return a C :c:expr:`unsigned long` representation of <em>pylong</em>.  <em>pylong</em>
 must be an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
@@ -575,7 +577,7 @@ Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurre
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsSize_t"><code class="sig-name">size_t PyLong_AsSize_t(PyObject *pylong)</code></dt>
+  <dt id="c:function:PyLong_AsSize_t" data-pagefind-title="PyLong_AsSize_t" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">size_t PyLong_AsSize_t(PyObject *pylong)</code></dt>
   <dd><span id="index-5"></span>
 <p>Return a C <a href="#" class="broken-link"><code class="xref c type docutils literal">size_t</code></a> representation of <em>pylong</em>.  <em>pylong</em> must be
 an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
@@ -586,7 +588,7 @@ Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurre
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsUnsignedLongLong"><code class="sig-name">unsigned long long PyLong_AsUnsignedLongLong(PyObject *pylong)</code></dt>
+  <dt id="c:function:PyLong_AsUnsignedLongLong" data-pagefind-title="PyLong_AsUnsignedLongLong" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned long long PyLong_AsUnsignedLongLong(PyObject *pylong)</code></dt>
   <dd><span id="index-6"></span>
 <p>Return a C :c:expr:`unsigned long long` representation of <em>pylong</em>.  <em>pylong</em>
 must be an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
@@ -601,7 +603,7 @@ Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurre
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsUnsignedLongMask"><code class="sig-name">unsigned long PyLong_AsUnsignedLongMask(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_AsUnsignedLongMask" data-pagefind-title="PyLong_AsUnsignedLongMask" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned long PyLong_AsUnsignedLongMask(PyObject *obj)</code></dt>
   <dd><p>Return a C :c:expr:`unsigned long` representation of <em>obj</em>.  If <em>obj</em> is not
 an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a>
 method (if present) to convert it to a <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
@@ -620,7 +622,7 @@ disambiguate.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsUnsignedLongLongMask"><code class="sig-name">unsigned long long PyLong_AsUnsignedLongLongMask(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_AsUnsignedLongLongMask" data-pagefind-title="PyLong_AsUnsignedLongLongMask" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned long long PyLong_AsUnsignedLongLongMask(PyObject *obj)</code></dt>
   <dd><p>Return a C :c:expr:`unsigned long long` representation of <em>obj</em>.  If <em>obj</em>
 is not an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a> method (if present) to convert it to a
@@ -640,8 +642,8 @@ to disambiguate.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsInt32"><code class="sig-name">int PyLong_AsInt32(PyObject *obj, int32_t *value)</code></dt>
-  <dt id="c:function:PyLong_AsInt64"><code class="sig-name">int PyLong_AsInt64(PyObject *obj, int64_t *value)</code></dt>
+  <dt id="c:function:PyLong_AsInt32" data-pagefind-title="PyLong_AsInt32" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyLong_AsInt32(PyObject *obj, int32_t *value)</code></dt>
+  <dt id="c:function:PyLong_AsInt64" data-pagefind-title="PyLong_AsInt64" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyLong_AsInt64(PyObject *obj, int64_t *value)</code></dt>
   <dd><p>Set <em>*value</em> to a signed C :c:expr:`int32_t` or :c:expr:`int64_t`
 representation of <em>obj</em>.</p>
 <p>If <em>obj</em> is not an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its
@@ -657,8 +659,8 @@ Set an exception and return <code>-1</code> on error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsUInt32"><code class="sig-name">int PyLong_AsUInt32(PyObject *obj, uint32_t *value)</code></dt>
-  <dt id="c:function:PyLong_AsUInt64"><code class="sig-name">int PyLong_AsUInt64(PyObject *obj, uint64_t *value)</code></dt>
+  <dt id="c:function:PyLong_AsUInt32" data-pagefind-title="PyLong_AsUInt32" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyLong_AsUInt32(PyObject *obj, uint32_t *value)</code></dt>
+  <dt id="c:function:PyLong_AsUInt64" data-pagefind-title="PyLong_AsUInt64" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyLong_AsUInt64(PyObject *obj, uint64_t *value)</code></dt>
   <dd><p>Set <em>*value</em> to an unsigned C :c:expr:`uint32_t` or :c:expr:`uint64_t`
 representation of <em>obj</em>.</p>
 <p>If <em>obj</em> is not an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its
@@ -679,7 +681,7 @@ Set an exception and return <code>-1</code> on error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsDouble"><code class="sig-name">double PyLong_AsDouble(PyObject *pylong)</code></dt>
+  <dt id="c:function:PyLong_AsDouble" data-pagefind-title="PyLong_AsDouble" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">double PyLong_AsDouble(PyObject *pylong)</code></dt>
   <dd><p>Return a C :c:expr:`double` representation of <em>pylong</em>.  <em>pylong</em> must be
 an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
 <p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> if the value of <em>pylong</em> is out of range for a
@@ -688,7 +690,7 @@ an instance of <a class="reference internal" href="long.html#c:type:PyLongObject
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsVoidPtr"><code class="sig-name">void* PyLong_AsVoidPtr(PyObject *pylong)</code></dt>
+  <dt id="c:function:PyLong_AsVoidPtr" data-pagefind-title="PyLong_AsVoidPtr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyLong_AsVoidPtr(PyObject *pylong)</code></dt>
   <dd><p>Convert a Python integer <em>pylong</em> to a C :c:expr:`void` pointer.
 If <em>pylong</em> cannot be converted, an <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> will be raised.  This
 is only assured to produce a usable :c:expr:`void` pointer for values created
@@ -697,7 +699,7 @@ with <a class="reference internal" href="long.html#c:function:PyLong_FromVoidPtr
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_AsNativeBytes"><code class="sig-name">Py_ssize_t PyLong_AsNativeBytes(PyObject *pylong, void* buffer, Py_ssize_t n_bytes, int flags)</code></dt>
+  <dt id="c:function:PyLong_AsNativeBytes" data-pagefind-title="PyLong_AsNativeBytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyLong_AsNativeBytes(PyObject *pylong, void* buffer, Py_ssize_t n_bytes, int flags)</code></dt>
   <dd><p>Copy the Python integer value <em>pylong</em> to a native <em>buffer</em> of size
 <em>n_bytes</em>. The <em>flags</em> can be set to <code>-1</code> to behave similarly to a C cast,
 or to values documented below to control the behavior.</p>
@@ -791,7 +793,7 @@ Note that <code>-1</code> cannot be combined with other flags.</p>
 <tbody>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_ASNATIVEBYTES_DEFAULTS"><code class="sig-name">Py_ASNATIVEBYTES_DEFAULTS</code></dt>
+  <dt id="c:macro:Py_ASNATIVEBYTES_DEFAULTS" data-pagefind-title="Py_ASNATIVEBYTES_DEFAULTS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ASNATIVEBYTES_DEFAULTS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -800,7 +802,7 @@ Note that <code>-1</code> cannot be combined with other flags.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_ASNATIVEBYTES_BIG_ENDIAN"><code class="sig-name">Py_ASNATIVEBYTES_BIG_ENDIAN</code></dt>
+  <dt id="c:macro:Py_ASNATIVEBYTES_BIG_ENDIAN" data-pagefind-title="Py_ASNATIVEBYTES_BIG_ENDIAN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ASNATIVEBYTES_BIG_ENDIAN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -809,7 +811,7 @@ Note that <code>-1</code> cannot be combined with other flags.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_ASNATIVEBYTES_LITTLE_ENDIAN"><code class="sig-name">Py_ASNATIVEBYTES_LITTLE_ENDIAN</code></dt>
+  <dt id="c:macro:Py_ASNATIVEBYTES_LITTLE_ENDIAN" data-pagefind-title="Py_ASNATIVEBYTES_LITTLE_ENDIAN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ASNATIVEBYTES_LITTLE_ENDIAN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -818,7 +820,7 @@ Note that <code>-1</code> cannot be combined with other flags.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_ASNATIVEBYTES_NATIVE_ENDIAN"><code class="sig-name">Py_ASNATIVEBYTES_NATIVE_ENDIAN</code></dt>
+  <dt id="c:macro:Py_ASNATIVEBYTES_NATIVE_ENDIAN" data-pagefind-title="Py_ASNATIVEBYTES_NATIVE_ENDIAN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ASNATIVEBYTES_NATIVE_ENDIAN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -827,7 +829,7 @@ Note that <code>-1</code> cannot be combined with other flags.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_ASNATIVEBYTES_UNSIGNED_BUFFER"><code class="sig-name">Py_ASNATIVEBYTES_UNSIGNED_BUFFER</code></dt>
+  <dt id="c:macro:Py_ASNATIVEBYTES_UNSIGNED_BUFFER" data-pagefind-title="Py_ASNATIVEBYTES_UNSIGNED_BUFFER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ASNATIVEBYTES_UNSIGNED_BUFFER</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -836,7 +838,7 @@ Note that <code>-1</code> cannot be combined with other flags.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_ASNATIVEBYTES_REJECT_NEGATIVE"><code class="sig-name">Py_ASNATIVEBYTES_REJECT_NEGATIVE</code></dt>
+  <dt id="c:macro:Py_ASNATIVEBYTES_REJECT_NEGATIVE" data-pagefind-title="Py_ASNATIVEBYTES_REJECT_NEGATIVE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ASNATIVEBYTES_REJECT_NEGATIVE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -845,7 +847,7 @@ Note that <code>-1</code> cannot be combined with other flags.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_ASNATIVEBYTES_ALLOW_INDEX"><code class="sig-name">Py_ASNATIVEBYTES_ALLOW_INDEX</code></dt>
+  <dt id="c:macro:Py_ASNATIVEBYTES_ALLOW_INDEX" data-pagefind-title="Py_ASNATIVEBYTES_ALLOW_INDEX" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ASNATIVEBYTES_ALLOW_INDEX</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -889,7 +891,7 @@ This matches typical C cast behavior.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyLong_AsPid"><code class="sig-name">PyLong_AsPid(pid)</code></dt>
+  <dt id="c:macro:PyLong_AsPid" data-pagefind-title="PyLong_AsPid" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyLong_AsPid(pid)</code></dt>
   <dd><p>Macro for converting a Python integer into a process identifier.</p>
 <p>This can be defined as an alias to <a class="reference internal" href="long.html#c:function:PyLong_AsLong"><code class="xref c function docutils literal">PyLong_AsLong()</code></a>,
 <a class="reference internal" href="long.html#c:function:PyLong_FromLongLong"><code class="xref c function docutils literal">PyLong_FromLongLong()</code></a>, or <a class="reference internal" href="long.html#c:function:PyLong_AsInt"><code class="xref c function docutils literal">PyLong_AsInt()</code></a>, depending on the
@@ -900,7 +902,7 @@ size of the system’s PID type.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_GetSign"><code class="sig-name">int PyLong_GetSign(PyObject *obj, int *sign)</code></dt>
+  <dt id="c:function:PyLong_GetSign" data-pagefind-title="PyLong_GetSign" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyLong_GetSign(PyObject *obj, int *sign)</code></dt>
   <dd><p>Get the sign of the integer object <em>obj</em>.</p>
 <p>On success, set <em>*sign</em> to the integer sign  (0, -1 or +1 for zero, negative or
 positive integer, respectively) and return 0.</p>
@@ -912,7 +914,7 @@ if <em>obj</em> is a <a class="reference internal" href="long.html#c:type:PyLong
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_IsPositive"><code class="sig-name">int PyLong_IsPositive(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_IsPositive" data-pagefind-title="PyLong_IsPositive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyLong_IsPositive(PyObject *obj)</code></dt>
   <dd><p>Check if the integer object <em>obj</em> is positive (<code>obj &gt; 0</code>).</p>
 <p>If <em>obj</em> is an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> or its subtype,
 return <code>1</code> when it’s positive and <code>0</code> otherwise.  Else set an
@@ -923,7 +925,7 @@ exception and return <code>-1</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_IsNegative"><code class="sig-name">int PyLong_IsNegative(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_IsNegative" data-pagefind-title="PyLong_IsNegative" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyLong_IsNegative(PyObject *obj)</code></dt>
   <dd><p>Check if the integer object <em>obj</em> is negative (<code>obj &lt; 0</code>).</p>
 <p>If <em>obj</em> is an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> or its subtype,
 return <code>1</code> when it’s negative and <code>0</code> otherwise.  Else set an
@@ -934,7 +936,7 @@ exception and return <code>-1</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_IsZero"><code class="sig-name">int PyLong_IsZero(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_IsZero" data-pagefind-title="PyLong_IsZero" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyLong_IsZero(PyObject *obj)</code></dt>
   <dd><p>Check if the integer object <em>obj</em> is zero.</p>
 <p>If <em>obj</em> is an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> or its subtype,
 return <code>1</code> when it’s zero and <code>0</code> otherwise.  Else set an
@@ -945,7 +947,7 @@ exception and return <code>-1</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_GetInfo"><code class="sig-name">PyObject* PyLong_GetInfo(void)</code></dt>
+  <dt id="c:function:PyLong_GetInfo" data-pagefind-title="PyLong_GetInfo" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLong_GetInfo(void)</code></dt>
   <dd><p>On success, return a read only <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a>, that holds
 information about Python’s internal representation of integers.
 See <a class="reference internal" href="../library/sys.html#py:data:sys.int_info"><code class="xref py data docutils literal">sys.int_info</code></a> for description of individual fields.</p>
@@ -956,7 +958,7 @@ See <a class="reference internal" href="../library/sys.html#py:data:sys.int_info
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_Long_IsCompact"><code class="sig-name">int PyUnstable_Long_IsCompact(const PyLongObject* op)</code></dt>
+  <dt id="c:function:PyUnstable_Long_IsCompact" data-pagefind-title="PyUnstable_Long_IsCompact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnstable_Long_IsCompact(const PyLongObject* op)</code></dt>
   <dd><p>Return 1 if <em>op</em> is compact, 0 otherwise.</p>
 <p>This function makes it possible for performance-critical code to implement
 a “fast path” for small integers. For compact values use
@@ -972,7 +974,7 @@ and is subject to change.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_Long_CompactValue"><code class="sig-name">Py_ssize_t PyUnstable_Long_CompactValue(const PyLongObject* op)</code></dt>
+  <dt id="c:function:PyUnstable_Long_CompactValue" data-pagefind-title="PyUnstable_Long_CompactValue" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyUnstable_Long_CompactValue(const PyLongObject* op)</code></dt>
   <dd><p>If <em>op</em> is compact, as determined by <a class="reference internal" href="long.html#c:function:PyUnstable_Long_IsCompact"><code class="xref c function docutils literal">PyUnstable_Long_IsCompact()</code></a>,
 return its value.</p>
 <p>Otherwise, the return value is undefined.</p>
@@ -986,7 +988,7 @@ return its value.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
 <dl class="c struct">
-  <dt id="c:struct:PyLongLayout"><code class="sig-name">PyLongLayout</code></dt>
+  <dt id="c:struct:PyLongLayout" data-pagefind-title="PyLongLayout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyLongLayout</code></dt>
   <dd><p>Layout of an array of “digits” (“limbs” in the GMP terminology), used to
 represent absolute value for arbitrary precision integers.</p>
 <p>Use <a class="reference internal" href="long.html#c:function:PyLong_GetNativeLayout"><code class="xref c function docutils literal">PyLong_GetNativeLayout()</code></a> to get the native layout of Python
@@ -994,19 +996,19 @@ represent absolute value for arbitrary precision integers.</p>
 absolute value.</p>
 <p>See also <a class="reference internal" href="../library/sys.html#py:data:sys.int_info"><code class="xref py data docutils literal">sys.int_info</code></a> which exposes similar information in Python.</p>
 <dl class="c member">
-  <dt id="c:member:PyLongLayout.bits_per_digit"><code class="sig-name">uint8_t bits_per_digit</code></dt>
+  <dt id="c:member:PyLongLayout.bits_per_digit" data-pagefind-title="PyLongLayout.bits_per_digit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">uint8_t bits_per_digit</code></dt>
   <dd><p>Bits per digit. For example, a 15 bit digit means that bits 0-14 contain
 meaningful information.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyLongLayout.digit_size"><code class="sig-name">uint8_t digit_size</code></dt>
+  <dt id="c:member:PyLongLayout.digit_size" data-pagefind-title="PyLongLayout.digit_size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">uint8_t digit_size</code></dt>
   <dd><p>Digit size in bytes. For example, a 15 bit digit will require at least 2
 bytes.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyLongLayout.digits_order"><code class="sig-name">int8_t digits_order</code></dt>
+  <dt id="c:member:PyLongLayout.digits_order" data-pagefind-title="PyLongLayout.digits_order" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int8_t digits_order</code></dt>
   <dd><p>Digits order:</p>
 <ul>
 <li><p><code>1</code> for most significant digit first</p>
@@ -1017,7 +1019,7 @@ bytes.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyLongLayout.digit_endianness"><code class="sig-name">int8_t digit_endianness</code></dt>
+  <dt id="c:member:PyLongLayout.digit_endianness" data-pagefind-title="PyLongLayout.digit_endianness" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int8_t digit_endianness</code></dt>
   <dd><p>Digit endianness:</p>
 <ul>
 <li><p><code>1</code> for most significant byte first (big endian)</p>
@@ -1030,7 +1032,7 @@ bytes.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_GetNativeLayout"><code class="sig-name">const PyLongLayout* PyLong_GetNativeLayout(void)</code></dt>
+  <dt id="c:function:PyLong_GetNativeLayout" data-pagefind-title="PyLong_GetNativeLayout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const PyLongLayout* PyLong_GetNativeLayout(void)</code></dt>
   <dd><p>Get the native layout of Python <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> objects.</p>
 <p>See the <a class="reference internal" href="long.html#c:struct:PyLongLayout"><code class="xref c struct docutils literal">PyLongLayout</code></a> structure.</p>
 <p>The function must not be called before Python initialization nor after
@@ -1040,7 +1042,7 @@ in a process, and so it can be cached.</p>
 </dd>
 </dl>
 <dl class="c struct">
-  <dt id="c:struct:PyLongExport"><code class="sig-name">PyLongExport</code></dt>
+  <dt id="c:struct:PyLongExport" data-pagefind-title="PyLongExport" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyLongExport</code></dt>
   <dd><p>Export of a Python <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object.</p>
 <p>There are two cases:</p>
 <ul>
@@ -1051,32 +1053,32 @@ in a process, and so it can be cached.</p>
 </li>
 </ul>
 <dl class="c member">
-  <dt id="c:member:PyLongExport.value"><code class="sig-name">int64_t value</code></dt>
+  <dt id="c:member:PyLongExport.value" data-pagefind-title="PyLongExport.value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int64_t value</code></dt>
   <dd><p>The native integer value of the exported <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object.
 Only valid if <a class="reference internal" href="long.html#c:member:PyLongExport.digits"><code class="xref c member docutils literal">digits</code></a> is <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyLongExport.negative"><code class="sig-name">uint8_t negative</code></dt>
+  <dt id="c:member:PyLongExport.negative" data-pagefind-title="PyLongExport.negative" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">uint8_t negative</code></dt>
   <dd><p><code>1</code> if the number is negative, <code>0</code> otherwise.
 Only valid if <a class="reference internal" href="long.html#c:member:PyLongExport.digits"><code class="xref c member docutils literal">digits</code></a> is not <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyLongExport.ndigits"><code class="sig-name">Py_ssize_t ndigits</code></dt>
+  <dt id="c:member:PyLongExport.ndigits" data-pagefind-title="PyLongExport.ndigits" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t ndigits</code></dt>
   <dd><p>Number of digits in <a class="reference internal" href="long.html#c:member:PyLongExport.digits"><code class="xref c member docutils literal">digits</code></a> array.
 Only valid if <a class="reference internal" href="long.html#c:member:PyLongExport.digits"><code class="xref c member docutils literal">digits</code></a> is not <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyLongExport.digits"><code class="sig-name">const void *digits</code></dt>
+  <dt id="c:member:PyLongExport.digits" data-pagefind-title="PyLongExport.digits" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const void *digits</code></dt>
   <dd><p>Read-only array of unsigned digits. Can be <code>NULL</code>.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_Export"><code class="sig-name">int PyLong_Export(PyObject *obj, PyLongExport *export_long)</code></dt>
+  <dt id="c:function:PyLong_Export" data-pagefind-title="PyLong_Export" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyLong_Export(PyObject *obj, PyLongExport *export_long)</code></dt>
   <dd><p>Export a Python <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object.</p>
 <p><em>export_long</em> must point to a <a class="reference internal" href="long.html#c:struct:PyLongExport"><code class="xref c struct docutils literal">PyLongExport</code></a> structure allocated
 by the caller. It must not be <code>NULL</code>.</p>
@@ -1095,7 +1097,7 @@ needed.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLong_FreeExport"><code class="sig-name">void PyLong_FreeExport(PyLongExport *export_long)</code></dt>
+  <dt id="c:function:PyLong_FreeExport" data-pagefind-title="PyLong_FreeExport" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyLong_FreeExport(PyLongExport *export_long)</code></dt>
   <dd><p>Release the export <em>export_long</em> created by <a class="reference internal" href="long.html#c:function:PyLong_Export"><code class="xref c function docutils literal">PyLong_Export()</code></a>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'impl-detail'</p>
@@ -1111,14 +1113,14 @@ needed.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
 <dl class="c struct">
-  <dt id="c:struct:PyLongWriter"><code class="sig-name">PyLongWriter</code></dt>
+  <dt id="c:struct:PyLongWriter" data-pagefind-title="PyLongWriter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyLongWriter</code></dt>
   <dd><p>A Python <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> writer instance.</p>
 <p>The instance must be destroyed by <a class="reference internal" href="long.html#c:function:PyLongWriter_Finish"><code class="xref c function docutils literal">PyLongWriter_Finish()</code></a> or
 <a class="reference internal" href="long.html#c:function:PyLongWriter_Discard"><code class="xref c function docutils literal">PyLongWriter_Discard()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLongWriter_Create"><code class="sig-name">PyLongWriter* PyLongWriter_Create(int negative, Py_ssize_t ndigits, void **digits)</code></dt>
+  <dt id="c:function:PyLongWriter_Create" data-pagefind-title="PyLongWriter_Create" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyLongWriter* PyLongWriter_Create(int negative, Py_ssize_t ndigits, void **digits)</code></dt>
   <dd><p>Create a <a href="#" class="broken-link"><code class="xref c type docutils literal">PyLongWriter</code></a>.</p>
 <p>On success, allocate <em>*digits</em> and return a writer.
 On error, set an exception and return <code>NULL</code>.</p>
@@ -1139,7 +1141,7 @@ instance without creating an <a class="reference internal" href="../library/func
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLongWriter_Finish"><code class="sig-name">PyObject* PyLongWriter_Finish(PyLongWriter *writer)</code></dt>
+  <dt id="c:function:PyLongWriter_Finish" data-pagefind-title="PyLongWriter_Finish" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyLongWriter_Finish(PyLongWriter *writer)</code></dt>
   <dd><p>Finish a <a href="#" class="broken-link"><code class="xref c type docutils literal">PyLongWriter</code></a> created by <a class="reference internal" href="long.html#c:function:PyLongWriter_Create"><code class="xref c function docutils literal">PyLongWriter_Create()</code></a>.</p>
 <p>On success, return a Python <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object.
 On error, set an exception and return <code>NULL</code>.</p>
@@ -1149,7 +1151,7 @@ to a compact integer if needed.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyLongWriter_Discard"><code class="sig-name">void PyLongWriter_Discard(PyLongWriter *writer)</code></dt>
+  <dt id="c:function:PyLongWriter_Discard" data-pagefind-title="PyLongWriter_Discard" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyLongWriter_Discard(PyLongWriter *writer)</code></dt>
   <dd><p>Discard a <a href="#" class="broken-link"><code class="xref c type docutils literal">PyLongWriter</code></a> created by <a class="reference internal" href="long.html#c:function:PyLongWriter_Create"><code class="xref c function docutils literal">PyLongWriter_Create()</code></a>.</p>
 <p>If <em>writer</em> is <code>NULL</code>, no operation is performed.</p>
 <p>The writer instance and the <em>digits</em> array are invalid after the call.</p>
