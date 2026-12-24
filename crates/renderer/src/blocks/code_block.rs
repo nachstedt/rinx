@@ -290,6 +290,20 @@ mod tests {
     }
 
     #[test]
+    fn test_line_numbers_are_not_searched() {
+        // Given
+        let mut numbered = block("python", "alpha = 1\nbeta = 2");
+        let plain = render(&numbered);
+        numbered.linenos = true;
+
+        // When
+        let searched = crate::page::searched_markup(render(&numbered));
+
+        // Then
+        assert_eq!(searched, plain);
+    }
+
+    #[test]
     fn test_render_code_block_numbers_a_blank_last_line() {
         // Given a file's selection ending with a blank line, in a language
         // that is highlighted and in one that is not

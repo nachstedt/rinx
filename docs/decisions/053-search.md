@@ -321,8 +321,15 @@ repeats other text or changes with the navigation: the list of a `toctree` or
 `contents` directive, the section numbers of `:numbered:`, and an equation's
 number and permalink. The renderer notes these pieces as it writes them, so the
 body is still rendered once. The number of a figure's caption and the text of a
-`:numref:` stay: they are what the page says. On a site with `numfig`,
-reordering numbered chapters therefore builds the index again.
+`:numref:` stay: they are what the page says. Reordering numbered chapters
+therefore builds the index again on a site with `numfig`, or with a `:numref:`
+to a numbered section, which needs no `numfig`.
+
+It leaves out three more pieces, whose markup is the same wherever it occurs:
+the line numbers of code, the TeX source inside an equation's MathML, and the
+bytes of an embedded image. And since Pagefind joins the text of neighbouring
+inline elements, it puts a space between the type, title and id in an entity's
+header, which only the stylesheet sets apart.
 
 For CPython the bundle is 8.4 MB, and a search takes 50 ms (median) on a local
 server. A search loads only the parts it needs. Indexing takes 6 s and
@@ -346,6 +353,12 @@ Its results are put between the names (§2) when they arrive:
 - Pagefind is loaded when the search first opens. If that fails, or a page's
   text is gone because the site was published anew, names go on working and a
   line says so. Opening the dialog again tries again.
+- Pagefind keeps quiet about a part of its index it cannot load, and finds
+  nothing in it. So after an empty answer the script fetches
+  `pagefind-entry.json`, which holds a hash of the index, past the cache. If it
+  is gone or not the one the search was loaded with, the full text has failed.
+- A row the pointer rests on may move when the full text comes, as "All results"
+  does. A click on the row now under the pointer then only selects it.
 - A query without a word (`:=`) is not given to Pagefind.
 
 ## Alternatives considered
@@ -393,6 +406,9 @@ Its results are put between the names (§2) when they arrive:
   index is not affected.
 - Where no page has a word, Pagefind looks for a shorter one it starts with. A
   word nobody wrote (`qqqq`) thus finds a few unrelated pages.
+- A part of the index that cannot be loaded goes unnoticed if the rest has a
+  result, or if `pagefind-entry.json` is still the same, as when only some files
+  of a site were copied. Those words are then not found.
 - No synonyms (`catching` for `handling`) and no typing errors in names.
 - Highlighting matches on the opened page, search across versions or sites,
   hosted or AI search, and search in the editor preview are left out.

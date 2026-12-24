@@ -9,8 +9,8 @@ in a clean directory, and `run_pagefind` declares the action.
 
 load(":runfiles.bzl", "runfiles_path")
 
-# A platform without a binary fails when the tool runs, not while analyzing: a
-# site with `search = False` depends on the tool too, but never runs it.
+# A platform without a binary fails when the tool runs, not while analyzing, so
+# everything but the sites with a search can still be built there.
 _UNSUPPORTED = """#!/usr/bin/env bash
 echo "error: rinx cannot build a search index on this platform:" \\
   "Pagefind is available for Linux and macOS, on x86_64 and aarch64." \\

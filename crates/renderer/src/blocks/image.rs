@@ -764,6 +764,27 @@ mod tests {
     }
 
     #[test]
+    fn test_the_bytes_of_an_embedded_image_are_not_searched() {
+        // Given
+        let mut options = image("logo.svg");
+        options.loading = ImageLoading::Embed;
+        options.alt = Some("The logo".to_string());
+        let mut embedded = crate::EmbeddedAssets::new();
+        embedded.insert(
+            std::path::Path::new("logo.svg"),
+            "data:image/svg+xml;base64,AAA".to_string(),
+        );
+
+        // When
+        let html = render_located(vec![image_node(options)], "index.rst", &embedded);
+        let searched = crate::page::searched_markup(html);
+
+        // Then
+        assert!(searched.contains("<img alt=\"The logo\""), "{searched}");
+        assert!(!searched.contains("data:"), "{searched}");
+    }
+
+    #[test]
     fn test_locates_an_embed_whose_bytes_never_arrived() {
         // Given — the preview's case: it embeds nothing
         let mut options = image("logo.svg");

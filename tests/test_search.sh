@@ -2,9 +2,10 @@
 # test_search.sh
 # Tests that `search` on rinx_site is on by default and load-bearing: the site
 # writes search_symbols.js, search.html, search.js and Pagefind's bundle in
-# _search/, and `:ref:` links the page; with `search = False` none is an output and that link is broken; and a
-# document that would be written to the search page fails the build while
-# analyzing, naming the document and the way out (ADR-053).
+# _search/, and `:ref:` links the page; with `search = False` none is an output
+# and that link is broken; and a document that would be written to the search
+# page or into the index fails the build while analyzing, naming the document
+# and the way out (ADR-053).
 
 set -euo pipefail
 
@@ -21,8 +22,8 @@ site_outputs() {
 SITE=bazel-bin/docs/site_site_out
 DOCUMENT=docs/index.rst
 
-for file in search.rst BUILD.bazel docs/BUILD.bazel "$DOCUMENT"; do
-    if [ -e "$file.bak" ] || { [ "$file" = search.rst ] && [ -e "$file" ]; }; then
+for file in search.rst _search BUILD.bazel docs/BUILD.bazel "$DOCUMENT"; do
+    if [ -e "$file.bak" ] || { [[ "$file" = *search* ]] && [ -e "$file" ]; }; then
         echo "ERROR: $file (or its .bak) is in the way of this test."
         exit 1
     fi
@@ -34,7 +35,8 @@ restore() {
     mv BUILD.bazel.bak BUILD.bazel
     mv docs/BUILD.bazel.bak docs/BUILD.bazel
     mv "$DOCUMENT.bak" "$DOCUMENT"
-    rm -f search.rst
+    rm -f search.rst _search/page.rst
+    [ ! -d _search ] || rmdir _search
 }
 trap restore EXIT
 
@@ -97,8 +99,10 @@ if grep -q 'data-pagefind' -r bazel-bin/docs/site_site_out --include='*.html'; t
 fi
 echo "SUCCESS: search = False writes and links nothing."
 
-echo "=== Testing a document taking the search page fails the build ==="
+echo "=== Testing a document taking a place of the search fails the build ==="
 printf 'Search\n======\n' > search.rst
+mkdir _search
+printf 'Page\n====\n' > _search/page.rst
 cat >> BUILD.bazel <<'BUILD'
 
 load("//:defs.bzl", "rinx_library", "rinx_site")
@@ -113,10 +117,23 @@ rinx_site(
     deps = [":search_clash_docs"],
 )
 
+rinx_library(
+    name = "index_clash_docs",
+    srcs = ["_search/page.rst"],
+)
+
+rinx_site(
+    name = "index_clash",
+    deps = [":index_clash_docs"],
+)
+
 rinx_site(
     name = "search_clash_off",
     search = False,
-    deps = [":search_clash_docs"],
+    deps = [
+        ":index_clash_docs",
+        ":search_clash_docs",
+    ],
 )
 BUILD
 if OUTPUT=$($BAZEL build //:search_clash 2>&1); then
@@ -128,8 +145,17 @@ if ! grep -q "the document 'search' .*set \`search = False\`" <<< "$OUTPUT"; the
     echo "$OUTPUT" | tail -5
     exit 1
 fi
+if OUTPUT=$($BAZEL build //:index_clash 2>&1); then
+    echo "ERROR: Build succeeded but should have FAILED on a document in _search/."
+    exit 1
+fi
+if ! grep -q "the document '_search/page' .*set \`search = False\`" <<< "$OUTPUT"; then
+    echo "ERROR: the build failed, but not by naming the document and the setting:"
+    echo "$OUTPUT" | tail -5
+    exit 1
+fi
 if ! OUTPUT=$($BAZEL build //:search_clash_off 2>&1); then
-    echo "ERROR: the same document does not build with search = False:"
+    echo "ERROR: the same documents do not build with search = False:"
     echo "$OUTPUT" | tail -20
     exit 1
 fi

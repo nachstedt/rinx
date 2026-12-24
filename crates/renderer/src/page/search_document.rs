@@ -6,6 +6,9 @@
 //! document runs it again for nothing, so it holds neither the template nor
 //! what the navigation decides: the list of a `.. toctree::` and the numbers
 //! `:numbered:` gives to headings.
+//!
+//! Pagefind joins the text of neighbouring inline elements, so what only the
+//! stylesheet sets apart is set apart here by a space.
 
 use std::cmp::Reverse;
 
@@ -40,9 +43,79 @@ fn searched_html(output: &RenderOutput) -> String {
     let mut parts: Vec<&str> = output.unsearched.iter().map(String::as_str).collect();
     // A list of links holds numbers that are parts themselves.
     parts.sort_by_key(|part| Reverse(part.len()));
-    parts
+    let html = parts
         .into_iter()
-        .fold(output.html.clone(), |html, part| html.replace(part, ""))
+        .fold(output.html.clone(), |html, part| html.replace(part, ""));
+    searched_markup(html)
+}
+
+/// `html` without what only its look or a copy of the page needs.
+pub(crate) fn searched_markup(html: String) -> String {
+    REWRITTEN.iter().fold(html, |html, markup| {
+        rewrite_markup(&html, markup.start, markup.end, markup.by)
+    })
+}
+
+/// Markup the renderer writes the same way wherever it occurs, and what the
+/// search reads in its place.
+struct RewrittenMarkup {
+    start: &'static str,
+    /// Where it ends: the first of these after `start`, or `start` itself if
+    /// empty.
+    end: &'static str,
+    by: &'static str,
+}
+
+/// All of it starts with a tag, which text cannot be mistaken for: its `<` is
+/// escaped.
+const REWRITTEN: [RewrittenMarkup; 5] = [
+    // The number of a line of code, which is no word of that line but would be
+    // read as the start of its first.
+    RewrittenMarkup {
+        start: "<span class=\"linenos\">",
+        end: "</span>",
+        by: "",
+    },
+    // The source of an equation, which repeats it.
+    RewrittenMarkup {
+        start: "<annotation encoding=\"application/x-tex\">",
+        end: "</annotation>",
+        by: "",
+    },
+    // An embedded image: megabytes of no text, changing with every pixel.
+    RewrittenMarkup {
+        start: "<img src=\"data:",
+        end: "\"",
+        by: "<img",
+    },
+    // The parts of an entity's header, set apart by the stylesheet alone.
+    RewrittenMarkup {
+        start: "</span><span class=\"entity-title\">",
+        end: "",
+        by: "</span> <span class=\"entity-title\">",
+    },
+    RewrittenMarkup {
+        start: "</span><span class=\"entity-id\">",
+        end: "",
+        by: "</span> <span class=\"entity-id\">",
+    },
+];
+
+/// `html` with `by` for everything from a `start` to the next `end`. A `start`
+/// with no `end` after it stays.
+fn rewrite_markup(html: &str, start: &str, end: &str, by: &str) -> String {
+    let mut rewritten = String::with_capacity(html.len());
+    let mut rest = html;
+    while let Some((before, after)) = rest.split_once(start) {
+        let Some((_, following)) = after.split_once(end) else {
+            break;
+        };
+        rewritten.push_str(before);
+        rewritten.push_str(by);
+        rest = following;
+    }
+    rewritten.push_str(rest);
+    rewritten
 }
 
 #[cfg(test)]
@@ -128,5 +201,19 @@ mod tests {
 
         // When / Then
         assert_eq!(searched_html(&output), "<h2>B</h2>");
+    }
+
+    #[test]
+    fn test_rewrite_markup_replaces_every_place_and_nothing_else() {
+        // Given
+        let html = "a<b>1</b>c<b>2</b><i>3</i><b>4";
+
+        // When / Then
+        assert_eq!(rewrite_markup(html, "<b>", "</b>", "-"), "a-c-<i>3</i><b>4");
+        assert_eq!(
+            rewrite_markup(html, "</b><i>", "", "</b> <i>"),
+            "a<b>1</b>c<b>2</b> <i>3</i><b>4"
+        );
+        assert_eq!(rewrite_markup(html, "<u>", "</u>", "-"), html);
     }
 }

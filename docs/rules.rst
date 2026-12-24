@@ -258,7 +258,8 @@ does not write it; the VS Code extension asks for it with
        macOS on x86-64 and ARM; a build on another platform needs ``False``.
        With it, nothing of the search is written, linked or downloaded. A
        document ``search.rst`` in the workspace's root would be written to the
-       search page too, so such a site has to rename it or turn the search off.
+       search page too, and one in a directory ``_search`` there into the
+       index, so such a site has to rename them or turn the search off.
    * - ``strict_links``
      - If ``True``, a broken cross-reference fails the build instead of only
        printing a warning. Off by default.

@@ -100,6 +100,10 @@ def _rinx_site_impl(ctx):
                 fail(("%s: the document 'search' in the workspace's root is written to search.html, " +
                       "where the site's search page goes. Rename the document, or set `search = False` " +
                       "on the rinx_site.") % ctx.label)
+            if ast_file.short_path.startswith("_search/"):
+                fail(("%s: the document '%s' is written into _search/, which holds the site's search " +
+                      "index. Move the document, or set `search = False` on the rinx_site.") %
+                     (ctx.label, ast_file.short_path.removesuffix(".ast")))
 
     template_file = ctx.file.template
     config_file = ctx.file.config
@@ -345,7 +349,7 @@ def _rinx_site_impl(ctx):
         # in front of Pagefind, as the directory above is in front of the JVM,
         # and declared beside the site for the same reason.
         if ctx.attr.search:
-            search_file = ctx.actions.declare_file(ctx.label.name + "_search/" + doc_path + ".html")
+            search_file = ctx.actions.declare_file(ctx.label.name + ".search/" + doc_path + ".html")
             render_args.extend(["--search-output", search_file.path])
             render_outputs.append(search_file)
             search_pages.append(struct(search_file = search_file, site_path = doc_path + ".html"))
@@ -677,7 +681,8 @@ rinx_site = rule(
                   "finds, `_search/`, the full text of every document as Pagefind indexes it, and " +
                   "`search.html`, the page listing every result, which `:ref:` links as `search`. " +
                   "On by default, as in Sphinx. A document named `search` in the " +
-                  "workspace's root would be written to the same page, and needs this off (ADR-053).",
+                  "workspace's root would be written to the same page, and one in a directory `_search` " +
+                  "there into the index: both need this off (ADR-053).",
         ),
         "strict_links": attr.bool(
             default = False,

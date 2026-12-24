@@ -299,14 +299,20 @@
     return query.words.length > 0;
   }
 
+  // The title Pagefind gives a part of a page: none for the text before the
+  // first heading of a page with no title.
+  function titleOf(part) {
+    return part.title || "";
+  }
+
   // The part of a page a full-text result leads to: the one named by a word of
   // the query, as an object is by its full name, else the one Pagefind scores
   // highest.
   function pickPart(parts, query) {
     const words = query.text.toLowerCase().split(/\s+/).map(bareName).filter(Boolean);
     for (const word of words) {
-      const named = parts.find(({ title }) => {
-        const name = title.toLowerCase();
+      const named = parts.find((part) => {
+        const name = titleOf(part).toLowerCase();
         return name === word || name.endsWith("." + word);
       });
       if (named) {
@@ -348,10 +354,10 @@
     const part = data.sub_results.length > 0 ? pickPart(data.sub_results, query) : data;
     const { anchor } = part;
     // The heading with the page's title is the page, as it is among the names.
-    const isPage = !anchor || (anchor.element === "h1" && plain(part.title) === plain(pageTitle));
+    const isPage = !anchor || (anchor.element === "h1" && plain(titleOf(part)) === plain(pageTitle));
     return {
       href: isPage ? data.url : part.url,
-      name: isPage ? pageTitle : part.title,
+      name: isPage ? pageTitle : titleOf(part) || pageTitle,
       // Of the parts, only an object is a `<dt>`.
       isCode: !isPage && anchor.element === "dt",
       title: "",
@@ -462,7 +468,10 @@
       case "disk":
         return "Only names and titles are searched. The full text needs a web server.";
       case "failed":
-        return "Only names and titles are searched: the full text could not be loaded.";
+        return (
+          "Only names and titles are searched: the full text could not be loaded. " +
+          "Reload the page to try again."
+        );
       default:
         return "";
     }
@@ -518,25 +527,35 @@
 
   // Pagefind's index, whose files are in `_search/` at the site root: not
   // loaded before the first `load()`, and loaded anew after a failure by the
-  // next one. `state` is "available" until it turns out not to be. `onChange`
-  // runs when it does. `importModule` is `import()`.
-  function fullTextIndex(siteUrl, importModule) {
+  // next one. `state` is "available" until it turns out not to be, or `fail()`
+  // says so. `onChange` runs when it does. `importModule` is `import()`, and
+  // `fetchText` fetches a file past the cache.
+  function fullTextIndex(siteUrl, importModule, fetchText) {
     const index = {
       state: new URL(siteUrl).protocol === "file:" ? "disk" : "available",
       onChange: () => {},
       load,
       search,
+      fail,
     };
     let loading = null;
 
+    // The file naming the index of each language by a hash of what it holds.
+    function fetchEntry() {
+      return fetchText(new URL("_search/pagefind-entry.json", siteUrl).href);
+    }
+
     async function start() {
-      const pagefind = await importModule(new URL("_search/pagefind.js", siteUrl).href);
+      const [entry, pagefind] = await Promise.all([
+        fetchEntry(),
+        importModule(new URL("_search/pagefind.js", siteUrl).href),
+      ]);
       // What a failed attempt left.
       await pagefind.destroy();
       // It would take the site for one at the root of its host.
       await pagefind.options({ baseUrl: new URL(siteUrl).pathname });
       await pagefind.init();
-      return pagefind;
+      return { entry, pagefind };
     }
 
     function fail() {
@@ -561,12 +580,18 @@
       load();
       const attempt = loading;
       try {
-        const { results } = await (await attempt).search(typed);
+        const { entry, pagefind } = await attempt;
+        const { results } = await pagefind.search(typed);
+        // Pagefind doesn't tell a part of the index that is gone from a word
+        // that is nowhere.
+        if (results.length === 0 && (await fetchEntry()) !== entry) {
+          throw new Error("The site was published anew since the search was loaded.");
+        }
         return results.map((result) => async () => {
           try {
             return await result.data();
           } catch {
-            // As when the site was published anew since the page was opened.
+            // As when the site was published anew.
             if (attempt === loading) {
               fail();
             }
@@ -590,7 +615,14 @@
   // run whenever `answer` changes; and `namesInUse`, how many of the names
   // shown must stay where they are when the full text comes.
   function createSearch(siteUrl, symbols, fullText, options) {
-    const search = { answer: unanswered(readQuery("")), ask, fetchTexts, rows, count, view };
+    const search = {
+      answer: unanswered(readQuery("")),
+      ask,
+      fetchTexts: (wanted) => fetchTexts(search.answer, wanted),
+      rows,
+      count,
+      view,
+    };
     let timer = 0;
 
     function unanswered(query) {
@@ -598,6 +630,8 @@
         query, above: [], remaining: [], texts: [], kept: 0,
         // The full-text results not fetched yet.
         unfetched: [],
+        // Done once the last call of `fetchTexts` is.
+        fetching: Promise.resolve(),
         isSearching: fullText.state === "available" && hasWords(query),
       };
     }
@@ -626,7 +660,7 @@
         return;
       }
       answer.unfetched = found;
-      await fetchTexts(options.firstTexts);
+      await fetchTexts(answer, options.firstTexts);
       if (answer === search.answer) {
         answer.isSearching = false;
         answer.kept = options.namesInUse();
@@ -635,9 +669,20 @@
     }
 
     // Fetches full-text results until `wanted` are there that no name above
-    // them leads to, or there are no more.
-    async function fetchTexts(wanted) {
-      const { answer } = search;
+    // them leads to, or there are no more. One call after the other, or two
+    // would fetch the same.
+    function fetchTexts(answer, wanted) {
+      answer.fetching = answer.fetching
+        .then(() => fetchMissing(answer, wanted))
+        .catch(() => {
+          // Pagefind said something unexpected. The names are still good.
+          answer.unfetched = [];
+          fullText.fail();
+        });
+      return answer.fetching;
+    }
+
+    async function fetchMissing(answer, wanted) {
       const isNew = (row) => !answer.above.some((entry) => entry.place === row.place);
       for (;;) {
         const missing = wanted - answer.texts.filter(isNew).length;
@@ -800,6 +845,13 @@
     return symbols;
   }
 
+  // Whether a click is on a row that came under a resting pointer after the
+  // reader had pointed at another, the one leading to `pointedAt`. A click by
+  // key or by a screen reader has no pointer, and a `detail` of 0.
+  function isOnMovedRow(event, href, pointedAt) {
+    return event.detail > 0 && pointedAt !== null && href !== pointedAt;
+  }
+
   // Builds the dialog and returns the function opening it.
   function createDialog(root, searchPage, symbols, fullText) {
     const input = element("input", {
@@ -843,6 +895,9 @@
     let active = -1;
     // Whether the reader chose the active row, by key or pointer.
     let isChosen = false;
+    // Where the row leads that the pointer moved over; null once the reader
+    // has typed, used a key or scrolled since.
+    let pointedAt = null;
 
     function activate(position) {
       const options = list.children;
@@ -910,6 +965,7 @@
 
     function ask() {
       isChosen = false;
+      pointedAt = null;
       list.scrollTop = 0;
       search.ask(input.value);
     }
@@ -940,6 +996,7 @@
       if (position !== null) {
         event.preventDefault();
         isChosen = true;
+        pointedAt = null;
         activate(position);
         list.children[active].scrollIntoView({ block: "nearest" });
       }
@@ -950,15 +1007,25 @@
       const position = [...list.children].indexOf(event.target.closest("[role=option]"));
       if (position >= 0) {
         isChosen = true;
+        pointedAt = list.children[position].href;
         if (position !== active) {
           activate(position);
         }
       }
     });
+    list.addEventListener("wheel", () => (pointedAt = null), { passive: true });
     // The focus stays in the field, for the keys after a click.
     list.addEventListener("mousedown", (event) => event.preventDefault());
     list.addEventListener("click", (event) => {
       const option = event.target.closest("[role=option]");
+      if (option && isOnMovedRow(event, option.href, pointedAt)) {
+        event.preventDefault();
+        // The reader now sees which row it is, and may click again.
+        pointedAt = option.href;
+        isChosen = true;
+        activate([...list.children].indexOf(option));
+        return;
+      }
       if (!option || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
         return;
       }
@@ -1117,6 +1184,15 @@
     return isFirst;
   }
 
+  // The text of a file as the server has it now.
+  async function fetchFresh(url) {
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`${response.status} for ${url}`);
+    }
+    return response.text();
+  }
+
   function start() {
     const field = document.querySelector(".search[data-root][data-page]");
     const resultsContainer = document.querySelector("[data-search-page]");
@@ -1127,7 +1203,7 @@
     }
     const symbols = symbolIndex(root);
     const siteUrl = new URL(root, window.location.href).href;
-    const fullText = fullTextIndex(siteUrl, (url) => import(url));
+    const fullText = fullTextIndex(siteUrl, (url) => import(url), fetchFresh);
     const openSearch = resultsContainer
       ? fillSearchPage(resultsContainer, root, symbols, fullText)
       : createDialog(root, page, symbols, fullText);
@@ -1170,6 +1246,7 @@
       isTypedInto,
       shortcutLabel,
       movedTo,
+      isOnMovedRow,
       claimPage,
     };
   } else if (claimPage(window)) {

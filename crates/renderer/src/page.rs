@@ -23,4 +23,6 @@ pub use genindex::render_genindex;
 pub use layout::{PageMeta, css_relative_path, render_page};
 pub use modindex::{MODINDEX_PATH, MODINDEX_TITLE, render_modindex};
 pub use search_document::render_search_document;
+#[cfg(test)]
+pub(crate) use search_document::searched_markup;
 pub use search_page::render_search_page;
