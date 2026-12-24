@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team A: Logging in — Megacorp Documentation</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">Megacorp Documentation</h2>
+        <p class="project-version">v2.0-beta</p>
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 current has-children">
+            <a href="index.html">Team A: Logging in</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Team A: Logging in"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="index.html#what-happens-when-you-log-in">What happens when you log in</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="index.html#the-c-library">The C library</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../team_b/index.html">Team B: Keeping it running</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="../index.html">&larr; Megacorp Documentation</a>
+        <a class="next" href="../team_b/index.html">Team B: Keeping it running &rarr;</a>
+      </nav>
+      
+      <a id="team-a-index"></a>
+<h1 id="team-a-logging-in">Team A: Logging in</h1>
+<p>We look after everything that happens before you see your data.</p>
+<h2 id="what-happens-when-you-log-in">What happens when you log in</h2>
+<div class="plantuml-diagram" id="login-flow">
+  <img src="../../_images/5113db008b4ff79250f4fd69276689363d4206a9596389662a36cd994623df3e.svg" alt="PlantUML Diagram" />
+  <p class="caption">Every session starts like this</p>
+</div>
+<p>If the second arrow of <a href="index.html#login-flow">Every session starts like this</a> takes longer than a second, ask
+<a href="../team_b/index.html#team-b-index">Team B</a>.</p>
+<h2 id="the-c-library">The C library</h2>
+<dl class="c function">
+  <dt id="c:function:login"><code class="sig-name">int login(const char *name)</code></dt>
+  <dd><p>Logs <code>name</code> in. Returns 0, or an error code.</p>
+</dd>
+</dl>
+<dl class="c function">
+  <dt id="c:function:logout"><code class="sig-name">void logout(void)</code></dt>
+  <dd><p>Ends the session. Does nothing if there is none.</p>
+</dd>
+</dl>
+<p>Call <a class="reference internal" href="index.html#c:function:logout"><code class="xref c function docutils literal">logout()</code></a> once for every <a class="reference internal" href="index.html#c:function:login"><code class="xref c function docutils literal">login()</code></a>.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="../index.html">&larr; Megacorp Documentation</a>
+        <a class="next" href="../team_b/index.html">Team B: Keeping it running &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
