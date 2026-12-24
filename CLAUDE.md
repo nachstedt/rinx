@@ -32,6 +32,7 @@ bazel run //scripts:benchmark     # CPython docs benchmark (see docs/dev/benchma
 # Python scripts (scripts/, docs/features/shared/) — see docs/dev/python.md
 uv run ruff format && uv run ruff check && uv run ty check && uv run pytest --cov
 bazel test //scripts:all //tests/js:all   # the scripts' pytest files, and the theme's browser scripts (Bazel only)
+tests/test_search_browser.sh      # the search on the built docs, in the machine's headless Chrome
 bazel test //rules/plantuml:all   # the Java class giving PlantUML its fonts (Bazel only)
 
 # VS Code extension (editors/vscode) — npm, not Bazel
@@ -50,7 +51,7 @@ Bazel builds the Cargo workspace with rules_rs, which resolves crates from `Carg
 
 ### Pipeline: parse → index → render
 
-The CLI (`crates/worker/src/main.rs`) has one subcommand per pipeline phase, because Bazel caches each phase as a separate action: `parse` (RST → serialized `.ast`), `validate_toctree`, `index` (all documents' analyses merged into one `ProjectIndex`), `render` (one `.ast` + the index → HTML, also writing diagram sources), PlantUML compile and `validate_assets` at the site level, plus `lsp` (the language server) and `init --from-sphinx` (migration). Each subcommand pairs a pure `process_*` function with a thin file-I/O `cmd_*` wrapper in one file under `commands/`; keep new subcommands to that split.
+The CLI (`crates/worker/src/main.rs`) has one subcommand per pipeline phase, because Bazel caches each phase as a separate action: `parse` (RST → serialized `.ast`), `validate_toctree`, `index` (all documents' analyses merged into one `ProjectIndex`), `render` (one `.ast` + the index → HTML, also writing diagram sources), PlantUML compile, `search_symbols`, `search_page`, Pagefind and `validate_assets` at the site level, plus `lsp` (the language server) and `init --from-sphinx` (migration). Each subcommand pairs a pure `process_*` function with a thin file-I/O `cmd_*` wrapper in one file under `commands/`; keep new subcommands to that split.
 
 Dependencies between crates flow one way: from `ast` (and the leaf crates beneath it) through `entity`, `parser`, `scope`, `index` and `toctree` to `analyzer`, `uml` and `renderer`, then `lsp`, then `worker` (the `rinx` binary) — never add an edge backwards. Small leaf crates (`cdecl`, `filter`, `inventory`, `pyconf`, `template`, `toctree`) exist so that phases which may not depend on each other can share one implementation — when two phases need the same logic, lift it into such a crate rather than duplicating it.
 
