@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>optparse — Parser for command line options — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -405,7 +407,7 @@
       
       <h1 id="optparse-parser-for-command-line-options"><code class="xref py module docutils literal">optparse</code> — Parser for command line options</h1>
 <dl class="py module">
-  <dt id="py:module:optparse"><code class="sig-name">optparse</code></dt>
+  <dt id="py:module:optparse" data-pagefind-title="optparse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">optparse</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -974,7 +976,7 @@ better help output.  An <a class="reference internal" href="optparse.html#py:cla
 each of which can contain several options.</p>
 <p>An option group is obtained using the class <a class="reference internal" href="optparse.html#py:class:optparse.OptionGroup"><code class="xref py class docutils literal">OptionGroup</code></a>:</p>
 <dl class="py class">
-  <dt id="py:class:optparse.OptionGroup"><em class="property">class</em> <code class="sig-name">OptionGroup(parser, title, description=None)</code></dt>
+  <dt id="py:class:optparse.OptionGroup" data-pagefind-title="optparse.OptionGroup" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">OptionGroup(parser, title, description=None)</code></dt>
   <dd><p>where</p>
 <ul>
 <li><p>parser is the <a class="reference internal" href="optparse.html#py:class:optparse.OptionParser"><code class="xref py class docutils literal">OptionParser</code></a> instance the group will be inserted in
@@ -1064,7 +1066,7 @@ Options:
 <p>Another interesting method, in particular when working programmatically with
 option groups is:</p>
 <dl class="py method">
-  <dt id="py:method:optparse.OptionParser.get_option_group"><code class="sig-name">OptionParser.get_option_group(opt_str)</code></dt>
+  <dt id="py:method:optparse.OptionParser.get_option_group" data-pagefind-title="optparse.OptionParser.get_option_group" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OptionParser.get_option_group(opt_str)</code></dt>
   <dd><p>Return the <a class="reference internal" href="optparse.html#py:class:optparse.OptionGroup"><code class="xref py class docutils literal">OptionGroup</code></a> to which the short or long option
 string <em>opt_str</em> (e.g. <code>'-o'</code> or <code>'--option'</code>) belongs. If
 there’s no such <a class="reference internal" href="optparse.html#py:class:optparse.OptionGroup"><code class="xref py class docutils literal">OptionGroup</code></a>, return <code>None</code>.</p>
@@ -1090,7 +1092,7 @@ foo 1.0</pre></div>
 </div>
 <p>The following two methods can be used to print and get the <code>version</code> string:</p>
 <dl class="py method">
-  <dt id="py:method:optparse.OptionParser.print_version"><code class="sig-name">OptionParser.print_version(file=None)</code></dt>
+  <dt id="py:method:optparse.OptionParser.print_version" data-pagefind-title="optparse.OptionParser.print_version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OptionParser.print_version(file=None)</code></dt>
   <dd><p>Print the version message for the current program (<code>self.version</code>) to
 <em>file</em> (default stdout).  As with <a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.print_usage"><code class="xref py method docutils literal">print_usage()</code></a>, any occurrence
 of <code>%prog</code> in <code>self.version</code> is replaced with the name of the current
@@ -1098,7 +1100,7 @@ program.  Does nothing if <code>self.version</code> is empty or undefined.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:optparse.OptionParser.get_version"><code class="sig-name">OptionParser.get_version()</code></dt>
+  <dt id="py:method:optparse.OptionParser.get_version" data-pagefind-title="optparse.OptionParser.get_version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OptionParser.get_version()</code></dt>
   <dd><p>Same as <a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.print_version"><code class="xref py method docutils literal">print_version()</code></a> but returns the version string instead of
 printing it.</p>
 </dd>
@@ -1180,7 +1182,7 @@ and/or <a href="#" class="broken-link"><code class="xref py method docutils lite
 <h3 id="creating-the-parser">Creating the parser</h3>
 <p>The first step in using <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> is to create an OptionParser instance.</p>
 <dl class="py class">
-  <dt id="py:class:optparse.OptionParser"><em class="property">class</em> <code class="sig-name">OptionParser(...)</code></dt>
+  <dt id="py:class:optparse.OptionParser" data-pagefind-title="optparse.OptionParser" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">OptionParser(...)</code></dt>
   <dd><p>The OptionParser constructor has no required arguments, but a number of
 optional keyword arguments.  You should always pass them as keyword
 arguments, i.e. do not rely on the order in which the arguments are declared.</p>
@@ -1273,7 +1275,7 @@ long option strings, but you must specify at least one overall option string.</p
 <p>The canonical way to create an <a class="reference internal" href="optparse.html#py:class:optparse.Option"><code class="xref py class docutils literal">Option</code></a> instance is with the
 <a href="#" class="broken-link"><code class="xref py method docutils literal">add_option()</code></a> method of <a class="reference internal" href="optparse.html#py:class:optparse.OptionParser"><code class="xref py class docutils literal">OptionParser</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:optparse.OptionParser.add_option"><code class="sig-name">OptionParser.add_option(option)</code></dt>
+  <dt id="py:method:optparse.OptionParser.add_option" data-pagefind-title="optparse.OptionParser.add_option" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OptionParser.add_option(option)</code></dt>
   <dt><code class="sig-name">OptionParser.add_option(*opt_str, attr=value, ...)</code></dt>
   <dd><p>To define an option with only a short option string:</p>
 <div class="highlight hl-code"><pre>
@@ -1327,7 +1329,7 @@ attributes; see <a href="optparse.html#optparse-standard-option-actions">Standar
 <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> always creates a special object for this, conventionally called
 <code>options</code>, which is an instance of <a class="reference internal" href="optparse.html#py:class:optparse.Values"><code class="xref py class docutils literal">optparse.Values</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:optparse.Values"><em class="property">class</em> <code class="sig-name">Values</code></dt>
+  <dt id="py:class:optparse.Values" data-pagefind-title="optparse.Values" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Values</code></dt>
   <dd><p>An object holding parsed argument names and values as attributes.
 Normally created by calling when calling <a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.parse_args"><code class="xref py method docutils literal">OptionParser.parse_args()</code></a>,
 and can be overridden by a custom subclass passed to the <em>values</em> argument of
@@ -1361,7 +1363,7 @@ one that makes sense for <em>all</em> options.</p>
 <a id="optparse-option-attributes"></a>
 <h3 id="option-attributes">Option attributes</h3>
 <dl class="py class">
-  <dt id="py:class:optparse.Option"><em class="property">class</em> <code class="sig-name">Option</code></dt>
+  <dt id="py:class:optparse.Option" data-pagefind-title="optparse.Option" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Option</code></dt>
   <dd><p>A single command line argument,
 with various attributes passed by keyword to the constructor.
 Normally created with <a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.add_option"><code class="xref py method docutils literal">OptionParser.add_option()</code></a> rather than directly,
@@ -1374,21 +1376,21 @@ to <a class="reference internal" href="optparse.html#py:class:optparse.OptionPar
 relevant to a particular option, or fail to pass a required option attribute,
 <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> raises <a class="reference internal" href="optparse.html#py:exception:optparse.OptionError"><code class="xref py exception docutils literal">OptionError</code></a>.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.action"><code class="sig-name">Option.action</code></dt>
+  <dt id="py:attribute:optparse.Option.action" data-pagefind-title="optparse.Option.action" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.action</code></dt>
   <dd><p>(default: <code>"store"</code>)</p>
 <p>Determines <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>’s behaviour when this option is seen on the
 command line; the available options are documented <a href="optparse.html#optparse-standard-option-actions">here</a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.type"><code class="sig-name">Option.type</code></dt>
+  <dt id="py:attribute:optparse.Option.type" data-pagefind-title="optparse.Option.type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.type</code></dt>
   <dd><p>(default: <code>"string"</code>)</p>
 <p>The argument type expected by this option (e.g., <code>"string"</code> or <code>"int"</code>);
 the available option types are documented <a href="optparse.html#optparse-standard-option-types">here</a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.dest"><code class="sig-name">Option.dest</code></dt>
+  <dt id="py:attribute:optparse.Option.dest" data-pagefind-title="optparse.Option.dest" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.dest</code></dt>
   <dd><p>(default: derived from option strings)</p>
 <p>If the option’s action implies writing or modifying a value somewhere, this
 tells <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> where to write it: <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.dest"><code class="xref py attribute docutils literal">dest</code></a> names an
@@ -1397,13 +1399,13 @@ the command line.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.default"><code class="sig-name">Option.default</code></dt>
+  <dt id="py:attribute:optparse.Option.default" data-pagefind-title="optparse.Option.default" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.default</code></dt>
   <dd><p>The value to use for this option’s destination if the option is not seen on
 the command line.  See also <a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.set_defaults"><code class="xref py method docutils literal">OptionParser.set_defaults()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.nargs"><code class="sig-name">Option.nargs</code></dt>
+  <dt id="py:attribute:optparse.Option.nargs" data-pagefind-title="optparse.Option.nargs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.nargs</code></dt>
   <dd><p>(default: 1)</p>
 <p>How many arguments of type <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.type"><code class="xref py attribute docutils literal">type</code></a> should be consumed when this
 option is seen.  If &gt; 1, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> will store a tuple of values to
@@ -1411,32 +1413,32 @@ option is seen.  If &gt; 1, <a class="reference internal" href="optparse.html#py
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.const"><code class="sig-name">Option.const</code></dt>
+  <dt id="py:attribute:optparse.Option.const" data-pagefind-title="optparse.Option.const" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.const</code></dt>
   <dd><p>For actions that store a constant value, the constant value to store.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.choices"><code class="sig-name">Option.choices</code></dt>
+  <dt id="py:attribute:optparse.Option.choices" data-pagefind-title="optparse.Option.choices" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.choices</code></dt>
   <dd><p>For options of type <code>"choice"</code>, the list of strings the user may choose
 from.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.callback"><code class="sig-name">Option.callback</code></dt>
+  <dt id="py:attribute:optparse.Option.callback" data-pagefind-title="optparse.Option.callback" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.callback</code></dt>
   <dd><p>For options with action <code>"callback"</code>, the callable to call when this option
 is seen.  See section <a href="optparse.html#optparse-option-callbacks">Option Callbacks</a> for detail on the
 arguments passed to the callable.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.callback_args"><code class="sig-name">Option.callback_args</code></dt>
-  <dt id="py:attribute:optparse.Option.callback_kwargs"><code class="sig-name">Option.callback_kwargs</code></dt>
+  <dt id="py:attribute:optparse.Option.callback_args" data-pagefind-title="optparse.Option.callback_args" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.callback_args</code></dt>
+  <dt id="py:attribute:optparse.Option.callback_kwargs" data-pagefind-title="optparse.Option.callback_kwargs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.callback_kwargs</code></dt>
   <dd><p>Additional positional and keyword arguments to pass to <code>callback</code> after the
 four standard callback arguments.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.help"><code class="sig-name">Option.help</code></dt>
+  <dt id="py:attribute:optparse.Option.help" data-pagefind-title="optparse.Option.help" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.help</code></dt>
   <dd><p>Help text to print for this option when listing all available options after
 the user supplies a <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.help"><code class="xref py attribute docutils literal">help</code></a> option (such as <code>--help</code>).  If
 no help text is supplied, the option will be listed without help text.  To
@@ -1444,7 +1446,7 @@ hide this option, use the special value <a href="#" class="broken-link"><code cl
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.metavar"><code class="sig-name">Option.metavar</code></dt>
+  <dt id="py:attribute:optparse.Option.metavar" data-pagefind-title="optparse.Option.metavar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.metavar</code></dt>
   <dd><p>(default: derived from option strings)</p>
 <p>Stand-in for the option argument(s) to use when printing help text.  See
 section <a href="optparse.html#optparse-tutorial">Tutorial</a> for an example.</p>
@@ -1655,7 +1657,7 @@ user-supplied option arguments against this master list and raises
 <p>The whole point of creating and populating an OptionParser is to call its
 <a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.parse_args"><code class="xref py method docutils literal">parse_args()</code></a> method.</p>
 <dl class="py method">
-  <dt id="py:method:optparse.OptionParser.parse_args"><code class="sig-name">OptionParser.parse_args(args=None, values=None)</code></dt>
+  <dt id="py:method:optparse.OptionParser.parse_args" data-pagefind-title="optparse.OptionParser.parse_args" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OptionParser.parse_args(args=None, values=None)</code></dt>
   <dd><p>Parse the command-line options found in <em>args</em>.</p>
 <p>The input parameters are</p>
 <dl>
@@ -1694,7 +1696,7 @@ traditional Unix exit status for command-line errors).</p>
 can also poke around your option parser and see what’s there.  OptionParser
 provides several methods to help you out:</p>
 <dl class="py method">
-  <dt id="py:method:optparse.OptionParser.disable_interspersed_args"><code class="sig-name">OptionParser.disable_interspersed_args()</code></dt>
+  <dt id="py:method:optparse.OptionParser.disable_interspersed_args" data-pagefind-title="optparse.OptionParser.disable_interspersed_args" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OptionParser.disable_interspersed_args()</code></dt>
   <dd><p>Set parsing to stop on the first non-option.  For example, if <code>-a</code> and
 <code>-b</code> are both simple options that take no arguments, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>
 normally accepts this syntax:</p>
@@ -1712,25 +1714,25 @@ confused.  For example, each command might have a different set of options.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:optparse.OptionParser.enable_interspersed_args"><code class="sig-name">OptionParser.enable_interspersed_args()</code></dt>
+  <dt id="py:method:optparse.OptionParser.enable_interspersed_args" data-pagefind-title="optparse.OptionParser.enable_interspersed_args" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OptionParser.enable_interspersed_args()</code></dt>
   <dd><p>Set parsing to not stop on the first non-option, allowing interspersing
 switches with command arguments.  This is the default behavior.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:optparse.OptionParser.get_option"><code class="sig-name">OptionParser.get_option(opt_str)</code></dt>
+  <dt id="py:method:optparse.OptionParser.get_option" data-pagefind-title="optparse.OptionParser.get_option" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OptionParser.get_option(opt_str)</code></dt>
   <dd><p>Returns the Option instance with the option string <em>opt_str</em>, or <code>None</code> if
 no options have that option string.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:optparse.OptionParser.has_option"><code class="sig-name">OptionParser.has_option(opt_str)</code></dt>
+  <dt id="py:method:optparse.OptionParser.has_option" data-pagefind-title="optparse.OptionParser.has_option" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OptionParser.has_option(opt_str)</code></dt>
   <dd><p>Return <code>True</code> if the OptionParser has an option with option string <em>opt_str</em>
 (e.g., <code>-q</code> or <code>--verbose</code>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:optparse.OptionParser.remove_option"><code class="sig-name">OptionParser.remove_option(opt_str)</code></dt>
+  <dt id="py:method:optparse.OptionParser.remove_option" data-pagefind-title="optparse.OptionParser.remove_option" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OptionParser.remove_option(opt_str)</code></dt>
   <dd><p>If the <a class="reference internal" href="optparse.html#py:class:optparse.OptionParser"><code class="xref py class docutils literal">OptionParser</code></a> has an option corresponding to <em>opt_str</em>, that
 option is removed.  If that option provided any other option strings, all of
 those option strings become invalid. If <em>opt_str</em> does not occur in any
@@ -1809,14 +1811,14 @@ OptionParser.</p>
 <h3 id="other-methods">Other methods</h3>
 <p>OptionParser supports several other public methods:</p>
 <dl class="py method">
-  <dt id="py:method:optparse.OptionParser.set_usage"><code class="sig-name">OptionParser.set_usage(usage)</code></dt>
+  <dt id="py:method:optparse.OptionParser.set_usage" data-pagefind-title="optparse.OptionParser.set_usage" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OptionParser.set_usage(usage)</code></dt>
   <dd><p>Set the usage string according to the rules described above for the <code>usage</code>
 constructor keyword argument.  Passing <code>None</code> sets the default usage
 string; use <a href="#" class="broken-link"><code class="xref py data docutils literal">optparse.SUPPRESS_USAGE</code></a> to suppress a usage message.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:optparse.OptionParser.print_usage"><code class="sig-name">OptionParser.print_usage(file=None)</code></dt>
+  <dt id="py:method:optparse.OptionParser.print_usage" data-pagefind-title="optparse.OptionParser.print_usage" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OptionParser.print_usage(file=None)</code></dt>
   <dd><p>Print the usage message for the current program (<code>self.usage</code>) to <em>file</em>
 (default stdout).  Any occurrence of the string <code>%prog</code> in <code>self.usage</code>
 is replaced with the name of the current program.  Does nothing if
@@ -1824,13 +1826,13 @@ is replaced with the name of the current program.  Does nothing if
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:optparse.OptionParser.get_usage"><code class="sig-name">OptionParser.get_usage()</code></dt>
+  <dt id="py:method:optparse.OptionParser.get_usage" data-pagefind-title="optparse.OptionParser.get_usage" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OptionParser.get_usage()</code></dt>
   <dd><p>Same as <a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.print_usage"><code class="xref py method docutils literal">print_usage()</code></a> but returns the usage string instead of
 printing it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:optparse.OptionParser.set_defaults"><code class="sig-name">OptionParser.set_defaults(dest=value, ...)</code></dt>
+  <dt id="py:method:optparse.OptionParser.set_defaults" data-pagefind-title="optparse.OptionParser.set_defaults" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OptionParser.set_defaults(dest=value, ...)</code></dt>
   <dd><p>Set default values for several option destinations at once.  Using
 <a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.set_defaults"><code class="xref py method docutils literal">set_defaults()</code></a> is the preferred way to set default values for options,
 since multiple options can share the same destination.  For example, if
@@ -2108,13 +2110,13 @@ direction of extension is to add new actions and new types.</p>
 <a class="reference internal" href="optparse.html#py:class:optparse.Option"><code class="xref py class docutils literal">Option</code></a> class.  This class has a couple of attributes that define
 <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>’s types: <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.TYPES"><code class="xref py attribute docutils literal">TYPES</code></a> and <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.TYPE_CHECKER"><code class="xref py attribute docutils literal">TYPE_CHECKER</code></a>.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.TYPES"><code class="sig-name">Option.TYPES</code></dt>
+  <dt id="py:attribute:optparse.Option.TYPES" data-pagefind-title="optparse.Option.TYPES" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.TYPES</code></dt>
   <dd><p>A tuple of type names; in your subclass, simply define a new tuple
 <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.TYPES"><code class="xref py attribute docutils literal">TYPES</code></a> that builds on the standard one.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.TYPE_CHECKER"><code class="sig-name">Option.TYPE_CHECKER</code></dt>
+  <dt id="py:attribute:optparse.Option.TYPE_CHECKER" data-pagefind-title="optparse.Option.TYPE_CHECKER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.TYPE_CHECKER</code></dt>
   <dd><p>A dictionary mapping type names to type-checking functions.  A type-checking
 function has the following signature:</p>
 <div class="highlight hl-code"><pre>
@@ -2195,22 +2197,22 @@ actions are <code>"store"</code>, <code>"append"</code>, and <code>"callback"</c
 <p>When you add an action, you need to categorize it by listing it in at least one
 of the following class attributes of Option (all are lists of strings):</p>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.ACTIONS"><code class="sig-name">Option.ACTIONS</code></dt>
+  <dt id="py:attribute:optparse.Option.ACTIONS" data-pagefind-title="optparse.Option.ACTIONS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.ACTIONS</code></dt>
   <dd><p>All actions must be listed in ACTIONS.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.STORE_ACTIONS"><code class="sig-name">Option.STORE_ACTIONS</code></dt>
+  <dt id="py:attribute:optparse.Option.STORE_ACTIONS" data-pagefind-title="optparse.Option.STORE_ACTIONS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.STORE_ACTIONS</code></dt>
   <dd><p>“store” actions are additionally listed here.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.TYPED_ACTIONS"><code class="sig-name">Option.TYPED_ACTIONS</code></dt>
+  <dt id="py:attribute:optparse.Option.TYPED_ACTIONS" data-pagefind-title="optparse.Option.TYPED_ACTIONS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.TYPED_ACTIONS</code></dt>
   <dd><p>“typed” actions are additionally listed here.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:optparse.Option.ALWAYS_TYPED_ACTIONS"><code class="sig-name">Option.ALWAYS_TYPED_ACTIONS</code></dt>
+  <dt id="py:attribute:optparse.Option.ALWAYS_TYPED_ACTIONS" data-pagefind-title="optparse.Option.ALWAYS_TYPED_ACTIONS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Option.ALWAYS_TYPED_ACTIONS</code></dt>
   <dd><p>Actions that always take a type (i.e. whose options always take a value) are
 additionally listed here.  The only effect of this is that <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>
 assigns the default type, <code>"string"</code>, to options with no explicit type
@@ -2278,28 +2280,28 @@ getting it right when it’s needed.</p>
 </ul>
 <h2 id="exceptions">Exceptions</h2>
 <dl class="py exception">
-  <dt id="py:exception:optparse.OptionError"><em class="property">exception</em> <code class="sig-name">OptionError</code></dt>
+  <dt id="py:exception:optparse.OptionError" data-pagefind-title="optparse.OptionError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">OptionError</code></dt>
   <dd><p>Raised if an <a class="reference internal" href="optparse.html#py:class:optparse.Option"><code class="xref py class docutils literal">Option</code></a> instance is created with invalid or
 inconsistent arguments.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:optparse.OptionConflictError"><em class="property">exception</em> <code class="sig-name">OptionConflictError</code></dt>
+  <dt id="py:exception:optparse.OptionConflictError" data-pagefind-title="optparse.OptionConflictError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">OptionConflictError</code></dt>
   <dd><p>Raised if conflicting options are added to an <a class="reference internal" href="optparse.html#py:class:optparse.OptionParser"><code class="xref py class docutils literal">OptionParser</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:optparse.OptionValueError"><em class="property">exception</em> <code class="sig-name">OptionValueError</code></dt>
+  <dt id="py:exception:optparse.OptionValueError" data-pagefind-title="optparse.OptionValueError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">OptionValueError</code></dt>
   <dd><p>Raised if an invalid option value is encountered on the command line.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:optparse.BadOptionError"><em class="property">exception</em> <code class="sig-name">BadOptionError</code></dt>
+  <dt id="py:exception:optparse.BadOptionError" data-pagefind-title="optparse.BadOptionError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BadOptionError</code></dt>
   <dd><p>Raised if an invalid option is passed on the command line.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:optparse.AmbiguousOptionError"><em class="property">exception</em> <code class="sig-name">AmbiguousOptionError</code></dt>
+  <dt id="py:exception:optparse.AmbiguousOptionError" data-pagefind-title="optparse.AmbiguousOptionError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">AmbiguousOptionError</code></dt>
   <dd><p>Raised if an ambiguous option is passed on the command line.</p>
 </dd>
 </dl>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>C API Stability — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -268,7 +270,7 @@ Extensions that only use the Limited API can be
 compiled once and be loaded on multiple versions of Python.
 Contents of the Limited API are <a href="stable.html#limited-api-list">listed below</a>.</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_LIMITED_API"><code class="sig-name">Py_LIMITED_API</code></dt>
+  <dt id="c:macro:Py_LIMITED_API" data-pagefind-title="Py_LIMITED_API" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_LIMITED_API</code></dt>
   <dd><p>Define this macro before including <code>Python.h</code> to opt in to only use
 the Limited API, and to select the Limited API version.</p>
 <p>Define <code>Py_LIMITED_API</code> to the value of <a class="reference internal" href="apiabiversion.html#c:macro:PY_VERSION_HEX"><code class="xref c macro docutils literal">PY_VERSION_HEX</code></a>

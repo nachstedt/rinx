@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>trace — Trace or track Python statement execution — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -375,7 +377,7 @@
       
       <h1 id="trace-trace-or-track-python-statement-execution"><code class="xref py module docutils literal">trace</code> — Trace or track Python statement execution</h1>
 <dl class="py module">
-  <dt id="py:module:trace"><code class="sig-name">trace</code></dt>
+  <dt id="py:module:trace" data-pagefind-title="trace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">trace</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/trace.py`</p>
@@ -402,12 +404,12 @@ simple as</p>
 <p>The above will execute :file:`somefile.py` and generate annotated listings of
 all Python modules imported during the execution into the current directory.</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.--help"><code class="sig-name">--help</code></dt>
+  <dt id="std:cmdoption:trace.--help" data-pagefind-title="trace.--help" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--help</code></dt>
   <dd><p>Display usage and exit.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.--version"><code class="sig-name">--version</code></dt>
+  <dt id="std:cmdoption:trace.--version" data-pagefind-title="trace.--version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--version</code></dt>
   <dd><p>Display the version of the module and exit.</p>
 </dd>
 </dl>
@@ -422,7 +424,7 @@ the <a class="reference internal" href="trace.html#std:cmdoption:trace.-t"><code
 <a class="reference internal" href="trace.html#std:cmdoption:trace.-l"><code class="xref std cmdoption docutils literal">--listfuncs</code></a> is provided, neither <a class="reference internal" href="trace.html#std:cmdoption:trace.-c"><code class="xref std cmdoption docutils literal">--count</code></a> nor
 <a class="reference internal" href="trace.html#std:cmdoption:trace.-t"><code class="xref std cmdoption docutils literal">--trace</code></a> are accepted, and vice versa.</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.-c"><a id="std:cmdoption:trace.--count"></a><code class="sig-name">-c, --count</code></dt>
+  <dt id="std:cmdoption:trace.-c" data-pagefind-title="trace.-c" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:trace.--count"></a><code class="sig-name">-c, --count</code></dt>
   <dd><p>Produce a set of annotated listing files upon program completion that shows
 how many times each statement was executed.  See also
 <a class="reference internal" href="trace.html#std:cmdoption:trace.-C"><code class="xref std cmdoption docutils literal">--coverdir</code></a>, <a class="reference internal" href="trace.html#std:cmdoption:trace.-f"><code class="xref std cmdoption docutils literal">--file</code></a> and
@@ -430,61 +432,61 @@ how many times each statement was executed.  See also
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.-t"><a id="std:cmdoption:trace.--trace"></a><code class="sig-name">-t, --trace</code></dt>
+  <dt id="std:cmdoption:trace.-t" data-pagefind-title="trace.-t" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:trace.--trace"></a><code class="sig-name">-t, --trace</code></dt>
   <dd><p>Display lines as they are executed.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.-l"><a id="std:cmdoption:trace.--listfuncs"></a><code class="sig-name">-l, --listfuncs</code></dt>
+  <dt id="std:cmdoption:trace.-l" data-pagefind-title="trace.-l" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:trace.--listfuncs"></a><code class="sig-name">-l, --listfuncs</code></dt>
   <dd><p>Display the functions executed by running the program.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.-r"><a id="std:cmdoption:trace.--report"></a><code class="sig-name">-r, --report</code></dt>
+  <dt id="std:cmdoption:trace.-r" data-pagefind-title="trace.-r" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:trace.--report"></a><code class="sig-name">-r, --report</code></dt>
   <dd><p>Produce an annotated list from an earlier program run that used the
 <a class="reference internal" href="trace.html#std:cmdoption:trace.-c"><code class="xref std cmdoption docutils literal">--count</code></a> and <a class="reference internal" href="trace.html#std:cmdoption:trace.-f"><code class="xref std cmdoption docutils literal">--file</code></a> option.  This does not
 execute any code.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.-T"><a id="std:cmdoption:trace.--trackcalls"></a><code class="sig-name">-T, --trackcalls</code></dt>
+  <dt id="std:cmdoption:trace.-T" data-pagefind-title="trace.-T" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:trace.--trackcalls"></a><code class="sig-name">-T, --trackcalls</code></dt>
   <dd><p>Display the calling relationships exposed by running the program.</p>
 </dd>
 </dl>
 <h3 id="modifiers">Modifiers</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.-f"><a id="std:cmdoption:trace.--file"></a><code class="sig-name">-f, --file=&lt;file&gt;</code></dt>
+  <dt id="std:cmdoption:trace.-f" data-pagefind-title="trace.-f" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:trace.--file"></a><code class="sig-name">-f, --file=&lt;file&gt;</code></dt>
   <dd><p>Name of a file to accumulate counts over several tracing runs.  Should be
 used with the <a class="reference internal" href="trace.html#std:cmdoption:trace.-c"><code class="xref std cmdoption docutils literal">--count</code></a> option.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.-C"><a id="std:cmdoption:trace.--coverdir"></a><code class="sig-name">-C, --coverdir=&lt;dir&gt;</code></dt>
+  <dt id="std:cmdoption:trace.-C" data-pagefind-title="trace.-C" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:trace.--coverdir"></a><code class="sig-name">-C, --coverdir=&lt;dir&gt;</code></dt>
   <dd><p>Directory where the report files go.  The coverage report for
 <code>package.module</code> is written to file :file:`{dir}/{package}/{module}.cover`.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.-m"><a id="std:cmdoption:trace.--missing"></a><code class="sig-name">-m, --missing</code></dt>
+  <dt id="std:cmdoption:trace.-m" data-pagefind-title="trace.-m" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:trace.--missing"></a><code class="sig-name">-m, --missing</code></dt>
   <dd><p>When generating annotated listings, mark lines which were not executed with
 <code>&gt;&gt;&gt;&gt;&gt;&gt;</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.-s"><a id="std:cmdoption:trace.--summary"></a><code class="sig-name">-s, --summary</code></dt>
+  <dt id="std:cmdoption:trace.-s" data-pagefind-title="trace.-s" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:trace.--summary"></a><code class="sig-name">-s, --summary</code></dt>
   <dd><p>When using <a class="reference internal" href="trace.html#std:cmdoption:trace.-c"><code class="xref std cmdoption docutils literal">--count</code></a> or <a class="reference internal" href="trace.html#std:cmdoption:trace.-r"><code class="xref std cmdoption docutils literal">--report</code></a>, write a brief
 summary to stdout for each file processed.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.-R"><a id="std:cmdoption:trace.--no-report"></a><code class="sig-name">-R, --no-report</code></dt>
+  <dt id="std:cmdoption:trace.-R" data-pagefind-title="trace.-R" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:trace.--no-report"></a><code class="sig-name">-R, --no-report</code></dt>
   <dd><p>Do not generate annotated listings.  This is useful if you intend to make
 several runs with <a class="reference internal" href="trace.html#std:cmdoption:trace.-c"><code class="xref std cmdoption docutils literal">--count</code></a>, and then produce a single set of
 annotated listings at the end.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.-g"><a id="std:cmdoption:trace.--timing"></a><code class="sig-name">-g, --timing</code></dt>
+  <dt id="std:cmdoption:trace.-g" data-pagefind-title="trace.-g" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:trace.--timing"></a><code class="sig-name">-g, --timing</code></dt>
   <dd><p>Prefix each line with the time since the program started.  Only used while
 tracing.</p>
 </dd>
@@ -492,13 +494,13 @@ tracing.</p>
 <h3 id="filters">Filters</h3>
 <p>These options may be repeated multiple times.</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.--ignore-module"><code class="sig-name">--ignore-module=&lt;mod&gt;</code></dt>
+  <dt id="std:cmdoption:trace.--ignore-module" data-pagefind-title="trace.--ignore-module" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--ignore-module=&lt;mod&gt;</code></dt>
   <dd><p>Ignore each of the given module names and its submodules (if it is a
 package).  The argument can be a list of names separated by a comma.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.--ignore-dir"><code class="sig-name">--ignore-dir=&lt;dir&gt;</code></dt>
+  <dt id="std:cmdoption:trace.--ignore-dir" data-pagefind-title="trace.--ignore-dir" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--ignore-dir=&lt;dir&gt;</code></dt>
   <dd><p>Ignore all modules and packages in the named directory and subdirectories.
 The argument can be a list of directories separated by <a class="reference internal" href="os.html#py:data:os.pathsep"><code class="xref py data docutils literal">os.pathsep</code></a>.</p>
 </dd>
@@ -506,7 +508,7 @@ The argument can be a list of directories separated by <a class="reference inter
 <a id="trace-api"></a>
 <h2 id="programmatic-interface">Programmatic Interface</h2>
 <dl class="py class">
-  <dt id="py:class:trace.Trace"><em class="property">class</em> <code class="sig-name">Trace(count=1, trace=1, countfuncs=0, countcallers=0, ignoremods=(), ignoredirs=(), infile=None, outfile=None, timing=False)</code></dt>
+  <dt id="py:class:trace.Trace" data-pagefind-title="trace.Trace" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Trace(count=1, trace=1, countfuncs=0, countcallers=0, ignoremods=(), ignoredirs=(), infile=None, outfile=None, timing=False)</code></dt>
   <dd><p>Create an object to trace execution of a single statement or expression.  All
 parameters are optional.  <em>count</em> enables counting of line numbers.  <em>trace</em>
 enables line execution tracing.  <em>countfuncs</em> enables listing of the
@@ -518,14 +520,14 @@ information.  <em>outfile</em> is the name of the file in which to write updated
 count information.  <em>timing</em> enables a timestamp relative to when tracing was
 started to be displayed.</p>
 <dl class="py method">
-  <dt id="py:method:trace.Trace.run"><code class="sig-name">run(cmd)</code></dt>
+  <dt id="py:method:trace.Trace.run" data-pagefind-title="trace.Trace.run" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">run(cmd)</code></dt>
   <dd><p>Execute the command and gather statistics from the execution with
 the current tracing parameters.  <em>cmd</em> must be a string or code object,
 suitable for passing into <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:trace.Trace.runctx"><code class="sig-name">runctx(cmd, globals=None, locals=None)</code></dt>
+  <dt id="py:method:trace.Trace.runctx" data-pagefind-title="trace.Trace.runctx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">runctx(cmd, globals=None, locals=None)</code></dt>
   <dd><p>Execute the command and gather statistics from the execution with the
 current tracing parameters, in the defined global and local
 environments.  If not defined, <em>globals</em> and <em>locals</em> default to empty
@@ -533,13 +535,13 @@ dictionaries.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:trace.Trace.runfunc"><code class="sig-name">runfunc(func, /, *args, **kwds)</code></dt>
+  <dt id="py:method:trace.Trace.runfunc" data-pagefind-title="trace.Trace.runfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">runfunc(func, /, *args, **kwds)</code></dt>
   <dd><p>Call <em>func</em> with the given arguments under control of the <a class="reference internal" href="trace.html#py:class:trace.Trace"><code class="xref py class docutils literal">Trace</code></a>
 object with the current tracing parameters.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:trace.Trace.results"><code class="sig-name">results()</code></dt>
+  <dt id="py:method:trace.Trace.results" data-pagefind-title="trace.Trace.results" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">results()</code></dt>
   <dd><p>Return a <a class="reference internal" href="trace.html#py:class:trace.CoverageResults"><code class="xref py class docutils literal">CoverageResults</code></a> object that contains the cumulative
 results of all previous calls to <code>run</code>, <code>runctx</code> and <code>runfunc</code>
 for the given <a class="reference internal" href="trace.html#py:class:trace.Trace"><code class="xref py class docutils literal">Trace</code></a> instance.  Does not reset the accumulated
@@ -549,16 +551,16 @@ trace results.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:trace.CoverageResults"><em class="property">class</em> <code class="sig-name">CoverageResults</code></dt>
+  <dt id="py:class:trace.CoverageResults" data-pagefind-title="trace.CoverageResults" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">CoverageResults</code></dt>
   <dd><p>A container for coverage results, created by <a class="reference internal" href="trace.html#py:method:trace.Trace.results"><code class="xref py method docutils literal">Trace.results()</code></a>.  Should
 not be created directly by the user.</p>
 <dl class="py method">
-  <dt id="py:method:trace.CoverageResults.update"><code class="sig-name">update(other)</code></dt>
+  <dt id="py:method:trace.CoverageResults.update" data-pagefind-title="trace.CoverageResults.update" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">update(other)</code></dt>
   <dd><p>Merge in data from another <a class="reference internal" href="trace.html#py:class:trace.CoverageResults"><code class="xref py class docutils literal">CoverageResults</code></a> object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:trace.CoverageResults.write_results"><code class="sig-name">write_results(show_missing=True, summary=False, coverdir=None, *, ignore_missing_files=False)</code></dt>
+  <dt id="py:method:trace.CoverageResults.write_results" data-pagefind-title="trace.CoverageResults.write_results" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">write_results(show_missing=True, summary=False, coverdir=None, *, ignore_missing_files=False)</code></dt>
   <dd><p>Write coverage results.  Set <em>show_missing</em> to show lines that had no
 hits.  Set <em>summary</em> to include in the output the coverage summary per
 module.  <em>coverdir</em> specifies the directory into which the coverage

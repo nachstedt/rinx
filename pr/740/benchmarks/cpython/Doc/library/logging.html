@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>logging — Logging facility for Python — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -430,7 +432,7 @@
       
       <h1 id="logging-logging-facility-for-python"><code class="xref py module docutils literal">logging</code> — Logging facility for Python</h1>
 <dl class="py module">
-  <dt id="py:module:logging"><code class="sig-name">logging</code></dt>
+  <dt id="py:module:logging" data-pagefind-title="logging" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">logging</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -538,9 +540,9 @@ and identical to it if you organise your loggers on a per-module basis using
 the recommended construction <code>logging.getLogger(__name__)</code>.  That’s because
 in a module, <code>__name__</code> is the module’s name in the Python package namespace.</p>
 <dl class="py class">
-  <dt id="py:class:logging.Logger"><em class="property">class</em> <code class="sig-name">Logger</code></dt>
+  <dt id="py:class:logging.Logger" data-pagefind-title="logging.Logger" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Logger</code></dt>
   <dd><dl class="py attribute">
-  <dt id="py:attribute:logging.Logger.name"><code class="sig-name">Logger.name</code></dt>
+  <dt id="py:attribute:logging.Logger.name" data-pagefind-title="logging.Logger.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.name</code></dt>
   <dd><p>This is the logger’s name, and is the value that was passed to <a class="reference internal" href="logging.html#py:function:logging.getLogger"><code class="xref py function docutils literal">getLogger()</code></a>
 to obtain the logger.</p>
 <div class="admonition note">
@@ -550,7 +552,7 @@ to obtain the logger.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:logging.Logger.level"><code class="sig-name">Logger.level</code></dt>
+  <dt id="py:attribute:logging.Logger.level" data-pagefind-title="logging.Logger.level" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.level</code></dt>
   <dd><p>The threshold of this logger, as set by the <a class="reference internal" href="logging.html#py:method:logging.Logger.setLevel"><code class="xref py method docutils literal">setLevel()</code></a> method.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -560,7 +562,7 @@ which has checks for the level passed to it.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:logging.Logger.parent"><code class="sig-name">Logger.parent</code></dt>
+  <dt id="py:attribute:logging.Logger.parent" data-pagefind-title="logging.Logger.parent" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.parent</code></dt>
   <dd><p>The parent logger of this logger. It may change based on later instantiation
 of loggers which are higher up in the namespace hierarchy.</p>
 <div class="admonition note">
@@ -570,7 +572,7 @@ of loggers which are higher up in the namespace hierarchy.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:logging.Logger.propagate"><code class="sig-name">Logger.propagate</code></dt>
+  <dt id="py:attribute:logging.Logger.propagate" data-pagefind-title="logging.Logger.propagate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.propagate</code></dt>
   <dd><p>If this attribute evaluates to true, events logged to this logger will be
 passed to the handlers of higher level (ancestor) loggers, in addition to
 any handlers attached to this logger. Messages are passed directly to the
@@ -601,7 +603,7 @@ propagation take care of the rest.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:logging.Logger.handlers"><code class="sig-name">Logger.handlers</code></dt>
+  <dt id="py:attribute:logging.Logger.handlers" data-pagefind-title="logging.Logger.handlers" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.handlers</code></dt>
   <dd><p>The list of handlers directly attached to this logger instance.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -612,7 +614,7 @@ thread-safe operation.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:logging.Logger.disabled"><code class="sig-name">Logger.disabled</code></dt>
+  <dt id="py:attribute:logging.Logger.disabled" data-pagefind-title="logging.Logger.disabled" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.disabled</code></dt>
   <dd><p>This attribute disables handling of any events. It is set to <code>False</code> in the
 initializer, and only changed by logging configuration code.</p>
 <div class="admonition note">
@@ -622,7 +624,7 @@ initializer, and only changed by logging configuration code.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.setLevel"><code class="sig-name">Logger.setLevel(level)</code></dt>
+  <dt id="py:method:logging.Logger.setLevel" data-pagefind-title="logging.Logger.setLevel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.setLevel(level)</code></dt>
   <dd><p>Sets the threshold for this logger to <em>level</em>. Logging messages which are less
 severe than <em>level</em> will be ignored; logging messages which have severity <em>level</em>
 or higher will be emitted by whichever handler or handlers service this logger,
@@ -651,7 +653,7 @@ as integers, and methods such as e.g. <a class="reference internal" href="loggin
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.isEnabledFor"><code class="sig-name">Logger.isEnabledFor(level)</code></dt>
+  <dt id="py:method:logging.Logger.isEnabledFor" data-pagefind-title="logging.Logger.isEnabledFor" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.isEnabledFor(level)</code></dt>
   <dd><p>Indicates if a message of severity <em>level</em> would be processed by this logger.
 This method checks first the module-level level set by
 <code>logging.disable(level)</code> and then the logger’s effective level as determined
@@ -659,7 +661,7 @@ by <a class="reference internal" href="logging.html#py:method:logging.Logger.get
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.getEffectiveLevel"><code class="sig-name">Logger.getEffectiveLevel()</code></dt>
+  <dt id="py:method:logging.Logger.getEffectiveLevel" data-pagefind-title="logging.Logger.getEffectiveLevel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.getEffectiveLevel()</code></dt>
   <dd><p>Indicates the effective level for this logger. If a value other than
 <a class="reference internal" href="logging.html#py:data:logging.NOTSET"><code class="xref py data docutils literal">NOTSET</code></a> has been set using <a class="reference internal" href="logging.html#py:method:logging.Logger.setLevel"><code class="xref py method docutils literal">setLevel()</code></a>, it is returned. Otherwise,
 the hierarchy is traversed towards the root until a value other than
@@ -669,7 +671,7 @@ etc.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.getChild"><code class="sig-name">Logger.getChild(suffix)</code></dt>
+  <dt id="py:method:logging.Logger.getChild" data-pagefind-title="logging.Logger.getChild" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.getChild(suffix)</code></dt>
   <dd><p>Returns a logger which is a descendant to this logger, as determined by the suffix.
 Thus, <code>logging.getLogger('abc').getChild('def.ghi')</code> would return the same
 logger as would be returned by <code>logging.getLogger('abc.def.ghi')</code>. This is a
@@ -681,7 +683,7 @@ rather than a literal string.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.getChildren"><code class="sig-name">Logger.getChildren()</code></dt>
+  <dt id="py:method:logging.Logger.getChildren" data-pagefind-title="logging.Logger.getChildren" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.getChildren()</code></dt>
   <dd><p>Returns a set of loggers which are immediate children of this logger. So for
 example <code>logging.getLogger().getChildren()</code> might return a set containing
 loggers named <code>foo</code> and <code>bar</code>, but a logger named <code>foo.bar</code> wouldn’t be
@@ -694,7 +696,7 @@ named <code>foo.bar.baz</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.debug"><code class="sig-name">Logger.debug(msg, *args, **kwargs)</code></dt>
+  <dt id="py:method:logging.Logger.debug" data-pagefind-title="logging.Logger.debug" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.debug(msg, *args, **kwargs)</code></dt>
   <dd><p>Logs a message with level <a class="reference internal" href="logging.html#py:data:logging.DEBUG"><code class="xref py data docutils literal">DEBUG</code></a> on this logger. The <em>msg</em> is the
 message format string, and the <em>args</em> are the arguments which are merged into
 <em>msg</em> using the string formatting operator. (Note that this means that you can
@@ -780,13 +782,13 @@ the message will be sent to the handler set on <a class="reference internal" hre
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.info"><code class="sig-name">Logger.info(msg, *args, **kwargs)</code></dt>
+  <dt id="py:method:logging.Logger.info" data-pagefind-title="logging.Logger.info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.info(msg, *args, **kwargs)</code></dt>
   <dd><p>Logs a message with level <a class="reference internal" href="logging.html#py:data:logging.INFO"><code class="xref py data docutils literal">INFO</code></a> on this logger. The arguments are
 interpreted as for <a class="reference internal" href="logging.html#py:method:logging.Logger.debug"><code class="xref py method docutils literal">debug()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.warning"><code class="sig-name">Logger.warning(msg, *args, **kwargs)</code></dt>
+  <dt id="py:method:logging.Logger.warning" data-pagefind-title="logging.Logger.warning" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.warning(msg, *args, **kwargs)</code></dt>
   <dd><p>Logs a message with level <a class="reference internal" href="logging.html#py:data:logging.WARNING"><code class="xref py data docutils literal">WARNING</code></a> on this logger. The arguments are
 interpreted as for <a class="reference internal" href="logging.html#py:method:logging.Logger.debug"><code class="xref py method docutils literal">debug()</code></a>.</p>
 <div class="admonition note">
@@ -798,42 +800,42 @@ it - use <code>warning</code> instead.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.error"><code class="sig-name">Logger.error(msg, *args, **kwargs)</code></dt>
+  <dt id="py:method:logging.Logger.error" data-pagefind-title="logging.Logger.error" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.error(msg, *args, **kwargs)</code></dt>
   <dd><p>Logs a message with level <a class="reference internal" href="logging.html#py:data:logging.ERROR"><code class="xref py data docutils literal">ERROR</code></a> on this logger. The arguments are
 interpreted as for <a class="reference internal" href="logging.html#py:method:logging.Logger.debug"><code class="xref py method docutils literal">debug()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.critical"><code class="sig-name">Logger.critical(msg, *args, **kwargs)</code></dt>
+  <dt id="py:method:logging.Logger.critical" data-pagefind-title="logging.Logger.critical" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.critical(msg, *args, **kwargs)</code></dt>
   <dd><p>Logs a message with level <a class="reference internal" href="logging.html#py:data:logging.CRITICAL"><code class="xref py data docutils literal">CRITICAL</code></a> on this logger. The arguments are
 interpreted as for <a class="reference internal" href="logging.html#py:method:logging.Logger.debug"><code class="xref py method docutils literal">debug()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.log"><code class="sig-name">Logger.log(level, msg, *args, **kwargs)</code></dt>
+  <dt id="py:method:logging.Logger.log" data-pagefind-title="logging.Logger.log" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.log(level, msg, *args, **kwargs)</code></dt>
   <dd><p>Logs a message with integer level <em>level</em> on this logger. The other arguments are
 interpreted as for <a class="reference internal" href="logging.html#py:method:logging.Logger.debug"><code class="xref py method docutils literal">debug()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.exception"><code class="sig-name">Logger.exception(msg, *args, **kwargs)</code></dt>
+  <dt id="py:method:logging.Logger.exception" data-pagefind-title="logging.Logger.exception" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.exception(msg, *args, **kwargs)</code></dt>
   <dd><p>Logs a message with level <a class="reference internal" href="logging.html#py:data:logging.ERROR"><code class="xref py data docutils literal">ERROR</code></a> on this logger. The arguments are
 interpreted as for <a class="reference internal" href="logging.html#py:method:logging.Logger.debug"><code class="xref py method docutils literal">debug()</code></a>. Exception info is added to the logging
 message. This method should only be called from an exception handler.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.addFilter"><code class="sig-name">Logger.addFilter(filter)</code></dt>
+  <dt id="py:method:logging.Logger.addFilter" data-pagefind-title="logging.Logger.addFilter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.addFilter(filter)</code></dt>
   <dd><p>Adds the specified filter <em>filter</em> to this logger.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.removeFilter"><code class="sig-name">Logger.removeFilter(filter)</code></dt>
+  <dt id="py:method:logging.Logger.removeFilter" data-pagefind-title="logging.Logger.removeFilter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.removeFilter(filter)</code></dt>
   <dd><p>Removes the specified filter <em>filter</em> from this logger.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.filter"><code class="sig-name">Logger.filter(record)</code></dt>
+  <dt id="py:method:logging.Logger.filter" data-pagefind-title="logging.Logger.filter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.filter(record)</code></dt>
   <dd><p>Apply this logger’s filters to the record and return <code>True</code> if the
 record is to be processed. The filters are consulted in turn, until one of
 them returns a false value. If none of them return a false value, the record
@@ -842,17 +844,17 @@ further processing of the record occurs.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.addHandler"><code class="sig-name">Logger.addHandler(hdlr)</code></dt>
+  <dt id="py:method:logging.Logger.addHandler" data-pagefind-title="logging.Logger.addHandler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.addHandler(hdlr)</code></dt>
   <dd><p>Adds the specified handler <em>hdlr</em> to this logger.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.removeHandler"><code class="sig-name">Logger.removeHandler(hdlr)</code></dt>
+  <dt id="py:method:logging.Logger.removeHandler" data-pagefind-title="logging.Logger.removeHandler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.removeHandler(hdlr)</code></dt>
   <dd><p>Removes the specified handler <em>hdlr</em> from this logger.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.findCaller"><code class="sig-name">Logger.findCaller(stack_info=False, stacklevel=1)</code></dt>
+  <dt id="py:method:logging.Logger.findCaller" data-pagefind-title="logging.Logger.findCaller" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.findCaller(stack_info=False, stacklevel=1)</code></dt>
   <dd><p>Finds the caller’s source filename and line number. Returns the filename, line
 number, function name and stack information as a 4-element tuple. The stack
 information is returned as <code>None</code> unless <em>stack_info</em> is <code>True</code>.</p>
@@ -865,7 +867,7 @@ calls it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.handle"><code class="sig-name">Logger.handle(record)</code></dt>
+  <dt id="py:method:logging.Logger.handle" data-pagefind-title="logging.Logger.handle" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.handle(record)</code></dt>
   <dd><p>Handles a record by passing it to all handlers associated with this logger and
 its ancestors (until a false value of <em>propagate</em> is found). This method is used
 for unpickled records received from a socket, as well as those created locally.
@@ -873,13 +875,13 @@ Logger-level filtering is applied using <a class="reference internal" href="logg
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.makeRecord"><code class="sig-name">Logger.makeRecord(name, level, fn, lno, msg, args, exc_info, func=None, extra=None, sinfo=None)</code></dt>
+  <dt id="py:method:logging.Logger.makeRecord" data-pagefind-title="logging.Logger.makeRecord" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.makeRecord(name, level, fn, lno, msg, args, exc_info, func=None, extra=None, sinfo=None)</code></dt>
   <dd><p>This is a factory method which can be overridden in subclasses to create
 specialized <a class="reference internal" href="logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> instances.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Logger.hasHandlers"><code class="sig-name">Logger.hasHandlers()</code></dt>
+  <dt id="py:method:logging.Logger.hasHandlers" data-pagefind-title="logging.Logger.hasHandlers" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Logger.hasHandlers()</code></dt>
   <dd><p>Checks to see if this logger has any handlers configured. This is done by
 looking for handlers in this logger and its parents in the logger hierarchy.
 Returns <code>True</code> if a handler was found, else <code>False</code>. The method stops searching
@@ -918,7 +920,7 @@ name is lost.</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:logging.NOTSET"><code class="sig-name">NOTSET</code></dt>
+  <dt id="py:data:logging.NOTSET" data-pagefind-title="logging.NOTSET" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">NOTSET</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -935,7 +937,7 @@ all events are handled.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:logging.DEBUG"><code class="sig-name">DEBUG</code></dt>
+  <dt id="py:data:logging.DEBUG" data-pagefind-title="logging.DEBUG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DEBUG</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -948,7 +950,7 @@ diagnose a problem.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:logging.INFO"><code class="sig-name">INFO</code></dt>
+  <dt id="py:data:logging.INFO" data-pagefind-title="logging.INFO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">INFO</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -960,7 +962,7 @@ as expected.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:logging.WARNING"><code class="sig-name">WARNING</code></dt>
+  <dt id="py:data:logging.WARNING" data-pagefind-title="logging.WARNING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">WARNING</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -976,7 +978,7 @@ expected.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:logging.ERROR"><code class="sig-name">ERROR</code></dt>
+  <dt id="py:data:logging.ERROR" data-pagefind-title="logging.ERROR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ERROR</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -989,7 +991,7 @@ perform some function.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:logging.CRITICAL"><code class="sig-name">CRITICAL</code></dt>
+  <dt id="py:data:logging.CRITICAL" data-pagefind-title="logging.CRITICAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CRITICAL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1009,32 +1011,32 @@ is never instantiated directly; this class acts as a base for more useful
 subclasses. However, the <code class="xref py method docutils literal">__init__()</code> method in subclasses needs to call
 <a class="reference internal" href="logging.html#py:method:logging.Handler.__init__"><code class="xref py method docutils literal">Handler.__init__()</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:logging.Handler"><em class="property">class</em> <code class="sig-name">Handler</code></dt>
+  <dt id="py:class:logging.Handler" data-pagefind-title="logging.Handler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Handler</code></dt>
   <dd><dl class="py method">
-  <dt id="py:method:logging.Handler.__init__"><code class="sig-name">Handler.__init__(level=NOTSET)</code></dt>
+  <dt id="py:method:logging.Handler.__init__" data-pagefind-title="logging.Handler.__init__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Handler.__init__(level=NOTSET)</code></dt>
   <dd><p>Initializes the <a class="reference internal" href="logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a> instance by setting its level, setting the list
 of filters to the empty list and creating a lock (using <a class="reference internal" href="logging.html#py:method:logging.Handler.createLock"><code class="xref py method docutils literal">createLock()</code></a>) for
 serializing access to an I/O mechanism.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Handler.createLock"><code class="sig-name">Handler.createLock()</code></dt>
+  <dt id="py:method:logging.Handler.createLock" data-pagefind-title="logging.Handler.createLock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Handler.createLock()</code></dt>
   <dd><p>Initializes a thread lock which can be used to serialize access to underlying
 I/O functionality which may not be threadsafe.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Handler.acquire"><code class="sig-name">Handler.acquire()</code></dt>
+  <dt id="py:method:logging.Handler.acquire" data-pagefind-title="logging.Handler.acquire" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Handler.acquire()</code></dt>
   <dd><p>Acquires the thread lock created with <a class="reference internal" href="logging.html#py:method:logging.Handler.createLock"><code class="xref py method docutils literal">createLock()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Handler.release"><code class="sig-name">Handler.release()</code></dt>
+  <dt id="py:method:logging.Handler.release" data-pagefind-title="logging.Handler.release" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Handler.release()</code></dt>
   <dd><p>Releases the thread lock acquired with <a class="reference internal" href="logging.html#py:method:logging.Handler.acquire"><code class="xref py method docutils literal">acquire()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Handler.setLevel"><code class="sig-name">Handler.setLevel(level)</code></dt>
+  <dt id="py:method:logging.Handler.setLevel" data-pagefind-title="logging.Handler.setLevel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Handler.setLevel(level)</code></dt>
   <dd><p>Sets the threshold for this handler to <em>level</em>. Logging messages which are
 less severe than <em>level</em> will be ignored. When a handler is created, the
 level is set to <a class="reference internal" href="logging.html#py:data:logging.NOTSET"><code class="xref py data docutils literal">NOTSET</code></a> (which causes all messages to be
@@ -1049,23 +1051,23 @@ such as <a class="reference internal" href="logging.html#py:data:logging.INFO"><
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Handler.setFormatter"><code class="sig-name">Handler.setFormatter(fmt)</code></dt>
+  <dt id="py:method:logging.Handler.setFormatter" data-pagefind-title="logging.Handler.setFormatter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Handler.setFormatter(fmt)</code></dt>
   <dd><p>Sets the formatter for this handler to <em>fmt</em>.
 The <em>fmt</em> argument must be a <a class="reference internal" href="logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">Formatter</code></a> instance or <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Handler.addFilter"><code class="sig-name">Handler.addFilter(filter)</code></dt>
+  <dt id="py:method:logging.Handler.addFilter" data-pagefind-title="logging.Handler.addFilter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Handler.addFilter(filter)</code></dt>
   <dd><p>Adds the specified filter <em>filter</em> to this handler.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Handler.removeFilter"><code class="sig-name">Handler.removeFilter(filter)</code></dt>
+  <dt id="py:method:logging.Handler.removeFilter" data-pagefind-title="logging.Handler.removeFilter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Handler.removeFilter(filter)</code></dt>
   <dd><p>Removes the specified filter <em>filter</em> from this handler.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Handler.filter"><code class="sig-name">Handler.filter(record)</code></dt>
+  <dt id="py:method:logging.Handler.filter" data-pagefind-title="logging.Handler.filter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Handler.filter(record)</code></dt>
   <dd><p>Apply this handler’s filters to the record and return <code>True</code> if the
 record is to be processed. The filters are consulted in turn, until one of
 them returns a false value. If none of them return a false value, the record
@@ -1074,13 +1076,13 @@ record.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Handler.flush"><code class="sig-name">Handler.flush()</code></dt>
+  <dt id="py:method:logging.Handler.flush" data-pagefind-title="logging.Handler.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Handler.flush()</code></dt>
   <dd><p>Ensure all logging output has been flushed. This version does nothing and is
 intended to be implemented by subclasses.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Handler.close"><code class="sig-name">Handler.close()</code></dt>
+  <dt id="py:method:logging.Handler.close" data-pagefind-title="logging.Handler.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Handler.close()</code></dt>
   <dd><p>Tidy up any resources used by the handler. This version does no output
 but removes the handler from an internal map of handlers, which is used
 for handler lookup by name.</p>
@@ -1089,14 +1091,14 @@ methods.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Handler.handle"><code class="sig-name">Handler.handle(record)</code></dt>
+  <dt id="py:method:logging.Handler.handle" data-pagefind-title="logging.Handler.handle" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Handler.handle(record)</code></dt>
   <dd><p>Conditionally emits the specified logging record, depending on filters which may
 have been added to the handler. Wraps the actual emission of the record with
 acquisition/release of the I/O thread lock.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Handler.handleError"><code class="sig-name">Handler.handleError(record)</code></dt>
+  <dt id="py:method:logging.Handler.handleError" data-pagefind-title="logging.Handler.handleError" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Handler.handleError(record)</code></dt>
   <dd><p>This method should be called from handlers when an exception is encountered
 during an <a class="reference internal" href="logging.html#py:method:logging.Handler.emit"><code class="xref py method docutils literal">emit()</code></a> call. If the module-level attribute
 <a class="reference internal" href="logging.html#py:data:logging.raiseExceptions"><code class="xref py data docutils literal">raiseExceptions</code></a> is <code>False</code>, exceptions get silently ignored. This is
@@ -1109,13 +1111,13 @@ more useful during development).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Handler.format"><code class="sig-name">Handler.format(record)</code></dt>
+  <dt id="py:method:logging.Handler.format" data-pagefind-title="logging.Handler.format" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Handler.format(record)</code></dt>
   <dd><p>Do formatting for a record - if a formatter is set, use it. Otherwise, use the
 default formatter for the module.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Handler.emit"><code class="sig-name">Handler.emit(record)</code></dt>
+  <dt id="py:method:logging.Handler.emit" data-pagefind-title="logging.Handler.emit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Handler.emit(record)</code></dt>
   <dd><p>Do whatever it takes to actually log the specified logging record. This version
 is intended to be implemented by subclasses and so raises a
 <a class="reference internal" href="exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError</code></a>.</p>
@@ -1146,7 +1148,7 @@ tries to acquire the module-level lock <em>after</em> the handler-level lock
 <p>For a list of handlers included as standard, see <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>.</p>
 <h2 id="formatter-objects">Formatter Objects</h2>
 <dl class="py class">
-  <dt id="py:class:logging.Formatter"><em class="property">class</em> <code class="sig-name">Formatter(fmt=None, datefmt=None, style='%', validate=True, *, defaults=None)</code></dt>
+  <dt id="py:class:logging.Formatter" data-pagefind-title="logging.Formatter" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Formatter(fmt=None, datefmt=None, style='%', validate=True, *, defaults=None)</code></dt>
   <dd><p>Responsible for converting a <a class="reference internal" href="logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> to an output string
 to be interpreted by a human or external system.</p>
 <dl>
@@ -1204,7 +1206,7 @@ to use <code>{</code>- and <code>$</code>-formatting for log messages.</p>
 <p>Added the <em>defaults</em> parameter.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.Formatter.format"><code class="sig-name">format(record)</code></dt>
+  <dt id="py:method:logging.Formatter.format" data-pagefind-title="logging.Formatter.format" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">format(record)</code></dt>
   <dd><p>The record’s attribute dictionary is used as the operand to a string
 formatting operation. Returns the resulting string. Before formatting the
 dictionary, a couple of preparatory steps are carried out. The <em>message</em>
@@ -1225,7 +1227,7 @@ information, using <a class="reference internal" href="logging.html#py:method:lo
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Formatter.formatTime"><code class="sig-name">formatTime(record, datefmt=None)</code></dt>
+  <dt id="py:method:logging.Formatter.formatTime" data-pagefind-title="logging.Formatter.formatTime" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">formatTime(record, datefmt=None)</code></dt>
   <dd><p>This method should be called from <a class="reference internal" href="logging.html#py:method:logging.Formatter.format"><code class="xref py method docutils literal">format()</code></a> by a formatter which
 wants to make use of a formatted time. This method can be overridden in
 formatters to provide for any specific requirement, but the basic behavior
@@ -1263,7 +1265,7 @@ and <code>default_msec_format</code> (for appending the millisecond value).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Formatter.formatException"><code class="sig-name">formatException(exc_info)</code></dt>
+  <dt id="py:method:logging.Formatter.formatException" data-pagefind-title="logging.Formatter.formatException" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">formatException(exc_info)</code></dt>
   <dd><p>Formats the specified exception information (a standard exception tuple as
 returned by <a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info()</code></a>) as a string. This default implementation
 just uses <a class="reference internal" href="traceback.html#py:function:traceback.print_exception"><code class="xref py function docutils literal">traceback.print_exception()</code></a>. The resulting string is
@@ -1271,7 +1273,7 @@ returned.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.Formatter.formatStack"><code class="sig-name">formatStack(stack_info)</code></dt>
+  <dt id="py:method:logging.Formatter.formatStack" data-pagefind-title="logging.Formatter.formatStack" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">formatStack(stack_info)</code></dt>
   <dd><p>Formats the specified stack information (a string as returned by
 <a class="reference internal" href="traceback.html#py:function:traceback.print_stack"><code class="xref py function docutils literal">traceback.print_stack()</code></a>, but with the last newline removed) as a
 string. This default implementation just returns the input value.</p>
@@ -1280,14 +1282,14 @@ string. This default implementation just returns the input value.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:logging.BufferingFormatter"><em class="property">class</em> <code class="sig-name">BufferingFormatter(linefmt=None)</code></dt>
+  <dt id="py:class:logging.BufferingFormatter" data-pagefind-title="logging.BufferingFormatter" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BufferingFormatter(linefmt=None)</code></dt>
   <dd><p>A base formatter class suitable for subclassing when you want to format a
 number of records. You can pass a <a class="reference internal" href="logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">Formatter</code></a> instance which you want
 to use to format each line (that corresponds to a single record). If not
 specified, the default formatter (which just outputs the event message) is
 used as the line formatter.</p>
 <dl class="py method">
-  <dt id="py:method:logging.BufferingFormatter.formatHeader"><code class="sig-name">formatHeader(records)</code></dt>
+  <dt id="py:method:logging.BufferingFormatter.formatHeader" data-pagefind-title="logging.BufferingFormatter.formatHeader" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">formatHeader(records)</code></dt>
   <dd><p>Return a header for a list of <em>records</em>. The base implementation just
 returns the empty string. You will need to override this method if you
 want specific behaviour, e.g. to show the count of records, a title or a
@@ -1295,7 +1297,7 @@ separator line.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.BufferingFormatter.formatFooter"><code class="sig-name">formatFooter(records)</code></dt>
+  <dt id="py:method:logging.BufferingFormatter.formatFooter" data-pagefind-title="logging.BufferingFormatter.formatFooter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">formatFooter(records)</code></dt>
   <dd><p>Return a footer for a list of <em>records</em>. The base implementation just
 returns the empty string. You will need to override this method if you
 want specific behaviour, e.g. to show the count of records or a separator
@@ -1303,7 +1305,7 @@ line.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.BufferingFormatter.format"><code class="sig-name">format(records)</code></dt>
+  <dt id="py:method:logging.BufferingFormatter.format" data-pagefind-title="logging.BufferingFormatter.format" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">format(records)</code></dt>
   <dd><p>Return formatted text for a list of <em>records</em>. The base implementation
 just returns the empty string if there are no records; otherwise, it
 returns the concatenation of the header, each record formatted with the
@@ -1321,12 +1323,12 @@ initialized with ‘A.B’ will allow events logged by loggers ‘A.B’, ‘A.B
 ‘A.B.C.D’, ‘A.B.D’ etc. but not ‘A.BB’, ‘B.A.B’ etc. If initialized with the
 empty string, all events are passed.</p>
 <dl class="py class">
-  <dt id="py:class:logging.Filter"><em class="property">class</em> <code class="sig-name">Filter(name='')</code></dt>
+  <dt id="py:class:logging.Filter" data-pagefind-title="logging.Filter" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Filter(name='')</code></dt>
   <dd><p>Returns an instance of the <a class="reference internal" href="logging.html#py:class:logging.Filter"><code class="xref py class docutils literal">Filter</code></a> class. If <em>name</em> is specified, it
 names a logger which, together with its children, will have its events allowed
 through the filter. If <em>name</em> is the empty string, allows every event.</p>
 <dl class="py method">
-  <dt id="py:method:logging.Filter.filter"><code class="sig-name">filter(record)</code></dt>
+  <dt id="py:method:logging.Filter.filter" data-pagefind-title="logging.Filter.filter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">filter(record)</code></dt>
   <dd><p>Is the specified record to be logged? Returns false for no, true for
 yes. Filters can either modify log records in-place or return a completely
 different record instance which will replace the original
@@ -1376,7 +1378,7 @@ every time something is logged, and can be created manually via
 <a class="reference internal" href="logging.html#py:function:logging.makeLogRecord"><code class="xref py function docutils literal">makeLogRecord()</code></a> (for example, from a pickled event received over the
 wire).</p>
 <dl class="py class">
-  <dt id="py:class:logging.LogRecord"><em class="property">class</em> <code class="sig-name">LogRecord(name, level, pathname, lineno, msg, args, exc_info, func=None, sinfo=None)</code></dt>
+  <dt id="py:class:logging.LogRecord" data-pagefind-title="logging.LogRecord" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">LogRecord(name, level, pathname, lineno, msg, args, exc_info, func=None, sinfo=None)</code></dt>
   <dd><p>Contains all the information pertinent to the event being logged.</p>
 <p>The primary information is passed in <em>msg</em> and <em>args</em>,
 which are combined using <code>msg % args</code> to create
@@ -1446,7 +1448,7 @@ up to the logging call.</p>
 </dl>
 <p>:type sinfo: str | None</p>
 <dl class="py method">
-  <dt id="py:method:logging.LogRecord.getMessage"><code class="sig-name">getMessage()</code></dt>
+  <dt id="py:method:logging.LogRecord.getMessage" data-pagefind-title="logging.LogRecord.getMessage" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getMessage()</code></dt>
   <dd><p>Returns the message for this <a class="reference internal" href="logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> instance after merging any
 user-supplied arguments with the message. If the user-supplied message
 argument to the logging call is not a string, <a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a> is called on it to
@@ -1733,7 +1735,7 @@ creation of this record.</p>
 information into logging calls. For a usage example, see the section on
 <a href="../howto/logging-cookbook.html#context-info">adding contextual information to your logging output</a>.</p>
 <dl class="py class">
-  <dt id="py:class:logging.LoggerAdapter"><em class="property">class</em> <code class="sig-name">LoggerAdapter(logger, extra=None, merge_extra=False)</code></dt>
+  <dt id="py:class:logging.LoggerAdapter" data-pagefind-title="logging.LoggerAdapter" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">LoggerAdapter(logger, extra=None, merge_extra=False)</code></dt>
   <dd><p>Returns an instance of <a class="reference internal" href="logging.html#py:class:logging.LoggerAdapter"><code class="xref py class docutils literal">LoggerAdapter</code></a> initialized with an
 underlying <a class="reference internal" href="logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> instance, an optional dict-like object (<em>extra</em>),
 and an optional boolean (<em>merge_extra</em>) indicating whether or not
@@ -1742,7 +1744,7 @@ the <a class="reference internal" href="logging.html#py:class:logging.LoggerAdap
 The default behavior is to ignore the <em>extra</em> argument of individual log
 calls and only use the one of the <a class="reference internal" href="logging.html#py:class:logging.LoggerAdapter"><code class="xref py class docutils literal">LoggerAdapter</code></a> instance</p>
 <dl class="py method">
-  <dt id="py:method:logging.LoggerAdapter.process"><code class="sig-name">process(msg, kwargs)</code></dt>
+  <dt id="py:method:logging.LoggerAdapter.process" data-pagefind-title="logging.LoggerAdapter.process" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">process(msg, kwargs)</code></dt>
   <dd><p>Modifies the message and/or keyword arguments passed to a logging call in
 order to insert contextual information. This implementation takes the object
 passed as <em>extra</em> to the constructor and adds it to <em>kwargs</em> using key
@@ -1751,12 +1753,12 @@ passed as <em>extra</em> to the constructor and adds it to <em>kwargs</em> using
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:logging.LoggerAdapter.manager"><code class="sig-name">manager</code></dt>
+  <dt id="py:attribute:logging.LoggerAdapter.manager" data-pagefind-title="logging.LoggerAdapter.manager" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">manager</code></dt>
   <dd><p>Delegates to the underlying <code class="xref py attribute docutils literal">manager</code> on <em>logger</em>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:logging.LoggerAdapter._log"><code class="sig-name">_log</code></dt>
+  <dt id="py:attribute:logging.LoggerAdapter._log" data-pagefind-title="logging.LoggerAdapter._log" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_log</code></dt>
   <dd><p>Delegates to the underlying <code class="xref py method docutils literal">_log()</code> method on <em>logger</em>.</p>
 </dd>
 </dl>
@@ -1802,7 +1804,7 @@ re-entrant, and so cannot be invoked from such signal handlers.</p>
 <p>In addition to the classes described above, there are a number of module-level
 functions.</p>
 <dl class="py function">
-  <dt id="py:function:logging.getLogger"><code class="sig-name">getLogger(name=None)</code></dt>
+  <dt id="py:function:logging.getLogger" data-pagefind-title="logging.getLogger" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getLogger(name=None)</code></dt>
   <dd><p>Return a logger with the specified name or, if name is <code>None</code>, return the
 root logger of the hierarchy. If specified, the name is typically a
 dot-separated hierarchical name like <em>‘a’</em>, <em>‘a.b’</em> or <em>‘a.b.c.d’</em>. Choice
@@ -1815,7 +1817,7 @@ of an application.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.getLoggerClass"><code class="sig-name">getLoggerClass()</code></dt>
+  <dt id="py:function:logging.getLoggerClass" data-pagefind-title="logging.getLoggerClass" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getLoggerClass()</code></dt>
   <dd><p>Return either the standard <a class="reference internal" href="logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> class, or the last class passed to
 <a class="reference internal" href="logging.html#py:function:logging.setLoggerClass"><code class="xref py function docutils literal">setLoggerClass()</code></a>. This function may be called from within a new class
 definition, to ensure that installing a customized <a class="reference internal" href="logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> class will
@@ -1826,7 +1828,7 @@ not undo customizations already applied by other code. For example:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.getLogRecordFactory"><code class="sig-name">getLogRecordFactory()</code></dt>
+  <dt id="py:function:logging.getLogRecordFactory" data-pagefind-title="logging.getLogRecordFactory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getLogRecordFactory()</code></dt>
   <dd><p>Return a callable which is used to create a <a class="reference internal" href="logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -1839,7 +1841,7 @@ factory is called.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.debug"><code class="sig-name">debug(msg, *args, **kwargs)</code></dt>
+  <dt id="py:function:logging.debug" data-pagefind-title="logging.debug" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">debug(msg, *args, **kwargs)</code></dt>
   <dd><p>This is a convenience function that calls <a class="reference internal" href="logging.html#py:method:logging.Logger.debug"><code class="xref py method docutils literal">Logger.debug()</code></a>, on the root
 logger. The handling of the arguments is in every way identical
 to what is described in that method.</p>
@@ -1854,13 +1856,13 @@ described at the beginning of this documentation.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.info"><code class="sig-name">info(msg, *args, **kwargs)</code></dt>
+  <dt id="py:function:logging.info" data-pagefind-title="logging.info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">info(msg, *args, **kwargs)</code></dt>
   <dd><p>Logs a message with level <a class="reference internal" href="logging.html#py:data:logging.INFO"><code class="xref py data docutils literal">INFO</code></a> on the root logger. The arguments and behavior
 are otherwise the same as for <a class="reference internal" href="logging.html#py:function:logging.debug"><code class="xref py function docutils literal">debug()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.warning"><code class="sig-name">warning(msg, *args, **kwargs)</code></dt>
+  <dt id="py:function:logging.warning" data-pagefind-title="logging.warning" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">warning(msg, *args, **kwargs)</code></dt>
   <dd><p>Logs a message with level <a class="reference internal" href="logging.html#py:data:logging.WARNING"><code class="xref py data docutils literal">WARNING</code></a> on the root logger. The arguments and behavior
 are otherwise the same as for <a class="reference internal" href="logging.html#py:function:logging.debug"><code class="xref py function docutils literal">debug()</code></a>.</p>
 <div class="admonition note">
@@ -1872,32 +1874,32 @@ it - use <code>warning</code> instead.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.error"><code class="sig-name">error(msg, *args, **kwargs)</code></dt>
+  <dt id="py:function:logging.error" data-pagefind-title="logging.error" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">error(msg, *args, **kwargs)</code></dt>
   <dd><p>Logs a message with level <a class="reference internal" href="logging.html#py:data:logging.ERROR"><code class="xref py data docutils literal">ERROR</code></a> on the root logger. The arguments and behavior
 are otherwise the same as for <a class="reference internal" href="logging.html#py:function:logging.debug"><code class="xref py function docutils literal">debug()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.critical"><code class="sig-name">critical(msg, *args, **kwargs)</code></dt>
+  <dt id="py:function:logging.critical" data-pagefind-title="logging.critical" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">critical(msg, *args, **kwargs)</code></dt>
   <dd><p>Logs a message with level <a class="reference internal" href="logging.html#py:data:logging.CRITICAL"><code class="xref py data docutils literal">CRITICAL</code></a> on the root logger. The arguments and behavior
 are otherwise the same as for <a class="reference internal" href="logging.html#py:function:logging.debug"><code class="xref py function docutils literal">debug()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.exception"><code class="sig-name">exception(msg, *args, **kwargs)</code></dt>
+  <dt id="py:function:logging.exception" data-pagefind-title="logging.exception" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exception(msg, *args, **kwargs)</code></dt>
   <dd><p>Logs a message with level <a class="reference internal" href="logging.html#py:data:logging.ERROR"><code class="xref py data docutils literal">ERROR</code></a> on the root logger. The arguments and behavior
 are otherwise the same as for <a class="reference internal" href="logging.html#py:function:logging.debug"><code class="xref py function docutils literal">debug()</code></a>. Exception info is added to the logging
 message. This function should only be called from an exception handler.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.log"><code class="sig-name">log(level, msg, *args, **kwargs)</code></dt>
+  <dt id="py:function:logging.log" data-pagefind-title="logging.log" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">log(level, msg, *args, **kwargs)</code></dt>
   <dd><p>Logs a message with level <em>level</em> on the root logger. The arguments and behavior
 are otherwise the same as for <a class="reference internal" href="logging.html#py:function:logging.debug"><code class="xref py function docutils literal">debug()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.disable"><code class="sig-name">disable(level=CRITICAL)</code></dt>
+  <dt id="py:function:logging.disable" data-pagefind-title="logging.disable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">disable(level=CRITICAL)</code></dt>
   <dd><p>Provides an overriding level <em>level</em> for all loggers which takes precedence over
 the logger’s own level. When the need arises to temporarily throttle logging
 output down across the whole application, this function can be useful. Its
@@ -1920,7 +1922,7 @@ suitable value.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.addLevelName"><code class="sig-name">addLevelName(level, levelName)</code></dt>
+  <dt id="py:function:logging.addLevelName" data-pagefind-title="logging.addLevelName" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">addLevelName(level, levelName)</code></dt>
   <dd><p>Associates level <em>level</em> with text <em>levelName</em> in an internal dictionary, which is
 used to map numeric levels to a textual representation, for example when a
 <a class="reference internal" href="logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">Formatter</code></a> formats a message. This function can also be used to define
@@ -1935,7 +1937,7 @@ section on <a href="../howto/logging.html#custom-levels">Custom Levels</a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.getLevelNamesMapping"><code class="sig-name">getLevelNamesMapping()</code></dt>
+  <dt id="py:function:logging.getLevelNamesMapping" data-pagefind-title="logging.getLevelNamesMapping" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getLevelNamesMapping()</code></dt>
   <dd><p>Returns a mapping from level names to their corresponding logging levels. For example, the
 string “CRITICAL” maps to <a class="reference internal" href="logging.html#py:data:logging.CRITICAL"><code class="xref py data docutils literal">CRITICAL</code></a>. The returned mapping is copied from an internal
 mapping on each call to this function.</p>
@@ -1945,7 +1947,7 @@ mapping on each call to this function.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.getLevelName"><code class="sig-name">getLevelName(level)</code></dt>
+  <dt id="py:function:logging.getLevelName" data-pagefind-title="logging.getLevelName" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getLevelName(level)</code></dt>
   <dd><p>Returns the textual or numeric representation of logging level <em>level</em>.</p>
 <p>If <em>level</em> is one of the predefined levels <a class="reference internal" href="logging.html#py:data:logging.CRITICAL"><code class="xref py data docutils literal">CRITICAL</code></a>, <a class="reference internal" href="logging.html#py:data:logging.ERROR"><code class="xref py data docutils literal">ERROR</code></a>,
 <a class="reference internal" href="logging.html#py:data:logging.WARNING"><code class="xref py data docutils literal">WARNING</code></a>, <a class="reference internal" href="logging.html#py:data:logging.INFO"><code class="xref py data docutils literal">INFO</code></a> or <a class="reference internal" href="logging.html#py:data:logging.DEBUG"><code class="xref py data docutils literal">DEBUG</code></a> then you get the
@@ -1976,7 +1978,7 @@ Python 3.4, but reinstated in 3.4.2 due to retain backward compatibility.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.getHandlerByName"><code class="sig-name">getHandlerByName(name)</code></dt>
+  <dt id="py:function:logging.getHandlerByName" data-pagefind-title="logging.getHandlerByName" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getHandlerByName(name)</code></dt>
   <dd><p>Returns a handler with the specified <em>name</em>, or <code>None</code> if there is no handler
 with that name.</p>
 <div class="versionadded">
@@ -1985,7 +1987,7 @@ with that name.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.getHandlerNames"><code class="sig-name">getHandlerNames()</code></dt>
+  <dt id="py:function:logging.getHandlerNames" data-pagefind-title="logging.getHandlerNames" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getHandlerNames()</code></dt>
   <dd><p>Returns an immutable set of all known handler names.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -1993,7 +1995,7 @@ with that name.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.makeLogRecord"><code class="sig-name">makeLogRecord(attrdict)</code></dt>
+  <dt id="py:function:logging.makeLogRecord" data-pagefind-title="logging.makeLogRecord" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">makeLogRecord(attrdict)</code></dt>
   <dd><p>Creates and returns a new <a class="reference internal" href="logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> instance whose attributes are
 defined by <em>attrdict</em>. This function is useful for taking a pickled
 <a class="reference internal" href="logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> attribute dictionary, sent over a socket, and reconstituting
@@ -2001,7 +2003,7 @@ it as a <a class="reference internal" href="logging.html#py:class:logging.LogRec
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.basicConfig"><code class="sig-name">basicConfig(**kwargs)</code></dt>
+  <dt id="py:function:logging.basicConfig" data-pagefind-title="logging.basicConfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">basicConfig(**kwargs)</code></dt>
   <dd><p>Does basic configuration for the logging system by creating a
 <a class="reference internal" href="logging.handlers.html#py:class:logging.StreamHandler"><code class="xref py class docutils literal">StreamHandler</code></a> with a default <a class="reference internal" href="logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">Formatter</code></a> and adding it to the
 root logger. The functions <a class="reference internal" href="logging.html#py:function:logging.debug"><code class="xref py function docutils literal">debug()</code></a>, <a class="reference internal" href="logging.html#py:function:logging.info"><code class="xref py function docutils literal">info()</code></a>, <a class="reference internal" href="logging.html#py:function:logging.warning"><code class="xref py function docutils literal">warning()</code></a>,
@@ -2163,7 +2165,7 @@ together with <em>filename</em>).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.shutdown"><code class="sig-name">shutdown()</code></dt>
+  <dt id="py:function:logging.shutdown" data-pagefind-title="logging.shutdown" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shutdown()</code></dt>
   <dd><p>Informs the logging system to perform an orderly shutdown by flushing and
 closing all handlers. This should be called at application exit and no
 further use of the logging system should be made after this call.</p>
@@ -2173,7 +2175,7 @@ manually.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.setLoggerClass"><code class="sig-name">setLoggerClass(klass)</code></dt>
+  <dt id="py:function:logging.setLoggerClass" data-pagefind-title="logging.setLoggerClass" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setLoggerClass(klass)</code></dt>
   <dd><p>Tells the logging system to use the class <em>klass</em> when instantiating a logger.
 The class should define <code class="xref py method docutils literal">__init__()</code> such that only a name argument is
 required, and the <code class="xref py method docutils literal">__init__()</code> should call <code class="xref py method docutils literal">Logger.__init__()</code>. This
@@ -2184,7 +2186,7 @@ the <a class="reference internal" href="logging.html#py:function:logging.getLogg
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.setLogRecordFactory"><code class="sig-name">setLogRecordFactory(factory)</code></dt>
+  <dt id="py:function:logging.setLogRecordFactory" data-pagefind-title="logging.setLogRecordFactory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setLogRecordFactory(factory)</code></dt>
   <dd><p>Set a callable which is used to create a <a class="reference internal" href="logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a>.</p>
 <p>:param factory: The factory callable to be used to instantiate a log record.</p>
 <div class="versionadded">
@@ -2213,7 +2215,7 @@ call.
 </dl>
 <h2 id="module-level-attributes">Module-Level Attributes</h2>
 <dl class="py data">
-  <dt id="py:data:logging.lastResort"><code class="sig-name">lastResort</code></dt>
+  <dt id="py:data:logging.lastResort" data-pagefind-title="logging.lastResort" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lastResort</code></dt>
   <dd><p>A “handler of last resort” is available through this attribute. This
 is a <a class="reference internal" href="logging.handlers.html#py:class:logging.StreamHandler"><code class="xref py class docutils literal">StreamHandler</code></a> writing to <code>sys.stderr</code> with a level of
 <code>WARNING</code>, and is used to handle logging events in the absence of any
@@ -2227,7 +2229,7 @@ behaviour for some reason, <code>lastResort</code> can be set to <code>None</cod
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:logging.raiseExceptions"><code class="sig-name">raiseExceptions</code></dt>
+  <dt id="py:data:logging.raiseExceptions" data-pagefind-title="logging.raiseExceptions" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">raiseExceptions</code></dt>
   <dd><p>Used to see if exceptions during handling should be propagated.</p>
 <p>Default: <code>True</code>.</p>
 <p>If <a class="reference internal" href="logging.html#py:data:logging.raiseExceptions"><code class="xref py data docutils literal">raiseExceptions</code></a> is <code>False</code>,
@@ -2240,7 +2242,7 @@ the logging system, they are more interested in application errors.</p>
 <p>The <a class="reference internal" href="logging.html#py:function:logging.captureWarnings"><code class="xref py function docutils literal">captureWarnings()</code></a> function can be used to integrate <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a>
 with the <a class="reference internal" href="warnings.html#py:module:warnings" title="warnings: Issue warning messages and control their disposition."><code class="xref py module docutils literal">warnings</code></a> module.</p>
 <dl class="py function">
-  <dt id="py:function:logging.captureWarnings"><code class="sig-name">captureWarnings(capture)</code></dt>
+  <dt id="py:function:logging.captureWarnings" data-pagefind-title="logging.captureWarnings" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">captureWarnings(capture)</code></dt>
   <dd><p>This function is used to turn the capture of warnings by logging on and
 off.</p>
 <p>If <em>capture</em> is <code>True</code>, warnings issued by the <a class="reference internal" href="warnings.html#py:module:warnings" title="warnings: Issue warning messages and control their disposition."><code class="xref py module docutils literal">warnings</code></a> module will

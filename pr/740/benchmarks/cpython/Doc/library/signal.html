@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>signal — Set handlers for asynchronous events — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -385,7 +387,7 @@
       
       <h1 id="signal-set-handlers-for-asynchronous-events"><code class="xref py module docutils literal">signal</code> — Set handlers for asynchronous events</h1>
 <dl class="py module">
-  <dt id="py:module:signal"><code class="sig-name">signal</code></dt>
+  <dt id="py:module:signal" data-pagefind-title="signal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">signal</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/signal.py`</p>
@@ -448,7 +450,7 @@ related constants listed below were turned into
 </div>
 <p>The signal module defines three enums:</p>
 <dl class="py class">
-  <dt id="py:class:signal.Signals"><em class="property">class</em> <code class="sig-name">Signals</code></dt>
+  <dt id="py:class:signal.Signals" data-pagefind-title="signal.Signals" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Signals</code></dt>
   <dd><p><a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">enum.IntEnum</code></a> collection of SIG* constants and the CTRL_* constants.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -456,7 +458,7 @@ related constants listed below were turned into
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:signal.Handlers"><em class="property">class</em> <code class="sig-name">Handlers</code></dt>
+  <dt id="py:class:signal.Handlers" data-pagefind-title="signal.Handlers" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Handlers</code></dt>
   <dd><p><a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">enum.IntEnum</code></a> collection the constants <a class="reference internal" href="signal.html#py:data:signal.SIG_DFL"><code class="xref py data docutils literal">SIG_DFL</code></a> and <a class="reference internal" href="signal.html#py:data:signal.SIG_IGN"><code class="xref py data docutils literal">SIG_IGN</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -464,7 +466,7 @@ related constants listed below were turned into
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:signal.Sigmasks"><em class="property">class</em> <code class="sig-name">Sigmasks</code></dt>
+  <dt id="py:class:signal.Sigmasks" data-pagefind-title="signal.Sigmasks" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Sigmasks</code></dt>
   <dd><p><a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">enum.IntEnum</code></a> collection the constants <a class="reference internal" href="signal.html#py:data:signal.SIG_BLOCK"><code class="xref py data docutils literal">SIG_BLOCK</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIG_UNBLOCK"><code class="xref py data docutils literal">SIG_UNBLOCK</code></a> and <a class="reference internal" href="signal.html#py:data:signal.SIG_SETMASK"><code class="xref py data docutils literal">SIG_SETMASK</code></a>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -480,7 +482,7 @@ related constants listed below were turned into
 </dl>
 <p>The variables defined in the <a class="reference internal" href="signal.html#py:module:signal" title="signal: Set handlers for asynchronous events."><code class="xref py module docutils literal">signal</code></a> module are:</p>
 <dl class="py data">
-  <dt id="py:data:signal.SIG_DFL"><code class="sig-name">SIG_DFL</code></dt>
+  <dt id="py:data:signal.SIG_DFL" data-pagefind-title="signal.SIG_DFL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIG_DFL</code></dt>
   <dd><p>This is one of two standard signal handling options; it will simply perform
 the default function for the signal.  For example, on most systems the
 default action for <a class="reference internal" href="signal.html#py:data:signal.SIGQUIT"><code class="xref py data docutils literal">SIGQUIT</code></a> is to dump core and exit, while the
@@ -488,18 +490,18 @@ default action for <a class="reference internal" href="signal.html#py:data:signa
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIG_IGN"><code class="sig-name">SIG_IGN</code></dt>
+  <dt id="py:data:signal.SIG_IGN" data-pagefind-title="signal.SIG_IGN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIG_IGN</code></dt>
   <dd><p>This is another standard signal handler, which will simply ignore the given
 signal.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGABRT"><code class="sig-name">SIGABRT</code></dt>
+  <dt id="py:data:signal.SIGABRT" data-pagefind-title="signal.SIGABRT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGABRT</code></dt>
   <dd><p>Abort signal from :manpage:`abort(3)`.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGALRM"><code class="sig-name">SIGALRM</code></dt>
+  <dt id="py:data:signal.SIGALRM" data-pagefind-title="signal.SIGALRM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGALRM</code></dt>
   <dd><p>Timer signal from :manpage:`alarm(2)`.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -508,7 +510,7 @@ signal.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGBREAK"><code class="sig-name">SIGBREAK</code></dt>
+  <dt id="py:data:signal.SIGBREAK" data-pagefind-title="signal.SIGBREAK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGBREAK</code></dt>
   <dd><p>Interrupt from keyboard (CTRL + BREAK).</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -517,7 +519,7 @@ signal.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGBUS"><code class="sig-name">SIGBUS</code></dt>
+  <dt id="py:data:signal.SIGBUS" data-pagefind-title="signal.SIGBUS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGBUS</code></dt>
   <dd><p>Bus error (bad memory access).</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -526,7 +528,7 @@ signal.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGCHLD"><code class="sig-name">SIGCHLD</code></dt>
+  <dt id="py:data:signal.SIGCHLD" data-pagefind-title="signal.SIGCHLD" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGCHLD</code></dt>
   <dd><p>Child process stopped or terminated.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -535,7 +537,7 @@ signal.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGCLD"><code class="sig-name">SIGCLD</code></dt>
+  <dt id="py:data:signal.SIGCLD" data-pagefind-title="signal.SIGCLD" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGCLD</code></dt>
   <dd><p>Alias to <a class="reference internal" href="signal.html#py:data:signal.SIGCHLD"><code class="xref py data docutils literal">SIGCHLD</code></a>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -544,7 +546,7 @@ signal.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGCONT"><code class="sig-name">SIGCONT</code></dt>
+  <dt id="py:data:signal.SIGCONT" data-pagefind-title="signal.SIGCONT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGCONT</code></dt>
   <dd><p>Continue the process if it is currently stopped</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -553,7 +555,7 @@ signal.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGFPE"><code class="sig-name">SIGFPE</code></dt>
+  <dt id="py:data:signal.SIGFPE" data-pagefind-title="signal.SIGFPE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGFPE</code></dt>
   <dd><p>Floating-point exception. For example, division by zero.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
@@ -563,7 +565,7 @@ or modulo operation is zero.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGHUP"><code class="sig-name">SIGHUP</code></dt>
+  <dt id="py:data:signal.SIGHUP" data-pagefind-title="signal.SIGHUP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGHUP</code></dt>
   <dd><p>Hangup detected on controlling terminal or death of controlling process.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -572,18 +574,18 @@ or modulo operation is zero.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGILL"><code class="sig-name">SIGILL</code></dt>
+  <dt id="py:data:signal.SIGILL" data-pagefind-title="signal.SIGILL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGILL</code></dt>
   <dd><p>Illegal instruction.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGINT"><code class="sig-name">SIGINT</code></dt>
+  <dt id="py:data:signal.SIGINT" data-pagefind-title="signal.SIGINT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGINT</code></dt>
   <dd><p>Interrupt from keyboard (CTRL + C).</p>
 <p>Default action is to raise <a class="reference internal" href="exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGKILL"><code class="sig-name">SIGKILL</code></dt>
+  <dt id="py:data:signal.SIGKILL" data-pagefind-title="signal.SIGKILL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGKILL</code></dt>
   <dd><p>Kill signal.</p>
 <p>It cannot be caught, blocked, or ignored.</p>
 <div class="directive-error">
@@ -593,7 +595,7 @@ or modulo operation is zero.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGPIPE"><code class="sig-name">SIGPIPE</code></dt>
+  <dt id="py:data:signal.SIGPIPE" data-pagefind-title="signal.SIGPIPE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGPIPE</code></dt>
   <dd><p>Broken pipe: write to pipe with no readers.</p>
 <p>Default action is to ignore the signal.</p>
 <div class="directive-error">
@@ -603,7 +605,7 @@ or modulo operation is zero.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGPROF"><code class="sig-name">SIGPROF</code></dt>
+  <dt id="py:data:signal.SIGPROF" data-pagefind-title="signal.SIGPROF" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGPROF</code></dt>
   <dd><p>Profiling timer expired.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -612,7 +614,7 @@ or modulo operation is zero.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGQUIT"><code class="sig-name">SIGQUIT</code></dt>
+  <dt id="py:data:signal.SIGQUIT" data-pagefind-title="signal.SIGQUIT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGQUIT</code></dt>
   <dd><p>Terminal quit signal.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -621,17 +623,17 @@ or modulo operation is zero.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGSEGV"><code class="sig-name">SIGSEGV</code></dt>
+  <dt id="py:data:signal.SIGSEGV" data-pagefind-title="signal.SIGSEGV" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGSEGV</code></dt>
   <dd><p>Segmentation fault: invalid memory reference.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGSTOP"><code class="sig-name">SIGSTOP</code></dt>
+  <dt id="py:data:signal.SIGSTOP" data-pagefind-title="signal.SIGSTOP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGSTOP</code></dt>
   <dd><p>Stop executing (cannot be caught or ignored).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGSTKFLT"><code class="sig-name">SIGSTKFLT</code></dt>
+  <dt id="py:data:signal.SIGSTKFLT" data-pagefind-title="signal.SIGSTKFLT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGSTKFLT</code></dt>
   <dd><p>Stack fault on coprocessor. The Linux kernel does not raise this signal: it
 can only be raised in user space.</p>
 <div class="directive-error">
@@ -647,12 +649,12 @@ can only be raised in user space.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGTERM"><code class="sig-name">SIGTERM</code></dt>
+  <dt id="py:data:signal.SIGTERM" data-pagefind-title="signal.SIGTERM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGTERM</code></dt>
   <dd><p>Termination signal.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGUSR1"><code class="sig-name">SIGUSR1</code></dt>
+  <dt id="py:data:signal.SIGUSR1" data-pagefind-title="signal.SIGUSR1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGUSR1</code></dt>
   <dd><p>User-defined signal 1.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -661,7 +663,7 @@ can only be raised in user space.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGUSR2"><code class="sig-name">SIGUSR2</code></dt>
+  <dt id="py:data:signal.SIGUSR2" data-pagefind-title="signal.SIGUSR2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGUSR2</code></dt>
   <dd><p>User-defined signal 2.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -670,7 +672,7 @@ can only be raised in user space.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGVTALRM"><code class="sig-name">SIGVTALRM</code></dt>
+  <dt id="py:data:signal.SIGVTALRM" data-pagefind-title="signal.SIGVTALRM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGVTALRM</code></dt>
   <dd><p>Virtual timer expired.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -679,7 +681,7 @@ can only be raised in user space.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGWINCH"><code class="sig-name">SIGWINCH</code></dt>
+  <dt id="py:data:signal.SIGWINCH" data-pagefind-title="signal.SIGWINCH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGWINCH</code></dt>
   <dd><p>Window resize signal.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -688,7 +690,7 @@ can only be raised in user space.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIGXCPU"><code class="sig-name">SIGXCPU</code></dt>
+  <dt id="py:data:signal.SIGXCPU" data-pagefind-title="signal.SIGXCPU" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIGXCPU</code></dt>
   <dd><p>CPU time limit exceeded.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -697,7 +699,7 @@ can only be raised in user space.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIG*"><code class="sig-name">SIG*</code></dt>
+  <dt id="py:data:signal.SIG*" data-pagefind-title="signal.SIG*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIG*</code></dt>
   <dd><p>All the signal numbers are defined symbolically.  For example, the hangup signal
 is defined as <a class="reference internal" href="signal.html#py:data:signal.SIGHUP"><code class="xref py data docutils literal">signal.SIGHUP</code></a>; the variable names are identical to the
 names used in C programs, as found in <code>&lt;signal.h&gt;</code>.  The Unix man page for
@@ -708,7 +710,7 @@ the system are defined by this module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.CTRL_C_EVENT"><code class="sig-name">CTRL_C_EVENT</code></dt>
+  <dt id="py:data:signal.CTRL_C_EVENT" data-pagefind-title="signal.CTRL_C_EVENT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CTRL_C_EVENT</code></dt>
   <dd><p>The signal corresponding to the :kbd:`Ctrl+C` keystroke event. This signal can
 only be used with <a class="reference internal" href="os.html#py:function:os.kill"><code class="xref py function docutils literal">os.kill()</code></a>.</p>
 <div class="directive-error">
@@ -721,7 +723,7 @@ only be used with <a class="reference internal" href="os.html#py:function:os.kil
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.CTRL_BREAK_EVENT"><code class="sig-name">CTRL_BREAK_EVENT</code></dt>
+  <dt id="py:data:signal.CTRL_BREAK_EVENT" data-pagefind-title="signal.CTRL_BREAK_EVENT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CTRL_BREAK_EVENT</code></dt>
   <dd><p>The signal corresponding to the :kbd:`Ctrl+Break` keystroke event. This signal can
 only be used with <a class="reference internal" href="os.html#py:function:os.kill"><code class="xref py function docutils literal">os.kill()</code></a>.</p>
 <div class="directive-error">
@@ -734,25 +736,25 @@ only be used with <a class="reference internal" href="os.html#py:function:os.kil
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.NSIG"><code class="sig-name">NSIG</code></dt>
+  <dt id="py:data:signal.NSIG" data-pagefind-title="signal.NSIG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">NSIG</code></dt>
   <dd><p>One more than the number of the highest signal number.
 Use <a class="reference internal" href="signal.html#py:function:signal.valid_signals"><code class="xref py function docutils literal">valid_signals()</code></a> to get valid signal numbers.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.ITIMER_REAL"><code class="sig-name">ITIMER_REAL</code></dt>
+  <dt id="py:data:signal.ITIMER_REAL" data-pagefind-title="signal.ITIMER_REAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ITIMER_REAL</code></dt>
   <dd><p>Decrements interval timer in real time, and delivers <a class="reference internal" href="signal.html#py:data:signal.SIGALRM"><code class="xref py data docutils literal">SIGALRM</code></a> upon
 expiration.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.ITIMER_VIRTUAL"><code class="sig-name">ITIMER_VIRTUAL</code></dt>
+  <dt id="py:data:signal.ITIMER_VIRTUAL" data-pagefind-title="signal.ITIMER_VIRTUAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ITIMER_VIRTUAL</code></dt>
   <dd><p>Decrements interval timer only when the process is executing, and delivers
 SIGVTALRM upon expiration.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.ITIMER_PROF"><code class="sig-name">ITIMER_PROF</code></dt>
+  <dt id="py:data:signal.ITIMER_PROF" data-pagefind-title="signal.ITIMER_PROF" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ITIMER_PROF</code></dt>
   <dd><p>Decrements interval timer both when the process executes and when the
 system is executing on behalf of the process. Coupled with ITIMER_VIRTUAL,
 this timer is usually used to profile the time spent by the application
@@ -760,7 +762,7 @@ in user and kernel space. SIGPROF is delivered upon expiration.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIG_BLOCK"><code class="sig-name">SIG_BLOCK</code></dt>
+  <dt id="py:data:signal.SIG_BLOCK" data-pagefind-title="signal.SIG_BLOCK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIG_BLOCK</code></dt>
   <dd><p>A possible value for the <em>how</em> parameter to <a class="reference internal" href="signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask()</code></a>
 indicating that signals are to be blocked.</p>
 <div class="versionadded">
@@ -769,7 +771,7 @@ indicating that signals are to be blocked.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIG_UNBLOCK"><code class="sig-name">SIG_UNBLOCK</code></dt>
+  <dt id="py:data:signal.SIG_UNBLOCK" data-pagefind-title="signal.SIG_UNBLOCK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIG_UNBLOCK</code></dt>
   <dd><p>A possible value for the <em>how</em> parameter to <a class="reference internal" href="signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask()</code></a>
 indicating that signals are to be unblocked.</p>
 <div class="versionadded">
@@ -778,7 +780,7 @@ indicating that signals are to be unblocked.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:signal.SIG_SETMASK"><code class="sig-name">SIG_SETMASK</code></dt>
+  <dt id="py:data:signal.SIG_SETMASK" data-pagefind-title="signal.SIG_SETMASK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIG_SETMASK</code></dt>
   <dd><p>A possible value for the <em>how</em> parameter to <a class="reference internal" href="signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask()</code></a>
 indicating that the signal mask is to be replaced.</p>
 <div class="versionadded">
@@ -788,7 +790,7 @@ indicating that the signal mask is to be replaced.</p>
 </dl>
 <p>The <a class="reference internal" href="signal.html#py:module:signal" title="signal: Set handlers for asynchronous events."><code class="xref py module docutils literal">signal</code></a> module defines one exception:</p>
 <dl class="py exception">
-  <dt id="py:exception:signal.ItimerError"><em class="property">exception</em> <code class="sig-name">ItimerError</code></dt>
+  <dt id="py:exception:signal.ItimerError" data-pagefind-title="signal.ItimerError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ItimerError</code></dt>
   <dd><p>Raised to signal an error from the underlying <a class="reference internal" href="signal.html#py:function:signal.setitimer"><code class="xref py function docutils literal">setitimer()</code></a> or
 <a class="reference internal" href="signal.html#py:function:signal.getitimer"><code class="xref py function docutils literal">getitimer()</code></a> implementation. Expect this error if an invalid
 interval timer or a negative time is passed to <a class="reference internal" href="signal.html#py:function:signal.setitimer"><code class="xref py function docutils literal">setitimer()</code></a>.
@@ -802,7 +804,7 @@ alias of <a class="reference internal" href="exceptions.html#py:exception:OSErro
 </dl>
 <p>The <a class="reference internal" href="signal.html#py:module:signal" title="signal: Set handlers for asynchronous events."><code class="xref py module docutils literal">signal</code></a> module defines the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:signal.alarm"><code class="sig-name">alarm(time)</code></dt>
+  <dt id="py:function:signal.alarm" data-pagefind-title="signal.alarm" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">alarm(time)</code></dt>
   <dd><p>If <em>time</em> is non-zero, this function requests that a <a class="reference internal" href="signal.html#py:data:signal.SIGALRM"><code class="xref py data docutils literal">SIGALRM</code></a> signal be
 sent to the process in <em>time</em> seconds. Any previously scheduled alarm is
 canceled (only one alarm can be scheduled at any time).  The returned value is
@@ -818,7 +820,7 @@ canceled.  If the return value is zero, no alarm is currently scheduled.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.getsignal"><code class="sig-name">getsignal(signalnum)</code></dt>
+  <dt id="py:function:signal.getsignal" data-pagefind-title="signal.getsignal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getsignal(signalnum)</code></dt>
   <dd><p>Return the current signal handler for the signal <em>signalnum</em>. The returned value
 may be a callable Python object, or one of the special values
 <a class="reference internal" href="signal.html#py:data:signal.SIG_IGN"><code class="xref py data docutils literal">signal.SIG_IGN</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIG_DFL"><code class="xref py data docutils literal">signal.SIG_DFL</code></a> or <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.  Here,
@@ -829,7 +831,7 @@ installed from Python.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.strsignal"><code class="sig-name">strsignal(signalnum)</code></dt>
+  <dt id="py:function:signal.strsignal" data-pagefind-title="signal.strsignal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">strsignal(signalnum)</code></dt>
   <dd><p>Returns the description of signal <em>signalnum</em>, such as “Interrupt”
 for <a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">SIGINT</code></a>. Returns <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> if <em>signalnum</em> has no
 description. Raises <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if <em>signalnum</em> is invalid.</p>
@@ -839,7 +841,7 @@ description. Raises <a class="reference internal" href="exceptions.html#py:excep
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.valid_signals"><code class="sig-name">valid_signals()</code></dt>
+  <dt id="py:function:signal.valid_signals" data-pagefind-title="signal.valid_signals" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">valid_signals()</code></dt>
   <dd><p>Return the set of valid signal numbers on this platform.  This can be
 less than <code>range(1, NSIG)</code> if some signals are reserved by the system
 for internal use.</p>
@@ -849,7 +851,7 @@ for internal use.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.pause"><code class="sig-name">pause()</code></dt>
+  <dt id="py:function:signal.pause" data-pagefind-title="signal.pause" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pause()</code></dt>
   <dd><p>Cause the process to sleep until a signal is received; the appropriate handler
 will then be called.  Returns nothing.</p>
 <div class="directive-error">
@@ -863,7 +865,7 @@ will then be called.  Returns nothing.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.raise_signal"><code class="sig-name">raise_signal(signum)</code></dt>
+  <dt id="py:function:signal.raise_signal" data-pagefind-title="signal.raise_signal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">raise_signal(signum)</code></dt>
   <dd><p>Sends a signal to the calling process. Returns nothing.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
@@ -871,7 +873,7 @@ will then be called.  Returns nothing.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.pidfd_send_signal"><code class="sig-name">pidfd_send_signal(pidfd, sig, siginfo=None, flags=0)</code></dt>
+  <dt id="py:function:signal.pidfd_send_signal" data-pagefind-title="signal.pidfd_send_signal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pidfd_send_signal(pidfd, sig, siginfo=None, flags=0)</code></dt>
   <dd><p>Send signal <em>sig</em> to the process referred to by file descriptor <em>pidfd</em>.
 Python does not currently support the <em>siginfo</em> parameter; it must be
 <code>None</code>.  The <em>flags</em> argument is provided for future extensions; no flag
@@ -887,7 +889,7 @@ values are currently defined.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.pthread_kill"><code class="sig-name">pthread_kill(thread_id, signalnum)</code></dt>
+  <dt id="py:function:signal.pthread_kill" data-pagefind-title="signal.pthread_kill" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pthread_kill(thread_id, signalnum)</code></dt>
   <dd><p>Send the signal <em>signalnum</em> to the thread <em>thread_id</em>, another thread in the
 same process as the caller.  The target thread can be executing any code
 (Python or not).  However, if the target thread is executing the Python
@@ -917,7 +919,7 @@ performed; this can be used to check if the target thread is still running.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.pthread_sigmask"><code class="sig-name">pthread_sigmask(how, mask)</code></dt>
+  <dt id="py:function:signal.pthread_sigmask" data-pagefind-title="signal.pthread_sigmask" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pthread_sigmask(how, mask)</code></dt>
   <dd><p>Fetch and/or change the signal mask of the calling thread.  The signal mask
 is the set of signals whose delivery is currently blocked for the caller.
 Return the old signal mask as a set of signals.</p>
@@ -954,7 +956,7 @@ signal mask of the calling thread.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.setitimer"><code class="sig-name">setitimer(which, seconds, interval=0.0)</code></dt>
+  <dt id="py:function:signal.setitimer" data-pagefind-title="signal.setitimer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setitimer(which, seconds, interval=0.0)</code></dt>
   <dd><p>Sets given interval timer (one of <a class="reference internal" href="signal.html#py:data:signal.ITIMER_REAL"><code class="xref py data docutils literal">signal.ITIMER_REAL</code></a>,
 <a class="reference internal" href="signal.html#py:data:signal.ITIMER_VIRTUAL"><code class="xref py data docutils literal">signal.ITIMER_VIRTUAL</code></a> or <a class="reference internal" href="signal.html#py:data:signal.ITIMER_PROF"><code class="xref py data docutils literal">signal.ITIMER_PROF</code></a>) specified
 by <em>which</em> to fire after <em>seconds</em> (float is accepted, different from
@@ -976,7 +978,7 @@ and <a class="reference internal" href="signal.html#py:data:signal.ITIMER_PROF">
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.getitimer"><code class="sig-name">getitimer(which)</code></dt>
+  <dt id="py:function:signal.getitimer" data-pagefind-title="signal.getitimer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getitimer(which)</code></dt>
   <dd><p>Returns current value of a given interval timer specified by <em>which</em>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -985,7 +987,7 @@ and <a class="reference internal" href="signal.html#py:data:signal.ITIMER_PROF">
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.set_wakeup_fd"><code class="sig-name">set_wakeup_fd(fd, *, warn_on_full_buffer=True)</code></dt>
+  <dt id="py:function:signal.set_wakeup_fd" data-pagefind-title="signal.set_wakeup_fd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_wakeup_fd(fd, *, warn_on_full_buffer=True)</code></dt>
   <dd><p>Set the wakeup file descriptor to <em>fd</em>.  When a signal your program has
 registered a signal handler for is received, the signal number is written as
 a single byte into the fd.  If you haven’t registered a signal handler for
@@ -1029,7 +1031,7 @@ are not confused by spurious warning messages.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.siginterrupt"><code class="sig-name">siginterrupt(signalnum, flag)</code></dt>
+  <dt id="py:function:signal.siginterrupt" data-pagefind-title="signal.siginterrupt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">siginterrupt(signalnum, flag)</code></dt>
   <dd><p>Change system call restart behaviour: if <em>flag</em> is <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>, system
 calls will be restarted when interrupted by signal <em>signalnum</em>, otherwise
 system calls will be interrupted.  Returns nothing.</p>
@@ -1045,7 +1047,7 @@ restart behaviour to interruptible by implicitly calling
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.signal"><code class="sig-name">signal(signalnum, handler)</code></dt>
+  <dt id="py:function:signal.signal" data-pagefind-title="signal.signal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">signal(signalnum, handler)</code></dt>
   <dd><p>Set the handler for signal <em>signalnum</em> to the function <em>handler</em>.  <em>handler</em> can
 be a callable Python object taking two arguments (see below), or one of the
 special values <a class="reference internal" href="signal.html#py:data:signal.SIG_IGN"><code class="xref py data docutils literal">signal.SIG_IGN</code></a> or <a class="reference internal" href="signal.html#py:data:signal.SIG_DFL"><code class="xref py data docutils literal">signal.SIG_DFL</code></a>.  The previous
@@ -1069,7 +1071,7 @@ Note that not all systems define the same set of signal names; an
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.sigpending"><code class="sig-name">sigpending()</code></dt>
+  <dt id="py:function:signal.sigpending" data-pagefind-title="signal.sigpending" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sigpending()</code></dt>
   <dd><p>Examine the set of signals that are pending for delivery to the calling
 thread (i.e., the signals which have been raised while blocked).  Return the
 set of the pending signals.</p>
@@ -1086,7 +1088,7 @@ set of the pending signals.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.sigwait"><code class="sig-name">sigwait(sigset)</code></dt>
+  <dt id="py:function:signal.sigwait" data-pagefind-title="signal.sigwait" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sigwait(sigset)</code></dt>
   <dd><p>Suspend execution of the calling thread until the delivery of one of the
 signals specified in the signal set <em>sigset</em>.  The function accepts the signal
 (removes it from the pending list of signals), and returns the signal number.</p>
@@ -1104,7 +1106,7 @@ signals specified in the signal set <em>sigset</em>.  The function accepts the s
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.sigwaitinfo"><code class="sig-name">sigwaitinfo(sigset)</code></dt>
+  <dt id="py:function:signal.sigwaitinfo" data-pagefind-title="signal.sigwaitinfo" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sigwaitinfo(sigset)</code></dt>
   <dd><p>Suspend execution of the calling thread until the delivery of one of the
 signals specified in the signal set <em>sigset</em>.  The function accepts the
 signal and removes it from the pending list of signals. If one of the
@@ -1135,7 +1137,7 @@ the rationale).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:signal.sigtimedwait"><code class="sig-name">sigtimedwait(sigset, timeout)</code></dt>
+  <dt id="py:function:signal.sigtimedwait" data-pagefind-title="signal.sigtimedwait" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sigtimedwait(sigset, timeout)</code></dt>
   <dd><p>Like <a class="reference internal" href="signal.html#py:function:signal.sigwaitinfo"><code class="xref py function docutils literal">sigwaitinfo()</code></a>, but takes an additional <em>timeout</em> argument
 specifying a timeout. If <em>timeout</em> is specified as <code>0</code>, a poll is
 performed. Returns <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> if a timeout occurs.</p>

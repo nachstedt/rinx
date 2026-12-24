@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>functools — Higher-order functions and operations on callable objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -345,7 +347,7 @@
       
       <h1 id="functools-higher-order-functions-and-operations-on-callable-objects"><code class="xref py module docutils literal">functools</code> — Higher-order functions and operations on callable objects</h1>
 <dl class="py module">
-  <dt id="py:module:functools"><code class="sig-name">functools</code></dt>
+  <dt id="py:module:functools" data-pagefind-title="functools" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">functools</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -379,7 +381,7 @@ or return other functions. In general, any callable object can be treated as a
 function for the purposes of this module.</p>
 <p>The <a class="reference internal" href="functools.html#py:module:functools" title="functools: Higher-order functions and operations on callable objects."><code class="xref py module docutils literal">functools</code></a> module defines the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:functools.cache"><code class="sig-name">@cache(user_function)</code></dt>
+  <dt id="py:function:functools.cache" data-pagefind-title="functools.cache" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@cache(user_function)</code></dt>
   <dd><p>Simple lightweight unbounded function cache.  Sometimes called
 <a href="https://en.wikipedia.org/wiki/Memoization">“memoize”</a>.</p>
 <p>Returns the same as <code>lru_cache(maxsize=None)</code>, creating a thin
@@ -410,7 +412,7 @@ completed and cached.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:functools.cached_property"><code class="sig-name">@cached_property(func)</code></dt>
+  <dt id="py:function:functools.cached_property" data-pagefind-title="functools.cached_property" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@cached_property(func)</code></dt>
   <dd><p>Transform a method of a class into a property whose value is computed once
 and then cached as a normal attribute for the life of the instance. Similar
 to <a href="#" class="broken-link"><code class="xref py function docutils literal">property()</code></a>, with the addition of caching. Useful for expensive
@@ -469,7 +471,7 @@ Python 3.12+ this locking is removed.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:functools.cmp_to_key"><code class="sig-name">cmp_to_key(func)</code></dt>
+  <dt id="py:function:functools.cmp_to_key" data-pagefind-title="functools.cmp_to_key" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cmp_to_key(func)</code></dt>
   <dd><p>Transform an old-style comparison function to a <a class="reference internal" href="../glossary.html#term-key-function"><span class="xref std std-term">key function</span></a>.  Used
 with tools that accept key functions (such as <a class="reference internal" href="functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted()</code></a>, <a class="reference internal" href="functions.html#py:function:min"><code class="xref py function docutils literal">min()</code></a>,
 <a class="reference internal" href="functions.html#py:function:max"><code class="xref py function docutils literal">max()</code></a>, <a class="reference internal" href="heapq.html#py:function:heapq.nlargest"><code class="xref py function docutils literal">heapq.nlargest()</code></a>, <a class="reference internal" href="heapq.html#py:function:heapq.nsmallest"><code class="xref py function docutils literal">heapq.nsmallest()</code></a>,
@@ -490,7 +492,7 @@ argument and returns another value to be used as the sort key.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:functools.lru_cache"><code class="sig-name">@lru_cache(user_function)</code></dt>
+  <dt id="py:function:functools.lru_cache" data-pagefind-title="functools.lru_cache" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@lru_cache(user_function)</code></dt>
   <dt><code class="sig-name">@lru_cache(maxsize=128, typed=False)</code></dt>
   <dd><p>Decorator to wrap a function with a memoizing callable that saves up to the
 <em>maxsize</em> most recent calls.  It can save time when an expensive or I/O bound
@@ -531,7 +533,7 @@ function that returns a new <a class="reference internal" href="stdtypes.html#py
 and <em>typed</em>.  This is for information purposes only.  Mutating the values
 has no effect.</p>
 <dl class="py method">
-  <dt id="py:method:functools.lru_cache.cache_info"><code class="sig-name">lru_cache.cache_info()</code></dt>
+  <dt id="py:method:functools.lru_cache.cache_info" data-pagefind-title="functools.lru_cache.cache_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lru_cache.cache_info()</code></dt>
   <dd></dd>
 </dl>
 <p>To help measure the effectiveness of the cache and tune the <em>maxsize</em>
@@ -539,7 +541,7 @@ parameter, the wrapped function is instrumented with a <code class="xref py func
 function that returns a <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> showing <em>hits</em>, <em>misses</em>,
 <em>maxsize</em> and <em>currsize</em>.</p>
 <dl class="py method">
-  <dt id="py:method:functools.lru_cache.cache_clear"><code class="sig-name">lru_cache.cache_clear()</code></dt>
+  <dt id="py:method:functools.lru_cache.cache_clear" data-pagefind-title="functools.lru_cache.cache_clear" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lru_cache.cache_clear()</code></dt>
   <dd></dd>
 </dl>
 <p>The decorator also provides a <code class="xref py function docutils literal">cache_clear()</code> function for clearing or
@@ -614,7 +616,7 @@ technique:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:functools.total_ordering"><code class="sig-name">@total_ordering</code></dt>
+  <dt id="py:function:functools.total_ordering" data-pagefind-title="functools.total_ordering" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@total_ordering</code></dt>
   <dd><p>Given a class defining one or more rich comparison ordering methods, this
 class decorator supplies the rest.  This simplifies the effort involved
 in specifying all of the possible rich comparison operations:</p>
@@ -665,7 +667,7 @@ unrecognised types is now supported.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:functools.Placeholder"><code class="sig-name">Placeholder</code></dt>
+  <dt id="py:data:functools.Placeholder" data-pagefind-title="functools.Placeholder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Placeholder</code></dt>
   <dd><p>A singleton object used as a sentinel to reserve a place
 for positional arguments when calling <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">partial()</code></a>
 and <a href="#" class="broken-link"><code class="xref py function docutils literal">partialmethod()</code></a>.</p>
@@ -675,7 +677,7 @@ and <a href="#" class="broken-link"><code class="xref py function docutils liter
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:functools.partial"><code class="sig-name">partial(func, /, *args, **keywords)</code></dt>
+  <dt id="py:function:functools.partial" data-pagefind-title="functools.partial" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">partial(func, /, *args, **keywords)</code></dt>
   <dd><p>Return a new <a href="functools.html#partial-objects">partial object</a> which when called
 will behave like <em>func</em> called with the positional arguments <em>args</em>
 and keyword arguments <em>keywords</em>. If more arguments are supplied to the
@@ -737,7 +739,7 @@ A placeholder can be retained by inserting a new
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:functools.partialmethod"><em class="property">class</em> <code class="sig-name">partialmethod(func, /, *args, **keywords)</code></dt>
+  <dt id="py:class:functools.partialmethod" data-pagefind-title="functools.partialmethod" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">partialmethod(func, /, *args, **keywords)</code></dt>
   <dd><p>Return a new <a class="reference internal" href="functools.html#py:class:functools.partialmethod"><code class="xref py class docutils literal">partialmethod</code></a> descriptor which behaves
 like <a href="#" class="broken-link"><code class="xref py class docutils literal">partial</code></a> except that it is designed to be used as a method
 definition rather than being directly callable.</p>
@@ -778,7 +780,7 @@ the <a class="reference internal" href="functools.html#py:class:functools.partia
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:functools.reduce"><code class="sig-name">reduce(function, iterable, /[, initial])</code></dt>
+  <dt id="py:function:functools.reduce" data-pagefind-title="functools.reduce" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reduce(function, iterable, /[, initial])</code></dt>
   <dd><p>Apply <em>function</em> of two arguments cumulatively to the items of <em>iterable</em>, from
 left to right, so as to reduce the iterable to a single value.  For example,
 <code>reduce(lambda x, y: x+y, [1, 2, 3, 4, 5])</code> calculates <code>((((1+2)+3)+4)+5)</code>.
@@ -809,7 +811,7 @@ values.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:functools.singledispatch"><code class="sig-name">@singledispatch</code></dt>
+  <dt id="py:function:functools.singledispatch" data-pagefind-title="functools.singledispatch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@singledispatch</code></dt>
   <dd><p>Transform a function into a <a class="reference internal" href="../glossary.html#term-single-dispatch"><span class="xref std std-term">single-dispatch</span></a> <a class="reference internal" href="../glossary.html#term-generic-function"><span class="xref std std-term">generic function</span></a>.</p>
 <p>To define a generic function, decorate it with the <code>@singledispatch</code>
 decorator. When defining a function using <code>@singledispatch</code>, note that the
@@ -822,7 +824,7 @@ dispatch happens on the type of the first argument:</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>         <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Let me just say,<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">end</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"> <span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">arg</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <dl class="py method">
-  <dt id="py:method:functools.singledispatch.register"><code class="sig-name">singledispatch.register()</code></dt>
+  <dt id="py:method:functools.singledispatch.register" data-pagefind-title="functools.singledispatch.register" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">singledispatch.register()</code></dt>
   <dd></dd>
 </dl>
 <p>To add overloaded implementations to the function, use the <code class="xref py function docutils literal">register()</code>
@@ -977,7 +979,7 @@ attribute:</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:functools.singledispatchmethod"><em class="property">class</em> <code class="sig-name">singledispatchmethod(func)</code></dt>
+  <dt id="py:class:functools.singledispatchmethod" data-pagefind-title="functools.singledispatchmethod" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">singledispatchmethod(func)</code></dt>
   <dd><p>Transform a method into a <a class="reference internal" href="../glossary.html#term-single-dispatch"><span class="xref std std-term">single-dispatch</span></a> <a class="reference internal" href="../glossary.html#term-generic-function"><span class="xref std std-term">generic function</span></a>.</p>
 <p>To define a generic method, decorate it with the <code>@singledispatchmethod</code>
 decorator. When defining a method using <code>@singledispatchmethod</code>, note
@@ -1025,7 +1027,7 @@ the class, rather than an instance of the class:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:functools.update_wrapper"><code class="sig-name">update_wrapper(wrapper, wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)</code></dt>
+  <dt id="py:function:functools.update_wrapper" data-pagefind-title="functools.update_wrapper" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">update_wrapper(wrapper, wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)</code></dt>
   <dd><p>Update a <em>wrapper</em> function to look like the <em>wrapped</em> function. The optional
 arguments are tuples to specify which attributes of the original function are
 assigned directly to the matching attributes on the wrapper function and which
@@ -1070,7 +1072,7 @@ function, even if that function defined a <code>__wrapped__</code> attribute.
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:functools.wraps"><code class="sig-name">@wraps(wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)</code></dt>
+  <dt id="py:function:functools.wraps" data-pagefind-title="functools.wraps" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@wraps(wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)</code></dt>
   <dd><p>This is a convenience function for invoking <a class="reference internal" href="functools.html#py:function:functools.update_wrapper"><code class="xref py function docutils literal">update_wrapper()</code></a> as a
 function decorator when defining a wrapper function.  It is equivalent to
 <code>partial(update_wrapper, wrapped=wrapped, assigned=assigned, updated=updated)</code>.
@@ -1105,19 +1107,19 @@ would have been lost.</p>
 <p><a href="#" class="broken-link"><code class="xref py class docutils literal">partial</code></a> objects are callable objects created by <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">partial()</code></a>. They
 have three read-only attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:functools.partial.func"><code class="sig-name">partial.func</code></dt>
+  <dt id="py:attribute:functools.partial.func" data-pagefind-title="functools.partial.func" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">partial.func</code></dt>
   <dd><p>A callable object or function.  Calls to the <a href="#" class="broken-link"><code class="xref py class docutils literal">partial</code></a> object will be
 forwarded to <a class="reference internal" href="functools.html#py:attribute:functools.partial.func"><code class="xref py attribute docutils literal">func</code></a> with new arguments and keywords.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:functools.partial.args"><code class="sig-name">partial.args</code></dt>
+  <dt id="py:attribute:functools.partial.args" data-pagefind-title="functools.partial.args" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">partial.args</code></dt>
   <dd><p>The leftmost positional arguments that will be prepended to the positional
 arguments provided to a <a href="#" class="broken-link"><code class="xref py class docutils literal">partial</code></a> object call.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:functools.partial.keywords"><code class="sig-name">partial.keywords</code></dt>
+  <dt id="py:attribute:functools.partial.keywords" data-pagefind-title="functools.partial.keywords" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">partial.keywords</code></dt>
   <dd><p>The keyword arguments that will be supplied when the <a href="#" class="broken-link"><code class="xref py class docutils literal">partial</code></a> object is
 called.</p>
 </dd>

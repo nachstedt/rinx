@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PyHash API — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -254,7 +256,7 @@
       <h1 id="pyhash-api">PyHash API</h1>
 <p>See also the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_hash"><code class="xref c member docutils literal">PyTypeObject.tp_hash</code></a> member and <a href="../library/stdtypes.html#numeric-hash">Hashing of numeric types</a>.</p>
 <dl class="c type">
-  <dt id="c:type:Py_hash_t"><code class="sig-name">Py_hash_t</code></dt>
+  <dt id="c:type:Py_hash_t" data-pagefind-title="Py_hash_t" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_hash_t</code></dt>
   <dd><p>Hash value type: signed integer.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -262,7 +264,7 @@
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:Py_uhash_t"><code class="sig-name">Py_uhash_t</code></dt>
+  <dt id="c:type:Py_uhash_t" data-pagefind-title="Py_uhash_t" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_uhash_t</code></dt>
   <dd><p>Hash value type: unsigned integer.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -270,7 +272,7 @@
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_HASH_ALGORITHM"><code class="sig-name">Py_HASH_ALGORITHM</code></dt>
+  <dt id="c:macro:Py_HASH_ALGORITHM" data-pagefind-title="Py_HASH_ALGORITHM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_HASH_ALGORITHM</code></dt>
   <dd><p>A numerical value indicating the algorithm for hashing of <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>,
 <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>, and <a class="reference internal" href="../library/stdtypes.html#py:class:memoryview"><code class="xref py class docutils literal">memoryview</code></a>.</p>
 <p>The algorithm name is exposed by <a href="#" class="broken-link"><code class="xref py data docutils literal">sys.hash_info.algorithm</code></a>.</p>
@@ -280,9 +282,9 @@
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_HASH_FNV"><code class="sig-name">Py_HASH_FNV</code></dt>
-  <dt id="c:macro:Py_HASH_SIPHASH24"><code class="sig-name">Py_HASH_SIPHASH24</code></dt>
-  <dt id="c:macro:Py_HASH_SIPHASH13"><code class="sig-name">Py_HASH_SIPHASH13</code></dt>
+  <dt id="c:macro:Py_HASH_FNV" data-pagefind-title="Py_HASH_FNV" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_HASH_FNV</code></dt>
+  <dt id="c:macro:Py_HASH_SIPHASH24" data-pagefind-title="Py_HASH_SIPHASH24" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_HASH_SIPHASH24</code></dt>
+  <dt id="c:macro:Py_HASH_SIPHASH13" data-pagefind-title="Py_HASH_SIPHASH13" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_HASH_SIPHASH13</code></dt>
   <dd><p>Numerical values to compare to <a class="reference internal" href="hash.html#c:macro:Py_HASH_ALGORITHM"><code class="xref c macro docutils literal">Py_HASH_ALGORITHM</code></a> to determine
 which algorithm is used for hashing. The hash algorithm can be configured
 via the configure <a class="reference internal" href="../using/configure.html#std:cmdoption:--with-hash-algorithm"><code class="xref std cmdoption docutils literal">--with-hash-algorithm</code></a> option.</p>
@@ -297,7 +299,7 @@ via the configure <a class="reference internal" href="../using/configure.html#st
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_HASH_CUTOFF"><code class="sig-name">Py_HASH_CUTOFF</code></dt>
+  <dt id="c:macro:Py_HASH_CUTOFF" data-pagefind-title="Py_HASH_CUTOFF" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_HASH_CUTOFF</code></dt>
   <dd><p>Buffers of length in range <code>[1, Py_HASH_CUTOFF)</code> are hashed using DJBX33A
 instead of the algorithm described by <a class="reference internal" href="hash.html#c:macro:Py_HASH_ALGORITHM"><code class="xref c macro docutils literal">Py_HASH_ALGORITHM</code></a>.</p>
 <ul>
@@ -316,7 +318,7 @@ and 5 on 32-bit platforms should provide a decent safety margin.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyHASH_MODULUS"><code class="sig-name">PyHASH_MODULUS</code></dt>
+  <dt id="c:macro:PyHASH_MODULUS" data-pagefind-title="PyHASH_MODULUS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyHASH_MODULUS</code></dt>
   <dd><p>The <a href="https://en.wikipedia.org/wiki/Mersenne_prime">Mersenne prime</a> <code>P = 2**n -1</code>,
 used for numeric hash scheme.</p>
 <p>This corresponds to the <a href="#" class="broken-link"><code class="xref py data docutils literal">sys.hash_info.modulus</code></a> constant.</p>
@@ -326,7 +328,7 @@ used for numeric hash scheme.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyHASH_BITS"><code class="sig-name">PyHASH_BITS</code></dt>
+  <dt id="c:macro:PyHASH_BITS" data-pagefind-title="PyHASH_BITS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyHASH_BITS</code></dt>
   <dd><p>The exponent <code>n</code> of <code>P</code> in <a class="reference internal" href="hash.html#c:macro:PyHASH_MODULUS"><code class="xref c macro docutils literal">PyHASH_MODULUS</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -334,7 +336,7 @@ used for numeric hash scheme.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyHASH_MULTIPLIER"><code class="sig-name">PyHASH_MULTIPLIER</code></dt>
+  <dt id="c:macro:PyHASH_MULTIPLIER" data-pagefind-title="PyHASH_MULTIPLIER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyHASH_MULTIPLIER</code></dt>
   <dd><p>Prime multiplier used in string and various other hashes.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -342,7 +344,7 @@ used for numeric hash scheme.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyHASH_INF"><code class="sig-name">PyHASH_INF</code></dt>
+  <dt id="c:macro:PyHASH_INF" data-pagefind-title="PyHASH_INF" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyHASH_INF</code></dt>
   <dd><p>The hash value returned for a positive infinity.</p>
 <p>This corresponds to the <a href="#" class="broken-link"><code class="xref py data docutils literal">sys.hash_info.inf</code></a> constant.</p>
 <div class="versionadded">
@@ -351,7 +353,7 @@ used for numeric hash scheme.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyHASH_IMAG"><code class="sig-name">PyHASH_IMAG</code></dt>
+  <dt id="c:macro:PyHASH_IMAG" data-pagefind-title="PyHASH_IMAG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyHASH_IMAG</code></dt>
   <dd><p>The multiplier used for the imaginary part of a complex number.</p>
 <p>This corresponds to the <a href="#" class="broken-link"><code class="xref py data docutils literal">sys.hash_info.imag</code></a> constant.</p>
 <div class="versionadded">
@@ -360,27 +362,27 @@ used for numeric hash scheme.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyHash_FuncDef"><code class="sig-name">PyHash_FuncDef</code></dt>
+  <dt id="c:type:PyHash_FuncDef" data-pagefind-title="PyHash_FuncDef" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyHash_FuncDef</code></dt>
   <dd><p>Hash function definition used by <a class="reference internal" href="hash.html#c:function:PyHash_GetFuncDef"><code class="xref c function docutils literal">PyHash_GetFuncDef()</code></a>.</p>
 <dl class="c member">
-  <dt id="c:member:PyHash_FuncDef.hash"><code class="sig-name">Py_hash_t (*const hash)(const void *, Py_ssize_t)</code></dt>
+  <dt id="c:member:PyHash_FuncDef.hash" data-pagefind-title="PyHash_FuncDef.hash" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_hash_t (*const hash)(const void *, Py_ssize_t)</code></dt>
   <dd><p>Hash function.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyHash_FuncDef.name"><code class="sig-name">const char *name</code></dt>
+  <dt id="c:member:PyHash_FuncDef.name" data-pagefind-title="PyHash_FuncDef.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char *name</code></dt>
   <dd><p>Hash function name (UTF-8 encoded string).</p>
 <p>This corresponds to the <a href="#" class="broken-link"><code class="xref py data docutils literal">sys.hash_info.algorithm</code></a> constant.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyHash_FuncDef.hash_bits"><code class="sig-name">const int hash_bits</code></dt>
+  <dt id="c:member:PyHash_FuncDef.hash_bits" data-pagefind-title="PyHash_FuncDef.hash_bits" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const int hash_bits</code></dt>
   <dd><p>Internal size of the hash value in bits.</p>
 <p>This corresponds to the <a href="#" class="broken-link"><code class="xref py data docutils literal">sys.hash_info.hash_bits</code></a> constant.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyHash_FuncDef.seed_bits"><code class="sig-name">const int seed_bits</code></dt>
+  <dt id="c:member:PyHash_FuncDef.seed_bits" data-pagefind-title="PyHash_FuncDef.seed_bits" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const int seed_bits</code></dt>
   <dd><p>Size of seed input in bits.</p>
 <p>This corresponds to the <a href="#" class="broken-link"><code class="xref py data docutils literal">sys.hash_info.seed_bits</code></a> constant.</p>
 </dd>
@@ -391,7 +393,7 @@ used for numeric hash scheme.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyHash_GetFuncDef"><code class="sig-name">PyHash_FuncDef* PyHash_GetFuncDef(void)</code></dt>
+  <dt id="c:function:PyHash_GetFuncDef" data-pagefind-title="PyHash_GetFuncDef" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyHash_FuncDef* PyHash_GetFuncDef(void)</code></dt>
   <dd><p>Get the hash function definition.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
@@ -403,7 +405,7 @@ used for numeric hash scheme.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_HashPointer"><code class="sig-name">Py_hash_t Py_HashPointer(const void *ptr)</code></dt>
+  <dt id="c:function:Py_HashPointer" data-pagefind-title="Py_HashPointer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_hash_t Py_HashPointer(const void *ptr)</code></dt>
   <dd><p>Hash a pointer value: process the pointer value as an integer (cast it to
 <code>uintptr_t</code> internally). The pointer is not dereferenced.</p>
 <p>The function cannot fail: it cannot return <code>-1</code>.</p>
@@ -413,7 +415,7 @@ used for numeric hash scheme.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_HashBuffer"><code class="sig-name">Py_hash_t Py_HashBuffer(const void *ptr, Py_ssize_t len)</code></dt>
+  <dt id="c:function:Py_HashBuffer" data-pagefind-title="Py_HashBuffer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_hash_t Py_HashBuffer(const void *ptr, Py_ssize_t len)</code></dt>
   <dd><p>Compute and return the hash value of a buffer of <em>len</em> bytes
 starting at address <em>ptr</em>. The hash is guaranteed to match that of
 <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>, <a class="reference internal" href="../library/stdtypes.html#py:class:memoryview"><code class="xref py class docutils literal">memoryview</code></a>, and other built-in objects
@@ -429,7 +431,7 @@ object’s buffer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_GenericHash"><code class="sig-name">Py_hash_t PyObject_GenericHash(PyObject *obj)</code></dt>
+  <dt id="c:function:PyObject_GenericHash" data-pagefind-title="PyObject_GenericHash" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_hash_t PyObject_GenericHash(PyObject *obj)</code></dt>
   <dd><p>Generic hashing function that is meant to be put into a type
 object’s <code>tp_hash</code> slot.
 Its result only depends on the object’s identity.</p>

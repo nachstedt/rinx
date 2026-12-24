@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Iterator Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -342,39 +344,39 @@ method.  The second works with a callable object and a sentinel value, calling
 the callable for each item in the sequence, and ending the iteration when the
 sentinel value is returned.</p>
 <dl class="c member">
-  <dt id="c:member:PySeqIter_Type"><code class="sig-name">PyTypeObject PySeqIter_Type</code></dt>
+  <dt id="c:member:PySeqIter_Type" data-pagefind-title="PySeqIter_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PySeqIter_Type</code></dt>
   <dd><p>Type object for iterator objects returned by <a class="reference internal" href="iterator.html#c:function:PySeqIter_New"><code class="xref c function docutils literal">PySeqIter_New()</code></a> and the
 one-argument form of the <a class="reference internal" href="../library/functions.html#py:function:iter"><code class="xref py function docutils literal">iter()</code></a> built-in function for built-in sequence
 types.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySeqIter_Check"><code class="sig-name">int PySeqIter_Check(PyObject *op)</code></dt>
+  <dt id="c:function:PySeqIter_Check" data-pagefind-title="PySeqIter_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySeqIter_Check(PyObject *op)</code></dt>
   <dd><p>Return true if the type of <em>op</em> is <a class="reference internal" href="iterator.html#c:member:PySeqIter_Type"><code class="xref c member docutils literal">PySeqIter_Type</code></a>.  This function
 always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySeqIter_New"><code class="sig-name">PyObject* PySeqIter_New(PyObject *seq)</code></dt>
+  <dt id="c:function:PySeqIter_New" data-pagefind-title="PySeqIter_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PySeqIter_New(PyObject *seq)</code></dt>
   <dd><p>Return an iterator that works with a general sequence object, <em>seq</em>.  The
 iteration ends when the sequence raises <a class="reference internal" href="../library/exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> for the subscripting
 operation.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyCallIter_Type"><code class="sig-name">PyTypeObject PyCallIter_Type</code></dt>
+  <dt id="c:member:PyCallIter_Type" data-pagefind-title="PyCallIter_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyCallIter_Type</code></dt>
   <dd><p>Type object for iterator objects returned by <a class="reference internal" href="iterator.html#c:function:PyCallIter_New"><code class="xref c function docutils literal">PyCallIter_New()</code></a> and the
 two-argument form of the <a class="reference internal" href="../library/functions.html#py:function:iter"><code class="xref py function docutils literal">iter()</code></a> built-in function.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCallIter_Check"><code class="sig-name">int PyCallIter_Check(PyObject *op)</code></dt>
+  <dt id="c:function:PyCallIter_Check" data-pagefind-title="PyCallIter_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCallIter_Check(PyObject *op)</code></dt>
   <dd><p>Return true if the type of <em>op</em> is <a class="reference internal" href="iterator.html#c:member:PyCallIter_Type"><code class="xref c member docutils literal">PyCallIter_Type</code></a>.  This
 function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCallIter_New"><code class="sig-name">PyObject* PyCallIter_New(PyObject *callable, PyObject *sentinel)</code></dt>
+  <dt id="c:function:PyCallIter_New" data-pagefind-title="PyCallIter_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyCallIter_New(PyObject *callable, PyObject *sentinel)</code></dt>
   <dd><p>Return a new iterator.  The first parameter, <em>callable</em>, can be any Python
 callable object that can be called with no parameters; each call to it should
 return the next item in the iteration.  When <em>callable</em> returns a value equal to
@@ -383,12 +385,12 @@ return the next item in the iteration.  When <em>callable</em> returns a value e
 </dl>
 <h2 id="range-objects">Range Objects</h2>
 <dl class="c member">
-  <dt id="c:member:PyRange_Type"><code class="sig-name">PyTypeObject PyRange_Type</code></dt>
+  <dt id="c:member:PyRange_Type" data-pagefind-title="PyRange_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyRange_Type</code></dt>
   <dd><p>The type object for <a class="reference internal" href="../library/stdtypes.html#py:class:range"><code class="xref py class docutils literal">range</code></a> objects.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRange_Check"><code class="sig-name">int PyRange_Check(PyObject *o)</code></dt>
+  <dt id="c:function:PyRange_Check" data-pagefind-title="PyRange_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRange_Check(PyObject *o)</code></dt>
   <dd><p>Return true if the object <em>o</em> is an instance of a <a class="reference internal" href="../library/stdtypes.html#py:class:range"><code class="xref py class docutils literal">range</code></a> object.
 This function always succeeds.</p>
 </dd>
@@ -408,7 +410,7 @@ provide no additional functions. They are here for completeness.</p>
 <tbody>
 <tr>
 <td><dl class="c member">
-  <dt id="c:member:PyEnum_Type"><code class="sig-name">PyTypeObject PyEnum_Type</code></dt>
+  <dt id="c:member:PyEnum_Type" data-pagefind-title="PyEnum_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyEnum_Type</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -417,7 +419,7 @@ provide no additional functions. They are here for completeness.</p>
 </tr>
 <tr>
 <td><dl class="c member">
-  <dt id="c:member:PyFilter_Type"><code class="sig-name">PyTypeObject PyFilter_Type</code></dt>
+  <dt id="c:member:PyFilter_Type" data-pagefind-title="PyFilter_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyFilter_Type</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -426,7 +428,7 @@ provide no additional functions. They are here for completeness.</p>
 </tr>
 <tr>
 <td><dl class="c member">
-  <dt id="c:member:PyMap_Type"><code class="sig-name">PyTypeObject PyMap_Type</code></dt>
+  <dt id="c:member:PyMap_Type" data-pagefind-title="PyMap_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyMap_Type</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -435,7 +437,7 @@ provide no additional functions. They are here for completeness.</p>
 </tr>
 <tr>
 <td><dl class="c member">
-  <dt id="c:member:PyReversed_Type"><code class="sig-name">PyTypeObject PyReversed_Type</code></dt>
+  <dt id="c:member:PyReversed_Type" data-pagefind-title="PyReversed_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyReversed_Type</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -444,7 +446,7 @@ provide no additional functions. They are here for completeness.</p>
 </tr>
 <tr>
 <td><dl class="c member">
-  <dt id="c:member:PyZip_Type"><code class="sig-name">PyTypeObject PyZip_Type</code></dt>
+  <dt id="c:member:PyZip_Type" data-pagefind-title="PyZip_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyZip_Type</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -455,63 +457,63 @@ provide no additional functions. They are here for completeness.</p>
 </table>
 <h2 id="other-iterator-objects">Other Iterator Objects</h2>
 <dl class="c member">
-  <dt id="c:member:PyByteArrayIter_Type"><code class="sig-name">PyTypeObject PyByteArrayIter_Type</code></dt>
+  <dt id="c:member:PyByteArrayIter_Type" data-pagefind-title="PyByteArrayIter_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyByteArrayIter_Type</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyBytesIter_Type"><code class="sig-name">PyTypeObject PyBytesIter_Type</code></dt>
+  <dt id="c:member:PyBytesIter_Type" data-pagefind-title="PyBytesIter_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyBytesIter_Type</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyListIter_Type"><code class="sig-name">PyTypeObject PyListIter_Type</code></dt>
+  <dt id="c:member:PyListIter_Type" data-pagefind-title="PyListIter_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyListIter_Type</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyListRevIter_Type"><code class="sig-name">PyTypeObject PyListRevIter_Type</code></dt>
+  <dt id="c:member:PyListRevIter_Type" data-pagefind-title="PyListRevIter_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyListRevIter_Type</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PySetIter_Type"><code class="sig-name">PyTypeObject PySetIter_Type</code></dt>
+  <dt id="c:member:PySetIter_Type" data-pagefind-title="PySetIter_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PySetIter_Type</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTupleIter_Type"><code class="sig-name">PyTypeObject PyTupleIter_Type</code></dt>
+  <dt id="c:member:PyTupleIter_Type" data-pagefind-title="PyTupleIter_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyTupleIter_Type</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyRangeIter_Type"><code class="sig-name">PyTypeObject PyRangeIter_Type</code></dt>
+  <dt id="c:member:PyRangeIter_Type" data-pagefind-title="PyRangeIter_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyRangeIter_Type</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyLongRangeIter_Type"><code class="sig-name">PyTypeObject PyLongRangeIter_Type</code></dt>
+  <dt id="c:member:PyLongRangeIter_Type" data-pagefind-title="PyLongRangeIter_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyLongRangeIter_Type</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyDictIterKey_Type"><code class="sig-name">PyTypeObject PyDictIterKey_Type</code></dt>
+  <dt id="c:member:PyDictIterKey_Type" data-pagefind-title="PyDictIterKey_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyDictIterKey_Type</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyDictRevIterKey_Type"><code class="sig-name">PyTypeObject PyDictRevIterKey_Type</code></dt>
+  <dt id="c:member:PyDictRevIterKey_Type" data-pagefind-title="PyDictRevIterKey_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyDictRevIterKey_Type</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyDictIterValue_Type"><code class="sig-name">PyTypeObject PyDictIterValue_Type</code></dt>
+  <dt id="c:member:PyDictIterValue_Type" data-pagefind-title="PyDictIterValue_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyDictIterValue_Type</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyDictRevIterValue_Type"><code class="sig-name">PyTypeObject PyDictRevIterValue_Type</code></dt>
+  <dt id="c:member:PyDictRevIterValue_Type" data-pagefind-title="PyDictRevIterValue_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyDictRevIterValue_Type</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyDictIterItem_Type"><code class="sig-name">PyTypeObject PyDictIterItem_Type</code></dt>
+  <dt id="c:member:PyDictIterItem_Type" data-pagefind-title="PyDictIterItem_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyDictIterItem_Type</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyDictRevIterItem_Type"><code class="sig-name">PyTypeObject PyDictRevIterItem_Type</code></dt>
+  <dt id="c:member:PyDictRevIterItem_Type" data-pagefind-title="PyDictRevIterItem_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyDictRevIterItem_Type</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyODictIter_Type"><code class="sig-name">PyTypeObject PyODictIter_Type</code></dt>
+  <dt id="c:member:PyODictIter_Type" data-pagefind-title="PyODictIter_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyODictIter_Type</code></dt>
   <dd><p>Type objects for iterators of various built-in objects.</p>
 <p>Do not create instances of these directly; prefer calling
 <a class="reference internal" href="object.html#c:function:PyObject_GetIter"><code class="xref c function docutils literal">PyObject_GetIter()</code></a> instead.</p>

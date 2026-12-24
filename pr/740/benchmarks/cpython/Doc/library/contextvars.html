@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>contextvars — Context Variables — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -395,7 +397,7 @@
       
       <h1 id="contextvars-context-variables"><code class="xref py module docutils literal">contextvars</code> — Context Variables</h1>
 <dl class="py module">
-  <dt id="py:module:contextvars"><code class="sig-name">contextvars</code></dt>
+  <dt id="py:module:contextvars" data-pagefind-title="contextvars" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">contextvars</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -417,7 +419,7 @@ bleeding to other code unexpectedly, when used in concurrent code.</p>
 </div>
 <h2 id="context-variables">Context Variables</h2>
 <dl class="py class">
-  <dt id="py:class:contextvars.ContextVar"><em class="property">class</em> <code class="sig-name">ContextVar(name, [*, default])</code></dt>
+  <dt id="py:class:contextvars.ContextVar" data-pagefind-title="contextvars.ContextVar" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ContextVar(name, [*, default])</code></dt>
   <dd><p>This class is used to declare a new Context Variable, e.g.:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">var</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ContextVar</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">int</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ContextVar</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">var<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">default</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">42</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -431,7 +433,7 @@ level and never in closures.  <a class="reference internal" href="contextvars.ht
 references to context variables which prevents context variables
 from being properly garbage collected.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:contextvars.ContextVar.name"><code class="sig-name">ContextVar.name</code></dt>
+  <dt id="py:attribute:contextvars.ContextVar.name" data-pagefind-title="contextvars.ContextVar.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ContextVar.name</code></dt>
   <dd><p>The name of the variable.  This is a read-only property.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7.1:</span></p>
@@ -439,7 +441,7 @@ from being properly garbage collected.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:contextvars.ContextVar.get"><code class="sig-name">get([default])</code></dt>
+  <dt id="py:method:contextvars.ContextVar.get" data-pagefind-title="contextvars.ContextVar.get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get([default])</code></dt>
   <dd><p>Return a value for the context variable for the current context.</p>
 <p>If there is no value for the variable in the current context,
 the method will:</p>
@@ -456,7 +458,7 @@ if it was created with one; or</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:contextvars.ContextVar.set"><code class="sig-name">set(value)</code></dt>
+  <dt id="py:method:contextvars.ContextVar.set" data-pagefind-title="contextvars.ContextVar.set" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set(value)</code></dt>
   <dd><p>Call to set a new value for the context variable in the current
 context.</p>
 <p>The required <em>value</em> argument is the new value for the context
@@ -467,7 +469,7 @@ to restore the variable to its previous value via the
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:contextvars.ContextVar.reset"><code class="sig-name">reset(token)</code></dt>
+  <dt id="py:method:contextvars.ContextVar.reset" data-pagefind-title="contextvars.ContextVar.reset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reset(token)</code></dt>
   <dd><p>Reset the context variable to the value it had before the
 <a class="reference internal" href="contextvars.html#py:method:contextvars.ContextVar.set"><code class="xref py method docutils literal">ContextVar.set()</code></a> that created the <em>token</em> was used.</p>
 <p>For example:</p>
@@ -485,7 +487,7 @@ to restore the variable to its previous value via the
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:contextvars.Token"><em class="property">class</em> <code class="sig-name">Token</code></dt>
+  <dt id="py:class:contextvars.Token" data-pagefind-title="contextvars.Token" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Token</code></dt>
   <dd><p><em>Token</em> objects are returned by the <a class="reference internal" href="contextvars.html#py:method:contextvars.ContextVar.set"><code class="xref py method docutils literal">ContextVar.set()</code></a> method.
 They can be passed to the <a class="reference internal" href="contextvars.html#py:method:contextvars.ContextVar.reset"><code class="xref py method docutils literal">ContextVar.reset()</code></a> method to revert
 the value of the variable to what it was before the corresponding
@@ -505,13 +507,13 @@ to restore the corresponding context variable value at the exit from
 <p>Added support for usage as a context manager.</p>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:contextvars.Token.var"><code class="sig-name">Token.var</code></dt>
+  <dt id="py:attribute:contextvars.Token.var" data-pagefind-title="contextvars.Token.var" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Token.var</code></dt>
   <dd><p>A read-only property.  Points to the <a class="reference internal" href="contextvars.html#py:class:contextvars.ContextVar"><code class="xref py class docutils literal">ContextVar</code></a> object
 that created the token.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:contextvars.Token.old_value"><code class="sig-name">Token.old_value</code></dt>
+  <dt id="py:attribute:contextvars.Token.old_value" data-pagefind-title="contextvars.Token.old_value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Token.old_value</code></dt>
   <dd><p>A read-only property.  Set to the value the variable had before
 the <a class="reference internal" href="contextvars.html#py:method:contextvars.ContextVar.set"><code class="xref py method docutils literal">ContextVar.set()</code></a> method call that created the token.
 It points to <a class="reference internal" href="contextvars.html#py:attribute:contextvars.Token.MISSING"><code class="xref py attribute docutils literal">Token.MISSING</code></a> if the variable was not set
@@ -519,7 +521,7 @@ before the call.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:contextvars.Token.MISSING"><code class="sig-name">Token.MISSING</code></dt>
+  <dt id="py:attribute:contextvars.Token.MISSING" data-pagefind-title="contextvars.Token.MISSING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Token.MISSING</code></dt>
   <dd><p>A marker object used by <a class="reference internal" href="contextvars.html#py:attribute:contextvars.Token.old_value"><code class="xref py attribute docutils literal">Token.old_value</code></a>.</p>
 </dd>
 </dl>
@@ -527,7 +529,7 @@ before the call.</p>
 </dl>
 <h2 id="manual-context-management">Manual Context Management</h2>
 <dl class="py function">
-  <dt id="py:function:contextvars.copy_context"><code class="sig-name">copy_context()</code></dt>
+  <dt id="py:function:contextvars.copy_context" data-pagefind-title="contextvars.copy_context" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy_context()</code></dt>
   <dd><p>Returns a copy of the current <a class="reference internal" href="contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">Context</code></a> object.</p>
 <p>The following snippet gets a copy of the current context and prints
 all variables and their values that are set in it:</p>
@@ -540,7 +542,7 @@ a lot of them.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:contextvars.Context"><em class="property">class</em> <code class="sig-name">Context()</code></dt>
+  <dt id="py:class:contextvars.Context" data-pagefind-title="contextvars.Context" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Context()</code></dt>
   <dd><p>A mapping of <a class="reference internal" href="contextvars.html#py:class:contextvars.ContextVar"><code class="xref py class docutils literal">ContextVars</code></a> to their values.</p>
 <p><code>Context()</code> creates an empty context with no values in it.
 To get a copy of the current context use the
@@ -570,7 +572,7 @@ context was entered (if needed, the values can be restored by re-entering the
 context).</p>
 <p>Context implements the <a class="reference internal" href="collections.abc.html#py:class:collections.abc.Mapping"><code class="xref py class docutils literal">collections.abc.Mapping</code></a> interface.</p>
 <dl class="py method">
-  <dt id="py:method:contextvars.Context.run"><code class="sig-name">run(callable, *args, **kwargs)</code></dt>
+  <dt id="py:method:contextvars.Context.run" data-pagefind-title="contextvars.Context.run" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">run(callable, *args, **kwargs)</code></dt>
   <dd><p>Enters the Context, executes <code>callable(*args, **kwargs)</code>, then exits the
 Context.  Returns <em>callable</em>’s return value, or propagates an exception if
 one occurred.</p>
@@ -609,7 +611,7 @@ one occurred.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:contextvars.Context.copy"><code class="sig-name">copy()</code></dt>
+  <dt id="py:method:contextvars.Context.copy" data-pagefind-title="contextvars.Context.copy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy()</code></dt>
   <dd><p>Return a shallow copy of the context object.</p>
 </dd>
 </dl>
@@ -629,7 +631,7 @@ one occurred.</p>
    :exc:`KeyError` is raised.</pre>
 </div>
 <dl class="py method">
-  <dt id="py:method:contextvars.Context.get"><code class="sig-name">get(var, [default])</code></dt>
+  <dt id="py:method:contextvars.Context.get" data-pagefind-title="contextvars.Context.get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get(var, [default])</code></dt>
   <dd><p>Return the value for <em>var</em> if <em>var</em> has the value in the context
 object.  Return <em>default</em> otherwise.  If <em>default</em> is not given,
 return <code>None</code>.</p>
@@ -649,17 +651,17 @@ return <code>None</code>.</p>
    Return the number of variables set in the context object.</pre>
 </div>
 <dl class="py method">
-  <dt id="py:method:contextvars.Context.keys"><code class="sig-name">keys()</code></dt>
+  <dt id="py:method:contextvars.Context.keys" data-pagefind-title="contextvars.Context.keys" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">keys()</code></dt>
   <dd><p>Return a list of all variables in the context object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:contextvars.Context.values"><code class="sig-name">values()</code></dt>
+  <dt id="py:method:contextvars.Context.values" data-pagefind-title="contextvars.Context.values" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">values()</code></dt>
   <dd><p>Return a list of all variables’ values in the context object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:contextvars.Context.items"><code class="sig-name">items()</code></dt>
+  <dt id="py:method:contextvars.Context.items" data-pagefind-title="contextvars.Context.items" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">items()</code></dt>
   <dd><p>Return a list of 2-tuples containing all variables and their
 values in the context object.</p>
 </dd>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Set Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -271,7 +273,7 @@ the abstract object protocol (including <a class="reference internal" href="call
 <a class="reference internal" href="number.html#c:function:PyNumber_InPlaceSubtract"><code class="xref c function docutils literal">PyNumber_InPlaceSubtract()</code></a>, <a class="reference internal" href="number.html#c:function:PyNumber_InPlaceOr"><code class="xref c function docutils literal">PyNumber_InPlaceOr()</code></a>, and
 <a class="reference internal" href="number.html#c:function:PyNumber_InPlaceXor"><code class="xref c function docutils literal">PyNumber_InPlaceXor()</code></a>).</p>
 <dl class="c type">
-  <dt id="c:type:PySetObject"><code class="sig-name">PySetObject</code></dt>
+  <dt id="c:type:PySetObject" data-pagefind-title="PySetObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PySetObject</code></dt>
   <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> is used to hold the internal data for both
 <a class="reference internal" href="../library/stdtypes.html#py:class:set"><code class="xref py class docutils literal">set</code></a> and <a class="reference internal" href="../library/stdtypes.html#py:class:frozenset"><code class="xref py class docutils literal">frozenset</code></a> objects.  It is like a <a class="reference internal" href="dict.html#c:type:PyDictObject"><code class="xref c type docutils literal">PyDictObject</code></a>
 in that it is a fixed size for small sets (much like tuple storage) and will
@@ -282,13 +284,13 @@ the documented API rather than by manipulating the values in the structure.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PySet_Type"><code class="sig-name">PyTypeObject PySet_Type</code></dt>
+  <dt id="c:member:PySet_Type" data-pagefind-title="PySet_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PySet_Type</code></dt>
   <dd><p>This is an instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> representing the Python
 <a class="reference internal" href="../library/stdtypes.html#py:class:set"><code class="xref py class docutils literal">set</code></a> type.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyFrozenSet_Type"><code class="sig-name">PyTypeObject PyFrozenSet_Type</code></dt>
+  <dt id="c:member:PyFrozenSet_Type" data-pagefind-title="PyFrozenSet_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyFrozenSet_Type</code></dt>
   <dd><p>This is an instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> representing the Python
 <a class="reference internal" href="../library/stdtypes.html#py:class:frozenset"><code class="xref py class docutils literal">frozenset</code></a> type.</p>
 </dd>
@@ -296,25 +298,25 @@ the documented API rather than by manipulating the values in the structure.</p>
 <p>The following type check macros work on pointers to any Python object. Likewise,
 the constructor functions work with any iterable Python object.</p>
 <dl class="c function">
-  <dt id="c:function:PySet_Check"><code class="sig-name">int PySet_Check(PyObject *p)</code></dt>
+  <dt id="c:function:PySet_Check" data-pagefind-title="PySet_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySet_Check(PyObject *p)</code></dt>
   <dd><p>Return true if <em>p</em> is a <a class="reference internal" href="../library/stdtypes.html#py:class:set"><code class="xref py class docutils literal">set</code></a> object or an instance of a subtype.
 This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFrozenSet_Check"><code class="sig-name">int PyFrozenSet_Check(PyObject *p)</code></dt>
+  <dt id="c:function:PyFrozenSet_Check" data-pagefind-title="PyFrozenSet_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyFrozenSet_Check(PyObject *p)</code></dt>
   <dd><p>Return true if <em>p</em> is a <a class="reference internal" href="../library/stdtypes.html#py:class:frozenset"><code class="xref py class docutils literal">frozenset</code></a> object or an instance of a
 subtype.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyAnySet_Check"><code class="sig-name">int PyAnySet_Check(PyObject *p)</code></dt>
+  <dt id="c:function:PyAnySet_Check" data-pagefind-title="PyAnySet_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyAnySet_Check(PyObject *p)</code></dt>
   <dd><p>Return true if <em>p</em> is a <a class="reference internal" href="../library/stdtypes.html#py:class:set"><code class="xref py class docutils literal">set</code></a> object, a <a class="reference internal" href="../library/stdtypes.html#py:class:frozenset"><code class="xref py class docutils literal">frozenset</code></a> object, or an
 instance of a subtype.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySet_CheckExact"><code class="sig-name">int PySet_CheckExact(PyObject *p)</code></dt>
+  <dt id="c:function:PySet_CheckExact" data-pagefind-title="PySet_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySet_CheckExact(PyObject *p)</code></dt>
   <dd><p>Return true if <em>p</em> is a <a class="reference internal" href="../library/stdtypes.html#py:class:set"><code class="xref py class docutils literal">set</code></a> object but not an instance of a
 subtype.  This function always succeeds.</p>
 <div class="versionadded">
@@ -323,19 +325,19 @@ subtype.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyAnySet_CheckExact"><code class="sig-name">int PyAnySet_CheckExact(PyObject *p)</code></dt>
+  <dt id="c:function:PyAnySet_CheckExact" data-pagefind-title="PyAnySet_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyAnySet_CheckExact(PyObject *p)</code></dt>
   <dd><p>Return true if <em>p</em> is a <a class="reference internal" href="../library/stdtypes.html#py:class:set"><code class="xref py class docutils literal">set</code></a> object or a <a class="reference internal" href="../library/stdtypes.html#py:class:frozenset"><code class="xref py class docutils literal">frozenset</code></a> object but
 not an instance of a subtype.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFrozenSet_CheckExact"><code class="sig-name">int PyFrozenSet_CheckExact(PyObject *p)</code></dt>
+  <dt id="c:function:PyFrozenSet_CheckExact" data-pagefind-title="PyFrozenSet_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyFrozenSet_CheckExact(PyObject *p)</code></dt>
   <dd><p>Return true if <em>p</em> is a <a class="reference internal" href="../library/stdtypes.html#py:class:frozenset"><code class="xref py class docutils literal">frozenset</code></a> object but not an instance of a
 subtype.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySet_New"><code class="sig-name">PyObject* PySet_New(PyObject *iterable)</code></dt>
+  <dt id="c:function:PySet_New" data-pagefind-title="PySet_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PySet_New(PyObject *iterable)</code></dt>
   <dd><p>Return a new <a class="reference internal" href="../library/stdtypes.html#py:class:set"><code class="xref py class docutils literal">set</code></a> containing objects returned by the <em>iterable</em>.  The
 <em>iterable</em> may be <code>NULL</code> to create a new empty set.  Return the new set on
 success or <code>NULL</code> on failure.  Raise <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if <em>iterable</em> is not
@@ -344,7 +346,7 @@ actually iterable.  The constructor is also useful for copying a set
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFrozenSet_New"><code class="sig-name">PyObject* PyFrozenSet_New(PyObject *iterable)</code></dt>
+  <dt id="c:function:PyFrozenSet_New" data-pagefind-title="PyFrozenSet_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyFrozenSet_New(PyObject *iterable)</code></dt>
   <dd><p>Return a new <a class="reference internal" href="../library/stdtypes.html#py:class:frozenset"><code class="xref py class docutils literal">frozenset</code></a> containing objects returned by the <em>iterable</em>.
 The <em>iterable</em> may be <code>NULL</code> to create a new empty frozenset.  Return the new
 set on success or <code>NULL</code> on failure.  Raise <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if <em>iterable</em> is
@@ -354,7 +356,7 @@ not actually iterable.</p>
 <p>The following functions and macros are available for instances of <a class="reference internal" href="../library/stdtypes.html#py:class:set"><code class="xref py class docutils literal">set</code></a>
 or <a class="reference internal" href="../library/stdtypes.html#py:class:frozenset"><code class="xref py class docutils literal">frozenset</code></a> or instances of their subtypes.</p>
 <dl class="c function">
-  <dt id="c:function:PySet_Size"><code class="sig-name">Py_ssize_t PySet_Size(PyObject *anyset)</code></dt>
+  <dt id="c:function:PySet_Size" data-pagefind-title="PySet_Size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PySet_Size(PyObject *anyset)</code></dt>
   <dd><span id="index-1"></span>
 <p>Return the length of a <a class="reference internal" href="../library/stdtypes.html#py:class:set"><code class="xref py class docutils literal">set</code></a> or <a class="reference internal" href="../library/stdtypes.html#py:class:frozenset"><code class="xref py class docutils literal">frozenset</code></a> object. Equivalent to
 <code>len(anyset)</code>.  Raises a <a class="reference internal" href="../library/exceptions.html#py:exception:SystemError"><code class="xref py exception docutils literal">SystemError</code></a> if <em>anyset</em> is not a
@@ -362,12 +364,12 @@ or <a class="reference internal" href="../library/stdtypes.html#py:class:frozens
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySet_GET_SIZE"><code class="sig-name">Py_ssize_t PySet_GET_SIZE(PyObject *anyset)</code></dt>
+  <dt id="c:function:PySet_GET_SIZE" data-pagefind-title="PySet_GET_SIZE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PySet_GET_SIZE(PyObject *anyset)</code></dt>
   <dd><p>Macro form of <a class="reference internal" href="set.html#c:function:PySet_Size"><code class="xref c function docutils literal">PySet_Size()</code></a> without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySet_Contains"><code class="sig-name">int PySet_Contains(PyObject *anyset, PyObject *key)</code></dt>
+  <dt id="c:function:PySet_Contains" data-pagefind-title="PySet_Contains" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySet_Contains(PyObject *anyset, PyObject *key)</code></dt>
   <dd><p>Return <code>1</code> if found, <code>0</code> if not found, and <code>-1</code> if an error is encountered.  Unlike
 the Python <a class="reference internal" href="../reference/datamodel.html#py:method:object.__contains__"><code class="xref py method docutils literal">__contains__()</code></a> method, this function does not automatically
 convert unhashable sets into temporary frozensets.  Raise a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if
@@ -376,7 +378,7 @@ the <em>key</em> is unhashable. Raise <a class="reference internal" href="../lib
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySet_Add"><code class="sig-name">int PySet_Add(PyObject *set, PyObject *key)</code></dt>
+  <dt id="c:function:PySet_Add" data-pagefind-title="PySet_Add" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySet_Add(PyObject *set, PyObject *key)</code></dt>
   <dd><p>Add <em>key</em> to a <a class="reference internal" href="../library/stdtypes.html#py:class:set"><code class="xref py class docutils literal">set</code></a> instance.  Also works with <a class="reference internal" href="../library/stdtypes.html#py:class:frozenset"><code class="xref py class docutils literal">frozenset</code></a>
 instances (like <a class="reference internal" href="tuple.html#c:function:PyTuple_SetItem"><code class="xref c function docutils literal">PyTuple_SetItem()</code></a> it can be used to fill in the values
 of brand new frozensets before they are exposed to other code).  Return <code>0</code> on
@@ -389,7 +391,7 @@ subtype.</p>
 <p>The following functions are available for instances of <a class="reference internal" href="../library/stdtypes.html#py:class:set"><code class="xref py class docutils literal">set</code></a> or its
 subtypes but not for instances of <a class="reference internal" href="../library/stdtypes.html#py:class:frozenset"><code class="xref py class docutils literal">frozenset</code></a> or its subtypes.</p>
 <dl class="c function">
-  <dt id="c:function:PySet_Discard"><code class="sig-name">int PySet_Discard(PyObject *set, PyObject *key)</code></dt>
+  <dt id="c:function:PySet_Discard" data-pagefind-title="PySet_Discard" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySet_Discard(PyObject *set, PyObject *key)</code></dt>
   <dd><p>Return <code>1</code> if found and removed, <code>0</code> if not found (no action taken), and <code>-1</code> if an
 error is encountered.  Does not raise <a class="reference internal" href="../library/exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> for missing keys.  Raise a
 <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if the <em>key</em> is unhashable.  Unlike the Python <a class="reference internal" href="../library/stdtypes.html#py:method:set.discard"><code class="xref py method docutils literal">discard()</code></a>
@@ -399,7 +401,7 @@ instance of <a class="reference internal" href="../library/stdtypes.html#py:clas
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySet_Pop"><code class="sig-name">PyObject* PySet_Pop(PyObject *set)</code></dt>
+  <dt id="c:function:PySet_Pop" data-pagefind-title="PySet_Pop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PySet_Pop(PyObject *set)</code></dt>
   <dd><p>Return a new reference to an arbitrary object in the <em>set</em>, and removes the
 object from the <em>set</em>.  Return <code>NULL</code> on failure.  Raise <a class="reference internal" href="../library/exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> if the
 set is empty. Raise a <a class="reference internal" href="../library/exceptions.html#py:exception:SystemError"><code class="xref py exception docutils literal">SystemError</code></a> if <em>set</em> is not an instance of
@@ -407,7 +409,7 @@ set is empty. Raise a <a class="reference internal" href="../library/exceptions.
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySet_Clear"><code class="sig-name">int PySet_Clear(PyObject *set)</code></dt>
+  <dt id="c:function:PySet_Clear" data-pagefind-title="PySet_Clear" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySet_Clear(PyObject *set)</code></dt>
   <dd><p>Empty an existing set of all elements. Return <code>0</code> on
 success. Return <code>-1</code> and raise <a class="reference internal" href="../library/exceptions.html#py:exception:SystemError"><code class="xref py exception docutils literal">SystemError</code></a> if <em>set</em> is not an instance of
 <a class="reference internal" href="../library/stdtypes.html#py:class:set"><code class="xref py class docutils literal">set</code></a> or its subtype.</p>

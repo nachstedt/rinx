@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Expressions — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -742,7 +744,7 @@ be used to control the execution of a generator function.</p>
 is already executing raises a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> exception.</p>
 <span id="index-24"></span>
 <dl class="py method">
-  <dt id="py:method:generator.__next__"><code class="sig-name">generator.__next__()</code></dt>
+  <dt id="py:method:generator.__next__" data-pagefind-title="generator.__next__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">generator.__next__()</code></dt>
   <dd><p>Starts the execution of a generator function or resumes it at the last
 executed yield expression.  When a generator function is resumed with a
 <a class="reference internal" href="expressions.html#py:method:generator.__next__"><code class="xref py method docutils literal">__next__()</code></a> method, the current yield expression always
@@ -756,7 +758,7 @@ by the built-in <a class="reference internal" href="../library/functions.html#py
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:generator.send"><code class="sig-name">generator.send(value)</code></dt>
+  <dt id="py:method:generator.send" data-pagefind-title="generator.send" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">generator.send(value)</code></dt>
   <dd><p>Resumes the execution and “sends” a value into the generator function.  The
 <em>value</em> argument becomes the result of the current yield expression.  The
 <a class="reference internal" href="expressions.html#py:method:generator.send"><code class="xref py method docutils literal">send()</code></a> method returns the next value yielded by the generator, or
@@ -767,7 +769,7 @@ could receive the value.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:generator.throw"><code class="sig-name">generator.throw(value)</code></dt>
+  <dt id="py:method:generator.throw" data-pagefind-title="generator.throw" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">generator.throw(value)</code></dt>
   <dt><code class="sig-name">generator.throw(type[, value[, traceback]])</code></dt>
   <dd><p>Raises an exception at the point where the generator was paused,
 and returns the next value yielded by the generator function.  If the generator
@@ -793,7 +795,7 @@ may be removed in a future version of Python.</p>
 </dl>
 <span id="index-25"></span>
 <dl class="py method">
-  <dt id="py:method:generator.close"><code class="sig-name">generator.close()</code></dt>
+  <dt id="py:method:generator.close" data-pagefind-title="generator.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">generator.close()</code></dt>
   <dd><p>Raises a <a class="reference internal" href="../library/exceptions.html#py:exception:GeneratorExit"><code class="xref py exception docutils literal">GeneratorExit</code></a> exception at the point where the generator
 function was paused (equivalent to calling <code>throw(GeneratorExit)</code>).
 The exception is raised by the yield expression where the generator was paused.
@@ -902,7 +904,7 @@ asynchronous generator function.</p>
 which are used to control the execution of a generator function.</p>
 <span id="index-28"></span>
 <dl class="py method">
-  <dt id="py:method:agen.__anext__"><em class="property">async</em> <code class="sig-name">agen.__anext__()</code></dt>
+  <dt id="py:method:agen.__anext__" data-pagefind-title="agen.__anext__" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">agen.__anext__()</code></dt>
   <dd><p>Returns an awaitable which when run starts to execute the asynchronous
 generator or resumes it at the last executed yield expression.  When an
 asynchronous generator function is resumed with an <a class="reference internal" href="expressions.html#py:method:agen.__anext__"><code class="xref py method docutils literal">__anext__()</code></a>
@@ -918,7 +920,7 @@ iteration has completed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:agen.asend"><em class="property">async</em> <code class="sig-name">agen.asend(value)</code></dt>
+  <dt id="py:method:agen.asend" data-pagefind-title="agen.asend" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">agen.asend(value)</code></dt>
   <dd><p>Returns an awaitable which when run resumes the execution of the
 asynchronous generator. As with the <a class="reference internal" href="expressions.html#py:method:generator.send"><code class="xref py method docutils literal">send()</code></a> method for a
 generator, this “sends” a value into the asynchronous generator function,
@@ -933,7 +935,7 @@ because there is no yield expression that could receive the value.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:agen.athrow"><em class="property">async</em> <code class="sig-name">agen.athrow(value)</code></dt>
+  <dt id="py:method:agen.athrow" data-pagefind-title="agen.athrow" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">agen.athrow(value)</code></dt>
   <dt><em class="property">async</em> <code class="sig-name">agen.athrow(type[, value[, traceback]])</code></dt>
   <dd><p>Returns an awaitable that raises an exception of type <code>type</code> at the point
 where the asynchronous generator was paused, and returns the next value
@@ -953,7 +955,7 @@ may be removed in a future version of Python.</p>
 </dl>
 <span id="index-29"></span>
 <dl class="py method">
-  <dt id="py:method:agen.aclose"><em class="property">async</em> <code class="sig-name">agen.aclose()</code></dt>
+  <dt id="py:method:agen.aclose" data-pagefind-title="agen.aclose" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">agen.aclose()</code></dt>
   <dd><p>Returns an awaitable that when run will throw a <a class="reference internal" href="../library/exceptions.html#py:exception:GeneratorExit"><code class="xref py exception docutils literal">GeneratorExit</code></a> into
 the asynchronous generator function at the point where it was paused.
 If the asynchronous generator function then exits gracefully, is already

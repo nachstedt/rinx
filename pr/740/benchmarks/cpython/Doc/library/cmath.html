@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>cmath — Mathematical functions for complex numbers — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -390,7 +392,7 @@
       
       <h1 id="cmath-mathematical-functions-for-complex-numbers"><code class="xref py module docutils literal">cmath</code> — Mathematical functions for complex numbers</h1>
 <dl class="py module">
-  <dt id="py:module:cmath"><code class="sig-name">cmath</code></dt>
+  <dt id="py:module:cmath" data-pagefind-title="cmath" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cmath</code></dt>
   <dd></dd>
 </dl>
 <hr />
@@ -643,7 +645,7 @@ segment that joins the origin to <em>z</em>.</p>
 <p>The following functions can be used to convert from the native
 rectangular coordinates to polar coordinates and back.</p>
 <dl class="py function">
-  <dt id="py:function:cmath.phase"><code class="sig-name">phase(z)</code></dt>
+  <dt id="py:function:cmath.phase" data-pagefind-title="cmath.phase" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">phase(z)</code></dt>
   <dd><p>Return the phase of <em>z</em> (also known as the <em>argument</em> of <em>z</em>), as a float.
 <code>phase(z)</code> is equivalent to <code>math.atan2(z.imag, z.real)</code>.  The result
 lies in the range [-<em>π</em>, <em>π</em>], and the branch cut for this operation lies
@@ -663,7 +665,7 @@ computed using the built-in <a class="reference internal" href="functions.html#p
 separate <a class="reference internal" href="cmath.html#py:module:cmath" title="cmath: Mathematical functions for complex numbers."><code class="xref py module docutils literal">cmath</code></a> module function for this operation.</p>
 </div>
 <dl class="py function">
-  <dt id="py:function:cmath.polar"><code class="sig-name">polar(z)</code></dt>
+  <dt id="py:function:cmath.polar" data-pagefind-title="cmath.polar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">polar(z)</code></dt>
   <dd><p>Return the representation of <em>z</em> in polar coordinates.  Returns a
 pair <code>(r, phi)</code> where <em>r</em> is the modulus of <em>z</em> and <em>phi</em> is the
 phase of <em>z</em>.  <code>polar(z)</code> is equivalent to <code>(abs(z),
@@ -671,110 +673,110 @@ phase(z))</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.rect"><code class="sig-name">rect(r, phi)</code></dt>
+  <dt id="py:function:cmath.rect" data-pagefind-title="cmath.rect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">rect(r, phi)</code></dt>
   <dd><p>Return the complex number <em>z</em> with polar coordinates <em>r</em> and <em>phi</em>.
 Equivalent to <code>complex(r * math.cos(phi), r * math.sin(phi))</code>.</p>
 </dd>
 </dl>
 <h2 id="power-and-logarithmic-functions">Power and logarithmic functions</h2>
 <dl class="py function">
-  <dt id="py:function:cmath.exp"><code class="sig-name">exp(z)</code></dt>
+  <dt id="py:function:cmath.exp" data-pagefind-title="cmath.exp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exp(z)</code></dt>
   <dd><p>Return <em>e</em> raised to the power <em>z</em>, where <em>e</em> is the base of natural
 logarithms.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.log"><code class="sig-name">log(z[, base])</code></dt>
+  <dt id="py:function:cmath.log" data-pagefind-title="cmath.log" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">log(z[, base])</code></dt>
   <dd><p>Return the logarithm of <em>z</em> to the given <em>base</em>. If the <em>base</em> is not
 specified, returns the natural logarithm of <em>z</em>. There is one branch cut,
 from 0 along the negative real axis to -∞.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.log10"><code class="sig-name">log10(z)</code></dt>
+  <dt id="py:function:cmath.log10" data-pagefind-title="cmath.log10" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">log10(z)</code></dt>
   <dd><p>Return the base-10 logarithm of <em>z</em>. This has the same branch cut as
 <a class="reference internal" href="cmath.html#py:function:cmath.log"><code class="xref py function docutils literal">log()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.sqrt"><code class="sig-name">sqrt(z)</code></dt>
+  <dt id="py:function:cmath.sqrt" data-pagefind-title="cmath.sqrt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sqrt(z)</code></dt>
   <dd><p>Return the square root of <em>z</em>. This has the same branch cut as <a class="reference internal" href="cmath.html#py:function:cmath.log"><code class="xref py function docutils literal">log()</code></a>.</p>
 </dd>
 </dl>
 <h2 id="trigonometric-functions">Trigonometric functions</h2>
 <dl class="py function">
-  <dt id="py:function:cmath.acos"><code class="sig-name">acos(z)</code></dt>
+  <dt id="py:function:cmath.acos" data-pagefind-title="cmath.acos" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">acos(z)</code></dt>
   <dd><p>Return the arc cosine of <em>z</em>. There are two branch cuts: One extends right
 from 1 along the real axis to ∞. The other extends left from -1 along the
 real axis to -∞.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.asin"><code class="sig-name">asin(z)</code></dt>
+  <dt id="py:function:cmath.asin" data-pagefind-title="cmath.asin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">asin(z)</code></dt>
   <dd><p>Return the arc sine of <em>z</em>. This has the same branch cuts as <a class="reference internal" href="cmath.html#py:function:cmath.acos"><code class="xref py function docutils literal">acos()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.atan"><code class="sig-name">atan(z)</code></dt>
+  <dt id="py:function:cmath.atan" data-pagefind-title="cmath.atan" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">atan(z)</code></dt>
   <dd><p>Return the arc tangent of <em>z</em>. There are two branch cuts: One extends from
 <code>1j</code> along the imaginary axis to <code>∞j</code>. The other extends from <code>-1j</code>
 along the imaginary axis to <code>-∞j</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.cos"><code class="sig-name">cos(z)</code></dt>
+  <dt id="py:function:cmath.cos" data-pagefind-title="cmath.cos" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cos(z)</code></dt>
   <dd><p>Return the cosine of <em>z</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.sin"><code class="sig-name">sin(z)</code></dt>
+  <dt id="py:function:cmath.sin" data-pagefind-title="cmath.sin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sin(z)</code></dt>
   <dd><p>Return the sine of <em>z</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.tan"><code class="sig-name">tan(z)</code></dt>
+  <dt id="py:function:cmath.tan" data-pagefind-title="cmath.tan" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tan(z)</code></dt>
   <dd><p>Return the tangent of <em>z</em>.</p>
 </dd>
 </dl>
 <h2 id="hyperbolic-functions">Hyperbolic functions</h2>
 <dl class="py function">
-  <dt id="py:function:cmath.acosh"><code class="sig-name">acosh(z)</code></dt>
+  <dt id="py:function:cmath.acosh" data-pagefind-title="cmath.acosh" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">acosh(z)</code></dt>
   <dd><p>Return the inverse hyperbolic cosine of <em>z</em>. There is one branch cut,
 extending left from 1 along the real axis to -∞.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.asinh"><code class="sig-name">asinh(z)</code></dt>
+  <dt id="py:function:cmath.asinh" data-pagefind-title="cmath.asinh" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">asinh(z)</code></dt>
   <dd><p>Return the inverse hyperbolic sine of <em>z</em>. There are two branch cuts:
 One extends from <code>1j</code> along the imaginary axis to <code>∞j</code>.  The other
 extends from <code>-1j</code> along the imaginary axis to <code>-∞j</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.atanh"><code class="sig-name">atanh(z)</code></dt>
+  <dt id="py:function:cmath.atanh" data-pagefind-title="cmath.atanh" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">atanh(z)</code></dt>
   <dd><p>Return the inverse hyperbolic tangent of <em>z</em>. There are two branch cuts: One
 extends from <code>1</code> along the real axis to <code>∞</code>. The other extends from
 <code>-1</code> along the real axis to <code>-∞</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.cosh"><code class="sig-name">cosh(z)</code></dt>
+  <dt id="py:function:cmath.cosh" data-pagefind-title="cmath.cosh" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cosh(z)</code></dt>
   <dd><p>Return the hyperbolic cosine of <em>z</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.sinh"><code class="sig-name">sinh(z)</code></dt>
+  <dt id="py:function:cmath.sinh" data-pagefind-title="cmath.sinh" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sinh(z)</code></dt>
   <dd><p>Return the hyperbolic sine of <em>z</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.tanh"><code class="sig-name">tanh(z)</code></dt>
+  <dt id="py:function:cmath.tanh" data-pagefind-title="cmath.tanh" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tanh(z)</code></dt>
   <dd><p>Return the hyperbolic tangent of <em>z</em>.</p>
 </dd>
 </dl>
 <h2 id="classification-functions">Classification functions</h2>
 <dl class="py function">
-  <dt id="py:function:cmath.isfinite"><code class="sig-name">isfinite(z)</code></dt>
+  <dt id="py:function:cmath.isfinite" data-pagefind-title="cmath.isfinite" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isfinite(z)</code></dt>
   <dd><p>Return <code>True</code> if both the real and imaginary parts of <em>z</em> are finite, and
 <code>False</code> otherwise.</p>
 <div class="versionadded">
@@ -783,19 +785,19 @@ extends from <code>1</code> along the real axis to <code>∞</code>. The other e
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.isinf"><code class="sig-name">isinf(z)</code></dt>
+  <dt id="py:function:cmath.isinf" data-pagefind-title="cmath.isinf" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isinf(z)</code></dt>
   <dd><p>Return <code>True</code> if either the real or the imaginary part of <em>z</em> is an
 infinity, and <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.isnan"><code class="sig-name">isnan(z)</code></dt>
+  <dt id="py:function:cmath.isnan" data-pagefind-title="cmath.isnan" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isnan(z)</code></dt>
   <dd><p>Return <code>True</code> if either the real or the imaginary part of <em>z</em> is a NaN,
 and <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:cmath.isclose"><code class="sig-name">isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)</code></dt>
+  <dt id="py:function:cmath.isclose" data-pagefind-title="cmath.isclose" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)</code></dt>
   <dd><p>Return <code>True</code> if the values <em>a</em> and <em>b</em> are close to each other and
 <code>False</code> otherwise.</p>
 <p>Whether or not two values are considered close is determined according to
@@ -827,17 +829,17 @@ considered close to themselves.</p>
 </dl>
 <h2 id="constants">Constants</h2>
 <dl class="py data">
-  <dt id="py:data:cmath.pi"><code class="sig-name">pi</code></dt>
+  <dt id="py:data:cmath.pi" data-pagefind-title="cmath.pi" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pi</code></dt>
   <dd><p>The mathematical constant <em>π</em>, as a float.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:cmath.e"><code class="sig-name">e</code></dt>
+  <dt id="py:data:cmath.e" data-pagefind-title="cmath.e" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">e</code></dt>
   <dd><p>The mathematical constant <em>e</em>, as a float.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:cmath.tau"><code class="sig-name">tau</code></dt>
+  <dt id="py:data:cmath.tau" data-pagefind-title="cmath.tau" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tau</code></dt>
   <dd><p>The mathematical constant <em>τ</em>, as a float.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
@@ -845,7 +847,7 @@ considered close to themselves.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:cmath.inf"><code class="sig-name">inf</code></dt>
+  <dt id="py:data:cmath.inf" data-pagefind-title="cmath.inf" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">inf</code></dt>
   <dd><p>Floating-point positive infinity. Equivalent to <code>float('inf')</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
@@ -853,7 +855,7 @@ considered close to themselves.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:cmath.infj"><code class="sig-name">infj</code></dt>
+  <dt id="py:data:cmath.infj" data-pagefind-title="cmath.infj" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">infj</code></dt>
   <dd><p>Complex number with zero real part and positive infinity imaginary
 part. Equivalent to <code>complex(0.0, float('inf'))</code>.</p>
 <div class="versionadded">
@@ -862,7 +864,7 @@ part. Equivalent to <code>complex(0.0, float('inf'))</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:cmath.nan"><code class="sig-name">nan</code></dt>
+  <dt id="py:data:cmath.nan" data-pagefind-title="cmath.nan" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">nan</code></dt>
   <dd><p>A floating-point “not a number” (NaN) value.  Equivalent to
 <code>float('nan')</code>. See also <a class="reference internal" href="math.html#py:data:math.nan"><code class="xref py data docutils literal">math.nan</code></a>.</p>
 <div class="versionadded">
@@ -871,7 +873,7 @@ part. Equivalent to <code>complex(0.0, float('inf'))</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:cmath.nanj"><code class="sig-name">nanj</code></dt>
+  <dt id="py:data:cmath.nanj" data-pagefind-title="cmath.nanj" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">nanj</code></dt>
   <dd><p>Complex number with zero real part and NaN imaginary part. Equivalent to
 <code>complex(0.0, float('nan'))</code>.</p>
 <div class="versionadded">

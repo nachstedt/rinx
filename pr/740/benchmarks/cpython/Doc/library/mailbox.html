@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>mailbox — Manipulate mailboxes in various formats — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -380,7 +382,7 @@
       
       <h1 id="mailbox-manipulate-mailboxes-in-various-formats"><code class="xref py module docutils literal">mailbox</code> — Manipulate mailboxes in various formats</h1>
 <dl class="py module">
-  <dt id="py:module:mailbox"><code class="sig-name">mailbox</code></dt>
+  <dt id="py:module:mailbox" data-pagefind-title="mailbox" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mailbox</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -409,7 +411,7 @@ Supported mailbox formats are Maildir, mbox, MH, Babyl, and MMDF.</p>
 </div>
 <h2 id="mailbox-objects"><code class="xref py class docutils literal">Mailbox</code> objects</h2>
 <dl class="py class">
-  <dt id="py:class:mailbox.Mailbox"><em class="property">class</em> <code class="sig-name">Mailbox</code></dt>
+  <dt id="py:class:mailbox.Mailbox" data-pagefind-title="mailbox.Mailbox" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Mailbox</code></dt>
   <dd><p>A mailbox, which may be inspected and modified.</p>
 <p>The <code class="xref py class docutils literal">Mailbox</code> class defines an interface and is not intended to be
 instantiated.  Instead, format-specific subclasses should inherit from
@@ -452,7 +454,7 @@ corrupting the entire mailbox.</p>
 </div>
 <p><code class="xref py class docutils literal">Mailbox</code> instances have the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.add"><code class="sig-name">add(message)</code></dt>
+  <dt id="py:method:mailbox.Mailbox.add" data-pagefind-title="mailbox.Mailbox.add" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add(message)</code></dt>
   <dd><p>Add <em>message</em> to the mailbox and return the key that has been assigned to
 it.</p>
 <p>Parameter <em>message</em> may be a <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> instance, an
@@ -470,9 +472,9 @@ format-specific information are used.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.remove"><code class="sig-name">remove(key)</code></dt>
-  <dt id="py:method:mailbox.Mailbox.__delitem__"><code class="sig-name">__delitem__(key)</code></dt>
-  <dt id="py:method:mailbox.Mailbox.discard"><code class="sig-name">discard(key)</code></dt>
+  <dt id="py:method:mailbox.Mailbox.remove" data-pagefind-title="mailbox.Mailbox.remove" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remove(key)</code></dt>
+  <dt id="py:method:mailbox.Mailbox.__delitem__" data-pagefind-title="mailbox.Mailbox.__delitem__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__delitem__(key)</code></dt>
+  <dt id="py:method:mailbox.Mailbox.discard" data-pagefind-title="mailbox.Mailbox.discard" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">discard(key)</code></dt>
   <dd><p>Delete the message corresponding to <em>key</em> from the mailbox.</p>
 <p>If no such message exists, a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> exception is raised if the
 method was called as <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.remove"><code class="xref py method docutils literal">remove()</code></a> or <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.__delitem__"><code class="xref py method docutils literal">__delitem__()</code></a> but no
@@ -482,7 +484,7 @@ format supports concurrent modification by other processes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.__setitem__"><code class="sig-name">__setitem__(key, message)</code></dt>
+  <dt id="py:method:mailbox.Mailbox.__setitem__" data-pagefind-title="mailbox.Mailbox.__setitem__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__setitem__(key, message)</code></dt>
   <dd><p>Replace the message corresponding to <em>key</em> with <em>message</em>. Raise a
 <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> exception if no message already corresponds to <em>key</em>.</p>
 <p>As with <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.add"><code class="xref py method docutils literal">add()</code></a>, parameter <em>message</em> may be a <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a>
@@ -497,19 +499,19 @@ currently corresponds to <em>key</em> is left unchanged.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.iterkeys"><code class="sig-name">iterkeys()</code></dt>
+  <dt id="py:method:mailbox.Mailbox.iterkeys" data-pagefind-title="mailbox.Mailbox.iterkeys" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iterkeys()</code></dt>
   <dd><p>Return an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> over all keys</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.keys"><code class="sig-name">keys()</code></dt>
+  <dt id="py:method:mailbox.Mailbox.keys" data-pagefind-title="mailbox.Mailbox.keys" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">keys()</code></dt>
   <dd><p>The same as <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.iterkeys"><code class="xref py method docutils literal">iterkeys()</code></a>, except that a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> is returned
 rather than an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a></p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.itervalues"><code class="sig-name">itervalues()</code></dt>
-  <dt id="py:method:mailbox.Mailbox.__iter__"><code class="sig-name">__iter__()</code></dt>
+  <dt id="py:method:mailbox.Mailbox.itervalues" data-pagefind-title="mailbox.Mailbox.itervalues" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">itervalues()</code></dt>
+  <dt id="py:method:mailbox.Mailbox.__iter__" data-pagefind-title="mailbox.Mailbox.__iter__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__iter__()</code></dt>
   <dd><p>Return an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> over representations of all messages.
 The messages are represented
 as instances of the appropriate format-specific <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> subclass
@@ -523,13 +525,13 @@ iterate over keys.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.values"><code class="sig-name">values()</code></dt>
+  <dt id="py:method:mailbox.Mailbox.values" data-pagefind-title="mailbox.Mailbox.values" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">values()</code></dt>
   <dd><p>The same as <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.itervalues"><code class="xref py method docutils literal">itervalues()</code></a>, except that a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> is returned
 rather than an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a></p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.iteritems"><code class="sig-name">iteritems()</code></dt>
+  <dt id="py:method:mailbox.Mailbox.iteritems" data-pagefind-title="mailbox.Mailbox.iteritems" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iteritems()</code></dt>
   <dd><p>Return an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> over (<em>key</em>, <em>message</em>) pairs, where <em>key</em> is
 a key and <em>message</em> is a message representation. The messages are
 represented as instances of the appropriate format-specific
@@ -538,14 +540,14 @@ when the <code class="xref py class docutils literal">Mailbox</code> instance wa
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.items"><code class="sig-name">items()</code></dt>
+  <dt id="py:method:mailbox.Mailbox.items" data-pagefind-title="mailbox.Mailbox.items" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">items()</code></dt>
   <dd><p>The same as <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.iteritems"><code class="xref py method docutils literal">iteritems()</code></a>, except that a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> of pairs is
 returned rather than an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> of pairs.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.get"><code class="sig-name">get(key, default=None)</code></dt>
-  <dt id="py:method:mailbox.Mailbox.__getitem__"><code class="sig-name">__getitem__(key)</code></dt>
+  <dt id="py:method:mailbox.Mailbox.get" data-pagefind-title="mailbox.Mailbox.get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get(key, default=None)</code></dt>
+  <dt id="py:method:mailbox.Mailbox.__getitem__" data-pagefind-title="mailbox.Mailbox.__getitem__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__getitem__(key)</code></dt>
   <dd><p>Return a representation of the message corresponding to <em>key</em>. If no such
 message exists, <em>default</em> is returned if the method was called as
 <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.get"><code class="xref py method docutils literal">get()</code></a> and a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> exception is raised if the method was
@@ -556,14 +558,14 @@ was initialized.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.get_message"><code class="sig-name">get_message(key)</code></dt>
+  <dt id="py:method:mailbox.Mailbox.get_message" data-pagefind-title="mailbox.Mailbox.get_message" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_message(key)</code></dt>
   <dd><p>Return a representation of the message corresponding to <em>key</em> as an
 instance of the appropriate format-specific <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> subclass, or
 raise a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> exception if no such message exists.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.get_bytes"><code class="sig-name">get_bytes(key)</code></dt>
+  <dt id="py:method:mailbox.Mailbox.get_bytes" data-pagefind-title="mailbox.Mailbox.get_bytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_bytes(key)</code></dt>
   <dd><p>Return a byte representation of the message corresponding to <em>key</em>, or
 raise a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> exception if no such message exists.</p>
 <div class="versionadded">
@@ -572,7 +574,7 @@ raise a <a class="reference internal" href="exceptions.html#py:exception:KeyErro
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.get_string"><code class="sig-name">get_string(key)</code></dt>
+  <dt id="py:method:mailbox.Mailbox.get_string" data-pagefind-title="mailbox.Mailbox.get_string" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_string(key)</code></dt>
   <dd><p>Return a string representation of the message corresponding to <em>key</em>, or
 raise a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> exception if no such message exists.  The
 message is processed through <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">email.message.Message</code></a> to
@@ -580,7 +582,7 @@ convert it to a 7bit clean representation.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.get_file"><code class="sig-name">get_file(key)</code></dt>
+  <dt id="py:method:mailbox.Mailbox.get_file" data-pagefind-title="mailbox.Mailbox.get_file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_file(key)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../glossary.html#term-file-like-object"><span class="xref std std-term">file-like</span></a> representation of the
 message corresponding to <em>key</em>,
 or raise a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> exception if no such message exists.  The
@@ -604,22 +606,22 @@ is provided by each subclass.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.__contains__"><code class="sig-name">__contains__(key)</code></dt>
+  <dt id="py:method:mailbox.Mailbox.__contains__" data-pagefind-title="mailbox.Mailbox.__contains__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__contains__(key)</code></dt>
   <dd><p>Return <code>True</code> if <em>key</em> corresponds to a message, <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.__len__"><code class="sig-name">__len__()</code></dt>
+  <dt id="py:method:mailbox.Mailbox.__len__" data-pagefind-title="mailbox.Mailbox.__len__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__len__()</code></dt>
   <dd><p>Return a count of messages in the mailbox.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.clear"><code class="sig-name">clear()</code></dt>
+  <dt id="py:method:mailbox.Mailbox.clear" data-pagefind-title="mailbox.Mailbox.clear" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clear()</code></dt>
   <dd><p>Delete all messages from the mailbox.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.pop"><code class="sig-name">pop(key, default=None)</code></dt>
+  <dt id="py:method:mailbox.Mailbox.pop" data-pagefind-title="mailbox.Mailbox.pop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pop(key, default=None)</code></dt>
   <dd><p>Return a representation of the message corresponding to <em>key</em> and delete
 the message. If no such message exists, return <em>default</em>. The message is
 represented as an instance of the appropriate format-specific
@@ -628,7 +630,7 @@ when the <code class="xref py class docutils literal">Mailbox</code> instance wa
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.popitem"><code class="sig-name">popitem()</code></dt>
+  <dt id="py:method:mailbox.Mailbox.popitem" data-pagefind-title="mailbox.Mailbox.popitem" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">popitem()</code></dt>
   <dd><p>Return an arbitrary (<em>key</em>, <em>message</em>) pair, where <em>key</em> is a key and
 <em>message</em> is a message representation, and delete the corresponding
 message. If the mailbox is empty, raise a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> exception. The
@@ -638,7 +640,7 @@ when the <code class="xref py class docutils literal">Mailbox</code> instance wa
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.update"><code class="sig-name">update(arg)</code></dt>
+  <dt id="py:method:mailbox.Mailbox.update" data-pagefind-title="mailbox.Mailbox.update" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">update(arg)</code></dt>
   <dd><p>Parameter <em>arg</em> should be a <em>key</em>-to-<em>message</em> mapping or an iterable of
 (<em>key</em>, <em>message</em>) pairs. Updates the mailbox so that, for each given
 <em>key</em> and <em>message</em>, the message corresponding to <em>key</em> is set to
@@ -653,14 +655,14 @@ for <em>arg</em> to be a <code class="xref py class docutils literal">Mailbox</c
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.flush"><code class="sig-name">flush()</code></dt>
+  <dt id="py:method:mailbox.Mailbox.flush" data-pagefind-title="mailbox.Mailbox.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flush()</code></dt>
   <dd><p>Write any pending changes to the filesystem. For some <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a>
 subclasses, changes are always written immediately and <code class="xref py method docutils literal">flush()</code> does
 nothing, but you should still make a habit of calling this method.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.lock"><code class="sig-name">lock()</code></dt>
+  <dt id="py:method:mailbox.Mailbox.lock" data-pagefind-title="mailbox.Mailbox.lock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lock()</code></dt>
   <dd><p>Acquire an exclusive advisory lock on the mailbox so that other processes
 know not to modify it. An <a class="reference internal" href="mailbox.html#py:exception:mailbox.ExternalClashError"><code class="xref py exception docutils literal">ExternalClashError</code></a> is raised if the lock
 is not available. The particular locking mechanisms used depend upon the
@@ -669,12 +671,12 @@ modifications to its contents.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.unlock"><code class="sig-name">unlock()</code></dt>
+  <dt id="py:method:mailbox.Mailbox.unlock" data-pagefind-title="mailbox.Mailbox.unlock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unlock()</code></dt>
   <dd><p>Release the lock on the mailbox, if any.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Mailbox.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:mailbox.Mailbox.close" data-pagefind-title="mailbox.Mailbox.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Flush the mailbox, unlock it if necessary, and close any open files. For
 some <code class="xref py class docutils literal">Mailbox</code> subclasses, this method does nothing.</p>
 </dd>
@@ -684,7 +686,7 @@ some <code class="xref py class docutils literal">Mailbox</code> subclasses, thi
 <a id="mailbox-maildir"></a>
 <h3 id="maildir-objects"><code class="xref py class docutils literal">Maildir</code> objects</h3>
 <dl class="py class">
-  <dt id="py:class:mailbox.Maildir"><em class="property">class</em> <code class="sig-name">Maildir(dirname, factory=None, create=True)</code></dt>
+  <dt id="py:class:mailbox.Maildir" data-pagefind-title="mailbox.Maildir" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Maildir(dirname, factory=None, create=True)</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> for mailboxes in Maildir format. Parameter
 <em>factory</em> is a callable object that accepts a file-like message representation
 (which behaves as if opened in binary mode) and returns a custom representation.
@@ -713,7 +715,7 @@ supported. Any subdirectory of the main mailbox is considered a folder if
 mailbox but should not contain other folders. Instead, a logical nesting is
 indicated using <code>'.'</code> to delimit levels, e.g., “Archived.2005.07”.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:mailbox.Maildir.colon"><code class="sig-name">Maildir.colon</code></dt>
+  <dt id="py:attribute:mailbox.Maildir.colon" data-pagefind-title="mailbox.Maildir.colon" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Maildir.colon</code></dt>
   <dd><p>The Maildir specification requires the use of a colon (<code>':'</code>) in certain
 message file names. However, some operating systems do not permit this
 character in file names, If you wish to use a Maildir-like format on such
@@ -733,39 +735,39 @@ example:</p>
 <p><code class="xref py class docutils literal">Maildir</code> instances have all of the methods of <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> in
 addition to the following:</p>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.list_folders"><code class="sig-name">list_folders()</code></dt>
+  <dt id="py:method:mailbox.Maildir.list_folders" data-pagefind-title="mailbox.Maildir.list_folders" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">list_folders()</code></dt>
   <dd><p>Return a list of the names of all folders.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.get_folder"><code class="sig-name">get_folder(folder)</code></dt>
+  <dt id="py:method:mailbox.Maildir.get_folder" data-pagefind-title="mailbox.Maildir.get_folder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_folder(folder)</code></dt>
   <dd><p>Return a <code class="xref py class docutils literal">Maildir</code> instance representing the folder whose name is
 <em>folder</em>. A <a class="reference internal" href="mailbox.html#py:exception:mailbox.NoSuchMailboxError"><code class="xref py exception docutils literal">NoSuchMailboxError</code></a> exception is raised if the folder
 does not exist.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.add_folder"><code class="sig-name">add_folder(folder)</code></dt>
+  <dt id="py:method:mailbox.Maildir.add_folder" data-pagefind-title="mailbox.Maildir.add_folder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_folder(folder)</code></dt>
   <dd><p>Create a folder whose name is <em>folder</em> and return a <code class="xref py class docutils literal">Maildir</code>
 instance representing it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.remove_folder"><code class="sig-name">remove_folder(folder)</code></dt>
+  <dt id="py:method:mailbox.Maildir.remove_folder" data-pagefind-title="mailbox.Maildir.remove_folder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remove_folder(folder)</code></dt>
   <dd><p>Delete the folder whose name is <em>folder</em>. If the folder contains any
 messages, a <a class="reference internal" href="mailbox.html#py:exception:mailbox.NotEmptyError"><code class="xref py exception docutils literal">NotEmptyError</code></a> exception will be raised and the folder
 will not be deleted.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.clean"><code class="sig-name">clean()</code></dt>
+  <dt id="py:method:mailbox.Maildir.clean" data-pagefind-title="mailbox.Maildir.clean" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clean()</code></dt>
   <dd><p>Delete temporary files from the mailbox that have not been accessed in the
 last 36 hours. The Maildir specification says that mail-reading programs
 should do this occasionally.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.get_flags"><code class="sig-name">get_flags(key)</code></dt>
+  <dt id="py:method:mailbox.Maildir.get_flags" data-pagefind-title="mailbox.Maildir.get_flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_flags(key)</code></dt>
   <dd><p>Return as a string the flags that are set on the message
 corresponding to <em>key</em>.
 This is the same as <code>get_message(key).get_flags()</code> but much
@@ -784,7 +786,7 @@ methods are not reflected here until the mailbox’s
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.set_flags"><code class="sig-name">set_flags(key, flags)</code></dt>
+  <dt id="py:method:mailbox.Maildir.set_flags" data-pagefind-title="mailbox.Maildir.set_flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_flags(key, flags)</code></dt>
   <dd><p>On the message corresponding to <em>key</em>, set the flags specified
 by <em>flags</em> and unset all others.
 Calling <code>some_mailbox.set_flags(key, flags)</code> is similar to</p>
@@ -803,7 +805,7 @@ message object’s method, <a class="reference internal" href="mailbox.html#py:m
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.add_flag"><code class="sig-name">add_flag(key, flag)</code></dt>
+  <dt id="py:method:mailbox.Maildir.add_flag" data-pagefind-title="mailbox.Maildir.add_flag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_flag(key, flag)</code></dt>
   <dd><p>On the message corresponding to <em>key</em>, set the flags specified
 by <em>flag</em> without changing other flags. To add more than one
 flag at a time, <em>flag</em> may be a string of more than one character.</p>
@@ -816,7 +818,7 @@ those for <a class="reference internal" href="mailbox.html#py:method:mailbox.Mai
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.remove_flag"><code class="sig-name">remove_flag(key, flag)</code></dt>
+  <dt id="py:method:mailbox.Maildir.remove_flag" data-pagefind-title="mailbox.Maildir.remove_flag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remove_flag(key, flag)</code></dt>
   <dd><p>On the message corresponding to <em>key</em>, unset the flags specified
 by <em>flag</em> without changing other flags. To remove more than one
 flag at a time, <em>flag</em> may be a string of more than one character.</p>
@@ -829,7 +831,7 @@ those for <a class="reference internal" href="mailbox.html#py:method:mailbox.Mai
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.get_info"><code class="sig-name">get_info(key)</code></dt>
+  <dt id="py:method:mailbox.Maildir.get_info" data-pagefind-title="mailbox.Maildir.get_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_info(key)</code></dt>
   <dd><p>Return a string containing the info for the message
 corresponding to <em>key</em>.
 This is the same as <code>get_message(key).get_info()</code> but much
@@ -847,7 +849,7 @@ is called.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.set_info"><code class="sig-name">set_info(key, info)</code></dt>
+  <dt id="py:method:mailbox.Maildir.set_info" data-pagefind-title="mailbox.Maildir.set_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_info(key, info)</code></dt>
   <dd><p>Set the info of the message corresponding to <em>key</em> to <em>info</em>.
 Calling <code>some_mailbox.set_info(key, flags)</code> is similar to</p>
 <div class="highlight hl-code"><pre>
@@ -867,9 +869,9 @@ message object’s method, <a class="reference internal" href="mailbox.html#py:m
 <p>Some <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> methods implemented by <code class="xref py class docutils literal">Maildir</code> deserve special
 remarks:</p>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.add"><code class="sig-name">add(message)</code></dt>
-  <dt id="py:method:mailbox.Maildir.__setitem__"><code class="sig-name">__setitem__(key, message)</code></dt>
-  <dt id="py:method:mailbox.Maildir.update"><code class="sig-name">update(arg)</code></dt>
+  <dt id="py:method:mailbox.Maildir.add" data-pagefind-title="mailbox.Maildir.add" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add(message)</code></dt>
+  <dt id="py:method:mailbox.Maildir.__setitem__" data-pagefind-title="mailbox.Maildir.__setitem__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__setitem__(key, message)</code></dt>
+  <dt id="py:method:mailbox.Maildir.update" data-pagefind-title="mailbox.Maildir.update" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">update(arg)</code></dt>
   <dd><div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>These methods generate unique file names based upon the current process
@@ -880,26 +882,26 @@ using these methods to manipulate the same mailbox simultaneously.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.flush"><code class="sig-name">flush()</code></dt>
+  <dt id="py:method:mailbox.Maildir.flush" data-pagefind-title="mailbox.Maildir.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flush()</code></dt>
   <dd><p>All changes to Maildir mailboxes are immediately applied, so this method
 does nothing.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.lock"><code class="sig-name">lock()</code></dt>
-  <dt id="py:method:mailbox.Maildir.unlock"><code class="sig-name">unlock()</code></dt>
+  <dt id="py:method:mailbox.Maildir.lock" data-pagefind-title="mailbox.Maildir.lock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lock()</code></dt>
+  <dt id="py:method:mailbox.Maildir.unlock" data-pagefind-title="mailbox.Maildir.unlock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unlock()</code></dt>
   <dd><p>Maildir mailboxes do not support (or require) locking, so these methods do
 nothing.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:mailbox.Maildir.close" data-pagefind-title="mailbox.Maildir.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p><code class="xref py class docutils literal">Maildir</code> instances do not keep any open files and the underlying
 mailboxes do not support locking, so this method does nothing.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Maildir.get_file"><code class="sig-name">get_file(key)</code></dt>
+  <dt id="py:method:mailbox.Maildir.get_file" data-pagefind-title="mailbox.Maildir.get_file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_file(key)</code></dt>
   <dd><p>Depending upon the host platform, it may not be possible to modify or
 remove the underlying message while the returned file remains open.</p>
 </dd>
@@ -922,7 +924,7 @@ details on “info” semantics.</p>
 <a id="mailbox-mbox"></a>
 <h3 id="mbox-objects"><code class="xref py class docutils literal">mbox</code> objects</h3>
 <dl class="py class">
-  <dt id="py:class:mailbox.mbox"><em class="property">class</em> <code class="sig-name">mbox(path, factory=None, create=True)</code></dt>
+  <dt id="py:class:mailbox.mbox" data-pagefind-title="mailbox.mbox" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">mbox(path, factory=None, create=True)</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> for mailboxes in mbox format. Parameter <em>factory</em>
 is a callable object that accepts a file-like message representation (which
 behaves as if opened in binary mode) and returns a custom representation. If
@@ -942,14 +944,14 @@ transformed to “&gt;From “ when storing the message, although occurrences of
 <p>Some <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> methods implemented by <code class="xref py class docutils literal">mbox</code> deserve special
 remarks:</p>
 <dl class="py method">
-  <dt id="py:method:mailbox.mbox.get_bytes"><code class="sig-name">get_bytes(key, from_=False)</code></dt>
+  <dt id="py:method:mailbox.mbox.get_bytes" data-pagefind-title="mailbox.mbox.get_bytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_bytes(key, from_=False)</code></dt>
   <dd><p>Note: This method has an extra parameter (<em>from_</em>) compared with other classes.
 The first line of an mbox file entry is the Unix “From “ line.
 If <em>from_</em> is False, the first line of the file is dropped.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.mbox.get_file"><code class="sig-name">get_file(key, from_=False)</code></dt>
+  <dt id="py:method:mailbox.mbox.get_file" data-pagefind-title="mailbox.mbox.get_file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_file(key, from_=False)</code></dt>
   <dd><p>Using the file after calling <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.flush"><code class="xref py method docutils literal">flush()</code></a> or
 <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.close"><code class="xref py method docutils literal">close()</code></a> on the <code class="xref py class docutils literal">mbox</code> instance may yield
 unpredictable results or raise an exception.</p>
@@ -959,15 +961,15 @@ If <em>from_</em> is False, the first line of the file is dropped.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.mbox.get_string"><code class="sig-name">get_string(key, from_=False)</code></dt>
+  <dt id="py:method:mailbox.mbox.get_string" data-pagefind-title="mailbox.mbox.get_string" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_string(key, from_=False)</code></dt>
   <dd><p>Note: This method has an extra parameter (<em>from_</em>) compared with other classes.
 The first line of an mbox file entry is the Unix “From “ line.
 If <em>from_</em> is False, the first line of the file is dropped.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.mbox.lock"><code class="sig-name">lock()</code></dt>
-  <dt id="py:method:mailbox.mbox.unlock"><code class="sig-name">unlock()</code></dt>
+  <dt id="py:method:mailbox.mbox.lock" data-pagefind-title="mailbox.mbox.lock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lock()</code></dt>
+  <dt id="py:method:mailbox.mbox.unlock" data-pagefind-title="mailbox.mbox.unlock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unlock()</code></dt>
   <dd><p>Three locking mechanisms are used—dot locking and, if available, the
 <code class="xref c function docutils literal">flock()</code> and <code class="xref c function docutils literal">lockf()</code> system calls.</p>
 </dd>
@@ -991,7 +993,7 @@ If <em>from_</em> is False, the first line of the file is dropped.</p>
 <a id="mailbox-mh"></a>
 <h3 id="mh-objects"><code class="xref py class docutils literal">MH</code> objects</h3>
 <dl class="py class">
-  <dt id="py:class:mailbox.MH"><em class="property">class</em> <code class="sig-name">MH(path, factory=None, create=True)</code></dt>
+  <dt id="py:class:mailbox.MH" data-pagefind-title="mailbox.MH" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MH(path, factory=None, create=True)</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> for mailboxes in MH format. Parameter <em>factory</em>
 is a callable object that accepts a file-like message representation (which
 behaves as if opened in binary mode) and returns a custom representation. If
@@ -1016,45 +1018,45 @@ to the following:</p>
 <p>Supported folders that don’t contain a :file:`.mh_sequences` file.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:mailbox.MH.list_folders"><code class="sig-name">list_folders()</code></dt>
+  <dt id="py:method:mailbox.MH.list_folders" data-pagefind-title="mailbox.MH.list_folders" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">list_folders()</code></dt>
   <dd><p>Return a list of the names of all folders.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MH.get_folder"><code class="sig-name">get_folder(folder)</code></dt>
+  <dt id="py:method:mailbox.MH.get_folder" data-pagefind-title="mailbox.MH.get_folder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_folder(folder)</code></dt>
   <dd><p>Return an <code class="xref py class docutils literal">MH</code> instance representing the folder whose name is
 <em>folder</em>. A <a class="reference internal" href="mailbox.html#py:exception:mailbox.NoSuchMailboxError"><code class="xref py exception docutils literal">NoSuchMailboxError</code></a> exception is raised if the folder
 does not exist.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MH.add_folder"><code class="sig-name">add_folder(folder)</code></dt>
+  <dt id="py:method:mailbox.MH.add_folder" data-pagefind-title="mailbox.MH.add_folder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_folder(folder)</code></dt>
   <dd><p>Create a folder whose name is <em>folder</em> and return an <code class="xref py class docutils literal">MH</code> instance
 representing it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MH.remove_folder"><code class="sig-name">remove_folder(folder)</code></dt>
+  <dt id="py:method:mailbox.MH.remove_folder" data-pagefind-title="mailbox.MH.remove_folder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remove_folder(folder)</code></dt>
   <dd><p>Delete the folder whose name is <em>folder</em>. If the folder contains any
 messages, a <a class="reference internal" href="mailbox.html#py:exception:mailbox.NotEmptyError"><code class="xref py exception docutils literal">NotEmptyError</code></a> exception will be raised and the folder
 will not be deleted.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MH.get_sequences"><code class="sig-name">get_sequences()</code></dt>
+  <dt id="py:method:mailbox.MH.get_sequences" data-pagefind-title="mailbox.MH.get_sequences" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_sequences()</code></dt>
   <dd><p>Return a dictionary of sequence names mapped to key lists. If there are no
 sequences, the empty dictionary is returned.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MH.set_sequences"><code class="sig-name">set_sequences(sequences)</code></dt>
+  <dt id="py:method:mailbox.MH.set_sequences" data-pagefind-title="mailbox.MH.set_sequences" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_sequences(sequences)</code></dt>
   <dd><p>Re-define the sequences that exist in the mailbox based upon <em>sequences</em>,
 a dictionary of names mapped to key lists, like returned by
 <a class="reference internal" href="mailbox.html#py:method:mailbox.MH.get_sequences"><code class="xref py method docutils literal">get_sequences()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MH.pack"><code class="sig-name">pack()</code></dt>
+  <dt id="py:method:mailbox.MH.pack" data-pagefind-title="mailbox.MH.pack" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pack()</code></dt>
   <dd><p>Rename messages in the mailbox as necessary to eliminate gaps in
 numbering.  Entries in the sequences list are updated correspondingly.</p>
 <div class="admonition note">
@@ -1067,16 +1069,16 @@ subsequently used.</p>
 <p>Some <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> methods implemented by <code class="xref py class docutils literal">MH</code> deserve special
 remarks:</p>
 <dl class="py method">
-  <dt id="py:method:mailbox.MH.remove"><code class="sig-name">remove(key)</code></dt>
-  <dt id="py:method:mailbox.MH.__delitem__"><code class="sig-name">__delitem__(key)</code></dt>
-  <dt id="py:method:mailbox.MH.discard"><code class="sig-name">discard(key)</code></dt>
+  <dt id="py:method:mailbox.MH.remove" data-pagefind-title="mailbox.MH.remove" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remove(key)</code></dt>
+  <dt id="py:method:mailbox.MH.__delitem__" data-pagefind-title="mailbox.MH.__delitem__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__delitem__(key)</code></dt>
+  <dt id="py:method:mailbox.MH.discard" data-pagefind-title="mailbox.MH.discard" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">discard(key)</code></dt>
   <dd><p>These methods immediately delete the message. The MH convention of marking
 a message for deletion by prepending a comma to its name is not used.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MH.lock"><code class="sig-name">lock()</code></dt>
-  <dt id="py:method:mailbox.MH.unlock"><code class="sig-name">unlock()</code></dt>
+  <dt id="py:method:mailbox.MH.lock" data-pagefind-title="mailbox.MH.lock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lock()</code></dt>
+  <dt id="py:method:mailbox.MH.unlock" data-pagefind-title="mailbox.MH.unlock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unlock()</code></dt>
   <dd><p>Three locking mechanisms are used—dot locking and, if available, the
 <code class="xref c function docutils literal">flock()</code> and <code class="xref c function docutils literal">lockf()</code> system calls. For MH mailboxes, locking
 the mailbox means locking the :file:`.mh_sequences` file and, only for the
@@ -1085,19 +1087,19 @@ files.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MH.get_file"><code class="sig-name">get_file(key)</code></dt>
+  <dt id="py:method:mailbox.MH.get_file" data-pagefind-title="mailbox.MH.get_file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_file(key)</code></dt>
   <dd><p>Depending upon the host platform, it may not be possible to remove the
 underlying message while the returned file remains open.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MH.flush"><code class="sig-name">flush()</code></dt>
+  <dt id="py:method:mailbox.MH.flush" data-pagefind-title="mailbox.MH.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flush()</code></dt>
   <dd><p>All changes to MH mailboxes are immediately applied, so this method does
 nothing.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MH.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:mailbox.MH.close" data-pagefind-title="mailbox.MH.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p><code class="xref py class docutils literal">MH</code> instances do not keep any open files, so this method is
 equivalent to <a class="reference internal" href="mailbox.html#py:method:mailbox.MH.unlock"><code class="xref py method docutils literal">unlock()</code></a>.</p>
 </dd>
@@ -1119,7 +1121,7 @@ on the mailbox format.</p>
 <a id="mailbox-babyl"></a>
 <h3 id="babyl-objects"><code class="xref py class docutils literal">Babyl</code> objects</h3>
 <dl class="py class">
-  <dt id="py:class:mailbox.Babyl"><em class="property">class</em> <code class="sig-name">Babyl(path, factory=None, create=True)</code></dt>
+  <dt id="py:class:mailbox.Babyl" data-pagefind-title="mailbox.Babyl" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Babyl(path, factory=None, create=True)</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> for mailboxes in Babyl format. Parameter
 <em>factory</em> is a callable object that accepts a file-like message representation
 (which behaves as if opened in binary mode) and returns a custom representation.
@@ -1142,7 +1144,7 @@ in the Babyl options section.</p>
 <p><code class="xref py class docutils literal">Babyl</code> instances have all of the methods of <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> in
 addition to the following:</p>
 <dl class="py method">
-  <dt id="py:method:mailbox.Babyl.get_labels"><code class="sig-name">get_labels()</code></dt>
+  <dt id="py:method:mailbox.Babyl.get_labels" data-pagefind-title="mailbox.Babyl.get_labels" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_labels()</code></dt>
   <dd><p>Return a list of the names of all user-defined labels used in the mailbox.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -1156,7 +1158,7 @@ is modified.</p>
 <p>Some <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> methods implemented by <code class="xref py class docutils literal">Babyl</code> deserve special
 remarks:</p>
 <dl class="py method">
-  <dt id="py:method:mailbox.Babyl.get_file"><code class="sig-name">get_file(key)</code></dt>
+  <dt id="py:method:mailbox.Babyl.get_file" data-pagefind-title="mailbox.Babyl.get_file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_file(key)</code></dt>
   <dd><p>In Babyl mailboxes, the headers of a message are not stored contiguously
 with the body of the message. To generate a file-like representation, the
 headers and body are copied together into an <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">io.BytesIO</code></a> instance,
@@ -1167,8 +1169,8 @@ representation.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.Babyl.lock"><code class="sig-name">lock()</code></dt>
-  <dt id="py:method:mailbox.Babyl.unlock"><code class="sig-name">unlock()</code></dt>
+  <dt id="py:method:mailbox.Babyl.lock" data-pagefind-title="mailbox.Babyl.lock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lock()</code></dt>
+  <dt id="py:method:mailbox.Babyl.unlock" data-pagefind-title="mailbox.Babyl.unlock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unlock()</code></dt>
   <dd><p>Three locking mechanisms are used—dot locking and, if available, the
 <code class="xref c function docutils literal">flock()</code> and <code class="xref c function docutils literal">lockf()</code> system calls.</p>
 </dd>
@@ -1189,7 +1191,7 @@ representation.</p>
 <a id="mailbox-mmdf"></a>
 <h3 id="mmdf-objects"><code class="xref py class docutils literal">MMDF</code> objects</h3>
 <dl class="py class">
-  <dt id="py:class:mailbox.MMDF"><em class="property">class</em> <code class="sig-name">MMDF(path, factory=None, create=True)</code></dt>
+  <dt id="py:class:mailbox.MMDF" data-pagefind-title="mailbox.MMDF" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MMDF(path, factory=None, create=True)</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> for mailboxes in MMDF format. Parameter <em>factory</em>
 is a callable object that accepts a file-like message representation (which
 behaves as if opened in binary mode) and returns a custom representation. If
@@ -1207,14 +1209,14 @@ prevent mistaking such occurrences for the starts of subsequent messages.</p>
 <p>Some <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> methods implemented by <code class="xref py class docutils literal">MMDF</code> deserve special
 remarks:</p>
 <dl class="py method">
-  <dt id="py:method:mailbox.MMDF.get_bytes"><code class="sig-name">get_bytes(key, from_=False)</code></dt>
+  <dt id="py:method:mailbox.MMDF.get_bytes" data-pagefind-title="mailbox.MMDF.get_bytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_bytes(key, from_=False)</code></dt>
   <dd><p>Note: This method has an extra parameter (<em>from_</em>) compared with other classes.
 The first line of an mbox file entry is the Unix “From “ line.
 If <em>from_</em> is False, the first line of the file is dropped.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MMDF.get_file"><code class="sig-name">get_file(key, from_=False)</code></dt>
+  <dt id="py:method:mailbox.MMDF.get_file" data-pagefind-title="mailbox.MMDF.get_file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_file(key, from_=False)</code></dt>
   <dd><p>Using the file after calling <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.flush"><code class="xref py method docutils literal">flush()</code></a> or
 <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.close"><code class="xref py method docutils literal">close()</code></a> on the <code class="xref py class docutils literal">MMDF</code> instance may yield
 unpredictable results or raise an exception.</p>
@@ -1224,8 +1226,8 @@ If <em>from_</em> is False, the first line of the file is dropped.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MMDF.lock"><code class="sig-name">lock()</code></dt>
-  <dt id="py:method:mailbox.MMDF.unlock"><code class="sig-name">unlock()</code></dt>
+  <dt id="py:method:mailbox.MMDF.lock" data-pagefind-title="mailbox.MMDF.lock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lock()</code></dt>
+  <dt id="py:method:mailbox.MMDF.unlock" data-pagefind-title="mailbox.MMDF.unlock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unlock()</code></dt>
   <dd><p>Three locking mechanisms are used—dot locking and, if available, the
 <code class="xref c function docutils literal">flock()</code> and <code class="xref c function docutils literal">lockf()</code> system calls.</p>
 </dd>
@@ -1247,7 +1249,7 @@ Facility.</p>
 <a id="mailbox-message-objects"></a>
 <h2 id="message-objects"><code class="xref py class docutils literal">Message</code> objects</h2>
 <dl class="py class">
-  <dt id="py:class:mailbox.Message"><em class="property">class</em> <code class="sig-name">Message(message=None)</code></dt>
+  <dt id="py:class:mailbox.Message" data-pagefind-title="mailbox.Message" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Message(message=None)</code></dt>
   <dd><p>A subclass of the <a class="reference internal" href="email.message.html#py:module:email.message" title="email.message: The base class representing email messages."><code class="xref py module docutils literal">email.message</code></a> module’s
 <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">Message</code></a>. Subclasses of <code class="xref py class docutils literal">mailbox.Message</code> add
 mailbox-format-specific state and behavior.</p>
@@ -1278,7 +1280,7 @@ be specified when a <code class="xref py class docutils literal">Mailbox</code> 
 <a id="mailbox-maildirmessage"></a>
 <h3 id="maildirmessage-objects"><code class="xref py class docutils literal">MaildirMessage</code> objects</h3>
 <dl class="py class">
-  <dt id="py:class:mailbox.MaildirMessage"><em class="property">class</em> <code class="sig-name">MaildirMessage(message=None)</code></dt>
+  <dt id="py:class:mailbox.MaildirMessage" data-pagefind-title="mailbox.MaildirMessage" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MaildirMessage(message=None)</code></dt>
   <dd><p>A message with Maildir-specific behaviors. Parameter <em>message</em> has the same
 meaning as with the <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> constructor.</p>
 <p>Typically, a mail user agent application moves all of the messages in the
@@ -1355,7 +1357,7 @@ for Maildir messages are as follows:</p>
 </table>
 <p><code class="xref py class docutils literal">MaildirMessage</code> instances offer the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:mailbox.MaildirMessage.get_subdir"><code class="sig-name">get_subdir()</code></dt>
+  <dt id="py:method:mailbox.MaildirMessage.get_subdir" data-pagefind-title="mailbox.MaildirMessage.get_subdir" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_subdir()</code></dt>
   <dd><p>Return either “new” (if the message should be stored in the :file:`new`
 subdirectory) or “cur” (if the message should be stored in the :file:`cur`
 subdirectory).</p>
@@ -1369,13 +1371,13 @@ read. A message <code>msg</code> has been read if <code>"S" in msg.get_flags()</
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MaildirMessage.set_subdir"><code class="sig-name">set_subdir(subdir)</code></dt>
+  <dt id="py:method:mailbox.MaildirMessage.set_subdir" data-pagefind-title="mailbox.MaildirMessage.set_subdir" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_subdir(subdir)</code></dt>
   <dd><p>Set the subdirectory the message should be stored in. Parameter <em>subdir</em>
 must be either “new” or “cur”.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MaildirMessage.get_flags"><code class="sig-name">get_flags()</code></dt>
+  <dt id="py:method:mailbox.MaildirMessage.get_flags" data-pagefind-title="mailbox.MaildirMessage.get_flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_flags()</code></dt>
   <dd><p>Return a string specifying the flags that are currently set. If the
 message complies with the standard Maildir format, the result is the
 concatenation in alphabetical order of zero or one occurrence of each of
@@ -1385,12 +1387,12 @@ semantics.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MaildirMessage.set_flags"><code class="sig-name">set_flags(flags)</code></dt>
+  <dt id="py:method:mailbox.MaildirMessage.set_flags" data-pagefind-title="mailbox.MaildirMessage.set_flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_flags(flags)</code></dt>
   <dd><p>Set the flags specified by <em>flags</em> and unset all others.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MaildirMessage.add_flag"><code class="sig-name">add_flag(flag)</code></dt>
+  <dt id="py:method:mailbox.MaildirMessage.add_flag" data-pagefind-title="mailbox.MaildirMessage.add_flag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_flag(flag)</code></dt>
   <dd><p>Set the flag(s) specified by <em>flag</em> without changing other flags. To add
 more than one flag at a time, <em>flag</em> may be a string of more than one
 character. The current “info” is overwritten whether or not it contains
@@ -1398,7 +1400,7 @@ experimental information rather than flags.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MaildirMessage.remove_flag"><code class="sig-name">remove_flag(flag)</code></dt>
+  <dt id="py:method:mailbox.MaildirMessage.remove_flag" data-pagefind-title="mailbox.MaildirMessage.remove_flag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remove_flag(flag)</code></dt>
   <dd><p>Unset the flag(s) specified by <em>flag</em> without changing other flags. To
 remove more than one flag at a time, <em>flag</em> maybe a string of more than
 one character.  If “info” contains experimental information rather than
@@ -1406,26 +1408,26 @@ flags, the current “info” is not modified.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MaildirMessage.get_date"><code class="sig-name">get_date()</code></dt>
+  <dt id="py:method:mailbox.MaildirMessage.get_date" data-pagefind-title="mailbox.MaildirMessage.get_date" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_date()</code></dt>
   <dd><p>Return the delivery date of the message as a floating-point number
 representing seconds since the epoch.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MaildirMessage.set_date"><code class="sig-name">set_date(date)</code></dt>
+  <dt id="py:method:mailbox.MaildirMessage.set_date" data-pagefind-title="mailbox.MaildirMessage.set_date" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_date(date)</code></dt>
   <dd><p>Set the delivery date of the message to <em>date</em>, a floating-point number
 representing seconds since the epoch.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MaildirMessage.get_info"><code class="sig-name">get_info()</code></dt>
+  <dt id="py:method:mailbox.MaildirMessage.get_info" data-pagefind-title="mailbox.MaildirMessage.get_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_info()</code></dt>
   <dd><p>Return a string containing the “info” for a message. This is useful for
 accessing and modifying “info” that is experimental (i.e., not a list of
 flags).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MaildirMessage.set_info"><code class="sig-name">set_info(info)</code></dt>
+  <dt id="py:method:mailbox.MaildirMessage.set_info" data-pagefind-title="mailbox.MaildirMessage.set_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_info(info)</code></dt>
   <dd><p>Set “info” to <em>info</em>, which should be a string.</p>
 </dd>
 </dl>
@@ -1563,7 +1565,7 @@ state</p>
 <a id="mailbox-mboxmessage"></a>
 <h3 id="mboxmessage-objects"><code class="xref py class docutils literal">mboxMessage</code> objects</h3>
 <dl class="py class">
-  <dt id="py:class:mailbox.mboxMessage"><em class="property">class</em> <code class="sig-name">mboxMessage(message=None)</code></dt>
+  <dt id="py:class:mailbox.mboxMessage" data-pagefind-title="mailbox.mboxMessage" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">mboxMessage(message=None)</code></dt>
   <dd><p>A message with mbox-specific behaviors. Parameter <em>message</em> has the same meaning
 as with the <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> constructor.</p>
 <p>Messages in an mbox mailbox are stored together in a single file. The
@@ -1633,14 +1635,14 @@ whether it has been read or marked as important, are typically stored in
 flags and headers typically appear in the order mentioned.</p>
 <p><code class="xref py class docutils literal">mboxMessage</code> instances offer the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:mailbox.mboxMessage.get_from"><code class="sig-name">get_from()</code></dt>
+  <dt id="py:method:mailbox.mboxMessage.get_from" data-pagefind-title="mailbox.mboxMessage.get_from" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_from()</code></dt>
   <dd><p>Return a string representing the “From “ line that marks the start of the
 message in an mbox mailbox. The leading “From “ and the trailing newline
 are excluded.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.mboxMessage.set_from"><code class="sig-name">set_from(from_, time_=None)</code></dt>
+  <dt id="py:method:mailbox.mboxMessage.set_from" data-pagefind-title="mailbox.mboxMessage.set_from" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_from(from_, time_=None)</code></dt>
   <dd><p>Set the “From “ line to <em>from_</em>, which should be specified without a
 leading “From “ or trailing newline. For convenience, <em>time_</em> may be
 specified and will be formatted appropriately and appended to <em>from_</em>. If
@@ -1650,7 +1652,7 @@ tuple suitable for passing to <a class="reference internal" href="time.html#py:f
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.mboxMessage.get_flags"><code class="sig-name">get_flags()</code></dt>
+  <dt id="py:method:mailbox.mboxMessage.get_flags" data-pagefind-title="mailbox.mboxMessage.get_flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_flags()</code></dt>
   <dd><p>Return a string specifying the flags that are currently set. If the
 message complies with the conventional format, the result is the
 concatenation in the following order of zero or one occurrence of each of
@@ -1658,21 +1660,21 @@ concatenation in the following order of zero or one occurrence of each of
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.mboxMessage.set_flags"><code class="sig-name">set_flags(flags)</code></dt>
+  <dt id="py:method:mailbox.mboxMessage.set_flags" data-pagefind-title="mailbox.mboxMessage.set_flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_flags(flags)</code></dt>
   <dd><p>Set the flags specified by <em>flags</em> and unset all others. Parameter <em>flags</em>
 should be the concatenation in any order of zero or more occurrences of
 each of <code>'R'</code>, <code>'O'</code>, <code>'D'</code>, <code>'F'</code>, and <code>'A'</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.mboxMessage.add_flag"><code class="sig-name">add_flag(flag)</code></dt>
+  <dt id="py:method:mailbox.mboxMessage.add_flag" data-pagefind-title="mailbox.mboxMessage.add_flag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_flag(flag)</code></dt>
   <dd><p>Set the flag(s) specified by <em>flag</em> without changing other flags. To add
 more than one flag at a time, <em>flag</em> may be a string of more than one
 character.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.mboxMessage.remove_flag"><code class="sig-name">remove_flag(flag)</code></dt>
+  <dt id="py:method:mailbox.mboxMessage.remove_flag" data-pagefind-title="mailbox.mboxMessage.remove_flag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remove_flag(flag)</code></dt>
   <dd><p>Unset the flag(s) specified by <em>flag</em> without changing other flags. To
 remove more than one flag at a time, <em>flag</em> maybe a string of more than
 one character.</p>
@@ -1850,7 +1852,7 @@ instance, the “From “ line is copied and all flags directly correspond:</p>
 <a id="mailbox-mhmessage"></a>
 <h3 id="mhmessage-objects"><code class="xref py class docutils literal">MHMessage</code> objects</h3>
 <dl class="py class">
-  <dt id="py:class:mailbox.MHMessage"><em class="property">class</em> <code class="sig-name">MHMessage(message=None)</code></dt>
+  <dt id="py:class:mailbox.MHMessage" data-pagefind-title="mailbox.MHMessage" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MHMessage(message=None)</code></dt>
   <dd><p>A message with MH-specific behaviors. Parameter <em>message</em> has the same meaning
 as with the <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> constructor.</p>
 <p>MH messages do not support marks or flags in the traditional sense, but they
@@ -1890,22 +1892,22 @@ formats, as follows:</p>
 </table>
 <p><code class="xref py class docutils literal">MHMessage</code> instances offer the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:mailbox.MHMessage.get_sequences"><code class="sig-name">get_sequences()</code></dt>
+  <dt id="py:method:mailbox.MHMessage.get_sequences" data-pagefind-title="mailbox.MHMessage.get_sequences" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_sequences()</code></dt>
   <dd><p>Return a list of the names of sequences that include this message.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MHMessage.set_sequences"><code class="sig-name">set_sequences(sequences)</code></dt>
+  <dt id="py:method:mailbox.MHMessage.set_sequences" data-pagefind-title="mailbox.MHMessage.set_sequences" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_sequences(sequences)</code></dt>
   <dd><p>Set the list of sequences that include this message.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MHMessage.add_sequence"><code class="sig-name">add_sequence(sequence)</code></dt>
+  <dt id="py:method:mailbox.MHMessage.add_sequence" data-pagefind-title="mailbox.MHMessage.add_sequence" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_sequence(sequence)</code></dt>
   <dd><p>Add <em>sequence</em> to the list of sequences that include this message.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MHMessage.remove_sequence"><code class="sig-name">remove_sequence(sequence)</code></dt>
+  <dt id="py:method:mailbox.MHMessage.remove_sequence" data-pagefind-title="mailbox.MHMessage.remove_sequence" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remove_sequence(sequence)</code></dt>
   <dd><p>Remove <em>sequence</em> from the list of sequences that include this message.</p>
 </dd>
 </dl>
@@ -2007,7 +2009,7 @@ state</p>
 <a id="mailbox-babylmessage"></a>
 <h3 id="babylmessage-objects"><code class="xref py class docutils literal">BabylMessage</code> objects</h3>
 <dl class="py class">
-  <dt id="py:class:mailbox.BabylMessage"><em class="property">class</em> <code class="sig-name">BabylMessage(message=None)</code></dt>
+  <dt id="py:class:mailbox.BabylMessage" data-pagefind-title="mailbox.BabylMessage" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BabylMessage(message=None)</code></dt>
   <dd><p>A message with Babyl-specific behaviors. Parameter <em>message</em> has the same
 meaning as with the <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> constructor.</p>
 <p>Certain message labels, called :dfn:`attributes`, are defined by convention
@@ -2071,33 +2073,33 @@ class, though, uses the original headers because they are more
 complete. Visible headers may be accessed explicitly if desired.</p>
 <p><code class="xref py class docutils literal">BabylMessage</code> instances offer the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:mailbox.BabylMessage.get_labels"><code class="sig-name">get_labels()</code></dt>
+  <dt id="py:method:mailbox.BabylMessage.get_labels" data-pagefind-title="mailbox.BabylMessage.get_labels" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_labels()</code></dt>
   <dd><p>Return a list of labels on the message.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.BabylMessage.set_labels"><code class="sig-name">set_labels(labels)</code></dt>
+  <dt id="py:method:mailbox.BabylMessage.set_labels" data-pagefind-title="mailbox.BabylMessage.set_labels" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_labels(labels)</code></dt>
   <dd><p>Set the list of labels on the message to <em>labels</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.BabylMessage.add_label"><code class="sig-name">add_label(label)</code></dt>
+  <dt id="py:method:mailbox.BabylMessage.add_label" data-pagefind-title="mailbox.BabylMessage.add_label" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_label(label)</code></dt>
   <dd><p>Add <em>label</em> to the list of labels on the message.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.BabylMessage.remove_label"><code class="sig-name">remove_label(label)</code></dt>
+  <dt id="py:method:mailbox.BabylMessage.remove_label" data-pagefind-title="mailbox.BabylMessage.remove_label" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remove_label(label)</code></dt>
   <dd><p>Remove <em>label</em> from the list of labels on the message.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.BabylMessage.get_visible"><code class="sig-name">get_visible()</code></dt>
+  <dt id="py:method:mailbox.BabylMessage.get_visible" data-pagefind-title="mailbox.BabylMessage.get_visible" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_visible()</code></dt>
   <dd><p>Return a <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> instance whose headers are the message’s
 visible headers and whose body is empty.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.BabylMessage.set_visible"><code class="sig-name">set_visible(visible)</code></dt>
+  <dt id="py:method:mailbox.BabylMessage.set_visible" data-pagefind-title="mailbox.BabylMessage.set_visible" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_visible(visible)</code></dt>
   <dd><p>Set the message’s visible headers to be the same as the headers in
 <em>message</em>.  Parameter <em>visible</em> should be a <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> instance, an
 <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">email.message.Message</code></a> instance, a string, or a file-like object
@@ -2105,7 +2107,7 @@ visible headers and whose body is empty.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.BabylMessage.update_visible"><code class="sig-name">update_visible()</code></dt>
+  <dt id="py:method:mailbox.BabylMessage.update_visible" data-pagefind-title="mailbox.BabylMessage.update_visible" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">update_visible()</code></dt>
   <dd><p>When a <code class="xref py class docutils literal">BabylMessage</code> instance’s original headers are modified, the
 visible headers are not automatically modified to correspond. This method
 updates the visible headers as follows: each visible header with a
@@ -2221,7 +2223,7 @@ state</p>
 <a id="mailbox-mmdfmessage"></a>
 <h3 id="mmdfmessage-objects"><code class="xref py class docutils literal">MMDFMessage</code> objects</h3>
 <dl class="py class">
-  <dt id="py:class:mailbox.MMDFMessage"><em class="property">class</em> <code class="sig-name">MMDFMessage(message=None)</code></dt>
+  <dt id="py:class:mailbox.MMDFMessage" data-pagefind-title="mailbox.MMDFMessage" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MMDFMessage(message=None)</code></dt>
   <dd><p>A message with MMDF-specific behaviors. Parameter <em>message</em> has the same meaning
 as with the <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> constructor.</p>
 <p>As with message in an mbox mailbox, MMDF messages are stored with the
@@ -2290,14 +2292,14 @@ flags and headers typically appear in the order mentioned.</p>
 <p><code class="xref py class docutils literal">MMDFMessage</code> instances offer the following methods, which are
 identical to those offered by <a class="reference internal" href="mailbox.html#py:class:mailbox.mboxMessage"><code class="xref py class docutils literal">mboxMessage</code></a>:</p>
 <dl class="py method">
-  <dt id="py:method:mailbox.MMDFMessage.get_from"><code class="sig-name">get_from()</code></dt>
+  <dt id="py:method:mailbox.MMDFMessage.get_from" data-pagefind-title="mailbox.MMDFMessage.get_from" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_from()</code></dt>
   <dd><p>Return a string representing the “From “ line that marks the start of the
 message in an mbox mailbox. The leading “From “ and the trailing newline
 are excluded.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MMDFMessage.set_from"><code class="sig-name">set_from(from_, time_=None)</code></dt>
+  <dt id="py:method:mailbox.MMDFMessage.set_from" data-pagefind-title="mailbox.MMDFMessage.set_from" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_from(from_, time_=None)</code></dt>
   <dd><p>Set the “From “ line to <em>from_</em>, which should be specified without a
 leading “From “ or trailing newline. For convenience, <em>time_</em> may be
 specified and will be formatted appropriately and appended to <em>from_</em>. If
@@ -2307,7 +2309,7 @@ tuple suitable for passing to <a class="reference internal" href="time.html#py:f
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MMDFMessage.get_flags"><code class="sig-name">get_flags()</code></dt>
+  <dt id="py:method:mailbox.MMDFMessage.get_flags" data-pagefind-title="mailbox.MMDFMessage.get_flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_flags()</code></dt>
   <dd><p>Return a string specifying the flags that are currently set. If the
 message complies with the conventional format, the result is the
 concatenation in the following order of zero or one occurrence of each of
@@ -2315,21 +2317,21 @@ concatenation in the following order of zero or one occurrence of each of
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MMDFMessage.set_flags"><code class="sig-name">set_flags(flags)</code></dt>
+  <dt id="py:method:mailbox.MMDFMessage.set_flags" data-pagefind-title="mailbox.MMDFMessage.set_flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_flags(flags)</code></dt>
   <dd><p>Set the flags specified by <em>flags</em> and unset all others. Parameter <em>flags</em>
 should be the concatenation in any order of zero or more occurrences of
 each of <code>'R'</code>, <code>'O'</code>, <code>'D'</code>, <code>'F'</code>, and <code>'A'</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MMDFMessage.add_flag"><code class="sig-name">add_flag(flag)</code></dt>
+  <dt id="py:method:mailbox.MMDFMessage.add_flag" data-pagefind-title="mailbox.MMDFMessage.add_flag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_flag(flag)</code></dt>
   <dd><p>Set the flag(s) specified by <em>flag</em> without changing other flags. To add
 more than one flag at a time, <em>flag</em> may be a string of more than one
 character.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mailbox.MMDFMessage.remove_flag"><code class="sig-name">remove_flag(flag)</code></dt>
+  <dt id="py:method:mailbox.MMDFMessage.remove_flag" data-pagefind-title="mailbox.MMDFMessage.remove_flag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remove_flag(flag)</code></dt>
   <dd><p>Unset the flag(s) specified by <em>flag</em> without changing other flags. To
 remove more than one flag at a time, <em>flag</em> maybe a string of more than
 one character.</p>
@@ -2507,25 +2509,25 @@ correspond:</p>
 <h2 id="exceptions">Exceptions</h2>
 <p>The following exception classes are defined in the <code class="xref py module docutils literal">mailbox</code> module:</p>
 <dl class="py exception">
-  <dt id="py:exception:mailbox.Error"><em class="property">exception</em> <code class="sig-name">Error()</code></dt>
+  <dt id="py:exception:mailbox.Error" data-pagefind-title="mailbox.Error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">Error()</code></dt>
   <dd><p>The based class for all other module-specific exceptions.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:mailbox.NoSuchMailboxError"><em class="property">exception</em> <code class="sig-name">NoSuchMailboxError()</code></dt>
+  <dt id="py:exception:mailbox.NoSuchMailboxError" data-pagefind-title="mailbox.NoSuchMailboxError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">NoSuchMailboxError()</code></dt>
   <dd><p>Raised when a mailbox is expected but is not found, such as when instantiating a
 <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> subclass with a path that does not exist (and with the <em>create</em>
 parameter set to <code>False</code>), or when opening a folder that does not exist.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:mailbox.NotEmptyError"><em class="property">exception</em> <code class="sig-name">NotEmptyError()</code></dt>
+  <dt id="py:exception:mailbox.NotEmptyError" data-pagefind-title="mailbox.NotEmptyError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">NotEmptyError()</code></dt>
   <dd><p>Raised when a mailbox is not empty but is expected to be, such as when deleting
 a folder that contains messages.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:mailbox.ExternalClashError"><em class="property">exception</em> <code class="sig-name">ExternalClashError()</code></dt>
+  <dt id="py:exception:mailbox.ExternalClashError" data-pagefind-title="mailbox.ExternalClashError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ExternalClashError()</code></dt>
   <dd><p>Raised when some mailbox-related condition beyond the control of the program
 causes it to be unable to proceed, such as when failing to acquire a lock that
 another program already holds a lock, or when a uniquely generated file name
@@ -2533,7 +2535,7 @@ already exists.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:mailbox.FormatError"><em class="property">exception</em> <code class="sig-name">FormatError()</code></dt>
+  <dt id="py:exception:mailbox.FormatError" data-pagefind-title="mailbox.FormatError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">FormatError()</code></dt>
   <dd><p>Raised when the data in a file cannot be parsed, such as when an <a class="reference internal" href="mailbox.html#py:class:mailbox.MH"><code class="xref py class docutils literal">MH</code></a>
 instance attempts to read a corrupted :file:`.mh_sequences` file.</p>
 </dd>

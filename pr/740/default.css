@@ -141,6 +141,286 @@ hr {
   font-weight: 600;
 }
 
+/* ── Search (assets/search.js) ─────────────────────────────────────── */
+
+/* The script draws all of this, into the sidebar, a dialog and the search
+ * page. Nothing styles the template's `.search` itself, which a document's
+ * `.. container:: search` would have as well. */
+.search-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.search-button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.search-button kbd {
+  padding: 0 0.35rem;
+  font-family: inherit;
+  font-size: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-sidebar);
+}
+
+/* No keyboard, no shortcut. */
+@media (hover: none) and (pointer: coarse) {
+  .search-button kbd { display: none; }
+}
+
+.search-button:focus-visible,
+.search-close:focus-visible,
+.search-more:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* `[open]`, as a `display` without it would show the closed dialog too. */
+.search-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(42rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: min(40rem, 80vh);
+  margin: 10vh auto auto;
+  overflow: hidden;
+  color: var(--text-main);
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.25);
+}
+
+.search-dialog::backdrop {
+  background: rgb(15 23 42 / 0.5);
+}
+
+.search-field {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-dialog .search-field {
+  padding: 0.75rem 0.75rem 0;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  /* No smaller, or iOS zooms the page into the field. */
+  font: inherit;
+  color: var(--text-main);
+  background: var(--bg-main);
+  border: 1px solid var(--text-muted);
+  border-radius: var(--radius);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.search-input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -1px;
+}
+
+.search-close {
+  width: 2.5rem;
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.search-close:hover {
+  color: var(--text-main);
+  background: #f1f5f9;
+}
+
+.search-dialog .search-status,
+.document .search-status {
+  margin: 0;
+  padding: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.search-dialog .search-status {
+  padding: 0.5rem 1rem;
+}
+
+/* What the search leaves out, and why. */
+.search-dialog .search-note,
+.document .search-note {
+  margin: 0;
+  padding: 0 0.5rem 0.5rem;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.search-dialog .search-note {
+  padding: 0 1rem 0.5rem;
+}
+
+.search-options {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 0.5rem;
+}
+
+.search-options:not(:empty) {
+  padding-bottom: 0.5rem;
+}
+
+/* Name and kind side by side, the page below them. `.document` raises the
+ * second selector to the theme's rule for links. */
+.search-row,
+.document a.search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.4rem 0.5rem;
+  color: var(--text-main);
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.search-row-name {
+  font-weight: 500;
+  color: var(--text-header);
+}
+
+.search-row-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9em;
+}
+
+.search-row-title {
+  margin-left: 0.25rem;
+}
+
+.search-row-kind {
+  padding: 0 0.4rem;
+  font-size: 0.75rem;
+  color: #475569;
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.search-row-where {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.search-row-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  grid-column: 1 / -1;
+  overflow: hidden;
+  font-size: 0.85rem;
+}
+
+.search-row mark {
+  color: inherit;
+  background: #fef08a;
+  border-radius: 2px;
+}
+
+.search-row[aria-selected="true"],
+.document a.search-row:hover {
+  background: #eff6ff;
+}
+
+/* An outline, since a background is lost in forced colours. */
+.search-row[aria-selected="true"],
+.document a.search-row:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+/* The muted colour is too pale on the highlight. */
+.search-row[aria-selected="true"] .search-row-where,
+.document a.search-row:hover .search-row-where {
+  color: #475569;
+}
+
+.search-all {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.document .search-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.document .search-list li {
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-more {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--primary);
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.search-more:hover {
+  border-color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .search-dialog[open] {
+    width: calc(100% - 1rem);
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - 1rem);
+    margin-top: 0.5rem;
+  }
+}
+
+@media print {
+  .search-button,
+  .search-dialog[open],
+  .search-field,
+  .search-more {
+    display: none;
+  }
+}
+
 .sidebar-nav ul {
   list-style: none;
   padding: 0;

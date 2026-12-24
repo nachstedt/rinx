@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>dbm — Interfaces to Unix “databases” — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -375,7 +377,7 @@
       
       <h1 id="dbm-interfaces-to-unix-databases"><code class="xref py module docutils literal">dbm</code> — Interfaces to Unix “databases”</h1>
 <dl class="py module">
-  <dt id="py:module:dbm"><code class="sig-name">dbm</code></dt>
+  <dt id="py:module:dbm" data-pagefind-title="dbm" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dbm</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/dbm/__init__.py`</p>
@@ -394,14 +396,14 @@ slow-but-simple implementation in module <a class="reference internal" href="dbm
 is a <a href="https://www.jcea.es/programacion/pybsddb.htm">third party interface</a> to
 the Oracle Berkeley DB.</p>
 <dl class="py exception">
-  <dt id="py:exception:dbm.error"><em class="property">exception</em> <code class="sig-name">error</code></dt>
+  <dt id="py:exception:dbm.error" data-pagefind-title="dbm.error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">error</code></dt>
   <dd><p>A tuple containing the exceptions that can be raised by each of the supported
 modules, with a unique exception also named <a class="reference internal" href="dbm.html#py:exception:dbm.error"><code class="xref py exception docutils literal">dbm.error</code></a> as the first
 item — the latter is used when <a class="reference internal" href="dbm.html#py:exception:dbm.error"><code class="xref py exception docutils literal">dbm.error</code></a> is raised.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:dbm.whichdb"><code class="sig-name">whichdb(filename)</code></dt>
+  <dt id="py:function:dbm.whichdb" data-pagefind-title="dbm.whichdb" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">whichdb(filename)</code></dt>
   <dd><p>This function attempts to guess which of the several simple database modules
 available — <a class="reference internal" href="dbm.html#py:module:dbm.sqlite3" title="dbm.sqlite3: SQLite backend for dbm (All)"><code class="xref py module docutils literal">dbm.sqlite3</code></a>, <a class="reference internal" href="dbm.html#py:module:dbm.gnu" title="dbm.gnu: GNU database manager (Unix)"><code class="xref py module docutils literal">dbm.gnu</code></a>, <a class="reference internal" href="dbm.html#py:module:dbm.ndbm" title="dbm.ndbm: The New Database Manager (Unix)"><code class="xref py module docutils literal">dbm.ndbm</code></a>,
 or <a class="reference internal" href="dbm.html#py:module:dbm.dumb" title="dbm.dumb: Portable implementation of the simple DBM interface."><code class="xref py module docutils literal">dbm.dumb</code></a> — should be used to open a given file.</p>
@@ -421,7 +423,7 @@ or <a class="reference internal" href="dbm.html#py:module:dbm.dumb" title="dbm.d
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:dbm.open"><code class="sig-name">open(file, flag='r', mode=0o666)</code></dt>
+  <dt id="py:function:dbm.open" data-pagefind-title="dbm.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open(file, flag='r', mode=0o666)</code></dt>
   <dd><p>Open a database and return the corresponding database object.</p>
 <dl>
 <dt>:param file:</dt>
@@ -523,7 +525,7 @@ then prints out the contents of the database:</p>
 <p>The individual submodules are described in the following sections.</p>
 <h2 id="dbm-sqlite3-sqlite-backend-for-dbm"><a class="reference internal" href="dbm.html#py:module:dbm.sqlite3" title="dbm.sqlite3: SQLite backend for dbm (All)"><code class="xref py module docutils literal">dbm.sqlite3</code></a> — SQLite backend for dbm</h2>
 <dl class="py module">
-  <dt id="py:module:dbm.sqlite3"><code class="sig-name">dbm.sqlite3</code></dt>
+  <dt id="py:module:dbm.sqlite3" data-pagefind-title="dbm.sqlite3" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dbm.sqlite3</code></dt>
   <dd></dd>
 </dl>
 <div class="versionadded">
@@ -543,7 +545,7 @@ or any other SQLite browser, including the SQLite CLI.</p>
    :ref:`wasm-availability` for more information.</pre>
 </div>
 <dl class="py function">
-  <dt id="py:function:dbm.sqlite3.open"><code class="sig-name">open(filename, /, flag="r", mode=0o666)</code></dt>
+  <dt id="py:function:dbm.sqlite3.open" data-pagefind-title="dbm.sqlite3.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open(filename, /, flag="r", mode=0o666)</code></dt>
   <dd><p>Open an SQLite database.</p>
 <dl>
 <dt>:param filename:</dt>
@@ -576,7 +578,7 @@ the <code class="xref py method docutils literal">setdefault()</code> method req
 It also supports a “closing” context manager via the :keyword:`with` keyword.</p>
 <p>The following method is also provided:</p>
 <dl class="py method">
-  <dt id="py:method:dbm.sqlite3.sqlite3.close"><code class="sig-name">sqlite3.close()</code></dt>
+  <dt id="py:method:dbm.sqlite3.sqlite3.close" data-pagefind-title="dbm.sqlite3.sqlite3.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sqlite3.close()</code></dt>
   <dd><p>Close the SQLite database.</p>
 </dd>
 </dl>
@@ -584,7 +586,7 @@ It also supports a “closing” context manager via the :keyword:`with` keyword
 </dl>
 <h2 id="dbm-gnu-gnu-database-manager"><a class="reference internal" href="dbm.html#py:module:dbm.gnu" title="dbm.gnu: GNU database manager (Unix)"><code class="xref py module docutils literal">dbm.gnu</code></a> — GNU database manager</h2>
 <dl class="py module">
-  <dt id="py:module:dbm.gnu"><code class="sig-name">dbm.gnu</code></dt>
+  <dt id="py:module:dbm.gnu" data-pagefind-title="dbm.gnu" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dbm.gnu</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/dbm/gnu.py`</p>
@@ -605,18 +607,18 @@ and can not be used interchangeably.</p>
    or :ref:`WebAssembly platforms &lt;wasm-availability&gt;`.</pre>
 </div>
 <dl class="py exception">
-  <dt id="py:exception:dbm.gnu.error"><em class="property">exception</em> <code class="sig-name">error</code></dt>
+  <dt id="py:exception:dbm.gnu.error" data-pagefind-title="dbm.gnu.error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">error</code></dt>
   <dd><p>Raised on <a class="reference internal" href="dbm.html#py:module:dbm.gnu" title="dbm.gnu: GNU database manager (Unix)"><code class="xref py module docutils literal">dbm.gnu</code></a>-specific errors, such as I/O errors. <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> is
 raised for general mapping errors like specifying an incorrect key.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:dbm.gnu.open_flags"><code class="sig-name">open_flags</code></dt>
+  <dt id="py:data:dbm.gnu.open_flags" data-pagefind-title="dbm.gnu.open_flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open_flags</code></dt>
   <dd><p>A string of characters the <em>flag</em> parameter of <a href="#" class="broken-link"><code class="xref py method docutils literal">open()</code></a> supports.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:dbm.gnu.open"><code class="sig-name">open(filename, flag="r", mode=0o666, /)</code></dt>
+  <dt id="py:function:dbm.gnu.open" data-pagefind-title="dbm.gnu.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open(filename, flag="r", mode=0o666, /)</code></dt>
   <dd><p>Open a GDBM database and return a <code class="xref py class docutils literal">gdbm</code> object.</p>
 <dl>
 <dt>:param filename:</dt>
@@ -678,12 +680,12 @@ It also supports a “closing” context manager via the :keyword:`with` keyword
 </div>
 <p>The following methods are also provided:</p>
 <dl class="py method">
-  <dt id="py:method:dbm.gnu.gdbm.close"><code class="sig-name">gdbm.close()</code></dt>
+  <dt id="py:method:dbm.gnu.gdbm.close" data-pagefind-title="dbm.gnu.gdbm.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gdbm.close()</code></dt>
   <dd><p>Close the GDBM database.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:dbm.gnu.gdbm.firstkey"><code class="sig-name">gdbm.firstkey()</code></dt>
+  <dt id="py:method:dbm.gnu.gdbm.firstkey" data-pagefind-title="dbm.gnu.gdbm.firstkey" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gdbm.firstkey()</code></dt>
   <dd><p>It’s possible to loop over every key in the database using this method  and the
 <a class="reference internal" href="dbm.html#py:method:dbm.gnu.gdbm.nextkey"><code class="xref py method docutils literal">nextkey()</code></a> method.  The traversal is ordered by GDBM’s internal
 hash values, and won’t be sorted by the key values.  This method returns
@@ -691,7 +693,7 @@ the starting key.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:dbm.gnu.gdbm.nextkey"><code class="sig-name">gdbm.nextkey(key)</code></dt>
+  <dt id="py:method:dbm.gnu.gdbm.nextkey" data-pagefind-title="dbm.gnu.gdbm.nextkey" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gdbm.nextkey(key)</code></dt>
   <dd><p>Returns the key that follows <em>key</em> in the traversal.  The following code prints
 every key in the database <code>db</code>, without having to create a list in memory that
 contains them all:</p>
@@ -703,7 +705,7 @@ contains them all:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:dbm.gnu.gdbm.reorganize"><code class="sig-name">gdbm.reorganize()</code></dt>
+  <dt id="py:method:dbm.gnu.gdbm.reorganize" data-pagefind-title="dbm.gnu.gdbm.reorganize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gdbm.reorganize()</code></dt>
   <dd><p>If you have carried out a lot of deletions and would like to shrink the space
 used by the GDBM file, this routine will reorganize the database.  <code class="xref py class docutils literal">gdbm</code>
 objects will not shorten the length of a database file except by using this
@@ -712,7 +714,7 @@ reorganization; otherwise, deleted file space will be kept and reused as new
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:dbm.gnu.gdbm.sync"><code class="sig-name">gdbm.sync()</code></dt>
+  <dt id="py:method:dbm.gnu.gdbm.sync" data-pagefind-title="dbm.gnu.gdbm.sync" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gdbm.sync()</code></dt>
   <dd><p>When the database has been opened in fast mode, this method forces any
 unwritten data to be written to the disk.</p>
 </dd>
@@ -721,7 +723,7 @@ unwritten data to be written to the disk.</p>
 </dl>
 <h2 id="dbm-ndbm-new-database-manager"><a class="reference internal" href="dbm.html#py:module:dbm.ndbm" title="dbm.ndbm: The New Database Manager (Unix)"><code class="xref py module docutils literal">dbm.ndbm</code></a> — New Database Manager</h2>
 <dl class="py module">
-  <dt id="py:module:dbm.ndbm"><code class="sig-name">dbm.ndbm</code></dt>
+  <dt id="py:module:dbm.ndbm" data-pagefind-title="dbm.ndbm" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dbm.ndbm</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/dbm/ndbm.py`</p>
@@ -750,18 +752,18 @@ result in a hard crash (segmentation fault).</p>
    or :ref:`WebAssembly platforms &lt;wasm-availability&gt;`.</pre>
 </div>
 <dl class="py exception">
-  <dt id="py:exception:dbm.ndbm.error"><em class="property">exception</em> <code class="sig-name">error</code></dt>
+  <dt id="py:exception:dbm.ndbm.error" data-pagefind-title="dbm.ndbm.error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">error</code></dt>
   <dd><p>Raised on <a class="reference internal" href="dbm.html#py:module:dbm.ndbm" title="dbm.ndbm: The New Database Manager (Unix)"><code class="xref py module docutils literal">dbm.ndbm</code></a>-specific errors, such as I/O errors. <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> is raised
 for general mapping errors like specifying an incorrect key.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:dbm.ndbm.library"><code class="sig-name">library</code></dt>
+  <dt id="py:data:dbm.ndbm.library" data-pagefind-title="dbm.ndbm.library" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">library</code></dt>
   <dd><p>Name of the NDBM implementation library used.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:dbm.ndbm.open"><code class="sig-name">open(filename, flag="r", mode=0o666, /)</code></dt>
+  <dt id="py:function:dbm.ndbm.open" data-pagefind-title="dbm.ndbm.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open(filename, flag="r", mode=0o666, /)</code></dt>
   <dd><p>Open an NDBM database and return an <code class="xref py class docutils literal">ndbm</code> object.</p>
 <dl>
 <dt>:param filename:</dt>
@@ -807,7 +809,7 @@ It also supports a “closing” context manager via the :keyword:`with` keyword
 </div>
 <p>The following method is also provided:</p>
 <dl class="py method">
-  <dt id="py:method:dbm.ndbm.ndbm.close"><code class="sig-name">ndbm.close()</code></dt>
+  <dt id="py:method:dbm.ndbm.ndbm.close" data-pagefind-title="dbm.ndbm.ndbm.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ndbm.close()</code></dt>
   <dd><p>Close the NDBM database.</p>
 </dd>
 </dl>
@@ -815,7 +817,7 @@ It also supports a “closing” context manager via the :keyword:`with` keyword
 </dl>
 <h2 id="dbm-dumb-portable-dbm-implementation"><a class="reference internal" href="dbm.html#py:module:dbm.dumb" title="dbm.dumb: Portable implementation of the simple DBM interface."><code class="xref py module docutils literal">dbm.dumb</code></a> — Portable DBM implementation</h2>
 <dl class="py module">
-  <dt id="py:module:dbm.dumb"><code class="sig-name">dbm.dumb</code></dt>
+  <dt id="py:module:dbm.dumb" data-pagefind-title="dbm.dumb" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dbm.dumb</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/dbm/dumb.py`</p>
@@ -834,13 +836,13 @@ Unlike other <a class="reference internal" href="dbm.html#py:module:dbm" title="
 external library is required.</p>
 <p>The <code class="xref py module docutils literal">dbm.dumb</code> module defines the following:</p>
 <dl class="py exception">
-  <dt id="py:exception:dbm.dumb.error"><em class="property">exception</em> <code class="sig-name">error</code></dt>
+  <dt id="py:exception:dbm.dumb.error" data-pagefind-title="dbm.dumb.error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">error</code></dt>
   <dd><p>Raised on <a class="reference internal" href="dbm.html#py:module:dbm.dumb" title="dbm.dumb: Portable implementation of the simple DBM interface."><code class="xref py module docutils literal">dbm.dumb</code></a>-specific errors, such as I/O errors.  <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> is
 raised for general mapping errors like specifying an incorrect key.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:dbm.dumb.open"><code class="sig-name">open(filename, flag="c", mode=0o666)</code></dt>
+  <dt id="py:function:dbm.dumb.open" data-pagefind-title="dbm.dumb.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open(filename, flag="c", mode=0o666)</code></dt>
   <dd><p>Open a <code class="xref py module docutils literal">dbm.dumb</code> database.</p>
 <dl>
 <dt>:param filename:</dt>
@@ -897,12 +899,12 @@ the <code class="xref py method docutils literal">setdefault()</code> method req
 It also supports a “closing” context manager via the :keyword:`with` keyword.</p>
 <p>The following methods are also provided:</p>
 <dl class="py method">
-  <dt id="py:method:dbm.dumb.dumbdbm.close"><code class="sig-name">dumbdbm.close()</code></dt>
+  <dt id="py:method:dbm.dumb.dumbdbm.close" data-pagefind-title="dbm.dumb.dumbdbm.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dumbdbm.close()</code></dt>
   <dd><p>Close the database.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:dbm.dumb.dumbdbm.sync"><code class="sig-name">dumbdbm.sync()</code></dt>
+  <dt id="py:method:dbm.dumb.dumbdbm.sync" data-pagefind-title="dbm.dumb.dumbdbm.sync" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dumbdbm.sync()</code></dt>
   <dd><p>Synchronize the on-disk directory and data files.  This method is called
 by the <a class="reference internal" href="shelve.html#py:method:shelve.Shelf.sync"><code class="xref py method docutils literal">shelve.Shelf.sync()</code></a> method.</p>
 </dd>

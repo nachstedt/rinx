@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>warnings — Warning control — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -445,7 +447,7 @@
       
       <h1 id="warnings-warning-control"><code class="xref py module docutils literal">warnings</code> — Warning control</h1>
 <dl class="py module">
-  <dt id="py:module:warnings"><code class="sig-name">warnings</code></dt>
+  <dt id="py:module:warnings" data-pagefind-title="warnings" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">warnings</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/warnings.py`</p>
@@ -884,7 +886,7 @@ possible.</p>
 <a id="warning-functions"></a>
 <h2 id="available-functions">Available Functions</h2>
 <dl class="py function">
-  <dt id="py:function:warnings.warn"><code class="sig-name">warn(message, category=None, stacklevel=1, source=None, *, skip_file_prefixes=())</code></dt>
+  <dt id="py:function:warnings.warn" data-pagefind-title="warnings.warn" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">warn(message, category=None, stacklevel=1, source=None, *, skip_file_prefixes=())</code></dt>
   <dd><p>Issue a warning, or maybe ignore it or raise an exception.  The <em>category</em>
 argument, if given, must be a <a href="warnings.html#warning-categories">warning category class</a>; it
 defaults to <a class="reference internal" href="exceptions.html#py:exception:UserWarning"><code class="xref py exception docutils literal">UserWarning</code></a>.  Alternatively, <em>message</em> can be a <a class="reference internal" href="exceptions.html#py:exception:Warning"><code class="xref py exception docutils literal">Warning</code></a> instance,
@@ -937,7 +939,7 @@ outside of <code>example</code> package.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:warnings.warn_explicit"><code class="sig-name">warn_explicit(message, category, filename, lineno, module=None, registry=None, module_globals=None, source=None)</code></dt>
+  <dt id="py:function:warnings.warn_explicit" data-pagefind-title="warnings.warn_explicit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">warn_explicit(message, category, filename, lineno, module=None, registry=None, module_globals=None, source=None)</code></dt>
   <dd><p>This is a low-level interface to the functionality of <a class="reference internal" href="warnings.html#py:function:warnings.warn"><code class="xref py function docutils literal">warn()</code></a>, passing in
 explicitly the message, category, filename and line number, and optionally
 other arguments.
@@ -964,7 +966,7 @@ sources).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:warnings.showwarning"><code class="sig-name">showwarning(message, category, filename, lineno, file=None, line=None)</code></dt>
+  <dt id="py:function:warnings.showwarning" data-pagefind-title="warnings.showwarning" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">showwarning(message, category, filename, lineno, file=None, line=None)</code></dt>
   <dd><p>Write a warning to a file.  The default implementation calls
 <code>formatwarning(message, category, filename, lineno, line)</code> and writes the
 resulting string to <em>file</em>, which defaults to <a class="reference internal" href="sys.html#py:data:sys.stderr"><code class="xref py data docutils literal">sys.stderr</code></a>.  You may replace
@@ -975,7 +977,7 @@ try to read the line specified by <em>filename</em> and <em>lineno</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:warnings.formatwarning"><code class="sig-name">formatwarning(message, category, filename, lineno, line=None)</code></dt>
+  <dt id="py:function:warnings.formatwarning" data-pagefind-title="warnings.formatwarning" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">formatwarning(message, category, filename, lineno, line=None)</code></dt>
   <dd><p>Format a warning the standard way.  This returns a string which may contain
 embedded newlines and ends in a newline.  <em>line</em> is a line of source code to
 be included in the warning message; if <em>line</em> is not supplied,
@@ -984,7 +986,7 @@ be included in the warning message; if <em>line</em> is not supplied,
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:warnings.filterwarnings"><code class="sig-name">filterwarnings(action, message='', category=Warning, module='', lineno=0, append=False)</code></dt>
+  <dt id="py:function:warnings.filterwarnings" data-pagefind-title="warnings.filterwarnings" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">filterwarnings(action, message='', category=Warning, module='', lineno=0, append=False)</code></dt>
   <dd><p>Insert an entry into the list of <a href="warnings.html#warning-filter">warnings filter specifications</a>.  The entry is inserted at the front by default; if
 <em>append</em> is true, it is inserted at the end.  This checks the types of the
 arguments, compiles the <em>message</em> and <em>module</em> regular expressions, and
@@ -995,7 +997,7 @@ everything.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:warnings.simplefilter"><code class="sig-name">simplefilter(action, category=Warning, lineno=0, append=False)</code></dt>
+  <dt id="py:function:warnings.simplefilter" data-pagefind-title="warnings.simplefilter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">simplefilter(action, category=Warning, lineno=0, append=False)</code></dt>
   <dd><p>Insert a simple entry into the list of <a href="warnings.html#warning-filter">warnings filter specifications</a>.  The meaning of the function parameters is as for
 <a class="reference internal" href="warnings.html#py:function:warnings.filterwarnings"><code class="xref py function docutils literal">filterwarnings()</code></a>, but regular expressions are not needed as the filter
 inserted always matches any message in any module as long as the category and
@@ -1003,14 +1005,14 @@ line number match.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:warnings.resetwarnings"><code class="sig-name">resetwarnings()</code></dt>
+  <dt id="py:function:warnings.resetwarnings" data-pagefind-title="warnings.resetwarnings" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">resetwarnings()</code></dt>
   <dd><p>Reset the warnings filter.  This discards the effect of all previous calls to
 <a class="reference internal" href="warnings.html#py:function:warnings.filterwarnings"><code class="xref py function docutils literal">filterwarnings()</code></a>, including that of the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-W</code></a> command line options
 and calls to <a class="reference internal" href="warnings.html#py:function:warnings.simplefilter"><code class="xref py function docutils literal">simplefilter()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:warnings.deprecated"><code class="sig-name">@deprecated(msg, *, category=DeprecationWarning, stacklevel=1)</code></dt>
+  <dt id="py:function:warnings.deprecated" data-pagefind-title="warnings.deprecated" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@deprecated(msg, *, category=DeprecationWarning, stacklevel=1)</code></dt>
   <dd><p>Decorator to indicate that a class, function or overload is deprecated.</p>
 <p>When this decorator is applied to an object,
 deprecation warnings may be emitted at runtime when the object is used.
@@ -1058,7 +1060,7 @@ for the attribute to exist on the overload as returned by
 </dl>
 <h2 id="available-context-managers">Available Context Managers</h2>
 <dl class="py class">
-  <dt id="py:class:warnings.catch_warnings"><em class="property">class</em> <code class="sig-name">catch_warnings(*, record=False, module=None, action=None, category=Warning, lineno=0, append=False)</code></dt>
+  <dt id="py:class:warnings.catch_warnings" data-pagefind-title="warnings.catch_warnings" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">catch_warnings(*, record=False, module=None, action=None, category=Warning, lineno=0, append=False)</code></dt>
   <dd><p>A context manager that copies and, upon exit, restores the warnings filter
 and the <a class="reference internal" href="warnings.html#py:function:warnings.showwarning"><code class="xref py function docutils literal">showwarning()</code></a> function.
 If the <em>record</em> argument is <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> (the default) the context manager

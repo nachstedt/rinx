@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Python Initialization Configuration — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -287,26 +289,26 @@ Mode</a> enabled; return <code>-1</code> on error:</p>
 </div>
 <h3 id="create-config">Create Config</h3>
 <dl class="c struct">
-  <dt id="c:struct:PyInitConfig"><code class="sig-name">PyInitConfig</code></dt>
+  <dt id="c:struct:PyInitConfig" data-pagefind-title="PyInitConfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyInitConfig</code></dt>
   <dd><p>Opaque structure to configure the Python initialization.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInitConfig_Create"><code class="sig-name">PyInitConfig* PyInitConfig_Create(void)</code></dt>
+  <dt id="c:function:PyInitConfig_Create" data-pagefind-title="PyInitConfig_Create" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyInitConfig* PyInitConfig_Create(void)</code></dt>
   <dd><p>Create a new initialization configuration using <a href="init_config.html#init-isolated-conf">Isolated Configuration</a> default values.</p>
 <p>It must be freed by <a class="reference internal" href="init_config.html#c:function:PyInitConfig_Free"><code class="xref c function docutils literal">PyInitConfig_Free()</code></a>.</p>
 <p>Return <code>NULL</code> on memory allocation failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInitConfig_Free"><code class="sig-name">void PyInitConfig_Free(PyInitConfig *config)</code></dt>
+  <dt id="c:function:PyInitConfig_Free" data-pagefind-title="PyInitConfig_Free" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyInitConfig_Free(PyInitConfig *config)</code></dt>
   <dd><p>Free memory of the initialization configuration <em>config</em>.</p>
 <p>If <em>config</em> is <code>NULL</code>, no operation is performed.</p>
 </dd>
 </dl>
 <h3 id="error-handling">Error Handling</h3>
 <dl class="c function">
-  <dt id="c:function:PyInitConfig_GetError"><code class="sig-name">int PyInitConfig_GetError(PyInitConfig* config, const char **err_msg)</code></dt>
+  <dt id="c:function:PyInitConfig_GetError" data-pagefind-title="PyInitConfig_GetError" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyInitConfig_GetError(PyInitConfig* config, const char **err_msg)</code></dt>
   <dd><p>Get the <em>config</em> error message.</p>
 <ul>
 <li><p>Set <em>*err_msg</em> and return <code>1</code> if an error is set.</p>
@@ -323,7 +325,7 @@ error message.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInitConfig_GetExitCode"><code class="sig-name">int PyInitConfig_GetExitCode(PyInitConfig* config, int *exitcode)</code></dt>
+  <dt id="c:function:PyInitConfig_GetExitCode" data-pagefind-title="PyInitConfig_GetExitCode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyInitConfig_GetExitCode(PyInitConfig* config, int *exitcode)</code></dt>
   <dd><p>Get the <em>config</em> exit code.</p>
 <ul>
 <li><p>Set <em>*exitcode</em> and return <code>1</code> if <em>config</em> has an exit code set.</p>
@@ -342,13 +344,13 @@ line help (exit code <code>0</code>).</p>
 <p>The configuration option <em>name</em> parameter must be a non-NULL null-terminated
 UTF-8 encoded string. See <a href="init_config.html#pyinitconfig-opts">Configuration Options</a>.</p>
 <dl class="c function">
-  <dt id="c:function:PyInitConfig_HasOption"><code class="sig-name">int PyInitConfig_HasOption(PyInitConfig *config, const char *name)</code></dt>
+  <dt id="c:function:PyInitConfig_HasOption" data-pagefind-title="PyInitConfig_HasOption" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyInitConfig_HasOption(PyInitConfig *config, const char *name)</code></dt>
   <dd><p>Test if the configuration has an option called <em>name</em>.</p>
 <p>Return <code>1</code> if the option exists, or return <code>0</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInitConfig_GetInt"><code class="sig-name">int PyInitConfig_GetInt(PyInitConfig *config, const char *name, int64_t *value)</code></dt>
+  <dt id="c:function:PyInitConfig_GetInt" data-pagefind-title="PyInitConfig_GetInt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyInitConfig_GetInt(PyInitConfig *config, const char *name, int64_t *value)</code></dt>
   <dd><p>Get an integer configuration option.</p>
 <ul>
 <li><p>Set <em>*value</em>, and return <code>0</code> on success.</p>
@@ -359,7 +361,7 @@ UTF-8 encoded string. See <a href="init_config.html#pyinitconfig-opts">Configura
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInitConfig_GetStr"><code class="sig-name">int PyInitConfig_GetStr(PyInitConfig *config, const char *name, char **value)</code></dt>
+  <dt id="c:function:PyInitConfig_GetStr" data-pagefind-title="PyInitConfig_GetStr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyInitConfig_GetStr(PyInitConfig *config, const char *name, char **value)</code></dt>
   <dd><p>Get a string configuration option as a null-terminated UTF-8
 encoded string.</p>
 <ul>
@@ -375,7 +377,7 @@ option is unset.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInitConfig_GetStrList"><code class="sig-name">int PyInitConfig_GetStrList(PyInitConfig *config, const char *name, size_t *length, char ***items)</code></dt>
+  <dt id="c:function:PyInitConfig_GetStrList" data-pagefind-title="PyInitConfig_GetStrList" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyInitConfig_GetStrList(PyInitConfig *config, const char *name, size_t *length, char ***items)</code></dt>
   <dd><p>Get a string list configuration option as an array of
 null-terminated UTF-8 encoded strings.</p>
 <ul>
@@ -389,7 +391,7 @@ null-terminated UTF-8 encoded strings.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInitConfig_FreeStrList"><code class="sig-name">void PyInitConfig_FreeStrList(size_t length, char **items)</code></dt>
+  <dt id="c:function:PyInitConfig_FreeStrList" data-pagefind-title="PyInitConfig_FreeStrList" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyInitConfig_FreeStrList(size_t length, char **items)</code></dt>
   <dd><p>Free memory of a string list created by
 <code>PyInitConfig_GetStrList()</code>.</p>
 </dd>
@@ -402,7 +404,7 @@ only implemented when <code>Py_InitializeFromInitConfig()</code> is called, not 
 “Set” functions below. For example, setting <code>dev_mode</code> to <code>1</code> does not set
 <code>faulthandler</code> to <code>1</code>.</p>
 <dl class="c function">
-  <dt id="c:function:PyInitConfig_SetInt"><code class="sig-name">int PyInitConfig_SetInt(PyInitConfig *config, const char *name, int64_t value)</code></dt>
+  <dt id="c:function:PyInitConfig_SetInt" data-pagefind-title="PyInitConfig_SetInt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyInitConfig_SetInt(PyInitConfig *config, const char *name, int64_t value)</code></dt>
   <dd><p>Set an integer configuration option.</p>
 <ul>
 <li><p>Return <code>0</code> on success.</p>
@@ -413,7 +415,7 @@ only implemented when <code>Py_InitializeFromInitConfig()</code> is called, not 
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInitConfig_SetStr"><code class="sig-name">int PyInitConfig_SetStr(PyInitConfig *config, const char *name, const char *value)</code></dt>
+  <dt id="c:function:PyInitConfig_SetStr" data-pagefind-title="PyInitConfig_SetStr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyInitConfig_SetStr(PyInitConfig *config, const char *name, const char *value)</code></dt>
   <dd><p>Set a string configuration option from a null-terminated UTF-8
 encoded string. The string is copied.</p>
 <ul>
@@ -425,7 +427,7 @@ encoded string. The string is copied.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInitConfig_SetStrList"><code class="sig-name">int PyInitConfig_SetStrList(PyInitConfig *config, const char *name, size_t length, char * const *items)</code></dt>
+  <dt id="c:function:PyInitConfig_SetStrList" data-pagefind-title="PyInitConfig_SetStrList" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyInitConfig_SetStrList(PyInitConfig *config, const char *name, size_t length, char * const *items)</code></dt>
   <dd><p>Set a string list configuration option from an array of
 null-terminated UTF-8 encoded strings. The string list is copied.</p>
 <ul>
@@ -438,7 +440,7 @@ null-terminated UTF-8 encoded strings. The string list is copied.</p>
 </dl>
 <h3 id="module">Module</h3>
 <dl class="c function">
-  <dt id="c:function:PyInitConfig_AddModule"><code class="sig-name">int PyInitConfig_AddModule(PyInitConfig *config, const char *name, PyObject* (*initfunc)(void))</code></dt>
+  <dt id="c:function:PyInitConfig_AddModule" data-pagefind-title="PyInitConfig_AddModule" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyInitConfig_AddModule(PyInitConfig *config, const char *name, PyObject* (*initfunc)(void))</code></dt>
   <dd><p>Add a built-in extension module to the table of built-in modules.</p>
 <p>The new module can be imported by the name <em>name</em>, and uses the function
 <em>initfunc</em> as the initialization function called on the first attempted
@@ -456,7 +458,7 @@ be called at each Python initialization.</p>
 </dl>
 <h3 id="initialize-python">Initialize Python</h3>
 <dl class="c function">
-  <dt id="c:function:Py_InitializeFromInitConfig"><code class="sig-name">int Py_InitializeFromInitConfig(PyInitConfig *config)</code></dt>
+  <dt id="c:function:Py_InitializeFromInitConfig" data-pagefind-title="Py_InitializeFromInitConfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_InitializeFromInitConfig(PyInitConfig *config)</code></dt>
   <dd><p>Initialize Python from the initialization configuration.</p>
 <ul>
 <li><p>Return <code>0</code> on success.</p>
@@ -1195,7 +1197,7 @@ UTF-8 encoded string. See <a href="init_config.html#pyinitconfig-opts">Configura
 <p>Some options are read from the <a class="reference internal" href="../library/sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a> attributes. For example, the option
 <code>"argv"</code> is read from <a class="reference internal" href="../library/sys.html#py:data:sys.argv"><code class="xref py data docutils literal">sys.argv</code></a>.</p>
 <dl class="c function">
-  <dt id="c:function:PyConfig_Get"><code class="sig-name">PyObject* PyConfig_Get(const char *name)</code></dt>
+  <dt id="c:function:PyConfig_Get" data-pagefind-title="PyConfig_Get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyConfig_Get(const char *name)</code></dt>
   <dd><p>Get the current runtime value of a configuration option as a Python object.</p>
 <ul>
 <li><p>Return a new reference on success.</p>
@@ -1224,7 +1226,7 @@ be called before Python initialization nor after Python finalization.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyConfig_GetInt"><code class="sig-name">int PyConfig_GetInt(const char *name, int *value)</code></dt>
+  <dt id="c:function:PyConfig_GetInt" data-pagefind-title="PyConfig_GetInt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyConfig_GetInt(const char *name, int *value)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get()</code></a>, but get the value as a C int.</p>
 <ul>
 <li><p>Return <code>0</code> on success.</p>
@@ -1238,7 +1240,7 @@ be called before Python initialization nor after Python finalization.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyConfig_Names"><code class="sig-name">PyObject* PyConfig_Names(void)</code></dt>
+  <dt id="c:function:PyConfig_Names" data-pagefind-title="PyConfig_Names" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyConfig_Names(void)</code></dt>
   <dd><p>Get all configuration option names as a <code>frozenset</code>.</p>
 <ul>
 <li><p>Return a new reference on success.</p>
@@ -1254,7 +1256,7 @@ be called before Python initialization nor after Python finalization.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyConfig_Set"><code class="sig-name">int PyConfig_Set(const char *name, PyObject *value)</code></dt>
+  <dt id="c:function:PyConfig_Set" data-pagefind-title="PyConfig_Set" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyConfig_Set(const char *name, PyObject *value)</code></dt>
   <dd><p>Set the current runtime value of a configuration option.</p>
 <ul>
 <li><p>Raise a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if there is no option <em>name</em>.</p>
@@ -1342,19 +1344,19 @@ program.</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <h3 id="pywidestringlist">PyWideStringList</h3>
 <dl class="c type">
-  <dt id="c:type:PyWideStringList"><code class="sig-name">PyWideStringList</code></dt>
+  <dt id="c:type:PyWideStringList" data-pagefind-title="PyWideStringList" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyWideStringList</code></dt>
   <dd><p>List of <code>wchar_t*</code> strings.</p>
 <p>If <em>length</em> is non-zero, <em>items</em> must be non-<code>NULL</code> and all strings must be
 non-<code>NULL</code>.</p>
 <p>Methods:</p>
 <dl class="c function">
-  <dt id="c:function:PyWideStringList_Append"><code class="sig-name">PyStatus PyWideStringList_Append(PyWideStringList *list, const wchar_t *item)</code></dt>
+  <dt id="c:function:PyWideStringList_Append" data-pagefind-title="PyWideStringList_Append" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus PyWideStringList_Append(PyWideStringList *list, const wchar_t *item)</code></dt>
   <dd><p>Append <em>item</em> to <em>list</em>.</p>
 <p>Python must be preinitialized to call this function.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyWideStringList_Insert"><code class="sig-name">PyStatus PyWideStringList_Insert(PyWideStringList *list, Py_ssize_t index, const wchar_t *item)</code></dt>
+  <dt id="c:function:PyWideStringList_Insert" data-pagefind-title="PyWideStringList_Insert" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus PyWideStringList_Insert(PyWideStringList *list, Py_ssize_t index, const wchar_t *item)</code></dt>
   <dd><p>Insert <em>item</em> into <em>list</em> at <em>index</em>.</p>
 <p>If <em>index</em> is greater than or equal to <em>list</em> length, append <em>item</em> to
 <em>list</em>.</p>
@@ -1364,12 +1366,12 @@ non-<code>NULL</code>.</p>
 </dl>
 <p>Structure fields:</p>
 <dl class="c member">
-  <dt id="c:member:PyWideStringList.length"><code class="sig-name">Py_ssize_t length</code></dt>
+  <dt id="c:member:PyWideStringList.length" data-pagefind-title="PyWideStringList.length" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t length</code></dt>
   <dd><p>List length.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyWideStringList.items"><code class="sig-name">wchar_t** items</code></dt>
+  <dt id="c:member:PyWideStringList.items" data-pagefind-title="PyWideStringList.items" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t** items</code></dt>
   <dd><p>List items.</p>
 </dd>
 </dl>
@@ -1377,67 +1379,67 @@ non-<code>NULL</code>.</p>
 </dl>
 <h3 id="pystatus">PyStatus</h3>
 <dl class="c type">
-  <dt id="c:type:PyStatus"><code class="sig-name">PyStatus</code></dt>
+  <dt id="c:type:PyStatus" data-pagefind-title="PyStatus" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus</code></dt>
   <dd><p>Structure to store an initialization function status: success, error
 or exit.</p>
 <p>For an error, it can store the C function name which created the error.</p>
 <p>Structure fields:</p>
 <dl class="c member">
-  <dt id="c:member:PyStatus.exitcode"><code class="sig-name">int exitcode</code></dt>
+  <dt id="c:member:PyStatus.exitcode" data-pagefind-title="PyStatus.exitcode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int exitcode</code></dt>
   <dd><p>Exit code. Argument passed to <code>exit()</code>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyStatus.err_msg"><code class="sig-name">const char *err_msg</code></dt>
+  <dt id="c:member:PyStatus.err_msg" data-pagefind-title="PyStatus.err_msg" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char *err_msg</code></dt>
   <dd><p>Error message.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyStatus.func"><code class="sig-name">const char *func</code></dt>
+  <dt id="c:member:PyStatus.func" data-pagefind-title="PyStatus.func" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char *func</code></dt>
   <dd><p>Name of the function which created an error, can be <code>NULL</code>.</p>
 </dd>
 </dl>
 <p>Functions to create a status:</p>
 <dl class="c function">
-  <dt id="c:function:PyStatus_Ok"><code class="sig-name">PyStatus PyStatus_Ok(void)</code></dt>
+  <dt id="c:function:PyStatus_Ok" data-pagefind-title="PyStatus_Ok" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus PyStatus_Ok(void)</code></dt>
   <dd><p>Success.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyStatus_Error"><code class="sig-name">PyStatus PyStatus_Error(const char *err_msg)</code></dt>
+  <dt id="c:function:PyStatus_Error" data-pagefind-title="PyStatus_Error" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus PyStatus_Error(const char *err_msg)</code></dt>
   <dd><p>Initialization error with a message.</p>
 <p><em>err_msg</em> must not be <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyStatus_NoMemory"><code class="sig-name">PyStatus PyStatus_NoMemory(void)</code></dt>
+  <dt id="c:function:PyStatus_NoMemory" data-pagefind-title="PyStatus_NoMemory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus PyStatus_NoMemory(void)</code></dt>
   <dd><p>Memory allocation failure (out of memory).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyStatus_Exit"><code class="sig-name">PyStatus PyStatus_Exit(int exitcode)</code></dt>
+  <dt id="c:function:PyStatus_Exit" data-pagefind-title="PyStatus_Exit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus PyStatus_Exit(int exitcode)</code></dt>
   <dd><p>Exit Python with the specified exit code.</p>
 </dd>
 </dl>
 <p>Functions to handle a status:</p>
 <dl class="c function">
-  <dt id="c:function:PyStatus_Exception"><code class="sig-name">int PyStatus_Exception(PyStatus status)</code></dt>
+  <dt id="c:function:PyStatus_Exception" data-pagefind-title="PyStatus_Exception" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyStatus_Exception(PyStatus status)</code></dt>
   <dd><p>Is the status an error or an exit? If true, the exception must be
 handled; by calling <a class="reference internal" href="init_config.html#c:function:Py_ExitStatusException"><code class="xref c function docutils literal">Py_ExitStatusException()</code></a> for example.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyStatus_IsError"><code class="sig-name">int PyStatus_IsError(PyStatus status)</code></dt>
+  <dt id="c:function:PyStatus_IsError" data-pagefind-title="PyStatus_IsError" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyStatus_IsError(PyStatus status)</code></dt>
   <dd><p>Is the result an error?</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyStatus_IsExit"><code class="sig-name">int PyStatus_IsExit(PyStatus status)</code></dt>
+  <dt id="c:function:PyStatus_IsExit" data-pagefind-title="PyStatus_IsExit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyStatus_IsExit(PyStatus status)</code></dt>
   <dd><p>Is the result an exit?</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_ExitStatusException"><code class="sig-name">void Py_ExitStatusException(PyStatus status)</code></dt>
+  <dt id="c:function:Py_ExitStatusException" data-pagefind-title="Py_ExitStatusException" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void Py_ExitStatusException(PyStatus status)</code></dt>
   <dd><p>Call <code>exit(exitcode)</code> if <em>status</em> is an exit. Print the error
 message and exit with a non-zero exit code if <em>status</em> is an error.  Must
 only be called if <code>PyStatus_Exception(status)</code> is non-zero.</p>
@@ -1473,22 +1475,22 @@ whereas functions to create a status set <code>func</code> to <code>NULL</code>.
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <h3 id="pypreconfig">PyPreConfig</h3>
 <dl class="c type">
-  <dt id="c:type:PyPreConfig"><code class="sig-name">PyPreConfig</code></dt>
+  <dt id="c:type:PyPreConfig" data-pagefind-title="PyPreConfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyPreConfig</code></dt>
   <dd><p>Structure used to preinitialize Python.</p>
 <p>Function to initialize a preconfiguration:</p>
 <dl class="c function">
-  <dt id="c:function:PyPreConfig_InitPythonConfig"><code class="sig-name">void PyPreConfig_InitPythonConfig(PyPreConfig *preconfig)</code></dt>
+  <dt id="c:function:PyPreConfig_InitPythonConfig" data-pagefind-title="PyPreConfig_InitPythonConfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyPreConfig_InitPythonConfig(PyPreConfig *preconfig)</code></dt>
   <dd><p>Initialize the preconfiguration with <a href="init_config.html#init-python-config">Python Configuration</a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyPreConfig_InitIsolatedConfig"><code class="sig-name">void PyPreConfig_InitIsolatedConfig(PyPreConfig *preconfig)</code></dt>
+  <dt id="c:function:PyPreConfig_InitIsolatedConfig" data-pagefind-title="PyPreConfig_InitIsolatedConfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyPreConfig_InitIsolatedConfig(PyPreConfig *preconfig)</code></dt>
   <dd><p>Initialize the preconfiguration with <a href="init_config.html#init-isolated-conf">Isolated Configuration</a>.</p>
 </dd>
 </dl>
 <p>Structure fields:</p>
 <dl class="c member">
-  <dt id="c:member:PyPreConfig.allocator"><code class="sig-name">int allocator</code></dt>
+  <dt id="c:member:PyPreConfig.allocator" data-pagefind-title="PyPreConfig.allocator" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int allocator</code></dt>
   <dd><p>Name of the Python memory allocators:</p>
 <ul>
 <li><p><code>PYMEM_ALLOCATOR_NOT_SET</code> (<code>0</code>): don’t change memory allocators
@@ -1526,7 +1528,7 @@ available.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyPreConfig.configure_locale"><code class="sig-name">int configure_locale</code></dt>
+  <dt id="c:member:PyPreConfig.configure_locale" data-pagefind-title="PyPreConfig.configure_locale" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int configure_locale</code></dt>
   <dd><p>Set the LC_CTYPE locale to the user preferred locale.</p>
 <p>If equals to <code>0</code>, set <a class="reference internal" href="init_config.html#c:member:PyPreConfig.coerce_c_locale"><code class="xref c member docutils literal">coerce_c_locale</code></a> and
 <a class="reference internal" href="init_config.html#c:member:PyPreConfig.coerce_c_locale_warn"><code class="xref c member docutils literal">coerce_c_locale_warn</code></a> members to <code>0</code>.</p>
@@ -1535,7 +1537,7 @@ available.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyPreConfig.coerce_c_locale"><code class="sig-name">int coerce_c_locale</code></dt>
+  <dt id="c:member:PyPreConfig.coerce_c_locale" data-pagefind-title="PyPreConfig.coerce_c_locale" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int coerce_c_locale</code></dt>
   <dd><p>If equals to <code>2</code>, coerce the C locale.</p>
 <p>If equals to <code>1</code>, read the LC_CTYPE locale to decide if it should be
 coerced.</p>
@@ -1544,26 +1546,26 @@ coerced.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyPreConfig.coerce_c_locale_warn"><code class="sig-name">int coerce_c_locale_warn</code></dt>
+  <dt id="c:member:PyPreConfig.coerce_c_locale_warn" data-pagefind-title="PyPreConfig.coerce_c_locale_warn" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int coerce_c_locale_warn</code></dt>
   <dd><p>If non-zero, emit a warning if the C locale is coerced.</p>
 <p>Default: <code>-1</code> in Python config, <code>0</code> in isolated config.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyPreConfig.dev_mode"><code class="sig-name">int dev_mode</code></dt>
+  <dt id="c:member:PyPreConfig.dev_mode" data-pagefind-title="PyPreConfig.dev_mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int dev_mode</code></dt>
   <dd><p><a href="../library/devmode.html#devmode">Python Development Mode</a>: see
 <a class="reference internal" href="init_config.html#c:member:PyConfig.dev_mode"><code class="xref c member docutils literal">PyConfig.dev_mode</code></a>.</p>
 <p>Default: <code>-1</code> in Python mode, <code>0</code> in isolated mode.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyPreConfig.isolated"><code class="sig-name">int isolated</code></dt>
+  <dt id="c:member:PyPreConfig.isolated" data-pagefind-title="PyPreConfig.isolated" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int isolated</code></dt>
   <dd><p>Isolated mode: see <a class="reference internal" href="init_config.html#c:member:PyConfig.isolated"><code class="xref c member docutils literal">PyConfig.isolated</code></a>.</p>
 <p>Default: <code>0</code> in Python mode, <code>1</code> in isolated mode.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyPreConfig.legacy_windows_fs_encoding"><code class="sig-name">int legacy_windows_fs_encoding</code></dt>
+  <dt id="c:member:PyPreConfig.legacy_windows_fs_encoding" data-pagefind-title="PyPreConfig.legacy_windows_fs_encoding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int legacy_windows_fs_encoding</code></dt>
   <dd><p>If non-zero:</p>
 <ul>
 <li><p>Set <a class="reference internal" href="init_config.html#c:member:PyPreConfig.utf8_mode"><code class="xref c member docutils literal">PyPreConfig.utf8_mode</code></a> to <code>0</code>,</p>
@@ -1581,7 +1583,7 @@ Windows specific code.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyPreConfig.parse_argv"><code class="sig-name">int parse_argv</code></dt>
+  <dt id="c:member:PyPreConfig.parse_argv" data-pagefind-title="PyPreConfig.parse_argv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int parse_argv</code></dt>
   <dd><p>If non-zero, <a class="reference internal" href="init_config.html#c:function:Py_PreInitializeFromArgs"><code class="xref c function docutils literal">Py_PreInitializeFromArgs()</code></a> and
 <a class="reference internal" href="init_config.html#c:function:Py_PreInitializeFromBytesArgs"><code class="xref c function docutils literal">Py_PreInitializeFromBytesArgs()</code></a> parse their <code>argv</code> argument the
 same way the regular Python parses command line arguments: see
@@ -1590,14 +1592,14 @@ same way the regular Python parses command line arguments: see
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyPreConfig.use_environment"><code class="sig-name">int use_environment</code></dt>
+  <dt id="c:member:PyPreConfig.use_environment" data-pagefind-title="PyPreConfig.use_environment" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int use_environment</code></dt>
   <dd><p>Use <a href="../using/cmdline.html#using-on-envvars">environment variables</a>? See
 <a class="reference internal" href="init_config.html#c:member:PyConfig.use_environment"><code class="xref c member docutils literal">PyConfig.use_environment</code></a>.</p>
 <p>Default: <code>1</code> in Python config and <code>0</code> in isolated config.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyPreConfig.utf8_mode"><code class="sig-name">int utf8_mode</code></dt>
+  <dt id="c:member:PyPreConfig.utf8_mode" data-pagefind-title="PyPreConfig.utf8_mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int utf8_mode</code></dt>
   <dd><p>If non-zero, enable the <a href="../library/os.html#utf8-mode">Python UTF-8 Mode</a>.</p>
 <p>Set to <code>0</code> or <code>1</code> by the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X utf8</code></a> command line option
 and the :envvar:`PYTHONUTF8` environment variable.</p>
@@ -1623,13 +1625,13 @@ and the :envvar:`PYTHONUTF8` environment variable.</p>
 <code>_PyRuntime.preconfig</code>.</p>
 <p>Functions to preinitialize Python:</p>
 <dl class="c function">
-  <dt id="c:function:Py_PreInitialize"><code class="sig-name">PyStatus Py_PreInitialize(const PyPreConfig *preconfig)</code></dt>
+  <dt id="c:function:Py_PreInitialize" data-pagefind-title="Py_PreInitialize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus Py_PreInitialize(const PyPreConfig *preconfig)</code></dt>
   <dd><p>Preinitialize Python from <em>preconfig</em> preconfiguration.</p>
 <p><em>preconfig</em> must not be <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_PreInitializeFromBytesArgs"><code class="sig-name">PyStatus Py_PreInitializeFromBytesArgs(const PyPreConfig *preconfig, int argc, char * const *argv)</code></dt>
+  <dt id="c:function:Py_PreInitializeFromBytesArgs" data-pagefind-title="Py_PreInitializeFromBytesArgs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus Py_PreInitializeFromBytesArgs(const PyPreConfig *preconfig, int argc, char * const *argv)</code></dt>
   <dd><p>Preinitialize Python from <em>preconfig</em> preconfiguration.</p>
 <p>Parse <em>argv</em> command line arguments (bytes strings) if
 <a class="reference internal" href="init_config.html#c:member:PyPreConfig.parse_argv"><code class="xref c member docutils literal">parse_argv</code></a> of <em>preconfig</em> is non-zero.</p>
@@ -1637,7 +1639,7 @@ and the :envvar:`PYTHONUTF8` environment variable.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_PreInitializeFromArgs"><code class="sig-name">PyStatus Py_PreInitializeFromArgs(const PyPreConfig *preconfig, int argc, wchar_t * const * argv)</code></dt>
+  <dt id="c:function:Py_PreInitializeFromArgs" data-pagefind-title="Py_PreInitializeFromArgs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus Py_PreInitializeFromArgs(const PyPreConfig *preconfig, int argc, wchar_t * const * argv)</code></dt>
   <dd><p>Preinitialize Python from <em>preconfig</em> preconfiguration.</p>
 <p>Parse <em>argv</em> command line arguments (wide strings) if
 <a class="reference internal" href="init_config.html#c:member:PyPreConfig.parse_argv"><code class="xref c member docutils literal">parse_argv</code></a> of <em>preconfig</em> is non-zero.</p>
@@ -1681,43 +1683,43 @@ the <a href="../library/os.html#utf8-mode">Python UTF-8 Mode</a>:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_Finalize</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <h3 id="pyconfig">PyConfig</h3>
 <dl class="c type">
-  <dt id="c:type:PyConfig"><code class="sig-name">PyConfig</code></dt>
+  <dt id="c:type:PyConfig" data-pagefind-title="PyConfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyConfig</code></dt>
   <dd><p>Structure containing most parameters to configure Python.</p>
 <p>When done, the <a class="reference internal" href="init_config.html#c:function:PyConfig_Clear"><code class="xref c function docutils literal">PyConfig_Clear()</code></a> function must be used to release the
 configuration memory.</p>
 <p>Structure methods:</p>
 <dl class="c function">
-  <dt id="c:function:PyConfig_InitPythonConfig"><code class="sig-name">void PyConfig_InitPythonConfig(PyConfig *config)</code></dt>
+  <dt id="c:function:PyConfig_InitPythonConfig" data-pagefind-title="PyConfig_InitPythonConfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyConfig_InitPythonConfig(PyConfig *config)</code></dt>
   <dd><p>Initialize configuration with the <a href="init_config.html#init-python-config">Python Configuration</a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyConfig_InitIsolatedConfig"><code class="sig-name">void PyConfig_InitIsolatedConfig(PyConfig *config)</code></dt>
+  <dt id="c:function:PyConfig_InitIsolatedConfig" data-pagefind-title="PyConfig_InitIsolatedConfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyConfig_InitIsolatedConfig(PyConfig *config)</code></dt>
   <dd><p>Initialize configuration with the <a href="init_config.html#init-isolated-conf">Isolated Configuration</a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyConfig_SetString"><code class="sig-name">PyStatus PyConfig_SetString(PyConfig *config, wchar_t * const *config_str, const wchar_t *str)</code></dt>
+  <dt id="c:function:PyConfig_SetString" data-pagefind-title="PyConfig_SetString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus PyConfig_SetString(PyConfig *config, wchar_t * const *config_str, const wchar_t *str)</code></dt>
   <dd><p>Copy the wide character string <em>str</em> into <code>*config_str</code>.</p>
 <p><a href="init_config.html#c-preinit">Preinitialize Python</a> if needed.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyConfig_SetBytesString"><code class="sig-name">PyStatus PyConfig_SetBytesString(PyConfig *config, wchar_t * const *config_str, const char *str)</code></dt>
+  <dt id="c:function:PyConfig_SetBytesString" data-pagefind-title="PyConfig_SetBytesString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus PyConfig_SetBytesString(PyConfig *config, wchar_t * const *config_str, const char *str)</code></dt>
   <dd><p>Decode <em>str</em> using <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale()</code></a> and set the result into
 <code>*config_str</code>.</p>
 <p><a href="init_config.html#c-preinit">Preinitialize Python</a> if needed.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyConfig_SetArgv"><code class="sig-name">PyStatus PyConfig_SetArgv(PyConfig *config, int argc, wchar_t * const *argv)</code></dt>
+  <dt id="c:function:PyConfig_SetArgv" data-pagefind-title="PyConfig_SetArgv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus PyConfig_SetArgv(PyConfig *config, int argc, wchar_t * const *argv)</code></dt>
   <dd><p>Set command line arguments (<a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a> member of
 <em>config</em>) from the <em>argv</em> list of wide character strings.</p>
 <p><a href="init_config.html#c-preinit">Preinitialize Python</a> if needed.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyConfig_SetBytesArgv"><code class="sig-name">PyStatus PyConfig_SetBytesArgv(PyConfig *config, int argc, char * const *argv)</code></dt>
+  <dt id="c:function:PyConfig_SetBytesArgv" data-pagefind-title="PyConfig_SetBytesArgv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus PyConfig_SetBytesArgv(PyConfig *config, int argc, char * const *argv)</code></dt>
   <dd><p>Set command line arguments (<a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a> member of
 <em>config</em>) from the <em>argv</em> list of bytes strings. Decode bytes using
 <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale()</code></a>.</p>
@@ -1725,13 +1727,13 @@ configuration memory.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyConfig_SetWideStringList"><code class="sig-name">PyStatus PyConfig_SetWideStringList(PyConfig *config, PyWideStringList *list, Py_ssize_t length, wchar_t **items)</code></dt>
+  <dt id="c:function:PyConfig_SetWideStringList" data-pagefind-title="PyConfig_SetWideStringList" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus PyConfig_SetWideStringList(PyConfig *config, PyWideStringList *list, Py_ssize_t length, wchar_t **items)</code></dt>
   <dd><p>Set the list of wide strings <em>list</em> to <em>length</em> and <em>items</em>.</p>
 <p><a href="init_config.html#c-preinit">Preinitialize Python</a> if needed.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyConfig_Read"><code class="sig-name">PyStatus PyConfig_Read(PyConfig *config)</code></dt>
+  <dt id="c:function:PyConfig_Read" data-pagefind-title="PyConfig_Read" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus PyConfig_Read(PyConfig *config)</code></dt>
   <dd><p>Read all Python configuration.</p>
 <p>Fields which are already initialized are left unchanged.</p>
 <p>Fields for <a href="init_config.html#init-path-config">path configuration</a> are no longer
@@ -1759,7 +1761,7 @@ called.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyConfig_Clear"><code class="sig-name">void PyConfig_Clear(PyConfig *config)</code></dt>
+  <dt id="c:function:PyConfig_Clear" data-pagefind-title="PyConfig_Clear" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyConfig_Clear(PyConfig *config)</code></dt>
   <dd><p>Release configuration memory.</p>
 </dd>
 </dl>
@@ -1786,7 +1788,7 @@ preinitialization configuration depends on command line arguments (if
 exit) using <code>PyStatus_Exception()</code> and <code>Py_ExitStatusException()</code>.</p>
 <p>Structure fields:</p>
 <dl class="c member">
-  <dt id="c:member:PyConfig.argv"><code class="sig-name">PyWideStringList argv</code></dt>
+  <dt id="c:member:PyConfig.argv" data-pagefind-title="PyConfig.argv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyWideStringList argv</code></dt>
   <dd><span id="index-0"></span>
 <p>Set <a class="reference internal" href="../library/sys.html#py:data:sys.argv"><code class="xref py data docutils literal">sys.argv</code></a> command line arguments based on
 <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a>.  These parameters are similar to those passed
@@ -1806,7 +1808,7 @@ ensure that <a class="reference internal" href="../library/sys.html#py:data:sys.
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.safe_path"><code class="sig-name">int safe_path</code></dt>
+  <dt id="c:member:PyConfig.safe_path" data-pagefind-title="PyConfig.safe_path" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int safe_path</code></dt>
   <dd><p>If equals to zero, <code>Py_RunMain()</code> prepends a potentially unsafe path to
 <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> at startup:</p>
 <ul>
@@ -1829,7 +1831,7 @@ which means the current working directory.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.base_exec_prefix"><code class="sig-name">wchar_t* base_exec_prefix</code></dt>
+  <dt id="c:member:PyConfig.base_exec_prefix" data-pagefind-title="PyConfig.base_exec_prefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* base_exec_prefix</code></dt>
   <dd><p><a class="reference internal" href="../library/sys.html#py:data:sys.base_exec_prefix"><code class="xref py data docutils literal">sys.base_exec_prefix</code></a>.</p>
 <p>Default: <code>NULL</code>.</p>
 <p>Part of the <a href="init_config.html#init-path-config">Python Path Configuration</a> output.</p>
@@ -1837,7 +1839,7 @@ which means the current working directory.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.base_executable"><code class="sig-name">wchar_t* base_executable</code></dt>
+  <dt id="c:member:PyConfig.base_executable" data-pagefind-title="PyConfig.base_executable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* base_executable</code></dt>
   <dd><p>Python base executable: <a href="#" class="broken-link"><code class="xref py data docutils literal">sys._base_executable</code></a>.</p>
 <p>Set by the :envvar:`__PYVENV_LAUNCHER__` environment variable.</p>
 <p>Set from <a class="reference internal" href="init_config.html#c:member:PyConfig.executable"><code class="xref c member docutils literal">PyConfig.executable</code></a> if <code>NULL</code>.</p>
@@ -1847,7 +1849,7 @@ which means the current working directory.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.base_prefix"><code class="sig-name">wchar_t* base_prefix</code></dt>
+  <dt id="c:member:PyConfig.base_prefix" data-pagefind-title="PyConfig.base_prefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* base_prefix</code></dt>
   <dd><p><a class="reference internal" href="../library/sys.html#py:data:sys.base_prefix"><code class="xref py data docutils literal">sys.base_prefix</code></a>.</p>
 <p>Default: <code>NULL</code>.</p>
 <p>Part of the <a href="init_config.html#init-path-config">Python Path Configuration</a> output.</p>
@@ -1855,7 +1857,7 @@ which means the current working directory.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.buffered_stdio"><code class="sig-name">int buffered_stdio</code></dt>
+  <dt id="c:member:PyConfig.buffered_stdio" data-pagefind-title="PyConfig.buffered_stdio" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int buffered_stdio</code></dt>
   <dd><p>If equals to <code>0</code> and <a class="reference internal" href="init_config.html#c:member:PyConfig.configure_c_stdio"><code class="xref c member docutils literal">configure_c_stdio</code></a> is non-zero,
 disable buffering on the C streams stdout and stderr.</p>
 <p>Set to <code>0</code> by the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-u"><code class="xref std cmdoption docutils literal">-u</code></a> command line option and the
@@ -1865,7 +1867,7 @@ disable buffering on the C streams stdout and stderr.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.bytes_warning"><code class="sig-name">int bytes_warning</code></dt>
+  <dt id="c:member:PyConfig.bytes_warning" data-pagefind-title="PyConfig.bytes_warning" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int bytes_warning</code></dt>
   <dd><p>If equals to <code>1</code>, issue a warning when comparing <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or
 <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> with <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, or comparing <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> with
 <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.</p>
@@ -1876,7 +1878,7 @@ cases.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.warn_default_encoding"><code class="sig-name">int warn_default_encoding</code></dt>
+  <dt id="c:member:PyConfig.warn_default_encoding" data-pagefind-title="PyConfig.warn_default_encoding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int warn_default_encoding</code></dt>
   <dd><p>If non-zero, emit a <a class="reference internal" href="../library/exceptions.html#py:exception:EncodingWarning"><code class="xref py exception docutils literal">EncodingWarning</code></a> warning when <a class="reference internal" href="../library/io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">io.TextIOWrapper</code></a>
 uses its default encoding. See <a href="../library/io.html#io-encoding-warning">Opt-in EncodingWarning</a> for details.</p>
 <p>Default: <code>0</code>.</p>
@@ -1886,7 +1888,7 @@ uses its default encoding. See <a href="../library/io.html#io-encoding-warning">
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.code_debug_ranges"><code class="sig-name">int code_debug_ranges</code></dt>
+  <dt id="c:member:PyConfig.code_debug_ranges" data-pagefind-title="PyConfig.code_debug_ranges" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int code_debug_ranges</code></dt>
   <dd><p>If equals to <code>0</code>, disables the inclusion of the end line and column
 mappings in code objects. Also disables traceback printing carets to
 specific error locations.</p>
@@ -1899,7 +1901,7 @@ and by the <a class="reference internal" href="../using/cmdline.html#std:cmdopti
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.check_hash_pycs_mode"><code class="sig-name">wchar_t* check_hash_pycs_mode</code></dt>
+  <dt id="c:member:PyConfig.check_hash_pycs_mode" data-pagefind-title="PyConfig.check_hash_pycs_mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* check_hash_pycs_mode</code></dt>
   <dd><p>Control the validation behavior of hash-based <code>.pyc</code> files:
 value of the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:--check-hash-based-pycs"><code class="xref std cmdoption docutils literal">--check-hash-based-pycs</code></a> command line option.</p>
 <p>Valid values:</p>
@@ -1918,7 +1920,7 @@ determines invalidation.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.configure_c_stdio"><code class="sig-name">int configure_c_stdio</code></dt>
+  <dt id="c:member:PyConfig.configure_c_stdio" data-pagefind-title="PyConfig.configure_c_stdio" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int configure_c_stdio</code></dt>
   <dd><p>If non-zero, configure C standard streams:</p>
 <ul>
 <li><p>On Windows, set the binary mode (<code>O_BINARY</code>) on stdin, stdout and
@@ -1935,7 +1937,7 @@ buffering on stdin and stdout (only stdout on Windows).</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.dev_mode"><code class="sig-name">int dev_mode</code></dt>
+  <dt id="c:member:PyConfig.dev_mode" data-pagefind-title="PyConfig.dev_mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int dev_mode</code></dt>
   <dd><p>If non-zero, enable the <a href="../library/devmode.html#devmode">Python Development Mode</a>.</p>
 <p>Set to <code>1</code> by the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X dev</code></a> option and the
 :envvar:`PYTHONDEVMODE` environment variable.</p>
@@ -1943,7 +1945,7 @@ buffering on stdin and stdout (only stdout on Windows).</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.dump_refs"><code class="sig-name">int dump_refs</code></dt>
+  <dt id="c:member:PyConfig.dump_refs" data-pagefind-title="PyConfig.dump_refs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int dump_refs</code></dt>
   <dd><p>Dump Python references?</p>
 <p>If non-zero, dump all objects which are still alive at exit.</p>
 <p>Set to <code>1</code> by the :envvar:`PYTHONDUMPREFS` environment variable.</p>
@@ -1953,7 +1955,7 @@ see the <a class="reference internal" href="../using/configure.html#std:cmdoptio
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.dump_refs_file"><code class="sig-name">wchar_t* dump_refs_file</code></dt>
+  <dt id="c:member:PyConfig.dump_refs_file" data-pagefind-title="PyConfig.dump_refs_file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* dump_refs_file</code></dt>
   <dd><p>Filename where to dump Python references.</p>
 <p>Set by the :envvar:`PYTHONDUMPREFSFILE` environment variable.</p>
 <p>Default: <code>NULL</code>.</p>
@@ -1963,7 +1965,7 @@ see the <a class="reference internal" href="../using/configure.html#std:cmdoptio
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.exec_prefix"><code class="sig-name">wchar_t* exec_prefix</code></dt>
+  <dt id="c:member:PyConfig.exec_prefix" data-pagefind-title="PyConfig.exec_prefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* exec_prefix</code></dt>
   <dd><p>The site-specific directory prefix where the platform-dependent Python
 files are installed: <a class="reference internal" href="../library/sys.html#py:data:sys.exec_prefix"><code class="xref py data docutils literal">sys.exec_prefix</code></a>.</p>
 <p>Default: <code>NULL</code>.</p>
@@ -1972,7 +1974,7 @@ files are installed: <a class="reference internal" href="../library/sys.html#py:
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.executable"><code class="sig-name">wchar_t* executable</code></dt>
+  <dt id="c:member:PyConfig.executable" data-pagefind-title="PyConfig.executable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* executable</code></dt>
   <dd><p>The absolute path of the executable binary for the Python interpreter:
 <a class="reference internal" href="../library/sys.html#py:data:sys.executable"><code class="xref py data docutils literal">sys.executable</code></a>.</p>
 <p>Default: <code>NULL</code>.</p>
@@ -1981,7 +1983,7 @@ files are installed: <a class="reference internal" href="../library/sys.html#py:
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.faulthandler"><code class="sig-name">int faulthandler</code></dt>
+  <dt id="c:member:PyConfig.faulthandler" data-pagefind-title="PyConfig.faulthandler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int faulthandler</code></dt>
   <dd><p>Enable faulthandler?</p>
 <p>If non-zero, call <a class="reference internal" href="../library/faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">faulthandler.enable()</code></a> at startup.</p>
 <p>Set to <code>1</code> by <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X faulthandler</code></a> and the
@@ -1990,7 +1992,7 @@ files are installed: <a class="reference internal" href="../library/sys.html#py:
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.filesystem_encoding"><code class="sig-name">wchar_t* filesystem_encoding</code></dt>
+  <dt id="c:member:PyConfig.filesystem_encoding" data-pagefind-title="PyConfig.filesystem_encoding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* filesystem_encoding</code></dt>
   <dd><p><a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">Filesystem encoding</span></a>:
 <a class="reference internal" href="../library/sys.html#py:function:sys.getfilesystemencoding"><code class="xref py function docutils literal">sys.getfilesystemencoding()</code></a>.</p>
 <p>On macOS, Android and VxWorks: use <code>"utf-8"</code> by default.</p>
@@ -2017,7 +2019,7 @@ name. For example, <code>"ANSI_X3.4-1968"</code> is replaced with <code>"ascii"<
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.filesystem_errors"><code class="sig-name">wchar_t* filesystem_errors</code></dt>
+  <dt id="c:member:PyConfig.filesystem_errors" data-pagefind-title="PyConfig.filesystem_errors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* filesystem_errors</code></dt>
   <dd><p><a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">Filesystem error handler</span></a>:
 <a class="reference internal" href="../library/sys.html#py:function:sys.getfilesystemencodeerrors"><code class="xref py function docutils literal">sys.getfilesystemencodeerrors()</code></a>.</p>
 <p>On Windows: use <code>"surrogatepass"</code> by default, or <code>"replace"</code>  if
@@ -2037,18 +2039,18 @@ name. For example, <code>"ANSI_X3.4-1968"</code> is replaced with <code>"ascii"<
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.use_frozen_modules"><code class="sig-name">int use_frozen_modules</code></dt>
+  <dt id="c:member:PyConfig.use_frozen_modules" data-pagefind-title="PyConfig.use_frozen_modules" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int use_frozen_modules</code></dt>
   <dd><p>If non-zero, use frozen modules.</p>
 <p>Set by the :envvar:`PYTHON_FROZEN_MODULES` environment variable.</p>
 <p>Default: <code>1</code> in a release build, or <code>0</code> in a <a href="../using/configure.html#debug-build">debug build</a>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.hash_seed"><code class="sig-name">unsigned long hash_seed</code></dt>
+  <dt id="c:member:PyConfig.hash_seed" data-pagefind-title="PyConfig.hash_seed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned long hash_seed</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.use_hash_seed"><code class="sig-name">int use_hash_seed</code></dt>
+  <dt id="c:member:PyConfig.use_hash_seed" data-pagefind-title="PyConfig.use_hash_seed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int use_hash_seed</code></dt>
   <dd><p>Randomized hash function seed.</p>
 <p>If <a class="reference internal" href="init_config.html#c:member:PyConfig.use_hash_seed"><code class="xref c member docutils literal">use_hash_seed</code></a> is zero, a seed is chosen randomly
 at Python startup, and <a class="reference internal" href="init_config.html#c:member:PyConfig.hash_seed"><code class="xref c member docutils literal">hash_seed</code></a> is ignored.</p>
@@ -2058,7 +2060,7 @@ mode.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.home"><code class="sig-name">wchar_t* home</code></dt>
+  <dt id="c:member:PyConfig.home" data-pagefind-title="PyConfig.home" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* home</code></dt>
   <dd><p>Set the default Python “home” directory, that is, the location of the
 standard Python libraries (see :envvar:`PYTHONHOME`).</p>
 <p>Set by the :envvar:`PYTHONHOME` environment variable.</p>
@@ -2067,7 +2069,7 @@ standard Python libraries (see :envvar:`PYTHONHOME`).</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.import_time"><code class="sig-name">int import_time</code></dt>
+  <dt id="c:member:PyConfig.import_time" data-pagefind-title="PyConfig.import_time" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int import_time</code></dt>
   <dd><blockquote>
 <p>If <code>1</code>, profile import time.
 If <code>2</code>, include additional output that indicates
@@ -2083,7 +2085,7 @@ when an imported module has already been loaded.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.inspect"><code class="sig-name">int inspect</code></dt>
+  <dt id="c:member:PyConfig.inspect" data-pagefind-title="PyConfig.inspect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int inspect</code></dt>
   <dd><p>Enter interactive mode after executing a script or a command.</p>
 <p>If greater than <code>0</code>, enable inspect: when a script is passed as first
 argument or the -c option is used, enter interactive mode after executing
@@ -2095,20 +2097,20 @@ be a terminal.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.install_signal_handlers"><code class="sig-name">int install_signal_handlers</code></dt>
+  <dt id="c:member:PyConfig.install_signal_handlers" data-pagefind-title="PyConfig.install_signal_handlers" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int install_signal_handlers</code></dt>
   <dd><p>Install Python signal handlers?</p>
 <p>Default: <code>1</code> in Python mode, <code>0</code> in isolated mode.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.interactive"><code class="sig-name">int interactive</code></dt>
+  <dt id="c:member:PyConfig.interactive" data-pagefind-title="PyConfig.interactive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int interactive</code></dt>
   <dd><p>If greater than <code>0</code>, enable the interactive mode (REPL).</p>
 <p>Incremented by the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-i"><code class="xref std cmdoption docutils literal">-i</code></a> command line option.</p>
 <p>Default: <code>0</code>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.int_max_str_digits"><code class="sig-name">int int_max_str_digits</code></dt>
+  <dt id="c:member:PyConfig.int_max_str_digits" data-pagefind-title="PyConfig.int_max_str_digits" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int int_max_str_digits</code></dt>
   <dd><p>Configures the <a href="../library/stdtypes.html#int-max-str-digits">integer string conversion length limitation</a>.  An initial value of <code>-1</code> means the value will
 be taken from the command line or environment or otherwise default to
 4300 (<a href="#" class="broken-link"><code class="xref py data docutils literal">sys.int_info.default_max_str_digits</code></a>).  A value of <code>0</code>
@@ -2125,7 +2127,7 @@ flag or the :envvar:`PYTHONINTMAXSTRDIGITS` environment variable.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.cpu_count"><code class="sig-name">int cpu_count</code></dt>
+  <dt id="c:member:PyConfig.cpu_count" data-pagefind-title="PyConfig.cpu_count" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int cpu_count</code></dt>
   <dd><p>If the value of <a class="reference internal" href="init_config.html#c:member:PyConfig.cpu_count"><code class="xref c member docutils literal">cpu_count</code></a> is not <code>-1</code> then it will
 override the return values of <a class="reference internal" href="../library/os.html#py:function:os.cpu_count"><code class="xref py function docutils literal">os.cpu_count()</code></a>,
 <a class="reference internal" href="../library/os.html#py:function:os.process_cpu_count"><code class="xref py function docutils literal">os.process_cpu_count()</code></a>, and <a class="reference internal" href="../library/multiprocessing.html#py:function:multiprocessing.cpu_count"><code class="xref py function docutils literal">multiprocessing.cpu_count()</code></a>.</p>
@@ -2138,7 +2140,7 @@ flag or the :envvar:`PYTHON_CPU_COUNT` environment variable.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.isolated"><code class="sig-name">int isolated</code></dt>
+  <dt id="c:member:PyConfig.isolated" data-pagefind-title="PyConfig.isolated" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int isolated</code></dt>
   <dd><p>If greater than <code>0</code>, enable isolated mode:</p>
 <ul>
 <li><p>Set <a class="reference internal" href="init_config.html#c:member:PyConfig.safe_path"><code class="xref c member docutils literal">safe_path</code></a> to <code>1</code>:
@@ -2163,7 +2165,7 @@ configuration on interactive prompts.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.legacy_windows_stdio"><code class="sig-name">int legacy_windows_stdio</code></dt>
+  <dt id="c:member:PyConfig.legacy_windows_stdio" data-pagefind-title="PyConfig.legacy_windows_stdio" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int legacy_windows_stdio</code></dt>
   <dd><p>If non-zero, use <a class="reference internal" href="../library/io.html#py:class:io.FileIO"><code class="xref py class docutils literal">io.FileIO</code></a> instead of
 <code class="xref py class docutils literal">io._WindowsConsoleIO</code> for <a class="reference internal" href="../library/sys.html#py:data:sys.stdin"><code class="xref py data docutils literal">sys.stdin</code></a>, <a class="reference internal" href="../library/sys.html#py:data:sys.stdout"><code class="xref py data docutils literal">sys.stdout</code></a>
 and <a class="reference internal" href="../library/sys.html#py:data:sys.stderr"><code class="xref py data docutils literal">sys.stderr</code></a>.</p>
@@ -2176,7 +2178,7 @@ Windows specific code.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.malloc_stats"><code class="sig-name">int malloc_stats</code></dt>
+  <dt id="c:member:PyConfig.malloc_stats" data-pagefind-title="PyConfig.malloc_stats" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int malloc_stats</code></dt>
   <dd><p>If non-zero, dump statistics on <a href="memory.html#pymalloc">Python pymalloc memory allocator</a> at exit.</p>
 <p>Set to <code>1</code> by the :envvar:`PYTHONMALLOCSTATS` environment variable.</p>
 <p>The option is ignored if Python is <a class="reference internal" href="../using/configure.html#std:cmdoption:--without-pymalloc"><code class="xref std cmdoption docutils literal">configured using
@@ -2185,7 +2187,7 @@ the --without-pymalloc option</code></a>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.platlibdir"><code class="sig-name">wchar_t* platlibdir</code></dt>
+  <dt id="c:member:PyConfig.platlibdir" data-pagefind-title="PyConfig.platlibdir" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* platlibdir</code></dt>
   <dd><p>Platform library directory name: <a class="reference internal" href="../library/sys.html#py:data:sys.platlibdir"><code class="xref py data docutils literal">sys.platlibdir</code></a>.</p>
 <p>Set by the :envvar:`PYTHONPLATLIBDIR` environment variable.</p>
 <p>Default: value of the <code>PLATLIBDIR</code> macro which is set by the
@@ -2206,7 +2208,7 @@ environments.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.pythonpath_env"><code class="sig-name">wchar_t* pythonpath_env</code></dt>
+  <dt id="c:member:PyConfig.pythonpath_env" data-pagefind-title="PyConfig.pythonpath_env" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* pythonpath_env</code></dt>
   <dd><p>Module search paths (<a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>) as a string separated by <code>DELIM</code>
 (<a class="reference internal" href="../library/os.html#py:data:os.pathsep"><code class="xref py data docutils literal">os.pathsep</code></a>).</p>
 <p>Set by the :envvar:`PYTHONPATH` environment variable.</p>
@@ -2215,11 +2217,11 @@ environments.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.module_search_paths"><code class="sig-name">PyWideStringList module_search_paths</code></dt>
+  <dt id="c:member:PyConfig.module_search_paths" data-pagefind-title="PyConfig.module_search_paths" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyWideStringList module_search_paths</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.module_search_paths_set"><code class="sig-name">int module_search_paths_set</code></dt>
+  <dt id="c:member:PyConfig.module_search_paths_set" data-pagefind-title="PyConfig.module_search_paths_set" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int module_search_paths_set</code></dt>
   <dd><p>Module search paths: <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>.</p>
 <p>If <a class="reference internal" href="init_config.html#c:member:PyConfig.module_search_paths_set"><code class="xref c member docutils literal">module_search_paths_set</code></a> is equal to <code>0</code>,
 <a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig()</code></a> will replace
@@ -2231,7 +2233,7 @@ environments.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.optimization_level"><code class="sig-name">int optimization_level</code></dt>
+  <dt id="c:member:PyConfig.optimization_level" data-pagefind-title="PyConfig.optimization_level" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int optimization_level</code></dt>
   <dd><p>Compilation optimization level:</p>
 <ul>
 <li><p><code>0</code>: Peephole optimizer, set <code>__debug__</code> to <code>True</code>.</p>
@@ -2247,7 +2249,7 @@ environments.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.orig_argv"><code class="sig-name">PyWideStringList orig_argv</code></dt>
+  <dt id="c:member:PyConfig.orig_argv" data-pagefind-title="PyConfig.orig_argv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyWideStringList orig_argv</code></dt>
   <dd><p>The list of the original command line arguments passed to the Python
 executable: <a class="reference internal" href="../library/sys.html#py:data:sys.orig_argv"><code class="xref py data docutils literal">sys.orig_argv</code></a>.</p>
 <p>If <a class="reference internal" href="init_config.html#c:member:PyConfig.orig_argv"><code class="xref c member docutils literal">orig_argv</code></a> list is empty and
@@ -2265,7 +2267,7 @@ non-zero).</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.parse_argv"><code class="sig-name">int parse_argv</code></dt>
+  <dt id="c:member:PyConfig.parse_argv" data-pagefind-title="PyConfig.parse_argv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int parse_argv</code></dt>
   <dd><p>Parse command line arguments?</p>
 <p>If equals to <code>1</code>, parse <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a> the same way the regular
 Python parses <a href="../using/cmdline.html#using-on-cmdline">command line arguments</a>, and strip
@@ -2284,7 +2286,7 @@ parse the application options as Python options.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.parser_debug"><code class="sig-name">int parser_debug</code></dt>
+  <dt id="c:member:PyConfig.parser_debug" data-pagefind-title="PyConfig.parser_debug" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int parser_debug</code></dt>
   <dd><p>Parser debug mode. If greater than <code>0</code>, turn on parser debugging output (for expert only, depending
 on compilation options).</p>
 <p>Incremented by the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-d"><code class="xref std cmdoption docutils literal">-d</code></a> command line option. Set to the
@@ -2295,7 +2297,7 @@ must be defined).</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.pathconfig_warnings"><code class="sig-name">int pathconfig_warnings</code></dt>
+  <dt id="c:member:PyConfig.pathconfig_warnings" data-pagefind-title="PyConfig.pathconfig_warnings" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int pathconfig_warnings</code></dt>
   <dd><p>If non-zero, calculation of path configuration is allowed to log
 warnings into <code>stderr</code>. If equals to <code>0</code>, suppress these warnings.</p>
 <p>Default: <code>1</code> in Python mode, <code>0</code> in isolated mode.</p>
@@ -2307,7 +2309,7 @@ warnings into <code>stderr</code>. If equals to <code>0</code>, suppress these w
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.prefix"><code class="sig-name">wchar_t* prefix</code></dt>
+  <dt id="c:member:PyConfig.prefix" data-pagefind-title="PyConfig.prefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* prefix</code></dt>
   <dd><p>The site-specific directory prefix where the platform independent Python
 files are installed: <a class="reference internal" href="../library/sys.html#py:data:sys.prefix"><code class="xref py data docutils literal">sys.prefix</code></a>.</p>
 <p>Default: <code>NULL</code>.</p>
@@ -2316,7 +2318,7 @@ files are installed: <a class="reference internal" href="../library/sys.html#py:
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.program_name"><code class="sig-name">wchar_t* program_name</code></dt>
+  <dt id="c:member:PyConfig.program_name" data-pagefind-title="PyConfig.program_name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* program_name</code></dt>
   <dd><p>Program name used to initialize <a class="reference internal" href="init_config.html#c:member:PyConfig.executable"><code class="xref c member docutils literal">executable</code></a> and in
 early error messages during Python initialization.</p>
 <ul>
@@ -2337,7 +2339,7 @@ platforms.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.pycache_prefix"><code class="sig-name">wchar_t* pycache_prefix</code></dt>
+  <dt id="c:member:PyConfig.pycache_prefix" data-pagefind-title="PyConfig.pycache_prefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* pycache_prefix</code></dt>
   <dd><p>Directory where cached <code>.pyc</code> files are written:
 <a class="reference internal" href="../library/sys.html#py:data:sys.pycache_prefix"><code class="xref py data docutils literal">sys.pycache_prefix</code></a>.</p>
 <p>Set by the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X pycache_prefix=PATH</code></a> command line option and
@@ -2348,7 +2350,7 @@ The command-line option takes precedence.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.quiet"><code class="sig-name">int quiet</code></dt>
+  <dt id="c:member:PyConfig.quiet" data-pagefind-title="PyConfig.quiet" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int quiet</code></dt>
   <dd><p>Quiet mode. If greater than <code>0</code>, don’t display the copyright and version at
 Python startup in interactive mode.</p>
 <p>Incremented by the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-q"><code class="xref std cmdoption docutils literal">-q</code></a> command line option.</p>
@@ -2356,14 +2358,14 @@ Python startup in interactive mode.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.run_command"><code class="sig-name">wchar_t* run_command</code></dt>
+  <dt id="c:member:PyConfig.run_command" data-pagefind-title="PyConfig.run_command" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* run_command</code></dt>
   <dd><p>Value of the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-c"><code class="xref std cmdoption docutils literal">-c</code></a> command line option.</p>
 <p>Used by <a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain()</code></a>.</p>
 <p>Default: <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.run_filename"><code class="sig-name">wchar_t* run_filename</code></dt>
+  <dt id="c:member:PyConfig.run_filename" data-pagefind-title="PyConfig.run_filename" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* run_filename</code></dt>
   <dd><p>Filename passed on the command line: trailing command line argument
 without <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-c"><code class="xref std cmdoption docutils literal">-c</code></a> or <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-m"><code class="xref std cmdoption docutils literal">-m</code></a>. It is used by the
 <a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain()</code></a> function.</p>
@@ -2374,14 +2376,14 @@ command line.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.run_module"><code class="sig-name">wchar_t* run_module</code></dt>
+  <dt id="c:member:PyConfig.run_module" data-pagefind-title="PyConfig.run_module" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* run_module</code></dt>
   <dd><p>Value of the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-m"><code class="xref std cmdoption docutils literal">-m</code></a> command line option.</p>
 <p>Used by <a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain()</code></a>.</p>
 <p>Default: <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.run_presite"><code class="sig-name">wchar_t* run_presite</code></dt>
+  <dt id="c:member:PyConfig.run_presite" data-pagefind-title="PyConfig.run_presite" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* run_presite</code></dt>
   <dd><p><code>package.module</code> path to module that should be imported before
 <code>site.py</code> is run.</p>
 <p>Set by the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X presite=package.module</code></a> command-line
@@ -2393,7 +2395,7 @@ must be defined).</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.show_ref_count"><code class="sig-name">int show_ref_count</code></dt>
+  <dt id="c:member:PyConfig.show_ref_count" data-pagefind-title="PyConfig.show_ref_count" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int show_ref_count</code></dt>
   <dd><p>Show total reference count at exit (excluding <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a> objects)?</p>
 <p>Set to <code>1</code> by <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X showrefcount</code></a> command line option.</p>
 <p>Needs a <a href="../using/configure.html#debug-build">debug build of Python</a> (the <code>Py_REF_DEBUG</code>
@@ -2402,7 +2404,7 @@ macro must be defined).</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.site_import"><code class="sig-name">int site_import</code></dt>
+  <dt id="c:member:PyConfig.site_import" data-pagefind-title="PyConfig.site_import" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int site_import</code></dt>
   <dd><p>Import the <a class="reference internal" href="../library/site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> module at startup?</p>
 <p>If equal to zero, disable the import of the module site and the
 site-dependent manipulations of <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> that it entails.</p>
@@ -2415,7 +2417,7 @@ imported later (call <a class="reference internal" href="../library/site.html#py
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.skip_source_first_line"><code class="sig-name">int skip_source_first_line</code></dt>
+  <dt id="c:member:PyConfig.skip_source_first_line" data-pagefind-title="PyConfig.skip_source_first_line" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int skip_source_first_line</code></dt>
   <dd><p>If non-zero, skip the first line of the <a class="reference internal" href="init_config.html#c:member:PyConfig.run_filename"><code class="xref c member docutils literal">PyConfig.run_filename</code></a>
 source.</p>
 <p>It allows the usage of non-Unix forms of <code>#!cmd</code>. This is intended for
@@ -2425,11 +2427,11 @@ a DOS specific hack only.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.stdio_encoding"><code class="sig-name">wchar_t* stdio_encoding</code></dt>
+  <dt id="c:member:PyConfig.stdio_encoding" data-pagefind-title="PyConfig.stdio_encoding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* stdio_encoding</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.stdio_errors"><code class="sig-name">wchar_t* stdio_errors</code></dt>
+  <dt id="c:member:PyConfig.stdio_errors" data-pagefind-title="PyConfig.stdio_errors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* stdio_errors</code></dt>
   <dd><p>Encoding and encoding errors of <a class="reference internal" href="../library/sys.html#py:data:sys.stdin"><code class="xref py data docutils literal">sys.stdin</code></a>, <a class="reference internal" href="../library/sys.html#py:data:sys.stdout"><code class="xref py data docutils literal">sys.stdout</code></a> and
 <a class="reference internal" href="../library/sys.html#py:data:sys.stderr"><code class="xref py data docutils literal">sys.stderr</code></a> (but <a class="reference internal" href="../library/sys.html#py:data:sys.stderr"><code class="xref py data docutils literal">sys.stderr</code></a> always uses
 <code>"backslashreplace"</code> error handler).</p>
@@ -2456,7 +2458,7 @@ or if the LC_CTYPE locale is “C” or “POSIX”.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.tracemalloc"><code class="sig-name">int tracemalloc</code></dt>
+  <dt id="c:member:PyConfig.tracemalloc" data-pagefind-title="PyConfig.tracemalloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int tracemalloc</code></dt>
   <dd><p>Enable tracemalloc?</p>
 <p>If non-zero, call <a class="reference internal" href="../library/tracemalloc.html#py:function:tracemalloc.start"><code class="xref py function docutils literal">tracemalloc.start()</code></a> at startup.</p>
 <p>Set by <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X tracemalloc=N</code></a> command line option and by the
@@ -2465,7 +2467,7 @@ or if the LC_CTYPE locale is “C” or “POSIX”.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.perf_profiling"><code class="sig-name">int perf_profiling</code></dt>
+  <dt id="c:member:PyConfig.perf_profiling" data-pagefind-title="PyConfig.perf_profiling" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int perf_profiling</code></dt>
   <dd><p>Enable the Linux <code>perf</code> profiler support?</p>
 <p>If equals to <code>1</code>, enable support for the Linux <code>perf</code> profiler.</p>
 <p>If equals to <code>2</code>, enable support for the Linux <code>perf</code> profiler with
@@ -2485,7 +2487,7 @@ the :envvar:`PYTHON_PERF_JIT_SUPPORT` environment variable.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.stdlib_dir"><code class="sig-name">wchar_t* stdlib_dir</code></dt>
+  <dt id="c:member:PyConfig.stdlib_dir" data-pagefind-title="PyConfig.stdlib_dir" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* stdlib_dir</code></dt>
   <dd><p>Directory of the Python standard library.</p>
 <p>Default: <code>NULL</code>.</p>
 <div class="versionadded">
@@ -2494,7 +2496,7 @@ the :envvar:`PYTHON_PERF_JIT_SUPPORT` environment variable.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.use_environment"><code class="sig-name">int use_environment</code></dt>
+  <dt id="c:member:PyConfig.use_environment" data-pagefind-title="PyConfig.use_environment" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int use_environment</code></dt>
   <dd><p>Use <a href="../using/cmdline.html#using-on-envvars">environment variables</a>?</p>
 <p>If equals to zero, ignore the <a href="../using/cmdline.html#using-on-envvars">environment variables</a>.</p>
 <p>Set to <code>0</code> by the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-E"><code class="xref std cmdoption docutils literal">-E</code></a> environment variable.</p>
@@ -2502,7 +2504,7 @@ the :envvar:`PYTHON_PERF_JIT_SUPPORT` environment variable.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.use_system_logger"><code class="sig-name">int use_system_logger</code></dt>
+  <dt id="c:member:PyConfig.use_system_logger" data-pagefind-title="PyConfig.use_system_logger" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int use_system_logger</code></dt>
   <dd><p>If non-zero, <code>stdout</code> and <code>stderr</code> will be redirected to the system
 log.</p>
 <p>Only available on macOS 10.12 and later, and on iOS.</p>
@@ -2514,7 +2516,7 @@ system log).</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.user_site_directory"><code class="sig-name">int user_site_directory</code></dt>
+  <dt id="c:member:PyConfig.user_site_directory" data-pagefind-title="PyConfig.user_site_directory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int user_site_directory</code></dt>
   <dd><p>If non-zero, add the user site directory to <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>.</p>
 <p>Set to <code>0</code> by the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-s"><code class="xref std cmdoption docutils literal">-s</code></a> and <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-I"><code class="xref std cmdoption docutils literal">-I</code></a> command line options.</p>
 <p>Set to <code>0</code> by the :envvar:`PYTHONNOUSERSITE` environment variable.</p>
@@ -2522,7 +2524,7 @@ system log).</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.verbose"><code class="sig-name">int verbose</code></dt>
+  <dt id="c:member:PyConfig.verbose" data-pagefind-title="PyConfig.verbose" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int verbose</code></dt>
   <dd><p>Verbose mode. If greater than <code>0</code>, print a message each time a module is
 imported, showing the place (filename or built-in module) from which
 it is loaded.</p>
@@ -2535,7 +2537,7 @@ module cleanup at exit.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.warnoptions"><code class="sig-name">PyWideStringList warnoptions</code></dt>
+  <dt id="c:member:PyConfig.warnoptions" data-pagefind-title="PyConfig.warnoptions" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyWideStringList warnoptions</code></dt>
   <dd><p>Options of the <a class="reference internal" href="../library/warnings.html#py:module:warnings" title="warnings: Issue warning messages and control their disposition."><code class="xref py module docutils literal">warnings</code></a> module to build warnings filters, lowest
 to highest priority: <a class="reference internal" href="../library/sys.html#py:data:sys.warnoptions"><code class="xref py data docutils literal">sys.warnoptions</code></a>.</p>
 <p>The <a class="reference internal" href="../library/warnings.html#py:module:warnings" title="warnings: Issue warning messages and control their disposition."><code class="xref py module docutils literal">warnings</code></a> module adds <a class="reference internal" href="../library/sys.html#py:data:sys.warnoptions"><code class="xref py data docutils literal">sys.warnoptions</code></a> in the reverse
@@ -2551,7 +2553,7 @@ warning options. Multiple options can be specified, separated by commas
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.write_bytecode"><code class="sig-name">int write_bytecode</code></dt>
+  <dt id="c:member:PyConfig.write_bytecode" data-pagefind-title="PyConfig.write_bytecode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int write_bytecode</code></dt>
   <dd><p>If equal to <code>0</code>, Python won’t try to write <code>.pyc</code> files on the import of
 source modules.</p>
 <p>Set to <code>0</code> by the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-B"><code class="xref std cmdoption docutils literal">-B</code></a> command line option and the
@@ -2562,13 +2564,13 @@ source modules.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig.xoptions"><code class="sig-name">PyWideStringList xoptions</code></dt>
+  <dt id="c:member:PyConfig.xoptions" data-pagefind-title="PyConfig.xoptions" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyWideStringList xoptions</code></dt>
   <dd><p>Values of the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X</code></a> command line options: <a class="reference internal" href="../library/sys.html#py:data:sys._xoptions"><code class="xref py data docutils literal">sys._xoptions</code></a>.</p>
 <p>Default: empty list.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyConfig._pystats"><code class="sig-name">int _pystats</code></dt>
+  <dt id="c:member:PyConfig._pystats" data-pagefind-title="PyConfig._pystats" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int _pystats</code></dt>
   <dd><p>If non-zero, write performance statistics at Python exit.</p>
 <p>Need a special build with the <code>Py_STATS</code> macro:
 see <a class="reference internal" href="../using/configure.html#std:cmdoption:--enable-pystats"><code class="xref std cmdoption docutils literal">--enable-pystats</code></a>.</p>
@@ -2836,7 +2838,7 @@ therefore affected by <a class="reference internal" href="../using/cmdline.html#
 </div>
 <h2 id="py-getargcargv">Py_GetArgcArgv()</h2>
 <dl class="c function">
-  <dt id="c:function:Py_GetArgcArgv"><code class="sig-name">void Py_GetArgcArgv(int *argc, wchar_t ***argv)</code></dt>
+  <dt id="c:function:Py_GetArgcArgv" data-pagefind-title="Py_GetArgcArgv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void Py_GetArgcArgv(int *argc, wchar_t ***argv)</code></dt>
   <dd><p>Get the original command line arguments, before Python modified them.</p>
 <p>See also <a class="reference internal" href="init_config.html#c:member:PyConfig.orig_argv"><code class="xref c member docutils literal">PyConfig.orig_argv</code></a> member.</p>
 </dd>

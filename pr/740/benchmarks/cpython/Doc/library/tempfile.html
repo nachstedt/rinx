@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tempfile — Generate temporary files and directories — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -380,7 +382,7 @@
       
       <h1 id="tempfile-generate-temporary-files-and-directories"><code class="xref py module docutils literal">tempfile</code> — Generate temporary files and directories</h1>
 <dl class="py module">
-  <dt id="py:module:tempfile"><code class="sig-name">tempfile</code></dt>
+  <dt id="py:module:tempfile" data-pagefind-title="tempfile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tempfile</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -405,7 +407,7 @@ To maintain backward compatibility, the argument order is somewhat odd; it
 is recommended to use keyword arguments for clarity.</p>
 <p>The module defines the following user-callable items:</p>
 <dl class="py function">
-  <dt id="py:function:tempfile.TemporaryFile"><code class="sig-name">TemporaryFile(mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, *, errors=None)</code></dt>
+  <dt id="py:function:tempfile.TemporaryFile" data-pagefind-title="tempfile.TemporaryFile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">TemporaryFile(mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, *, errors=None)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../glossary.html#term-file-like-object"><span class="xref std std-term">file-like object</span></a> that can be used as a temporary storage area.
 The file is created securely, using the same rules as <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp()</code></a>. It will be destroyed as soon
 as it is closed (including an implicit close when the object is garbage
@@ -446,7 +448,7 @@ for NamedTemporaryFile.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tempfile.NamedTemporaryFile"><code class="sig-name">NamedTemporaryFile(mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, delete=True, *, errors=None, delete_on_close=True)</code></dt>
+  <dt id="py:function:tempfile.NamedTemporaryFile" data-pagefind-title="tempfile.NamedTemporaryFile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">NamedTemporaryFile(mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, delete=True, *, errors=None, delete_on_close=True)</code></dt>
   <dd><p>This function operates exactly as <a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile()</code></a> does, except the
 following differences:</p>
 <ul>
@@ -522,14 +524,14 @@ cannot automatically delete any NamedTemporaryFiles it created.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:tempfile.SpooledTemporaryFile"><em class="property">class</em> <code class="sig-name">SpooledTemporaryFile(max_size=0, mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, *, errors=None)</code></dt>
+  <dt id="py:class:tempfile.SpooledTemporaryFile" data-pagefind-title="tempfile.SpooledTemporaryFile" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SpooledTemporaryFile(max_size=0, mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, *, errors=None)</code></dt>
   <dd><p>This class operates exactly as <a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile()</code></a> does, except that
 data is spooled in memory until the file size exceeds <em>max_size</em>, or
 until the file’s <a href="#" class="broken-link"><code class="xref py function docutils literal">fileno()</code></a> method is called, at which point the
 contents are written to disk and operation proceeds as with
 <a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile()</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:tempfile.SpooledTemporaryFile.rollover"><code class="sig-name">SpooledTemporaryFile.rollover</code></dt>
+  <dt id="py:method:tempfile.SpooledTemporaryFile.rollover" data-pagefind-title="tempfile.SpooledTemporaryFile.rollover" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SpooledTemporaryFile.rollover</code></dt>
   <dd><p>The resulting file has one additional method, <code class="xref py method docutils literal">rollover()</code>, which
 causes the file to roll over to an on-disk file regardless of its size.</p>
 </dd>
@@ -557,14 +559,14 @@ or text <em>mode</em> was specified).</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:tempfile.TemporaryDirectory"><em class="property">class</em> <code class="sig-name">TemporaryDirectory(suffix=None, prefix=None, dir=None, ignore_cleanup_errors=False, *, delete=True)</code></dt>
+  <dt id="py:class:tempfile.TemporaryDirectory" data-pagefind-title="tempfile.TemporaryDirectory" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">TemporaryDirectory(suffix=None, prefix=None, dir=None, ignore_cleanup_errors=False, *, delete=True)</code></dt>
   <dd><p>This class securely creates a temporary directory using the same rules as <a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp()</code></a>.
 The resulting object can be used as a <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a> (see
 <a href="tempfile.html#tempfile-examples">Examples</a>).  On completion of the context or destruction
 of the temporary directory object, the newly created temporary directory
 and all its contents are removed from the filesystem.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:tempfile.TemporaryDirectory.name"><code class="sig-name">TemporaryDirectory.name</code></dt>
+  <dt id="py:attribute:tempfile.TemporaryDirectory.name" data-pagefind-title="tempfile.TemporaryDirectory.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">TemporaryDirectory.name</code></dt>
   <dd><p>The directory name can be retrieved from the <code class="xref py attribute docutils literal">name</code> attribute of the
 returned object.  When the returned object is used as a <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a>, the
 <code class="xref py attribute docutils literal">name</code> will be assigned to the target of the :keyword:`!as` clause in
@@ -572,7 +574,7 @@ the :keyword:`with` statement, if there is one.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tempfile.TemporaryDirectory.cleanup"><code class="sig-name">TemporaryDirectory.cleanup</code></dt>
+  <dt id="py:method:tempfile.TemporaryDirectory.cleanup" data-pagefind-title="tempfile.TemporaryDirectory.cleanup" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">TemporaryDirectory.cleanup</code></dt>
   <dd><p>The directory can be explicitly cleaned up by calling the
 <code class="xref py method docutils literal">cleanup()</code> method. If <em>ignore_cleanup_errors</em> is true, any unhandled
 exceptions during explicit or implicit cleanup (such as a
@@ -606,7 +608,7 @@ other logic.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tempfile.mkstemp"><code class="sig-name">mkstemp(suffix=None, prefix=None, dir=None, text=False)</code></dt>
+  <dt id="py:function:tempfile.mkstemp" data-pagefind-title="tempfile.mkstemp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mkstemp(suffix=None, prefix=None, dir=None, text=False)</code></dt>
   <dd><p>Creates a temporary file in the most secure manner possible.  There are
 no race conditions in the file’s creation, assuming that the platform
 properly implements the <a class="reference internal" href="os.html#py:data:os.O_EXCL"><code class="xref py data docutils literal">os.O_EXCL</code></a> flag for <a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open()</code></a>.  The
@@ -658,7 +660,7 @@ an appropriate default value to be used.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tempfile.mkdtemp"><code class="sig-name">mkdtemp(suffix=None, prefix=None, dir=None)</code></dt>
+  <dt id="py:function:tempfile.mkdtemp" data-pagefind-title="tempfile.mkdtemp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mkdtemp(suffix=None, prefix=None, dir=None)</code></dt>
   <dd><p>Creates a temporary directory in the most secure manner possible. There
 are no race conditions in the directory’s creation.  The directory is
 readable, writable, and searchable only by the creating user ID.</p>
@@ -689,7 +691,7 @@ an appropriate default value to be used.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tempfile.gettempdir"><code class="sig-name">gettempdir()</code></dt>
+  <dt id="py:function:tempfile.gettempdir" data-pagefind-title="tempfile.gettempdir" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gettempdir()</code></dt>
   <dd><p>Return the name of the directory used for temporary files. This
 defines the default value for the <em>dir</em> argument to all functions
 in this module.</p>
@@ -725,7 +727,7 @@ value regardless of type so long as it was not <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tempfile.gettempdirb"><code class="sig-name">gettempdirb()</code></dt>
+  <dt id="py:function:tempfile.gettempdirb" data-pagefind-title="tempfile.gettempdirb" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gettempdirb()</code></dt>
   <dd><p>Same as <a class="reference internal" href="tempfile.html#py:function:tempfile.gettempdir"><code class="xref py function docutils literal">gettempdir()</code></a> but the return value is in bytes.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -733,13 +735,13 @@ value regardless of type so long as it was not <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tempfile.gettempprefix"><code class="sig-name">gettempprefix()</code></dt>
+  <dt id="py:function:tempfile.gettempprefix" data-pagefind-title="tempfile.gettempprefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gettempprefix()</code></dt>
   <dd><p>Return the filename prefix used to create temporary files.  This does not
 contain the directory component.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tempfile.gettempprefixb"><code class="sig-name">gettempprefixb()</code></dt>
+  <dt id="py:function:tempfile.gettempprefixb" data-pagefind-title="tempfile.gettempprefixb" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gettempprefixb()</code></dt>
   <dd><p>Same as <a class="reference internal" href="tempfile.html#py:function:tempfile.gettempprefix"><code class="xref py function docutils literal">gettempprefix()</code></a> but the return value is in bytes.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -753,7 +755,7 @@ All functions in this module take a <em>dir</em> argument which can be used
 to specify the directory. This is the recommended approach that does
 not surprise other unsuspecting code by changing global API behavior.</p>
 <dl class="py data">
-  <dt id="py:data:tempfile.tempdir"><code class="sig-name">tempdir</code></dt>
+  <dt id="py:data:tempfile.tempdir" data-pagefind-title="tempfile.tempdir" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tempdir</code></dt>
   <dd><p>When set to a value other than <code>None</code>, this variable defines the
 default value for the <em>dir</em> argument to the functions defined in this
 module, including its type, bytes or str.  It cannot be a
@@ -827,7 +829,7 @@ first process. The solution is to combine the two steps and create the
 file immediately. This approach is used by <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp()</code></a> and the
 other functions described above.</p>
 <dl class="py function">
-  <dt id="py:function:tempfile.mktemp"><code class="sig-name">mktemp(suffix='', prefix='tmp', dir=None)</code></dt>
+  <dt id="py:function:tempfile.mktemp" data-pagefind-title="tempfile.mktemp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mktemp(suffix='', prefix='tmp', dir=None)</code></dt>
   <dd><div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 2.3:</span></p>
 <p>Use <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp()</code></a> instead.</p>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>copy — Shallow and deep copy operations — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -393,7 +395,7 @@
       
       <h1 id="copy-shallow-and-deep-copy-operations"><code class="xref py module docutils literal">copy</code> — Shallow and deep copy operations</h1>
 <dl class="py module">
-  <dt id="py:module:copy"><code class="sig-name">copy</code></dt>
+  <dt id="py:module:copy" data-pagefind-title="copy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/copy.py`</p>
@@ -405,17 +407,17 @@ changing the other. This module provides generic shallow and deep copy
 operations (explained below).</p>
 <p>Interface summary:</p>
 <dl class="py function">
-  <dt id="py:function:copy.copy"><code class="sig-name">copy(obj)</code></dt>
+  <dt id="py:function:copy.copy" data-pagefind-title="copy.copy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy(obj)</code></dt>
   <dd><p>Return a shallow copy of <em>obj</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:copy.deepcopy"><code class="sig-name">deepcopy(obj[, memo])</code></dt>
+  <dt id="py:function:copy.deepcopy" data-pagefind-title="copy.deepcopy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">deepcopy(obj[, memo])</code></dt>
   <dd><p>Return a deep copy of <em>obj</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:copy.replace"><code class="sig-name">replace(obj, /, **changes)</code></dt>
+  <dt id="py:function:copy.replace" data-pagefind-title="copy.replace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">replace(obj, /, **changes)</code></dt>
   <dd><p>Creates a new object of the same type as <em>obj</em>, replacing fields with values
 from <em>changes</em>.</p>
 <div class="versionadded">
@@ -424,7 +426,7 @@ from <em>changes</em>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:copy.Error"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
+  <dt id="py:exception:copy.Error" data-pagefind-title="copy.Error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
   <dd><p>Raised for module specific errors.</p>
 </dd>
 </dl>
@@ -474,13 +476,13 @@ pickle functions from the <a class="reference internal" href="copyreg.html#py:mo
 <p>In order for a class to define its own copy implementation, it can define
 special methods <a class="reference internal" href="copy.html#py:method:object.__copy__"><code class="xref py method docutils literal">__copy__()</code></a> and <a class="reference internal" href="copy.html#py:method:object.__deepcopy__"><code class="xref py method docutils literal">__deepcopy__()</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:object.__copy__"><code class="sig-name">object.__copy__(self)</code></dt>
+  <dt id="py:method:object.__copy__" data-pagefind-title="object.__copy__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">object.__copy__(self)</code></dt>
   <dd><p>Called to implement the shallow copy operation;
 no additional arguments are passed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:object.__deepcopy__"><code class="sig-name">object.__deepcopy__(self, memo)</code></dt>
+  <dt id="py:method:object.__deepcopy__" data-pagefind-title="object.__deepcopy__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">object.__deepcopy__(self, memo)</code></dt>
   <dd><p>Called to implement the deep copy operation; it is passed one
 argument, the <em>memo</em> dictionary.  If the <code>__deepcopy__</code> implementation needs
 to make a deep copy of a component, it should call the <a class="reference internal" href="copy.html#py:function:copy.deepcopy"><code class="xref py function docutils literal">deepcopy()</code></a> function
@@ -494,7 +496,7 @@ than <a class="reference internal" href="copy.html#py:function:copy.copy"><code 
 and only supports named tuples created by <a class="reference internal" href="collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple()</code></a>,
 <a class="reference internal" href="dataclasses.html#py:module:dataclasses" title="dataclasses: Generate special methods on user-defined classes."><code class="xref py module docutils literal">dataclasses</code></a>, and other classes which define method <a class="reference internal" href="copy.html#py:method:object.__replace__"><code class="xref py method docutils literal">__replace__()</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:object.__replace__"><code class="sig-name">object.__replace__(self, /, **changes)</code></dt>
+  <dt id="py:method:object.__replace__" data-pagefind-title="object.__replace__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">object.__replace__(self, /, **changes)</code></dt>
   <dd><p>This method should create a new object of the same type,
 replacing fields with values from <em>changes</em>.</p>
 <div class="versionadded">

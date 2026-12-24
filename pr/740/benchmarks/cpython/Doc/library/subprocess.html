@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>subprocess — Subprocess management — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -420,7 +422,7 @@
       
       <h1 id="subprocess-subprocess-management"><code class="xref py module docutils literal">subprocess</code> — Subprocess management</h1>
 <dl class="py module">
-  <dt id="py:module:subprocess"><code class="sig-name">subprocess</code></dt>
+  <dt id="py:module:subprocess" data-pagefind-title="subprocess" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">subprocess</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -457,7 +459,7 @@ modules and functions can be found in the following sections.</p>
 function for all use cases it can handle. For more advanced use cases, the
 underlying <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> interface can be used directly.</p>
 <dl class="py function">
-  <dt id="py:function:subprocess.run"><code class="sig-name">run(args, *, stdin=None, input=None, stdout=None, stderr=None, capture_output=False, shell=False, cwd=None, timeout=None, check=False, encoding=None, errors=None, text=None, env=None, universal_newlines=None, **other_popen_kwargs)</code></dt>
+  <dt id="py:function:subprocess.run" data-pagefind-title="subprocess.run" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">run(args, *, stdin=None, input=None, stdout=None, stderr=None, capture_output=False, shell=False, cwd=None, timeout=None, check=False, encoding=None, errors=None, text=None, env=None, universal_newlines=None, **other_popen_kwargs)</code></dt>
   <dd><p>Run the command described by <em>args</em>.  Wait for command to complete, then
 return a <a class="reference internal" href="subprocess.html#py:class:subprocess.CompletedProcess"><code class="xref py class docutils literal">CompletedProcess</code></a> instance.</p>
 <p>The arguments shown above are merely the most common ones, described below
@@ -538,15 +540,15 @@ longer works.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:subprocess.CompletedProcess"><em class="property">class</em> <code class="sig-name">CompletedProcess</code></dt>
+  <dt id="py:class:subprocess.CompletedProcess" data-pagefind-title="subprocess.CompletedProcess" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">CompletedProcess</code></dt>
   <dd><p>The return value from <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a>, representing a process that has finished.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.CompletedProcess.args"><code class="sig-name">args</code></dt>
+  <dt id="py:attribute:subprocess.CompletedProcess.args" data-pagefind-title="subprocess.CompletedProcess.args" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">args</code></dt>
   <dd><p>The arguments used to launch the process. This may be a list or a string.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.CompletedProcess.returncode"><code class="sig-name">returncode</code></dt>
+  <dt id="py:attribute:subprocess.CompletedProcess.returncode" data-pagefind-title="subprocess.CompletedProcess.returncode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">returncode</code></dt>
   <dd><p>Exit status of the child process. Typically, an exit status of 0 indicates
 that it ran successfully.</p>
 <p>A negative value <code>-N</code> indicates that the child was terminated by signal
@@ -554,7 +556,7 @@ that it ran successfully.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.CompletedProcess.stdout"><code class="sig-name">stdout</code></dt>
+  <dt id="py:attribute:subprocess.CompletedProcess.stdout" data-pagefind-title="subprocess.CompletedProcess.stdout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">stdout</code></dt>
   <dd><p>Captured stdout from the child process. A bytes sequence, or a string if
 <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> was called with an encoding, errors, or text=True.
 <code>None</code> if stdout was not captured.</p>
@@ -564,14 +566,14 @@ stderr will be combined in this attribute, and <a class="reference internal" hre
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.CompletedProcess.stderr"><code class="sig-name">stderr</code></dt>
+  <dt id="py:attribute:subprocess.CompletedProcess.stderr" data-pagefind-title="subprocess.CompletedProcess.stderr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">stderr</code></dt>
   <dd><p>Captured stderr from the child process. A bytes sequence, or a string if
 <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> was called with an encoding, errors, or text=True.
 <code>None</code> if stderr was not captured.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:subprocess.CompletedProcess.check_returncode"><code class="sig-name">check_returncode()</code></dt>
+  <dt id="py:method:subprocess.CompletedProcess.check_returncode" data-pagefind-title="subprocess.CompletedProcess.check_returncode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">check_returncode()</code></dt>
   <dd><p>If <a class="reference internal" href="subprocess.html#py:attribute:subprocess.CompletedProcess.returncode"><code class="xref py attribute docutils literal">returncode</code></a> is non-zero, raise a <a class="reference internal" href="subprocess.html#py:exception:subprocess.CalledProcessError"><code class="xref py exception docutils literal">CalledProcessError</code></a>.</p>
 </dd>
 </dl>
@@ -581,7 +583,7 @@ stderr will be combined in this attribute, and <a class="reference internal" hre
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.DEVNULL"><code class="sig-name">DEVNULL</code></dt>
+  <dt id="py:data:subprocess.DEVNULL" data-pagefind-title="subprocess.DEVNULL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DEVNULL</code></dt>
   <dd><p>Special value that can be used as the <em>stdin</em>, <em>stdout</em> or <em>stderr</em> argument
 to <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> and indicates that the special file <a class="reference internal" href="os.html#py:data:os.devnull"><code class="xref py data docutils literal">os.devnull</code></a>
 will be used.</p>
@@ -591,21 +593,21 @@ will be used.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.PIPE"><code class="sig-name">PIPE</code></dt>
+  <dt id="py:data:subprocess.PIPE" data-pagefind-title="subprocess.PIPE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PIPE</code></dt>
   <dd><p>Special value that can be used as the <em>stdin</em>, <em>stdout</em> or <em>stderr</em> argument
 to <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> and indicates that a pipe to the standard stream should be
 opened.  Most useful with <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">Popen.communicate()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.STDOUT"><code class="sig-name">STDOUT</code></dt>
+  <dt id="py:data:subprocess.STDOUT" data-pagefind-title="subprocess.STDOUT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">STDOUT</code></dt>
   <dd><p>Special value that can be used as the <em>stderr</em> argument to <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> and
 indicates that standard error should go into the same handle as standard
 output.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:subprocess.SubprocessError"><em class="property">exception</em> <code class="sig-name">SubprocessError</code></dt>
+  <dt id="py:exception:subprocess.SubprocessError" data-pagefind-title="subprocess.SubprocessError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SubprocessError</code></dt>
   <dd><p>Base class for all other exceptions from this module.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -613,21 +615,21 @@ output.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:subprocess.TimeoutExpired"><em class="property">exception</em> <code class="sig-name">TimeoutExpired</code></dt>
+  <dt id="py:exception:subprocess.TimeoutExpired" data-pagefind-title="subprocess.TimeoutExpired" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">TimeoutExpired</code></dt>
   <dd><p>Subclass of <a class="reference internal" href="subprocess.html#py:exception:subprocess.SubprocessError"><code class="xref py exception docutils literal">SubprocessError</code></a>, raised when a timeout expires
 while waiting for a child process.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.TimeoutExpired.cmd"><code class="sig-name">cmd</code></dt>
+  <dt id="py:attribute:subprocess.TimeoutExpired.cmd" data-pagefind-title="subprocess.TimeoutExpired.cmd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cmd</code></dt>
   <dd><p>Command that was used to spawn the child process.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.TimeoutExpired.timeout"><code class="sig-name">timeout</code></dt>
+  <dt id="py:attribute:subprocess.TimeoutExpired.timeout" data-pagefind-title="subprocess.TimeoutExpired.timeout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">timeout</code></dt>
   <dd><p>Timeout in seconds.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.TimeoutExpired.output"><code class="sig-name">output</code></dt>
+  <dt id="py:attribute:subprocess.TimeoutExpired.output" data-pagefind-title="subprocess.TimeoutExpired.output" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">output</code></dt>
   <dd><p>Output of the child process if it was captured by <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> or
 <a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output()</code></a>.  Otherwise, <code>None</code>.  This is always
 <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> when any output was captured regardless of the
@@ -636,12 +638,12 @@ when no output was observed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.TimeoutExpired.stdout"><code class="sig-name">stdout</code></dt>
+  <dt id="py:attribute:subprocess.TimeoutExpired.stdout" data-pagefind-title="subprocess.TimeoutExpired.stdout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">stdout</code></dt>
   <dd><p>Alias for output, for symmetry with <a class="reference internal" href="subprocess.html#py:attribute:subprocess.TimeoutExpired.stderr"><code class="xref py attribute docutils literal">stderr</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.TimeoutExpired.stderr"><code class="sig-name">stderr</code></dt>
+  <dt id="py:attribute:subprocess.TimeoutExpired.stderr" data-pagefind-title="subprocess.TimeoutExpired.stderr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">stderr</code></dt>
   <dd><p>Stderr output of the child process if it was captured by <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a>.
 Otherwise, <code>None</code>.  This is always <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> when stderr output
 was captured regardless of the <code>text=True</code> setting.  It may remain
@@ -658,34 +660,34 @@ was captured regardless of the <code>text=True</code> setting.  It may remain
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:subprocess.CalledProcessError"><em class="property">exception</em> <code class="sig-name">CalledProcessError</code></dt>
+  <dt id="py:exception:subprocess.CalledProcessError" data-pagefind-title="subprocess.CalledProcessError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">CalledProcessError</code></dt>
   <dd><p>Subclass of <a class="reference internal" href="subprocess.html#py:exception:subprocess.SubprocessError"><code class="xref py exception docutils literal">SubprocessError</code></a>, raised when a process run by
 <a class="reference internal" href="subprocess.html#py:function:subprocess.check_call"><code class="xref py function docutils literal">check_call()</code></a>, <a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output()</code></a>, or <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> (with <code>check=True</code>)
 returns a non-zero exit status.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.CalledProcessError.returncode"><code class="sig-name">returncode</code></dt>
+  <dt id="py:attribute:subprocess.CalledProcessError.returncode" data-pagefind-title="subprocess.CalledProcessError.returncode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">returncode</code></dt>
   <dd><p>Exit status of the child process.  If the process exited due to a
 signal, this will be the negative signal number.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.CalledProcessError.cmd"><code class="sig-name">cmd</code></dt>
+  <dt id="py:attribute:subprocess.CalledProcessError.cmd" data-pagefind-title="subprocess.CalledProcessError.cmd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cmd</code></dt>
   <dd><p>Command that was used to spawn the child process.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.CalledProcessError.output"><code class="sig-name">output</code></dt>
+  <dt id="py:attribute:subprocess.CalledProcessError.output" data-pagefind-title="subprocess.CalledProcessError.output" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">output</code></dt>
   <dd><p>Output of the child process if it was captured by <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> or
 <a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output()</code></a>.  Otherwise, <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.CalledProcessError.stdout"><code class="sig-name">stdout</code></dt>
+  <dt id="py:attribute:subprocess.CalledProcessError.stdout" data-pagefind-title="subprocess.CalledProcessError.stdout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">stdout</code></dt>
   <dd><p>Alias for output, for symmetry with <a class="reference internal" href="subprocess.html#py:attribute:subprocess.CalledProcessError.stderr"><code class="xref py attribute docutils literal">stderr</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.CalledProcessError.stderr"><code class="sig-name">stderr</code></dt>
+  <dt id="py:attribute:subprocess.CalledProcessError.stderr" data-pagefind-title="subprocess.CalledProcessError.stderr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">stderr</code></dt>
   <dd><p>Stderr output of the child process if it was captured by <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a>.
 Otherwise, <code>None</code>.</p>
 </dd>
@@ -775,7 +777,7 @@ the <a class="reference internal" href="subprocess.html#py:class:subprocess.Pope
 are able to handle the less common cases not covered by the convenience
 functions.</p>
 <dl class="py class">
-  <dt id="py:class:subprocess.Popen"><em class="property">class</em> <code class="sig-name">Popen(args, bufsize=-1, executable=None, stdin=None, stdout=None, stderr=None, preexec_fn=None, close_fds=True, shell=False, cwd=None, env=None, universal_newlines=None, startupinfo=None, creationflags=0, restore_signals=True, start_new_session=False, pass_fds=(), *, group=None, extra_groups=None, user=None, umask=-1, encoding=None, errors=None, text=None, pipesize=-1, process_group=None)</code></dt>
+  <dt id="py:class:subprocess.Popen" data-pagefind-title="subprocess.Popen" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Popen(args, bufsize=-1, executable=None, stdin=None, stdout=None, stderr=None, preexec_fn=None, close_fds=True, shell=False, cwd=None, env=None, universal_newlines=None, startupinfo=None, creationflags=0, restore_signals=True, start_new_session=False, pass_fds=(), *, group=None, extra_groups=None, user=None, umask=-1, encoding=None, errors=None, text=None, pipesize=-1, process_group=None)</code></dt>
   <dd><p>Execute a child program in a new process.  On POSIX, the class uses
 <a href="#" class="broken-link"><code class="xref py method docutils literal">os.execvpe()</code></a>-like behavior to execute the child program.  On Windows,
 the class uses the Windows <code>CreateProcess()</code> function.  The arguments to
@@ -1203,13 +1205,13 @@ for additional discussion.</p>
 <h2 id="popen-objects">Popen Objects</h2>
 <p>Instances of the <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> class have the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:subprocess.Popen.poll"><code class="sig-name">Popen.poll()</code></dt>
+  <dt id="py:method:subprocess.Popen.poll" data-pagefind-title="subprocess.Popen.poll" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Popen.poll()</code></dt>
   <dd><p>Check if child process has terminated.  Set and return
 <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.returncode"><code class="xref py attribute docutils literal">returncode</code></a> attribute. Otherwise, returns <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:subprocess.Popen.wait"><code class="sig-name">Popen.wait(timeout=None)</code></dt>
+  <dt id="py:method:subprocess.Popen.wait" data-pagefind-title="subprocess.Popen.wait" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Popen.wait(timeout=None)</code></dt>
   <dd><p>Wait for child process to terminate.  Set and return
 <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.returncode"><code class="xref py attribute docutils literal">returncode</code></a> attribute.</p>
 <p>If the process does not terminate after <em>timeout</em> seconds, raise a
@@ -1236,7 +1238,7 @@ sleeps). Use the <a class="reference internal" href="asyncio.html#py:module:asyn
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:subprocess.Popen.communicate"><code class="sig-name">Popen.communicate(input=None, timeout=None)</code></dt>
+  <dt id="py:method:subprocess.Popen.communicate" data-pagefind-title="subprocess.Popen.communicate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Popen.communicate(input=None, timeout=None)</code></dt>
   <dd><p>Interact with process: Send data to stdin.  Read data from stdout and stderr,
 until end-of-file is reached.  Wait for process to terminate and set the
 <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.returncode"><code class="xref py attribute docutils literal">returncode</code></a> attribute.  The optional <em>input</em> argument should be
@@ -1281,7 +1283,7 @@ size is large or unlimited.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:subprocess.Popen.send_signal"><code class="sig-name">Popen.send_signal(signal)</code></dt>
+  <dt id="py:method:subprocess.Popen.send_signal" data-pagefind-title="subprocess.Popen.send_signal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Popen.send_signal(signal)</code></dt>
   <dd><p>Sends the signal <em>signal</em> to the child.</p>
 <p>Do nothing if the process completed.</p>
 <div class="admonition note">
@@ -1293,14 +1295,14 @@ parameter which includes <code>CREATE_NEW_PROCESS_GROUP</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:subprocess.Popen.terminate"><code class="sig-name">Popen.terminate()</code></dt>
+  <dt id="py:method:subprocess.Popen.terminate" data-pagefind-title="subprocess.Popen.terminate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Popen.terminate()</code></dt>
   <dd><p>Stop the child. On POSIX OSs the method sends <a class="reference internal" href="signal.html#py:data:signal.SIGTERM"><code class="xref py data docutils literal">SIGTERM</code></a> to the
 child. On Windows the Win32 API function <code class="xref c function docutils literal">TerminateProcess()</code> is called
 to stop the child.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:subprocess.Popen.kill"><code class="sig-name">Popen.kill()</code></dt>
+  <dt id="py:method:subprocess.Popen.kill" data-pagefind-title="subprocess.Popen.kill" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Popen.kill()</code></dt>
   <dd><p>Kills the child. On POSIX OSs the function sends SIGKILL to the child.
 On Windows <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.kill"><code class="xref py method docutils literal">kill()</code></a> is an alias for <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.terminate"><code class="xref py method docutils literal">terminate()</code></a>.</p>
 </dd>
@@ -1308,7 +1310,7 @@ On Windows <a class="reference internal" href="subprocess.html#py:method:subproc
 <p>The following attributes are also set by the class for you to access.
 Reassigning them to new values is unsupported:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.Popen.args"><code class="sig-name">Popen.args</code></dt>
+  <dt id="py:attribute:subprocess.Popen.args" data-pagefind-title="subprocess.Popen.args" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Popen.args</code></dt>
   <dd><p>The <em>args</em> argument as it was passed to <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> – a
 sequence of program arguments or else a single string.</p>
 <div class="versionadded">
@@ -1317,7 +1319,7 @@ sequence of program arguments or else a single string.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.Popen.stdin"><code class="sig-name">Popen.stdin</code></dt>
+  <dt id="py:attribute:subprocess.Popen.stdin" data-pagefind-title="subprocess.Popen.stdin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Popen.stdin</code></dt>
   <dd><p>If the <em>stdin</em> argument was <a class="reference internal" href="subprocess.html#py:data:subprocess.PIPE"><code class="xref py data docutils literal">PIPE</code></a>, this attribute is a writeable
 stream object as returned by <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>. If the <em>encoding</em> or <em>errors</em>
 arguments were specified or the <em>text</em> or <em>universal_newlines</em> argument
@@ -1326,7 +1328,7 @@ If the <em>stdin</em> argument was not <a class="reference internal" href="subpr
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.Popen.stdout"><code class="sig-name">Popen.stdout</code></dt>
+  <dt id="py:attribute:subprocess.Popen.stdout" data-pagefind-title="subprocess.Popen.stdout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Popen.stdout</code></dt>
   <dd><p>If the <em>stdout</em> argument was <a class="reference internal" href="subprocess.html#py:data:subprocess.PIPE"><code class="xref py data docutils literal">PIPE</code></a>, this attribute is a readable
 stream object as returned by <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>. Reading from the stream provides
 output from the child process. If the <em>encoding</em> or <em>errors</em> arguments were
@@ -1336,7 +1338,7 @@ argument was not <a class="reference internal" href="subprocess.html#py:data:sub
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.Popen.stderr"><code class="sig-name">Popen.stderr</code></dt>
+  <dt id="py:attribute:subprocess.Popen.stderr" data-pagefind-title="subprocess.Popen.stderr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Popen.stderr</code></dt>
   <dd><p>If the <em>stderr</em> argument was <a class="reference internal" href="subprocess.html#py:data:subprocess.PIPE"><code class="xref py data docutils literal">PIPE</code></a>, this attribute is a readable
 stream object as returned by <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>. Reading from the stream provides
 error output from the child process. If the <em>encoding</em> or <em>errors</em> arguments
@@ -1353,14 +1355,14 @@ deadlocks due to any of the other OS pipe buffers filling up and blocking the
 child process.</p>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.Popen.pid"><code class="sig-name">Popen.pid</code></dt>
+  <dt id="py:attribute:subprocess.Popen.pid" data-pagefind-title="subprocess.Popen.pid" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Popen.pid</code></dt>
   <dd><p>The process ID of the child process.</p>
 <p>Note that if you set the <em>shell</em> argument to <code>True</code>, this is the process ID
 of the spawned shell.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.Popen.returncode"><code class="sig-name">Popen.returncode</code></dt>
+  <dt id="py:attribute:subprocess.Popen.returncode" data-pagefind-title="subprocess.Popen.returncode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Popen.returncode</code></dt>
   <dd><p>The child return code. Initially <code>None</code>, <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.returncode"><code class="xref py attribute docutils literal">returncode</code></a> is set by
 a call to the <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.poll"><code class="xref py method docutils literal">poll()</code></a>, <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.wait"><code class="xref py method docutils literal">wait()</code></a>, or <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">communicate()</code></a> methods
 if they detect that the process has terminated.</p>
@@ -1374,7 +1376,7 @@ time of the last method call.</p>
 <p>The <a class="reference internal" href="subprocess.html#py:class:subprocess.STARTUPINFO"><code class="xref py class docutils literal">STARTUPINFO</code></a> class and following constants are only available
 on Windows.</p>
 <dl class="py class">
-  <dt id="py:class:subprocess.STARTUPINFO"><em class="property">class</em> <code class="sig-name">STARTUPINFO(*, dwFlags=0, hStdInput=None, hStdOutput=None, hStdError=None, wShowWindow=0, lpAttributeList=None)</code></dt>
+  <dt id="py:class:subprocess.STARTUPINFO" data-pagefind-title="subprocess.STARTUPINFO" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">STARTUPINFO(*, dwFlags=0, hStdInput=None, hStdOutput=None, hStdError=None, wShowWindow=0, lpAttributeList=None)</code></dt>
   <dd><p>Partial support of the Windows
 <a href="https://msdn.microsoft.com/en-us/library/ms686331(v=vs.85).aspx">STARTUPINFO</a>
 structure is used for <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> creation.  The following attributes can
@@ -1384,7 +1386,7 @@ be set by passing them as keyword-only arguments.</p>
 <p>Keyword-only argument support was added.</p>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.STARTUPINFO.dwFlags"><code class="sig-name">dwFlags</code></dt>
+  <dt id="py:attribute:subprocess.STARTUPINFO.dwFlags" data-pagefind-title="subprocess.STARTUPINFO.dwFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dwFlags</code></dt>
   <dd><p>A bit field that determines whether certain <a class="reference internal" href="subprocess.html#py:class:subprocess.STARTUPINFO"><code class="xref py class docutils literal">STARTUPINFO</code></a>
 attributes are used when the process creates a window.</p>
 <div class="highlight hl-code"><pre>
@@ -1393,7 +1395,7 @@ attributes are used when the process creates a window.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.STARTUPINFO.hStdInput"><code class="sig-name">hStdInput</code></dt>
+  <dt id="py:attribute:subprocess.STARTUPINFO.hStdInput" data-pagefind-title="subprocess.STARTUPINFO.hStdInput" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hStdInput</code></dt>
   <dd><p>If <a class="reference internal" href="subprocess.html#py:attribute:subprocess.STARTUPINFO.dwFlags"><code class="xref py attribute docutils literal">dwFlags</code></a> specifies <a class="reference internal" href="subprocess.html#py:data:subprocess.STARTF_USESTDHANDLES"><code class="xref py data docutils literal">STARTF_USESTDHANDLES</code></a>, this attribute
 is the standard input handle for the process. If
 <a class="reference internal" href="subprocess.html#py:data:subprocess.STARTF_USESTDHANDLES"><code class="xref py data docutils literal">STARTF_USESTDHANDLES</code></a> is not specified, the default for standard
@@ -1401,7 +1403,7 @@ input is the keyboard buffer.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.STARTUPINFO.hStdOutput"><code class="sig-name">hStdOutput</code></dt>
+  <dt id="py:attribute:subprocess.STARTUPINFO.hStdOutput" data-pagefind-title="subprocess.STARTUPINFO.hStdOutput" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hStdOutput</code></dt>
   <dd><p>If <a class="reference internal" href="subprocess.html#py:attribute:subprocess.STARTUPINFO.dwFlags"><code class="xref py attribute docutils literal">dwFlags</code></a> specifies <a class="reference internal" href="subprocess.html#py:data:subprocess.STARTF_USESTDHANDLES"><code class="xref py data docutils literal">STARTF_USESTDHANDLES</code></a>, this attribute
 is the standard output handle for the process. Otherwise, this attribute
 is ignored and the default for standard output is the console window’s
@@ -1409,14 +1411,14 @@ buffer.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.STARTUPINFO.hStdError"><code class="sig-name">hStdError</code></dt>
+  <dt id="py:attribute:subprocess.STARTUPINFO.hStdError" data-pagefind-title="subprocess.STARTUPINFO.hStdError" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hStdError</code></dt>
   <dd><p>If <a class="reference internal" href="subprocess.html#py:attribute:subprocess.STARTUPINFO.dwFlags"><code class="xref py attribute docutils literal">dwFlags</code></a> specifies <a class="reference internal" href="subprocess.html#py:data:subprocess.STARTF_USESTDHANDLES"><code class="xref py data docutils literal">STARTF_USESTDHANDLES</code></a>, this attribute
 is the standard error handle for the process. Otherwise, this attribute is
 ignored and the default for standard error is the console window’s buffer.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.STARTUPINFO.wShowWindow"><code class="sig-name">wShowWindow</code></dt>
+  <dt id="py:attribute:subprocess.STARTUPINFO.wShowWindow" data-pagefind-title="subprocess.STARTUPINFO.wShowWindow" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wShowWindow</code></dt>
   <dd><p>If <a class="reference internal" href="subprocess.html#py:attribute:subprocess.STARTUPINFO.dwFlags"><code class="xref py attribute docutils literal">dwFlags</code></a> specifies <a class="reference internal" href="subprocess.html#py:data:subprocess.STARTF_USESHOWWINDOW"><code class="xref py data docutils literal">STARTF_USESHOWWINDOW</code></a>, this attribute
 can be any of the values that can be specified in the <code>nCmdShow</code>
 parameter for the
@@ -1428,7 +1430,7 @@ ignored.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:subprocess.STARTUPINFO.lpAttributeList"><code class="sig-name">lpAttributeList</code></dt>
+  <dt id="py:attribute:subprocess.STARTUPINFO.lpAttributeList" data-pagefind-title="subprocess.STARTUPINFO.lpAttributeList" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lpAttributeList</code></dt>
   <dd><p>A dictionary of additional attributes for process creation as given in
 <code>STARTUPINFOEX</code>, see
 <a href="https://msdn.microsoft.com/en-us/library/windows/desktop/ms686880(v=vs.85).aspx">UpdateProcThreadAttribute</a>.</p>
@@ -1462,43 +1464,43 @@ handles.</p>
 <h3 id="windows-constants">Windows Constants</h3>
 <p>The <a class="reference internal" href="subprocess.html#py:module:subprocess" title="subprocess: Subprocess management."><code class="xref py module docutils literal">subprocess</code></a> module exposes the following constants.</p>
 <dl class="py data">
-  <dt id="py:data:subprocess.STD_INPUT_HANDLE"><code class="sig-name">STD_INPUT_HANDLE</code></dt>
+  <dt id="py:data:subprocess.STD_INPUT_HANDLE" data-pagefind-title="subprocess.STD_INPUT_HANDLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">STD_INPUT_HANDLE</code></dt>
   <dd><p>The standard input device. Initially, this is the console input buffer,
 <code>CONIN$</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.STD_OUTPUT_HANDLE"><code class="sig-name">STD_OUTPUT_HANDLE</code></dt>
+  <dt id="py:data:subprocess.STD_OUTPUT_HANDLE" data-pagefind-title="subprocess.STD_OUTPUT_HANDLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">STD_OUTPUT_HANDLE</code></dt>
   <dd><p>The standard output device. Initially, this is the active console screen
 buffer, <code>CONOUT$</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.STD_ERROR_HANDLE"><code class="sig-name">STD_ERROR_HANDLE</code></dt>
+  <dt id="py:data:subprocess.STD_ERROR_HANDLE" data-pagefind-title="subprocess.STD_ERROR_HANDLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">STD_ERROR_HANDLE</code></dt>
   <dd><p>The standard error device. Initially, this is the active console screen
 buffer, <code>CONOUT$</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.SW_HIDE"><code class="sig-name">SW_HIDE</code></dt>
+  <dt id="py:data:subprocess.SW_HIDE" data-pagefind-title="subprocess.SW_HIDE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SW_HIDE</code></dt>
   <dd><p>Hides the window. Another window will be activated.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.STARTF_USESTDHANDLES"><code class="sig-name">STARTF_USESTDHANDLES</code></dt>
+  <dt id="py:data:subprocess.STARTF_USESTDHANDLES" data-pagefind-title="subprocess.STARTF_USESTDHANDLES" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">STARTF_USESTDHANDLES</code></dt>
   <dd><p>Specifies that the <a class="reference internal" href="subprocess.html#py:attribute:subprocess.STARTUPINFO.hStdInput"><code class="xref py attribute docutils literal">STARTUPINFO.hStdInput</code></a>,
 <a class="reference internal" href="subprocess.html#py:attribute:subprocess.STARTUPINFO.hStdOutput"><code class="xref py attribute docutils literal">STARTUPINFO.hStdOutput</code></a>, and <a class="reference internal" href="subprocess.html#py:attribute:subprocess.STARTUPINFO.hStdError"><code class="xref py attribute docutils literal">STARTUPINFO.hStdError</code></a> attributes
 contain additional information.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.STARTF_USESHOWWINDOW"><code class="sig-name">STARTF_USESHOWWINDOW</code></dt>
+  <dt id="py:data:subprocess.STARTF_USESHOWWINDOW" data-pagefind-title="subprocess.STARTF_USESHOWWINDOW" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">STARTF_USESHOWWINDOW</code></dt>
   <dd><p>Specifies that the <a class="reference internal" href="subprocess.html#py:attribute:subprocess.STARTUPINFO.wShowWindow"><code class="xref py attribute docutils literal">STARTUPINFO.wShowWindow</code></a> attribute contains
 additional information.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.STARTF_FORCEONFEEDBACK"><code class="sig-name">STARTF_FORCEONFEEDBACK</code></dt>
+  <dt id="py:data:subprocess.STARTF_FORCEONFEEDBACK" data-pagefind-title="subprocess.STARTF_FORCEONFEEDBACK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">STARTF_FORCEONFEEDBACK</code></dt>
   <dd><p>A <a class="reference internal" href="subprocess.html#py:attribute:subprocess.STARTUPINFO.dwFlags"><code class="xref py attribute docutils literal">STARTUPINFO.dwFlags</code></a> parameter to specify that the
 <em>Working in Background</em> mouse cursor will be displayed while a
 process is launching. This is the default behavior for GUI
@@ -1509,7 +1511,7 @@ processes.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.STARTF_FORCEOFFFEEDBACK"><code class="sig-name">STARTF_FORCEOFFFEEDBACK</code></dt>
+  <dt id="py:data:subprocess.STARTF_FORCEOFFFEEDBACK" data-pagefind-title="subprocess.STARTF_FORCEOFFFEEDBACK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">STARTF_FORCEOFFFEEDBACK</code></dt>
   <dd><p>A <a class="reference internal" href="subprocess.html#py:attribute:subprocess.STARTUPINFO.dwFlags"><code class="xref py attribute docutils literal">STARTUPINFO.dwFlags</code></a> parameter to specify that the mouse
 cursor will not be changed when launching a process.</p>
 <div class="versionadded">
@@ -1518,13 +1520,13 @@ cursor will not be changed when launching a process.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.CREATE_NEW_CONSOLE"><code class="sig-name">CREATE_NEW_CONSOLE</code></dt>
+  <dt id="py:data:subprocess.CREATE_NEW_CONSOLE" data-pagefind-title="subprocess.CREATE_NEW_CONSOLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CREATE_NEW_CONSOLE</code></dt>
   <dd><p>The new process has a new console, instead of inheriting its parent’s
 console (the default).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.CREATE_NEW_PROCESS_GROUP"><code class="sig-name">CREATE_NEW_PROCESS_GROUP</code></dt>
+  <dt id="py:data:subprocess.CREATE_NEW_PROCESS_GROUP" data-pagefind-title="subprocess.CREATE_NEW_PROCESS_GROUP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CREATE_NEW_PROCESS_GROUP</code></dt>
   <dd><p>A <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> <code>creationflags</code> parameter to specify that a new process
 group will be created. This flag is necessary for using <a class="reference internal" href="os.html#py:function:os.kill"><code class="xref py function docutils literal">os.kill()</code></a>
 on the subprocess.</p>
@@ -1532,7 +1534,7 @@ on the subprocess.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.ABOVE_NORMAL_PRIORITY_CLASS"><code class="sig-name">ABOVE_NORMAL_PRIORITY_CLASS</code></dt>
+  <dt id="py:data:subprocess.ABOVE_NORMAL_PRIORITY_CLASS" data-pagefind-title="subprocess.ABOVE_NORMAL_PRIORITY_CLASS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ABOVE_NORMAL_PRIORITY_CLASS</code></dt>
   <dd><p>A <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> <code>creationflags</code> parameter to specify that a new process
 will have an above average priority.</p>
 <div class="versionadded">
@@ -1541,7 +1543,7 @@ will have an above average priority.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.BELOW_NORMAL_PRIORITY_CLASS"><code class="sig-name">BELOW_NORMAL_PRIORITY_CLASS</code></dt>
+  <dt id="py:data:subprocess.BELOW_NORMAL_PRIORITY_CLASS" data-pagefind-title="subprocess.BELOW_NORMAL_PRIORITY_CLASS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BELOW_NORMAL_PRIORITY_CLASS</code></dt>
   <dd><p>A <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> <code>creationflags</code> parameter to specify that a new process
 will have a below average priority.</p>
 <div class="versionadded">
@@ -1550,7 +1552,7 @@ will have a below average priority.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.HIGH_PRIORITY_CLASS"><code class="sig-name">HIGH_PRIORITY_CLASS</code></dt>
+  <dt id="py:data:subprocess.HIGH_PRIORITY_CLASS" data-pagefind-title="subprocess.HIGH_PRIORITY_CLASS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HIGH_PRIORITY_CLASS</code></dt>
   <dd><p>A <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> <code>creationflags</code> parameter to specify that a new process
 will have a high priority.</p>
 <div class="versionadded">
@@ -1559,7 +1561,7 @@ will have a high priority.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.IDLE_PRIORITY_CLASS"><code class="sig-name">IDLE_PRIORITY_CLASS</code></dt>
+  <dt id="py:data:subprocess.IDLE_PRIORITY_CLASS" data-pagefind-title="subprocess.IDLE_PRIORITY_CLASS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">IDLE_PRIORITY_CLASS</code></dt>
   <dd><p>A <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> <code>creationflags</code> parameter to specify that a new process
 will have an idle (lowest) priority.</p>
 <div class="versionadded">
@@ -1568,7 +1570,7 @@ will have an idle (lowest) priority.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.NORMAL_PRIORITY_CLASS"><code class="sig-name">NORMAL_PRIORITY_CLASS</code></dt>
+  <dt id="py:data:subprocess.NORMAL_PRIORITY_CLASS" data-pagefind-title="subprocess.NORMAL_PRIORITY_CLASS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">NORMAL_PRIORITY_CLASS</code></dt>
   <dd><p>A <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> <code>creationflags</code> parameter to specify that a new process
 will have a normal priority. (default)</p>
 <div class="versionadded">
@@ -1577,7 +1579,7 @@ will have a normal priority. (default)</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.REALTIME_PRIORITY_CLASS"><code class="sig-name">REALTIME_PRIORITY_CLASS</code></dt>
+  <dt id="py:data:subprocess.REALTIME_PRIORITY_CLASS" data-pagefind-title="subprocess.REALTIME_PRIORITY_CLASS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">REALTIME_PRIORITY_CLASS</code></dt>
   <dd><p>A <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> <code>creationflags</code> parameter to specify that a new process
 will have realtime priority.
 You should almost never use REALTIME_PRIORITY_CLASS, because this interrupts
@@ -1590,7 +1592,7 @@ to hardware or that perform brief tasks that should have limited interruptions.<
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.CREATE_NO_WINDOW"><code class="sig-name">CREATE_NO_WINDOW</code></dt>
+  <dt id="py:data:subprocess.CREATE_NO_WINDOW" data-pagefind-title="subprocess.CREATE_NO_WINDOW" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CREATE_NO_WINDOW</code></dt>
   <dd><p>A <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> <code>creationflags</code> parameter to specify that a new process
 will not create a window.</p>
 <div class="versionadded">
@@ -1599,7 +1601,7 @@ will not create a window.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.DETACHED_PROCESS"><code class="sig-name">DETACHED_PROCESS</code></dt>
+  <dt id="py:data:subprocess.DETACHED_PROCESS" data-pagefind-title="subprocess.DETACHED_PROCESS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DETACHED_PROCESS</code></dt>
   <dd><p>A <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> <code>creationflags</code> parameter to specify that a new process
 will not inherit its parent’s console.
 This value cannot be used with CREATE_NEW_CONSOLE.</p>
@@ -1609,7 +1611,7 @@ This value cannot be used with CREATE_NEW_CONSOLE.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.CREATE_DEFAULT_ERROR_MODE"><code class="sig-name">CREATE_DEFAULT_ERROR_MODE</code></dt>
+  <dt id="py:data:subprocess.CREATE_DEFAULT_ERROR_MODE" data-pagefind-title="subprocess.CREATE_DEFAULT_ERROR_MODE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CREATE_DEFAULT_ERROR_MODE</code></dt>
   <dd><p>A <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> <code>creationflags</code> parameter to specify that a new process
 does not inherit the error mode of the calling process. Instead, the new
 process gets the default error mode.
@@ -1621,7 +1623,7 @@ that run with hard errors disabled.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:subprocess.CREATE_BREAKAWAY_FROM_JOB"><code class="sig-name">CREATE_BREAKAWAY_FROM_JOB</code></dt>
+  <dt id="py:data:subprocess.CREATE_BREAKAWAY_FROM_JOB" data-pagefind-title="subprocess.CREATE_BREAKAWAY_FROM_JOB" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CREATE_BREAKAWAY_FROM_JOB</code></dt>
   <dd><p>A <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> <code>creationflags</code> parameter to specify that a new process
 is not associated with the job.</p>
 <div class="versionadded">
@@ -1635,7 +1637,7 @@ is not associated with the job.</p>
 subprocess. You can now use <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> in many cases, but lots of existing code
 calls these functions.</p>
 <dl class="py function">
-  <dt id="py:function:subprocess.call"><code class="sig-name">call(args, *, stdin=None, stdout=None, stderr=None, shell=False, cwd=None, timeout=None, **other_popen_kwargs)</code></dt>
+  <dt id="py:function:subprocess.call" data-pagefind-title="subprocess.call" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">call(args, *, stdin=None, stdout=None, stderr=None, shell=False, cwd=None, timeout=None, **other_popen_kwargs)</code></dt>
   <dd><p>Run the command described by <em>args</em>.  Wait for command to complete, then
 return the <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.returncode"><code class="xref py attribute docutils literal">returncode</code></a> attribute.</p>
 <p>Code needing to capture stdout or stderr should use <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> instead:</p>
@@ -1668,7 +1670,7 @@ longer works.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:subprocess.check_call"><code class="sig-name">check_call(args, *, stdin=None, stdout=None, stderr=None, shell=False, cwd=None, timeout=None, **other_popen_kwargs)</code></dt>
+  <dt id="py:function:subprocess.check_call" data-pagefind-title="subprocess.check_call" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">check_call(args, *, stdin=None, stdout=None, stderr=None, shell=False, cwd=None, timeout=None, **other_popen_kwargs)</code></dt>
   <dd><p>Run command with arguments.  Wait for command to complete. If the return
 code was zero then return, otherwise raise <a class="reference internal" href="subprocess.html#py:exception:subprocess.CalledProcessError"><code class="xref py exception docutils literal">CalledProcessError</code></a>. The
 <a class="reference internal" href="subprocess.html#py:exception:subprocess.CalledProcessError"><code class="xref py exception docutils literal">CalledProcessError</code></a> object will have the return code in the
@@ -1705,7 +1707,7 @@ longer works.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:subprocess.check_output"><code class="sig-name">check_output(args, *, stdin=None, stderr=None, shell=False, cwd=None, encoding=None, errors=None, universal_newlines=None, timeout=None, text=None, **other_popen_kwargs)</code></dt>
+  <dt id="py:function:subprocess.check_output" data-pagefind-title="subprocess.check_output" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">check_output(args, *, stdin=None, stderr=None, shell=False, cwd=None, encoding=None, errors=None, universal_newlines=None, timeout=None, text=None, **other_popen_kwargs)</code></dt>
   <dd><p>Run command with arguments and return its output.</p>
 <p>If the return code was non-zero it raises a <a class="reference internal" href="subprocess.html#py:exception:subprocess.CalledProcessError"><code class="xref py exception docutils literal">CalledProcessError</code></a>. The
 <a class="reference internal" href="subprocess.html#py:exception:subprocess.CalledProcessError"><code class="xref py exception docutils literal">CalledProcessError</code></a> object will have the return code in the
@@ -1876,7 +1878,7 @@ using the <a class="reference internal" href="subprocess.html#py:module:subproce
 none of the guarantees described above regarding security and exception
 handling consistency are valid for these functions.</p>
 <dl class="py function">
-  <dt id="py:function:subprocess.getstatusoutput"><code class="sig-name">getstatusoutput(cmd, *, encoding=None, errors=None)</code></dt>
+  <dt id="py:function:subprocess.getstatusoutput" data-pagefind-title="subprocess.getstatusoutput" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getstatusoutput(cmd, *, encoding=None, errors=None)</code></dt>
   <dd><p>Return <code>(exitcode, output)</code> of executing <em>cmd</em> in a shell.</p>
 <p>Execute the string <em>cmd</em> in a shell with <a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output()</code></a> and
 return a 2-tuple <code>(exitcode, output)</code>.
@@ -1912,7 +1914,7 @@ as it did in Python 3.3.3 and earlier.  exitcode has the same value as
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:subprocess.getoutput"><code class="sig-name">getoutput(cmd, *, encoding=None, errors=None)</code></dt>
+  <dt id="py:function:subprocess.getoutput" data-pagefind-title="subprocess.getoutput" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getoutput(cmd, *, encoding=None, errors=None)</code></dt>
   <dd><p>Return output (stdout and stderr) of executing <em>cmd</em> in a shell.</p>
 <p>Like <a class="reference internal" href="subprocess.html#py:function:subprocess.getstatusoutput"><code class="xref py function docutils literal">getstatusoutput()</code></a>, except the exit code is ignored and the return
 value is a string containing the command’s output.  Example:</p>

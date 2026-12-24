@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>smtplib — SMTP protocol client — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -445,7 +447,7 @@
       
       <h1 id="smtplib-smtp-protocol-client"><code class="xref py module docutils literal">smtplib</code> — SMTP protocol client</h1>
 <dl class="py module">
-  <dt id="py:module:smtplib"><code class="sig-name">smtplib</code></dt>
+  <dt id="py:module:smtplib" data-pagefind-title="smtplib" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">smtplib</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -467,7 +469,7 @@ Protocol) and <span class="target" id="index-2"></span><a class="rfc reference e
    :ref:`wasm-availability` for more information.</pre>
 </div>
 <dl class="py class">
-  <dt id="py:class:smtplib.SMTP"><em class="property">class</em> <code class="sig-name">SMTP(host='', port=0, local_hostname=None[, timeout], source_address=None)</code></dt>
+  <dt id="py:class:smtplib.SMTP" data-pagefind-title="smtplib.SMTP" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SMTP(host='', port=0, local_hostname=None[, timeout], source_address=None)</code></dt>
   <dd><p>An <a class="reference internal" href="smtplib.html#py:class:smtplib.SMTP"><code class="xref py class docutils literal">SMTP</code></a> instance encapsulates an SMTP connection.  It has methods
 that support a full repertoire of SMTP and ESMTP operations. If the optional
 <em>host</em> and <em>port</em> parameters are given, the SMTP <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.connect"><code class="xref py method docutils literal">connect()</code></a> method is
@@ -526,7 +528,7 @@ like this, the SMTP <code>QUIT</code> command is issued automatically when the
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:smtplib.SMTP_SSL"><em class="property">class</em> <code class="sig-name">SMTP_SSL(host='', port=0, local_hostname=None, * [, timeout], context=None, source_address=None)</code></dt>
+  <dt id="py:class:smtplib.SMTP_SSL" data-pagefind-title="smtplib.SMTP_SSL" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SMTP_SSL(host='', port=0, local_hostname=None, * [, timeout], context=None, source_address=None)</code></dt>
   <dd><p>An <a class="reference internal" href="smtplib.html#py:class:smtplib.SMTP_SSL"><code class="xref py class docutils literal">SMTP_SSL</code></a> instance behaves exactly the same as instances of
 <a class="reference internal" href="smtplib.html#py:class:smtplib.SMTP"><code class="xref py class docutils literal">SMTP</code></a>. <a class="reference internal" href="smtplib.html#py:class:smtplib.SMTP_SSL"><code class="xref py class docutils literal">SMTP_SSL</code></a> should be used for situations where SSL is
 required from the beginning of the connection and using <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.starttls"><code class="xref py method docutils literal">starttls()</code></a>
@@ -563,7 +565,7 @@ best practices.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:smtplib.LMTP"><em class="property">class</em> <code class="sig-name">LMTP(host='', port=LMTP_PORT, local_hostname=None, source_address=None[, timeout])</code></dt>
+  <dt id="py:class:smtplib.LMTP" data-pagefind-title="smtplib.LMTP" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">LMTP(host='', port=LMTP_PORT, local_hostname=None, source_address=None[, timeout])</code></dt>
   <dd><p>The LMTP protocol, which is very similar to ESMTP, is heavily based on the
 standard SMTP client. It’s common to use Unix sockets for LMTP, so our
 <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.connect"><code class="xref py method docutils literal">connect()</code></a> method must support that as well as a regular host:port
@@ -581,7 +583,7 @@ your mileage might vary.</p>
 </dl>
 <p>A nice selection of exceptions is defined as well:</p>
 <dl class="py exception">
-  <dt id="py:exception:smtplib.SMTPException"><em class="property">exception</em> <code class="sig-name">SMTPException</code></dt>
+  <dt id="py:exception:smtplib.SMTPException" data-pagefind-title="smtplib.SMTPException" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SMTPException</code></dt>
   <dd><p>Subclass of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> that is the base exception class for all
 the other exceptions provided by this module.</p>
 <div class="versionchanged">
@@ -591,40 +593,40 @@ the other exceptions provided by this module.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:smtplib.SMTPServerDisconnected"><em class="property">exception</em> <code class="sig-name">SMTPServerDisconnected</code></dt>
+  <dt id="py:exception:smtplib.SMTPServerDisconnected" data-pagefind-title="smtplib.SMTPServerDisconnected" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SMTPServerDisconnected</code></dt>
   <dd><p>This exception is raised when the server unexpectedly disconnects, or when an
 attempt is made to use the <a class="reference internal" href="smtplib.html#py:class:smtplib.SMTP"><code class="xref py class docutils literal">SMTP</code></a> instance before connecting it to a
 server.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:smtplib.SMTPResponseException"><em class="property">exception</em> <code class="sig-name">SMTPResponseException</code></dt>
+  <dt id="py:exception:smtplib.SMTPResponseException" data-pagefind-title="smtplib.SMTPResponseException" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SMTPResponseException</code></dt>
   <dd><p>Base class for all exceptions that include an SMTP error code. These exceptions
 are generated in some instances when the SMTP server returns an error code.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:smtplib.SMTPResponseException.smtp_code"><code class="sig-name">smtp_code</code></dt>
+  <dt id="py:attribute:smtplib.SMTPResponseException.smtp_code" data-pagefind-title="smtplib.SMTPResponseException.smtp_code" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">smtp_code</code></dt>
   <dd><p>The error code.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:smtplib.SMTPResponseException.smtp_error"><code class="sig-name">smtp_error</code></dt>
+  <dt id="py:attribute:smtplib.SMTPResponseException.smtp_error" data-pagefind-title="smtplib.SMTPResponseException.smtp_error" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">smtp_error</code></dt>
   <dd><p>The error message.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:smtplib.SMTPSenderRefused"><em class="property">exception</em> <code class="sig-name">SMTPSenderRefused</code></dt>
+  <dt id="py:exception:smtplib.SMTPSenderRefused" data-pagefind-title="smtplib.SMTPSenderRefused" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SMTPSenderRefused</code></dt>
   <dd><p>Sender address refused.  In addition to the attributes set by on all
 <a class="reference internal" href="smtplib.html#py:exception:smtplib.SMTPResponseException"><code class="xref py exception docutils literal">SMTPResponseException</code></a> exceptions, this sets ‘sender’ to the string that
 the SMTP server refused.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:smtplib.SMTPRecipientsRefused"><em class="property">exception</em> <code class="sig-name">SMTPRecipientsRefused</code></dt>
+  <dt id="py:exception:smtplib.SMTPRecipientsRefused" data-pagefind-title="smtplib.SMTPRecipientsRefused" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SMTPRecipientsRefused</code></dt>
   <dd><p>All recipient addresses refused.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:smtplib.SMTPRecipientsRefused.recipients"><code class="sig-name">recipients</code></dt>
+  <dt id="py:attribute:smtplib.SMTPRecipientsRefused.recipients" data-pagefind-title="smtplib.SMTPRecipientsRefused.recipients" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">recipients</code></dt>
   <dd><p>A dictionary of exactly the same sort as returned
 by <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">SMTP.sendmail()</code></a> containing the errors for
 each recipient.</p>
@@ -633,22 +635,22 @@ each recipient.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:smtplib.SMTPDataError"><em class="property">exception</em> <code class="sig-name">SMTPDataError</code></dt>
+  <dt id="py:exception:smtplib.SMTPDataError" data-pagefind-title="smtplib.SMTPDataError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SMTPDataError</code></dt>
   <dd><p>The SMTP server refused to accept the message data.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:smtplib.SMTPConnectError"><em class="property">exception</em> <code class="sig-name">SMTPConnectError</code></dt>
+  <dt id="py:exception:smtplib.SMTPConnectError" data-pagefind-title="smtplib.SMTPConnectError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SMTPConnectError</code></dt>
   <dd><p>Error occurred during establishment of a connection  with the server.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:smtplib.SMTPHeloError"><em class="property">exception</em> <code class="sig-name">SMTPHeloError</code></dt>
+  <dt id="py:exception:smtplib.SMTPHeloError" data-pagefind-title="smtplib.SMTPHeloError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SMTPHeloError</code></dt>
   <dd><p>The server refused our <code>HELO</code> message.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:smtplib.SMTPNotSupportedError"><em class="property">exception</em> <code class="sig-name">SMTPNotSupportedError</code></dt>
+  <dt id="py:exception:smtplib.SMTPNotSupportedError" data-pagefind-title="smtplib.SMTPNotSupportedError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SMTPNotSupportedError</code></dt>
   <dd><p>The command or option attempted is not supported by the server.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -656,7 +658,7 @@ each recipient.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:smtplib.SMTPAuthenticationError"><em class="property">exception</em> <code class="sig-name">SMTPAuthenticationError</code></dt>
+  <dt id="py:exception:smtplib.SMTPAuthenticationError" data-pagefind-title="smtplib.SMTPAuthenticationError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SMTPAuthenticationError</code></dt>
   <dd><p>SMTP authentication went wrong.  Most probably the server didn’t accept the
 username/password combination provided.</p>
 </dd>
@@ -678,7 +680,7 @@ provided by the server, and defines a few additional commands.</p>
 <h2 id="smtp-objects">SMTP Objects</h2>
 <p>An <a class="reference internal" href="smtplib.html#py:class:smtplib.SMTP"><code class="xref py class docutils literal">SMTP</code></a> instance has the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:smtplib.SMTP.set_debuglevel"><code class="sig-name">SMTP.set_debuglevel(level)</code></dt>
+  <dt id="py:method:smtplib.SMTP.set_debuglevel" data-pagefind-title="smtplib.SMTP.set_debuglevel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.set_debuglevel(level)</code></dt>
   <dd><p>Set the debug output level.  A value of 1 or <code>True</code> for <em>level</em> results in
 debug messages for connection and for all messages sent to and received from
 the server.  A value of 2 for <em>level</em> results in these messages being
@@ -690,7 +692,7 @@ timestamped.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:smtplib.SMTP.docmd"><code class="sig-name">SMTP.docmd(cmd, args='')</code></dt>
+  <dt id="py:method:smtplib.SMTP.docmd" data-pagefind-title="smtplib.SMTP.docmd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.docmd(cmd, args='')</code></dt>
   <dd><p>Send a command <em>cmd</em> to the server.  The optional argument <em>args</em> is simply
 concatenated to the command, separated by a space.</p>
 <p>This returns a 2-tuple composed of a numeric response code and the actual
@@ -703,7 +705,7 @@ extensions.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:smtplib.SMTP.connect"><code class="sig-name">SMTP.connect(host='localhost', port=0)</code></dt>
+  <dt id="py:method:smtplib.SMTP.connect" data-pagefind-title="smtplib.SMTP.connect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.connect(host='localhost', port=0)</code></dt>
   <dd><p>Connect to a host on a given port.  The defaults are to connect to the local
 host at the standard SMTP port (25). If the hostname ends with a colon (<code>':'</code>)
 followed by a number, that suffix will be stripped off and the number
@@ -718,7 +720,7 @@ connection response.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:smtplib.SMTP.helo"><code class="sig-name">SMTP.helo(name='')</code></dt>
+  <dt id="py:method:smtplib.SMTP.helo" data-pagefind-title="smtplib.SMTP.helo" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.helo(name='')</code></dt>
   <dd><p>Identify yourself to the SMTP server using <code>HELO</code>.  The hostname argument
 defaults to the fully qualified domain name of the local host.
 The message returned by the server is stored as the <a class="reference internal" href="smtplib.html#py:attribute:smtplib.SMTP.helo_resp"><code class="xref py attribute docutils literal">helo_resp</code></a> attribute
@@ -728,7 +730,7 @@ It will be implicitly called by the <a class="reference internal" href="smtplib.
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:smtplib.SMTP.ehlo"><code class="sig-name">SMTP.ehlo(name='')</code></dt>
+  <dt id="py:method:smtplib.SMTP.ehlo" data-pagefind-title="smtplib.SMTP.ehlo" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.ehlo(name='')</code></dt>
   <dd><p>Identify yourself to an ESMTP server using <code>EHLO</code>.  The hostname argument
 defaults to the fully qualified domain name of the local host.  Examine the
 response for ESMTP option and store them for use by <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.has_extn"><code class="xref py method docutils literal">has_extn()</code></a>.
@@ -744,7 +746,7 @@ necessary to call this method explicitly.  It will be implicitly called by
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:smtplib.SMTP.ehlo_or_helo_if_needed"><code class="sig-name">SMTP.ehlo_or_helo_if_needed()</code></dt>
+  <dt id="py:method:smtplib.SMTP.ehlo_or_helo_if_needed" data-pagefind-title="smtplib.SMTP.ehlo_or_helo_if_needed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.ehlo_or_helo_if_needed()</code></dt>
   <dd><p>This method calls <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo"><code class="xref py method docutils literal">ehlo()</code></a> and/or <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.helo"><code class="xref py method docutils literal">helo()</code></a> if there has been no
 previous <code>EHLO</code> or <code>HELO</code> command this session.  It tries ESMTP <code>EHLO</code>
 first.</p>
@@ -756,13 +758,13 @@ first.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:smtplib.SMTP.has_extn"><code class="sig-name">SMTP.has_extn(name)</code></dt>
+  <dt id="py:method:smtplib.SMTP.has_extn" data-pagefind-title="smtplib.SMTP.has_extn" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.has_extn(name)</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if <em>name</em> is in the set of SMTP service extensions returned
 by the server, <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> otherwise. Case is ignored.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:smtplib.SMTP.verify"><code class="sig-name">SMTP.verify(address)</code></dt>
+  <dt id="py:method:smtplib.SMTP.verify" data-pagefind-title="smtplib.SMTP.verify" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.verify(address)</code></dt>
   <dd><p>Check the validity of an address on this server using SMTP <code>VRFY</code>. Returns a
 tuple consisting of code 250 and a full <span class="target" id="index-6"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc822.html"><strong>RFC 822</strong></a> address (including human
 name) if the user address is valid. Otherwise returns an SMTP error code of 400
@@ -774,7 +776,7 @@ or greater and an error string.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:smtplib.SMTP.login"><code class="sig-name">SMTP.login(user, password, *, initial_response_ok=True)</code></dt>
+  <dt id="py:method:smtplib.SMTP.login" data-pagefind-title="smtplib.SMTP.login" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.login(user, password, *, initial_response_ok=True)</code></dt>
   <dd><p>Log in on an SMTP server that requires authentication. The arguments are the
 username and the password to authenticate with. If there has been no previous
 <code>EHLO</code> or <code>HELO</code> command this session, this method tries ESMTP <code>EHLO</code>
@@ -810,7 +812,7 @@ requiring a challenge/response.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:smtplib.SMTP.auth"><code class="sig-name">SMTP.auth(mechanism, authobject, *, initial_response_ok=True)</code></dt>
+  <dt id="py:method:smtplib.SMTP.auth" data-pagefind-title="smtplib.SMTP.auth" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.auth(mechanism, authobject, *, initial_response_ok=True)</code></dt>
   <dd><p>Issue an <code>SMTP</code> <code>AUTH</code> command for the specified authentication
 <em>mechanism</em>, and handle the challenge response via <em>authobject</em>.</p>
 <p><em>mechanism</em> specifies which authentication mechanism is to
@@ -847,7 +849,7 @@ directly by <a class="reference internal" href="smtplib.html#py:module:smtplib" 
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:smtplib.SMTP.starttls"><code class="sig-name">SMTP.starttls(*, context=None)</code></dt>
+  <dt id="py:method:smtplib.SMTP.starttls" data-pagefind-title="smtplib.SMTP.starttls" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.starttls(*, context=None)</code></dt>
   <dd><p>Put the SMTP connection in TLS (Transport Layer Security) mode.  All SMTP
 commands that follow will be encrypted.  You should then call <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo"><code class="xref py method docutils literal">ehlo()</code></a>
 again.</p>
@@ -892,7 +894,7 @@ this method tries ESMTP <code>EHLO</code> first.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:smtplib.SMTP.sendmail"><code class="sig-name">SMTP.sendmail(from_addr, to_addrs, msg, mail_options=(), rcpt_options=())</code></dt>
+  <dt id="py:method:smtplib.SMTP.sendmail" data-pagefind-title="smtplib.SMTP.sendmail" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.sendmail(from_addr, to_addrs, msg, mail_options=(), rcpt_options=())</code></dt>
   <dd><p>Send mail.  The required arguments are an <span class="target" id="index-9"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc822.html"><strong>RFC 822</strong></a> from-address string, a list
 of <span class="target" id="index-10"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc822.html"><strong>RFC 822</strong></a> to-address strings (a bare string will be treated as a list with 1
 address), and a message string.  The caller may pass a list of ESMTP options
@@ -958,7 +960,7 @@ raised if <code>SMTPUTF8</code> is specified but the server does not support it.
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:smtplib.SMTP.send_message"><code class="sig-name">SMTP.send_message(msg, from_addr=None, to_addrs=None, mail_options=(), rcpt_options=())</code></dt>
+  <dt id="py:method:smtplib.SMTP.send_message" data-pagefind-title="smtplib.SMTP.send_message" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.send_message(msg, from_addr=None, to_addrs=None, mail_options=(), rcpt_options=())</code></dt>
   <dd><p>This is a convenience method for calling <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">sendmail()</code></a> with the message
 represented by an <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">email.message.Message</code></a> object.  The arguments have
 the same meaning as for <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">sendmail()</code></a>, except that <em>msg</em> is a <code>Message</code>
@@ -995,7 +997,7 @@ serialized with a clone of its <a class="reference internal" href="email.policy.
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:smtplib.SMTP.quit"><code class="sig-name">SMTP.quit()</code></dt>
+  <dt id="py:method:smtplib.SMTP.quit" data-pagefind-title="smtplib.SMTP.quit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.quit()</code></dt>
   <dd><p>Terminate the SMTP session and close the connection.  Return the result of
 the SMTP <code>QUIT</code> command.</p>
 </dd>
@@ -1006,23 +1008,23 @@ Normally these do not need to be called directly, so they are not documented
 here.  For details, consult the module code.</p>
 <p>Additionally, an SMTP instance has the following attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:smtplib.SMTP.helo_resp"><code class="sig-name">SMTP.helo_resp</code></dt>
+  <dt id="py:attribute:smtplib.SMTP.helo_resp" data-pagefind-title="smtplib.SMTP.helo_resp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.helo_resp</code></dt>
   <dd><p>The response to the <code>HELO</code> command, see <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.helo"><code class="xref py method docutils literal">helo()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:smtplib.SMTP.ehlo_resp"><code class="sig-name">SMTP.ehlo_resp</code></dt>
+  <dt id="py:attribute:smtplib.SMTP.ehlo_resp" data-pagefind-title="smtplib.SMTP.ehlo_resp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.ehlo_resp</code></dt>
   <dd><p>The response to the <code>EHLO</code> command, see <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo"><code class="xref py method docutils literal">ehlo()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:smtplib.SMTP.does_esmtp"><code class="sig-name">SMTP.does_esmtp</code></dt>
+  <dt id="py:attribute:smtplib.SMTP.does_esmtp" data-pagefind-title="smtplib.SMTP.does_esmtp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.does_esmtp</code></dt>
   <dd><p>A boolean value indicating whether the server supports ESMTP, see
 <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo"><code class="xref py method docutils literal">ehlo()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:smtplib.SMTP.esmtp_features"><code class="sig-name">SMTP.esmtp_features</code></dt>
+  <dt id="py:attribute:smtplib.SMTP.esmtp_features" data-pagefind-title="smtplib.SMTP.esmtp_features" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SMTP.esmtp_features</code></dt>
   <dd><p>A dictionary of the names of SMTP service extensions supported by the server,
 see <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo"><code class="xref py method docutils literal">ehlo()</code></a>.</p>
 </dd>

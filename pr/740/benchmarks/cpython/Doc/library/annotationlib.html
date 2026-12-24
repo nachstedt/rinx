@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>annotationlib — Functionality for introspecting annotations — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -440,7 +442,7 @@
       
       <h1 id="annotationlib-functionality-for-introspecting-annotations"><code class="xref py module docutils literal">annotationlib</code> — Functionality for introspecting annotations</h1>
 <dl class="py module">
-  <dt id="py:module:annotationlib"><code class="sig-name">annotationlib</code></dt>
+  <dt id="py:module:annotationlib" data-pagefind-title="annotationlib" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">annotationlib</code></dt>
   <dd></dd>
 </dl>
 <div class="versionadded">
@@ -551,18 +553,18 @@ in Python 3.14. Stringified annotations are still used if
 eventually be removed.</p>
 <h2 id="classes">Classes</h2>
 <dl class="py class">
-  <dt id="py:class:annotationlib.Format"><em class="property">class</em> <code class="sig-name">Format</code></dt>
+  <dt id="py:class:annotationlib.Format" data-pagefind-title="annotationlib.Format" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Format</code></dt>
   <dd><p>An <a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">IntEnum</code></a> describing the formats in which annotations
 can be returned. Members of the enum, or their equivalent integer values,
 can be passed to <a class="reference internal" href="annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">get_annotations()</code></a> and other functions in this
 module, as well as to <a href="#" class="broken-link"><code class="xref py attribute docutils literal">__annotate__</code></a> functions.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:annotationlib.Format.VALUE"><code class="sig-name">VALUE</code></dt>
+  <dt id="py:attribute:annotationlib.Format.VALUE" data-pagefind-title="annotationlib.Format.VALUE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">VALUE</code></dt>
   <dd><p class="value">Value: 1</p><p>Values are the result of evaluating the annotation expressions.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:annotationlib.Format.VALUE_WITH_FAKE_GLOBALS"><code class="sig-name">VALUE_WITH_FAKE_GLOBALS</code></dt>
+  <dt id="py:attribute:annotationlib.Format.VALUE_WITH_FAKE_GLOBALS" data-pagefind-title="annotationlib.Format.VALUE_WITH_FAKE_GLOBALS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">VALUE_WITH_FAKE_GLOBALS</code></dt>
   <dd><p class="value">Value: 2</p><p>Special value used to signal that an annotate function is being
 evaluated in a special environment with fake globals. When passed this
 value, annotate functions should either return the same value as for
@@ -573,7 +575,7 @@ the functions in this module.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:annotationlib.Format.FORWARDREF"><code class="sig-name">FORWARDREF</code></dt>
+  <dt id="py:attribute:annotationlib.Format.FORWARDREF" data-pagefind-title="annotationlib.Format.FORWARDREF" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FORWARDREF</code></dt>
   <dd><p class="value">Value: 3</p><p>Values are real annotation values (as per <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.VALUE"><code class="xref py attribute docutils literal">Format.VALUE</code></a> format)
 for defined values, and <a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a> proxies for undefined
 values. Real objects may contain references to <a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a>
@@ -581,7 +583,7 @@ proxy objects.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:annotationlib.Format.STRING"><code class="sig-name">STRING</code></dt>
+  <dt id="py:attribute:annotationlib.Format.STRING" data-pagefind-title="annotationlib.Format.STRING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">STRING</code></dt>
   <dd><p class="value">Value: 4</p><p>Values are the text string of the annotation as it appears in the
 source code, up to modifications including, but not restricted to,
 whitespace normalizations and constant values optimizations.</p>
@@ -594,21 +596,21 @@ whitespace normalizations and constant values optimizations.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:annotationlib.ForwardRef"><em class="property">class</em> <code class="sig-name">ForwardRef</code></dt>
+  <dt id="py:class:annotationlib.ForwardRef" data-pagefind-title="annotationlib.ForwardRef" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ForwardRef</code></dt>
   <dd><p>A proxy object for forward references in annotations.</p>
 <p>Instances of this class are returned when the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.FORWARDREF"><code class="xref py attribute docutils literal">FORWARDREF</code></a>
 format is used and annotations contain a name that cannot be resolved.
 This can happen when a forward reference is used in an annotation, such as
 when a class is referenced before it is defined.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:annotationlib.ForwardRef.__forward_arg__"><code class="sig-name">__forward_arg__</code></dt>
+  <dt id="py:attribute:annotationlib.ForwardRef.__forward_arg__" data-pagefind-title="annotationlib.ForwardRef.__forward_arg__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__forward_arg__</code></dt>
   <dd><p>A string containing the code that was evaluated to produce the
 <a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a>. The string may not be exactly equivalent
 to the original source.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:annotationlib.ForwardRef.evaluate"><code class="sig-name">evaluate(*, owner=None, globals=None, locals=None, type_params=None, format=Format.VALUE)</code></dt>
+  <dt id="py:method:annotationlib.ForwardRef.evaluate" data-pagefind-title="annotationlib.ForwardRef.evaluate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">evaluate(*, owner=None, globals=None, locals=None, type_params=None, format=Format.VALUE)</code></dt>
   <dd><p>Evaluate the forward reference, returning its value.</p>
 <p>If the <em>format</em> argument is <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.VALUE"><code class="xref py attribute docutils literal">VALUE</code></a> (the default),
 this method may throw an exception, such as <a class="reference internal" href="exceptions.html#py:exception:NameError"><code class="xref py exception docutils literal">NameError</code></a>, if the forward
@@ -653,7 +655,7 @@ empty globals and locals dictionaries are used.</p>
 </dl>
 <h2 id="functions">Functions</h2>
 <dl class="py function">
-  <dt id="py:function:annotationlib.annotations_to_string"><code class="sig-name">annotations_to_string(annotations)</code></dt>
+  <dt id="py:function:annotationlib.annotations_to_string" data-pagefind-title="annotationlib.annotations_to_string" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">annotations_to_string(annotations)</code></dt>
   <dd><p>Convert an annotations dict containing runtime values to a
 dict containing only strings. If the values are not already strings,
 they are converted using <a class="reference internal" href="annotationlib.html#py:function:annotationlib.type_repr"><code class="xref py function docutils literal">type_repr()</code></a>.
@@ -673,7 +675,7 @@ do not have access to the code creating the annotations.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:annotationlib.call_annotate_function"><code class="sig-name">call_annotate_function(annotate, format, *, owner=None)</code></dt>
+  <dt id="py:function:annotationlib.call_annotate_function" data-pagefind-title="annotationlib.call_annotate_function" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">call_annotate_function(annotate, format, *, owner=None)</code></dt>
   <dd><p>Call the <a class="reference internal" href="../glossary.html#term-annotate-function"><span class="xref std std-term">annotate function</span></a> <em>annotate</em> with the given <em>format</em>,
 a member of the <a class="reference internal" href="annotationlib.html#py:class:annotationlib.Format"><code class="xref py class docutils literal">Format</code></a> enum, and return the annotations
 dictionary produced by the function.</p>
@@ -701,7 +703,7 @@ function.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:annotationlib.call_evaluate_function"><code class="sig-name">call_evaluate_function(evaluate, format, *, owner=None)</code></dt>
+  <dt id="py:function:annotationlib.call_evaluate_function" data-pagefind-title="annotationlib.call_evaluate_function" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">call_evaluate_function(evaluate, format, *, owner=None)</code></dt>
   <dd><p>Call the <a class="reference internal" href="../glossary.html#term-evaluate-function"><span class="xref std std-term">evaluate function</span></a> <em>evaluate</em> with the given <em>format</em>,
 a member of the <a class="reference internal" href="annotationlib.html#py:class:annotationlib.Format"><code class="xref py class docutils literal">Format</code></a> enum, and return the value produced by
 the function. This is similar to <a class="reference internal" href="annotationlib.html#py:function:annotationlib.call_annotate_function"><code class="xref py function docutils literal">call_annotate_function()</code></a>,
@@ -746,7 +748,7 @@ ForwardRef('undefined')
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:annotationlib.get_annotate_from_class_namespace"><code class="sig-name">get_annotate_from_class_namespace(namespace)</code></dt>
+  <dt id="py:function:annotationlib.get_annotate_from_class_namespace" data-pagefind-title="annotationlib.get_annotate_from_class_namespace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_annotate_from_class_namespace(namespace)</code></dt>
   <dd><p>Retrieve the <a class="reference internal" href="../glossary.html#term-annotate-function"><span class="xref std std-term">annotate function</span></a> from a class namespace dictionary <em>namespace</em>.
 Return <code class="xref py data docutils literal">None</code> if the namespace does not contain an annotate function.
 This is primarily useful before the class has been fully created (e.g., in a metaclass);
@@ -758,7 +760,7 @@ See <a href="annotationlib.html#annotationlib-metaclass">below</a> for an exampl
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:annotationlib.get_annotations"><code class="sig-name">get_annotations(obj, *, globals=None, locals=None, eval_str=False, format=Format.VALUE)</code></dt>
+  <dt id="py:function:annotationlib.get_annotations" data-pagefind-title="annotationlib.get_annotations" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_annotations(obj, *, globals=None, locals=None, eval_str=False, format=Format.VALUE)</code></dt>
   <dd><p>Compute the annotations dict for an object.</p>
 <p><em>obj</em> may be a callable, class, module, or other object with
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">__annotate__</code></a> or <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__annotations__"><code class="xref py attribute docutils literal">__annotations__</code></a> attributes.
@@ -865,7 +867,7 @@ more information on annotations best practices.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:annotationlib.type_repr"><code class="sig-name">type_repr(value)</code></dt>
+  <dt id="py:function:annotationlib.type_repr" data-pagefind-title="annotationlib.type_repr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">type_repr(value)</code></dt>
   <dd><p>Convert an arbitrary Python value to a format suitable for use by the
 <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.STRING"><code class="xref py attribute docutils literal">STRING</code></a> format. This calls <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> for most
 objects, but has special handling for some objects, such as type objects.</p>

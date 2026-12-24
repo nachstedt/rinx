@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>msvcrt — Useful routines from the MS VC++ runtime — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -355,7 +357,7 @@
       
       <h1 id="msvcrt-useful-routines-from-the-ms-vc-runtime"><code class="xref py module docutils literal">msvcrt</code> — Useful routines from the MS VC++ runtime</h1>
 <dl class="py module">
-  <dt id="py:module:msvcrt"><code class="sig-name">msvcrt</code></dt>
+  <dt id="py:module:msvcrt" data-pagefind-title="msvcrt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">msvcrt</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -385,7 +387,7 @@ was raised.</p>
 <a id="msvcrt-files"></a>
 <h2 id="file-operations">File Operations</h2>
 <dl class="py function">
-  <dt id="py:function:msvcrt.locking"><code class="sig-name">locking(fd, mode, nbytes)</code></dt>
+  <dt id="py:function:msvcrt.locking" data-pagefind-title="msvcrt.locking" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">locking(fd, mode, nbytes)</code></dt>
   <dd><p>Lock part of a file based on file descriptor <em>fd</em> from the C runtime. Raises
 <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> on failure. The locked region of the file extends from the
 current file position for <em>nbytes</em> bytes, and may continue beyond the end of the
@@ -399,34 +401,34 @@ regions are not merged; they must be unlocked individually.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.LK_LOCK"><code class="sig-name">LK_LOCK</code></dt>
-  <dt id="py:data:msvcrt.LK_RLCK"><code class="sig-name">LK_RLCK</code></dt>
+  <dt id="py:data:msvcrt.LK_LOCK" data-pagefind-title="msvcrt.LK_LOCK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LK_LOCK</code></dt>
+  <dt id="py:data:msvcrt.LK_RLCK" data-pagefind-title="msvcrt.LK_RLCK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LK_RLCK</code></dt>
   <dd><p>Locks the specified bytes. If the bytes cannot be locked, the program
 immediately tries again after 1 second. If, after 10 attempts, the bytes cannot
 be locked, <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> is raised.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.LK_NBLCK"><code class="sig-name">LK_NBLCK</code></dt>
-  <dt id="py:data:msvcrt.LK_NBRLCK"><code class="sig-name">LK_NBRLCK</code></dt>
+  <dt id="py:data:msvcrt.LK_NBLCK" data-pagefind-title="msvcrt.LK_NBLCK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LK_NBLCK</code></dt>
+  <dt id="py:data:msvcrt.LK_NBRLCK" data-pagefind-title="msvcrt.LK_NBRLCK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LK_NBRLCK</code></dt>
   <dd><p>Locks the specified bytes. If the bytes cannot be locked, <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> is
 raised.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.LK_UNLCK"><code class="sig-name">LK_UNLCK</code></dt>
+  <dt id="py:data:msvcrt.LK_UNLCK" data-pagefind-title="msvcrt.LK_UNLCK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LK_UNLCK</code></dt>
   <dd><p>Unlocks the specified bytes, which must have been previously locked.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.setmode"><code class="sig-name">setmode(fd, flags)</code></dt>
+  <dt id="py:function:msvcrt.setmode" data-pagefind-title="msvcrt.setmode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setmode(fd, flags)</code></dt>
   <dd><p>Set the line-end translation mode for the file descriptor <em>fd</em>. To set it to
 text mode, <em>flags</em> should be <a class="reference internal" href="os.html#py:data:os.O_TEXT"><code class="xref py data docutils literal">os.O_TEXT</code></a>; for binary, it should be
 <a class="reference internal" href="os.html#py:data:os.O_BINARY"><code class="xref py data docutils literal">os.O_BINARY</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.open_osfhandle"><code class="sig-name">open_osfhandle(handle, flags)</code></dt>
+  <dt id="py:function:msvcrt.open_osfhandle" data-pagefind-title="msvcrt.open_osfhandle" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open_osfhandle(handle, flags)</code></dt>
   <dd><p>Create a C runtime file descriptor from the file handle <em>handle</em>. The <em>flags</em>
 parameter should be a bitwise OR of <a class="reference internal" href="os.html#py:data:os.O_APPEND"><code class="xref py data docutils literal">os.O_APPEND</code></a>,
 <a class="reference internal" href="os.html#py:data:os.O_RDONLY"><code class="xref py data docutils literal">os.O_RDONLY</code></a>, <a class="reference internal" href="os.html#py:data:os.O_TEXT"><code class="xref py data docutils literal">os.O_TEXT</code></a> and <a class="reference internal" href="os.html#py:data:os.O_NOINHERIT"><code class="xref py data docutils literal">os.O_NOINHERIT</code></a>.
@@ -441,7 +443,7 @@ flag to make it non inheritable.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.get_osfhandle"><code class="sig-name">get_osfhandle(fd)</code></dt>
+  <dt id="py:function:msvcrt.get_osfhandle" data-pagefind-title="msvcrt.get_osfhandle" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_osfhandle(fd)</code></dt>
   <dd><p>Return the file handle for the file descriptor <em>fd</em>. Raises <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if
 <em>fd</em> is not recognized.</p>
 <div class="directive-error">
@@ -453,13 +455,13 @@ flag to make it non inheritable.</p>
 <a id="msvcrt-console"></a>
 <h2 id="console-i-o">Console I/O</h2>
 <dl class="py function">
-  <dt id="py:function:msvcrt.kbhit"><code class="sig-name">kbhit()</code></dt>
+  <dt id="py:function:msvcrt.kbhit" data-pagefind-title="msvcrt.kbhit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">kbhit()</code></dt>
   <dd><p>Returns a nonzero value if a keypress is waiting to be read. Otherwise,
 return 0.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.getch"><code class="sig-name">getch()</code></dt>
+  <dt id="py:function:msvcrt.getch" data-pagefind-title="msvcrt.getch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getch()</code></dt>
   <dd><p>Read a keypress and return the resulting character as a byte string.
 Nothing is echoed to the console. This call will block if a keypress
 is not already available, but will not wait for :kbd:`Enter` to be
@@ -469,52 +471,52 @@ The :kbd:`Control-C` keypress cannot be read with this function.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.getwch"><code class="sig-name">getwch()</code></dt>
+  <dt id="py:function:msvcrt.getwch" data-pagefind-title="msvcrt.getwch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getwch()</code></dt>
   <dd><p>Wide char variant of <a class="reference internal" href="msvcrt.html#py:function:msvcrt.getch"><code class="xref py function docutils literal">getch()</code></a>, returning a Unicode value.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.getche"><code class="sig-name">getche()</code></dt>
+  <dt id="py:function:msvcrt.getche" data-pagefind-title="msvcrt.getche" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getche()</code></dt>
   <dd><p>Similar to <a class="reference internal" href="msvcrt.html#py:function:msvcrt.getch"><code class="xref py function docutils literal">getch()</code></a>, but the keypress will be echoed if it represents a
 printable character.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.getwche"><code class="sig-name">getwche()</code></dt>
+  <dt id="py:function:msvcrt.getwche" data-pagefind-title="msvcrt.getwche" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getwche()</code></dt>
   <dd><p>Wide char variant of <a class="reference internal" href="msvcrt.html#py:function:msvcrt.getche"><code class="xref py function docutils literal">getche()</code></a>, returning a Unicode value.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.putch"><code class="sig-name">putch(char)</code></dt>
+  <dt id="py:function:msvcrt.putch" data-pagefind-title="msvcrt.putch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">putch(char)</code></dt>
   <dd><p>Print the byte string <em>char</em> to the console without buffering.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.putwch"><code class="sig-name">putwch(unicode_char)</code></dt>
+  <dt id="py:function:msvcrt.putwch" data-pagefind-title="msvcrt.putwch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">putwch(unicode_char)</code></dt>
   <dd><p>Wide char variant of <a class="reference internal" href="msvcrt.html#py:function:msvcrt.putch"><code class="xref py function docutils literal">putch()</code></a>, accepting a Unicode value.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.ungetch"><code class="sig-name">ungetch(char)</code></dt>
+  <dt id="py:function:msvcrt.ungetch" data-pagefind-title="msvcrt.ungetch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ungetch(char)</code></dt>
   <dd><p>Cause the byte string <em>char</em> to be “pushed back” into the console buffer;
 it will be the next character read by <a class="reference internal" href="msvcrt.html#py:function:msvcrt.getch"><code class="xref py function docutils literal">getch()</code></a> or <a class="reference internal" href="msvcrt.html#py:function:msvcrt.getche"><code class="xref py function docutils literal">getche()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.ungetwch"><code class="sig-name">ungetwch(unicode_char)</code></dt>
+  <dt id="py:function:msvcrt.ungetwch" data-pagefind-title="msvcrt.ungetwch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ungetwch(unicode_char)</code></dt>
   <dd><p>Wide char variant of <a class="reference internal" href="msvcrt.html#py:function:msvcrt.ungetch"><code class="xref py function docutils literal">ungetch()</code></a>, accepting a Unicode value.</p>
 </dd>
 </dl>
 <a id="msvcrt-other"></a>
 <h2 id="other-functions">Other Functions</h2>
 <dl class="py function">
-  <dt id="py:function:msvcrt.heapmin"><code class="sig-name">heapmin()</code></dt>
+  <dt id="py:function:msvcrt.heapmin" data-pagefind-title="msvcrt.heapmin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">heapmin()</code></dt>
   <dd><p>Force the <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a> heap to clean itself up and return unused blocks to
 the operating system. On failure, this raises <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.set_error_mode"><code class="sig-name">set_error_mode(mode)</code></dt>
+  <dt id="py:function:msvcrt.set_error_mode" data-pagefind-title="msvcrt.set_error_mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_error_mode(mode)</code></dt>
   <dd><p>Changes the location where the C runtime writes an error message for an error
 that might end the program. <em>mode</em> must be one of the <code class="xref py data docutils literal">OUT_*</code>
 constants listed below  or <a class="reference internal" href="msvcrt.html#py:data:msvcrt.REPORT_ERRMODE"><code class="xref py data docutils literal">REPORT_ERRMODE</code></a>. Returns the old setting
@@ -523,31 +525,31 @@ or -1 if an error occurs. Only available in
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.OUT_TO_DEFAULT"><code class="sig-name">OUT_TO_DEFAULT</code></dt>
+  <dt id="py:data:msvcrt.OUT_TO_DEFAULT" data-pagefind-title="msvcrt.OUT_TO_DEFAULT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OUT_TO_DEFAULT</code></dt>
   <dd><p>Error sink is determined by the app’s type. Only available in
 <a href="../using/configure.html#debug-build">debug build of Python</a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.OUT_TO_STDERR"><code class="sig-name">OUT_TO_STDERR</code></dt>
+  <dt id="py:data:msvcrt.OUT_TO_STDERR" data-pagefind-title="msvcrt.OUT_TO_STDERR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OUT_TO_STDERR</code></dt>
   <dd><p>Error sink is a standard error. Only available in
 <a href="../using/configure.html#debug-build">debug build of Python</a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.OUT_TO_MSGBOX"><code class="sig-name">OUT_TO_MSGBOX</code></dt>
+  <dt id="py:data:msvcrt.OUT_TO_MSGBOX" data-pagefind-title="msvcrt.OUT_TO_MSGBOX" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OUT_TO_MSGBOX</code></dt>
   <dd><p>Error sink is a message box. Only available in
 <a href="../using/configure.html#debug-build">debug build of Python</a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.REPORT_ERRMODE"><code class="sig-name">REPORT_ERRMODE</code></dt>
+  <dt id="py:data:msvcrt.REPORT_ERRMODE" data-pagefind-title="msvcrt.REPORT_ERRMODE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">REPORT_ERRMODE</code></dt>
   <dd><p>Report the current error mode value. Only available in
 <a href="../using/configure.html#debug-build">debug build of Python</a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.CrtSetReportMode"><code class="sig-name">CrtSetReportMode(type, mode)</code></dt>
+  <dt id="py:function:msvcrt.CrtSetReportMode" data-pagefind-title="msvcrt.CrtSetReportMode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CrtSetReportMode(type, mode)</code></dt>
   <dd><p>Specifies the destination or destinations for a specific report type
 generated by <code class="xref c function docutils literal">_CrtDbgReport()</code> in the MS VC++ runtime. <em>type</em> must be
 one of the <code class="xref py data docutils literal">CRT_*</code> constants listed below. <em>mode</em> must be one of the
@@ -556,7 +558,7 @@ one of the <code class="xref py data docutils literal">CRT_*</code> constants li
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.CrtSetReportFile"><code class="sig-name">CrtSetReportFile(type, file)</code></dt>
+  <dt id="py:function:msvcrt.CrtSetReportFile" data-pagefind-title="msvcrt.CrtSetReportFile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CrtSetReportFile(type, file)</code></dt>
   <dd><p>After you use <a class="reference internal" href="msvcrt.html#py:function:msvcrt.CrtSetReportMode"><code class="xref py function docutils literal">CrtSetReportMode()</code></a> to specify <a class="reference internal" href="msvcrt.html#py:data:msvcrt.CRTDBG_MODE_FILE"><code class="xref py data docutils literal">CRTDBG_MODE_FILE</code></a>,
 you can specify the file handle to receive the message text. <em>type</em> must be
 one of the <code class="xref py data docutils literal">CRT_*</code> constants listed below. <em>file</em> should be the file
@@ -565,55 +567,55 @@ handle your want specified. Only available in
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.CRT_WARN"><code class="sig-name">CRT_WARN</code></dt>
+  <dt id="py:data:msvcrt.CRT_WARN" data-pagefind-title="msvcrt.CRT_WARN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CRT_WARN</code></dt>
   <dd><p>Warnings, messages, and information that doesn’t need immediate attention.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.CRT_ERROR"><code class="sig-name">CRT_ERROR</code></dt>
+  <dt id="py:data:msvcrt.CRT_ERROR" data-pagefind-title="msvcrt.CRT_ERROR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CRT_ERROR</code></dt>
   <dd><p>Errors, unrecoverable problems, and issues that require immediate attention.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.CRT_ASSERT"><code class="sig-name">CRT_ASSERT</code></dt>
+  <dt id="py:data:msvcrt.CRT_ASSERT" data-pagefind-title="msvcrt.CRT_ASSERT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CRT_ASSERT</code></dt>
   <dd><p>Assertion failures.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.CRTDBG_MODE_DEBUG"><code class="sig-name">CRTDBG_MODE_DEBUG</code></dt>
+  <dt id="py:data:msvcrt.CRTDBG_MODE_DEBUG" data-pagefind-title="msvcrt.CRTDBG_MODE_DEBUG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CRTDBG_MODE_DEBUG</code></dt>
   <dd><p>Writes the message to the debugger’s output window.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.CRTDBG_MODE_FILE"><code class="sig-name">CRTDBG_MODE_FILE</code></dt>
+  <dt id="py:data:msvcrt.CRTDBG_MODE_FILE" data-pagefind-title="msvcrt.CRTDBG_MODE_FILE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CRTDBG_MODE_FILE</code></dt>
   <dd><p>Writes the message to a user-supplied file handle. <a class="reference internal" href="msvcrt.html#py:function:msvcrt.CrtSetReportFile"><code class="xref py function docutils literal">CrtSetReportFile()</code></a>
 should be called to define the specific file or stream to use as
 the destination.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.CRTDBG_MODE_WNDW"><code class="sig-name">CRTDBG_MODE_WNDW</code></dt>
+  <dt id="py:data:msvcrt.CRTDBG_MODE_WNDW" data-pagefind-title="msvcrt.CRTDBG_MODE_WNDW" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CRTDBG_MODE_WNDW</code></dt>
   <dd><p>Creates a message box to display the message along with the <code>Abort</code>,
 <code>Retry</code>, and <code>Ignore</code> buttons.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.CRTDBG_REPORT_MODE"><code class="sig-name">CRTDBG_REPORT_MODE</code></dt>
+  <dt id="py:data:msvcrt.CRTDBG_REPORT_MODE" data-pagefind-title="msvcrt.CRTDBG_REPORT_MODE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CRTDBG_REPORT_MODE</code></dt>
   <dd><p>Returns current <em>mode</em> for the specified <em>type</em>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.CRT_ASSEMBLY_VERSION"><code class="sig-name">CRT_ASSEMBLY_VERSION</code></dt>
+  <dt id="py:data:msvcrt.CRT_ASSEMBLY_VERSION" data-pagefind-title="msvcrt.CRT_ASSEMBLY_VERSION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CRT_ASSEMBLY_VERSION</code></dt>
   <dd><p>The CRT Assembly version, from the :file:`crtassem.h` header file.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.VC_ASSEMBLY_PUBLICKEYTOKEN"><code class="sig-name">VC_ASSEMBLY_PUBLICKEYTOKEN</code></dt>
+  <dt id="py:data:msvcrt.VC_ASSEMBLY_PUBLICKEYTOKEN" data-pagefind-title="msvcrt.VC_ASSEMBLY_PUBLICKEYTOKEN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">VC_ASSEMBLY_PUBLICKEYTOKEN</code></dt>
   <dd><p>The VC Assembly public key token, from the :file:`crtassem.h` header file.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.LIBRARIES_ASSEMBLY_NAME_PREFIX"><code class="sig-name">LIBRARIES_ASSEMBLY_NAME_PREFIX</code></dt>
+  <dt id="py:data:msvcrt.LIBRARIES_ASSEMBLY_NAME_PREFIX" data-pagefind-title="msvcrt.LIBRARIES_ASSEMBLY_NAME_PREFIX" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBRARIES_ASSEMBLY_NAME_PREFIX</code></dt>
   <dd><p>The Libraries Assembly name prefix, from the :file:`crtassem.h` header file.</p>
 </dd>
 </dl>
