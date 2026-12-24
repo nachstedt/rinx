@@ -9,7 +9,7 @@ use std::fs;
 use super::artifact_json::read_artifact;
 use super::cli_args::{flag_value, flag_value_opt};
 use super::diagnostics::{WarningOrigin, check_broken_links_strict, format_diagnostic};
-use rinx_ast::retain_reportable;
+use rinx_ast::{Reported, retain_reportable};
 
 use super::entity_schema::{load_entity_schema, load_entity_templates};
 
@@ -21,6 +21,9 @@ use super::entity_schema::{load_entity_schema, load_entity_templates};
 /// warning has to name a file a reader can actually open, so it uses this.
 pub(super) struct RenderedPage {
     pub html: String,
+    /// What the site's full-text search reads of the document. `None` where
+    /// the index says that the site has no search.
+    pub search_document: Option<String>,
     pub source_path: String,
     /// The files this document included, so a warning about a span inside one
     /// of them names the fragment rather than this document — see
@@ -81,8 +84,12 @@ pub(super) fn process_render(
         template_str,
         &renderer::css_relative_path(doc_path, "default.css"),
     )?;
+    let search_document = index
+        .search
+        .then(|| renderer::render_search_document(&render_output, &doc));
     Ok(RenderedPage {
         html,
+        search_document,
         // Filtered here rather than by the caller so that a suppressed link is
         // invisible to *every* consumer — the warning it would print, the
         // `--strict-links` failure it would cause, and the sidecar it would
@@ -133,6 +140,7 @@ pub(crate) fn cmd_render(args: &[String]) -> Result<()> {
     let doc_path = flag_value(args, "--doc-path")?;
     let strict_links = args.iter().any(|a| a == "--strict-links");
     let warnings_output = flag_value_opt(args, "--warnings-output");
+    let search_output = flag_value_opt(args, "--search-output");
     let embeds_path = flag_value_opt(args, "--embeds");
     // Given only for a document whose library set `diagrams = True`. The site
     // rule declares the directory as an output of exactly those renders, so a
@@ -193,26 +201,8 @@ pub(crate) fn cmd_render(args: &[String]) -> Result<()> {
     }
 
     let origin = WarningOrigin::new(&page.source_path, &page.source_files);
-    for link in &page.broken_links {
-        eprintln!("{}", format_diagnostic(&origin, link));
-    }
-    for mismatch in &page.object_type_mismatches {
-        eprintln!("{}", format_diagnostic(&origin, mismatch));
-    }
-    for error in &page.math_errors {
-        eprintln!("{}", format_diagnostic(&origin, error));
-    }
-    for error in &page.empty_listing_errors {
-        eprintln!("{}", format_diagnostic(&origin, error));
-    }
-    for error in &page.diagram_errors {
-        eprintln!("{}", format_diagnostic(&origin, error));
-    }
-    for error in &page.highlight_errors {
-        eprintln!("{}", format_diagnostic(&origin, error));
-    }
-    for error in &page.image_errors {
-        eprintln!("{}", format_diagnostic(&origin, error));
+    for warning in warning_lines(&page, &origin) {
+        eprintln!("{warning}");
     }
 
     // Emit the structured domain-object warning sidecar when requested. Written
@@ -237,8 +227,40 @@ pub(crate) fn cmd_render(args: &[String]) -> Result<()> {
         write_diagram_sources(&page.diagram_sources, outdir)?;
     }
 
+    if let Some(path) = &search_output {
+        write_search_document(page.search_document.as_deref(), path)?;
+    }
+
     fs::write(&output, page.html).with_context(|| format!("Error writing '{output}'"))?;
     Ok(())
+}
+
+/// Every warning about `page`, a line for each, naming the file `origin` knows.
+fn warning_lines(page: &RenderedPage, origin: &WarningOrigin<'_>) -> Vec<String> {
+    fn lines<'a, T: Reported + 'a>(
+        found: &'a [T],
+        origin: &'a WarningOrigin<'_>,
+    ) -> impl Iterator<Item = String> + 'a {
+        found.iter().map(|item| format_diagnostic(origin, item))
+    }
+    lines(&page.broken_links, origin)
+        .chain(lines(&page.object_type_mismatches, origin))
+        .chain(lines(&page.math_errors, origin))
+        .chain(lines(&page.empty_listing_errors, origin))
+        .chain(lines(&page.diagram_errors, origin))
+        .chain(lines(&page.highlight_errors, origin))
+        .chain(lines(&page.image_errors, origin))
+        .collect()
+}
+
+/// Writes what the full-text search reads of a document to `path`.
+///
+/// Refuses a site without a search, whose pages lack what a result of it
+/// links to: the index and `--search-output` disagree about the site then.
+fn write_search_document(search_document: Option<&str>, path: &str) -> Result<()> {
+    let search_document = search_document
+        .context("--search-output needs a project index that was written with --search")?;
+    fs::write(path, search_document).with_context(|| format!("Error writing '{path}'"))
 }
 
 /// Writes each diagram's `PlantUML` text as `<hash>.puml` under `outdir`.
@@ -307,6 +329,25 @@ mod tests {
     }
 
     #[test]
+    fn test_write_search_document_refuses_a_site_without_a_search() {
+        // Given
+        let dir = temp_dir("search_document");
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("page.html");
+
+        // When
+        let refused = write_search_document(None, path.to_str().unwrap());
+        let is_written = path.exists();
+        write_search_document(Some("<html></html>"), path.to_str().unwrap()).unwrap();
+
+        // Then
+        assert!(refused.unwrap_err().to_string().contains("--search"));
+        assert!(!is_written);
+        assert_eq!(fs::read_to_string(&path).unwrap(), "<html></html>");
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
     fn test_process_render_links_the_module_index_only_when_the_index_enables_it() {
         // Given
         let doc = r#"{"path":"guide/intro.rst","nodes":[]}"#;
@@ -340,6 +381,43 @@ mod tests {
         // Then
         assert_eq!(with, "../py-modindex.html");
         assert_eq!(without, "");
+    }
+
+    #[test]
+    fn test_process_render_writes_a_search_document_only_for_a_site_with_search() {
+        // Given
+        let doc =
+            r#"{"path":"test.rst","nodes":[{"Heading":{"level":1,"text":[{"Text":"Title"}]}}]}"#;
+        let render = |search: bool, template: &str| {
+            let index = rinx_index::ProjectIndex {
+                search,
+                ..rinx_index::ProjectIndex::default()
+            };
+            process_render(
+                doc,
+                &serde_json::to_string(&index).unwrap(),
+                &config::SiteConfig::default(),
+                template,
+                "test.rst",
+                &renderer::EmbeddedAssets::new(),
+                &EntityInputs {
+                    schema: &EntitySchema::empty(),
+                    templates: &renderer::EntityTemplates::new(),
+                },
+            )
+            .unwrap()
+            .search_document
+        };
+
+        // When
+        let with = render(true, "{{ body }}").expect("a search document");
+        let templated = render(true, "<nav>Elsewhere</nav>{{ body }}");
+        let without = render(false, "{{ body }}");
+
+        // Then
+        assert!(with.contains("<h1 id=\"title\">Title</h1>"), "{with}");
+        assert_eq!(templated, Some(with));
+        assert_eq!(without, None);
     }
 
     #[test]
@@ -400,6 +478,9 @@ mod tests {
         // Then
         assert_eq!(page.broken_links.len(), 1);
         assert_eq!(page.broken_links[0].target, "missing");
+        let warnings = warning_lines(&page, &WarningOrigin::new("test.rst", &[]));
+        assert_eq!(warnings.len(), 1);
+        assert!(warnings[0].contains("missing"), "{warnings:?}");
     }
 
     #[test]

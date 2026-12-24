@@ -6,6 +6,7 @@
 
 use std::fmt::Write as _;
 
+use super::search_attributes::search_attributes;
 use crate::RenderCtx;
 
 /// Renders a `.. option::`/`.. cmdoption::` definition.
@@ -61,7 +62,8 @@ pub(super) fn render_cmdoption(
                 let _ = write!(secondary_anchors, "<a id=\"{id_attr}\"></a>");
             } else {
                 dt_has_id = true;
-                let _ = write!(dt_open, " id=\"{id_attr}\"");
+                let search = search_attributes(qualified_name, ctx.index);
+                let _ = write!(dt_open, " id=\"{id_attr}\"{search}");
             }
         }
         let _ = writeln!(

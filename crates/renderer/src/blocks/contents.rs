@@ -197,6 +197,7 @@ pub(crate) fn render_contents_directive(
     }
     let classes_attr = html_escape::encode_double_quoted_attribute(&classes);
     let id_attr = html_escape::encode_double_quoted_attribute(&anchor_id);
+    let from = html.len();
     let _ = writeln!(html, "<div class=\"{classes_attr}\" id=\"{id_attr}\">");
     if show_title {
         html.push_str("<p class=\"topic-title\">");
@@ -212,6 +213,8 @@ pub(crate) fn render_contents_directive(
     write_contents_list(html, root_sections, 1, &mut walk, ctx);
 
     let _ = writeln!(html, "</div>");
+    // The headings it repeats are searched where they are.
+    ctx.leave_unsearched(&html[from..]);
 }
 
 #[cfg(test)]

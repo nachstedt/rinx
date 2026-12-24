@@ -118,6 +118,7 @@ fn with_ctx_over<R>(
         id_allocator: &mut id_allocator,
         target_ids: &mut std::collections::BTreeSet::new(),
         anchor_ids: &mut std::collections::BTreeSet::new(),
+        unsearched: &mut std::collections::BTreeSet::new(),
         scopes: std::rc::Rc::new(rinx_scope::DocumentScopes::of(nodes)),
     };
 

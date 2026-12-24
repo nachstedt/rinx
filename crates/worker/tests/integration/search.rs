@@ -159,6 +159,32 @@ impl Site {
         (self.read("out.html"), messages)
     }
 
+    /// What the full-text search reads of the document at `doc_path`, whose
+    /// page is drawn with `template`.
+    fn search_document(&self, doc_path: &str, template: &str) -> String {
+        self.write("other.html", template);
+        self.run(&[
+            "render",
+            "--input",
+            &format!("{doc_path}.ast"),
+            "--index",
+            "project.index",
+            "--doc-path",
+            doc_path.trim_end_matches(".rst"),
+            "--output",
+            "out.html",
+            "--search-output",
+            "out.search.html",
+            "--config",
+            "rinx.toml",
+            "--template",
+            "other.html",
+            "--entity-schema",
+            "entities.toml",
+        ]);
+        self.read("out.search.html")
+    }
+
     /// The page the subcommand `name` writes from the index.
     fn special_page(&self, name: &str) -> String {
         self.run(&[
@@ -366,4 +392,154 @@ fn test_a_site_without_search_offers_none() {
     // Then
     assert!(!html.contains("search.js"), "{html}");
     assert!(messages.contains("broken ref 'search'"), "{messages}");
+}
+
+const HOME: &str = "\
+Home
+====
+
+Welcome.
+
+.. toctree::
+   :caption: Chapters
+   :numbered:
+
+   first
+   second
+";
+
+const FIRST: &str = "\
+First
+=====
+
+.. contents::
+
+Install *it*
+------------
+
+.. math::
+   :label: euler
+
+   e = 1
+
+.. py:function:: pkg.run(path)
+
+   Runs.
+";
+
+const SECOND: &str = "\
+Second
+======
+
+Usage
+-----
+
+Use it.
+";
+
+#[test]
+fn test_search_document_is_the_text_of_the_body_and_nothing_around_it() {
+    // Given
+    let site = Site::indexed(
+        "document",
+        &[
+            ("index.rst", HOME),
+            ("first.rst", FIRST),
+            ("second.rst", SECOND),
+        ],
+        &["--search"],
+    );
+
+    // When
+    let home = site.search_document("index.rst", "{{ body }}");
+    let first = site.search_document("first.rst", "{{ body }}");
+    let page = site.read("out.html");
+    let templated = site.search_document("first.rst", "<nav>{{ nav_tree }}</nav>{{ body }}");
+
+    // Then
+    assert!(
+        home.ends_with("<h1 id=\"home\">Home</h1>\n<p>Welcome.</p>\n</body></html>\n"),
+        "{home}"
+    );
+    assert!(page.contains("section-number"), "{page}");
+    assert!(page.contains("class=\"headerlink\""), "{page}");
+    assert!(page.contains("class=\"contents topic\""), "{page}");
+    for left_out in ["section-number", "headerlink", "eqno", "contents topic"] {
+        assert!(!first.contains(left_out), "{left_out}: {first}");
+    }
+    assert!(first.starts_with("<!DOCTYPE html>\n<html "), "{first}");
+    assert!(
+        first.contains("<title data-pagefind-meta=\"title\">First</title>"),
+        "{first}"
+    );
+    assert!(first.contains(">Install <em>it</em>"), "{first}");
+    assert!(first.contains("data-pagefind-title=\"pkg.run\""), "{first}");
+    assert_eq!(templated, first);
+}
+
+#[test]
+fn test_search_documents_do_not_change_with_the_navigation() {
+    // Given — the chapters in another order, so that each number changes
+    let documents = |home| {
+        [
+            ("index.rst", home),
+            ("first.rst", FIRST),
+            ("second.rst", SECOND),
+        ]
+    };
+    let reordered = HOME.replace("   first\n   second\n", "   second\n   first\n");
+    let before = Site::indexed("order_before", &documents(HOME), &["--search"]);
+    let after = Site::indexed("order_after", &documents(&reordered), &["--search"]);
+
+    for doc_path in ["index.rst", "first.rst", "second.rst"] {
+        // When
+        let [before, after] = [&before, &after].map(|site| {
+            let search_document = site.search_document(doc_path, "{{ body }}");
+            (search_document, site.read("out.html"))
+        });
+
+        // Then
+        assert_ne!(before.1, after.1, "the page of {doc_path}");
+        assert_eq!(before.0, after.0, "the search document of {doc_path}");
+    }
+}
+
+#[test]
+fn test_a_site_without_search_writes_no_search_document() {
+    // Given
+    let site = Site::indexed("document_off", &[("first.rst", FIRST)], &[]);
+
+    // When
+    let (page, _) = site.page("first.rst");
+    let output = Command::new(env!("CARGO_BIN_EXE_rinx"))
+        .current_dir(&site.root)
+        .args([
+            "render",
+            "--input",
+            "first.rst.ast",
+            "--index",
+            "project.index",
+        ])
+        .args([
+            "--doc-path",
+            "first",
+            "--output",
+            "out.html",
+            "--config",
+            "rinx.toml",
+        ])
+        .args([
+            "--template",
+            "page.html",
+            "--search-output",
+            "out.search.html",
+        ])
+        .output()
+        .expect("run rinx");
+
+    // Then
+    assert!(!page.contains("data-pagefind"), "{page}");
+    assert!(!output.status.success());
+    let messages = String::from_utf8_lossy(&output.stderr);
+    assert!(messages.contains("written with --search"), "{messages}");
 }

@@ -8,6 +8,7 @@ use rinx_scope::DefinitionNames;
 
 use super::c::render_cmdoption;
 use super::labels::{domain_object_prefix_labels, is_decorator_signature};
+use super::search_attributes::search_attributes;
 use crate::RenderCtx;
 
 /// Renders a domain object directive (e.g. `.. py:function::`, `.. c:function::`,
@@ -63,7 +64,8 @@ pub(crate) fn render_domain_object(
             let _ = write!(html, "  <dt>");
         } else {
             let id_attr = html_escape::encode_double_quoted_attribute(&anchor);
-            let _ = write!(html, "  <dt id=\"{id_attr}\">");
+            let search = search_attributes(qualified_name, ctx.index);
+            let _ = write!(html, "  <dt id=\"{id_attr}\"{search}>");
         }
         for label in domain_object_prefix_labels(obj) {
             let _ = write!(html, "<em class=\"property\">{label}</em> ");

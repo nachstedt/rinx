@@ -6,3 +6,4 @@
 - External (intersphinx) lookup: a local definition always wins, then Sphinx's order. Inventories are pruned to the targets documents write, which is exact only because an external lookup never scope-qualifies a name — keep it that way, or widen the pruning with it.
 - The index stores the toctree *graph*, not a flattened navigation tree; the renderer expands it per directive (`docs/decisions/005-toctree-model.md`).
 - `highlight.rs` returns one HTML string per line and rebalances `<span>`s per line, because `:linenos:` and `:emphasize-lines:` address single lines.
+- What a full-text search must not read (a list of links, a number the navigation gives) is passed to `RenderCtx::leave_unsearched` where it is written. Text that changes with the navigation and is not, runs Pagefind over the whole site again (`tests/test_search_cache_firewall.sh`).
