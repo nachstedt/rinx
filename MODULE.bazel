@@ -100,7 +100,8 @@ filegroup(
 # plain binaries of one release, not the larger "extended" ones. Only the one
 # for the platform an action runs on is ever downloaded. An upgrade changes the
 # version in all four, and may change what `rules/pagefind/index_pages.sh.tpl`
-# relies on; `//tests/pagefind` checks that.
+# relies on; `//tests/pagefind` checks that. The notices in
+# `rules/pagefind/LICENSES.txt` are those of one version (see THIRD_PARTY.md).
 bazel_dep(name = "platforms", version = "1.1.0")
 
 http_archive(

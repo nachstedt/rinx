@@ -7,7 +7,9 @@ import pytest
 
 import benchmark
 import benchmark_common
+import search_quality
 from benchmark_common import WarningEntry
+from search_quality import Measurement, Query, Score
 
 
 class TestFormatWarning:
@@ -427,3 +429,58 @@ class TestRunLspCheck:
 
         # When / Then
         assert benchmark.run_lsp_check() is None
+
+
+class TestMeasureSearch:
+    def test_measures_the_site_the_build_wrote(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # Given
+        calls: list[tuple[Path, str | None]] = []
+
+        def measure(site: Path, queries: list[Query], chrome: str | None) -> Measurement:
+            assert queries
+            calls.append((site, chrome))
+            return Measurement()
+
+        monkeypatch.setattr(benchmark, "SITE_DIR", tmp_path)
+        monkeypatch.setattr(search_quality, "measure", measure)
+        monkeypatch.setenv("CHROME", "/opt/chrome")
+
+        # When
+        benchmark.measure_search()
+
+        # Then
+        assert calls == [(tmp_path, "/opt/chrome")]
+
+
+class TestAnalyzeResults:
+    @pytest.fixture(autouse=True)
+    def workspace(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        """An empty corpus, and a report written to a temporary directory."""
+        monkeypatch.chdir(tmp_path)
+        (tmp_path / "scripts").mkdir()
+        monkeypatch.setattr(benchmark, "TARGET_DIR", tmp_path / "corpus")
+
+    def test_shows_the_searchs_score_in_the_summary_and_the_report(self) -> None:
+        # Given
+        score = Score("check", "api", 4, first=3, top_five=4, first_also=3, top_five_also=4)
+        queries = search_quality.read_queries(search_quality.QUERIES_PATH)
+        found = {query["query"]: query["pages"] for query in queries}
+
+        # When
+        rows = benchmark.analyze_results(search=Measurement([score], found))
+
+        # Then
+        assert search_quality.summary_rows(Measurement([score]))[0] in rows
+        report = benchmark.RESULT_PATH.read_text(encoding="utf-8")
+        assert "Search Quality:\n" in report
+        assert "check         api          4      3" in report
+
+    def test_says_why_the_search_was_not_measured(self) -> None:
+        # Given / When
+        rows = benchmark.analyze_results(search=Measurement(problem="no Chrome"))
+
+        # Then
+        assert ("Search:", "not measured: no Chrome") in rows
+        assert "Not measured: no Chrome" in benchmark.RESULT_PATH.read_text(encoding="utf-8")

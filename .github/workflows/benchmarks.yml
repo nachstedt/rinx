@@ -52,7 +52,9 @@ jobs:
 
     # Each script clones its pinned corpus, builds it in a generated workspace,
     # exits non-zero only when it does not build, and exports the site with the
-    # page to enter it by (scripts/benchmark_common.py's export_site).
+    # page to enter it by (scripts/benchmark_common.py's export_site). CPython's
+    # also scores the site's search, in the Google Chrome the runner image has;
+    # without it, the summary says so.
     - name: Benchmark CPython's documentation
       run: >-
         bazel run //scripts:benchmark --

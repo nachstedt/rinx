@@ -9,7 +9,10 @@ load("//:defs.bzl", "rinx_doctest_tests", "rinx_library")
 
 rinx_library(
     name = "features",
-    srcs = ["index.rst"] + glob(
+    srcs = [
+        "index.rst",
+        "search.rst",
+    ] + glob(
         ["*/*.rst"],
         exclude = [
             # In libraries of their own, below.

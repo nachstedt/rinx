@@ -42,7 +42,8 @@ if [[ -d "$0.runfiles" ]]; then
 else
   runfiles="${RUNFILES_DIR:?no runfiles for $0}"
 fi
-pagefind="$(cd "$runfiles" && pwd)/{pagefind}"
+runfiles="$(cd "$runfiles" && pwd)"
+pagefind="$runfiles/{pagefind}"
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
@@ -162,6 +163,11 @@ fi
 # What rinx's own search dialog does not load (ADR 053, section 5).
 rm -f "$bundle"/pagefind-ui.* "$bundle"/pagefind-modular-ui.* \
   "$bundle"/pagefind-component-ui.* "$bundle"/pagefind-highlight.js
+
+# The bundle holds program code of several projects, whose licences ask for
+# their notices, and Pagefind writes none. Not `cp`, which keeps the read-only
+# mode of a file in the runfiles.
+cat "$runfiles/{licenses}" > "$bundle/LICENSES.txt"
 
 mkdir -p "$output_dir"
 cp -R "$bundle/." "$output_dir/"

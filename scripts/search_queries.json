@@ -1,6 +1,6 @@
 {
   "about": [
-    "Queries measuring the site search on CPython's documentation, as benchmark.py builds it (docs/decisions/053-search.md).",
+    "Queries measuring the site search on CPython's documentation, as benchmark.py builds it, which search_quality.py scores (docs/decisions/053-search.md).",
     "query: what a reader types. kind: 'api' is one name, 'mixed' a name with further words, 'prose' anything else.",
     "pages: the pages answering the query, as paths below the site's root; any one of them counts as right.",
     "anchor: the object's id on the first of these pages, for 'api' and 'mixed'.",

@@ -6,9 +6,14 @@ only; and assets/ cannot become a package without breaking the
 `@rinx//:assets/default.css` label users name.
 
   bazel test //tests/js:all
+
+What needs a browser is in search_browser.mjs, which no Bazel test can run, as
+Chrome comes from the machine:
+
+  tests/test_search_browser.sh
 """
 
-load("@aspect_rules_js//js:defs.bzl", "js_test")
+load("@aspect_rules_js//js:defs.bzl", "js_binary", "js_test")
 
 # rules_js runs tests from the output tree and copies only its own package's
 # sources there, so the script under test is copied in by hand, landing next to
@@ -41,4 +46,19 @@ js_test(
     data = [":version_switcher_js"],
     size = "small",
     entry_point = "version_switcher.test.js",
+)
+
+# What drives the browser, tested with stand-ins for it.
+js_test(
+    name = "chrome_test",
+    data = ["chrome.mjs"],
+    size = "small",
+    entry_point = "chrome.test.mjs",
+)
+
+js_binary(
+    name = "search_browser",
+    testonly = True,
+    data = ["chrome.mjs"],
+    entry_point = "search_browser.mjs",
 )

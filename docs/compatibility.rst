@@ -882,7 +882,7 @@ Document structure
    * - Site-wide general index (``genindex.html``)
      - ✅ ℹ️
      - - Own markup, not Sphinx's.
-   * - Search page (``search.html``)
+   * - :doc:`Search page <features/search>` (``search.html``)
      - ✅ ℹ️
      - - Opened from disk, a site finds names and titles only.
        - The class ``no-search``, which leaves out a part of a page, has no

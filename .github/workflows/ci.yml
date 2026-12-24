@@ -315,6 +315,11 @@ jobs:
     - name: Run search test
       run: ./tests/test_search.sh
 
+    # In the Google Chrome the runner image has, and Bazel's Node.js.
+    - name: Run search browser test
+      timeout-minutes: 10
+      run: ./tests/test_search_browser.sh
+
     - name: Run search cache firewall test
       run: ./tests/test_search_cache_firewall.sh
 

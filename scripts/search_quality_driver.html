@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- Runs each query on the site's own search page, in a frame, and sends back
+     what it lists. search_quality.py serves it beside the site and reads the
+     answer; nothing of the search is known here but its page's elements. -->
+<meta charset="utf-8">
+<title>Search quality</title>
+<link rel="icon" href="data:,">
+<iframe src="../search.html" width="1200" height="800"></iframe>
+<script type="module">
+  // More rows than any score looks at, for the report of what came instead.
+  const ROWS = 20;
+  const WAIT_MS = 20_000;
+
+  async function until(what, probe) {
+    const end = performance.now() + WAIT_MS;
+    for (;;) {
+      const value = probe();
+      if (value) {
+        return value;
+      }
+      if (performance.now() > end) {
+        throw new Error(`timed out waiting for ${what}`);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+  }
+
+  // The page of each row the search lists for a query, best first, as a path
+  // below the site's root.
+  async function ask(page, root, query) {
+    const input = page.querySelector(".search-input");
+    input.value = query;
+    // From here on, the status is that of this query.
+    input.dispatchEvent(new Event("input"));
+    await until(`the results of "${query}"`, () =>
+      /result|matches/.test(page.querySelector(".search-status").textContent),
+    );
+    // Without the full text, it would be the score of another search.
+    const note = page.querySelector(".search-note");
+    if (!note.hidden) {
+      throw new Error(note.textContent);
+    }
+    const rows = [...page.querySelectorAll(".search-row")].slice(0, ROWS);
+    return rows.map(({ href }) => decodeURIComponent(new URL(href).pathname.slice(root.length)));
+  }
+
+  async function run() {
+    const queries = await (await fetch("queries.json")).json();
+    const frame = document.querySelector("iframe");
+    const page = await until("the search page", () => {
+      const { contentDocument } = frame;
+      return contentDocument?.querySelector(".search-input") && contentDocument;
+    });
+    const root = new URL("../", location.href).pathname;
+    const found = {};
+    for (const query of queries) {
+      found[query] = await ask(page, root, query);
+    }
+    return { found };
+  }
+
+  const answer = await run().catch((error) => ({ error: error.message }));
+  await fetch("results", { method: "POST", body: JSON.stringify(answer) });
+</script>

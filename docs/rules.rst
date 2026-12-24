@@ -248,22 +248,19 @@ does not write it; the VS Code extension asks for it with
        unlike Sphinx: Bazel declares every page before reading any document,
        and a site without Python has no use for one.
    * - ``search``
-     - Whether the site has a search, which finds pages, sections, glossary
-       terms, API names, command-line options, entities and index entries by
-       name, and every page by its text. The full text needs a web server; a
-       site opened from disk is searched by name only. On by default, as in
-       Sphinx. ``:ref:`search``` links its page, ``search.html``, which lists
-       every result. The index of the text, in ``_search/``, is built by
-       `Pagefind <https://pagefind.app>`__, which Bazel downloads for Linux and
-       macOS on x86-64 and ARM; a build on another platform needs ``False``.
-       With it, nothing of the search is written, linked or downloaded. A
-       document ``search.rst`` in the workspace's root would be written to the
-       search page too, and one in a directory ``_search`` there into the
-       index, so such a site has to rename them or turn the search off.
+     - Whether the site has a :ref:`search <search-guide>`. On by default, as
+       in Sphinx. The site then has the files ``search.html``, ``search.js``
+       and ``search_symbols.js`` and the directory ``_search``, with the index
+       of the full text and the licences of its code.
 
-       A page that starts with the field ``:no-search:``, or ``:nosearch:`` as
-       Sphinx used to call it, is left out of the search, as in Sphinx: only
-       the API names, options and entities it defines are still found.
+       The index is built by `Pagefind <https://pagefind.app>`__, which Bazel
+       downloads for Linux and macOS on x86-64 and ARM. A build on another
+       platform needs ``False``. With that, nothing of the search is written,
+       linked or downloaded.
+
+       A document ``search.rst`` in the workspace's root, or one in a directory
+       ``_search`` there, would be written to the same place, and fails the
+       build. Rename it, or turn the search off.
    * - ``strict_links``
      - If ``True``, a broken cross-reference fails the build instead of only
        printing a warning. Off by default.
@@ -416,6 +413,8 @@ A template gets the site's ``language`` as the code HTML expects:
 .. code-block:: html
 
    <html lang="{{ language }}">
+
+.. _search-in-templates:
 
 Search in a custom template
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
