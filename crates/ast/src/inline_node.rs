@@ -4,10 +4,12 @@ use serde::{Deserialize, Serialize};
 
 use crate::asset_uri::AssetUri;
 use crate::code_language::ResolvedLanguage;
+use crate::container_content;
 use crate::docutils_pep_number::DocutilsPepNumber;
 use crate::docutils_rfc_number::DocutilsRfcNumber;
 use crate::image::ImageOptions;
 use crate::index_entry::{IndexEntry, InvalidIndexEntry};
+use crate::inline_children::inline_nodes;
 use crate::inventory_selector::InventorySelector;
 use crate::link_destination::{HyperlinkTarget, LinkDestination};
 use crate::named::Named;
@@ -104,7 +106,10 @@ pub enum InlineNode {
         inventory: InventorySelector,
     },
     Hyperlink {
-        text: String,
+        /// What is shown as the link: one text in reStructuredText, any
+        /// inline content in Markdown.
+        #[serde(with = "container_content")]
+        text: Vec<InlineNode>,
         target: HyperlinkTarget,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         span: Option<Span>,
@@ -122,8 +127,11 @@ pub enum InlineNode {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         span: Option<Span>,
     },
-    Emphasis(String),
-    Strong(String),
+    /// Emphasized content: one text in reStructuredText, any inline content
+    /// in Markdown.
+    Emphasis(#[serde(with = "container_content")] Vec<InlineNode>),
+    /// Strongly emphasized content, as [`Self::Emphasis`].
+    Strong(#[serde(with = "container_content")] Vec<InlineNode>),
     Literal(String),
     Program(String),
     /// Text set below or above the line, from `:sub:`/`:subscript:`,
@@ -579,12 +587,14 @@ impl InlineNode {
 
     /// Whether this node renders as a hyperlink — an `<a>` element.
     ///
-    /// Exists for the one construct that cannot contain one: a
-    /// [`crate::ButtonLink`]'s label is itself inside an `<a>`, and nesting
-    /// two would be invalid HTML. The parser reports such a label and the
-    /// renderer flattens it, and both ask this rather than keeping a list of
-    /// variants each — two lists that a new linking role would silently leave
-    /// disagreeing.
+    /// Exists for a [`crate::ButtonLink`]'s label, which is itself inside an
+    /// `<a>`, where a second one would be invalid HTML. The parser reports
+    /// such a label and the renderer flattens it, and both ask this rather
+    /// than keeping a list of variants each — two lists that a new linking
+    /// role would silently leave disagreeing.
+    ///
+    /// A [`Self::Hyperlink`]'s text does not ask: what stands there is drawn
+    /// as anywhere else, and the renderer writes no `<a>` while inside one.
     ///
     /// A [`Self::DomainObjectReference`] written with a `!` prefix has
     /// `link: false` and is deliberately *not* a link: its target is never
@@ -631,13 +641,19 @@ pub fn written_name<'a>(name: Option<&'a str>, text: &[InlineNode]) -> Cow<'a, s
 /// directly so links/emphasis are preserved).
 #[must_use]
 pub fn inline_plain_text(nodes: &[InlineNode]) -> String {
-    nodes
-        .iter()
+    // What reStructuredText writes in emphasis and links, so by far the most
+    // frequent content.
+    if let [InlineNode::Text(text)] = nodes {
+        return text.clone();
+    }
+    inline_nodes(nodes)
         .map(|node| -> Cow<'_, str> {
             Cow::Borrowed(match node {
+                // Their content follows as nodes of its own.
+                InlineNode::Emphasis(_)
+                | InlineNode::Strong(_)
+                | InlineNode::Hyperlink { .. } => "",
                 InlineNode::Text(text)
-                | InlineNode::Emphasis(text)
-                | InlineNode::Strong(text)
                 | InlineNode::Literal(text)
                 | InlineNode::Program(text)
                 | InlineNode::Script { text, .. }
@@ -647,7 +663,6 @@ pub fn inline_plain_text(nodes: &[InlineNode]) -> String {
                 | InlineNode::AnonymousReference { text, .. }
                 | InlineNode::RefusedRole { text, .. }
                 | InlineNode::IndexReference { title: text, .. }
-                | InlineNode::Hyperlink { text, .. }
                 | InlineNode::AnonymousHyperlink { text, .. } => text.as_str(),
                 // Without the index, a bare label's section title is unknown, so
                 // the label itself is the best plain text there is.
@@ -721,7 +736,7 @@ mod tests {
                 inventory: crate::InventorySelector::Any,
             },
             InlineNode::Hyperlink {
-                text: "t".to_string(),
+                text: vec![InlineNode::Text("t".to_string())],
                 target: HyperlinkTarget::Reference(crate::TargetName::new("u")),
                 span: None,
             },
@@ -768,8 +783,8 @@ mod tests {
         // Given
         let plain = vec![
             InlineNode::Text("t".to_string()),
-            InlineNode::Emphasis("t".to_string()),
-            InlineNode::Strong("t".to_string()),
+            InlineNode::Emphasis(vec![InlineNode::Text("t".to_string())]),
+            InlineNode::Strong(vec![InlineNode::Text("t".to_string())]),
             InlineNode::Literal("t".to_string()),
             InlineNode::Program("t".to_string()),
             InlineNode::Script {
@@ -1476,7 +1491,7 @@ mod tests {
         // Given
         let nodes = vec![
             InlineNode::Text("Hello ".to_string()),
-            InlineNode::Strong("world".to_string()),
+            InlineNode::Strong(vec![InlineNode::Text("world".to_string())]),
         ];
 
         // When
@@ -1605,5 +1620,28 @@ mod tests {
         // When / Then
         assert_eq!(written_name(None, &text), "It\u{2019}s");
         assert_eq!(written_name(Some("It's"), &text), "It's");
+    }
+
+    #[test]
+    fn test_inline_plain_text_joins_nested_content_in_order() {
+        // Given
+        let nodes = vec![
+            InlineNode::Text("a ".to_string()),
+            InlineNode::Hyperlink {
+                text: vec![
+                    InlineNode::Emphasis(vec![
+                        InlineNode::Text("b ".to_string()),
+                        InlineNode::Literal("c".to_string()),
+                    ]),
+                    pep("8", None),
+                ],
+                target: HyperlinkTarget::Reference(crate::TargetName::new("x")),
+                span: None,
+            },
+            InlineNode::Text(" d".to_string()),
+        ];
+
+        // When / Then
+        assert_eq!(inline_plain_text(&nodes), "a b cPEP 8 d");
     }
 }

@@ -1,10 +1,9 @@
 //! Entity role (`:req:`, `:need:`, `:entity:`) reference rendering.
 
-use std::fmt::Write as _;
-
 use super::RefText;
 use rinx_index::EntityRecord;
 
+use crate::link::LinkWriter;
 use crate::resolution::{EntityResolution, EntityResolver};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 
@@ -15,7 +14,7 @@ use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 /// diagnostic — which is the whole reason a project declares typed roles
 /// rather than relying on `:ref:`.
 pub(super) fn render_inline_entity_reference(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     role: &str,
     reference: RefText<'_>,
     resolver: &EntityResolver<'_>,
@@ -44,9 +43,9 @@ pub(super) fn render_inline_entity_reference(
         }
         unresolved @ (EntityResolution::NotFound | EntityResolution::Contested(_)) => {
             let display_escaped = html_escape::encode_text(display);
-            let _ = write!(
-                html,
-                "<a href=\"#\" class=\"broken-link\"><span class=\"xref entity\">{display_escaped}</span></a>"
+            html.write_link(
+                format_args!("href=\"#\" class=\"broken-link\""),
+                format_args!("<span class=\"xref entity\">{display_escaped}</span>"),
             );
             let kind = match unresolved {
                 EntityResolution::Contested(documents) => {
@@ -73,12 +72,16 @@ pub(super) fn render_inline_entity_reference(
         display
     };
     let href = entity_href(record, doc_path, target);
-    let _ = write!(
-        html,
-        "<a class=\"reference internal\" href=\"{}\"><span class=\"xref entity entity-{}\">{}</span></a>",
-        html_escape::encode_double_quoted_attribute(&href),
-        html_escape::encode_double_quoted_attribute(&record.type_name),
-        html_escape::encode_text(shown)
+    html.write_link(
+        format_args!(
+            "class=\"reference internal\" href=\"{}\"",
+            html_escape::encode_double_quoted_attribute(&href)
+        ),
+        format_args!(
+            "<span class=\"xref entity entity-{}\">{}</span>",
+            html_escape::encode_double_quoted_attribute(&record.type_name),
+            html_escape::encode_text(shown)
+        ),
     );
 }
 
@@ -127,6 +130,7 @@ pub(crate) fn entity_href(record: &EntityRecord, doc_path: &str, target: &str) -
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::link::LinkState;
     use rinx_ast::EntityId;
     use rinx_entity::{EntitySchema, NoReservedNames, load_schema};
     use rinx_index::ProjectIndex;
@@ -191,7 +195,7 @@ mod tests {
         let mut html = String::new();
         let mut broken = Vec::new();
         render_inline_entity_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             role,
             RefText {
                 display,

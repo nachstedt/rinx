@@ -3,6 +3,7 @@
 //! `domain_object_reference.rs`'s own `mod tests` purely to keep file size down.
 
 use super::*;
+use crate::link::LinkState;
 use rinx_ast::TargetSearchOrder;
 use rinx_index::ProjectIndex;
 
@@ -28,7 +29,7 @@ fn test_render_inline_domain_object_reference_bare_name_resolves_via_current_mod
     // When — the reference is written bare, as real Sphinx docs do,
     // relying on `zipimport` being the current module.
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Exception),
             name: "ZipImportError",
@@ -75,7 +76,7 @@ fn test_render_inline_domain_object_reference_bare_name_resolves_via_python_scop
     // When — the reference is written bare, resolved against the
     // innermost enclosing class, which wins over the current module.
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Method),
             name: "find_spec",
@@ -124,7 +125,7 @@ fn test_render_inline_domain_object_reference_falls_back_from_class_to_module_sc
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Exception),
             name: "ZipImportError",
@@ -170,7 +171,7 @@ fn test_render_inline_domain_object_reference_falls_back_to_bare_key_when_scope_
     // When — the qualified attempt ("other_module.greet") misses, so
     // resolution must fall back to the bare key.
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Function),
             name: "greet",
@@ -217,7 +218,7 @@ fn test_render_inline_domain_object_reference_already_qualified_name_unaffected_
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Function),
             name: "types.coroutine",
@@ -260,7 +261,7 @@ fn test_render_inline_domain_object_reference_dot_prefixed_target_displays_witho
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Class),
             name: "datetime",
@@ -306,7 +307,7 @@ fn test_render_inline_domain_object_reference_ambiguous_suffix_reports_its_candi
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Method),
             name: "close",
@@ -358,7 +359,7 @@ fn test_render_inline_domain_object_reference_resolves_cross_directory_path() {
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Function),
             name: "greet",
@@ -392,7 +393,7 @@ fn test_render_inline_domain_object_reference_suppressed_link_renders_plain_text
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Module),
             name: "curses",
@@ -434,7 +435,7 @@ fn test_render_inline_domain_object_reference_shortened_display_resolves_via_ful
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Function),
             name: "greetings.shout",

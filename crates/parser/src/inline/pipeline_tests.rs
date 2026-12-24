@@ -46,7 +46,7 @@ fn test_parse_creates_phrased_hyperlink_node() {
         Node::paragraph(vec![
             InlineNode::Text("Check the ".to_string()),
             InlineNode::Hyperlink {
-                text: "Python Guide".to_string(),
+                text: vec![InlineNode::Text("Python Guide".to_string())],
                 target: rinx_ast::HyperlinkTarget::Reference(rinx_ast::TargetName::new(
                     "Python Guide"
                 )),
@@ -66,7 +66,7 @@ fn test_parse_creates_embedded_uri_hyperlink_node() {
         Node::paragraph(vec![
             InlineNode::Text("Check ".to_string()),
             InlineNode::Hyperlink {
-                text: "Google".to_string(),
+                text: vec![InlineNode::Text("Google".to_string())],
                 target: rinx_ast::HyperlinkTarget::embedded(rinx_ast::LinkDestination::Uri(
                     "https://google.com".to_string()
                 )),
@@ -86,7 +86,7 @@ fn test_parse_creates_simple_link_node() {
         Node::paragraph(vec![
             InlineNode::Text("Refer to ".to_string()),
             InlineNode::Hyperlink {
-                text: "target".to_string(),
+                text: vec![InlineNode::Text("target".to_string())],
                 target: rinx_ast::HyperlinkTarget::Reference(rinx_ast::TargetName::new("target")),
                 span: Some(at(1, 10, 17))
             },
@@ -134,7 +134,7 @@ fn test_parse_creates_simple_link_node_for_target_name_containing_underscore() {
         Node::paragraph(vec![
             InlineNode::Text("See ".to_string()),
             InlineNode::Hyperlink {
-                text: "my_target".to_string(),
+                text: vec![InlineNode::Text("my_target".to_string())],
                 target: rinx_ast::HyperlinkTarget::Reference(rinx_ast::TargetName::new(
                     "my_target"
                 )),
@@ -158,7 +158,7 @@ fn test_parse_creates_simple_link_node_for_a_unicode_name() {
         Node::paragraph(vec![
             InlineNode::Text("See ".to_string()),
             InlineNode::Hyperlink {
-                text: "größe".to_string(),
+                text: vec![InlineNode::Text("größe".to_string())],
                 target: rinx_ast::HyperlinkTarget::Reference(rinx_ast::TargetName::new("größe")),
                 span: Some(at(1, 5, 11))
             },
@@ -210,10 +210,10 @@ fn test_parse_reads_a_simple_reference_right_after_other_markup() {
     assert_eq!(
         doc.nodes[0],
         Node::paragraph(vec![
-            InlineNode::Emphasis("a".to_string()),
+            InlineNode::Emphasis(vec![InlineNode::Text("a".to_string())]),
             InlineNode::Text("/".to_string()),
             InlineNode::Hyperlink {
-                text: "foo".to_string(),
+                text: vec![InlineNode::Text("foo".to_string())],
                 target: rinx_ast::HyperlinkTarget::Reference(rinx_ast::TargetName::new("foo")),
                 span: Some(at(1, 5, 9))
             },
@@ -312,7 +312,10 @@ fn test_parse_paragraph_with_emphasis() {
     } = &doc.nodes[0]
     {
         assert_eq!(inlines.len(), 2);
-        assert_eq!(inlines[0], InlineNode::Emphasis("emphasized".to_string()));
+        assert_eq!(
+            inlines[0],
+            InlineNode::Emphasis(vec![InlineNode::Text("emphasized".to_string())])
+        );
         assert_eq!(inlines[1], InlineNode::Text(" text".to_string()));
     } else {
         panic!("Expected Paragraph node");
@@ -329,7 +332,10 @@ fn test_parse_paragraph_with_strong_emphasis() {
     {
         assert_eq!(inlines.len(), 3);
         assert_eq!(inlines[0], InlineNode::Text("some ".to_string()));
-        assert_eq!(inlines[1], InlineNode::Strong("strong".to_string()));
+        assert_eq!(
+            inlines[1],
+            InlineNode::Strong(vec![InlineNode::Text("strong".to_string())])
+        );
         assert_eq!(inlines[2], InlineNode::Text(" text".to_string()));
     } else {
         panic!("Expected Paragraph node");
@@ -393,9 +399,15 @@ fn test_parse_paragraph_with_mixed_markup() {
     {
         assert_eq!(inlines.len(), 5);
         assert_eq!(inlines[0], InlineNode::Text("Go to ".to_string()));
-        assert_eq!(inlines[1], InlineNode::Emphasis("emphasis".to_string()));
+        assert_eq!(
+            inlines[1],
+            InlineNode::Emphasis(vec![InlineNode::Text("emphasis".to_string())])
+        );
         assert_eq!(inlines[2], InlineNode::Text(" or ".to_string()));
-        assert_eq!(inlines[3], InlineNode::Strong("strong".to_string()));
+        assert_eq!(
+            inlines[3],
+            InlineNode::Strong(vec![InlineNode::Text("strong".to_string())])
+        );
         assert_eq!(inlines[4], InlineNode::Text(" link.".to_string()));
     } else {
         panic!("Expected Paragraph node");
@@ -415,7 +427,10 @@ fn test_parse_escaped_space_joins_markup_to_neighbouring_text() {
         panic!("Expected Paragraph, got {:?}", doc.nodes[0]);
     };
     assert_eq!(inlines[0], InlineNode::Text("Join foo".to_string()));
-    assert_eq!(inlines[1], InlineNode::Emphasis("bar".to_string()));
+    assert_eq!(
+        inlines[1],
+        InlineNode::Emphasis(vec![InlineNode::Text("bar".to_string())])
+    );
     assert_eq!(inlines[2], InlineNode::Text("baz tightly.".to_string()));
 }
 #[test]
@@ -498,7 +513,10 @@ fn test_parse_paragraph_with_escaped_markup() {
             inlines[0],
             InlineNode::Text("Keep *stars* as is and ".to_string())
         );
-        assert_eq!(inlines[1], InlineNode::Strong("strong".to_string()));
+        assert_eq!(
+            inlines[1],
+            InlineNode::Strong(vec![InlineNode::Text("strong".to_string())])
+        );
         assert_eq!(inlines[2], InlineNode::Text(" text.".to_string()));
     } else {
         panic!("Expected Paragraph node");
@@ -528,6 +546,27 @@ fn test_parse_paragraph_rejects_invalid_boundary_markup() {
         panic!("Expected Paragraph node");
     }
 }
+/// The shortest time parsing a short and a long input took in a few rounds.
+/// The rounds take the inputs in turn, so that a load on the machine meets
+/// both, and the shortest is the one it disturbed least. While the long input
+/// takes `limit` times as long as the short one there are more rounds: a load
+/// passes, and a scan that is too slow stays it.
+fn shortest_parse_times(inputs: &[String; 2], limit: u32) -> [std::time::Duration; 2] {
+    let mut shortest = [std::time::Duration::MAX; 2];
+    for round in 0..15 {
+        if round >= 5 && shortest[1] < shortest[0] * limit {
+            break;
+        }
+        for (input, shortest) in inputs.iter().zip(&mut shortest) {
+            let start = std::time::Instant::now();
+            let doc = parse_document("test.rst", input);
+            *shortest = start.elapsed().min(*shortest);
+            assert_eq!(doc.nodes.len(), 1);
+        }
+    }
+    shortest
+}
+
 #[test]
 fn test_parse_paragraph_with_many_unclosed_emphasis_markers_stays_fast() {
     // Given: many isolated, never-validly-closed single-star tokens (each
@@ -536,21 +575,22 @@ fn test_parse_paragraph_with_many_unclosed_emphasis_markers_stays_fast() {
     // finding #3, which previously made find_inline_markup/
     // try_match_inline rescan the remaining text from every failed
     // candidate, causing O(n^2) parse time.
-    let input = "*word ".repeat(20_000);
+    const FACTOR: u32 = 8;
+    const LIMIT: u32 = FACTOR * 3;
+    let words = 250;
+    let inputs = [words, words * FACTOR as usize].map(|words| "*word ".repeat(words));
 
     // When
-    let start = std::time::Instant::now();
-    let doc = parse_document("test.rst", &input);
-    let elapsed = start.elapsed();
+    let [short, long] = shortest_parse_times(&inputs, LIMIT);
 
-    // Then: stays well under a second (the O(n^2) implementation took
-    // several seconds at this size); still parses as a single
-    // unmatched-markup Text node.
+    // Then: eight times the text takes about eight times as long, whatever
+    // the machine is busy with, and 64 times when each marker costs the rest
+    // of the paragraph.
     assert!(
-        elapsed.as_secs() < 3,
-        "parsing took too long: {elapsed:?} (quadratic regression?)"
+        long < short * LIMIT,
+        "{short:?} for {words} markers, {long:?} for {FACTOR} times as many \
+         (quadratic regression?)"
     );
-    assert_eq!(doc.nodes.len(), 1);
 }
 #[test]
 fn test_parse_paragraph_with_punctuation_boundaries() {
@@ -563,9 +603,15 @@ fn test_parse_paragraph_with_punctuation_boundaries() {
     {
         assert_eq!(inlines.len(), 5);
         assert_eq!(inlines[0], InlineNode::Text("(".to_string()));
-        assert_eq!(inlines[1], InlineNode::Emphasis("emphasis".to_string()));
+        assert_eq!(
+            inlines[1],
+            InlineNode::Emphasis(vec![InlineNode::Text("emphasis".to_string())])
+        );
         assert_eq!(inlines[2], InlineNode::Text("), [".to_string()));
-        assert_eq!(inlines[3], InlineNode::Strong("strong".to_string()));
+        assert_eq!(
+            inlines[3],
+            InlineNode::Strong(vec![InlineNode::Text("strong".to_string())])
+        );
         assert_eq!(inlines[4], InlineNode::Text("];".to_string()));
     } else {
         panic!("Expected Paragraph node");
@@ -581,7 +627,10 @@ fn test_parse_paragraph_with_emphasis_multibyte() {
     } = &doc.nodes[0]
     {
         assert_eq!(inlines.len(), 2);
-        assert_eq!(inlines[0], InlineNode::Emphasis("\u{03c0}".to_string()));
+        assert_eq!(
+            inlines[0],
+            InlineNode::Emphasis(vec![InlineNode::Text("\u{03c0}".to_string())])
+        );
         assert_eq!(inlines[1], InlineNode::Text(" text".to_string()));
     } else {
         panic!("Expected Paragraph node");
@@ -857,7 +906,9 @@ fn test_parse_paragraph_applies_smart_typography_inside_strong_emphasis() {
         content: inlines, ..
     } = &doc.nodes[0]
     {
-        assert!(inlines.contains(&InlineNode::Strong("really\u{2014}important".to_string())));
+        assert!(inlines.contains(&InlineNode::Strong(vec![InlineNode::Text(
+            "really\u{2014}important".to_string()
+        )])));
     } else {
         panic!("Expected Paragraph, got {:?}", doc.nodes[0]);
     }
@@ -1138,7 +1189,7 @@ fn test_parse_reads_an_embedded_fragment_as_a_uri() {
     let InlineNode::Hyperlink { text, target, .. } = link else {
         panic!("Expected a hyperlink, got {link:?}");
     };
-    assert_eq!(text, "unnamed sections");
+    assert_eq!(text[..], [InlineNode::Text("unnamed sections".to_string())]);
     assert_eq!(
         target,
         rinx_ast::HyperlinkTarget::embedded(rinx_ast::LinkDestination::Uri(
@@ -1159,7 +1210,7 @@ fn test_parse_reads_an_embedded_alias() {
     let InlineNode::Hyperlink { text, target, .. } = link else {
         panic!("Expected a hyperlink, got {link:?}");
     };
-    assert_eq!(text, "isolated");
+    assert_eq!(text[..], [InlineNode::Text("isolated".to_string())]);
     assert_eq!(
         target,
         rinx_ast::HyperlinkTarget::embedded(rinx_ast::LinkDestination::Name(
@@ -1181,7 +1232,12 @@ fn test_parse_reads_link_text_wrapped_over_a_line_break() {
     let InlineNode::Hyperlink { text, target, .. } = link else {
         panic!("Expected a hyperlink, got {link:?}");
     };
-    assert_eq!(text, "the general\ndecimal specification");
+    assert_eq!(
+        text[..],
+        [InlineNode::Text(
+            "the general\ndecimal specification".to_string()
+        )]
+    );
     assert_eq!(
         target,
         rinx_ast::HyperlinkTarget::embedded(rinx_ast::LinkDestination::Uri(
@@ -1202,7 +1258,10 @@ fn test_parse_shows_a_bare_embedded_uri_as_its_text() {
     let InlineNode::Hyperlink { text, .. } = link else {
         panic!("Expected a hyperlink, got {link:?}");
     };
-    assert_eq!(text, "https://python.org");
+    assert_eq!(
+        text[..],
+        [InlineNode::Text("https://python.org".to_string())]
+    );
 }
 
 #[test]

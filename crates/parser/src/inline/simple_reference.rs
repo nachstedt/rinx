@@ -8,6 +8,7 @@
 
 use rinx_ast::{HyperlinkTarget, InlineNode, TargetName};
 
+use super::markup::one_text;
 use super::punctuation::{can_follow_end_string, can_precede_start_string};
 use super::simple_name::{group_ends, is_name_char};
 
@@ -95,7 +96,7 @@ fn simple_reference_node(name: &str, suffix_length: usize) -> InlineNode {
         }
     } else {
         InlineNode::Hyperlink {
-            text: name.to_string(),
+            text: one_text(name.to_string()),
             target: HyperlinkTarget::Reference(TargetName::new(name)),
             span: None,
         }
@@ -108,7 +109,7 @@ mod tests {
 
     fn named(name: &str) -> InlineNode {
         InlineNode::Hyperlink {
-            text: name.to_string(),
+            text: vec![InlineNode::Text(name.to_string())],
             target: HyperlinkTarget::Reference(TargetName::new(name)),
             span: None,
         }

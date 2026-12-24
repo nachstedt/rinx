@@ -17,7 +17,7 @@ use std::path::{Path, PathBuf};
 
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Directive, Document, ImageLoading, ImageOptions, InlineNode, Node,
-    Span, SubstitutionKind, for_each_inline_list, walk_nodes,
+    Span, SubstitutionKind, for_each_inline_list, inline_nodes, walk_nodes,
 };
 
 /// The files a site bundles, as paths from the source root — what
@@ -164,7 +164,7 @@ fn for_each_image(doc: &Document, visit: &mut dyn FnMut(&ImageOptions, Option<Sp
 fn download_paths(doc: &Document) -> Vec<(PathBuf, Option<Span>)> {
     let mut paths = Vec::new();
     let mut record = |inlines: &Vec<InlineNode>| {
-        for inline in inlines {
+        for inline in inline_nodes(inlines) {
             if let InlineNode::DownloadReference {
                 target,
                 link: true,

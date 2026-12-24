@@ -7,6 +7,7 @@ use rinx_ast::{InventorySelector, Span};
 use rinx_index::{ProjectIndex, relative_doc_href};
 
 use super::external_link::write_external_link;
+use crate::link::LinkWriter;
 use crate::resolution::{
     DOC_ENTRY_TYPE, ExternalHit, resolve_document, resolve_external, unresolved_kind,
 };
@@ -45,7 +46,7 @@ pub(super) struct DocRef<'a> {
 /// Sphinx, whose `intersphinx_disabled_reftypes` leaves `std:doc` out by
 /// default — a document name like `index` is too generic to guess at.
 pub(super) fn render_inline_doc_reference(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     reference: DocRef<'_>,
     index: &ProjectIndex,
     doc_path: &str,
@@ -76,10 +77,9 @@ pub(super) fn render_inline_doc_reference(
             write_external_link(html, &hit, doc_path, &html_escape::encode_text(display));
         }
         DocResolution::Unresolved(kind) => {
-            let _ = write!(
-                html,
-                "<a href=\"#\" class=\"broken-link\">{}</a>",
-                html_escape::encode_text(title.unwrap_or(target))
+            html.write_link(
+                format_args!("href=\"#\" class=\"broken-link\""),
+                html_escape::encode_text(title.unwrap_or(target)),
             );
             broken_links.push(BrokenLink {
                 kind,
@@ -168,7 +168,7 @@ pub(super) fn document_reference_target(index: &ProjectIndex, target_doc: &str) 
 /// Shared with `:any:`, so a document it finds is drawn exactly as `:doc:`
 /// draws one.
 pub(super) fn write_doc_link(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     index: &ProjectIndex,
     title: Option<&str>,
     target_doc: &str,
@@ -178,17 +178,22 @@ pub(super) fn write_doc_link(
         .or_else(|| index.document_title(target_doc))
         .unwrap_or(NO_TITLE);
     let href = relative_doc_href(target_doc, doc_path);
-    let _ = write!(
-        html,
-        "<a class=\"reference internal\" href=\"{}\"><span class=\"doc\">{}</span></a>",
-        html_escape::encode_double_quoted_attribute(&href),
-        html_escape::encode_text(text)
+    html.write_link(
+        format_args!(
+            "class=\"reference internal\" href=\"{}\"",
+            html_escape::encode_double_quoted_attribute(&href)
+        ),
+        format_args!(
+            "<span class=\"doc\">{}</span>",
+            html_escape::encode_text(text)
+        ),
     );
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::link::LinkState;
     use rinx_ast::InventoryName;
 
     /// A site holding a titled page, a titleless one and a page in a
@@ -215,7 +220,13 @@ mod tests {
             written_in: doc_path,
             ..reference
         };
-        render_inline_doc_reference(&mut html, reference, &index(), doc_path, &mut broken_links);
+        render_inline_doc_reference(
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
+            reference,
+            &index(),
+            doc_path,
+            &mut broken_links,
+        );
         (html, broken_links)
     }
 

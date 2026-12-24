@@ -3,7 +3,7 @@ use std::collections::BTreeSet;
 use rinx_ast::{
     Child, Directive, Document, DocumentAnchors, IndexEntry, InlineNode, Named, Node, SourceMap,
     TargetName, collect_toctrees, duplicate_explicit_targets, explicit_targets, for_each_child,
-    for_each_inline_list,
+    for_each_inline_list, inline_nodes,
 };
 use rinx_index::{
     DefinitionKey, DefinitionSites, EquationLocation, GenIndexEntry, GenIndexRedirect,
@@ -249,7 +249,7 @@ fn index_genindex_entries(
 /// an anchor.
 fn index_inline_index_entries(nodes: &[Node], doc_path: &str, index: &mut ProjectIndex) {
     for_each_inline_list(nodes, &mut |list| {
-        for node in list {
+        for node in inline_nodes(list) {
             match node {
                 InlineNode::RegistryReference {
                     target, index_id, ..

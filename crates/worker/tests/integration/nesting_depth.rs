@@ -6,10 +6,16 @@
 //! construct and the phase, so each construct holding blocks is nested in
 //! itself here and taken through all of them. A stack that is too small
 //! aborts the test process, naming the thread after the construct.
+//!
+//! Emphasis and links nest as well, inside the deepest block. Only Markdown
+//! can write that, so those trees are made by hand.
 
-use rinx_ast::{Diagnostic, DiagnosticCode, Document, Domain};
+use rinx_ast::{
+    Diagnostic, DiagnosticCode, Document, Domain, HyperlinkTarget, InlineNode, LinkDestination,
+    MAX_INLINE_NESTING, for_each_inline_list_mut, inline_plain_text,
+};
 use rinx_entity::{EntitySchema, NoReservedNames, load_schema};
-use rinx_parser::ParseCtx;
+use rinx_parser::{ParseCtx, Parsed};
 use serde::Deserialize;
 
 /// Three quarters of what a spawned thread gets, the language server's
@@ -170,11 +176,17 @@ struct Built {
     json_nesting: usize,
 }
 
-/// `text` taken through every phase of a build that walks a document.
-fn build(text: &str) -> Built {
+/// `text` parsed with the test schema.
+fn parse(text: &str) -> Parsed {
     let schema = schema();
     let ctx = ParseCtx::with_domain(Domain::Py).with_schema(&schema);
-    let parsed = rinx_parser::parse("deep.rst", text, &ctx);
+    rinx_parser::parse("deep.rst", text, &ctx)
+}
+
+/// What was parsed taken through every later phase of a build that walks a
+/// document.
+fn build(parsed: Parsed) -> Built {
+    let schema = schema();
     let _ = rinx_analyzer::report_duplicate_definitions(&parsed.document, &parsed.source_map);
     let json = serde_json::to_string(&parsed.document).expect("the document serializes");
 
@@ -221,7 +233,7 @@ fn test_every_construct_nested_without_end_builds_to_a_page_showing_an_error() {
         let text = nested(*nest, LEVELS);
 
         // When
-        let built = on_a_small_stack(name, move || build(&text));
+        let built = on_a_small_stack(name, move || build(parse(&text)));
 
         // Then
         let too_deep: Vec<_> = built
@@ -242,4 +254,93 @@ fn test_every_construct_nested_without_end_builds_to_a_page_showing_an_error() {
             built.json_nesting
         );
     }
+}
+
+/// Whether `parsed` was cut off for nesting too deeply.
+fn is_cut_off(parsed: &Parsed) -> bool {
+    parsed
+        .document
+        .diagnostics
+        .iter()
+        .any(|diagnostic| diagnostic.code == DiagnosticCode::BlockDepthExceeded)
+}
+
+/// `core` in `levels` links and emphases inside each other.
+fn nested_inline(core: Vec<InlineNode>, levels: usize) -> Vec<InlineNode> {
+    (0..levels).fold(core, |content, level| {
+        vec![if level % 4 == 0 {
+            InlineNode::Emphasis(content)
+        } else {
+            InlineNode::Hyperlink {
+                text: content,
+                target: HyperlinkTarget::embedded(LinkDestination::Uri(format!("#{level}"))),
+                span: None,
+            }
+        }]
+    })
+}
+
+/// As many levels of the construct `nest` writes as the parser follows, the
+/// text in the innermost one nested as deeply as inline content may be.
+fn deepest(nest: Nest) -> Parsed {
+    let (mut followed, mut cut_off) = (0, LEVELS);
+    while cut_off - followed > 1 {
+        let levels = usize::midpoint(followed, cut_off);
+        if is_cut_off(&parse(&nested(nest, levels))) {
+            cut_off = levels;
+        } else {
+            followed = levels;
+        }
+    }
+    let mut parsed = parse(&nested(nest, followed));
+    let mut deepened = 0;
+    for_each_inline_list_mut(&mut parsed.document.nodes, &mut |inlines| {
+        if inline_plain_text(inlines) == "innermost" {
+            *inlines = nested_inline(std::mem::take(inlines), MAX_INLINE_NESTING);
+            deepened += 1;
+        }
+    });
+    assert_eq!(deepened, 1);
+    parsed
+}
+
+#[test]
+fn test_the_deepest_text_in_the_deepest_block_builds_to_a_page() {
+    // Given
+    for (name, nest) in CONSTRUCTS {
+        // When
+        let built = on_a_small_stack(name, move || build(deepest(*nest)));
+
+        // Then — the outermost link alone is left of them
+        assert!(built.html.contains("<em>innermost</em>"), "{name}");
+        assert_eq!(built.html.matches("href=\"#").count(), 1, "{name}");
+        assert!(
+            built.json_nesting < MAX_JSON_NESTING,
+            "{name}: {}",
+            built.json_nesting
+        );
+    }
+}
+
+#[test]
+fn test_inline_content_nested_to_the_json_bound_is_refused_when_read_back() {
+    // Given — the objects and arrays of a text around the emphases, two each
+    let levels = MAX_JSON_NESTING / 2 - 4;
+    let json = format!(
+        r#"{}{{"Text":"core"}}{}"#,
+        r#"[{"Strong":"#.repeat(levels) + "[",
+        "]".to_string() + &"}]".repeat(levels)
+    );
+    assert!(json_nesting(&json) <= MAX_JSON_NESTING);
+
+    // When
+    let read = on_a_small_stack("read back", move || {
+        let mut reader = serde_json::Deserializer::from_str(&json);
+        reader.disable_recursion_limit();
+        Vec::<InlineNode>::deserialize(&mut reader).map_err(|error| error.to_string())
+    });
+
+    // Then
+    let error = read.expect_err("deeper than the parser writes");
+    assert!(error.contains("inline markup nests more than"), "{error}");
 }

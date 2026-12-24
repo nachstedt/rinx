@@ -10,9 +10,9 @@
 use std::path::{Path, PathBuf};
 
 use rinx_ast::{Document, Domain};
-use rinx_parser::{LoadedFile, ParseCtx, ParseFileLoader};
+use rinx_parser::{LoadedFile, ParseCtx, ParseFileLoader, Parsed};
 
-fn repository_root() -> PathBuf {
+pub(crate) fn repository_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()
@@ -20,7 +20,7 @@ fn repository_root() -> PathBuf {
 }
 
 /// Every reStructuredText document under `examples/` and `docs/`, sorted.
-fn corpus(root: &Path) -> Vec<PathBuf> {
+pub(crate) fn corpus(root: &Path) -> Vec<PathBuf> {
     fn collect(directory: &Path, found: &mut Vec<PathBuf>) {
         for entry in std::fs::read_dir(directory).expect("a readable directory") {
             let path = entry.expect("a directory entry").path();
@@ -55,15 +55,20 @@ impl ParseFileLoader for DiskFiles {
     }
 }
 
-/// `document` parsed as the build's parse action parses it, and the
-/// document the `.ast` it would write reads back as.
-fn parsed_and_read_back(document: &Path) -> (Document, Document) {
+/// `document` parsed as the build's parse action parses it.
+pub(crate) fn parse_from_disk(document: &Path) -> Parsed {
     let text = std::fs::read_to_string(document).expect("a readable document");
     let files = DiskFiles {
         document: document.to_string_lossy().into_owned(),
     };
     let ctx = ParseCtx::new(Domain::Py, &files);
-    let parsed = rinx_parser::parse(&files.document, &text, &ctx).document;
+    rinx_parser::parse(&files.document, &text, &ctx)
+}
+
+/// `document` parsed, and the document the `.ast` it would write reads back
+/// as.
+fn parsed_and_read_back(document: &Path) -> (Document, Document) {
+    let parsed = parse_from_disk(document).document;
     let ast = serde_json::to_string(&parsed).expect("the document serializes");
     let read_back = serde_json::from_str(&ast).expect("the `.ast` deserializes");
     (parsed, read_back)

@@ -492,7 +492,9 @@ mod tests {
         };
         assert_eq!(
             attribution,
-            &Some(vec![InlineNode::Emphasis("Sherlock Holmes".to_string())])
+            &Some(vec![InlineNode::Emphasis(vec![InlineNode::Text(
+                "Sherlock Holmes".to_string()
+            )])])
         );
     }
 

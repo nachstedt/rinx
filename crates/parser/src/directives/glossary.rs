@@ -432,7 +432,7 @@ mod tests {
         assert_eq!(
             term.text,
             [
-                InlineNode::Emphasis("big".to_string()),
+                InlineNode::Emphasis(vec![InlineNode::Text("big".to_string())]),
                 InlineNode::Text(" a \u{2013} b".to_string()),
             ]
         );

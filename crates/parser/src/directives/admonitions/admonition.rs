@@ -248,7 +248,7 @@ mod tests {
             title,
             Some(vec![
                 InlineNode::Text("Custom ".to_string()),
-                InlineNode::Emphasis("Title".to_string()),
+                InlineNode::Emphasis(vec![InlineNode::Text("Title".to_string())]),
             ])
         );
     }

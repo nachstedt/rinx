@@ -17,7 +17,8 @@ use crate::block_id::BlockId;
 use crate::chained_targets::ChainedTargets;
 use crate::children::{Child, for_each_child};
 use crate::directive::Directive;
-use crate::inline_node::InlineNode;
+use crate::inline_children::inline_nodes;
+use crate::inline_node::{InlineNode, inline_plain_text};
 use crate::link_destination::{HyperlinkTarget, LinkDestination};
 use crate::named::{NameId, Named};
 use crate::node::Node;
@@ -294,7 +295,7 @@ fn internal(name: &Named<TargetName>, site: TargetSite) -> ExplicitTarget<'_> {
 /// The targets `inlines` define: each `` _`text` ``, and the text of each
 /// embedded `` `text <destination>`_ ``, which docutils makes a target too.
 fn inline_targets<'a>(inlines: &'a [InlineNode], targets: &mut Vec<ExplicitTarget<'a>>) {
-    for inline in inlines {
+    for inline in inline_nodes(inlines) {
         match inline {
             InlineNode::InternalTarget { name, .. } => targets.push(ExplicitTarget {
                 kind: ExplicitTargetKind::Inline,
@@ -305,7 +306,9 @@ fn inline_targets<'a>(inlines: &'a [InlineNode], targets: &mut Vec<ExplicitTarge
                 target: HyperlinkTarget::Embedded { name, destination },
                 span,
             } => targets.push(ExplicitTarget {
-                name: name.clone().unwrap_or_else(|| TargetName::new(text)),
+                name: name
+                    .clone()
+                    .unwrap_or_else(|| TargetName::new(&inline_plain_text(text))),
                 kind: ExplicitTargetKind::Destination(destination),
                 written: None,
                 site: TargetSite::Span(*span),
@@ -366,7 +369,7 @@ mod tests {
 
     fn embedded(text: &str, uri: &str) -> Node {
         Node::paragraph(vec![InlineNode::Hyperlink {
-            text: text.to_string(),
+            text: vec![InlineNode::Text(text.to_string())],
             target: HyperlinkTarget::embedded(LinkDestination::Uri(uri.to_string())),
             span: None,
         }])
@@ -628,5 +631,30 @@ mod tests {
 
         // When / Then
         assert_eq!(duplicated(&[label("intro"), inline]), ["intro"]);
+    }
+
+    #[test]
+    fn test_explicit_targets_finds_those_inside_nested_markup() {
+        // Given — a link whose text is partly bold, and a target inside it
+        let nodes = vec![Node::paragraph(vec![InlineNode::Emphasis(vec![
+            InlineNode::Hyperlink {
+                text: vec![
+                    InlineNode::Text("the ".to_string()),
+                    InlineNode::Strong(vec![InlineNode::InternalTarget {
+                        name: TargetName::new("spot").into(),
+                        text: "spot".to_string(),
+                    }]),
+                ],
+                target: HyperlinkTarget::embedded(LinkDestination::Uri("u".to_string())),
+                span: None,
+            },
+        ])])];
+
+        // When
+        let targets = explicit_targets(&nodes);
+
+        // Then
+        let names: Vec<&str> = targets.iter().map(|target| target.name.as_str()).collect();
+        assert_eq!(names, ["the spot", "spot"]);
     }
 }

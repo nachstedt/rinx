@@ -19,7 +19,7 @@ use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use rinx_ast::{
     ButtonFlag, ButtonLink, ButtonTarget, Diagnostic, DiagnosticCode, Directive, InlineNode,
-    SemanticColor, TextAlign,
+    SemanticColor, TextAlign, inline_nodes,
 };
 
 use crate::context::ParseCtx;
@@ -115,7 +115,7 @@ fn report_nested_references(
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) {
-    for node in label.iter().filter(|node| node.renders_as_link()) {
+    for node in inline_nodes(label).filter(|node| node.renders_as_link()) {
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::ButtonLinkNestedReference,
             format!(

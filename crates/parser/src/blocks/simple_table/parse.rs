@@ -297,7 +297,10 @@ a      *emphasis*
         else {
             panic!("Expected Paragraph");
         };
-        assert_eq!(inlines[0], InlineNode::Emphasis("emphasis".to_string()));
+        assert_eq!(
+            inlines[0],
+            InlineNode::Emphasis(vec![InlineNode::Text("emphasis".to_string())])
+        );
     }
 
     #[test]
