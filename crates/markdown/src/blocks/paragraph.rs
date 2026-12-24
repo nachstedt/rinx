@@ -41,7 +41,7 @@ mod tests {
     fn test_read_ends_where_another_block_starts() {
         // Given
         let ending = ["# x", "> x", "- x", "1. x", "***", "```", "<div>"];
-        let continuing = ["#x", "2. x", "-", "1.", "    > x", "<a>", "=x"];
+        let continuing = ["#x", "2. x", "-", "1.", "    > x", "<a>", "[x]: y"];
 
         for (lines, ends) in [(ending, true), (continuing, false)] {
             for line in lines {

@@ -34,7 +34,7 @@ fn shortest_times(texts: &[String; 2], limit: u32, read: impl Fn(&str)) -> [Dura
 /// Reads the blocks of `text`.
 fn read_blocks(text: &str) {
     let document = parse(text, &Options { nesting_left: 32 });
-    assert!(!document.blocks.is_empty());
+    assert!(!document.blocks.is_empty() || !document.definitions.is_empty());
 }
 
 /// Reads the paragraph `text` is, and finds where each of its characters
@@ -82,6 +82,10 @@ fn test_time_grows_with_the_length_of_the_text() {
         ("a long line", "", "a * "),
         ("a long tag", "<a", " b"),
         ("a long heading", "#", " #"),
+        ("link definitions", "", "[a]: /u 't'\n"),
+        ("open link titles", "", "[a]: /u\n\"b\n=\n"),
+        ("open link labels", "", "[a\n=\n"),
+        ("an open link title", "[a]: /u '", "\\'"),
         ("blank lines", "- - - a", "\n"),
     ];
 

@@ -1,5 +1,5 @@
-The block rules and character classes of this crate are ported from
-markdown-it-py 4.4, itself a port of markdown-it. Both are under the MIT
+The block rules, link helpers and character tables of this crate are ported
+from markdown-it-py 4.4, itself a port of markdown-it. Both are under the MIT
 licence:
 
 --------------------------------------------------------------------------------

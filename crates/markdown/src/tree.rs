@@ -6,6 +6,7 @@
 
 use std::ops::Range;
 
+use crate::definitions::LinkDefinition;
 use crate::text::{Slice, Text, ZeroBasedPosition};
 
 /// What [`crate::parse`] reads from a text.
@@ -13,6 +14,11 @@ use crate::text::{Slice, Text, ZeroBasedPosition};
 pub struct Document<'a> {
     /// The blocks, in the order they are written.
     pub blocks: Vec<Block<'a>>,
+    /// Every link definition, wherever it stands, in the order they are
+    /// written. Several may have one label:
+    /// [`LinkDefinitions::enter`](crate::LinkDefinitions::enter) decides which
+    /// counts.
+    pub definitions: Vec<LinkDefinition>,
 }
 
 /// One block and where it stands.
