@@ -2,22 +2,20 @@
 //! documentation sites — Sphinx or rinx — can link into it.
 //!
 //! The inventory is a projection of the [`ProjectIndex`] and nothing more:
-//! every entry's URI is built by the very function the renderer uses for a
-//! link to the same target (`relative_doc_href`,
-//! `domain_object_anchor`), so an entry cannot point somewhere a page's
-//! own link would not.
+//! what it lists and where each is comes from [`super::site_targets`], so an
+//! entry cannot point somewhere a page's own link would not.
 
 use std::fs;
 
 use anyhow::{Context, Result};
 use rinx_ast::{ObjectType, PyObjectType};
-use rinx_index::DomainIndex;
-use rinx_index::{ProjectIndex, relative_doc_href};
+use rinx_index::{DomainIndex, ProjectIndex, SEARCH_PAGE};
 use rinx_inventory::{EntryType, Inventory, InventoryEntry, write_inventory};
 use rinx_renderer::{MODINDEX_PATH, MODINDEX_TITLE, config};
 
 use super::artifact_json::read_artifact;
 use super::cli_args::flag_value;
+use super::site_targets::{document_paths, objects, page_uri, terms};
 
 /// Sphinx's priority for an entry search should not list (every `std`
 /// entry but an option).
@@ -54,7 +52,8 @@ pub(crate) fn cmd_inventory(args: &[String]) -> Result<()> {
 }
 
 /// Every target the site defines, as Sphinx would list it — including the
-/// module index's two labels when the index says the site writes it.
+/// module index's two labels and the search page's when the index says the
+/// site writes them.
 fn build_inventory(index: &ProjectIndex, project: &str, version: &str) -> Inventory {
     let mut entries = document_entries(index);
     entries.extend(label_entries(index));
@@ -63,6 +62,9 @@ fn build_inventory(index: &ProjectIndex, project: &str, version: &str) -> Invent
     entries.push(genindex_entry());
     if index.domain_indices.contains(&DomainIndex::PyModindex) {
         entries.extend(modindex_entries());
+    }
+    if index.search {
+        entries.push(search_entry());
     }
     Inventory {
         project: project.to_string(),
@@ -73,18 +75,9 @@ fn build_inventory(index: &ProjectIndex, project: &str, version: &str) -> Invent
 
 /// One `std:doc` per page, named by its extensionless path and showing its
 /// title — the entry an external `` :doc: `` resolves against. A page with no
-/// title is listed too, since a `:doc:` reaches one; `page_order` is still
-/// read so an index written before `documents` existed loses nothing.
+/// title is listed too, since a `:doc:` reaches one.
 fn document_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
-    let mut paths: Vec<&String> = index
-        .document_titles
-        .keys()
-        .chain(&index.documents)
-        .chain(&index.page_order)
-        .collect();
-    paths.sort();
-    paths.dedup();
-    paths
+    document_paths(index)
         .into_iter()
         .map(|doc_path| InventoryEntry {
             name: docname(doc_path),
@@ -116,43 +109,28 @@ fn label_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
         .collect()
 }
 
-/// One `std:term` per glossary term, named as its glossary spells it.
+/// One `std:term` per glossary term.
 fn term_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
-    index
-        .glossary_terms
-        .iter()
-        .map(|(term, location)| InventoryEntry {
-            name: term.as_str().to_string(),
+    terms(index)
+        .map(|term| InventoryEntry {
+            name: term.name.to_string(),
             entry_type: entry_type("std:term"),
             priority: HIDDEN_FROM_SEARCH,
-            uri: format!("{}#{}", page_uri(&location.doc_path), location.anchor),
+            uri: term.uri(),
             display_name: None,
         })
         .collect()
 }
 
-/// One entry per domain object and `.. option::`, named as its definition
-/// spelled it — Sphinx resolves these names case-sensitively, so
-/// `PyObject_Malloc` and `PyObject_MALLOC` are two entries.
+/// One entry per domain object and `.. option::`.
 fn domain_object_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
-    index
-        .domain_objects
-        .iter()
-        .flat_map(|(name, object_types)| {
-            let name = name.as_str();
-            object_types
-                .iter()
-                .map(move |(object_type, doc_path)| InventoryEntry {
-                    name: name.to_string(),
-                    entry_type: entry_type(&object_type.domain_qualified_str()),
-                    priority: domain_object_priority(*object_type),
-                    uri: format!(
-                        "{}#{}",
-                        page_uri(doc_path),
-                        rinx_ast::domain_object_anchor(*object_type, name)
-                    ),
-                    display_name: None,
-                })
+    objects(index)
+        .map(|(object_type, object)| InventoryEntry {
+            name: object.name.to_string(),
+            entry_type: entry_type(&object_type.domain_qualified_str()),
+            priority: domain_object_priority(object_type),
+            uri: object.uri(),
+            display_name: None,
         })
         .collect()
 }
@@ -193,9 +171,15 @@ fn modindex_entries() -> [InventoryEntry; 2] {
     })
 }
 
-/// A document's page, relative to the site root.
-fn page_uri(doc_path: &str) -> String {
-    relative_doc_href(doc_path, "")
+/// The search page's label, as Sphinx always lists it.
+fn search_entry() -> InventoryEntry {
+    InventoryEntry {
+        name: "search".to_string(),
+        entry_type: entry_type("std:label"),
+        priority: HIDDEN_FROM_SEARCH,
+        uri: SEARCH_PAGE.path.to_string(),
+        display_name: Some(SEARCH_PAGE.title.to_string()),
+    }
 }
 
 /// A document path without its source extension, which is what Sphinx calls
@@ -488,9 +472,23 @@ mod tests {
     }
 
     #[test]
-    fn test_page_uri_swaps_the_extension() {
-        // Given / When / Then
-        assert_eq!(page_uri("guide/install.rst"), "guide/install.html");
+    fn test_build_inventory_lists_the_search_page_only_with_search() {
+        // Given
+        let with = ProjectIndex {
+            search: true,
+            ..ProjectIndex::default()
+        };
+        let without = ProjectIndex::default();
+
+        // When
+        let listed = build_inventory(&with, "Demo", "1.0");
+        let unlisted = build_inventory(&without, "Demo", "1.0");
+
+        // Then — as Sphinx's own `objects.inv` lists it
+        let entry = find(&listed, "std:label", "search");
+        assert_eq!(entry.uri, "search.html");
+        assert_eq!(entry.display_name.as_deref(), Some("Search Page"));
+        assert!(unlisted.entries.iter().all(|entry| entry.name != "search"));
     }
 
     #[test]

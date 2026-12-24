@@ -318,11 +318,13 @@ fn test_the_folded_index_equals_build_project_index_on_the_examples() {
 
         // When
         let documents = crate::project::parse_project_documents(&discovered);
-        let built = rinx_analyzer::build_project_index(
+        let mut built = rinx_analyzer::build_project_index(
             &documents,
             "index",
             &rinx_entity::EntitySchema::empty(),
         );
+        // A build input rather than anything the documents say.
+        built.search = true;
 
         // Then
         assert!(!documents.is_empty(), "{folder} holds documents");

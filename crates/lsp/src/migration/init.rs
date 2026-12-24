@@ -192,6 +192,30 @@ mod tests {
     }
 
     #[test]
+    fn test_init_from_sphinx_turns_search_off_for_a_document_taking_its_page() {
+        // Given — one project with a root `search.rst`, one without
+        let taken = temp_tree(
+            "search_taken",
+            &[
+                ("conf.py", "exclude_patterns = []\n"),
+                ("index.rst", "Home\n====\n"),
+                ("search.rst", "Search\n======\n"),
+            ],
+        );
+        let free = temp_tree(
+            "search_free",
+            &[("conf.py", ""), ("index.rst", "Home\n====\n")],
+        );
+
+        // When
+        let plan = |root: &Path| init_from_sphinx(root, &InitOptions::default()).expect("a plan");
+
+        // Then
+        assert!(created(&plan(&taken), &taken, "BUILD.bazel").contains("    search = False,\n"));
+        assert!(!created(&plan(&free), &free, "BUILD.bazel").contains("search ="));
+    }
+
+    #[test]
     fn test_init_from_sphinx_carries_parser_settings_over_without_a_parse_config() {
         // Given
         let index = ("index.rst", "Home\n====\n");

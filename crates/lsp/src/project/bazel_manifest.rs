@@ -182,6 +182,9 @@ struct ManifestSite {
     entity_templates: Vec<ManifestFile>,
     #[serde(default)]
     domain_indices: Vec<String>,
+    /// Absent where the rules are older than the search: the site has none.
+    #[serde(default)]
+    search: bool,
     #[serde(default)]
     strict_links: bool,
 }
@@ -412,6 +415,7 @@ impl Reader<'_> {
             strict_links: parsed.site.strict_links,
             intersphinx: self.intersphinx(parsed.inventories),
             domain_indices: self.domain_indices(&parsed.site.domain_indices),
+            search: parsed.site.search,
             site: Some(site),
             presentation: self.presentation(&parsed.site),
             config_files: std::mem::take(&mut self.files),
@@ -1231,6 +1235,25 @@ mod tests {
             [DomainIndex::PyModindex].into_iter().collect()
         );
         assert_eq!(codes(&reading), ["bazel.invalid-setting"]);
+    }
+
+    #[test]
+    fn test_the_sites_search_is_read_and_absent_from_an_older_manifest() {
+        for (site, expected) in [
+            (json!({"search": true}), true),
+            (json!({"search": false}), false),
+            (json!({}), false),
+        ] {
+            // Given
+            let text = manifest(vec![], site.clone());
+
+            // When
+            let reading = read(&text, &[CONFIG]);
+
+            // Then
+            assert_eq!(reading.model.settings.search, expected, "{site}");
+            assert!(reading.findings.is_empty(), "{site}");
+        }
     }
 
     #[test]

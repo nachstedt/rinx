@@ -11,9 +11,10 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use rinx_ast::Domain;
+use rinx_index::{SEARCH_PAGE, relative_doc_href};
 use rinx_parser::ParserConfig;
 
-use super::build_file::BuildFile;
+use super::build_file::{BuildFile, SiteSearch};
 use super::finding::MigrationFinding;
 use super::module_bazel::{MODULE_FILE, appended_dependency, depends_on_rinx, new_module};
 use super::package::{PackageListing, enclosing_module, is_rst, list_package, relative_to};
@@ -97,6 +98,18 @@ fn parser_config_text(config: &ParserConfig) -> String {
     .collect()
 }
 
+/// Whether one of `documents`, each relative to `package`, is written where
+/// the site's search page is, which the build refuses.
+///
+/// The build names a page by its document's path from the workspace's root, so
+/// only a project standing there can.
+fn takes_the_search_page(documents: &BTreeSet<String>, package: &str) -> bool {
+    package.is_empty()
+        && documents
+            .iter()
+            .any(|document| relative_doc_href(document, "") == SEARCH_PAGE.path)
+}
+
 /// What migrating `project` writes, or `None` when it is no Sphinx project.
 pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Option<MigrationPlan> {
     let ProjectSource::SphinxConf { .. } = project.model().source else {
@@ -147,6 +160,11 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
     }
     reads.extend(options.parse_data.iter().cloned());
 
+    let search = if takes_the_search_page(&documents, &package) {
+        SiteSearch::PageTaken
+    } else {
+        SiteSearch::On
+    };
     let mut srcs_excludes = srcs_excludes(&listing.rst_files, &documents);
     srcs_excludes.extend(
         listing
@@ -229,6 +247,7 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
         parse_config,
         config: SITE_CONFIG_FILE.to_string(),
         py_modindex: facts.py_modindex && py_modules,
+        search,
     };
     create(BUILD_FILE, build.render());
     let site = site_settings(&facts, settings, &package, project.root_doc());
@@ -377,6 +396,21 @@ mod tests {
             parser_config_text(&off),
             "add_function_parentheses = false\n"
         );
+    }
+
+    #[test]
+    fn test_takes_the_search_page_only_for_a_document_at_the_workspace_root() {
+        // Given
+        let documents = |names: &[&str]| names.iter().map(|name| (*name).to_string()).collect();
+        let root_search = documents(&["index.rst", "search.rst"]);
+
+        // When / Then
+        assert!(takes_the_search_page(&root_search, ""));
+        assert!(!takes_the_search_page(&root_search, "docs"));
+        assert!(!takes_the_search_page(
+            &documents(&["guide/search.rst"]),
+            ""
+        ));
     }
 
     #[test]

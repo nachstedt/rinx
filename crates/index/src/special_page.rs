@@ -23,6 +23,12 @@ const GENINDEX: SpecialPage = SpecialPage {
     title: "Index",
 };
 
+/// The search page, which a site writes unless its `search` is off.
+pub const SEARCH_PAGE: SpecialPage = SpecialPage {
+    path: "search.html",
+    title: "Search Page",
+};
+
 impl ProjectIndex {
     /// The special page the label `name` names, if this site writes it.
     ///
@@ -30,7 +36,8 @@ impl ProjectIndex {
     /// titled "Module Index" — and `py-modindex` exist only for a site whose
     /// `domain_indices` enables the Python Module Index: Sphinx predefines
     /// them unconditionally and links a page it may never write, where this
-    /// build reports the link broken instead. A label a document defines is
+    /// build reports the link broken instead. `search` exists only for a site
+    /// with [`Self::search`], for the same reason. A label a document defines is
     /// looked up before this, so it wins.
     #[must_use]
     pub fn special_page(&self, name: &TargetName) -> Option<SpecialPage> {
@@ -45,6 +52,7 @@ impl ProjectIndex {
                 path: modindex.page_path(),
                 title: modindex.title(),
             }),
+            "search" if self.search => Some(SEARCH_PAGE),
             _ => None,
         }
     }
@@ -109,8 +117,26 @@ mod tests {
     }
 
     #[test]
+    fn test_special_page_knows_the_search_page_when_the_site_has_search() {
+        // Given
+        let index = ProjectIndex {
+            search: true,
+            ..ProjectIndex::default()
+        };
+
+        // When / Then — the title Sphinx gives it
+        assert_eq!(
+            index.special_page(&TargetName::new("search")),
+            Some(SpecialPage {
+                path: "search.html",
+                title: "Search Page",
+            })
+        );
+    }
+
+    #[test]
     fn test_special_page_knows_nothing_else() {
-        // Given — this build writes no search page
+        // Given — a site without search
         let index = index_with_modindex();
 
         // When / Then

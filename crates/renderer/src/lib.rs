@@ -50,7 +50,7 @@ pub use math::MathError;
 pub use nav::{PageLink, ResolvedNavEntry};
 pub use page::{
     MODINDEX_PATH, MODINDEX_TITLE, PageMeta, css_relative_path, page_title, render_document_page,
-    render_genindex, render_modindex, render_page,
+    render_genindex, render_modindex, render_page, render_search_page,
 };
 pub use page_assets::{DiagramPictures, ImageLocator, PageAssets};
 pub use reference_target::{Destination, ReferenceResolver, ReferenceTarget};

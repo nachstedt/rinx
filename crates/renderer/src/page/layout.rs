@@ -49,6 +49,10 @@ pub struct PageMeta<'a> {
     /// available to the template. Filled in by [`Self::with_navigation`] from
     /// [`ProjectIndex::domain_indices`], the site's `domain_indices`.
     pub has_modindex: bool,
+    /// Whether the site has a search, making `search` available to the
+    /// template (see [`search_context`]). Filled in by
+    /// [`Self::with_navigation`] from [`ProjectIndex::search`].
+    pub has_search: bool,
     /// The previous and next pages in reading order, for the template's
     /// page-relation links. Both `None` for a page no toctree reaches.
     pub previous: Option<PageLink>,
@@ -58,7 +62,7 @@ pub struct PageMeta<'a> {
 impl PageMeta<'_> {
     /// Fills in everything that can be derived from the project index: the
     /// sidebar's entries, the page's neighbours, and whether the site writes
-    /// a module index to link.
+    /// a module index to link and has a search.
     ///
     /// The sidebar expands the *root documents'* toctrees, which is what makes
     /// it the same tree on every page while still marking the current one;
@@ -74,6 +78,7 @@ impl PageMeta<'_> {
         self.has_modindex = index
             .domain_indices
             .contains(&rinx_index::DomainIndex::PyModindex);
+        self.has_search = index.search;
         self
     }
 }
@@ -105,6 +110,7 @@ pub fn render_page(
         ))
     });
 
+    let search = meta.has_search.then(|| search_context(meta.doc_path));
     let version_switcher = version_switcher_context(config, meta.doc_path);
     let nav_tree: Vec<&ResolvedNavEntry> = meta
         .nav_groups
@@ -131,8 +137,37 @@ pub fn render_page(
         prev => &meta.previous,
         next => &meta.next,
         version_switcher => version_switcher,
+        search => search,
     };
     tmpl.render(ctx).context("Failed to render template")
+}
+
+/// The name `rinx_site` copies the search script under, at the site root.
+const SEARCH_SCRIPT: &str = "search.js";
+
+/// What the template needs to offer the site's search on the page at
+/// `doc_path`: where the script and the search page are, and `root`, the way
+/// to the site root, which the script puts in front of every page it links
+/// (`docs/decisions/053-search.md` §3).
+fn search_context(doc_path: &str) -> minijinja::Value {
+    let path = |file| minijinja::Value::from_safe_string(css_relative_path(doc_path, file));
+    minijinja::context! {
+        script => path(SEARCH_SCRIPT),
+        root => minijinja::Value::from_safe_string(site_root(doc_path)),
+        page_href => path(rinx_index::SEARCH_PAGE.path),
+    }
+}
+
+/// The relative path from the page at `doc_path` to the site root, always
+/// ending in `/`: `./` at the root itself, since an empty reference means the
+/// page it is written on.
+pub(super) fn site_root(doc_path: &str) -> String {
+    let route = css_relative_path(doc_path, "");
+    if route.is_empty() {
+        "./".to_string()
+    } else {
+        route
+    }
 }
 
 /// The name `rinx_site` copies the version switcher's script under, next to
@@ -194,6 +229,61 @@ mod tests {
 
         // Then
         assert_eq!(result, "../../default.css");
+    }
+
+    #[test]
+    fn test_site_root_always_ends_in_a_slash() {
+        // Given / When / Then
+        assert_eq!(site_root("index.rst"), "./");
+        assert_eq!(site_root("team_a/index.rst"), "../");
+        assert_eq!(site_root("examples/team_b/index.rst"), "../../");
+    }
+
+    #[test]
+    fn test_search_context_leads_to_the_site_root_files() {
+        // Given
+        let context = search_context("team_a/index.rst");
+
+        // When
+        let value = |name| context.get_attr(name).unwrap().to_string();
+
+        // Then
+        assert_eq!(value("script"), "../search.js");
+        assert_eq!(value("root"), "../");
+        assert_eq!(value("page_href"), "../search.html");
+    }
+
+    /// A template showing what it is given of the search.
+    const SEARCH_TEMPLATE: &str =
+        "{% if search %}{{ search.script }} {{ search.root }} {{ search.page_href }}{% endif %}";
+
+    fn search_shown(index: &ProjectIndex) -> String {
+        let config = SiteConfig::default();
+        let meta = PageMeta {
+            doc_path: "guide/a.rst",
+            source_path: "guide/a.rst",
+            ..PageMeta::default()
+        }
+        .with_navigation(index, &config);
+        render_page("", SEARCH_TEMPLATE, &config, &meta).unwrap()
+    }
+
+    #[test]
+    fn test_render_page_gives_the_template_the_search_unescaped() {
+        // Given
+        let index = ProjectIndex {
+            search: true,
+            ..ProjectIndex::default()
+        };
+
+        // When / Then
+        assert_eq!(search_shown(&index), "../search.js ../ ../search.html");
+    }
+
+    #[test]
+    fn test_render_page_leaves_search_undefined_without_one() {
+        // Given / When / Then
+        assert_eq!(search_shown(&ProjectIndex::default()), "");
     }
 
     #[test]

@@ -60,6 +60,7 @@
     "entity_schema": { "source": "reqs/entities.toml" },
     "entity_templates": [],
     "label": "//:site",
+    "search": true,
     "strict_links": false,
     "template": { "source": "page.html" }
   },

@@ -5,11 +5,13 @@
 //! [`parse`], [`validate_toctree`], [`extract_doctests`] and
 //! [`embed_assets`] are the per-document Phase 1 actions; [`index`] is the
 //! single Phase 2 merge;
-//! [`render`], [`genindex`] and [`modindex`] are Phase 3, [`validate_assets`] checks the
+//! [`render`], [`genindex`], [`modindex`], [`inventory`], [`search_page`] and
+//! [`search_symbols`] are Phase 3, [`validate_assets`] checks the
 //! bundled images and downloads after it, and [`lsp`] serves the language
 //! server over stdio, the editor's preview included. [`artifact_json`] reads an
 //! earlier phase's output back, [`cli_args`] holds the flag parsing
-//! they share, [`diagnostics`] the warning formatting [`parse`] and
+//! they share, [`site_targets`] what [`inventory`] and [`search_symbols`]
+//! both list, [`diagnostics`] the warning formatting [`parse`] and
 //! [`render`] share — each filtering through `rinx_ast::retain_reportable`
 //! first, the `.. noqa:` filter the language server shares — and
 //! [`parse_files`] the filesystem loader that resolves `.. csv-table::`'s
@@ -40,6 +42,9 @@ mod parse_files;
 mod parse_inputs;
 mod relocated_files;
 mod render;
+mod search_page;
+mod search_symbols;
+mod site_targets;
 mod validate_assets;
 mod validate_toctree;
 
@@ -56,5 +61,7 @@ pub(crate) use modindex::cmd_modindex;
 pub(crate) use needs_schema::cmd_needs_schema;
 pub(crate) use parse::cmd_parse;
 pub(crate) use render::cmd_render;
+pub(crate) use search_page::cmd_search_page;
+pub(crate) use search_symbols::cmd_search_symbols;
 pub(crate) use validate_assets::cmd_validate_assets;
 pub(crate) use validate_toctree::cmd_validate_toctree;

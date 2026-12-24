@@ -273,6 +273,10 @@ pub struct ProjectSettings {
     /// The domain index pages the site writes, which `:ref:` may name — a
     /// `rinx_site`'s `domain_indices`; none otherwise.
     pub domain_indices: BTreeSet<DomainIndex>,
+    /// Whether the site has a search page, which `:ref:` may name — a
+    /// `rinx_site`'s `search`; always otherwise, as Sphinx writes one and so
+    /// does a `rinx_site` that says nothing.
+    pub search: bool,
     /// The files besides `conf.py` the project's configuration was read
     /// from — the `ubproject.toml` and `schemas.json` of sphinx-needs — so
     /// a change to one is a change of configuration.
@@ -309,6 +313,7 @@ impl Default for ProjectSettings {
             strict_links: false,
             intersphinx: IntersphinxSettings::default(),
             domain_indices: BTreeSet::new(),
+            search: true,
             config_files: Vec::new(),
             conf_facts: None,
         }

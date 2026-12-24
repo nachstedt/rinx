@@ -36,6 +36,7 @@ mod pipeline_basics;
 mod reference_matching;
 mod registry_roles;
 mod rendering;
+mod search;
 mod smart_typography;
 mod sorted_glossary;
 mod title_markup;

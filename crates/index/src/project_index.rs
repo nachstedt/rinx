@@ -214,6 +214,11 @@ pub struct ProjectIndex {
     /// when the index is built and never merged.
     #[serde(default)]
     pub domain_indices: BTreeSet<DomainIndex>,
+    /// Whether the site has a search (`rinx_site`'s `search`): every page
+    /// offers it, and `search.html` exists for `:ref:` to link. A build input
+    /// like `domain_indices`, never merged.
+    #[serde(default)]
+    pub search: bool,
     /// The definitions two or more documents claim, which the families above
     /// therefore leave out — see [`AmbiguousDefinitions`].
     #[serde(default, skip_serializing_if = "AmbiguousDefinitions::is_empty")]
@@ -402,8 +407,8 @@ impl ProjectIndex {
         self.entity_updates.extend(other.entity_updates);
         // root_documents, page_order, section_numbers, element_numbers,
         // entity_backlinks and entity_update_history are built globally from the whole graph, so
-        // they are recomputed rather than merged; external_inventories and
-        // domain_indices are build inputs no document contributes to, so
+        // they are recomputed rather than merged; external_inventories,
+        // domain_indices and search are build inputs no document contributes to, so
         // they are kept as they are
     }
 
@@ -758,6 +763,33 @@ mod tests {
 
         // Then
         assert_eq!(stale.external_inventories.len(), 1);
+    }
+
+    #[test]
+    fn test_merge_keeps_whether_the_base_index_has_search() {
+        // Given
+        let mut index = ProjectIndex {
+            search: true,
+            ..ProjectIndex::default()
+        };
+
+        // When — a document's analysis, which knows of no setting
+        index.merge(ProjectIndex::default());
+
+        // Then
+        assert!(index.search);
+    }
+
+    #[test]
+    fn test_an_index_written_without_search_reads_as_having_none() {
+        // Given
+        let json = r#"{"targets":{},"document_titles":{}}"#;
+
+        // When
+        let index: ProjectIndex = serde_json::from_str(json).unwrap();
+
+        // Then
+        assert!(!index.search);
     }
 
     #[test]
