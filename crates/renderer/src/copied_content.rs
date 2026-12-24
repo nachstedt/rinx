@@ -39,6 +39,16 @@ pub(crate) struct CopiedContent<'a> {
 }
 
 impl<'a> CopiedContent<'a> {
+    /// Some content of another document, on the page of `page_source`.
+    #[cfg(test)]
+    pub(crate) const fn on_page_of(page_source: &'a str) -> Self {
+        Self {
+            page_source,
+            withholds_ids: true,
+            updates: Vec::new(),
+        }
+    }
+
     /// The document of the page the copy is on.
     pub(crate) fn page_source(&self) -> &'a str {
         self.page_source
@@ -202,7 +212,7 @@ reported!(
 #[cfg(test)]
 mod tests {
     use rinx_ast::{
-        Directive, EntityUpdate, EntityUpdateSource, HyperlinkTarget, InlineNode,
+        AdvisoryTitle, Directive, EntityUpdate, EntityUpdateSource, HyperlinkTarget, InlineNode,
         InventorySelector, LinkDestination, ResolvedLanguage, TargetName, UpdateTarget,
     };
     use rinx_index::ProjectIndex;
@@ -288,6 +298,26 @@ mod tests {
             assert_eq!(ctx.linenothreshold, None);
             assert!(!ctx.highlight_force);
         });
+    }
+
+    #[test]
+    fn test_render_justification_leads_a_markdown_link_from_the_page_it_is_written_on() {
+        // Given
+        let link = Node::paragraph(vec![InlineNode::Hyperlink {
+            text: vec![InlineNode::Text("a".to_string())],
+            target: HyperlinkTarget::Uri {
+                uri: "a.html".to_string(),
+                title: AdvisoryTitle::new("A"),
+            },
+            span: None,
+        }]);
+        let index = index_with("specs/updates.md", vec![link]);
+
+        // When
+        let html = on_page(&index, |ctx| render_justification(0, ctx));
+
+        // Then
+        assert_eq!(html, "<p><a href=\"specs/a.html\" title=\"A\">a</a></p>\n");
     }
 
     #[test]

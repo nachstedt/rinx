@@ -86,6 +86,7 @@ macro_rules! inline_list_walker {
                     | Node::AnonymousTarget { .. }
                     | Node::LiteralBlock { .. }
                     | Node::DoctestBlock { .. }
+                    | Node::RawHtml { .. }
                     | Node::Comment
                     | Node::Transition { .. } => {}
                 }

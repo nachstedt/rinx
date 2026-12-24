@@ -135,6 +135,7 @@ fn lower_list_table_rows(
             .map(|cell_item| TableCell {
                 colspan: 1,
                 rowspan: 1,
+                align: None,
                 content: cell_item.nodes.clone(),
             })
             .collect();

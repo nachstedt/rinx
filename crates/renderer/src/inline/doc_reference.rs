@@ -77,10 +77,7 @@ pub(super) fn render_inline_doc_reference(
             write_external_link(html, &hit, doc_path, &html_escape::encode_text(display));
         }
         DocResolution::Unresolved(kind) => {
-            html.write_link(
-                format_args!("href=\"#\" class=\"broken-link\""),
-                html_escape::encode_text(title.unwrap_or(target)),
-            );
+            html.write_broken_link("#", html_escape::encode_text(title.unwrap_or(target)));
             broken_links.push(BrokenLink {
                 kind,
                 target: target.to_string(),

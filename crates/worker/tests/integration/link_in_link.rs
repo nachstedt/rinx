@@ -10,8 +10,8 @@ use std::collections::BTreeSet;
 
 use rinx_analyzer::{IndexSettings, build_project_index_reporting};
 use rinx_ast::{
-    ChildMut, Document, Domain, HyperlinkTarget, InlineNode, LinkDestination, Node,
-    NumberReferenceRefusal, RoleRefusal, for_each_child_mut, inline_nodes,
+    ChildMut, Document, Domain, HyperlinkTarget, InlineNode, Node, NumberReferenceRefusal,
+    RoleRefusal, for_each_child_mut, inline_nodes,
 };
 use rinx_entity::{EntitySchema, NoReservedNames, load_schema};
 use rinx_parser::ParseCtx;
@@ -21,7 +21,7 @@ use rinx_renderer::{EmbeddedAssets, EntityTemplates};
 use super::ast_round_trip::{corpus, parse_from_disk, repository_root};
 
 /// How many kinds of [`InlineNode`] there are, the last [`kind`] and one.
-const KINDS: usize = 30;
+const KINDS: usize = 32;
 
 /// A number for each kind of inline node. A kind added later does not compile
 /// here: number it, raise [`KINDS`] and write it in [`SAMPLES`].
@@ -57,6 +57,8 @@ const fn kind(node: &InlineNode) -> usize {
         InlineNode::EquationReference { .. } => 27,
         InlineNode::SubstitutionReference { .. } => 28,
         InlineNode::InlineImage(_) => 29,
+        InlineNode::RawHtml(_) => 30,
+        InlineNode::LineBreak => 31,
     }
 }
 
@@ -183,9 +185,10 @@ fn schema() -> EntitySchema {
 fn linked(content: Vec<InlineNode>) -> Vec<InlineNode> {
     vec![InlineNode::Hyperlink {
         text: vec![InlineNode::Strong(content)],
-        target: HyperlinkTarget::embedded(LinkDestination::Uri(
-            "https://outer.example".to_string(),
-        )),
+        target: HyperlinkTarget::Uri {
+            uri: "https://outer.example".to_string(),
+            title: None,
+        },
         span: None,
     }]
 }
@@ -279,15 +282,17 @@ fn test_every_kind_of_inline_node_in_a_link_leaves_the_one_link() {
         let leads_nowhere = markup.contains("nowhere") || *markup == "|lost|";
         assert_eq!(alone.contains("broken-link"), leads_nowhere, "{alone}");
         assert_eq!(links(in_link), Some(1), "{in_link}");
+        assert_eq!(in_link.contains("broken-link"), leads_nowhere, "{in_link}");
         assert!(
             in_link.contains("<a href=\"https://outer.example\"><strong>"),
             "{in_link}"
         );
     }
 
-    // Then — all but the two the parser replaces, which the next test covers
+    // Then — all but those reStructuredText has no markup for or the parser
+    // replaces, which `test_what_no_markup_gives_…` covers
     let missing: Vec<usize> = (0..KINDS).filter(|kind| !kinds.contains(kind)).collect();
-    assert_eq!(missing, [18, 28]);
+    assert_eq!(missing, [18, 28, 30, 31]);
 }
 
 #[test]
@@ -313,8 +318,8 @@ fn test_a_heading_links_back_to_the_contents_unless_it_holds_a_link() {
 }
 
 #[test]
-fn test_what_the_parser_replaces_is_no_link_in_a_link_either() {
-    // Given — neither is in a document as parsed
+fn test_what_no_markup_gives_is_no_link_in_a_link_either() {
+    // Given — none is in a document parsed from reStructuredText
     let content = vec![
         InlineNode::SubstitutionReference {
             name: "a".to_string(),
@@ -325,6 +330,9 @@ fn test_what_the_parser_replaces_is_no_link_in_a_link_either() {
             refusal: RoleRefusal::NumberReference(NumberReferenceRefusal::External),
             span: None,
         },
+        InlineNode::RawHtml("<b>".to_string()),
+        InlineNode::LineBreak,
+        InlineNode::RawHtml("</b>".to_string()),
     ];
     let paragraph = Node::paragraph(linked(content));
 
@@ -333,6 +341,7 @@ fn test_what_the_parser_replaces_is_no_link_in_a_link_either() {
 
     // Then
     assert_eq!(links(&html), Some(1), "{html}");
+    assert!(html.contains("<b><br />\n</b>"), "{html}");
 }
 
 /// Puts the content of every paragraph of `nodes` in a link.

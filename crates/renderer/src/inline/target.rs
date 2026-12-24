@@ -88,7 +88,9 @@ pub(crate) fn reference_target(
         | InlineNode::Math { .. }
         | InlineNode::Code { .. }
         | InlineNode::SubstitutionReference { .. }
-        | InlineNode::InlineImage(_) => None,
+        | InlineNode::InlineImage(_)
+        | InlineNode::RawHtml(_)
+        | InlineNode::LineBreak => None,
     }
 }
 

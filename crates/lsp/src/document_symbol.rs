@@ -496,6 +496,39 @@ mod tests {
     }
 
     #[test]
+    fn test_document_outline_names_a_section_without_raw_html_on_one_line() {
+        // Given
+        let mut source_map = SourceMap::default();
+        let mut titled = |text: Vec<InlineNode>, line| Node::Heading {
+            name: None,
+            level: 1,
+            text,
+            block: Some(source_map.record_block_lines(span_at(line, 3))),
+        };
+        let raw = |html: &str| InlineNode::RawHtml(html.to_string());
+        let broken = vec![
+            raw("<b>"),
+            InlineNode::Text("one".to_string()),
+            InlineNode::LineBreak,
+            InlineNode::Text("two".to_string()),
+        ];
+        let nodes = vec![titled(broken, 1), titled(vec![raw("<img>")], 2)];
+        let document = Document::new("page.md".to_string(), nodes);
+
+        // When
+        let outline = document_outline(
+            &document,
+            &source_map,
+            "abc\nabc\n",
+            PositionEncoding::Utf16,
+        );
+
+        // Then
+        let names: Vec<&str> = outline.iter().map(|symbol| symbol.name.as_str()).collect();
+        assert_eq!(names, ["one two", "(untitled)"]);
+    }
+
+    #[test]
     fn test_document_outline_nests_objects_under_their_section_and_class() {
         // Given
         let text = "\

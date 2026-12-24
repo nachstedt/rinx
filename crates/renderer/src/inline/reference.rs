@@ -136,10 +136,7 @@ pub(super) fn render_inline_reference(
             let display_escaped =
                 html_escape::encode_text(label_link_text(index, title, &name, target));
             let target_escaped = html_escape::encode_text(target);
-            html.write_link(
-                format_args!("href=\"#{target_escaped}\" class=\"broken-link\""),
-                display_escaped,
-            );
+            html.write_broken_link(&format!("#{target_escaped}"), display_escaped);
             broken_links.push(BrokenLink {
                 kind,
                 target: target.to_string(),

@@ -1,8 +1,9 @@
 use serde::{Deserialize, Serialize};
 
 use crate::node::Node;
+use crate::table::TableAlign;
 
-/// A single cell in a grid table, possibly spanning multiple grid columns/rows.
+/// A single cell of a table, possibly spanning multiple grid columns/rows.
 ///
 /// Only span-starting cells are represented (mirroring HTML's `colspan`/
 /// `rowspan` model) — there is no placeholder entry for grid positions
@@ -13,6 +14,10 @@ pub struct TableCell {
     pub colspan: usize,
     /// Number of grid rows this cell spans (always >= 1).
     pub rowspan: usize,
+    /// The side the cell's text is aligned to, which only Markdown writes: a
+    /// column's `:-:`, held by each of its cells.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub align: Option<TableAlign>,
     /// The cell's content, parsed as block-level RST nodes — a grid table
     /// cell is "a miniature document" per the RST spec.
     pub content: Vec<Node>,
