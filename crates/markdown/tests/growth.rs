@@ -33,15 +33,16 @@ fn shortest_times(texts: &[String; 2], limit: u32, read: impl Fn(&str)) -> [Dura
 
 /// Reads the blocks of `text`.
 fn read_blocks(text: &str) {
-    let document = parse(text, &Options { nesting_left: 32 });
+    let document = parse(text, &Options::myst(32));
     assert!(!document.blocks.is_empty() || !document.definitions.is_empty());
 }
 
-/// Reads the markup within the paragraph `text` is, with a definition of `a`.
+/// Reads the markup within the paragraph `text` is, with definitions of
+/// `a` and `^\]`.
 fn read_inlines(text: &str) {
-    let options = Options { nesting_left: 20 };
+    let options = Options::myst(20);
     let mut definitions = LinkDefinitions::default();
-    for definition in parse("[a]: /u", &options).definitions {
+    for definition in parse("[a]: /u\n[^\\]]: /u", &options).definitions {
         definitions.enter(definition);
     }
     let document = parse(text, &options);
@@ -58,7 +59,7 @@ fn read_inlines(text: &str) {
 /// Reads the paragraph `text` is, and finds where each of its characters
 /// stands, as the inline nodes in it will.
 fn find_all_positions(text: &str) {
-    let document = parse(text, &Options { nesting_left: 0 });
+    let document = parse(text, &Options::myst(0));
     let BlockKind::Paragraph(paragraph) = &document.blocks[0].kind else {
         panic!("a paragraph: {document:?}");
     };
@@ -75,6 +76,8 @@ fn test_time_grows_with_the_length_of_the_text() {
     let deep_quote = "> ".repeat(40) + "a\n";
     let deep_list = "- ".repeat(40) + "a\n";
     let lazy_lines = "> ".repeat(32) + "a\n";
+    let wide_table = "|a".repeat(100) + "\n" + &"|-".repeat(100) + "\n";
+    let footnotes = "[^a]: ".repeat(20) + "b\n";
     let cases = [
         ("deep quotes", "", deep_quote.as_str()),
         ("deep lists", "", deep_list.as_str()),
@@ -105,6 +108,34 @@ fn test_time_grows_with_the_length_of_the_text() {
         ("open link labels", "", "[a\n=\n"),
         ("an open link title", "[a]: /u '", "\\'"),
         ("blank lines", "- - - a", "\n"),
+        ("open front matter", "---\n", "a: b\n"),
+        ("tables", "", "a|b\n-|-\n"),
+        ("rows of a table", "a|b\n-|-\n", "c|d\n"),
+        ("a table that lacks cells", wide_table.as_str(), "|\n"),
+        ("a long row", "a\n-\n", "| a "),
+        ("a row of escaped |", "|a|\n|-|\n", "\\|"),
+        ("a head that no row fits", "a|", "b|"),
+        ("lines that look like heads", "", "|-|-\n"),
+        ("comments", "", "% a\n"),
+        ("comments between blank lines", "- a\n", "%\n\n"),
+        ("targets and breaks", "", "(a)=\n+++ b\n"),
+        ("an open target", "(", "a("),
+        ("footnotes", "", "[^a]: b\n"),
+        ("footnotes in footnotes", "", footnotes.as_str()),
+        ("open labels of footnotes", "", "[^a\n"),
+        ("indented lines of a footnote", "[^a]: b\n", "    c\n\n"),
+        ("quotes that end early in footnotes", "", "[^a]: > ```\n"),
+        (
+            "quotes that end late in footnotes",
+            "",
+            "[^a]: > ```\n    b\n",
+        ),
+        (
+            "quotes in and after footnotes",
+            "",
+            "[^a]: > ```\n> ```\nb\n",
+        ),
+        ("one quote of many footnotes", "", "> [^a]: > ```\n"),
     ];
 
     for (name, start, repeated) in cases {
@@ -213,6 +244,28 @@ fn test_time_to_read_repeated_markup_grows_with_its_length() {
         "`a``b```",
         "a  \n",
         "é*",
+        "[^",
+        "[^a",
+        "[^a]",
+        "[^a[",
+        "[^a [",
+        "[^\\]",
+        "[^\\]![",
+        "[^\\]][",
+        "[^\\](",
+        "[^a][",
+        "[a][^",
+        "[a][^b[^",
+        "![^a",
+        "![[^",
+        "<!--[^",
+        "`[^",
+        "*[^a",
+        "{",
+        "{a",
+        "{a}",
+        "{a}`",
+        "{a}``b`",
     ];
     for piece in repeated {
         assert_inlines_grow_with_length(piece, |length| piece.repeat(length / piece.len()));
@@ -230,6 +283,10 @@ fn test_time_to_read_nested_markup_grows_with_its_depth() {
         ("*a **", "b** c*"),
         // One long run that ends them all
         ("*a ", "*"),
+        ("[^", "]"),
+        ("[^a[", "](u)"),
+        ("[^a![", "](u)"),
+        ("[a][^b", "]"),
     ];
     for (open, close) in nested {
         assert_inlines_grow_with_length(open, |length| {
@@ -240,10 +297,44 @@ fn test_time_to_read_nested_markup_grows_with_its_depth() {
 }
 
 #[test]
+fn test_time_to_read_open_roles_grows_with_their_number() {
+    // Given — before runs of 9, 8, 7 ... backticks, none as long behind. There
+    // are few such runs in a text, so only a much longer one shows whether all
+    // that follows is searched for each: 32 times the length takes 181 times
+    // as long then
+    const FACTOR: usize = 32;
+    const LIMIT: u32 = 32 * 2;
+    let write = |length: usize| {
+        let runs = (1..).take_while(|run| run * run < length);
+        let mut roles: Vec<_> = runs
+            .map(|run| "{a}".to_string() + &"`".repeat(run))
+            .collect();
+        roles.reverse();
+        "x".to_string() + &roles.concat() + &"`b".repeat(length)
+    };
+    let texts = [4000, 4000 * FACTOR].map(write);
+
+    // When
+    let [short, long] = shortest_times(&texts, LIMIT, read_inlines);
+
+    // Then
+    assert!(
+        long < short * LIMIT,
+        "{short:?}, and {long:?} for {FACTOR} times the text"
+    );
+}
+
+#[test]
 fn test_time_to_read_backticks_grows_with_their_number() {
     // Given — runs of 1, 2, 3 ... backticks, none of which has a partner
-    assert_inlines_grow_with_length("backticks", |length| {
-        let runs = (1..).take_while(|run| run * (run + 1) / 2 < length);
-        runs.map(|run| "`".repeat(run) + " ").collect()
-    });
+    for before in ["", "{a}", "[^"] {
+        let runs = |length| (1..).take_while(move |run| run * (run + 1) / 2 < length);
+        let write = |run| before.to_string() + &"`".repeat(run) + " ";
+        assert_inlines_grow_with_length(before, |length| runs(length).map(write).collect());
+        assert_inlines_grow_with_length(before, |length| {
+            let mut texts: Vec<_> = runs(length).map(write).collect();
+            texts.reverse();
+            texts.concat()
+        });
+    }
 }

@@ -212,8 +212,9 @@ impl<'s, 'a> DefinitionLines<'s, 'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::blocks::parse;
     use crate::blocks::test_support::{outline, state};
-    use crate::blocks::{Options, parse};
+    use crate::options::Options;
     use crate::text::ZeroBasedPosition;
 
     /// The definition on the first line of `text`.
@@ -323,7 +324,7 @@ mod tests {
 
         for (text, expected) in cases {
             // When
-            let document = parse(text, &Options { nesting_left: 1 });
+            let document = parse(text, &Options::commonmark(1));
 
             // Then
             let refused = document.refused_destinations;

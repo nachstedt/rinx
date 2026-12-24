@@ -1,0 +1,177 @@
+# The syntax that MyST always reads
+
+`tables.md` is from
+[markdown-it-py](https://github.com/executablebooks/markdown-it-py) 4.4.0
+(`tests/test_port/fixtures/`), `myst_block.md` and `myst_role.md` are from
+[mdit-py-plugins](https://github.com/executablebooks/mdit-py-plugins) 0.8.0
+(`tests/fixtures/`), all unchanged and under the MIT licence, but for the cases
+of `tables.md` that are from the GFM specification: these are under CC-BY-SA 4.0
+(`THIRD_PARTY.md`).
+Each case is a title, a text and its HTML, with a `.` on the lines around and
+between the last two.
+
+`cases.md` has the same form, with an outline in place of the HTML: what the
+parser that MyST-Parser 5.2.1 makes with its default settings
+(`create_md_parser`) reads in the text. The blocks are written as in
+`../spec/blocks.txt`. The line below a text starts with `=` and has the markup
+in it. The texts under "Footnotes of the plugin" and "Front matter of the
+plugin" are from mdit-py-plugins as well (`footnote.md`, `front_matter.md`);
+the others were written for rinx.
+
+After adding a case, with anything for its outline, save the script below
+outside the repository to write all outlines again:
+
+```bash
+uv run --no-project --with myst-parser==5.2.1 --with markdown-it-py==4.4.0 \
+    --with mdit-py-plugins==0.8.0 python outline.py cases.md
+```
+
+```python
+"""Writes what MyST-Parser reads, in the form tests/outline/mod.rs has."""
+
+import json
+import sys
+from pathlib import Path
+
+from markdown_it.renderer import RendererHTML
+from myst_parser.config.main import MdParserConfig
+from myst_parser.parsers.mdit import create_md_parser
+
+BLOCKS = {
+    "code_block": "code",
+    "front_matter": "front_matter",
+    "html_block": "html",
+    "myst_line_comment": "comment",
+}
+NAMES = {"myst_block_break": "break", "myst_target": "target"}
+
+
+def quoted(text):
+    return json.dumps(text, ensure_ascii=False)
+
+
+def markup(tokens):
+    """The markup in the children of an inline token."""
+    pieces = []
+    text = ""
+    tokens = iter(tokens or [])
+    for token in tokens:
+        kind = token.type
+        if kind == "text" or (kind == "text_special" and token.content == token.markup):
+            text += token.content
+            continue
+        if kind == "text_special":
+            name = "escaped" if token.info == "escape" else "entity"
+            piece = f"{name} {quoted(token.content)}"
+        elif kind == "code_inline":
+            piece = f"{token.markup} {quoted(token.content)}"
+        elif kind == "myst_role":
+            piece = f"role {token.meta['name']} {quoted(token.content)}"
+        elif kind == "footnote_ref":
+            piece = f"footnote {quoted(token.meta['label'])}"
+        elif kind == "html_inline":
+            piece = f"html {quoted(token.content)}"
+        elif kind == "link_open" and token.info == "auto":
+            piece = f"autolink {quoted(token.attrs['href'])} {quoted(next(tokens).content)}"
+            next(tokens)
+        elif kind == "link_open":
+            title = token.attrs.get("title", "")
+            piece = f"link {quoted(token.attrs['href'])} {quoted(title)}("
+        elif kind == "image":
+            title = token.attrs.get("title", "")
+            piece = f"image {quoted(token.attrs['src'])} {quoted(title)}( {markup(token.children)} )"
+        elif kind.endswith("_open"):
+            piece = f"{token.tag}("
+        else:
+            piece = ")" if kind.endswith("_close") else kind.removesuffix("break")
+        if text:
+            pieces.append(quoted(text))
+            text = ""
+        pieces.append(piece)
+    if text:
+        pieces.append(quoted(text))
+    return " ".join(pieces)
+
+
+def outline(text, max_nesting=1000):
+    md = create_md_parser(MdParserConfig(), RendererHTML)
+    md.options["maxNesting"] = max_nesting
+    # Which text was written with an escape or entity shows only before this.
+    md.core.ruler.disable("text_join")
+    env = {}
+    lines = []
+    texts = ""
+    depth = 0
+
+    def add(kind, token, content=None):
+        first, end = token.map
+        shown = "" if content is None else " " + quoted(content)
+        lines.append(f"{' ' * depth}{kind} {first}-{end}{shown}")
+
+    tokens = md.parse(text, env)
+    for index, token in enumerate(tokens):
+        kind = token.type
+        content = token.content.removesuffix("\n")
+        if kind == "paragraph_open":
+            texts = "text" if token.hidden else "paragraph"
+        elif kind == "heading_open":
+            texts = "heading" + token.tag[1:]
+            # An underlined heading has its underline among its lines.
+            tokens[index + 1].map = token.map
+        elif kind in ("th_open", "td_open"):
+            align = token.attrs.get("style", "").removeprefix("text-align:")
+            texts = f"cell {align}".rstrip()
+        elif kind == "inline":
+            add(texts, token, token.content)
+            lines.append(f"{' ' * depth}= {markup(token.children)}".rstrip())
+        elif kind == "hr":
+            add("hr", token)
+        elif kind in BLOCKS:
+            add(BLOCKS[kind], token, content if kind == "code_block" or kind == "html_block" else token.content)
+        elif kind in NAMES:
+            add(f"{NAMES[kind]} {quoted(token.content)}", token)
+        elif kind == "fence":
+            add(f"fence {quoted(token.markup + token.info)}", token, content)
+        elif kind == "table_open":
+            add("table", token)
+            depth += 1
+        elif kind == "tr_open":
+            add("row", token)
+            depth += 1
+        elif kind == "blockquote_open":
+            add("quote", token)
+            depth += 1
+        elif kind == "footnote_reference_open":
+            add(f"footnote {quoted(token.meta['label'])}", token)
+            depth += 1
+        elif kind in ("bullet_list_open", "ordered_list_open"):
+            start = "" if kind[0] == "b" else token.attrs.get("start", 1)
+            add(f"list {start}{token.markup}", token)
+            depth += 1
+        elif kind == "list_item_open":
+            add(f"item {token.info}{token.markup}", token)
+            depth += 1
+        elif kind in ("thead_open", "tbody_open", "thead_close", "tbody_close"):
+            pass
+        elif kind in ("paragraph_close", "heading_close", "th_close", "td_close"):
+            pass
+        elif kind.endswith("_close"):
+            depth -= 1
+        else:
+            raise ValueError(kind)
+    definitions = [{"label": k, **v} for k, v in env.get("references", {}).items()]
+    definitions += env.get("duplicate_refs", [])
+    for found in sorted(definitions, key=lambda found: found["map"]):
+        first, end = found["map"]
+        parts = [found["label"], found["href"], found["title"]]
+        lines.append(f"definition {first}-{end} " + " ".join(map(quoted, parts)))
+    return lines
+
+
+if __name__ == "__main__":
+    path = Path(sys.argv[1])
+    parts = path.read_text(encoding="utf-8").split("\n.\n")
+    for at in range(0, len(parts) - 1, 3):
+        parts[at + 2] = "\n".join(outline(parts[at + 1] + "\n"))
+    path.write_text("\n.\n".join(parts), encoding="utf-8")
+```

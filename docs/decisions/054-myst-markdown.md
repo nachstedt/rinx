@@ -74,6 +74,16 @@ What the crate offers, so that the lowering can rely on it:
 - `parse` reads blocks, `parse_inline` a single run of text. Both take the
   enabled syntax and the nesting left, `parse_inline` also the link definitions
   known by then.
+- `Options` name the syntax as a set of `Extension`s. `Options::commonmark` has
+  none, so the CommonMark suite runs against the grammar alone, and
+  `Options::myst` has what MyST-Parser always reads. An optional syntax becomes
+  another `Extension`. Those of `myst` only add rules: MyST-Parser changes none
+  of CommonMark's, and leaves HTML on. Front matter is one of them, so that it
+  can be turned off for the content of a directive, which may start with `---`.
+- Tables, front matter, comments, targets, block breaks, roles and footnotes are
+  nodes of their own. A table row has the cells that were written: which are
+  missing, and which exceed the header, is for the lowering to see. Inline
+  footnotes (`^[...]`) are text, as in MyST-Parser.
 - Each piece of inline markup has its span, a link also those of its text,
   destination, title and label. Emphasis and links deeper than allowed leave
   their content, and the place of the first is returned to be reported. A
@@ -89,7 +99,9 @@ What the crate offers, so that the lowering can rely on it:
   leaf block, a fence's content included, is a list of lines, each with its
   line number and the number of characters stripped in front of it. Where the
   indentation taken off a line ends within a tab, the line also says how many
-  spaces are left of the tab.
+  spaces are left of the tab. A table cell is such a text too. A `\|` in it takes
+  it apart, since the backslash belongs to the table: the pieces are of one line
+  and are joined without a line ending.
 - Link definitions are returned beside the blocks, all of them in the order
   written, since the blocks do not depend on them. `LinkDefinitions` is the
   table the document's are entered in: labels are normalized, the first of a
@@ -100,7 +112,10 @@ What the crate offers, so that the lowering can rely on it:
   before its content is read. Here the next quote uses what the last one found,
   and lines below a deep quote are looked at once, not once per level.
   Brackets are read once as well, and judged as they close, where markdown-it
-  looks for the end of each one it opens.
+  looks for the end of each one it opens. `[^a]` is a footnote unless a link
+  starts there, and what follows is then read again; at most one waits for that
+  at a time. `inlines/link.rs` lists the few contrived texts, such as a footnote
+  in an image in what may be a footnote, that are read differently for it.
 
 ### 2. The lowering builds what the interpreters already read
 

@@ -40,15 +40,19 @@ mod tests {
     #[test]
     fn test_read_ends_where_another_block_starts() {
         // Given
-        let ending = ["# x", "> x", "- x", "1. x", "***", "```", "<div>"];
-        let continuing = ["#x", "2. x", "-", "1.", "    > x", "<a>", "[x]: y"];
+        let ending = &[
+            "# x", "> x", "- x", "1. x", "***", "```", "<div>", "% x", "+++", "(x)=", "[^x]: y",
+            "x|y\n-|-",
+        ];
+        let continuing = &[
+            "#x", "2. x", "-", "1.", "    > x", "<a>", "[x]: y", "    % x", "++", "x|y", "(x)",
+        ];
 
-        for (lines, ends) in [(ending, true), (continuing, false)] {
+        for (lines, ends) in [(&ending[..], true), (&continuing[..], false)] {
             for line in lines {
                 // When
-                let mut state = state("");
                 let text = format!("a\n{line}\nb");
-                state = State::new(&text, state.nesting_left);
+                let mut state = state(&text);
                 read(&mut state, 0);
 
                 // Then

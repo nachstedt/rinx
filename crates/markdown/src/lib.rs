@@ -5,9 +5,13 @@
 //! knows no other crate of rinx. `docs/decisions/054-myst-markdown.md` says why
 //! Markdown gets a tree while reStructuredText is parsed into the AST directly.
 //!
-//! The rules are ported from markdown-it-py 4.4 and keep its names and order,
-//! so that each can be compared with its original. Where one deviates, a
-//! comment says why. `LICENSE-markdown-it` has the notices.
+//! The rules are ported from markdown-it-py 4.4 and mdit-py-plugins 0.8 and
+//! keep their names and order, so that each can be compared with its original.
+//! Where one deviates, a comment says why. `LICENSE-markdown-it` has the
+//! notices.
+//!
+//! [`Options`] say whether `CommonMark` alone is read or `MyST` as well, whose
+//! [`Extension`]s can be turned on one by one.
 //!
 //! # Guarantees
 //!
@@ -32,23 +36,25 @@ mod inline_tree;
 mod inlines;
 mod link_syntax;
 mod normalize;
+mod options;
 mod punycode;
 mod text;
 mod tree;
 mod unescape;
 mod url;
 
-pub use blocks::{Options, parse};
+pub use blocks::parse;
 pub use definitions::{LinkDefinition, LinkDefinitions, LinkLabel, LinkTitle};
 pub use inline_tree::{
     Autolink, AutolinkKind, Code, Inline, InlineKind, Inlines, Link, LinkDestination, LinkTarget,
-    ReferenceForm,
+    ReferenceForm, Role,
 };
 pub use inlines::parse_inline;
 pub use normalize::normalize;
+pub use options::{Extension, Options, Syntax};
 pub use text::{Slice, Text, TextLine, TextPositions, ZeroBasedPosition, ZeroBasedSpan};
 pub use tree::{
-    Block, BlockKind, Bullet, Delimiter, Document, Fence, FenceCharacter, HeadingLevel, List,
-    ListItem, ListKind,
+    Alignment, Block, BlockKind, Bullet, Delimiter, Document, Fence, FenceCharacter, Footnote,
+    FrontMatter, HeadingLevel, List, ListItem, ListKind, Table, TableRow,
 };
 pub use url::{normalize_link, normalize_link_text};

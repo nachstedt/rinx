@@ -17,9 +17,21 @@
 //! so each line is looked at once and not once per quote.
 //!
 //! It would, because nothing else has changed: what a quote finds depends on
-//! the lines and on [`Surroundings`] alone. Only a list item sees a line
-//! differently for a while, its own first one, and that line starts with the
-//! item's marker, not with a `>` that an earlier quote took for its own.
+//! the lines and on [`Surroundings`] alone. Only a list item or footnote sees a
+//! line differently for a while, its own first one, and that line starts with
+//! its marker, not with a `>` that an earlier quote took for its own. A list
+//! item ends that quote, but the definition of a footnote does not:
+//!
+//! ````text
+//! [^a]: > ```
+//! [^b]: > ```
+//! ````
+//!
+//! The first quote takes the second line for one without `>`, which the second
+//! quote starts on. [`QuotedLines::starting`] corrects that line, and those
+//! below stay as they were found. Quotes in footnotes and outside of them, or
+//! in list items in there, can follow each other line by line, so what was
+//! found is kept once for each of the surroundings.
 //!
 //! Lines without `>` below a deep quote are kept once as well, not once per
 //! level. Where the outermost quote finds that such a line goes on with a
@@ -56,8 +68,9 @@ pub(super) struct QuotedLines {
     marks: Vec<LineMarks>,
     /// Whether another block ended it, rather than a blank line.
     pub(super) interrupted: bool,
-    /// What the last quote read directly inside this one found.
-    closed: Option<Box<Self>>,
+    /// What the last quotes read directly inside this one found, one for each
+    /// of the surroundings.
+    closed: Vec<Self>,
 }
 
 impl QuotedLines {
@@ -77,14 +90,37 @@ impl QuotedLines {
             end,
             marks,
             interrupted,
-            closed: None,
+            closed: Vec::new(),
         }
     }
 
-    /// Whether a quote starting at `line` in `surroundings` finds the lines
-    /// from there on.
-    fn serves(&self, surroundings: Surroundings, line: usize) -> bool {
-        self.surroundings == surroundings && (self.first..self.end).contains(&line)
+    /// Whether a quote starting at `line` in `surroundings`, whose content sees
+    /// that line as `first`, finds the lines from there on.
+    ///
+    /// The one that does not although it starts on one of these lines ends
+    /// right there, below a `>` with nothing after it, so that looking for its
+    /// lines takes no time.
+    fn serves(&self, surroundings: Surroundings, line: usize, first: LineMarks) -> bool {
+        if self.surroundings != surroundings || !(self.first..self.end).contains(&line) {
+            return false;
+        }
+        let index = line - self.first;
+        let below = self.marks.get(index + 1);
+        let goes_on = below.is_some_and(|below| below.indent.is_some());
+        !first.is_blank() || goes_on || self.marks.get(index) == Some(&first)
+    }
+
+    /// The lines from `line` on, one of these, for a quote that starts there
+    /// and whose content sees it as `first`.
+    fn starting(mut self, line: usize, first: LineMarks) -> Self {
+        if let Some(marks) = self.marks.get_mut(line - self.first) {
+            *marks = first;
+        } else {
+            // All lines from there on look the same from outside.
+            self.marks = vec![first];
+            self.first = line;
+        }
+        self
     }
 }
 
@@ -95,8 +131,9 @@ pub(super) struct Layers {
     document: Vec<LineMarks>,
     /// The open quotes, from the outermost inwards.
     quotes: Vec<QuotedLines>,
-    /// What the last quote read outside any other found.
-    closed: Option<Box<QuotedLines>>,
+    /// What the last quotes read outside any other found, one for each of the
+    /// surroundings.
+    closed: Vec<QuotedLines>,
 }
 
 impl Layers {
@@ -112,7 +149,7 @@ impl Layers {
         Self {
             document,
             quotes: Vec::new(),
-            closed: None,
+            closed: Vec::new(),
         }
     }
 
@@ -150,15 +187,18 @@ impl Layers {
     }
 
     /// Takes the lines the last quote read directly inside the innermost one
-    /// found, if one starting at `line` in `surroundings` finds the same.
+    /// found in `surroundings`, if one starting at `line` finds the same. Its
+    /// content sees `line` as `first`.
     pub(super) fn take_found(
         &mut self,
         surroundings: Surroundings,
         line: usize,
+        first: LineMarks,
     ) -> Option<QuotedLines> {
-        self.last_closed()
-            .take_if(|closed| closed.serves(surroundings, line))
-            .map(|closed| *closed)
+        let closed = self.last_closed();
+        let serves = |closed: &QuotedLines| closed.serves(surroundings, line, first);
+        let index = closed.iter().position(serves)?;
+        Some(closed.swap_remove(index).starting(line, first))
     }
 
     /// Enters a quote covering `lines`.
@@ -169,12 +209,20 @@ impl Layers {
     /// Leaves the innermost quote.
     pub(super) fn close(&mut self) {
         if let Some(quote) = self.quotes.pop() {
-            *self.last_closed() = Some(Box::new(quote));
+            let closed = self.last_closed();
+            // Those that ended above it serve no quote any more.
+            closed.retain(|found| found.end > quote.first);
+            let same = |found: &&mut QuotedLines| found.surroundings == quote.surroundings;
+            match closed.iter_mut().find(same) {
+                None => closed.push(quote),
+                Some(found) if found.end <= quote.end => *found = quote,
+                Some(_) => {}
+            }
         }
     }
 
-    /// Where the last quote read directly inside the innermost one is kept.
-    fn last_closed(&mut self) -> &mut Option<Box<QuotedLines>> {
+    /// Where the last quotes read directly inside the innermost one are kept.
+    fn last_closed(&mut self) -> &mut Vec<QuotedLines> {
         match self.quotes.last_mut() {
             Some(quote) => &mut quote.closed,
             None => &mut self.closed,
@@ -271,10 +319,90 @@ mod tests {
         };
 
         // When / Then
-        assert_eq!(layers.take_found(elsewhere, 2), None);
-        assert_eq!(layers.take_found(ANYWHERE, 3), None);
-        assert_eq!(layers.take_found(ANYWHERE, 2), Some(quote()));
-        assert_eq!(layers.take_found(ANYWHERE, 2), None);
+        assert_eq!(layers.take_found(elsewhere, 2, marks(12)), None);
+        assert_eq!(layers.take_found(ANYWHERE, 3, marks(13)), None);
+        assert_eq!(layers.take_found(ANYWHERE, 2, marks(12)), Some(quote()));
+        assert_eq!(layers.take_found(ANYWHERE, 2, marks(12)), None);
+    }
+
+    #[test]
+    fn test_close_keeps_one_quote_for_each_of_the_surroundings() {
+        // Given
+        let mut layers = document();
+        let indented = Surroundings {
+            block_indent: 4,
+            ..ANYWHERE
+        };
+        let quote = |surroundings, first, end| {
+            QuotedLines::new(surroundings, first, end, vec![marks(9)], false)
+        };
+
+        // When
+        for quote in [
+            quote(ANYWHERE, 0, 4),
+            quote(indented, 1, 2),
+            quote(indented, 2, 4),
+        ] {
+            layers.open(quote);
+            layers.close();
+        }
+
+        // Then
+        assert_eq!(layers.closed.len(), 2);
+        assert!(layers.take_found(ANYWHERE, 0, marks(9)).is_some());
+        layers.open(quote(ANYWHERE, 4, 5));
+        layers.close();
+        assert_eq!(layers.closed.len(), 1, "the other ended above line 4");
+    }
+
+    #[test]
+    fn test_close_keeps_the_quote_that_reaches_further() {
+        // Given
+        let mut layers = document();
+
+        // When — a quote of one line stands within those another one found
+        for (first, end) in [(0, 4), (1, 2)] {
+            layers.open(QuotedLines::new(
+                ANYWHERE,
+                first,
+                end,
+                vec![marks(9)],
+                false,
+            ));
+            layers.close();
+        }
+
+        // Then
+        assert_eq!(layers.closed.len(), 1);
+        assert_eq!(layers.closed[0].end, 4);
+    }
+
+    #[test]
+    fn test_starting_corrects_the_line_a_footnote_starts_on() {
+        // Given — lines 1 to 3, of which the last is seen as from outside
+        let lazy = LineMarks {
+            indent: None,
+            ..marks(5)
+        };
+        let blank = LineMarks {
+            content: 100,
+            ..marks(0)
+        };
+        let found = |second| QuotedLines::new(ANYWHERE, 1, 4, vec![marks(11), second], false);
+
+        // When
+        let same = found(marks(12)).starting(1, marks(11));
+        let other = found(lazy).starting(2, marks(7));
+        let last = found(lazy).starting(3, marks(8));
+
+        // Then
+        assert_eq!(same, found(marks(12)));
+        assert_eq!((other.first, other.marks), (1, vec![marks(11), marks(7)]));
+        assert_eq!((last.first, last.marks), (3, vec![marks(8)]));
+        assert!(found(lazy).serves(ANYWHERE, 1, marks(7)));
+        assert!(!found(lazy).serves(ANYWHERE, 1, blank), "it ends there");
+        assert!(found(marks(12)).serves(ANYWHERE, 1, blank));
+        assert!(found(blank).serves(ANYWHERE, 2, blank));
     }
 
     #[test]
@@ -287,12 +415,13 @@ mod tests {
         layers.close();
 
         // When — the outer one serves the next quote
-        let outer = layers.take_found(ANYWHERE, 2).expect("the outer quote");
-        assert_eq!(layers.take_found(ANYWHERE, 2), None);
-        layers.open(outer);
+        let outer = layers.take_found(ANYWHERE, 2, marks(12));
+        assert_eq!(layers.take_found(ANYWHERE, 2, marks(12)), None);
+        layers.open(outer.expect("the outer quote"));
 
         // Then
-        let inner = layers.take_found(ANYWHERE, 2).expect("the inner quote");
+        let inner = layers.take_found(ANYWHERE, 2, marks(22));
+        let inner = inner.expect("the inner quote");
         assert_eq!((inner.end, inner.interrupted), (3, true));
     }
 }

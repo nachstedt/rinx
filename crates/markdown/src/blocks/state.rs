@@ -6,6 +6,7 @@ use super::quoted_lines::{Layers, Surroundings};
 use super::rule::{Interrupted, Rule};
 use crate::characters::{is_space, tab_width};
 use crate::definitions::LinkDefinition;
+use crate::options::Options;
 use crate::text::{Slice, Text, TextLine, ZeroBasedSpan};
 
 /// The state of reading one text.
@@ -27,8 +28,10 @@ pub(super) struct State<'a> {
     pub(super) block_indent: usize,
     /// The indentation outside the innermost list item (`listIndent`).
     pub(super) list_indent: Option<usize>,
-    /// How many quotes and list items may still nest here.
+    /// How many quotes, list items and footnotes may still nest here.
     pub(super) nesting_left: usize,
+    /// The rules of the syntax being read, in the order they are tried.
+    pub(super) rules: Vec<Rule>,
     /// The link definitions read so far.
     pub(super) definitions: Vec<LinkDefinition>,
     /// The destinations of what would be one if a link might lead there.
@@ -36,9 +39,8 @@ pub(super) struct State<'a> {
 }
 
 impl<'a> State<'a> {
-    /// The state before the first line of `source`, whose blocks may nest
-    /// `nesting_left` deep.
-    pub(super) fn new(source: &'a str, nesting_left: usize) -> Self {
+    /// The state before the first line of `source`.
+    pub(super) fn new(source: &'a str, options: &Options) -> Self {
         let mut line_starts = Vec::new();
         let mut lines = Vec::new();
         let mut begin = 0;
@@ -61,7 +63,8 @@ impl<'a> State<'a> {
             layers,
             block_indent: 0,
             list_indent: None,
-            nesting_left,
+            nesting_left: options.nesting_left,
+            rules: Rule::all_in(options.syntax),
             definitions: Vec::new(),
             refused_destinations: Vec::new(),
         }
@@ -115,9 +118,14 @@ impl<'a> State<'a> {
 
     /// Whether a block starting on `line` ends `interrupted`.
     pub(super) fn ends(&self, interrupted: Interrupted, line: usize) -> bool {
-        Rule::ALL
-            .iter()
-            .any(|rule| rule.can_end(interrupted) && rule.starts(self, line, interrupted))
+        let Some(first) = self.first_byte(line) else {
+            return false;
+        };
+        self.rules.iter().any(|rule| {
+            rule.can_start_with(first)
+                && rule.can_end(interrupted)
+                && rule.starts(self, line, interrupted)
+        })
     }
 
     /// What decides which lines a quote ending before `end` finds here.
