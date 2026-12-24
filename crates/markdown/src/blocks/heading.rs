@@ -107,7 +107,7 @@ mod tests {
         let start = text.lines()[0].slice.start();
         assert_eq!(
             (start.line, start.column, text.joined()),
-            (0, 5, "é".to_string())
+            (0, 5, "é".into())
         );
     }
 

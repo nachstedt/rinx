@@ -1,5 +1,5 @@
-# Tokens of Markdown's block markup, so the markdown target nests blocks and
-# reaches the rules that need several characters in a row.
+# Tokens of Markdown's markup, so the markdown target nests blocks and reaches
+# the rules that need several characters in a row.
 "\x0a"
 "\x0a\x0a"
 "    "
@@ -28,3 +28,15 @@
 "]: <"
 "&amp;"
 "&#65;"
+"**"
+"_"
+"`"
+"!["
+"]("
+"]["
+"[a]"
+" 't')"
+"\\\x0a"
+"  \x0a"
+"<ab:c>"
+"<a@b>"

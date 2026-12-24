@@ -5,6 +5,7 @@ use std::sync::LazyLock;
 use regex::Regex;
 
 use super::state::State;
+use crate::html_syntax::{TAG, compile};
 use crate::tree::BlockKind;
 
 /// What makes a line start a block of HTML, and what ends the block.
@@ -28,9 +29,6 @@ h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|\
 main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|\
 search|section|summary|table|tbody|td|tfoot|th|thead|title|\
 tr|track|ul";
-
-/// An opening or closing tag (markdown-it's `html_re.py`).
-const TAG: &str = r#"<[A-Za-z][A-Za-z0-9-]*(?:[ \t\n\r]+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:[ \t\n\r]*=[ \t\n\r]*(?:[^"'=<>`\x00-\x20]+|'[^']*'|"[^"]*"))?)*[ \t\n\r]*/?>|</[A-Za-z][A-Za-z0-9-]*[ \t\n\r]*>"#;
 
 /// Whitespace as Python's `\s` has it.
 const SPACE: &str = r"[\s\x1c-\x1f]";
@@ -60,11 +58,6 @@ static SEQUENCES: LazyLock<[HtmlSequence; 7]> = LazyLock::new(|| {
         sequence(&format!("^(?:{TAG}){SPACE}*$"), None, false),
     ]
 });
-
-/// The regular expression `pattern`, one of the constants above.
-fn compile(pattern: &str) -> Regex {
-    Regex::new(pattern).expect("a constant pattern is valid")
-}
 
 /// Whether a block of HTML starts on `line` that ends a paragraph above it.
 pub(super) fn ends_paragraph(state: &State, line: usize) -> bool {

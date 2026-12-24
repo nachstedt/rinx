@@ -11,8 +11,11 @@
 //!
 //! # Guarantees
 //!
-//! [`parse`] accepts any text: it never panics, nests no deeper than
-//! [`Options::nesting_left`] says, and takes time linear in the text's length.
+//! [`parse`] reads the blocks of a document, and [`parse_inline`] the markup
+//! within the text of one. That takes two steps because a link may stand above
+//! its definition. Both accept any text, never panic, and take time linear in
+//! its length. The trees nest no deeper than [`Options::nesting_left`] says,
+//! but for an image, which may stand one level below that.
 //!
 //! # Positions
 //!
@@ -24,6 +27,9 @@
 mod blocks;
 mod characters;
 mod definitions;
+mod html_syntax;
+mod inline_tree;
+mod inlines;
 mod link_syntax;
 mod normalize;
 mod text;
@@ -32,6 +38,11 @@ mod unescape;
 
 pub use blocks::{Options, parse};
 pub use definitions::{LinkDefinition, LinkDefinitions, LinkLabel, LinkTitle};
+pub use inline_tree::{
+    Autolink, AutolinkKind, Code, Inline, InlineKind, Inlines, Link, LinkDestination, LinkTarget,
+    ReferenceForm,
+};
+pub use inlines::parse_inline;
 pub use normalize::normalize;
 pub use text::{Slice, Text, TextLine, TextPositions, ZeroBasedPosition, ZeroBasedSpan};
 pub use tree::{

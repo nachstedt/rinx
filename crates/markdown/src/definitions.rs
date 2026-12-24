@@ -4,6 +4,7 @@
 use std::collections::BTreeMap;
 use std::collections::btree_map::Entry;
 use std::ops::Range;
+use std::rc::Rc;
 
 use crate::characters::is_label_space;
 use crate::text::ZeroBasedSpan;
@@ -59,9 +60,13 @@ pub struct LinkTitle {
 }
 
 /// The definitions of a document, by label.
+///
+/// Links share them rather than borrow them, so that more can be entered while
+/// what was read from a text is still in use. A document is parsed on one
+/// thread, so an [`Rc`] is enough.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct LinkDefinitions {
-    by_label: BTreeMap<LinkLabel, LinkDefinition>,
+    by_label: BTreeMap<LinkLabel, Rc<LinkDefinition>>,
 }
 
 impl LinkDefinitions {
@@ -71,7 +76,7 @@ impl LinkDefinitions {
     pub fn enter(&mut self, definition: LinkDefinition) -> Option<LinkDefinition> {
         match self.by_label.entry(definition.label.clone()) {
             Entry::Vacant(free) => {
-                free.insert(definition);
+                free.insert(Rc::new(definition));
                 None
             }
             Entry::Occupied(_) => Some(definition),
@@ -80,8 +85,14 @@ impl LinkDefinitions {
 
     /// The definition that counts for `label`.
     #[must_use]
-    pub fn get(&self, label: &LinkLabel) -> Option<&LinkDefinition> {
+    pub fn get(&self, label: &LinkLabel) -> Option<&Rc<LinkDefinition>> {
         self.by_label.get(label)
+    }
+
+    /// Whether there is no definition.
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.by_label.is_empty()
     }
 }
 
@@ -142,6 +153,7 @@ mod tests {
         let label = LinkLabel::new("a").expect("a label");
         let found = definitions.get(&label).expect("a definition");
         assert_eq!(found.destination, "/1");
+        assert!(!definitions.is_empty());
     }
 
     #[test]
@@ -152,5 +164,6 @@ mod tests {
         // When / Then
         let label = LinkLabel::new("a").expect("a label");
         assert_eq!(definitions.get(&label), None);
+        assert!(definitions.is_empty());
     }
 }
