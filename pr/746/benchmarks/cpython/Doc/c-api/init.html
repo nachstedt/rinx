@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Initialization, Finalization, and Threads — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -387,7 +389,7 @@ options</a>.</p>
 that the option was set. For example, <code>-b</code> sets <a class="reference internal" href="init.html#c:member:Py_BytesWarningFlag"><code class="xref c member docutils literal">Py_BytesWarningFlag</code></a>
 to 1 and <code>-bb</code> sets <a class="reference internal" href="init.html#c:member:Py_BytesWarningFlag"><code class="xref c member docutils literal">Py_BytesWarningFlag</code></a> to 2.</p>
 <dl class="c member">
-  <dt id="c:member:Py_BytesWarningFlag"><code class="sig-name">int Py_BytesWarningFlag</code></dt>
+  <dt id="c:member:Py_BytesWarningFlag" data-pagefind-title="Py_BytesWarningFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_BytesWarningFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.bytes_warning"><code class="xref c member docutils literal">PyConfig.bytes_warning</code></a> should be used instead, see <a href="init_config.html#init-config">Python
 Initialization Configuration</a>.</p>
@@ -402,7 +404,7 @@ or equal to <code>2</code>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_DebugFlag"><code class="sig-name">int Py_DebugFlag</code></dt>
+  <dt id="c:member:Py_DebugFlag" data-pagefind-title="Py_DebugFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_DebugFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.parser_debug"><code class="xref c member docutils literal">PyConfig.parser_debug</code></a> should be used instead, see <a href="init_config.html#init-config">Python
 Initialization Configuration</a>.</p>
@@ -417,7 +419,7 @@ variable.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_DontWriteBytecodeFlag"><code class="sig-name">int Py_DontWriteBytecodeFlag</code></dt>
+  <dt id="c:member:Py_DontWriteBytecodeFlag" data-pagefind-title="Py_DontWriteBytecodeFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_DontWriteBytecodeFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.write_bytecode"><code class="xref c member docutils literal">PyConfig.write_bytecode</code></a> should be used instead, see <a href="init_config.html#init-config">Python
 Initialization Configuration</a>.</p>
@@ -432,7 +434,7 @@ environment variable.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_FrozenFlag"><code class="sig-name">int Py_FrozenFlag</code></dt>
+  <dt id="c:member:Py_FrozenFlag" data-pagefind-title="Py_FrozenFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_FrozenFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.pathconfig_warnings"><code class="xref c member docutils literal">PyConfig.pathconfig_warnings</code></a> should be used instead, see
 <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
@@ -446,7 +448,7 @@ environment variable.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_HashRandomizationFlag"><code class="sig-name">int Py_HashRandomizationFlag</code></dt>
+  <dt id="c:member:Py_HashRandomizationFlag" data-pagefind-title="Py_HashRandomizationFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_HashRandomizationFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.hash_seed"><code class="xref c member docutils literal">PyConfig.hash_seed</code></a> and <a class="reference internal" href="init_config.html#c:member:PyConfig.use_hash_seed"><code class="xref c member docutils literal">PyConfig.use_hash_seed</code></a> should
 be used instead, see <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
@@ -461,7 +463,7 @@ variable to initialize the secret hash seed.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_IgnoreEnvironmentFlag"><code class="sig-name">int Py_IgnoreEnvironmentFlag</code></dt>
+  <dt id="c:member:Py_IgnoreEnvironmentFlag" data-pagefind-title="Py_IgnoreEnvironmentFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_IgnoreEnvironmentFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.use_environment"><code class="xref c member docutils literal">PyConfig.use_environment</code></a> should be used instead, see
 <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
@@ -475,7 +477,7 @@ variable to initialize the secret hash seed.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_InspectFlag"><code class="sig-name">int Py_InspectFlag</code></dt>
+  <dt id="c:member:Py_InspectFlag" data-pagefind-title="Py_InspectFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_InspectFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.inspect"><code class="xref c member docutils literal">PyConfig.inspect</code></a> should be used instead, see
 <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
@@ -491,7 +493,7 @@ variable.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_InteractiveFlag"><code class="sig-name">int Py_InteractiveFlag</code></dt>
+  <dt id="c:member:Py_InteractiveFlag" data-pagefind-title="Py_InteractiveFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_InteractiveFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.interactive"><code class="xref c member docutils literal">PyConfig.interactive</code></a> should be used instead, see
 <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
@@ -503,7 +505,7 @@ variable.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_IsolatedFlag"><code class="sig-name">int Py_IsolatedFlag</code></dt>
+  <dt id="c:member:Py_IsolatedFlag" data-pagefind-title="Py_IsolatedFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_IsolatedFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.isolated"><code class="xref c member docutils literal">PyConfig.isolated</code></a> should be used instead, see
 <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
@@ -520,7 +522,7 @@ neither the script’s directory nor the user’s site-packages directory.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_LegacyWindowsFSEncodingFlag"><code class="sig-name">int Py_LegacyWindowsFSEncodingFlag</code></dt>
+  <dt id="c:member:Py_LegacyWindowsFSEncodingFlag" data-pagefind-title="Py_LegacyWindowsFSEncodingFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_LegacyWindowsFSEncodingFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyPreConfig.legacy_windows_fs_encoding"><code class="xref c member docutils literal">PyPreConfig.legacy_windows_fs_encoding</code></a> should be used instead, see
 <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
@@ -541,7 +543,7 @@ variable is set to a non-empty string.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_LegacyWindowsStdioFlag"><code class="sig-name">int Py_LegacyWindowsStdioFlag</code></dt>
+  <dt id="c:member:Py_LegacyWindowsStdioFlag" data-pagefind-title="Py_LegacyWindowsStdioFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_LegacyWindowsStdioFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.legacy_windows_stdio"><code class="xref c member docutils literal">PyConfig.legacy_windows_stdio</code></a> should be used instead, see
 <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
@@ -561,7 +563,7 @@ variable is set to a non-empty string.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_NoSiteFlag"><code class="sig-name">int Py_NoSiteFlag</code></dt>
+  <dt id="c:member:Py_NoSiteFlag" data-pagefind-title="Py_NoSiteFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_NoSiteFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.site_import"><code class="xref c member docutils literal">PyConfig.site_import</code></a> should be used instead, see
 <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
@@ -577,7 +579,7 @@ manipulations if <a class="reference internal" href="../library/site.html#py:mod
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_NoUserSiteDirectory"><code class="sig-name">int Py_NoUserSiteDirectory</code></dt>
+  <dt id="c:member:Py_NoUserSiteDirectory" data-pagefind-title="Py_NoUserSiteDirectory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_NoUserSiteDirectory</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.user_site_directory"><code class="xref c member docutils literal">PyConfig.user_site_directory</code></a> should be used instead, see
 <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
@@ -592,7 +594,7 @@ manipulations if <a class="reference internal" href="../library/site.html#py:mod
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_OptimizeFlag"><code class="sig-name">int Py_OptimizeFlag</code></dt>
+  <dt id="c:member:Py_OptimizeFlag" data-pagefind-title="Py_OptimizeFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_OptimizeFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.optimization_level"><code class="xref c member docutils literal">PyConfig.optimization_level</code></a> should be used instead, see
 <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
@@ -605,7 +607,7 @@ variable.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_QuietFlag"><code class="sig-name">int Py_QuietFlag</code></dt>
+  <dt id="c:member:Py_QuietFlag" data-pagefind-title="Py_QuietFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_QuietFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.quiet"><code class="xref c member docutils literal">PyConfig.quiet</code></a> should be used instead, see <a href="init_config.html#init-config">Python
 Initialization Configuration</a>.</p>
@@ -621,7 +623,7 @@ Initialization Configuration</a>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_UnbufferedStdioFlag"><code class="sig-name">int Py_UnbufferedStdioFlag</code></dt>
+  <dt id="c:member:Py_UnbufferedStdioFlag" data-pagefind-title="Py_UnbufferedStdioFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UnbufferedStdioFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.buffered_stdio"><code class="xref c member docutils literal">PyConfig.buffered_stdio</code></a> should be used instead, see <a href="init_config.html#init-config">Python
 Initialization Configuration</a>.</p>
@@ -635,7 +637,7 @@ environment variable.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_VerboseFlag"><code class="sig-name">int Py_VerboseFlag</code></dt>
+  <dt id="c:member:Py_VerboseFlag" data-pagefind-title="Py_VerboseFlag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_VerboseFlag</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.verbose"><code class="xref c member docutils literal">PyConfig.verbose</code></a> should be used instead, see <a href="init_config.html#init-config">Python
 Initialization Configuration</a>.</p>
@@ -653,7 +655,7 @@ variable.</p>
 </dl>
 <h2 id="initializing-and-finalizing-the-interpreter">Initializing and finalizing the interpreter</h2>
 <dl class="c function">
-  <dt id="c:function:Py_Initialize"><code class="sig-name">void Py_Initialize()</code></dt>
+  <dt id="c:function:Py_Initialize" data-pagefind-title="Py_Initialize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void Py_Initialize()</code></dt>
   <dd><span id="index-0"></span>
 <p>Initialize the Python interpreter.  In an application embedding  Python,
 this should be called before using any other Python/C API functions; see
@@ -675,7 +677,7 @@ which will also affect non-Python uses of the console using the C Runtime.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_InitializeEx"><code class="sig-name">void Py_InitializeEx(int initsigs)</code></dt>
+  <dt id="c:function:Py_InitializeEx" data-pagefind-title="Py_InitializeEx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void Py_InitializeEx(int initsigs)</code></dt>
   <dd><p>This function works like <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a> if <em>initsigs</em> is <code>1</code>. If
 <em>initsigs</em> is <code>0</code>, it skips initialization registration of signal handlers,
 which may be useful when CPython is embedded as part of a larger application.</p>
@@ -684,7 +686,7 @@ which may be useful when CPython is embedded as part of a larger application.</p
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_InitializeFromConfig"><code class="sig-name">PyStatus Py_InitializeFromConfig(const PyConfig *config)</code></dt>
+  <dt id="c:function:Py_InitializeFromConfig" data-pagefind-title="Py_InitializeFromConfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus Py_InitializeFromConfig(const PyConfig *config)</code></dt>
   <dd><p>Initialize Python from <em>config</em> configuration, as described in
 <a href="init_config.html#init-from-config">Initialization with PyConfig</a>.</p>
 <p>See the <a href="init_config.html#init-config">Python Initialization Configuration</a> section for details on pre-initializing the
@@ -693,14 +695,14 @@ the returned status structure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_IsInitialized"><code class="sig-name">int Py_IsInitialized()</code></dt>
+  <dt id="c:function:Py_IsInitialized" data-pagefind-title="Py_IsInitialized" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_IsInitialized()</code></dt>
   <dd><p>Return true (nonzero) when the Python interpreter has been initialized, false
 (zero) if not.  After <a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx()</code></a> is called, this returns false until
 <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a> is called again.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_IsFinalizing"><code class="sig-name">int Py_IsFinalizing()</code></dt>
+  <dt id="c:function:Py_IsFinalizing" data-pagefind-title="Py_IsFinalizing" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_IsFinalizing()</code></dt>
   <dd><p>Return true (non-zero) if the main Python interpreter is
 <a class="reference internal" href="../glossary.html#term-interpreter-shutdown"><span class="xref std std-term">shutting down</span></a>. Return false (zero) otherwise.</p>
 <div class="versionadded">
@@ -709,7 +711,7 @@ the returned status structure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_FinalizeEx"><code class="sig-name">int Py_FinalizeEx()</code></dt>
+  <dt id="c:function:Py_FinalizeEx" data-pagefind-title="Py_FinalizeEx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_FinalizeEx()</code></dt>
   <dd><p>Undo all initializations made by <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a> and subsequent use of
 Python/C API functions, and destroy all sub-interpreters (see
 <a class="reference internal" href="init.html#c:function:Py_NewInterpreter"><code class="xref c function docutils literal">Py_NewInterpreter()</code></a> below) that were created and not yet destroyed since
@@ -759,13 +761,13 @@ stdout and stderr files.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_Finalize"><code class="sig-name">void Py_Finalize()</code></dt>
+  <dt id="c:function:Py_Finalize" data-pagefind-title="Py_Finalize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void Py_Finalize()</code></dt>
   <dd><p>This is a backwards-compatible version of <a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx()</code></a> that
 disregards the return value.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_BytesMain"><code class="sig-name">int Py_BytesMain(int argc, char **argv)</code></dt>
+  <dt id="c:function:Py_BytesMain" data-pagefind-title="Py_BytesMain" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_BytesMain(int argc, char **argv)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="init.html#c:function:Py_Main"><code class="xref c function docutils literal">Py_Main()</code></a> but <em>argv</em> is an array of bytes strings,
 allowing the calling application to delegate the text decoding step to
 the CPython runtime.</p>
@@ -775,7 +777,7 @@ the CPython runtime.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_Main"><code class="sig-name">int Py_Main(int argc, wchar_t **argv)</code></dt>
+  <dt id="c:function:Py_Main" data-pagefind-title="Py_Main" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_Main(int argc, wchar_t **argv)</code></dt>
   <dd><p>The main program for the standard interpreter, encapsulating a full
 initialization/finalization cycle, as well as additional
 behaviour to implement reading configurations settings from the environment
@@ -815,7 +817,7 @@ first initialized).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_RunMain"><code class="sig-name">int Py_RunMain(void)</code></dt>
+  <dt id="c:function:Py_RunMain" data-pagefind-title="Py_RunMain" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_RunMain(void)</code></dt>
   <dd><p>Executes the main module in a fully configured CPython runtime.</p>
 <p>Executes the command (<a class="reference internal" href="init_config.html#c:member:PyConfig.run_command"><code class="xref c member docutils literal">PyConfig.run_command</code></a>), the script
 (<a class="reference internal" href="init_config.html#c:member:PyConfig.run_filename"><code class="xref c member docutils literal">PyConfig.run_filename</code></a>) or the module
@@ -840,7 +842,7 @@ customized Python that always runs in isolated mode using
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_AtExit"><code class="sig-name">int PyUnstable_AtExit(PyInterpreterState *interp, void (*func)(void *), void *data)</code></dt>
+  <dt id="c:function:PyUnstable_AtExit" data-pagefind-title="PyUnstable_AtExit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnstable_AtExit(PyInterpreterState *interp, void (*func)(void *), void *data)</code></dt>
   <dd><p>Register an <a class="reference internal" href="../library/atexit.html#py:module:atexit" title="atexit: Register and execute cleanup functions."><code class="xref py module docutils literal">atexit</code></a> callback for the target interpreter <em>interp</em>.
 This is similar to <a class="reference internal" href="sys.html#c:function:Py_AtExit"><code class="xref c function docutils literal">Py_AtExit()</code></a>, but takes an explicit interpreter and
 data pointer for the callback.</p>
@@ -852,7 +854,7 @@ data pointer for the callback.</p>
 </dl>
 <h2 id="process-wide-parameters">Process-wide parameters</h2>
 <dl class="c function">
-  <dt id="c:function:Py_SetProgramName"><code class="sig-name">void Py_SetProgramName(const wchar_t *name)</code></dt>
+  <dt id="c:function:Py_SetProgramName" data-pagefind-title="Py_SetProgramName" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void Py_SetProgramName(const wchar_t *name)</code></dt>
   <dd><span id="index-1"></span>
 <p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.program_name"><code class="xref c member docutils literal">PyConfig.program_name</code></a> should be used instead, see <a href="init_config.html#init-config">Python
@@ -876,7 +878,7 @@ interpreter will change the contents of this storage.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_GetProgramName"><code class="sig-name">wchar_t* Py_GetProgramName()</code></dt>
+  <dt id="c:function:Py_GetProgramName" data-pagefind-title="Py_GetProgramName" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* Py_GetProgramName()</code></dt>
   <dd><p>Return the program name set with <a class="reference internal" href="init_config.html#c:member:PyConfig.program_name"><code class="xref c member docutils literal">PyConfig.program_name</code></a>, or the default.
 The returned string points into static storage; the caller should not modify its
 value.</p>
@@ -895,7 +897,7 @@ it returns <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_GetPrefix"><code class="sig-name">wchar_t* Py_GetPrefix()</code></dt>
+  <dt id="c:function:Py_GetPrefix" data-pagefind-title="Py_GetPrefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* Py_GetPrefix()</code></dt>
   <dd><p>Return the <em>prefix</em> for installed platform-independent files. This is derived
 through a number of complicated rules from the program name set with
 <a class="reference internal" href="init_config.html#c:member:PyConfig.program_name"><code class="xref c member docutils literal">PyConfig.program_name</code></a> and some environment variables; for example, if the
@@ -922,7 +924,7 @@ it returns <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_GetExecPrefix"><code class="sig-name">wchar_t* Py_GetExecPrefix()</code></dt>
+  <dt id="c:function:Py_GetExecPrefix" data-pagefind-title="Py_GetExecPrefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* Py_GetExecPrefix()</code></dt>
   <dd><p>Return the <em>exec-prefix</em> for installed platform-<em>dependent</em> files.  This is
 derived through a number of complicated rules from the program name set with
 <a class="reference internal" href="init_config.html#c:member:PyConfig.program_name"><code class="xref c member docutils literal">PyConfig.program_name</code></a> and some environment variables; for example, if the
@@ -970,7 +972,7 @@ it returns <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_GetProgramFullPath"><code class="sig-name">wchar_t* Py_GetProgramFullPath()</code></dt>
+  <dt id="c:function:Py_GetProgramFullPath" data-pagefind-title="Py_GetProgramFullPath" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* Py_GetProgramFullPath()</code></dt>
   <dd><span id="index-2"></span>
 <p>Return the full program name of the Python executable; this is  computed as a
 side-effect of deriving the default module search path  from the program name
@@ -992,7 +994,7 @@ it returns <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_GetPath"><code class="sig-name">wchar_t* Py_GetPath()</code></dt>
+  <dt id="c:function:Py_GetPath" data-pagefind-title="Py_GetPath" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* Py_GetPath()</code></dt>
   <dd><span id="index-3"></span>
 <p>Return the default module search path; this is computed from the program name
 (set by <a class="reference internal" href="init_config.html#c:member:PyConfig.program_name"><code class="xref c member docutils literal">PyConfig.program_name</code></a>) and some environment variables.
@@ -1018,7 +1020,7 @@ it returns <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_GetVersion"><code class="sig-name">const char* Py_GetVersion()</code></dt>
+  <dt id="c:function:Py_GetVersion" data-pagefind-title="Py_GetVersion" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* Py_GetVersion()</code></dt>
   <dd><p>Return the version of this Python interpreter.  This is a string that looks
 something like</p>
 <div class="highlight hl-code"><pre>
@@ -1032,7 +1034,7 @@ modify its value.  The value is available to Python code as <a class="reference 
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_GetPlatform"><code class="sig-name">const char* Py_GetPlatform()</code></dt>
+  <dt id="c:function:Py_GetPlatform" data-pagefind-title="Py_GetPlatform" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* Py_GetPlatform()</code></dt>
   <dd><span id="index-5"></span>
 <p>Return the platform identifier for the current platform.  On Unix, this is
 formed from the “official” name of the operating system, converted to lower
@@ -1044,7 +1046,7 @@ to Python code as <code>sys.platform</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_GetCopyright"><code class="sig-name">const char* Py_GetCopyright()</code></dt>
+  <dt id="c:function:Py_GetCopyright" data-pagefind-title="Py_GetCopyright" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* Py_GetCopyright()</code></dt>
   <dd><p>Return the official copyright string for the current Python version, for example</p>
 <p><code>'Copyright 1991-1995 Stichting Mathematisch Centrum, Amsterdam'</code></p>
 <span id="index-6"></span>
@@ -1053,7 +1055,7 @@ value.  The value is available to Python code as <code>sys.copyright</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_GetCompiler"><code class="sig-name">const char* Py_GetCompiler()</code></dt>
+  <dt id="c:function:Py_GetCompiler" data-pagefind-title="Py_GetCompiler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* Py_GetCompiler()</code></dt>
   <dd><p>Return an indication of the compiler used to build the current Python version,
 in square brackets, for example:</p>
 <div class="highlight hl-code"><pre>
@@ -1065,7 +1067,7 @@ value.  The value is available to Python code as part of the variable
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_GetBuildInfo"><code class="sig-name">const char* Py_GetBuildInfo()</code></dt>
+  <dt id="c:function:Py_GetBuildInfo" data-pagefind-title="Py_GetBuildInfo" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* Py_GetBuildInfo()</code></dt>
   <dd><p>Return information about the sequence number and build date and time  of the
 current Python interpreter instance, for example</p>
 <div class="highlight hl-code"><pre>
@@ -1077,7 +1079,7 @@ value.  The value is available to Python code as part of the variable
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySys_SetArgvEx"><code class="sig-name">void PySys_SetArgvEx(int argc, wchar_t **argv, int updatepath)</code></dt>
+  <dt id="c:function:PySys_SetArgvEx" data-pagefind-title="PySys_SetArgvEx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PySys_SetArgvEx(int argc, wchar_t **argv, int updatepath)</code></dt>
   <dd><span id="index-9"></span>
 <p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">PyConfig.argv</code></a>, <a class="reference internal" href="init_config.html#c:member:PyConfig.parse_argv"><code class="xref c member docutils literal">PyConfig.parse_argv</code></a> and
@@ -1130,7 +1132,7 @@ popping the first <a class="reference internal" href="../library/sys.html#py:dat
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySys_SetArgv"><code class="sig-name">void PySys_SetArgv(int argc, wchar_t **argv)</code></dt>
+  <dt id="c:function:PySys_SetArgv" data-pagefind-title="PySys_SetArgv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PySys_SetArgv(int argc, wchar_t **argv)</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">PyConfig.argv</code></a> and <a class="reference internal" href="init_config.html#c:member:PyConfig.parse_argv"><code class="xref c member docutils literal">PyConfig.parse_argv</code></a> should be used
 instead, see <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
@@ -1152,7 +1154,7 @@ members of the <a href="init_config.html#init-config">Python Initialization Conf
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_SetPythonHome"><code class="sig-name">void Py_SetPythonHome(const wchar_t *home)</code></dt>
+  <dt id="c:function:Py_SetPythonHome" data-pagefind-title="Py_SetPythonHome" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void Py_SetPythonHome(const wchar_t *home)</code></dt>
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.home"><code class="xref c member docutils literal">PyConfig.home</code></a> should be used instead, see <a href="init_config.html#init-config">Python
 Initialization Configuration</a>.</p>
@@ -1172,7 +1174,7 @@ this storage.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_GetPythonHome"><code class="sig-name">wchar_t* Py_GetPythonHome()</code></dt>
+  <dt id="c:function:Py_GetPythonHome" data-pagefind-title="Py_GetPythonHome" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* Py_GetPythonHome()</code></dt>
   <dd><p>Return the default “home”, that is, the value set by
 <a class="reference internal" href="init_config.html#c:member:PyConfig.home"><code class="xref c member docutils literal">PyConfig.home</code></a>, or the value of the :envvar:`PYTHONHOME`
 environment variable if it is set.</p>
@@ -1383,7 +1385,7 @@ CPython ecosystem to use those with error handling.</p>
 <p>These are the most commonly used types and functions when writing C extension
 code, or when embedding the Python interpreter:</p>
 <dl class="c type">
-  <dt id="c:type:PyInterpreterState"><code class="sig-name">PyInterpreterState</code></dt>
+  <dt id="c:type:PyInterpreterState" data-pagefind-title="PyInterpreterState" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyInterpreterState</code></dt>
   <dd><p>This data structure represents the state shared by a number of cooperating
 threads.  Threads belonging to the same interpreter share their module
 administration and a few other internal items. There are no public members in
@@ -1401,18 +1403,18 @@ See <a class="reference internal" href="init.html#c:function:Py_NewInterpreterFr
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyThreadState"><code class="sig-name">PyThreadState</code></dt>
+  <dt id="c:type:PyThreadState" data-pagefind-title="PyThreadState" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyThreadState</code></dt>
   <dd><p>This data structure represents the state of a single thread.  The only public
 data member is:</p>
 <dl class="c member">
-  <dt id="c:member:PyThreadState.interp"><code class="sig-name">PyInterpreterState *interp</code></dt>
+  <dt id="c:member:PyThreadState.interp" data-pagefind-title="PyThreadState.interp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyInterpreterState *interp</code></dt>
   <dd><p>This thread’s interpreter state.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_InitThreads"><code class="sig-name">void PyEval_InitThreads()</code></dt>
+  <dt id="c:function:PyEval_InitThreads" data-pagefind-title="PyEval_InitThreads" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyEval_InitThreads()</code></dt>
   <dd><span id="index-15"></span>
 <p>Deprecated function which does nothing.</p>
 <p>In Python 3.6 and older, this function created the GIL if it didn’t exist.</p>
@@ -1436,13 +1438,13 @@ have to call it yourself anymore.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_SaveThread"><code class="sig-name">PyThreadState* PyEval_SaveThread()</code></dt>
+  <dt id="c:function:PyEval_SaveThread" data-pagefind-title="PyEval_SaveThread" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyThreadState* PyEval_SaveThread()</code></dt>
   <dd><p>Detach the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> and return it.
 The thread will have no <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a> upon returning.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_RestoreThread"><code class="sig-name">void PyEval_RestoreThread(PyThreadState *tstate)</code></dt>
+  <dt id="c:function:PyEval_RestoreThread" data-pagefind-title="PyEval_RestoreThread" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyEval_RestoreThread(PyThreadState *tstate)</code></dt>
   <dd><p>Set the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> to <em>tstate</em>.
 The passed <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a> <strong>should not</strong> be <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a>,
 otherwise deadlock ensues. <em>tstate</em> will be attached upon returning.</p>
@@ -1461,7 +1463,7 @@ interpreter is finalizing.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThreadState_Get"><code class="sig-name">PyThreadState* PyThreadState_Get()</code></dt>
+  <dt id="c:function:PyThreadState_Get" data-pagefind-title="PyThreadState_Get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyThreadState* PyThreadState_Get()</code></dt>
   <dd><p>Return the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>. If the thread has no attached
 thread state, (such as when inside of <a class="reference internal" href="init.html#c:macro:Py_BEGIN_ALLOW_THREADS"><code class="xref c macro docutils literal">Py_BEGIN_ALLOW_THREADS</code></a>
 block), then this issues a fatal error (so that the caller needn’t check
@@ -1470,7 +1472,7 @@ for <code>NULL</code>).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThreadState_GetUnchecked"><code class="sig-name">PyThreadState* PyThreadState_GetUnchecked()</code></dt>
+  <dt id="c:function:PyThreadState_GetUnchecked" data-pagefind-title="PyThreadState_GetUnchecked" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyThreadState* PyThreadState_GetUnchecked()</code></dt>
   <dd><p>Similar to <a class="reference internal" href="init.html#c:function:PyThreadState_Get"><code class="xref c function docutils literal">PyThreadState_Get()</code></a>, but don’t kill the process with a
 fatal error if it is NULL. The caller is responsible to check if the result
 is NULL.</p>
@@ -1482,7 +1484,7 @@ is NULL.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThreadState_Swap"><code class="sig-name">PyThreadState* PyThreadState_Swap(PyThreadState *tstate)</code></dt>
+  <dt id="c:function:PyThreadState_Swap" data-pagefind-title="PyThreadState_Swap" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyThreadState* PyThreadState_Swap(PyThreadState *tstate)</code></dt>
   <dd><p>Set the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> to <em>tstate</em>, and return the
 <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a> that was attached prior to calling.</p>
 <p>This function is safe to call without an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>; it
@@ -1501,7 +1503,7 @@ thread if the runtime is finalizing.</p>
 <p>The following functions use thread-local storage, and are not compatible
 with sub-interpreters:</p>
 <dl class="c type">
-  <dt id="c:type:PyGILState_STATE"><code class="sig-name">PyGILState_STATE</code></dt>
+  <dt id="c:type:PyGILState_STATE" data-pagefind-title="PyGILState_STATE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyGILState_STATE</code></dt>
   <dd><p>The type of the value returned by <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure()</code></a> and passed to
 <a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release()</code></a>.</p>
 <div class="directive-error">
@@ -1519,7 +1521,7 @@ with sub-interpreters:</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyGILState_Ensure"><code class="sig-name">PyGILState_STATE PyGILState_Ensure()</code></dt>
+  <dt id="c:function:PyGILState_Ensure" data-pagefind-title="PyGILState_Ensure" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyGILState_STATE PyGILState_Ensure()</code></dt>
   <dd><p>Ensure that the current thread is ready to call the Python C API regardless
 of the current state of Python, or of the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>. This may
 be called as many times as desired by a thread as long as each call is
@@ -1552,7 +1554,7 @@ interpreter is finalizing.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyGILState_Release"><code class="sig-name">void PyGILState_Release(PyGILState_STATE)</code></dt>
+  <dt id="c:function:PyGILState_Release" data-pagefind-title="PyGILState_Release" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyGILState_Release(PyGILState_STATE)</code></dt>
   <dd><p>Release any resources previously acquired.  After this call, Python’s state will
 be the same as it was prior to the corresponding <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure()</code></a> call
 (but generally this state will be unknown to the caller, hence the use of the
@@ -1562,7 +1564,7 @@ GILState API).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyGILState_GetThisThreadState"><code class="sig-name">PyThreadState* PyGILState_GetThisThreadState()</code></dt>
+  <dt id="c:function:PyGILState_GetThisThreadState" data-pagefind-title="PyGILState_GetThisThreadState" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyThreadState* PyGILState_GetThisThreadState()</code></dt>
   <dd><p>Get the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> for this thread.  May return <code>NULL</code> if no
 GILState API has been used on the current thread.  Note that the main thread
 always has such a thread-state, even if no auto-thread-state call has been
@@ -1581,7 +1583,7 @@ for most cases.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyGILState_Check"><code class="sig-name">int PyGILState_Check()</code></dt>
+  <dt id="c:function:PyGILState_Check" data-pagefind-title="PyGILState_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyGILState_Check()</code></dt>
   <dd><p>Return <code>1</code> if the current thread is holding the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> and <code>0</code> otherwise.
 This function can be called from any thread at any time.
 Only if it has had its <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">thread state</span></a> initialized
@@ -1604,7 +1606,7 @@ for most cases.</p>
 <p>The following macros are normally used without a trailing semicolon; look for
 example usage in the Python source distribution.</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_BEGIN_ALLOW_THREADS"><code class="sig-name">Py_BEGIN_ALLOW_THREADS</code></dt>
+  <dt id="c:macro:Py_BEGIN_ALLOW_THREADS" data-pagefind-title="Py_BEGIN_ALLOW_THREADS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_BEGIN_ALLOW_THREADS</code></dt>
   <dd><p>This macro expands to <code>{ PyThreadState *_save; _save = PyEval_SaveThread();</code>.
 Note that it contains an opening brace; it must be matched with a following
 <a class="reference internal" href="init.html#c:macro:Py_END_ALLOW_THREADS"><code class="xref c macro docutils literal">Py_END_ALLOW_THREADS</code></a> macro.  See above for further discussion of this
@@ -1612,7 +1614,7 @@ macro.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_END_ALLOW_THREADS"><code class="sig-name">Py_END_ALLOW_THREADS</code></dt>
+  <dt id="c:macro:Py_END_ALLOW_THREADS" data-pagefind-title="Py_END_ALLOW_THREADS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_END_ALLOW_THREADS</code></dt>
   <dd><p>This macro expands to <code>PyEval_RestoreThread(_save); }</code>. Note that it contains
 a closing brace; it must be matched with an earlier
 <a class="reference internal" href="init.html#c:macro:Py_BEGIN_ALLOW_THREADS"><code class="xref c macro docutils literal">Py_BEGIN_ALLOW_THREADS</code></a> macro.  See above for further discussion of
@@ -1620,13 +1622,13 @@ this macro.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_BLOCK_THREADS"><code class="sig-name">Py_BLOCK_THREADS</code></dt>
+  <dt id="c:macro:Py_BLOCK_THREADS" data-pagefind-title="Py_BLOCK_THREADS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_BLOCK_THREADS</code></dt>
   <dd><p>This macro expands to <code>PyEval_RestoreThread(_save);</code>: it is equivalent to
 <a class="reference internal" href="init.html#c:macro:Py_END_ALLOW_THREADS"><code class="xref c macro docutils literal">Py_END_ALLOW_THREADS</code></a> without the closing brace.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_UNBLOCK_THREADS"><code class="sig-name">Py_UNBLOCK_THREADS</code></dt>
+  <dt id="c:macro:Py_UNBLOCK_THREADS" data-pagefind-title="Py_UNBLOCK_THREADS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UNBLOCK_THREADS</code></dt>
   <dd><p>This macro expands to <code>_save = PyEval_SaveThread();</code>: it is equivalent to
 <a class="reference internal" href="init.html#c:macro:Py_BEGIN_ALLOW_THREADS"><code class="xref c macro docutils literal">Py_BEGIN_ALLOW_THREADS</code></a> without the opening brace and variable
 declaration.</p>
@@ -1640,7 +1642,7 @@ declaration.</p>
 and sets an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
 </div>
 <dl class="c function">
-  <dt id="c:function:PyInterpreterState_New"><code class="sig-name">PyInterpreterState* PyInterpreterState_New()</code></dt>
+  <dt id="c:function:PyInterpreterState_New" data-pagefind-title="PyInterpreterState_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyInterpreterState* PyInterpreterState_New()</code></dt>
   <dd><p>Create a new interpreter state object.  An <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> is not needed,
 but may optionally exist if it is necessary to serialize calls to this
 function.</p>
@@ -1651,7 +1653,7 @@ function.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInterpreterState_Clear"><code class="sig-name">void PyInterpreterState_Clear(PyInterpreterState *interp)</code></dt>
+  <dt id="c:function:PyInterpreterState_Clear" data-pagefind-title="PyInterpreterState_Clear" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyInterpreterState_Clear(PyInterpreterState *interp)</code></dt>
   <dd><p>Reset all information in an interpreter state object.  There must be
 an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> for the interpreter.</p>
 <div class="directive-error">
@@ -1661,20 +1663,20 @@ an <a class="reference internal" href="../glossary.html#term-attached-thread-sta
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInterpreterState_Delete"><code class="sig-name">void PyInterpreterState_Delete(PyInterpreterState *interp)</code></dt>
+  <dt id="c:function:PyInterpreterState_Delete" data-pagefind-title="PyInterpreterState_Delete" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyInterpreterState_Delete(PyInterpreterState *interp)</code></dt>
   <dd><p>Destroy an interpreter state object.  There <strong>should not</strong> be an
 <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> for the target interpreter. The interpreter
 state must have been reset with a previous call to <a class="reference internal" href="init.html#c:function:PyInterpreterState_Clear"><code class="xref c function docutils literal">PyInterpreterState_Clear()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThreadState_New"><code class="sig-name">PyThreadState* PyThreadState_New(PyInterpreterState *interp)</code></dt>
+  <dt id="c:function:PyThreadState_New" data-pagefind-title="PyThreadState_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyThreadState* PyThreadState_New(PyInterpreterState *interp)</code></dt>
   <dd><p>Create a new thread state object belonging to the given interpreter object.
 An <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> is not needed.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThreadState_Clear"><code class="sig-name">void PyThreadState_Clear(PyThreadState *tstate)</code></dt>
+  <dt id="c:function:PyThreadState_Clear" data-pagefind-title="PyThreadState_Clear" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyThreadState_Clear(PyThreadState *tstate)</code></dt>
   <dd><p>Reset all information in a <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a> object.  <em>tstate</em>
 must be <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a></p>
 <div class="versionchanged">
@@ -1689,7 +1691,7 @@ Previously, that happened in <a class="reference internal" href="init.html#c:fun
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThreadState_Delete"><code class="sig-name">void PyThreadState_Delete(PyThreadState *tstate)</code></dt>
+  <dt id="c:function:PyThreadState_Delete" data-pagefind-title="PyThreadState_Delete" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyThreadState_Delete(PyThreadState *tstate)</code></dt>
   <dd><p>Destroy a <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a> object.  <em>tstate</em> should not
 be <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a> to any thread.
 <em>tstate</em> must have been reset with a previous call to
@@ -1697,7 +1699,7 @@ be <a class="reference internal" href="../glossary.html#term-attached-thread-sta
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThreadState_DeleteCurrent"><code class="sig-name">void PyThreadState_DeleteCurrent(void)</code></dt>
+  <dt id="c:function:PyThreadState_DeleteCurrent" data-pagefind-title="PyThreadState_DeleteCurrent" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyThreadState_DeleteCurrent(void)</code></dt>
   <dd><p>Detach the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> (which must have been reset
 with a previous call to <a class="reference internal" href="init.html#c:function:PyThreadState_Clear"><code class="xref c function docutils literal">PyThreadState_Clear()</code></a>) and then destroy it.</p>
 <p>No <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a> will be <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a> upon
@@ -1705,7 +1707,7 @@ returning.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThreadState_GetFrame"><code class="sig-name">PyFrameObject* PyThreadState_GetFrame(PyThreadState *tstate)</code></dt>
+  <dt id="c:function:PyThreadState_GetFrame" data-pagefind-title="PyThreadState_GetFrame" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyFrameObject* PyThreadState_GetFrame(PyThreadState *tstate)</code></dt>
   <dd><p>Get the current frame of the Python thread state <em>tstate</em>.</p>
 <p>Return a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>. Return <code>NULL</code> if no frame is currently
 executing.</p>
@@ -1717,7 +1719,7 @@ executing.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThreadState_GetID"><code class="sig-name">uint64_t PyThreadState_GetID(PyThreadState *tstate)</code></dt>
+  <dt id="c:function:PyThreadState_GetID" data-pagefind-title="PyThreadState_GetID" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">uint64_t PyThreadState_GetID(PyThreadState *tstate)</code></dt>
   <dd><p>Get the unique <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a> identifier of the Python thread state <em>tstate</em>.</p>
 <p><em>tstate</em> must not be <code>NULL</code>, and must be <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a>.</p>
 <div class="versionadded">
@@ -1726,7 +1728,7 @@ executing.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThreadState_GetInterpreter"><code class="sig-name">PyInterpreterState* PyThreadState_GetInterpreter(PyThreadState *tstate)</code></dt>
+  <dt id="c:function:PyThreadState_GetInterpreter" data-pagefind-title="PyThreadState_GetInterpreter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyInterpreterState* PyThreadState_GetInterpreter(PyThreadState *tstate)</code></dt>
   <dd><p>Get the interpreter of the Python thread state <em>tstate</em>.</p>
 <p><em>tstate</em> must not be <code>NULL</code>, and must be <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a>.</p>
 <div class="versionadded">
@@ -1735,7 +1737,7 @@ executing.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThreadState_EnterTracing"><code class="sig-name">void PyThreadState_EnterTracing(PyThreadState *tstate)</code></dt>
+  <dt id="c:function:PyThreadState_EnterTracing" data-pagefind-title="PyThreadState_EnterTracing" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyThreadState_EnterTracing(PyThreadState *tstate)</code></dt>
   <dd><p>Suspend tracing and profiling in the Python thread state <em>tstate</em>.</p>
 <p>Resume them using the <a class="reference internal" href="init.html#c:function:PyThreadState_LeaveTracing"><code class="xref c function docutils literal">PyThreadState_LeaveTracing()</code></a> function.</p>
 <div class="versionadded">
@@ -1744,7 +1746,7 @@ executing.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThreadState_LeaveTracing"><code class="sig-name">void PyThreadState_LeaveTracing(PyThreadState *tstate)</code></dt>
+  <dt id="c:function:PyThreadState_LeaveTracing" data-pagefind-title="PyThreadState_LeaveTracing" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyThreadState_LeaveTracing(PyThreadState *tstate)</code></dt>
   <dd><p>Resume tracing and profiling in the Python thread state <em>tstate</em> suspended
 by the <a class="reference internal" href="init.html#c:function:PyThreadState_EnterTracing"><code class="xref c function docutils literal">PyThreadState_EnterTracing()</code></a> function.</p>
 <p>See also <a class="reference internal" href="init.html#c:function:PyEval_SetTrace"><code class="xref c function docutils literal">PyEval_SetTrace()</code></a> and <a class="reference internal" href="init.html#c:function:PyEval_SetProfile"><code class="xref c function docutils literal">PyEval_SetProfile()</code></a>
@@ -1755,7 +1757,7 @@ functions.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_ThreadState_SetStackProtection"><code class="sig-name">int PyUnstable_ThreadState_SetStackProtection(PyThreadState *tstate, void *stack_start_addr, size_t stack_size)</code></dt>
+  <dt id="c:function:PyUnstable_ThreadState_SetStackProtection" data-pagefind-title="PyUnstable_ThreadState_SetStackProtection" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnstable_ThreadState_SetStackProtection(PyThreadState *tstate, void *stack_start_addr, size_t stack_size)</code></dt>
   <dd><p>Set the stack protection start address and stack protection size
 of a Python thread state.</p>
 <p>On success, return <code>0</code>.
@@ -1789,7 +1791,7 @@ specify <code>Requires-Python: != 3.14.0.*</code> in
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_ThreadState_ResetStackProtection"><code class="sig-name">void PyUnstable_ThreadState_ResetStackProtection(PyThreadState *tstate)</code></dt>
+  <dt id="c:function:PyUnstable_ThreadState_ResetStackProtection" data-pagefind-title="PyUnstable_ThreadState_ResetStackProtection" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyUnstable_ThreadState_ResetStackProtection(PyThreadState *tstate)</code></dt>
   <dd><p>Reset the stack protection start address and stack protection size
 of a Python thread state to the operating system defaults.</p>
 <p>See <a class="reference internal" href="init.html#c:function:PyUnstable_ThreadState_SetStackProtection"><code class="xref c function docutils literal">PyUnstable_ThreadState_SetStackProtection()</code></a> for an explanation.</p>
@@ -1809,7 +1811,7 @@ specify <code>Requires-Python: != 3.14.0.*</code> in
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInterpreterState_Get"><code class="sig-name">PyInterpreterState* PyInterpreterState_Get(void)</code></dt>
+  <dt id="c:function:PyInterpreterState_Get" data-pagefind-title="PyInterpreterState_Get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyInterpreterState* PyInterpreterState_Get(void)</code></dt>
   <dd><p>Get the current interpreter.</p>
 <p>Issue a fatal error if there no <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.
 It cannot return NULL.</p>
@@ -1819,7 +1821,7 @@ It cannot return NULL.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInterpreterState_GetID"><code class="sig-name">int64_t PyInterpreterState_GetID(PyInterpreterState *interp)</code></dt>
+  <dt id="c:function:PyInterpreterState_GetID" data-pagefind-title="PyInterpreterState_GetID" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int64_t PyInterpreterState_GetID(PyInterpreterState *interp)</code></dt>
   <dd><p>Return the interpreter’s unique ID.  If there was any error in doing
 so then <code>-1</code> is returned and an error is set.</p>
 <p>The caller must have an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
@@ -1829,7 +1831,7 @@ so then <code>-1</code> is returned and an error is set.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInterpreterState_GetDict"><code class="sig-name">PyObject* PyInterpreterState_GetDict(PyInterpreterState *interp)</code></dt>
+  <dt id="c:function:PyInterpreterState_GetDict" data-pagefind-title="PyInterpreterState_GetDict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyInterpreterState_GetDict(PyInterpreterState *interp)</code></dt>
   <dd><p>Return a dictionary in which interpreter-specific data may be stored.
 If this function returns <code>NULL</code> then no exception has been raised and
 the caller should assume no interpreter-specific dict is available.</p>
@@ -1843,7 +1845,7 @@ interpreter shutdown.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:_PyFrameEvalFunction"><code class="sig-name">PyObject* (*_PyFrameEvalFunction)(PyThreadState *tstate, _PyInterpreterFrame *frame, int throwflag)</code></dt>
+  <dt id="c:type:_PyFrameEvalFunction" data-pagefind-title="_PyFrameEvalFunction" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* (*_PyFrameEvalFunction)(PyThreadState *tstate, _PyInterpreterFrame *frame, int throwflag)</code></dt>
   <dd><p>Type of a frame evaluation function.</p>
 <p>The <em>throwflag</em> parameter is used by the <code>throw()</code> method of generators:
 if non-zero, handle the current exception.</p>
@@ -1858,7 +1860,7 @@ if non-zero, handle the current exception.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:_PyInterpreterState_GetEvalFrameFunc"><code class="sig-name">_PyFrameEvalFunction _PyInterpreterState_GetEvalFrameFunc(PyInterpreterState *interp)</code></dt>
+  <dt id="c:function:_PyInterpreterState_GetEvalFrameFunc" data-pagefind-title="_PyInterpreterState_GetEvalFrameFunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_PyFrameEvalFunction _PyInterpreterState_GetEvalFrameFunc(PyInterpreterState *interp)</code></dt>
   <dd><p>Get the frame evaluation function.</p>
 <p>See the <span class="target" id="index-26"></span><a class="pep reference external" href="https://peps.python.org/pep-0523/"><strong>PEP 523</strong></a> “Adding a frame evaluation API to CPython”.</p>
 <div class="versionadded">
@@ -1867,7 +1869,7 @@ if non-zero, handle the current exception.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:_PyInterpreterState_SetEvalFrameFunc"><code class="sig-name">void _PyInterpreterState_SetEvalFrameFunc(PyInterpreterState *interp, _PyFrameEvalFunction eval_frame)</code></dt>
+  <dt id="c:function:_PyInterpreterState_SetEvalFrameFunc" data-pagefind-title="_PyInterpreterState_SetEvalFrameFunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void _PyInterpreterState_SetEvalFrameFunc(PyInterpreterState *interp, _PyFrameEvalFunction eval_frame)</code></dt>
   <dd><p>Set the frame evaluation function.</p>
 <p>See the <span class="target" id="index-27"></span><a class="pep reference external" href="https://peps.python.org/pep-0523/"><strong>PEP 523</strong></a> “Adding a frame evaluation API to CPython”.</p>
 <div class="versionadded">
@@ -1876,7 +1878,7 @@ if non-zero, handle the current exception.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThreadState_GetDict"><code class="sig-name">PyObject* PyThreadState_GetDict()</code></dt>
+  <dt id="c:function:PyThreadState_GetDict" data-pagefind-title="PyThreadState_GetDict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyThreadState_GetDict()</code></dt>
   <dd><p>Return a dictionary in which extensions can store thread-specific state
 information.  Each extension should use a unique key to use to store state in
 the dictionary.  It is okay to call this function when no <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a>
@@ -1886,7 +1888,7 @@ thread state is attached.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThreadState_SetAsyncExc"><code class="sig-name">int PyThreadState_SetAsyncExc(unsigned long id, PyObject *exc)</code></dt>
+  <dt id="c:function:PyThreadState_SetAsyncExc" data-pagefind-title="PyThreadState_SetAsyncExc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyThreadState_SetAsyncExc(unsigned long id, PyObject *exc)</code></dt>
   <dd><p>Asynchronously raise an exception in a thread. The <em>id</em> argument is the thread
 id of the target thread; <em>exc</em> is the exception object to be raised. This
 function does not steal any references to <em>exc</em>. To prevent naive misuse, you
@@ -1902,7 +1904,7 @@ exception (if any) for the thread is cleared. This raises no exceptions.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_AcquireThread"><code class="sig-name">void PyEval_AcquireThread(PyThreadState *tstate)</code></dt>
+  <dt id="c:function:PyEval_AcquireThread" data-pagefind-title="PyEval_AcquireThread" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyEval_AcquireThread(PyThreadState *tstate)</code></dt>
   <dd><p><a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">Attach</span></a> <em>tstate</em> to the current thread,
 which must not be <code>NULL</code> or already <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a>.</p>
 <p>The calling thread must not already have an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
@@ -1929,7 +1931,7 @@ available (even when threads have not been initialized).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_ReleaseThread"><code class="sig-name">void PyEval_ReleaseThread(PyThreadState *tstate)</code></dt>
+  <dt id="c:function:PyEval_ReleaseThread" data-pagefind-title="PyEval_ReleaseThread" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyEval_ReleaseThread(PyThreadState *tstate)</code></dt>
   <dd><p>Detach the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.
 The <em>tstate</em> argument, which must not be <code>NULL</code>, is only used to check
 that it represents the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> — if it isn’t, a fatal error is
@@ -1952,7 +1954,7 @@ is usually the active interpreter during runtime finalization.  The
 <p>You can switch between sub-interpreters using the <a class="reference internal" href="init.html#c:function:PyThreadState_Swap"><code class="xref c function docutils literal">PyThreadState_Swap()</code></a>
 function. You can create and destroy them using the following functions:</p>
 <dl class="c type">
-  <dt id="c:type:PyInterpreterConfig"><code class="sig-name">PyInterpreterConfig</code></dt>
+  <dt id="c:type:PyInterpreterConfig" data-pagefind-title="PyInterpreterConfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyInterpreterConfig</code></dt>
   <dd><p>Structure containing most parameters to configure a sub-interpreter.
 Its values are used only in <a class="reference internal" href="init.html#c:function:Py_NewInterpreterFromConfig"><code class="xref c function docutils literal">Py_NewInterpreterFromConfig()</code></a> and
 never modified by the runtime.</p>
@@ -1961,7 +1963,7 @@ never modified by the runtime.</p>
 </div>
 <p>Structure fields:</p>
 <dl class="c member">
-  <dt id="c:member:PyInterpreterConfig.use_main_obmalloc"><code class="sig-name">int use_main_obmalloc</code></dt>
+  <dt id="c:member:PyInterpreterConfig.use_main_obmalloc" data-pagefind-title="PyInterpreterConfig.use_main_obmalloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int use_main_obmalloc</code></dt>
   <dd><p>If this is <code>0</code> then the sub-interpreter will use its own
 “object” allocator state.
 Otherwise it will use (share) the main interpreter’s.</p>
@@ -1973,7 +1975,7 @@ must not be <a class="reference internal" href="init.html#c:macro:PyInterpreterC
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyInterpreterConfig.allow_fork"><code class="sig-name">int allow_fork</code></dt>
+  <dt id="c:member:PyInterpreterConfig.allow_fork" data-pagefind-title="PyInterpreterConfig.allow_fork" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int allow_fork</code></dt>
   <dd><p>If this is <code>0</code> then the runtime will not support forking the
 process in any thread where the sub-interpreter is currently active.
 Otherwise fork is unrestricted.</p>
@@ -1982,7 +1984,7 @@ when fork is disallowed.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyInterpreterConfig.allow_exec"><code class="sig-name">int allow_exec</code></dt>
+  <dt id="c:member:PyInterpreterConfig.allow_exec" data-pagefind-title="PyInterpreterConfig.allow_exec" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int allow_exec</code></dt>
   <dd><p>If this is <code>0</code> then the runtime will not support replacing the
 current process via exec (e.g. <a class="reference internal" href="../library/os.html#py:function:os.execv"><code class="xref py function docutils literal">os.execv()</code></a>) in any thread
 where the sub-interpreter is currently active.
@@ -1992,14 +1994,14 @@ when exec is disallowed.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyInterpreterConfig.allow_threads"><code class="sig-name">int allow_threads</code></dt>
+  <dt id="c:member:PyInterpreterConfig.allow_threads" data-pagefind-title="PyInterpreterConfig.allow_threads" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int allow_threads</code></dt>
   <dd><p>If this is <code>0</code> then the sub-interpreter’s <a class="reference internal" href="../library/threading.html#py:module:threading" title="threading: Thread-based parallelism."><code class="xref py module docutils literal">threading</code></a> module
 won’t create threads.
 Otherwise threads are allowed.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyInterpreterConfig.allow_daemon_threads"><code class="sig-name">int allow_daemon_threads</code></dt>
+  <dt id="c:member:PyInterpreterConfig.allow_daemon_threads" data-pagefind-title="PyInterpreterConfig.allow_daemon_threads" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int allow_daemon_threads</code></dt>
   <dd><p>If this is <code>0</code> then the sub-interpreter’s <a class="reference internal" href="../library/threading.html#py:module:threading" title="threading: Thread-based parallelism."><code class="xref py module docutils literal">threading</code></a> module
 won’t create daemon threads.
 Otherwise daemon threads are allowed (as long as
@@ -2007,7 +2009,7 @@ Otherwise daemon threads are allowed (as long as
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyInterpreterConfig.check_multi_interp_extensions"><code class="sig-name">int check_multi_interp_extensions</code></dt>
+  <dt id="c:member:PyInterpreterConfig.check_multi_interp_extensions" data-pagefind-title="PyInterpreterConfig.check_multi_interp_extensions" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int check_multi_interp_extensions</code></dt>
   <dd><p>If this is <code>0</code> then all extension modules may be imported,
 including legacy (single-phase init) modules,
 in any thread where the sub-interpreter is currently active.
@@ -2019,21 +2021,21 @@ Otherwise only multi-phase init extension modules
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyInterpreterConfig.gil"><code class="sig-name">int gil</code></dt>
+  <dt id="c:member:PyInterpreterConfig.gil" data-pagefind-title="PyInterpreterConfig.gil" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int gil</code></dt>
   <dd><p>This determines the operation of the GIL for the sub-interpreter.
 It may be one of the following:</p>
 <dl class="c macro">
-  <dt id="c:macro:PyInterpreterConfig_DEFAULT_GIL"><code class="sig-name">PyInterpreterConfig_DEFAULT_GIL</code></dt>
+  <dt id="c:macro:PyInterpreterConfig_DEFAULT_GIL" data-pagefind-title="PyInterpreterConfig_DEFAULT_GIL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyInterpreterConfig_DEFAULT_GIL</code></dt>
   <dd><p>Use the default selection (<a class="reference internal" href="init.html#c:macro:PyInterpreterConfig_SHARED_GIL"><code class="xref c macro docutils literal">PyInterpreterConfig_SHARED_GIL</code></a>).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyInterpreterConfig_SHARED_GIL"><code class="sig-name">PyInterpreterConfig_SHARED_GIL</code></dt>
+  <dt id="c:macro:PyInterpreterConfig_SHARED_GIL" data-pagefind-title="PyInterpreterConfig_SHARED_GIL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyInterpreterConfig_SHARED_GIL</code></dt>
   <dd><p>Use (share) the main interpreter’s GIL.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyInterpreterConfig_OWN_GIL"><code class="sig-name">PyInterpreterConfig_OWN_GIL</code></dt>
+  <dt id="c:macro:PyInterpreterConfig_OWN_GIL" data-pagefind-title="PyInterpreterConfig_OWN_GIL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyInterpreterConfig_OWN_GIL</code></dt>
   <dd><p>Use the sub-interpreter’s own GIL.</p>
 </dd>
 </dl>
@@ -2044,7 +2046,7 @@ It may be one of the following:</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_NewInterpreterFromConfig"><code class="sig-name">PyStatus Py_NewInterpreterFromConfig(PyThreadState **tstate_p, const PyInterpreterConfig *config)</code></dt>
+  <dt id="c:function:Py_NewInterpreterFromConfig" data-pagefind-title="Py_NewInterpreterFromConfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStatus Py_NewInterpreterFromConfig(PyThreadState **tstate_p, const PyInterpreterConfig *config)</code></dt>
   <dd><span id="index-17"></span>
 <p>Create a new sub-interpreter.  This is an (almost) totally separate environment
 for the execution of Python code.  In particular, the new interpreter has
@@ -2128,7 +2130,7 @@ and global variables are shared between these modules.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_NewInterpreter"><code class="sig-name">PyThreadState* Py_NewInterpreter(void)</code></dt>
+  <dt id="c:function:Py_NewInterpreter" data-pagefind-title="Py_NewInterpreter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyThreadState* Py_NewInterpreter(void)</code></dt>
   <dd><span id="index-20"></span>
 <p>Create a new sub-interpreter.  This is essentially just a wrapper
 around <a class="reference internal" href="init.html#c:function:Py_NewInterpreterFromConfig"><code class="xref c function docutils literal">Py_NewInterpreterFromConfig()</code></a> with a config that
@@ -2139,7 +2141,7 @@ modules.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_EndInterpreter"><code class="sig-name">void Py_EndInterpreter(PyThreadState *tstate)</code></dt>
+  <dt id="c:function:Py_EndInterpreter" data-pagefind-title="Py_EndInterpreter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void Py_EndInterpreter(PyThreadState *tstate)</code></dt>
   <dd><span id="index-21"></span>
 <p>Destroy the (sub-)interpreter represented by the given <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a>.
 The given thread state must be <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a>.
@@ -2211,7 +2213,7 @@ sub-interpreters.</p>
 interpreter thread.  These notifications take the form of a function
 pointer and a void pointer argument.</p>
 <dl class="c function">
-  <dt id="c:function:Py_AddPendingCall"><code class="sig-name">int Py_AddPendingCall(int (*func)(void *), void *arg)</code></dt>
+  <dt id="c:function:Py_AddPendingCall" data-pagefind-title="Py_AddPendingCall" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_AddPendingCall(int (*func)(void *), void *arg)</code></dt>
   <dd><p>Schedule a function to be called from the main interpreter thread.  On
 success, <code>0</code> is returned and <em>func</em> is queued for being called in the
 main thread.  On failure, <code>-1</code> is returned without setting any exception.</p>
@@ -2260,7 +2262,7 @@ interpreter.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_MakePendingCalls"><code class="sig-name">int Py_MakePendingCalls(void)</code></dt>
+  <dt id="c:function:Py_MakePendingCalls" data-pagefind-title="Py_MakePendingCalls" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_MakePendingCalls(void)</code></dt>
   <dd><p>Execute all pending calls. This is usually executed automatically by the
 interpreter.</p>
 <p>This function returns <code>0</code> on success, and returns <code>-1</code> with an exception
@@ -2293,7 +2295,7 @@ interface allows trace functions to be installed per-thread, and the basic
 events reported to the trace function are the same as had been reported to the
 Python-level trace functions in previous versions.</p>
 <dl class="c type">
-  <dt id="c:type:Py_tracefunc"><code class="sig-name">int (*Py_tracefunc)(PyObject *obj, PyFrameObject *frame, int what, PyObject *arg)</code></dt>
+  <dt id="c:type:Py_tracefunc" data-pagefind-title="Py_tracefunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*Py_tracefunc)(PyObject *obj, PyFrameObject *frame, int what, PyObject *arg)</code></dt>
   <dd><p>The type of the trace function registered using <a class="reference internal" href="init.html#c:function:PyEval_SetProfile"><code class="xref c function docutils literal">PyEval_SetProfile()</code></a> and
 <a class="reference internal" href="init.html#c:function:PyEval_SetTrace"><code class="xref c function docutils literal">PyEval_SetTrace()</code></a>. The first parameter is the object passed to the
 registration function as <em>obj</em>, <em>frame</em> is the frame object to which the event
@@ -2366,7 +2368,7 @@ or <code>NULL</code> if caused by an exception.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTrace_CALL"><code class="sig-name">int PyTrace_CALL</code></dt>
+  <dt id="c:member:PyTrace_CALL" data-pagefind-title="PyTrace_CALL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTrace_CALL</code></dt>
   <dd><p>The value of the <em>what</em> parameter to a <a class="reference internal" href="init.html#c:type:Py_tracefunc"><code class="xref c type docutils literal">Py_tracefunc</code></a> function when a new
 call to a function or method is being reported, or a new entry into a generator.
 Note that the creation of the iterator for a generator function is not reported
@@ -2375,7 +2377,7 @@ frame.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTrace_EXCEPTION"><code class="sig-name">int PyTrace_EXCEPTION</code></dt>
+  <dt id="c:member:PyTrace_EXCEPTION" data-pagefind-title="PyTrace_EXCEPTION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTrace_EXCEPTION</code></dt>
   <dd><p>The value of the <em>what</em> parameter to a <a class="reference internal" href="init.html#c:type:Py_tracefunc"><code class="xref c type docutils literal">Py_tracefunc</code></a> function when an
 exception has been raised.  The callback function is called with this value for
 <em>what</em> when after any bytecode is processed after which the exception becomes
@@ -2386,7 +2388,7 @@ these events; they are not needed by the profiler.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTrace_LINE"><code class="sig-name">int PyTrace_LINE</code></dt>
+  <dt id="c:member:PyTrace_LINE" data-pagefind-title="PyTrace_LINE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTrace_LINE</code></dt>
   <dd><p>The value passed as the <em>what</em> parameter to a <a class="reference internal" href="init.html#c:type:Py_tracefunc"><code class="xref c type docutils literal">Py_tracefunc</code></a> function
 (but not a profiling function) when a line-number event is being reported.
 It may be disabled for a frame by setting <a class="reference internal" href="../reference/datamodel.html#py:attribute:frame.f_trace_lines"><code class="xref py attribute docutils literal">f_trace_lines</code></a> to
@@ -2394,31 +2396,31 @@ It may be disabled for a frame by setting <a class="reference internal" href="..
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTrace_RETURN"><code class="sig-name">int PyTrace_RETURN</code></dt>
+  <dt id="c:member:PyTrace_RETURN" data-pagefind-title="PyTrace_RETURN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTrace_RETURN</code></dt>
   <dd><p>The value for the <em>what</em> parameter to <a class="reference internal" href="init.html#c:type:Py_tracefunc"><code class="xref c type docutils literal">Py_tracefunc</code></a> functions when a
 call is about to return.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTrace_C_CALL"><code class="sig-name">int PyTrace_C_CALL</code></dt>
+  <dt id="c:member:PyTrace_C_CALL" data-pagefind-title="PyTrace_C_CALL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTrace_C_CALL</code></dt>
   <dd><p>The value for the <em>what</em> parameter to <a class="reference internal" href="init.html#c:type:Py_tracefunc"><code class="xref c type docutils literal">Py_tracefunc</code></a> functions when a C
 function is about to be called.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTrace_C_EXCEPTION"><code class="sig-name">int PyTrace_C_EXCEPTION</code></dt>
+  <dt id="c:member:PyTrace_C_EXCEPTION" data-pagefind-title="PyTrace_C_EXCEPTION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTrace_C_EXCEPTION</code></dt>
   <dd><p>The value for the <em>what</em> parameter to <a class="reference internal" href="init.html#c:type:Py_tracefunc"><code class="xref c type docutils literal">Py_tracefunc</code></a> functions when a C
 function has raised an exception.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTrace_C_RETURN"><code class="sig-name">int PyTrace_C_RETURN</code></dt>
+  <dt id="c:member:PyTrace_C_RETURN" data-pagefind-title="PyTrace_C_RETURN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTrace_C_RETURN</code></dt>
   <dd><p>The value for the <em>what</em> parameter to <a class="reference internal" href="init.html#c:type:Py_tracefunc"><code class="xref c type docutils literal">Py_tracefunc</code></a> functions when a C
 function has returned.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTrace_OPCODE"><code class="sig-name">int PyTrace_OPCODE</code></dt>
+  <dt id="c:member:PyTrace_OPCODE" data-pagefind-title="PyTrace_OPCODE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTrace_OPCODE</code></dt>
   <dd><p>The value for the <em>what</em> parameter to <a class="reference internal" href="init.html#c:type:Py_tracefunc"><code class="xref c type docutils literal">Py_tracefunc</code></a> functions (but not
 profiling functions) when a new opcode is about to be executed.  This event is
 not emitted by default: it must be explicitly requested by setting
@@ -2426,7 +2428,7 @@ not emitted by default: it must be explicitly requested by setting
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_SetProfile"><code class="sig-name">void PyEval_SetProfile(Py_tracefunc func, PyObject *obj)</code></dt>
+  <dt id="c:function:PyEval_SetProfile" data-pagefind-title="PyEval_SetProfile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyEval_SetProfile(Py_tracefunc func, PyObject *obj)</code></dt>
   <dd><p>Set the profiler function to <em>func</em>.  The <em>obj</em> parameter is passed to the
 function as its first parameter, and may be any Python object, or <code>NULL</code>.  If
 the profile function needs to maintain state, using a different value for <em>obj</em>
@@ -2438,7 +2440,7 @@ profile function is called for all monitored events except <a class="reference i
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_SetProfileAllThreads"><code class="sig-name">void PyEval_SetProfileAllThreads(Py_tracefunc func, PyObject *obj)</code></dt>
+  <dt id="c:function:PyEval_SetProfileAllThreads" data-pagefind-title="PyEval_SetProfileAllThreads" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyEval_SetProfileAllThreads(Py_tracefunc func, PyObject *obj)</code></dt>
   <dd><p>Like <a class="reference internal" href="init.html#c:function:PyEval_SetProfile"><code class="xref c function docutils literal">PyEval_SetProfile()</code></a> but sets the profile function in all running threads
 belonging to the current interpreter instead of the setting it only on the current thread.</p>
 <p>The caller must have an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
@@ -2450,7 +2452,7 @@ setting the profile functions in all threads.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
 </div>
 <dl class="c function">
-  <dt id="c:function:PyEval_SetTrace"><code class="sig-name">void PyEval_SetTrace(Py_tracefunc func, PyObject *obj)</code></dt>
+  <dt id="c:function:PyEval_SetTrace" data-pagefind-title="PyEval_SetTrace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyEval_SetTrace(Py_tracefunc func, PyObject *obj)</code></dt>
   <dd><p>Set the tracing function to <em>func</em>.  This is similar to
 <a class="reference internal" href="init.html#c:function:PyEval_SetProfile"><code class="xref c function docutils literal">PyEval_SetProfile()</code></a>, except the tracing function does receive line-number
 events and per-opcode events, but does not receive any event related to C function
@@ -2462,7 +2464,7 @@ will not receive <a class="reference internal" href="init.html#c:member:PyTrace_
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_SetTraceAllThreads"><code class="sig-name">void PyEval_SetTraceAllThreads(Py_tracefunc func, PyObject *obj)</code></dt>
+  <dt id="c:function:PyEval_SetTraceAllThreads" data-pagefind-title="PyEval_SetTraceAllThreads" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyEval_SetTraceAllThreads(Py_tracefunc func, PyObject *obj)</code></dt>
   <dd><p>Like <a class="reference internal" href="init.html#c:function:PyEval_SetTrace"><code class="xref c function docutils literal">PyEval_SetTrace()</code></a> but sets the tracing function in all running threads
 belonging to the current interpreter instead of the setting it only on the current thread.</p>
 <p>The caller must have an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
@@ -2478,7 +2480,7 @@ setting the trace functions in all threads.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
 <dl class="c type">
-  <dt id="c:type:PyRefTracer"><code class="sig-name">int (*PyRefTracer)(PyObject *, int event, void* data)</code></dt>
+  <dt id="c:type:PyRefTracer" data-pagefind-title="PyRefTracer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*PyRefTracer)(PyObject *, int event, void* data)</code></dt>
   <dd><p>The type of the trace function registered using <a class="reference internal" href="init.html#c:function:PyRefTracer_SetTracer"><code class="xref c function docutils literal">PyRefTracer_SetTracer()</code></a>.
 The first parameter is a Python object that has been just created (when <strong>event</strong>
 is set to <a class="reference internal" href="init.html#c:member:PyRefTracer_CREATE"><code class="xref c member docutils literal">PyRefTracer_CREATE</code></a>) or about to be destroyed (when <strong>event</strong>
@@ -2490,19 +2492,19 @@ that was provided when <a class="reference internal" href="init.html#c:function:
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
 <dl class="c member">
-  <dt id="c:member:PyRefTracer_CREATE"><code class="sig-name">int PyRefTracer_CREATE</code></dt>
+  <dt id="c:member:PyRefTracer_CREATE" data-pagefind-title="PyRefTracer_CREATE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRefTracer_CREATE</code></dt>
   <dd><p>The value for the <em>event</em> parameter to <a class="reference internal" href="init.html#c:type:PyRefTracer"><code class="xref c type docutils literal">PyRefTracer</code></a> functions when a Python
 object has been created.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyRefTracer_DESTROY"><code class="sig-name">int PyRefTracer_DESTROY</code></dt>
+  <dt id="c:member:PyRefTracer_DESTROY" data-pagefind-title="PyRefTracer_DESTROY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRefTracer_DESTROY</code></dt>
   <dd><p>The value for the <em>event</em> parameter to <a class="reference internal" href="init.html#c:type:PyRefTracer"><code class="xref c type docutils literal">PyRefTracer</code></a> functions when a Python
 object has been destroyed.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRefTracer_SetTracer"><code class="sig-name">int PyRefTracer_SetTracer(PyRefTracer tracer, void *data)</code></dt>
+  <dt id="c:function:PyRefTracer_SetTracer" data-pagefind-title="PyRefTracer_SetTracer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRefTracer_SetTracer(PyRefTracer tracer, void *data)</code></dt>
   <dd><p>Register a reference tracer function. The function will be called when a new
 Python has been created or when an object is going to be destroyed. If
 <strong>data</strong> is provided it must be an opaque pointer that will be provided when
@@ -2519,7 +2521,7 @@ every time the tracer function is called.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
 <dl class="c function">
-  <dt id="c:function:PyRefTracer_GetTracer"><code class="sig-name">PyRefTracer PyRefTracer_GetTracer(void** data)</code></dt>
+  <dt id="c:function:PyRefTracer_GetTracer" data-pagefind-title="PyRefTracer_GetTracer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyRefTracer PyRefTracer_GetTracer(void** data)</code></dt>
   <dd><p>Get the registered reference tracer function and the value of the opaque data
 pointer that was registered when <a class="reference internal" href="init.html#c:function:PyRefTracer_SetTracer"><code class="xref c function docutils literal">PyRefTracer_SetTracer()</code></a> was called.
 If no tracer was registered this function will return NULL and will set the
@@ -2538,29 +2540,29 @@ If no tracer was registered this function will return NULL and will set the
 </div>
 <p>These functions are only intended to be used by advanced debugging tools.</p>
 <dl class="c function">
-  <dt id="c:function:PyInterpreterState_Head"><code class="sig-name">PyInterpreterState* PyInterpreterState_Head()</code></dt>
+  <dt id="c:function:PyInterpreterState_Head" data-pagefind-title="PyInterpreterState_Head" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyInterpreterState* PyInterpreterState_Head()</code></dt>
   <dd><p>Return the interpreter state object at the head of the list of all such objects.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInterpreterState_Main"><code class="sig-name">PyInterpreterState* PyInterpreterState_Main()</code></dt>
+  <dt id="c:function:PyInterpreterState_Main" data-pagefind-title="PyInterpreterState_Main" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyInterpreterState* PyInterpreterState_Main()</code></dt>
   <dd><p>Return the main interpreter state object.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInterpreterState_Next"><code class="sig-name">PyInterpreterState* PyInterpreterState_Next(PyInterpreterState *interp)</code></dt>
+  <dt id="c:function:PyInterpreterState_Next" data-pagefind-title="PyInterpreterState_Next" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyInterpreterState* PyInterpreterState_Next(PyInterpreterState *interp)</code></dt>
   <dd><p>Return the next interpreter state object after <em>interp</em> from the list of all
 such objects.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyInterpreterState_ThreadHead"><code class="sig-name">PyThreadState * PyInterpreterState_ThreadHead(PyInterpreterState *interp)</code></dt>
+  <dt id="c:function:PyInterpreterState_ThreadHead" data-pagefind-title="PyInterpreterState_ThreadHead" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyThreadState * PyInterpreterState_ThreadHead(PyInterpreterState *interp)</code></dt>
   <dd><p>Return the pointer to the first <a class="reference internal" href="init.html#c:type:PyThreadState"><code class="xref c type docutils literal">PyThreadState</code></a> object in the list of
 threads associated with the interpreter <em>interp</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThreadState_Next"><code class="sig-name">PyThreadState* PyThreadState_Next(PyThreadState *tstate)</code></dt>
+  <dt id="c:function:PyThreadState_Next" data-pagefind-title="PyThreadState_Next" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyThreadState* PyThreadState_Next(PyThreadState *tstate)</code></dt>
   <dd><p>Return the next thread state object after <em>tstate</em> from the list of all such
 objects belonging to the same <a class="reference internal" href="init.html#c:type:PyInterpreterState"><code class="xref c type docutils literal">PyInterpreterState</code></a> object.</p>
 </dd>
@@ -2601,7 +2603,7 @@ CPython interpreter.  This API uses a new type <a class="reference internal" hre
 <p>“A New C-API for Thread-Local Storage in CPython” (<span class="target" id="index-31"></span><a class="pep reference external" href="https://peps.python.org/pep-0539/"><strong>PEP 539</strong></a>)</p>
 </div>
 <dl class="c type">
-  <dt id="c:type:Py_tss_t"><code class="sig-name">Py_tss_t</code></dt>
+  <dt id="c:type:Py_tss_t" data-pagefind-title="Py_tss_t" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_tss_t</code></dt>
   <dd><p>This data structure represents the state of a thread key, the definition of
 which may depend on the underlying TLS implementation, and it has an
 internal field representing the key’s initialization state.  There are no
@@ -2611,7 +2613,7 @@ this type by <a class="reference internal" href="init.html#c:macro:Py_tss_NEEDS_
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_tss_NEEDS_INIT"><code class="sig-name">Py_tss_NEEDS_INIT</code></dt>
+  <dt id="c:macro:Py_tss_NEEDS_INIT" data-pagefind-title="Py_tss_NEEDS_INIT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_tss_NEEDS_INIT</code></dt>
   <dd><p>This macro expands to the initializer for <a class="reference internal" href="init.html#c:type:Py_tss_t"><code class="xref c type docutils literal">Py_tss_t</code></a> variables.
 Note that this macro won’t be defined with <a href="stable.html#stable">Py_LIMITED_API</a>.</p>
 </dd>
@@ -2621,14 +2623,14 @@ Note that this macro won’t be defined with <a href="stable.html#stable">Py_LIM
 built with <a href="stable.html#stable">Py_LIMITED_API</a>, where static allocation of this type
 is not possible due to its implementation being opaque at build time.</p>
 <dl class="c function">
-  <dt id="c:function:PyThread_tss_alloc"><code class="sig-name">Py_tss_t* PyThread_tss_alloc()</code></dt>
+  <dt id="c:function:PyThread_tss_alloc" data-pagefind-title="PyThread_tss_alloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_tss_t* PyThread_tss_alloc()</code></dt>
   <dd><p>Return a value which is the same state as a value initialized with
 <a class="reference internal" href="init.html#c:macro:Py_tss_NEEDS_INIT"><code class="xref c macro docutils literal">Py_tss_NEEDS_INIT</code></a>, or <code>NULL</code> in the case of dynamic allocation
 failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_tss_free"><code class="sig-name">void PyThread_tss_free(Py_tss_t *key)</code></dt>
+  <dt id="c:function:PyThread_tss_free" data-pagefind-title="PyThread_tss_free" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyThread_tss_free(Py_tss_t *key)</code></dt>
   <dd><p>Free the given <em>key</em> allocated by <a class="reference internal" href="init.html#c:function:PyThread_tss_alloc"><code class="xref c function docutils literal">PyThread_tss_alloc()</code></a>, after
 first calling <a class="reference internal" href="init.html#c:function:PyThread_tss_delete"><code class="xref c function docutils literal">PyThread_tss_delete()</code></a> to ensure any associated
 thread locals have been unassigned. This is a no-op if the <em>key</em>
@@ -2646,13 +2648,13 @@ behaviors of <a class="reference internal" href="init.html#c:function:PyThread_t
 undefined if the given <a class="reference internal" href="init.html#c:type:Py_tss_t"><code class="xref c type docutils literal">Py_tss_t</code></a> has not been initialized by
 <a class="reference internal" href="init.html#c:function:PyThread_tss_create"><code class="xref c function docutils literal">PyThread_tss_create()</code></a>.</p>
 <dl class="c function">
-  <dt id="c:function:PyThread_tss_is_created"><code class="sig-name">int PyThread_tss_is_created(Py_tss_t *key)</code></dt>
+  <dt id="c:function:PyThread_tss_is_created" data-pagefind-title="PyThread_tss_is_created" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyThread_tss_is_created(Py_tss_t *key)</code></dt>
   <dd><p>Return a non-zero value if the given <a class="reference internal" href="init.html#c:type:Py_tss_t"><code class="xref c type docutils literal">Py_tss_t</code></a> has been initialized
 by <a class="reference internal" href="init.html#c:function:PyThread_tss_create"><code class="xref c function docutils literal">PyThread_tss_create()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_tss_create"><code class="sig-name">int PyThread_tss_create(Py_tss_t *key)</code></dt>
+  <dt id="c:function:PyThread_tss_create" data-pagefind-title="PyThread_tss_create" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyThread_tss_create(Py_tss_t *key)</code></dt>
   <dd><p>Return a zero value on successful initialization of a TSS key.  The behavior
 is undefined if the value pointed to by the <em>key</em> argument is not
 initialized by <a class="reference internal" href="init.html#c:macro:Py_tss_NEEDS_INIT"><code class="xref c macro docutils literal">Py_tss_NEEDS_INIT</code></a>.  This function can be called
@@ -2661,7 +2663,7 @@ no-op and immediately returns success.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_tss_delete"><code class="sig-name">void PyThread_tss_delete(Py_tss_t *key)</code></dt>
+  <dt id="c:function:PyThread_tss_delete" data-pagefind-title="PyThread_tss_delete" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyThread_tss_delete(Py_tss_t *key)</code></dt>
   <dd><p>Destroy a TSS key to forget the values associated with the key across all
 threads, and change the key’s initialization state to uninitialized.  A
 destroyed key is able to be initialized again by
@@ -2670,14 +2672,14 @@ the same key – calling it on an already destroyed key is a no-op.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_tss_set"><code class="sig-name">int PyThread_tss_set(Py_tss_t *key, void *value)</code></dt>
+  <dt id="c:function:PyThread_tss_set" data-pagefind-title="PyThread_tss_set" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyThread_tss_set(Py_tss_t *key, void *value)</code></dt>
   <dd><p>Return a zero value to indicate successfully associating a :c:expr:`void*`
 value with a TSS key in the current thread.  Each thread has a distinct
 mapping of the key to a :c:expr:`void*` value.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_tss_get"><code class="sig-name">void* PyThread_tss_get(Py_tss_t *key)</code></dt>
+  <dt id="c:function:PyThread_tss_get" data-pagefind-title="PyThread_tss_get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyThread_tss_get(Py_tss_t *key)</code></dt>
   <dd><p>Return the :c:expr:`void*` value associated with a TSS key in the current
 thread.  This returns <code>NULL</code> if no value is associated with the key in the
 current thread.</p>
@@ -2700,33 +2702,33 @@ and the other TLS functions will all be no-ops on such platforms.</p>
 <p>Due to the compatibility problem noted above, this version of the API should not
 be used in new code.</p>
 <dl class="c function">
-  <dt id="c:function:PyThread_create_key"><code class="sig-name">int PyThread_create_key()</code></dt>
+  <dt id="c:function:PyThread_create_key" data-pagefind-title="PyThread_create_key" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyThread_create_key()</code></dt>
   <dd></dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_delete_key"><code class="sig-name">void PyThread_delete_key(int key)</code></dt>
+  <dt id="c:function:PyThread_delete_key" data-pagefind-title="PyThread_delete_key" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyThread_delete_key(int key)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_set_key_value"><code class="sig-name">int PyThread_set_key_value(int key, void *value)</code></dt>
+  <dt id="c:function:PyThread_set_key_value" data-pagefind-title="PyThread_set_key_value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyThread_set_key_value(int key, void *value)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_get_key_value"><code class="sig-name">void* PyThread_get_key_value(int key)</code></dt>
+  <dt id="c:function:PyThread_get_key_value" data-pagefind-title="PyThread_get_key_value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyThread_get_key_value(int key)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_delete_key_value"><code class="sig-name">void PyThread_delete_key_value(int key)</code></dt>
+  <dt id="c:function:PyThread_delete_key_value" data-pagefind-title="PyThread_delete_key_value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyThread_delete_key_value(int key)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_ReInitTLS"><code class="sig-name">void PyThread_ReInitTLS()</code></dt>
+  <dt id="c:function:PyThread_ReInitTLS" data-pagefind-title="PyThread_ReInitTLS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyThread_ReInitTLS()</code></dt>
   <dd></dd>
 </dl>
 <h2 id="synchronization-primitives">Synchronization Primitives</h2>
 <p>The C-API provides a basic mutual exclusion lock.</p>
 <dl class="c type">
-  <dt id="c:type:PyMutex"><code class="sig-name">PyMutex</code></dt>
+  <dt id="c:type:PyMutex" data-pagefind-title="PyMutex" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyMutex</code></dt>
   <dd><p>A mutual exclusion lock.  The <code class="xref c type docutils literal">PyMutex</code> should be initialized to
 zero to represent the unlocked state.  For example:</p>
 <div class="highlight hl-code"><pre>
@@ -2746,7 +2748,7 @@ without a deprecation period.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMutex_Lock"><code class="sig-name">void PyMutex_Lock(PyMutex *m)</code></dt>
+  <dt id="c:function:PyMutex_Lock" data-pagefind-title="PyMutex_Lock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyMutex_Lock(PyMutex *m)</code></dt>
   <dd><p>Lock mutex <em>m</em>.  If another thread has already locked it, the calling
 thread will block until the mutex is unlocked.  While blocked, the thread
 will temporarily detach the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">thread state</span></a> if one exists.</p>
@@ -2756,7 +2758,7 @@ will temporarily detach the <a class="reference internal" href="../glossary.html
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMutex_Unlock"><code class="sig-name">void PyMutex_Unlock(PyMutex *m)</code></dt>
+  <dt id="c:function:PyMutex_Unlock" data-pagefind-title="PyMutex_Unlock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyMutex_Unlock(PyMutex *m)</code></dt>
   <dd><p>Unlock mutex <em>m</em>. The mutex must be locked — otherwise, the function will
 issue a fatal error.</p>
 <div class="versionadded">
@@ -2765,7 +2767,7 @@ issue a fatal error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMutex_IsLocked"><code class="sig-name">int PyMutex_IsLocked(PyMutex *m)</code></dt>
+  <dt id="c:function:PyMutex_IsLocked" data-pagefind-title="PyMutex_IsLocked" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyMutex_IsLocked(PyMutex *m)</code></dt>
   <dd><p>Returns non-zero if the mutex <em>m</em> is currently locked, zero otherwise.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -2829,7 +2831,7 @@ section API avoids potential deadlocks due to reentrancy and lock ordering
 by allowing the runtime to temporarily suspend the critical section if the
 code triggered by the finalizer blocks and calls <a class="reference internal" href="init.html#c:function:PyEval_SaveThread"><code class="xref c function docutils literal">PyEval_SaveThread()</code></a>.</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_BEGIN_CRITICAL_SECTION"><code class="sig-name">Py_BEGIN_CRITICAL_SECTION(op)</code></dt>
+  <dt id="c:macro:Py_BEGIN_CRITICAL_SECTION" data-pagefind-title="Py_BEGIN_CRITICAL_SECTION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_BEGIN_CRITICAL_SECTION(op)</code></dt>
   <dd><p>Acquires the per-object lock for the object <em>op</em> and begins a
 critical section.</p>
 <p>In the free-threaded build, this macro expands to:</p>
@@ -2844,7 +2846,7 @@ critical section.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_BEGIN_CRITICAL_SECTION_MUTEX"><code class="sig-name">Py_BEGIN_CRITICAL_SECTION_MUTEX(m)</code></dt>
+  <dt id="c:macro:Py_BEGIN_CRITICAL_SECTION_MUTEX" data-pagefind-title="Py_BEGIN_CRITICAL_SECTION_MUTEX" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_BEGIN_CRITICAL_SECTION_MUTEX(m)</code></dt>
   <dd><p>Locks the mutex <em>m</em> and begins a critical section.</p>
 <p>In the free-threaded build, this macro expands to:</p>
 <div class="highlight hl-code"><pre>
@@ -2860,7 +2862,7 @@ the argument of the macro - it must be a <a class="reference internal" href="ini
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_END_CRITICAL_SECTION"><code class="sig-name">Py_END_CRITICAL_SECTION()</code></dt>
+  <dt id="c:macro:Py_END_CRITICAL_SECTION" data-pagefind-title="Py_END_CRITICAL_SECTION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_END_CRITICAL_SECTION()</code></dt>
   <dd><p>Ends the critical section and releases the per-object lock.</p>
 <p>In the free-threaded build, this macro expands to:</p>
 <div class="highlight hl-code"><pre>
@@ -2873,7 +2875,7 @@ the argument of the macro - it must be a <a class="reference internal" href="ini
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_BEGIN_CRITICAL_SECTION2"><code class="sig-name">Py_BEGIN_CRITICAL_SECTION2(a, b)</code></dt>
+  <dt id="c:macro:Py_BEGIN_CRITICAL_SECTION2" data-pagefind-title="Py_BEGIN_CRITICAL_SECTION2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_BEGIN_CRITICAL_SECTION2(a, b)</code></dt>
   <dd><p>Acquires the per-objects locks for the objects <em>a</em> and <em>b</em> and begins a
 critical section.  The locks are acquired in a consistent order (lowest
 address first) to avoid lock ordering deadlocks.</p>
@@ -2889,7 +2891,7 @@ address first) to avoid lock ordering deadlocks.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_BEGIN_CRITICAL_SECTION2_MUTEX"><code class="sig-name">Py_BEGIN_CRITICAL_SECTION2_MUTEX(m1, m2)</code></dt>
+  <dt id="c:macro:Py_BEGIN_CRITICAL_SECTION2_MUTEX" data-pagefind-title="Py_BEGIN_CRITICAL_SECTION2_MUTEX" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_BEGIN_CRITICAL_SECTION2_MUTEX(m1, m2)</code></dt>
   <dd><p>Locks the mutexes <em>m1</em> and <em>m2</em> and begins a critical section.</p>
 <p>In the free-threaded build, this macro expands to:</p>
 <div class="highlight hl-code"><pre>
@@ -2905,7 +2907,7 @@ the arguments of the macro - they must be <a class="reference internal" href="in
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_END_CRITICAL_SECTION2"><code class="sig-name">Py_END_CRITICAL_SECTION2()</code></dt>
+  <dt id="c:macro:Py_END_CRITICAL_SECTION2" data-pagefind-title="Py_END_CRITICAL_SECTION2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_END_CRITICAL_SECTION2()</code></dt>
   <dd><p>Ends the critical section and releases the per-object locks.</p>
 <p>In the free-threaded build, this macro expands to:</p>
 <div class="highlight hl-code"><pre>
@@ -2925,12 +2927,12 @@ the arguments of the macro - they must be <a class="reference internal" href="in
 <p>These APIs are now a simple wrapper around <code>PyMutex</code>.</p>
 </div>
 <dl class="c type">
-  <dt id="c:type:PyThread_type_lock"><code class="sig-name">PyThread_type_lock</code></dt>
+  <dt id="c:type:PyThread_type_lock" data-pagefind-title="PyThread_type_lock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyThread_type_lock</code></dt>
   <dd><p>A pointer to a mutual exclusion lock.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyLockStatus"><code class="sig-name">PyLockStatus</code></dt>
+  <dt id="c:type:PyLockStatus" data-pagefind-title="PyLockStatus" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyLockStatus</code></dt>
   <dd><p>The result of acquiring a lock with a timeout.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'c:enumerator'</p>
@@ -2953,7 +2955,7 @@ the arguments of the macro - they must be <a class="reference internal" href="in
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_allocate_lock"><code class="sig-name">PyThread_type_lock PyThread_allocate_lock(void)</code></dt>
+  <dt id="c:function:PyThread_allocate_lock" data-pagefind-title="PyThread_allocate_lock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyThread_type_lock PyThread_allocate_lock(void)</code></dt>
   <dd><p>Allocate a new lock.</p>
 <p>On success, this function returns a lock; on failure, this
 function returns <code>0</code> without an exception set.</p>
@@ -2966,14 +2968,14 @@ would use a lock provided by the operating system.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_free_lock"><code class="sig-name">void PyThread_free_lock(PyThread_type_lock lock)</code></dt>
+  <dt id="c:function:PyThread_free_lock" data-pagefind-title="PyThread_free_lock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyThread_free_lock(PyThread_type_lock lock)</code></dt>
   <dd><p>Destroy <em>lock</em>. The lock should not be held by any thread when calling
 this.</p>
 <p>The caller does not need to hold an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_acquire_lock_timed"><code class="sig-name">PyLockStatus PyThread_acquire_lock_timed(PyThread_type_lock lock, long long microseconds, int intr_flag)</code></dt>
+  <dt id="c:function:PyThread_acquire_lock_timed" data-pagefind-title="PyThread_acquire_lock_timed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyLockStatus PyThread_acquire_lock_timed(PyThread_type_lock lock, long long microseconds, int intr_flag)</code></dt>
   <dd><p>Acquire <em>lock</em> with a timeout.</p>
 <p>This will wait for <em>microseconds</em> microseconds to acquire the lock. If the
 timeout expires, this function returns :c:enumerator:`PY_LOCK_FAILURE`.
@@ -2989,7 +2991,7 @@ interruption, it’s generally expected that the caller makes a call to
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_acquire_lock"><code class="sig-name">int PyThread_acquire_lock(PyThread_type_lock lock, int waitflag)</code></dt>
+  <dt id="c:function:PyThread_acquire_lock" data-pagefind-title="PyThread_acquire_lock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyThread_acquire_lock(PyThread_type_lock lock, int waitflag)</code></dt>
   <dd><p>Acquire <em>lock</em>.</p>
 <p>If <em>waitflag</em> is <code>1</code> and another thread currently holds the lock, this
 function will wait until the lock can be acquired and will always return
@@ -3003,7 +3005,7 @@ interrupted by a signal.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_release_lock"><code class="sig-name">int PyThread_release_lock(PyThread_type_lock lock)</code></dt>
+  <dt id="c:function:PyThread_release_lock" data-pagefind-title="PyThread_release_lock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyThread_release_lock(PyThread_type_lock lock)</code></dt>
   <dd><p>Release <em>lock</em>. If <em>lock</em> is not held, then this function issues a
 fatal error.</p>
 <p>The caller does not need to hold an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
@@ -3011,13 +3013,13 @@ fatal error.</p>
 </dl>
 <h2 id="operating-system-thread-apis">Operating System Thread APIs</h2>
 <dl class="c macro">
-  <dt id="c:macro:PYTHREAD_INVALID_THREAD_ID"><code class="sig-name">PYTHREAD_INVALID_THREAD_ID</code></dt>
+  <dt id="c:macro:PYTHREAD_INVALID_THREAD_ID" data-pagefind-title="PYTHREAD_INVALID_THREAD_ID" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PYTHREAD_INVALID_THREAD_ID</code></dt>
   <dd><p>Sentinel value for an invalid thread ID.</p>
 <p>This is currently equivalent to <code>(unsigned long)-1</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_start_new_thread"><code class="sig-name">unsigned long PyThread_start_new_thread(void (*func)(void *), void *arg)</code></dt>
+  <dt id="c:function:PyThread_start_new_thread" data-pagefind-title="PyThread_start_new_thread" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned long PyThread_start_new_thread(void (*func)(void *), void *arg)</code></dt>
   <dd><p>Start function <em>func</em> in a new thread with argument <em>arg</em>.
 The resulting thread is not intended to be joined.</p>
 <p><em>func</em> must not be <code>NULL</code>, but <em>arg</em> may be <code>NULL</code>.</p>
@@ -3027,7 +3029,7 @@ this returns <a class="reference internal" href="init.html#c:macro:PYTHREAD_INVA
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_get_thread_ident"><code class="sig-name">unsigned long PyThread_get_thread_ident(void)</code></dt>
+  <dt id="c:function:PyThread_get_thread_ident" data-pagefind-title="PyThread_get_thread_ident" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned long PyThread_get_thread_ident(void)</code></dt>
   <dd><p>Return the identifier of the current thread, which will never be zero.</p>
 <p>This function cannot fail, and the caller does not need to hold an
 <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
@@ -3038,7 +3040,7 @@ this returns <a class="reference internal" href="init.html#c:macro:PYTHREAD_INVA
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_GetInfo"><code class="sig-name">PyObject *PyThread_GetInfo(void)</code></dt>
+  <dt id="c:function:PyThread_GetInfo" data-pagefind-title="PyThread_GetInfo" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *PyThread_GetInfo(void)</code></dt>
   <dd><p>Get general information about the current thread in the form of a
 <a href="tuple.html#struct-sequence-objects">struct sequence</a> object. This information is
 accessible as <a href="#" class="broken-link"><code class="xref py attribute docutils literal">sys.thread_info</code></a> in Python.</p>
@@ -3048,12 +3050,12 @@ information; on failure, this returns <code>NULL</code> with an exception set.</
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PY_HAVE_THREAD_NATIVE_ID"><code class="sig-name">PY_HAVE_THREAD_NATIVE_ID</code></dt>
+  <dt id="c:macro:PY_HAVE_THREAD_NATIVE_ID" data-pagefind-title="PY_HAVE_THREAD_NATIVE_ID" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PY_HAVE_THREAD_NATIVE_ID</code></dt>
   <dd><p>This macro is defined when the system supports native thread IDs.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_get_thread_native_id"><code class="sig-name">unsigned long PyThread_get_thread_native_id(void)</code></dt>
+  <dt id="c:function:PyThread_get_thread_native_id" data-pagefind-title="PyThread_get_thread_native_id" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned long PyThread_get_thread_native_id(void)</code></dt>
   <dd><p>Get the native identifier of the current thread as it was assigned by the operating
 system’s kernel, which will never be less than zero.</p>
 <p>This function is only available when <a class="reference internal" href="init.html#c:macro:PY_HAVE_THREAD_NATIVE_ID"><code class="xref c macro docutils literal">PY_HAVE_THREAD_NATIVE_ID</code></a> is
@@ -3067,7 +3069,7 @@ defined.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_exit_thread"><code class="sig-name">void PyThread_exit_thread(void)</code></dt>
+  <dt id="c:function:PyThread_exit_thread" data-pagefind-title="PyThread_exit_thread" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyThread_exit_thread(void)</code></dt>
   <dd><p>Terminate the current thread. This function is generally considered unsafe
 and should be avoided. It is kept solely for backwards compatibility.</p>
 <p>This function is only safe to call if all functions in the full call
@@ -3089,13 +3091,13 @@ without calling C++ destructors.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_init_thread"><code class="sig-name">void PyThread_init_thread(void)</code></dt>
+  <dt id="c:function:PyThread_init_thread" data-pagefind-title="PyThread_init_thread" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyThread_init_thread(void)</code></dt>
   <dd><p>Initialize <code>PyThread*</code> APIs. Python executes this function automatically,
 so there’s little need to call it from an extension module.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_set_stacksize"><code class="sig-name">int PyThread_set_stacksize(size_t size)</code></dt>
+  <dt id="c:function:PyThread_set_stacksize" data-pagefind-title="PyThread_set_stacksize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyThread_set_stacksize(size_t size)</code></dt>
   <dd><p>Set the stack size of the current thread to <em>size</em> bytes.</p>
 <p>This function returns <code>0</code> on success, <code>-1</code> if <em>size</em> is invalid, or
 <code>-2</code> if the system does not support changing the stack size. This function
@@ -3104,7 +3106,7 @@ does not set exceptions.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyThread_get_stacksize"><code class="sig-name">size_t PyThread_get_stacksize(void)</code></dt>
+  <dt id="c:function:PyThread_get_stacksize" data-pagefind-title="PyThread_get_stacksize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">size_t PyThread_get_stacksize(void)</code></dt>
   <dd><p>Return the stack size of the current thread in bytes, or <code>0</code> if the system’s
 default stack size is in use.</p>
 <p>The caller does not need to hold an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>difflib — Helpers for computing deltas — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -400,7 +402,7 @@
       
       <h1 id="difflib-helpers-for-computing-deltas"><code class="xref py module docutils literal">difflib</code> — Helpers for computing deltas</h1>
 <dl class="py module">
-  <dt id="py:module:difflib"><code class="sig-name">difflib</code></dt>
+  <dt id="py:module:difflib" data-pagefind-title="difflib" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">difflib</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -449,7 +451,7 @@ the <code>autojunk</code> argument to <code>False</code> when creating the <a cl
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:difflib.Differ"><em class="property">class</em> <code class="sig-name">Differ</code></dt>
+  <dt id="py:class:difflib.Differ" data-pagefind-title="difflib.Differ" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Differ</code></dt>
   <dd><p>This is a class for comparing sequences of lines of text, and producing
 human-readable differences or deltas.  Differ uses <a class="reference internal" href="difflib.html#py:class:difflib.SequenceMatcher"><code class="xref py class docutils literal">SequenceMatcher</code></a>
 both to compare sequences of lines, and to compare sequences of characters
@@ -497,14 +499,14 @@ the sequences contain whitespace characters, such as spaces, tabs or line breaks
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:difflib.HtmlDiff"><em class="property">class</em> <code class="sig-name">HtmlDiff</code></dt>
+  <dt id="py:class:difflib.HtmlDiff" data-pagefind-title="difflib.HtmlDiff" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HtmlDiff</code></dt>
   <dd><p>This class can be used to create an HTML table (or a complete HTML file
 containing the table) showing a side by side, line by line comparison of text
 with inter-line and intra-line change highlights.  The table can be generated in
 either full or contextual difference mode.</p>
 <p>The constructor for this class is:</p>
 <dl class="py method">
-  <dt id="py:method:difflib.HtmlDiff.__init__"><code class="sig-name">__init__(tabsize=8, wrapcolumn=None, linejunk=None, charjunk=IS_CHARACTER_JUNK)</code></dt>
+  <dt id="py:method:difflib.HtmlDiff.__init__" data-pagefind-title="difflib.HtmlDiff.__init__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__init__(tabsize=8, wrapcolumn=None, linejunk=None, charjunk=IS_CHARACTER_JUNK)</code></dt>
   <dd><p>Initializes instance of <a class="reference internal" href="difflib.html#py:class:difflib.HtmlDiff"><code class="xref py class docutils literal">HtmlDiff</code></a>.</p>
 <p><em>tabsize</em> is an optional keyword argument to specify tab stop spacing and
 defaults to <code>8</code>.</p>
@@ -517,7 +519,7 @@ broken and wrapped, defaults to <code>None</code> where lines are not wrapped.</
 </dl>
 <p>The following methods are public:</p>
 <dl class="py method">
-  <dt id="py:method:difflib.HtmlDiff.make_file"><code class="sig-name">make_file(fromlines, tolines, fromdesc='', todesc='', context=False, numlines=5, *, charset='utf-8')</code></dt>
+  <dt id="py:method:difflib.HtmlDiff.make_file" data-pagefind-title="difflib.HtmlDiff.make_file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">make_file(fromlines, tolines, fromdesc='', todesc='', context=False, numlines=5, *, charset='utf-8')</code></dt>
   <dd><p>Compares <em>fromlines</em> and <em>tolines</em> (lists of strings) and returns a string which
 is a complete HTML file containing a table showing line by line differences with
 inter-line and intra-line changes highlighted.</p>
@@ -545,7 +547,7 @@ HTML document changed from <code>'ISO-8859-1'</code> to <code>'utf-8'</code>.</p
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:difflib.HtmlDiff.make_table"><code class="sig-name">make_table(fromlines, tolines, fromdesc='', todesc='', context=False, numlines=5)</code></dt>
+  <dt id="py:method:difflib.HtmlDiff.make_table" data-pagefind-title="difflib.HtmlDiff.make_table" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">make_table(fromlines, tolines, fromdesc='', todesc='', context=False, numlines=5)</code></dt>
   <dd><p>Compares <em>fromlines</em> and <em>tolines</em> (lists of strings) and returns a string which
 is a complete HTML table showing line by line differences with inter-line and
 intra-line changes highlighted.</p>
@@ -556,7 +558,7 @@ method.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:difflib.context_diff"><code class="sig-name">context_diff(a, b, fromfile='', tofile='', fromfiledate='', tofiledate='', n=3, lineterm='\n')</code></dt>
+  <dt id="py:function:difflib.context_diff" data-pagefind-title="difflib.context_diff" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">context_diff(a, b, fromfile='', tofile='', fromfiledate='', tofiledate='', n=3, lineterm='\n')</code></dt>
   <dd><p>Compare <em>a</em> and <em>b</em> (lists of strings); return a delta (a <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a>
 generating the delta lines) in context diff format.</p>
 <p>Context diffs are a compact way of showing just the lines that have changed plus
@@ -600,7 +602,7 @@ strings default to blanks.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:difflib.get_close_matches"><code class="sig-name">get_close_matches(word, possibilities, n=3, cutoff=0.6)</code></dt>
+  <dt id="py:function:difflib.get_close_matches" data-pagefind-title="difflib.get_close_matches" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_close_matches(word, possibilities, n=3, cutoff=0.6)</code></dt>
   <dd><p>Return a list of the best “good enough” matches.  <em>word</em> is a sequence for which
 close matches are desired (typically a string), and <em>possibilities</em> is a list of
 sequences against which to match <em>word</em> (typically a list of strings).</p>
@@ -625,7 +627,7 @@ list, sorted by similarity score, most similar first.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:difflib.ndiff"><code class="sig-name">ndiff(a, b, linejunk=None, charjunk=IS_CHARACTER_JUNK)</code></dt>
+  <dt id="py:function:difflib.ndiff" data-pagefind-title="difflib.ndiff" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ndiff(a, b, linejunk=None, charjunk=IS_CHARACTER_JUNK)</code></dt>
   <dd><p>Compare <em>a</em> and <em>b</em> (lists of strings); return a <a class="reference internal" href="difflib.html#py:class:difflib.Differ"><code class="xref py class docutils literal">Differ</code></a>-style
 delta (a <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a> generating the delta lines).</p>
 <p>Optional keyword parameters <em>linejunk</em> and <em>charjunk</em> are filtering functions
@@ -659,7 +661,7 @@ blank or tab; it’s a bad idea to include newline in this!).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:difflib.restore"><code class="sig-name">restore(sequence, which)</code></dt>
+  <dt id="py:function:difflib.restore" data-pagefind-title="difflib.restore" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">restore(sequence, which)</code></dt>
   <dd><p>Return one of the two sequences that generated a delta.</p>
 <p>Given a <em>sequence</em> produced by <a class="reference internal" href="difflib.html#py:method:difflib.Differ.compare"><code class="xref py method docutils literal">Differ.compare()</code></a> or <a class="reference internal" href="difflib.html#py:function:difflib.ndiff"><code class="xref py function docutils literal">ndiff()</code></a>, extract
 lines originating from file 1 or 2 (parameter <em>which</em>), stripping off line
@@ -682,7 +684,7 @@ emu</pre></div>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:difflib.unified_diff"><code class="sig-name">unified_diff(a, b, fromfile='', tofile='', fromfiledate='', tofiledate='', n=3, lineterm='\n')</code></dt>
+  <dt id="py:function:difflib.unified_diff" data-pagefind-title="difflib.unified_diff" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unified_diff(a, b, fromfile='', tofile='', fromfiledate='', tofiledate='', n=3, lineterm='\n')</code></dt>
   <dd><p>Compare <em>a</em> and <em>b</em> (lists of strings); return a delta (a <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a>
 generating the delta lines) in unified diff format.</p>
 <p>Unified diffs are a compact way of showing just the lines that have changed plus
@@ -721,7 +723,7 @@ strings default to blanks.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:difflib.diff_bytes"><code class="sig-name">diff_bytes(dfunc, a, b, fromfile=b'', tofile=b'', fromfiledate=b'', tofiledate=b'', n=3, lineterm=b'\n')</code></dt>
+  <dt id="py:function:difflib.diff_bytes" data-pagefind-title="difflib.diff_bytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">diff_bytes(dfunc, a, b, fromfile=b'', tofile=b'', fromfiledate=b'', tofiledate=b'', n=3, lineterm=b'\n')</code></dt>
   <dd><p>Compare <em>a</em> and <em>b</em> (lists of bytes objects) using <em>dfunc</em>; yield a
 sequence of delta lines (also bytes) in the format returned by <em>dfunc</em>.
 <em>dfunc</em> must be a callable, typically either <a class="reference internal" href="difflib.html#py:function:difflib.unified_diff"><code class="xref py function docutils literal">unified_diff()</code></a> or
@@ -738,14 +740,14 @@ receive have the same unknown/inconsistent encodings as <em>a</em> and <em>b</em
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:difflib.IS_LINE_JUNK"><code class="sig-name">IS_LINE_JUNK(line)</code></dt>
+  <dt id="py:function:difflib.IS_LINE_JUNK" data-pagefind-title="difflib.IS_LINE_JUNK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">IS_LINE_JUNK(line)</code></dt>
   <dd><p>Return <code>True</code> for ignorable lines.  The line <em>line</em> is ignorable if <em>line</em> is
 blank or contains a single <code>'#'</code>, otherwise it is not ignorable.  Used as a
 default for parameter <em>linejunk</em> in <a class="reference internal" href="difflib.html#py:function:difflib.ndiff"><code class="xref py function docutils literal">ndiff()</code></a> in older versions.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:difflib.IS_CHARACTER_JUNK"><code class="sig-name">IS_CHARACTER_JUNK(ch)</code></dt>
+  <dt id="py:function:difflib.IS_CHARACTER_JUNK" data-pagefind-title="difflib.IS_CHARACTER_JUNK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">IS_CHARACTER_JUNK(ch)</code></dt>
   <dd><p>Return <code>True</code> for ignorable characters.  The character <em>ch</em> is ignorable if <em>ch</em>
 is a space or tab, otherwise it is not ignorable.  Used as a default for
 parameter <em>charjunk</em> in <a class="reference internal" href="difflib.html#py:function:difflib.ndiff"><code class="xref py function docutils literal">ndiff()</code></a>.</p>
@@ -764,7 +766,7 @@ was published in Dr. Dobb’s Journal in July, 1988.</p>
 <h2 id="sequencematcher-objects">SequenceMatcher Objects</h2>
 <p>The <a class="reference internal" href="difflib.html#py:class:difflib.SequenceMatcher"><code class="xref py class docutils literal">SequenceMatcher</code></a> class has this constructor:</p>
 <dl class="py class">
-  <dt id="py:class:difflib.SequenceMatcher"><em class="property">class</em> <code class="sig-name">SequenceMatcher(isjunk=None, a='', b='', autojunk=True)</code></dt>
+  <dt id="py:class:difflib.SequenceMatcher" data-pagefind-title="difflib.SequenceMatcher" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SequenceMatcher(isjunk=None, a='', b='', autojunk=True)</code></dt>
   <dd><p>Optional argument <em>isjunk</em> must be <code>None</code> (the default) or a one-argument
 function that takes a sequence element and returns true if and only if the
 element is “junk” and should be ignored. Passing <code>None</code> for <em>isjunk</em> is
@@ -794,7 +796,7 @@ with <a class="reference internal" href="difflib.html#py:method:difflib.Sequence
 </div>
 <p><a class="reference internal" href="difflib.html#py:class:difflib.SequenceMatcher"><code class="xref py class docutils literal">SequenceMatcher</code></a> objects have the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:difflib.SequenceMatcher.set_seqs"><code class="sig-name">set_seqs(a, b)</code></dt>
+  <dt id="py:method:difflib.SequenceMatcher.set_seqs" data-pagefind-title="difflib.SequenceMatcher.set_seqs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_seqs(a, b)</code></dt>
   <dd><p>Set the two sequences to be compared.</p>
 </dd>
 </dl>
@@ -803,19 +805,19 @@ second sequence, so if you want to compare one sequence against many
 sequences, use <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.set_seq2"><code class="xref py method docutils literal">set_seq2()</code></a> to set the commonly used sequence once and
 call <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.set_seq1"><code class="xref py method docutils literal">set_seq1()</code></a> repeatedly, once for each of the other sequences.</p>
 <dl class="py method">
-  <dt id="py:method:difflib.SequenceMatcher.set_seq1"><code class="sig-name">set_seq1(a)</code></dt>
+  <dt id="py:method:difflib.SequenceMatcher.set_seq1" data-pagefind-title="difflib.SequenceMatcher.set_seq1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_seq1(a)</code></dt>
   <dd><p>Set the first sequence to be compared.  The second sequence to be compared
 is not changed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:difflib.SequenceMatcher.set_seq2"><code class="sig-name">set_seq2(b)</code></dt>
+  <dt id="py:method:difflib.SequenceMatcher.set_seq2" data-pagefind-title="difflib.SequenceMatcher.set_seq2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_seq2(b)</code></dt>
   <dd><p>Set the second sequence to be compared.  The first sequence to be compared
 is not changed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:difflib.SequenceMatcher.find_longest_match"><code class="sig-name">find_longest_match(alo=0, ahi=None, blo=0, bhi=None)</code></dt>
+  <dt id="py:method:difflib.SequenceMatcher.find_longest_match" data-pagefind-title="difflib.SequenceMatcher.find_longest_match" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">find_longest_match(alo=0, ahi=None, blo=0, bhi=None)</code></dt>
   <dd><p>Find longest matching block in <code>a[alo:ahi]</code> and <code>b[blo:bhi]</code>.</p>
 <p>If <em>isjunk</em> was omitted or <code>None</code>, <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.find_longest_match"><code class="xref py method docutils literal">find_longest_match()</code></a> returns
 <code>(i, j, k)</code> such that <code>a[i:i+k]</code> is equal to <code>b[j:j+k]</code>, where <code>alo
@@ -856,7 +858,7 @@ Match(a=1, b=0, size=4)</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:difflib.SequenceMatcher.get_matching_blocks"><code class="sig-name">get_matching_blocks()</code></dt>
+  <dt id="py:method:difflib.SequenceMatcher.get_matching_blocks" data-pagefind-title="difflib.SequenceMatcher.get_matching_blocks" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_matching_blocks()</code></dt>
   <dd><p>Return list of triples describing non-overlapping matching subsequences.
 Each triple is of the form <code>(i, j, n)</code>,
 and means that <code>a[i:i+n] == b[j:j+n]</code>.  The
@@ -873,7 +875,7 @@ triples always describe non-adjacent equal blocks.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:difflib.SequenceMatcher.get_opcodes"><code class="sig-name">get_opcodes()</code></dt>
+  <dt id="py:method:difflib.SequenceMatcher.get_opcodes" data-pagefind-title="difflib.SequenceMatcher.get_opcodes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_opcodes()</code></dt>
   <dd><p>Return list of 5-tuples describing how to turn <em>a</em> into <em>b</em>. Each tuple is
 of the form <code>(tag, i1, i2, j1, j2)</code>.  The first tuple has <code>i1 == j1 ==
 0</code>, and remaining tuples have <em>i1</em> equal to the <em>i2</em> from the preceding
@@ -936,7 +938,7 @@ are equal).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:difflib.SequenceMatcher.get_grouped_opcodes"><code class="sig-name">get_grouped_opcodes(n=3)</code></dt>
+  <dt id="py:method:difflib.SequenceMatcher.get_grouped_opcodes" data-pagefind-title="difflib.SequenceMatcher.get_grouped_opcodes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_grouped_opcodes(n=3)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a> of groups with up to <em>n</em> lines of context.</p>
 <p>Starting with the groups returned by <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_opcodes"><code class="xref py method docutils literal">get_opcodes()</code></a>, this method
 splits out smaller change clusters and eliminates intervening ranges which
@@ -945,7 +947,7 @@ have no changes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:difflib.SequenceMatcher.ratio"><code class="sig-name">ratio()</code></dt>
+  <dt id="py:method:difflib.SequenceMatcher.ratio" data-pagefind-title="difflib.SequenceMatcher.ratio" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ratio()</code></dt>
   <dd><p>Return a measure of the sequences’ similarity as a float in the range [0,
 1].</p>
 <p>Where T is the total number of elements in both sequences, and M is the
@@ -968,12 +970,12 @@ the arguments. For instance:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:difflib.SequenceMatcher.quick_ratio"><code class="sig-name">quick_ratio()</code></dt>
+  <dt id="py:method:difflib.SequenceMatcher.quick_ratio" data-pagefind-title="difflib.SequenceMatcher.quick_ratio" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">quick_ratio()</code></dt>
   <dd><p>Return an upper bound on <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.ratio"><code class="xref py method docutils literal">ratio()</code></a> relatively quickly.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:difflib.SequenceMatcher.real_quick_ratio"><code class="sig-name">real_quick_ratio()</code></dt>
+  <dt id="py:method:difflib.SequenceMatcher.real_quick_ratio" data-pagefind-title="difflib.SequenceMatcher.real_quick_ratio" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">real_quick_ratio()</code></dt>
   <dd><p>Return an upper bound on <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.ratio"><code class="xref py method docutils literal">ratio()</code></a> very quickly.</p>
 </dd>
 </dl>
@@ -1068,7 +1070,7 @@ be ignored.  Read the description of the
 parameter for an explanation.</p>
 <p><a class="reference internal" href="difflib.html#py:class:difflib.Differ"><code class="xref py class docutils literal">Differ</code></a> objects are used (deltas generated) via a single method:</p>
 <dl class="py method">
-  <dt id="py:method:difflib.Differ.compare"><code class="sig-name">Differ.compare(a, b)</code></dt>
+  <dt id="py:method:difflib.Differ.compare" data-pagefind-title="difflib.Differ.compare" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Differ.compare(a, b)</code></dt>
   <dd><p>Compare two sequences of lines, and generate the delta (a sequence of lines).</p>
 <p>Each sequence must contain individual single-line strings ending with
 newlines.  Such sequences can be obtained from the

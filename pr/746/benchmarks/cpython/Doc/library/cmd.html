@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>cmd — Support for line-oriented command interpreters — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -375,7 +377,7 @@
       
       <h1 id="cmd-support-for-line-oriented-command-interpreters"><code class="xref py module docutils literal">cmd</code> — Support for line-oriented command interpreters</h1>
 <dl class="py module">
-  <dt id="py:module:cmd"><code class="sig-name">cmd</code></dt>
+  <dt id="py:module:cmd" data-pagefind-title="cmd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cmd</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -389,7 +391,7 @@ command interpreters.  These are often useful for test harnesses, administrative
 tools, and prototypes that will later be wrapped in a more sophisticated
 interface.</p>
 <dl class="py class">
-  <dt id="py:class:cmd.Cmd"><em class="property">class</em> <code class="sig-name">Cmd(completekey='tab', stdin=None, stdout=None)</code></dt>
+  <dt id="py:class:cmd.Cmd" data-pagefind-title="cmd.Cmd" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Cmd(completekey='tab', stdin=None, stdout=None)</code></dt>
   <dd><p>A <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a> instance or subclass instance is a line-oriented interpreter
 framework.  There is no good reason to instantiate <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a> itself; rather,
 it’s useful as a superclass of an interpreter class you define yourself in order
@@ -419,7 +421,7 @@ ignored.</p>
 <h2 id="cmd-objects">Cmd Objects</h2>
 <p>A <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a> instance has the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:cmd.Cmd.cmdloop"><code class="sig-name">Cmd.cmdloop(intro=None)</code></dt>
+  <dt id="py:method:cmd.Cmd.cmdloop" data-pagefind-title="cmd.Cmd.cmdloop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.cmdloop(intro=None)</code></dt>
   <dd><p>Repeatedly issue a prompt, accept input, parse an initial prefix off the
 received input, and dispatch to action methods, passing them the remainder of
 the line as argument.</p>
@@ -450,7 +452,7 @@ provide different completion depending upon which position the argument is in.</
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:cmd.Cmd.do_help"><code class="sig-name">Cmd.do_help(arg)</code></dt>
+  <dt id="py:method:cmd.Cmd.do_help" data-pagefind-title="cmd.Cmd.do_help" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.do_help(arg)</code></dt>
   <dd><p>All subclasses of <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a> inherit a predefined <code class="xref py method docutils literal">do_help()</code>.  This
 method, called with an argument <code>'bar'</code>, invokes the corresponding method
 <code class="xref py method docutils literal">help_bar()</code>, and if that is not present, prints the docstring of
@@ -461,7 +463,7 @@ undocumented commands.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:cmd.Cmd.onecmd"><code class="sig-name">Cmd.onecmd(str)</code></dt>
+  <dt id="py:method:cmd.Cmd.onecmd" data-pagefind-title="cmd.Cmd.onecmd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.onecmd(str)</code></dt>
   <dd><p>Interpret the argument as though it had been typed in response to the prompt.
 This may be overridden, but should not normally need to be; see the
 <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.precmd"><code class="xref py method docutils literal">precmd()</code></a> and <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.postcmd"><code class="xref py method docutils literal">postcmd()</code></a> methods for useful execution hooks.  The
@@ -472,32 +474,32 @@ from the <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.default"
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:cmd.Cmd.emptyline"><code class="sig-name">Cmd.emptyline()</code></dt>
+  <dt id="py:method:cmd.Cmd.emptyline" data-pagefind-title="cmd.Cmd.emptyline" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.emptyline()</code></dt>
   <dd><p>Method called when an empty line is entered in response to the prompt. If this
 method is not overridden, it repeats the last nonempty command entered.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:cmd.Cmd.default"><code class="sig-name">Cmd.default(line)</code></dt>
+  <dt id="py:method:cmd.Cmd.default" data-pagefind-title="cmd.Cmd.default" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.default(line)</code></dt>
   <dd><p>Method called on an input line when the command prefix is not recognized. If
 this method is not overridden, it prints an error message and returns.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:cmd.Cmd.completedefault"><code class="sig-name">Cmd.completedefault(text, line, begidx, endidx)</code></dt>
+  <dt id="py:method:cmd.Cmd.completedefault" data-pagefind-title="cmd.Cmd.completedefault" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.completedefault(text, line, begidx, endidx)</code></dt>
   <dd><p>Method called to complete an input line when no command-specific
 <code class="xref py method docutils literal">complete_*()</code> method is available.  By default, it returns an empty list.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:cmd.Cmd.columnize"><code class="sig-name">Cmd.columnize(list, displaywidth=80)</code></dt>
+  <dt id="py:method:cmd.Cmd.columnize" data-pagefind-title="cmd.Cmd.columnize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.columnize(list, displaywidth=80)</code></dt>
   <dd><p>Method called to display a list of strings as a compact set of columns.
 Each column is only as wide as necessary.
 Columns are separated by two spaces for readability.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:cmd.Cmd.precmd"><code class="sig-name">Cmd.precmd(line)</code></dt>
+  <dt id="py:method:cmd.Cmd.precmd" data-pagefind-title="cmd.Cmd.precmd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.precmd(line)</code></dt>
   <dd><p>Hook method executed just before the command line <em>line</em> is interpreted, but
 after the input prompt is generated and issued.  This method is a stub in
 <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a>; it exists to be overridden by subclasses.  The return value is
@@ -507,7 +509,7 @@ unchanged.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:cmd.Cmd.postcmd"><code class="sig-name">Cmd.postcmd(stop, line)</code></dt>
+  <dt id="py:method:cmd.Cmd.postcmd" data-pagefind-title="cmd.Cmd.postcmd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.postcmd(stop, line)</code></dt>
   <dd><p>Hook method executed just after a command dispatch is finished.  This method is
 a stub in <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a>; it exists to be overridden by subclasses.  <em>line</em> is the
 command line which was executed, and <em>stop</em> is a flag which indicates whether
@@ -518,73 +520,73 @@ returning false will cause interpretation to continue.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:cmd.Cmd.preloop"><code class="sig-name">Cmd.preloop()</code></dt>
+  <dt id="py:method:cmd.Cmd.preloop" data-pagefind-title="cmd.Cmd.preloop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.preloop()</code></dt>
   <dd><p>Hook method executed once when <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.cmdloop"><code class="xref py method docutils literal">cmdloop()</code></a> is called.  This method is a stub
 in <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a>; it exists to be overridden by subclasses.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:cmd.Cmd.postloop"><code class="sig-name">Cmd.postloop()</code></dt>
+  <dt id="py:method:cmd.Cmd.postloop" data-pagefind-title="cmd.Cmd.postloop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.postloop()</code></dt>
   <dd><p>Hook method executed once when <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.cmdloop"><code class="xref py method docutils literal">cmdloop()</code></a> is about to return. This method
 is a stub in <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a>; it exists to be overridden by subclasses.</p>
 </dd>
 </dl>
 <p>Instances of <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a> subclasses have some public instance variables:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:cmd.Cmd.prompt"><code class="sig-name">Cmd.prompt</code></dt>
+  <dt id="py:attribute:cmd.Cmd.prompt" data-pagefind-title="cmd.Cmd.prompt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.prompt</code></dt>
   <dd><p>The prompt issued to solicit input.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:cmd.Cmd.identchars"><code class="sig-name">Cmd.identchars</code></dt>
+  <dt id="py:attribute:cmd.Cmd.identchars" data-pagefind-title="cmd.Cmd.identchars" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.identchars</code></dt>
   <dd><p>The string of characters accepted for the command prefix.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:cmd.Cmd.lastcmd"><code class="sig-name">Cmd.lastcmd</code></dt>
+  <dt id="py:attribute:cmd.Cmd.lastcmd" data-pagefind-title="cmd.Cmd.lastcmd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.lastcmd</code></dt>
   <dd><p>The last nonempty command prefix seen.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:cmd.Cmd.cmdqueue"><code class="sig-name">Cmd.cmdqueue</code></dt>
+  <dt id="py:attribute:cmd.Cmd.cmdqueue" data-pagefind-title="cmd.Cmd.cmdqueue" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.cmdqueue</code></dt>
   <dd><p>A list of queued input lines.  The cmdqueue list is checked in
 <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.cmdloop"><code class="xref py method docutils literal">cmdloop()</code></a> when new input is needed; if it is nonempty, its elements
 will be processed in order, as if entered at the prompt.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:cmd.Cmd.intro"><code class="sig-name">Cmd.intro</code></dt>
+  <dt id="py:attribute:cmd.Cmd.intro" data-pagefind-title="cmd.Cmd.intro" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.intro</code></dt>
   <dd><p>A string to issue as an intro or banner.  May be overridden by giving the
 <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.cmdloop"><code class="xref py method docutils literal">cmdloop()</code></a> method an argument.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:cmd.Cmd.doc_header"><code class="sig-name">Cmd.doc_header</code></dt>
+  <dt id="py:attribute:cmd.Cmd.doc_header" data-pagefind-title="cmd.Cmd.doc_header" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.doc_header</code></dt>
   <dd><p>The header to issue if the help output has a section for documented commands.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:cmd.Cmd.misc_header"><code class="sig-name">Cmd.misc_header</code></dt>
+  <dt id="py:attribute:cmd.Cmd.misc_header" data-pagefind-title="cmd.Cmd.misc_header" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.misc_header</code></dt>
   <dd><p>The header to issue if the help output has a section for miscellaneous  help
 topics (that is, there are <code class="xref py method docutils literal">help_*()</code> methods without corresponding
 <code class="xref py method docutils literal">do_*()</code> methods).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:cmd.Cmd.undoc_header"><code class="sig-name">Cmd.undoc_header</code></dt>
+  <dt id="py:attribute:cmd.Cmd.undoc_header" data-pagefind-title="cmd.Cmd.undoc_header" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.undoc_header</code></dt>
   <dd><p>The header to issue if the help output has a section for undocumented  commands
 (that is, there are <code class="xref py method docutils literal">do_*()</code> methods without corresponding <code class="xref py method docutils literal">help_*()</code>
 methods).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:cmd.Cmd.ruler"><code class="sig-name">Cmd.ruler</code></dt>
+  <dt id="py:attribute:cmd.Cmd.ruler" data-pagefind-title="cmd.Cmd.ruler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.ruler</code></dt>
   <dd><p>The character used to draw separator lines under the help-message headers.  If
 empty, no ruler line is drawn.  It defaults to <code>'='</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:cmd.Cmd.use_rawinput"><code class="sig-name">Cmd.use_rawinput</code></dt>
+  <dt id="py:attribute:cmd.Cmd.use_rawinput" data-pagefind-title="cmd.Cmd.use_rawinput" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Cmd.use_rawinput</code></dt>
   <dd><p>A flag, defaulting to true.  If true, <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.cmdloop"><code class="xref py method docutils literal">cmdloop()</code></a> uses <a class="reference internal" href="functions.html#py:function:input"><code class="xref py function docutils literal">input()</code></a> to
 display a prompt and read the next command; if false, <a class="reference internal" href="sys.html#py:data:sys.stdout"><code class="xref py data docutils literal">sys.stdout.write()</code></a>
 and <a class="reference internal" href="sys.html#py:data:sys.stdin"><code class="xref py data docutils literal">sys.stdin.readline()</code></a> are used. (This means that by importing

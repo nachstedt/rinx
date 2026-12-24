@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>mmap — Memory-mapped file support — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -370,7 +372,7 @@
       
       <h1 id="mmap-memory-mapped-file-support"><code class="xref py module docutils literal">mmap</code> — Memory-mapped file support</h1>
 <dl class="py module">
-  <dt id="py:module:mmap"><code class="sig-name">mmap</code></dt>
+  <dt id="py:module:mmap" data-pagefind-title="mmap" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mmap</code></dt>
   <dd></dd>
 </dl>
 <hr />
@@ -420,7 +422,7 @@ update the underlying file.</p>
 </div>
 <p>To map anonymous memory, -1 should be passed as the fileno along with the length.</p>
 <dl class="py class">
-  <dt id="py:class:mmap.mmap"><em class="property">class</em> <code class="sig-name">mmap(fileno, length, tagname=None, access=ACCESS_DEFAULT, offset=0)</code></dt>
+  <dt id="py:class:mmap.mmap" data-pagefind-title="mmap.mmap" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">mmap(fileno, length, tagname=None, access=ACCESS_DEFAULT, offset=0)</code></dt>
   <dd><p><strong>(Windows version)</strong> Maps <em>length</em> bytes from the file specified by the
 file handle <em>fileno</em>, and creates a mmap object.  If <em>length</em> is larger
 than the current size of the file, the file is extended to contain <em>length</em>
@@ -537,14 +539,14 @@ data between the parent and child processes:</p>
 </div>
 <p>Memory-mapped file objects support the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:mmap.mmap.close" data-pagefind-title="mmap.mmap.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Closes the mmap. Subsequent calls to other methods of the object will
 result in a ValueError exception being raised. This will not close
 the open file.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:mmap.mmap.closed"><code class="sig-name">closed</code></dt>
+  <dt id="py:attribute:mmap.mmap.closed" data-pagefind-title="mmap.mmap.closed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">closed</code></dt>
   <dd><p><code>True</code> if the file is closed.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -552,7 +554,7 @@ the open file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.find"><code class="sig-name">find(sub[, start[, end]])</code></dt>
+  <dt id="py:method:mmap.mmap.find" data-pagefind-title="mmap.mmap.find" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">find(sub[, start[, end]])</code></dt>
   <dd><p>Returns the lowest index in the object where the subsequence <em>sub</em> is
 found, such that <em>sub</em> is contained in the range [<em>start</em>, <em>end</em>].
 Optional arguments <em>start</em> and <em>end</em> are interpreted as in slice notation.
@@ -564,7 +566,7 @@ Returns <code>-1</code> on failure.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.flush"><code class="sig-name">flush()</code></dt>
+  <dt id="py:method:mmap.mmap.flush" data-pagefind-title="mmap.mmap.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flush()</code></dt>
   <dt><code class="sig-name">flush(offset, size, /)</code></dt>
   <dd><p>Flushes changes made to the in-memory copy of a file back to disk. Without
 use of this call there is no guarantee that changes are written back before
@@ -583,7 +585,7 @@ exception was raised on error under Unix.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.madvise"><code class="sig-name">madvise(option[, start[, length]])</code></dt>
+  <dt id="py:method:mmap.mmap.madvise" data-pagefind-title="mmap.mmap.madvise" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">madvise(option[, start[, length]])</code></dt>
   <dd><p>Send advice <em>option</em> to the kernel about the memory region beginning at
 <em>start</em> and extending <em>length</em> bytes.  <em>option</em> must be one of the
 <a href="mmap.html#madvise-constants">MADV_* constants</a> available on the system.  If
@@ -597,14 +599,14 @@ some systems (including Linux), <em>start</em> must be a multiple of the
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.move"><code class="sig-name">move(dest, src, count)</code></dt>
+  <dt id="py:method:mmap.mmap.move" data-pagefind-title="mmap.mmap.move" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">move(dest, src, count)</code></dt>
   <dd><p>Copy the <em>count</em> bytes starting at offset <em>src</em> to the destination index
 <em>dest</em>.  If the mmap was created with <a href="#" class="broken-link"><code class="xref py data docutils literal">ACCESS_READ</code></a>, then calls to
 move will raise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.read"><code class="sig-name">read([n])</code></dt>
+  <dt id="py:method:mmap.mmap.read" data-pagefind-title="mmap.mmap.read" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read([n])</code></dt>
   <dd><p>Return a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> containing up to <em>n</em> bytes starting from the
 current file position. If the argument is omitted, <code>None</code> or negative,
 return all bytes from the current file position to the end of the
@@ -617,20 +619,20 @@ returned.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.read_byte"><code class="sig-name">read_byte()</code></dt>
+  <dt id="py:method:mmap.mmap.read_byte" data-pagefind-title="mmap.mmap.read_byte" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read_byte()</code></dt>
   <dd><p>Returns a byte at the current file position as an integer, and advances
 the file position by 1.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.readline"><code class="sig-name">readline()</code></dt>
+  <dt id="py:method:mmap.mmap.readline" data-pagefind-title="mmap.mmap.readline" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">readline()</code></dt>
   <dd><p>Returns a single line, starting at the current file position and up to the
 next newline. The file position is updated to point after the bytes that were
 returned.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.resize"><code class="sig-name">resize(newsize)</code></dt>
+  <dt id="py:method:mmap.mmap.resize" data-pagefind-title="mmap.mmap.resize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">resize(newsize)</code></dt>
   <dd><p>Resizes the map and the underlying file, if any.</p>
 <p>Resizing a map created with <em>access</em> of <a href="#" class="broken-link"><code class="xref py data docutils literal">ACCESS_READ</code></a> or
 <a href="#" class="broken-link"><code class="xref py data docutils literal">ACCESS_COPY</code></a>, will raise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception.
@@ -648,7 +650,7 @@ Allows resize against an anonymous map on Windows</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.rfind"><code class="sig-name">rfind(sub[, start[, end]])</code></dt>
+  <dt id="py:method:mmap.mmap.rfind" data-pagefind-title="mmap.mmap.rfind" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">rfind(sub[, start[, end]])</code></dt>
   <dd><p>Returns the highest index in the object where the subsequence <em>sub</em> is
 found, such that <em>sub</em> is contained in the range [<em>start</em>, <em>end</em>].
 Optional arguments <em>start</em> and <em>end</em> are interpreted as in slice notation.
@@ -660,7 +662,7 @@ Returns <code>-1</code> on failure.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.seek"><code class="sig-name">seek(pos[, whence])</code></dt>
+  <dt id="py:method:mmap.mmap.seek" data-pagefind-title="mmap.mmap.seek" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">seek(pos[, whence])</code></dt>
   <dd><p>Set the file’s current position.  <em>whence</em> argument is optional and
 defaults to <code>os.SEEK_SET</code> or <code>0</code> (absolute file positioning); other
 values are <code>os.SEEK_CUR</code> or <code>1</code> (seek relative to the current
@@ -672,7 +674,7 @@ position) and <code>os.SEEK_END</code> or <code>2</code> (seek relative to the f
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.seekable"><code class="sig-name">seekable()</code></dt>
+  <dt id="py:method:mmap.mmap.seekable" data-pagefind-title="mmap.mmap.seekable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">seekable()</code></dt>
   <dd><p>Return whether the file supports seeking, and the return value is always <code>True</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -680,18 +682,18 @@ position) and <code>os.SEEK_END</code> or <code>2</code> (seek relative to the f
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.size"><code class="sig-name">size()</code></dt>
+  <dt id="py:method:mmap.mmap.size" data-pagefind-title="mmap.mmap.size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">size()</code></dt>
   <dd><p>Return the length of the file, which can be larger than the size of the
 memory-mapped area.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.tell"><code class="sig-name">tell()</code></dt>
+  <dt id="py:method:mmap.mmap.tell" data-pagefind-title="mmap.mmap.tell" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tell()</code></dt>
   <dd><p>Returns the current position of the file pointer.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.write"><code class="sig-name">write(bytes)</code></dt>
+  <dt id="py:method:mmap.mmap.write" data-pagefind-title="mmap.mmap.write" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">write(bytes)</code></dt>
   <dd><p>Write the bytes in <em>bytes</em> into memory at the current position of the
 file pointer and return the number of bytes written (never less than
 <code>len(bytes)</code>, since if the write fails, a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> will be
@@ -709,7 +711,7 @@ writing to it will raise a <a class="reference internal" href="exceptions.html#p
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mmap.mmap.write_byte"><code class="sig-name">write_byte(byte)</code></dt>
+  <dt id="py:method:mmap.mmap.write_byte" data-pagefind-title="mmap.mmap.write_byte" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">write_byte(byte)</code></dt>
   <dd><p>Write the integer <em>byte</em> into memory at the current
 position of the file pointer; the file position is advanced by <code>1</code>. If
 the mmap was created with <a href="#" class="broken-link"><code class="xref py data docutils literal">ACCESS_READ</code></a>, then writing to it will
@@ -721,30 +723,30 @@ raise a <a class="reference internal" href="exceptions.html#py:exception:TypeErr
 <a id="madvise-constants"></a>
 <h2 id="madv-constants">MADV_* Constants</h2>
 <dl class="py data">
-  <dt id="py:data:mmap.MADV_NORMAL"><code class="sig-name">MADV_NORMAL</code></dt>
-  <dt id="py:data:mmap.MADV_RANDOM"><code class="sig-name">MADV_RANDOM</code></dt>
-  <dt id="py:data:mmap.MADV_SEQUENTIAL"><code class="sig-name">MADV_SEQUENTIAL</code></dt>
-  <dt id="py:data:mmap.MADV_WILLNEED"><code class="sig-name">MADV_WILLNEED</code></dt>
-  <dt id="py:data:mmap.MADV_DONTNEED"><code class="sig-name">MADV_DONTNEED</code></dt>
-  <dt id="py:data:mmap.MADV_REMOVE"><code class="sig-name">MADV_REMOVE</code></dt>
-  <dt id="py:data:mmap.MADV_DONTFORK"><code class="sig-name">MADV_DONTFORK</code></dt>
-  <dt id="py:data:mmap.MADV_DOFORK"><code class="sig-name">MADV_DOFORK</code></dt>
-  <dt id="py:data:mmap.MADV_HWPOISON"><code class="sig-name">MADV_HWPOISON</code></dt>
-  <dt id="py:data:mmap.MADV_MERGEABLE"><code class="sig-name">MADV_MERGEABLE</code></dt>
-  <dt id="py:data:mmap.MADV_UNMERGEABLE"><code class="sig-name">MADV_UNMERGEABLE</code></dt>
-  <dt id="py:data:mmap.MADV_SOFT_OFFLINE"><code class="sig-name">MADV_SOFT_OFFLINE</code></dt>
-  <dt id="py:data:mmap.MADV_HUGEPAGE"><code class="sig-name">MADV_HUGEPAGE</code></dt>
-  <dt id="py:data:mmap.MADV_NOHUGEPAGE"><code class="sig-name">MADV_NOHUGEPAGE</code></dt>
-  <dt id="py:data:mmap.MADV_DONTDUMP"><code class="sig-name">MADV_DONTDUMP</code></dt>
-  <dt id="py:data:mmap.MADV_DODUMP"><code class="sig-name">MADV_DODUMP</code></dt>
-  <dt id="py:data:mmap.MADV_FREE"><code class="sig-name">MADV_FREE</code></dt>
-  <dt id="py:data:mmap.MADV_NOSYNC"><code class="sig-name">MADV_NOSYNC</code></dt>
-  <dt id="py:data:mmap.MADV_AUTOSYNC"><code class="sig-name">MADV_AUTOSYNC</code></dt>
-  <dt id="py:data:mmap.MADV_NOCORE"><code class="sig-name">MADV_NOCORE</code></dt>
-  <dt id="py:data:mmap.MADV_CORE"><code class="sig-name">MADV_CORE</code></dt>
-  <dt id="py:data:mmap.MADV_PROTECT"><code class="sig-name">MADV_PROTECT</code></dt>
-  <dt id="py:data:mmap.MADV_FREE_REUSABLE"><code class="sig-name">MADV_FREE_REUSABLE</code></dt>
-  <dt id="py:data:mmap.MADV_FREE_REUSE"><code class="sig-name">MADV_FREE_REUSE</code></dt>
+  <dt id="py:data:mmap.MADV_NORMAL" data-pagefind-title="mmap.MADV_NORMAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_NORMAL</code></dt>
+  <dt id="py:data:mmap.MADV_RANDOM" data-pagefind-title="mmap.MADV_RANDOM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_RANDOM</code></dt>
+  <dt id="py:data:mmap.MADV_SEQUENTIAL" data-pagefind-title="mmap.MADV_SEQUENTIAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_SEQUENTIAL</code></dt>
+  <dt id="py:data:mmap.MADV_WILLNEED" data-pagefind-title="mmap.MADV_WILLNEED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_WILLNEED</code></dt>
+  <dt id="py:data:mmap.MADV_DONTNEED" data-pagefind-title="mmap.MADV_DONTNEED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_DONTNEED</code></dt>
+  <dt id="py:data:mmap.MADV_REMOVE" data-pagefind-title="mmap.MADV_REMOVE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_REMOVE</code></dt>
+  <dt id="py:data:mmap.MADV_DONTFORK" data-pagefind-title="mmap.MADV_DONTFORK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_DONTFORK</code></dt>
+  <dt id="py:data:mmap.MADV_DOFORK" data-pagefind-title="mmap.MADV_DOFORK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_DOFORK</code></dt>
+  <dt id="py:data:mmap.MADV_HWPOISON" data-pagefind-title="mmap.MADV_HWPOISON" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_HWPOISON</code></dt>
+  <dt id="py:data:mmap.MADV_MERGEABLE" data-pagefind-title="mmap.MADV_MERGEABLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_MERGEABLE</code></dt>
+  <dt id="py:data:mmap.MADV_UNMERGEABLE" data-pagefind-title="mmap.MADV_UNMERGEABLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_UNMERGEABLE</code></dt>
+  <dt id="py:data:mmap.MADV_SOFT_OFFLINE" data-pagefind-title="mmap.MADV_SOFT_OFFLINE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_SOFT_OFFLINE</code></dt>
+  <dt id="py:data:mmap.MADV_HUGEPAGE" data-pagefind-title="mmap.MADV_HUGEPAGE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_HUGEPAGE</code></dt>
+  <dt id="py:data:mmap.MADV_NOHUGEPAGE" data-pagefind-title="mmap.MADV_NOHUGEPAGE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_NOHUGEPAGE</code></dt>
+  <dt id="py:data:mmap.MADV_DONTDUMP" data-pagefind-title="mmap.MADV_DONTDUMP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_DONTDUMP</code></dt>
+  <dt id="py:data:mmap.MADV_DODUMP" data-pagefind-title="mmap.MADV_DODUMP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_DODUMP</code></dt>
+  <dt id="py:data:mmap.MADV_FREE" data-pagefind-title="mmap.MADV_FREE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_FREE</code></dt>
+  <dt id="py:data:mmap.MADV_NOSYNC" data-pagefind-title="mmap.MADV_NOSYNC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_NOSYNC</code></dt>
+  <dt id="py:data:mmap.MADV_AUTOSYNC" data-pagefind-title="mmap.MADV_AUTOSYNC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_AUTOSYNC</code></dt>
+  <dt id="py:data:mmap.MADV_NOCORE" data-pagefind-title="mmap.MADV_NOCORE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_NOCORE</code></dt>
+  <dt id="py:data:mmap.MADV_CORE" data-pagefind-title="mmap.MADV_CORE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_CORE</code></dt>
+  <dt id="py:data:mmap.MADV_PROTECT" data-pagefind-title="mmap.MADV_PROTECT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_PROTECT</code></dt>
+  <dt id="py:data:mmap.MADV_FREE_REUSABLE" data-pagefind-title="mmap.MADV_FREE_REUSABLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_FREE_REUSABLE</code></dt>
+  <dt id="py:data:mmap.MADV_FREE_REUSE" data-pagefind-title="mmap.MADV_FREE_REUSE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MADV_FREE_REUSE</code></dt>
   <dd><p>These options can be passed to <a class="reference internal" href="mmap.html#py:method:mmap.mmap.madvise"><code class="xref py method docutils literal">mmap.madvise()</code></a>.  Not every option will
 be present on every system.</p>
 <p>Availability: Systems with the madvise() system call.</p>
@@ -755,27 +757,27 @@ be present on every system.</p>
 </dl>
 <h2 id="map-constants">MAP_* Constants</h2>
 <dl class="py data">
-  <dt id="py:data:mmap.MAP_SHARED"><code class="sig-name">MAP_SHARED</code></dt>
-  <dt id="py:data:mmap.MAP_PRIVATE"><code class="sig-name">MAP_PRIVATE</code></dt>
-  <dt id="py:data:mmap.MAP_32BIT"><code class="sig-name">MAP_32BIT</code></dt>
-  <dt id="py:data:mmap.MAP_ALIGNED_SUPER"><code class="sig-name">MAP_ALIGNED_SUPER</code></dt>
-  <dt id="py:data:mmap.MAP_ANON"><code class="sig-name">MAP_ANON</code></dt>
-  <dt id="py:data:mmap.MAP_ANONYMOUS"><code class="sig-name">MAP_ANONYMOUS</code></dt>
-  <dt id="py:data:mmap.MAP_CONCEAL"><code class="sig-name">MAP_CONCEAL</code></dt>
-  <dt id="py:data:mmap.MAP_DENYWRITE"><code class="sig-name">MAP_DENYWRITE</code></dt>
-  <dt id="py:data:mmap.MAP_EXECUTABLE"><code class="sig-name">MAP_EXECUTABLE</code></dt>
-  <dt id="py:data:mmap.MAP_HASSEMAPHORE"><code class="sig-name">MAP_HASSEMAPHORE</code></dt>
-  <dt id="py:data:mmap.MAP_JIT"><code class="sig-name">MAP_JIT</code></dt>
-  <dt id="py:data:mmap.MAP_NOCACHE"><code class="sig-name">MAP_NOCACHE</code></dt>
-  <dt id="py:data:mmap.MAP_NOEXTEND"><code class="sig-name">MAP_NOEXTEND</code></dt>
-  <dt id="py:data:mmap.MAP_NORESERVE"><code class="sig-name">MAP_NORESERVE</code></dt>
-  <dt id="py:data:mmap.MAP_POPULATE"><code class="sig-name">MAP_POPULATE</code></dt>
-  <dt id="py:data:mmap.MAP_RESILIENT_CODESIGN"><code class="sig-name">MAP_RESILIENT_CODESIGN</code></dt>
-  <dt id="py:data:mmap.MAP_RESILIENT_MEDIA"><code class="sig-name">MAP_RESILIENT_MEDIA</code></dt>
-  <dt id="py:data:mmap.MAP_STACK"><code class="sig-name">MAP_STACK</code></dt>
-  <dt id="py:data:mmap.MAP_TPRO"><code class="sig-name">MAP_TPRO</code></dt>
-  <dt id="py:data:mmap.MAP_TRANSLATED_ALLOW_EXECUTE"><code class="sig-name">MAP_TRANSLATED_ALLOW_EXECUTE</code></dt>
-  <dt id="py:data:mmap.MAP_UNIX03"><code class="sig-name">MAP_UNIX03</code></dt>
+  <dt id="py:data:mmap.MAP_SHARED" data-pagefind-title="mmap.MAP_SHARED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_SHARED</code></dt>
+  <dt id="py:data:mmap.MAP_PRIVATE" data-pagefind-title="mmap.MAP_PRIVATE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_PRIVATE</code></dt>
+  <dt id="py:data:mmap.MAP_32BIT" data-pagefind-title="mmap.MAP_32BIT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_32BIT</code></dt>
+  <dt id="py:data:mmap.MAP_ALIGNED_SUPER" data-pagefind-title="mmap.MAP_ALIGNED_SUPER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_ALIGNED_SUPER</code></dt>
+  <dt id="py:data:mmap.MAP_ANON" data-pagefind-title="mmap.MAP_ANON" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_ANON</code></dt>
+  <dt id="py:data:mmap.MAP_ANONYMOUS" data-pagefind-title="mmap.MAP_ANONYMOUS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_ANONYMOUS</code></dt>
+  <dt id="py:data:mmap.MAP_CONCEAL" data-pagefind-title="mmap.MAP_CONCEAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_CONCEAL</code></dt>
+  <dt id="py:data:mmap.MAP_DENYWRITE" data-pagefind-title="mmap.MAP_DENYWRITE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_DENYWRITE</code></dt>
+  <dt id="py:data:mmap.MAP_EXECUTABLE" data-pagefind-title="mmap.MAP_EXECUTABLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_EXECUTABLE</code></dt>
+  <dt id="py:data:mmap.MAP_HASSEMAPHORE" data-pagefind-title="mmap.MAP_HASSEMAPHORE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_HASSEMAPHORE</code></dt>
+  <dt id="py:data:mmap.MAP_JIT" data-pagefind-title="mmap.MAP_JIT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_JIT</code></dt>
+  <dt id="py:data:mmap.MAP_NOCACHE" data-pagefind-title="mmap.MAP_NOCACHE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_NOCACHE</code></dt>
+  <dt id="py:data:mmap.MAP_NOEXTEND" data-pagefind-title="mmap.MAP_NOEXTEND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_NOEXTEND</code></dt>
+  <dt id="py:data:mmap.MAP_NORESERVE" data-pagefind-title="mmap.MAP_NORESERVE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_NORESERVE</code></dt>
+  <dt id="py:data:mmap.MAP_POPULATE" data-pagefind-title="mmap.MAP_POPULATE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_POPULATE</code></dt>
+  <dt id="py:data:mmap.MAP_RESILIENT_CODESIGN" data-pagefind-title="mmap.MAP_RESILIENT_CODESIGN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_RESILIENT_CODESIGN</code></dt>
+  <dt id="py:data:mmap.MAP_RESILIENT_MEDIA" data-pagefind-title="mmap.MAP_RESILIENT_MEDIA" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_RESILIENT_MEDIA</code></dt>
+  <dt id="py:data:mmap.MAP_STACK" data-pagefind-title="mmap.MAP_STACK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_STACK</code></dt>
+  <dt id="py:data:mmap.MAP_TPRO" data-pagefind-title="mmap.MAP_TPRO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_TPRO</code></dt>
+  <dt id="py:data:mmap.MAP_TRANSLATED_ALLOW_EXECUTE" data-pagefind-title="mmap.MAP_TRANSLATED_ALLOW_EXECUTE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_TRANSLATED_ALLOW_EXECUTE</code></dt>
+  <dt id="py:data:mmap.MAP_UNIX03" data-pagefind-title="mmap.MAP_UNIX03" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAP_UNIX03</code></dt>
   <dd><p>These are the various flags that can be passed to <a href="#" class="broken-link"><code class="xref py method docutils literal">mmap.mmap()</code></a>.  <a class="reference internal" href="mmap.html#py:data:mmap.MAP_ALIGNED_SUPER"><code class="xref py data docutils literal">MAP_ALIGNED_SUPER</code></a>
 is only available at FreeBSD and <a class="reference internal" href="mmap.html#py:data:mmap.MAP_CONCEAL"><code class="xref py data docutils literal">MAP_CONCEAL</code></a> is only available at OpenBSD.  Note
 that some options might not be present on some systems.</p>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Generator Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -331,36 +333,36 @@
 are normally created by iterating over a function that yields values, rather
 than explicitly calling <a class="reference internal" href="gen.html#c:function:PyGen_New"><code class="xref c function docutils literal">PyGen_New()</code></a> or <a class="reference internal" href="gen.html#c:function:PyGen_NewWithQualName"><code class="xref c function docutils literal">PyGen_NewWithQualName()</code></a>.</p>
 <dl class="c type">
-  <dt id="c:type:PyGenObject"><code class="sig-name">PyGenObject</code></dt>
+  <dt id="c:type:PyGenObject" data-pagefind-title="PyGenObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyGenObject</code></dt>
   <dd><p>The C structure used for generator objects.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyGen_Type"><code class="sig-name">PyTypeObject PyGen_Type</code></dt>
+  <dt id="c:member:PyGen_Type" data-pagefind-title="PyGen_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyGen_Type</code></dt>
   <dd><p>The type object corresponding to generator objects.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyGen_Check"><code class="sig-name">int PyGen_Check(PyObject *ob)</code></dt>
+  <dt id="c:function:PyGen_Check" data-pagefind-title="PyGen_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyGen_Check(PyObject *ob)</code></dt>
   <dd><p>Return true if <em>ob</em> is a generator object; <em>ob</em> must not be <code>NULL</code>.  This
 function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyGen_CheckExact"><code class="sig-name">int PyGen_CheckExact(PyObject *ob)</code></dt>
+  <dt id="c:function:PyGen_CheckExact" data-pagefind-title="PyGen_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyGen_CheckExact(PyObject *ob)</code></dt>
   <dd><p>Return true if <em>ob</em>’s type is <a href="#" class="broken-link"><code class="xref c type docutils literal">PyGen_Type</code></a>; <em>ob</em> must not be
 <code>NULL</code>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyGen_New"><code class="sig-name">PyObject* PyGen_New(PyFrameObject *frame)</code></dt>
+  <dt id="c:function:PyGen_New" data-pagefind-title="PyGen_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyGen_New(PyFrameObject *frame)</code></dt>
   <dd><p>Create and return a new generator object based on the <em>frame</em> object.
 A reference to <em>frame</em> is stolen by this function. The argument must not be
 <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyGen_NewWithQualName"><code class="sig-name">PyObject* PyGen_NewWithQualName(PyFrameObject *frame, PyObject *name, PyObject *qualname)</code></dt>
+  <dt id="c:function:PyGen_NewWithQualName" data-pagefind-title="PyGen_NewWithQualName" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyGen_NewWithQualName(PyFrameObject *frame, PyObject *name, PyObject *qualname)</code></dt>
   <dd><p>Create and return a new generator object based on the <em>frame</em> object,
 with <code>__name__</code> and <code>__qualname__</code> set to <em>name</em> and <em>qualname</em>.
 A reference to <em>frame</em> is stolen by this function.  The <em>frame</em> argument
@@ -368,7 +370,7 @@ must not be <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyGen_GetCode"><code class="sig-name">PyCodeObject* PyGen_GetCode(PyGenObject *gen)</code></dt>
+  <dt id="c:function:PyGen_GetCode" data-pagefind-title="PyGen_GetCode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCodeObject* PyGen_GetCode(PyGenObject *gen)</code></dt>
   <dd><p>Return a new <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to the code object wrapped by <em>gen</em>.
 This function always succeeds.</p>
 </dd>
@@ -379,7 +381,7 @@ This function always succeeds.</p>
 <p><span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0525/"><strong>PEP 525</strong></a></p>
 </div>
 <dl class="c member">
-  <dt id="c:member:PyAsyncGen_Type"><code class="sig-name">PyTypeObject PyAsyncGen_Type</code></dt>
+  <dt id="c:member:PyAsyncGen_Type" data-pagefind-title="PyAsyncGen_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyAsyncGen_Type</code></dt>
   <dd><p>The type object corresponding to asynchronous generator objects. This is
 available as <a href="#" class="broken-link"><code class="xref py class docutils literal">types.AsyncGeneratorType</code></a> in the Python layer.</p>
 <div class="versionadded">
@@ -388,7 +390,7 @@ available as <a href="#" class="broken-link"><code class="xref py class docutils
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyAsyncGen_New"><code class="sig-name">PyObject *PyAsyncGen_New(PyFrameObject *frame, PyObject *name, PyObject *qualname)</code></dt>
+  <dt id="c:function:PyAsyncGen_New" data-pagefind-title="PyAsyncGen_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *PyAsyncGen_New(PyFrameObject *frame, PyObject *name, PyObject *qualname)</code></dt>
   <dd><p>Create a new asynchronous generator wrapping <em>frame</em>, with <code>__name__</code> and
 <code>__qualname__</code> set to <em>name</em> and <em>qualname</em>. <em>frame</em> is stolen by this
 function and must not be <code>NULL</code>.</p>
@@ -401,7 +403,7 @@ with an exception set.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyAsyncGen_CheckExact"><code class="sig-name">int PyAsyncGen_CheckExact(PyObject *op)</code></dt>
+  <dt id="c:function:PyAsyncGen_CheckExact" data-pagefind-title="PyAsyncGen_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyAsyncGen_CheckExact(PyObject *op)</code></dt>
   <dd><p>Return true if <em>op</em> is an asynchronous generator object, false otherwise.
 This function always succeeds.</p>
 <div class="versionadded">

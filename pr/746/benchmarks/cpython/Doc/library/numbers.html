@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>numbers — Numeric abstract base classes — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -370,7 +372,7 @@
       
       <h1 id="numbers-numeric-abstract-base-classes"><code class="xref py module docutils literal">numbers</code> — Numeric abstract base classes</h1>
 <dl class="py module">
-  <dt id="py:module:numbers"><code class="sig-name">numbers</code></dt>
+  <dt id="py:module:numbers" data-pagefind-title="numbers" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">numbers</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/numbers.py`</p>
@@ -379,31 +381,31 @@
 <a class="reference internal" href="../glossary.html#term-abstract-base-class"><span class="xref std std-term">abstract base classes</span></a> which progressively define
 more operations.  None of the types defined in this module are intended to be instantiated.</p>
 <dl class="py class">
-  <dt id="py:class:numbers.Number"><em class="property">class</em> <code class="sig-name">Number</code></dt>
+  <dt id="py:class:numbers.Number" data-pagefind-title="numbers.Number" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Number</code></dt>
   <dd><p>The root of the numeric hierarchy. If you just want to check if an argument
 <em>x</em> is a number, without caring what kind, use <code>isinstance(x, Number)</code>.</p>
 </dd>
 </dl>
 <h2 id="the-numeric-tower">The numeric tower</h2>
 <dl class="py class">
-  <dt id="py:class:numbers.Complex"><em class="property">class</em> <code class="sig-name">Complex</code></dt>
+  <dt id="py:class:numbers.Complex" data-pagefind-title="numbers.Complex" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Complex</code></dt>
   <dd><p>Subclasses of this type describe complex numbers and include the operations
 that work on the built-in <a class="reference internal" href="functions.html#py:class:complex"><code class="xref py class docutils literal">complex</code></a> type. These are: conversions to
 <a class="reference internal" href="functions.html#py:class:complex"><code class="xref py class docutils literal">complex</code></a> and <a class="reference internal" href="functions.html#py:class:bool"><code class="xref py class docutils literal">bool</code></a>, <a class="reference internal" href="numbers.html#py:attribute:numbers.Complex.real"><code class="xref py attribute docutils literal">real</code></a>, <a class="reference internal" href="numbers.html#py:attribute:numbers.Complex.imag"><code class="xref py attribute docutils literal">imag</code></a>, <code>+</code>,
 <code>-</code>, <code>*</code>, <code>/</code>, <code>**</code>, <a class="reference internal" href="functions.html#py:function:abs"><code class="xref py function docutils literal">abs()</code></a>, <a class="reference internal" href="numbers.html#py:method:numbers.Complex.conjugate"><code class="xref py method docutils literal">conjugate()</code></a>, <code>==</code>, and
 <code>!=</code>. All except <code>-</code> and <code>!=</code> are abstract.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:numbers.Complex.real"><code class="sig-name">real</code></dt>
+  <dt id="py:attribute:numbers.Complex.real" data-pagefind-title="numbers.Complex.real" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">real</code></dt>
   <dd><p>Abstract. Retrieves the real component of this number.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:numbers.Complex.imag"><code class="sig-name">imag</code></dt>
+  <dt id="py:attribute:numbers.Complex.imag" data-pagefind-title="numbers.Complex.imag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">imag</code></dt>
   <dd><p>Abstract. Retrieves the imaginary component of this number.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:numbers.Complex.conjugate"><em class="property">abstractmethod</em> <code class="sig-name">conjugate()</code></dt>
+  <dt id="py:method:numbers.Complex.conjugate" data-pagefind-title="numbers.Complex.conjugate" data-pagefind-index-attrs="data-pagefind-title"><em class="property">abstractmethod</em> <code class="sig-name">conjugate()</code></dt>
   <dd><p>Abstract. Returns the complex conjugate. For example, <code>(1+3j).conjugate()
 == (1-3j)</code>.</p>
 </dd>
@@ -411,7 +413,7 @@ that work on the built-in <a class="reference internal" href="functions.html#py:
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:numbers.Real"><em class="property">class</em> <code class="sig-name">Real</code></dt>
+  <dt id="py:class:numbers.Real" data-pagefind-title="numbers.Real" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Real</code></dt>
   <dd><p>To <a class="reference internal" href="numbers.html#py:class:numbers.Complex"><code class="xref py class docutils literal">Complex</code></a>, <code class="xref py class docutils literal">Real</code> adds the operations that work on real
 numbers.</p>
 <p>In short, those are: a conversion to <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a>, <a class="reference internal" href="math.html#py:function:math.trunc"><code class="xref py function docutils literal">math.trunc()</code></a>,
@@ -422,7 +424,7 @@ numbers.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:numbers.Rational"><em class="property">class</em> <code class="sig-name">Rational</code></dt>
+  <dt id="py:class:numbers.Rational" data-pagefind-title="numbers.Rational" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Rational</code></dt>
   <dd><p>Subtypes <a class="reference internal" href="numbers.html#py:class:numbers.Real"><code class="xref py class docutils literal">Real</code></a> and adds <a class="reference internal" href="numbers.html#py:attribute:numbers.Rational.numerator"><code class="xref py attribute docutils literal">numerator</code></a> and
 <a class="reference internal" href="numbers.html#py:attribute:numbers.Rational.denominator"><code class="xref py attribute docutils literal">denominator</code></a> properties. It also provides a default for
 <a href="#" class="broken-link"><code class="xref py function docutils literal">float()</code></a>.</p>
@@ -430,19 +432,19 @@ numbers.</p>
 should be instances of <a class="reference internal" href="numbers.html#py:class:numbers.Integral"><code class="xref py class docutils literal">Integral</code></a> and should be in lowest terms with
 <a class="reference internal" href="numbers.html#py:attribute:numbers.Rational.denominator"><code class="xref py attribute docutils literal">denominator</code></a> positive.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:numbers.Rational.numerator"><code class="sig-name">numerator</code></dt>
+  <dt id="py:attribute:numbers.Rational.numerator" data-pagefind-title="numbers.Rational.numerator" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">numerator</code></dt>
   <dd><p>Abstract.  The numerator of this rational number.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:numbers.Rational.denominator"><code class="sig-name">denominator</code></dt>
+  <dt id="py:attribute:numbers.Rational.denominator" data-pagefind-title="numbers.Rational.denominator" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">denominator</code></dt>
   <dd><p>Abstract.  The denominator of this rational number.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:numbers.Integral"><em class="property">class</em> <code class="sig-name">Integral</code></dt>
+  <dt id="py:class:numbers.Integral" data-pagefind-title="numbers.Integral" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Integral</code></dt>
   <dd><p>Subtypes <a class="reference internal" href="numbers.html#py:class:numbers.Rational"><code class="xref py class docutils literal">Rational</code></a> and adds a conversion to <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.  Provides
 defaults for <a href="#" class="broken-link"><code class="xref py function docutils literal">float()</code></a>, <a class="reference internal" href="numbers.html#py:attribute:numbers.Rational.numerator"><code class="xref py attribute docutils literal">numerator</code></a>, and
 <a class="reference internal" href="numbers.html#py:attribute:numbers.Rational.denominator"><code class="xref py attribute docutils literal">denominator</code></a>.  Adds abstract methods for <a class="reference internal" href="functions.html#py:function:pow"><code class="xref py function docutils literal">pow()</code></a> with

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>doctest — Test interactive Python examples — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -410,7 +412,7 @@
       
       <h1 id="doctest-test-interactive-python-examples"><code class="xref py module docutils literal">doctest</code> — Test interactive Python examples</h1>
 <dl class="py module">
-  <dt id="py:module:doctest"><code class="sig-name">doctest</code></dt>
+  <dt id="py:module:doctest" data-pagefind-title="doctest" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">doctest</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -644,7 +646,7 @@ that can be used to tell it to look for files in other locations.</p>
 <span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">python</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"><span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>m</span> doctest <span class="hl-keyword hl-control hl-regexp hl-set hl-begin hl-shell">[</span>-v<span class="hl-keyword hl-control hl-regexp hl-set hl-end hl-shell">]</span> <span class="hl-keyword hl-control hl-regexp hl-set hl-begin hl-shell">[</span>-o OPTION<span class="hl-keyword hl-control hl-regexp hl-set hl-end hl-shell">]</span> <span class="hl-keyword hl-control hl-regexp hl-set hl-begin hl-shell">[</span>-f<span class="hl-keyword hl-control hl-regexp hl-set hl-end hl-shell">]</span> file <span class="hl-keyword hl-control hl-regexp hl-set hl-begin hl-shell">[</span>file ...<span class="hl-keyword hl-control hl-regexp hl-set hl-end hl-shell">]</span></span></span></pre></div>
 </div>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:doctest.-v"><a id="std:cmdoption:doctest.--verbose"></a><code class="sig-name">-v, --verbose</code></dt>
+  <dt id="std:cmdoption:doctest.-v" data-pagefind-title="doctest.-v" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:doctest.--verbose"></a><code class="sig-name">-v, --verbose</code></dt>
   <dd><p>Detailed report of all examples tried is printed to standard output,
 along with assorted summaries at the end:</p>
 <div class="highlight hl-code"><pre>
@@ -659,7 +661,7 @@ that it must be run with <a class="reference internal" href="doctest.html#py:fun
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:doctest.-o"><a id="std:cmdoption:doctest.--option"></a><code class="sig-name">-o, --option &lt;option&gt;</code></dt>
+  <dt id="std:cmdoption:doctest.-o" data-pagefind-title="doctest.-o" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:doctest.--option"></a><code class="sig-name">-o, --option &lt;option&gt;</code></dt>
   <dd><p>Option flags control various aspects of doctest’s behavior, see section
 <a href="doctest.html#doctest-options">Option Flags</a>.</p>
 <div class="versionadded">
@@ -668,7 +670,7 @@ that it must be run with <a class="reference internal" href="doctest.html#py:fun
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:doctest.-f"><a id="std:cmdoption:doctest.--fail-fast"></a><code class="sig-name">-f, --fail-fast</code></dt>
+  <dt id="std:cmdoption:doctest.-f" data-pagefind-title="doctest.-f" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:doctest.--fail-fast"></a><code class="sig-name">-f, --fail-fast</code></dt>
   <dd><p>This is shorthand for <code>-o FAIL_FAST</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -688,7 +690,7 @@ sections.</p>
 <p>The module docstring, and all function, class and method docstrings are
 searched.  Objects imported into the module are not searched.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:module.__test__"><code class="sig-name">module.__test__</code></dt>
+  <dt id="py:attribute:module.__test__" data-pagefind-title="module.__test__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">module.__test__</code></dt>
   <dd></dd>
 </dl>
 <p>In addition, there are cases when you want tests to be part of a module but not part
@@ -921,7 +923,7 @@ and may be passed to the doctest command line interface via the <code>-o</code> 
 <p>The first group of options define test semantics, controlling aspects of how
 doctest decides whether actual output matches an example’s expected output:</p>
 <dl class="py data">
-  <dt id="py:data:doctest.DONT_ACCEPT_TRUE_FOR_1"><code class="sig-name">DONT_ACCEPT_TRUE_FOR_1</code></dt>
+  <dt id="py:data:doctest.DONT_ACCEPT_TRUE_FOR_1" data-pagefind-title="doctest.DONT_ACCEPT_TRUE_FOR_1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DONT_ACCEPT_TRUE_FOR_1</code></dt>
   <dd><p>By default, if an expected output block contains just <code>1</code>, an actual output
 block containing just <code>1</code> or just <code>True</code> is considered to be a match, and
 similarly for <code>0</code> versus <code>False</code>.  When <a class="reference internal" href="doctest.html#py:data:doctest.DONT_ACCEPT_TRUE_FOR_1"><code class="xref py data docutils literal">DONT_ACCEPT_TRUE_FOR_1</code></a> is
@@ -933,7 +935,7 @@ option will probably go away, but not for several years.</p>
 </dl>
 <span id="index-2"></span>
 <dl class="py data">
-  <dt id="py:data:doctest.DONT_ACCEPT_BLANKLINE"><code class="sig-name">DONT_ACCEPT_BLANKLINE</code></dt>
+  <dt id="py:data:doctest.DONT_ACCEPT_BLANKLINE" data-pagefind-title="doctest.DONT_ACCEPT_BLANKLINE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DONT_ACCEPT_BLANKLINE</code></dt>
   <dd><p>By default, if an expected output block contains a line containing only the
 string <code>&lt;BLANKLINE&gt;</code>, then that line will match a blank line in the actual
 output.  Because a genuinely blank line delimits the expected output, this is
@@ -942,7 +944,7 @@ the only way to communicate that a blank line is expected.  When
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:doctest.NORMALIZE_WHITESPACE"><code class="sig-name">NORMALIZE_WHITESPACE</code></dt>
+  <dt id="py:data:doctest.NORMALIZE_WHITESPACE" data-pagefind-title="doctest.NORMALIZE_WHITESPACE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">NORMALIZE_WHITESPACE</code></dt>
   <dd><p>When specified, all sequences of whitespace (blanks and newlines) are treated as
 equal.  Any sequence of whitespace within the expected output will match any
 sequence of whitespace within the actual output. By default, whitespace must
@@ -953,7 +955,7 @@ your source.</p>
 </dl>
 <span id="index-3"></span>
 <dl class="py data">
-  <dt id="py:data:doctest.ELLIPSIS"><code class="sig-name">ELLIPSIS</code></dt>
+  <dt id="py:data:doctest.ELLIPSIS" data-pagefind-title="doctest.ELLIPSIS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ELLIPSIS</code></dt>
   <dd><p>When specified, an ellipsis marker (<code>...</code>) in the expected output can match
 any substring in the actual output.  This includes substrings that span line
 boundaries, and empty substrings, so it’s best to keep usage of this simple.
@@ -962,7 +964,7 @@ surprises that <code>.*</code> is prone to in regular expressions.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:doctest.IGNORE_EXCEPTION_DETAIL"><code class="sig-name">IGNORE_EXCEPTION_DETAIL</code></dt>
+  <dt id="py:data:doctest.IGNORE_EXCEPTION_DETAIL" data-pagefind-title="doctest.IGNORE_EXCEPTION_DETAIL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">IGNORE_EXCEPTION_DETAIL</code></dt>
   <dd><p>When specified, doctests expecting exceptions pass so long as an exception
 of the expected type is raised, even if the details
 (message and fully qualified exception name) don’t match.</p>
@@ -998,7 +1000,7 @@ to the module containing the exception under test.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:doctest.SKIP"><code class="sig-name">SKIP</code></dt>
+  <dt id="py:data:doctest.SKIP" data-pagefind-title="doctest.SKIP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SKIP</code></dt>
   <dd><p>When specified, do not run the example at all.  This can be useful in contexts
 where doctest examples serve as both documentation and test cases, and an
 example should be included for documentation purposes, but should not be
@@ -1008,25 +1010,25 @@ depend on resources which would be unavailable to the test driver.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:doctest.COMPARISON_FLAGS"><code class="sig-name">COMPARISON_FLAGS</code></dt>
+  <dt id="py:data:doctest.COMPARISON_FLAGS" data-pagefind-title="doctest.COMPARISON_FLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">COMPARISON_FLAGS</code></dt>
   <dd><p>A bitmask or’ing together all the comparison flags above.</p>
 </dd>
 </dl>
 <p>The second group of options controls how test failures are reported:</p>
 <dl class="py data">
-  <dt id="py:data:doctest.REPORT_UDIFF"><code class="sig-name">REPORT_UDIFF</code></dt>
+  <dt id="py:data:doctest.REPORT_UDIFF" data-pagefind-title="doctest.REPORT_UDIFF" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">REPORT_UDIFF</code></dt>
   <dd><p>When specified, failures that involve multi-line expected and actual outputs are
 displayed using a unified diff.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:doctest.REPORT_CDIFF"><code class="sig-name">REPORT_CDIFF</code></dt>
+  <dt id="py:data:doctest.REPORT_CDIFF" data-pagefind-title="doctest.REPORT_CDIFF" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">REPORT_CDIFF</code></dt>
   <dd><p>When specified, failures that involve multi-line expected and actual outputs
 will be displayed using a context diff.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:doctest.REPORT_NDIFF"><code class="sig-name">REPORT_NDIFF</code></dt>
+  <dt id="py:data:doctest.REPORT_NDIFF" data-pagefind-title="doctest.REPORT_NDIFF" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">REPORT_NDIFF</code></dt>
   <dd><p>When specified, differences are computed by <code>difflib.Differ</code>, using the same
 algorithm as the popular :file:`ndiff.py` utility. This is the only method that
 marks differences within lines as well as across lines.  For example, if a line
@@ -1035,7 +1037,7 @@ of expected output contains digit <code>1</code> where actual output contains le
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:doctest.REPORT_ONLY_FIRST_FAILURE"><code class="sig-name">REPORT_ONLY_FIRST_FAILURE</code></dt>
+  <dt id="py:data:doctest.REPORT_ONLY_FIRST_FAILURE" data-pagefind-title="doctest.REPORT_ONLY_FIRST_FAILURE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">REPORT_ONLY_FIRST_FAILURE</code></dt>
   <dd><p>When specified, display the first failing example in each doctest, but suppress
 output for all remaining examples.  This will prevent doctest from reporting
 correct examples that break because of earlier failures; but it might also hide
@@ -1046,7 +1048,7 @@ the output is suppressed.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:doctest.FAIL_FAST"><code class="sig-name">FAIL_FAST</code></dt>
+  <dt id="py:data:doctest.FAIL_FAST" data-pagefind-title="doctest.FAIL_FAST" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FAIL_FAST</code></dt>
   <dd><p>When specified, exit after the first failing example and don’t attempt to run
 the remaining examples. Thus, the number of failures reported will be at most
 1.  This flag may be useful during debugging, since examples after the first
@@ -1054,14 +1056,14 @@ failure won’t even produce debugging output.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:doctest.REPORTING_FLAGS"><code class="sig-name">REPORTING_FLAGS</code></dt>
+  <dt id="py:data:doctest.REPORTING_FLAGS" data-pagefind-title="doctest.REPORTING_FLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">REPORTING_FLAGS</code></dt>
   <dd><p>A bitmask or’ing together all the reporting flags above.</p>
 </dd>
 </dl>
 <p>There is also a way to register new option flag names, though this isn’t
 useful unless you intend to extend <a class="reference internal" href="doctest.html#py:module:doctest" title="doctest: Test pieces of code within docstrings."><code class="xref py module docutils literal">doctest</code></a> internals via subclassing:</p>
 <dl class="py function">
-  <dt id="py:function:doctest.register_optionflag"><code class="sig-name">register_optionflag(name)</code></dt>
+  <dt id="py:function:doctest.register_optionflag" data-pagefind-title="doctest.register_optionflag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">register_optionflag(name)</code></dt>
   <dd><p>Create a new option flag with a given name, and return the new flag’s integer
 value.  <a class="reference internal" href="doctest.html#py:function:doctest.register_optionflag"><code class="xref py function docutils literal">register_optionflag()</code></a> can be used when subclassing
 <a class="reference internal" href="doctest.html#py:class:doctest.OutputChecker"><code class="xref py class docutils literal">OutputChecker</code></a> or <a class="reference internal" href="doctest.html#py:class:doctest.DocTestRunner"><code class="xref py class docutils literal">DocTestRunner</code></a> to create new options that are
@@ -1180,7 +1182,7 @@ doctest that should be sufficient for most basic uses.  For a less formal
 introduction to these two functions, see sections <a href="doctest.html#doctest-simple-testmod">Simple Usage: Checking Examples in Docstrings</a>
 and <a href="doctest.html#doctest-simple-testfile">Simple Usage: Checking Examples in a Text File</a>.</p>
 <dl class="py function">
-  <dt id="py:function:doctest.testfile"><code class="sig-name">testfile(filename, module_relative=True, name=None, package=None, globs=None, verbose=None, report=True, optionflags=0, extraglobs=None, raise_on_error=False, parser=DocTestParser(), encoding=None)</code></dt>
+  <dt id="py:function:doctest.testfile" data-pagefind-title="doctest.testfile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">testfile(filename, module_relative=True, name=None, package=None, globs=None, verbose=None, report=True, optionflags=0, extraglobs=None, raise_on_error=False, parser=DocTestParser(), encoding=None)</code></dt>
   <dd><p>All arguments except <em>filename</em> are optional, and should be specified in keyword
 form.</p>
 <p>Test examples in the file named <em>filename</em>.  Return <code>(failure_count,
@@ -1240,7 +1242,7 @@ convert the file to unicode.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:doctest.testmod"><code class="sig-name">testmod(m=None, name=None, globs=None, verbose=None, report=True, optionflags=0, extraglobs=None, raise_on_error=False, exclude_empty=False)</code></dt>
+  <dt id="py:function:doctest.testmod" data-pagefind-title="doctest.testmod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">testmod(m=None, name=None, globs=None, verbose=None, report=True, optionflags=0, extraglobs=None, raise_on_error=False, exclude_empty=False)</code></dt>
   <dd><p>All arguments are optional, and all except for <em>m</em> should be specified in
 keyword form.</p>
 <p>Test examples in docstrings in functions and classes reachable from module <em>m</em>
@@ -1267,7 +1269,7 @@ above, except that <em>globs</em> defaults to <code>m.__dict__</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:doctest.run_docstring_examples"><code class="sig-name">run_docstring_examples(f, globs, verbose=False, name="NoName", compileflags=None, optionflags=0)</code></dt>
+  <dt id="py:function:doctest.run_docstring_examples" data-pagefind-title="doctest.run_docstring_examples" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">run_docstring_examples(f, globs, verbose=False, name="NoName", compileflags=None, optionflags=0)</code></dt>
   <dd><p>Test examples associated with object <em>f</em>; for example, <em>f</em> may be a string,
 a module, a function, or a class object.</p>
 <p>A shallow copy of dictionary argument <em>globs</em> is used for the execution context.</p>
@@ -1299,7 +1301,7 @@ a <a href="unittest.html#load-tests-protocol">load_tests</a> function in your te
 <p>There are two main functions for creating <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">unittest.TestSuite</code></a> instances
 from text files and modules with doctests:</p>
 <dl class="py function">
-  <dt id="py:function:doctest.DocFileSuite"><code class="sig-name">DocFileSuite(*paths, module_relative=True, package=None, setUp=None, tearDown=None, globs=None, optionflags=0, parser=DocTestParser(), encoding=None)</code></dt>
+  <dt id="py:function:doctest.DocFileSuite" data-pagefind-title="doctest.DocFileSuite" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DocFileSuite(*paths, module_relative=True, package=None, setUp=None, tearDown=None, globs=None, optionflags=0, parser=DocTestParser(), encoding=None)</code></dt>
   <dd><p>Convert doctest tests from one or more text files to a
 <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">unittest.TestSuite</code></a>.</p>
 <p>The returned <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">unittest.TestSuite</code></a> is to be run by the unittest framework
@@ -1358,7 +1360,7 @@ from a text file using <a class="reference internal" href="doctest.html#py:funct
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:doctest.DocTestSuite"><code class="sig-name">DocTestSuite(module=None, globs=None, extraglobs=None, test_finder=None, setUp=None, tearDown=None, optionflags=0, checker=None)</code></dt>
+  <dt id="py:function:doctest.DocTestSuite" data-pagefind-title="doctest.DocTestSuite" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DocTestSuite(module=None, globs=None, extraglobs=None, test_finder=None, setUp=None, tearDown=None, optionflags=0, checker=None)</code></dt>
   <dd><p>Convert doctest tests for a module to a <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">unittest.TestSuite</code></a>.</p>
 <p>The returned <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">unittest.TestSuite</code></a> is to be run by the unittest framework
 and runs each doctest in the module.
@@ -1407,7 +1409,7 @@ options), but there’s no way to pass options through <code class="xref py modu
 <p>For this reason, <a class="reference internal" href="doctest.html#py:module:doctest" title="doctest: Test pieces of code within docstrings."><code class="xref py module docutils literal">doctest</code></a> also supports a notion of <code class="xref py module docutils literal">doctest</code>
 reporting flags specific to <a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a> support, via this function:</p>
 <dl class="py function">
-  <dt id="py:function:doctest.set_unittest_reportflags"><code class="sig-name">set_unittest_reportflags(flags)</code></dt>
+  <dt id="py:function:doctest.set_unittest_reportflags" data-pagefind-title="doctest.set_unittest_reportflags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_unittest_reportflags(flags)</code></dt>
   <dd><p>Set the <a class="reference internal" href="doctest.html#py:module:doctest" title="doctest: Test pieces of code within docstrings."><code class="xref py module docutils literal">doctest</code></a> reporting flags to use.</p>
 <p>Argument <em>flags</em> takes the <a href="../reference/expressions.html#bitwise">bitwise OR</a> of option flags.  See
 section <a href="doctest.html#doctest-options">Option Flags</a>.  Only “reporting flags” can be used.</p>
@@ -1472,19 +1474,19 @@ diagram:</p>
 <a id="doctest-doctest"></a>
 <h3 id="doctest-objects">DocTest Objects</h3>
 <dl class="py class">
-  <dt id="py:class:doctest.DocTest"><em class="property">class</em> <code class="sig-name">DocTest(examples, globs, name, filename, lineno, docstring)</code></dt>
+  <dt id="py:class:doctest.DocTest" data-pagefind-title="doctest.DocTest" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DocTest(examples, globs, name, filename, lineno, docstring)</code></dt>
   <dd><p>A collection of doctest examples that should be run in a single namespace.  The
 constructor arguments are used to initialize the attributes of the same names.</p>
 <p><a class="reference internal" href="doctest.html#py:class:doctest.DocTest"><code class="xref py class docutils literal">DocTest</code></a> defines the following attributes.  They are initialized by
 the constructor, and should not be modified directly.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.DocTest.examples"><code class="sig-name">examples</code></dt>
+  <dt id="py:attribute:doctest.DocTest.examples" data-pagefind-title="doctest.DocTest.examples" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">examples</code></dt>
   <dd><p>A list of <a class="reference internal" href="doctest.html#py:class:doctest.Example"><code class="xref py class docutils literal">Example</code></a> objects encoding the individual interactive Python
 examples that should be run by this test.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.DocTest.globs"><code class="sig-name">globs</code></dt>
+  <dt id="py:attribute:doctest.DocTest.globs" data-pagefind-title="doctest.DocTest.globs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">globs</code></dt>
   <dd><p>The namespace (aka globals) that the examples should be run in. This is a
 dictionary mapping names to values.  Any changes to the namespace made by the
 examples (such as binding new variables) will be reflected in <a class="reference internal" href="doctest.html#py:attribute:doctest.DocTest.globs"><code class="xref py attribute docutils literal">globs</code></a>
@@ -1492,27 +1494,27 @@ after the test is run.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.DocTest.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:doctest.DocTest.name" data-pagefind-title="doctest.DocTest.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name</code></dt>
   <dd><p>A string name identifying the <a class="reference internal" href="doctest.html#py:class:doctest.DocTest"><code class="xref py class docutils literal">DocTest</code></a>.  Typically, this is the name
 of the object or file that the test was extracted from.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.DocTest.filename"><code class="sig-name">filename</code></dt>
+  <dt id="py:attribute:doctest.DocTest.filename" data-pagefind-title="doctest.DocTest.filename" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">filename</code></dt>
   <dd><p>The name of the file that this <a class="reference internal" href="doctest.html#py:class:doctest.DocTest"><code class="xref py class docutils literal">DocTest</code></a> was extracted from; or
 <code>None</code> if the filename is unknown, or if the <code class="xref py class docutils literal">DocTest</code> was not
 extracted from a file.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.DocTest.lineno"><code class="sig-name">lineno</code></dt>
+  <dt id="py:attribute:doctest.DocTest.lineno" data-pagefind-title="doctest.DocTest.lineno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lineno</code></dt>
   <dd><p>The line number within <a class="reference internal" href="doctest.html#py:attribute:doctest.DocTest.filename"><code class="xref py attribute docutils literal">filename</code></a> where this <a class="reference internal" href="doctest.html#py:class:doctest.DocTest"><code class="xref py class docutils literal">DocTest</code></a> begins, or
 <code>None</code> if the line number is unavailable.  This line number is zero-based
 with respect to the beginning of the file.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.DocTest.docstring"><code class="sig-name">docstring</code></dt>
+  <dt id="py:attribute:doctest.DocTest.docstring" data-pagefind-title="doctest.DocTest.docstring" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">docstring</code></dt>
   <dd><p>The string that the test was extracted from, or <code>None</code> if the string is
 unavailable, or if the test was not extracted from a string.</p>
 </dd>
@@ -1522,21 +1524,21 @@ unavailable, or if the test was not extracted from a string.</p>
 <a id="doctest-example"></a>
 <h3 id="example-objects">Example Objects</h3>
 <dl class="py class">
-  <dt id="py:class:doctest.Example"><em class="property">class</em> <code class="sig-name">Example(source, want, exc_msg=None, lineno=0, indent=0, options=None)</code></dt>
+  <dt id="py:class:doctest.Example" data-pagefind-title="doctest.Example" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Example(source, want, exc_msg=None, lineno=0, indent=0, options=None)</code></dt>
   <dd><p>A single interactive example, consisting of a Python statement and its expected
 output.  The constructor arguments are used to initialize the attributes of
 the same names.</p>
 <p><a class="reference internal" href="doctest.html#py:class:doctest.Example"><code class="xref py class docutils literal">Example</code></a> defines the following attributes.  They are initialized by
 the constructor, and should not be modified directly.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.Example.source"><code class="sig-name">source</code></dt>
+  <dt id="py:attribute:doctest.Example.source" data-pagefind-title="doctest.Example.source" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">source</code></dt>
   <dd><p>A string containing the example’s source code.  This source code consists of a
 single Python statement, and always ends with a newline; the constructor adds
 a newline when necessary.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.Example.want"><code class="sig-name">want</code></dt>
+  <dt id="py:attribute:doctest.Example.want" data-pagefind-title="doctest.Example.want" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">want</code></dt>
   <dd><p>The expected output from running the example’s source code (either from
 stdout, or a traceback in case of exception).  <a class="reference internal" href="doctest.html#py:attribute:doctest.Example.want"><code class="xref py attribute docutils literal">want</code></a> ends with a
 newline unless no output is expected, in which case it’s an empty string.  The
@@ -1544,7 +1546,7 @@ constructor adds a newline when necessary.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.Example.exc_msg"><code class="sig-name">exc_msg</code></dt>
+  <dt id="py:attribute:doctest.Example.exc_msg" data-pagefind-title="doctest.Example.exc_msg" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exc_msg</code></dt>
   <dd><p>The exception message generated by the example, if the example is expected to
 generate an exception; or <code>None</code> if it is not expected to generate an
 exception.  This exception message is compared against the return value of
@@ -1553,20 +1555,20 @@ unless it’s <code>None</code>.  The constructor adds a newline if needed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.Example.lineno"><code class="sig-name">lineno</code></dt>
+  <dt id="py:attribute:doctest.Example.lineno" data-pagefind-title="doctest.Example.lineno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lineno</code></dt>
   <dd><p>The line number within the string containing this example where the example
 begins.  This line number is zero-based with respect to the beginning of the
 containing string.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.Example.indent"><code class="sig-name">indent</code></dt>
+  <dt id="py:attribute:doctest.Example.indent" data-pagefind-title="doctest.Example.indent" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">indent</code></dt>
   <dd><p>The example’s indentation in the containing string, i.e., the number of space
 characters that precede the example’s first prompt.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.Example.options"><code class="sig-name">options</code></dt>
+  <dt id="py:attribute:doctest.Example.options" data-pagefind-title="doctest.Example.options" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">options</code></dt>
   <dd><p>A dictionary mapping from option flags to <code>True</code> or <code>False</code>, which is used
 to override default options for this example.  Any option flags not contained
 in this dictionary are left at their default value (as specified by the
@@ -1579,7 +1581,7 @@ By default, no options are set.</p>
 <a id="doctest-doctestfinder"></a>
 <h3 id="doctestfinder-objects">DocTestFinder objects</h3>
 <dl class="py class">
-  <dt id="py:class:doctest.DocTestFinder"><em class="property">class</em> <code class="sig-name">DocTestFinder(verbose=False, parser=DocTestParser(), recurse=True, exclude_empty=True)</code></dt>
+  <dt id="py:class:doctest.DocTestFinder" data-pagefind-title="doctest.DocTestFinder" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DocTestFinder(verbose=False, parser=DocTestParser(), recurse=True, exclude_empty=True)</code></dt>
   <dd><p>A processing class used to extract the <a class="reference internal" href="doctest.html#py:class:doctest.DocTest"><code class="xref py class docutils literal">DocTest</code></a>s that are relevant to
 a given object, from its docstring and the docstrings of its contained objects.
 <a class="reference internal" href="doctest.html#py:class:doctest.DocTest"><code class="xref py class docutils literal">DocTest</code></a>s can be extracted from modules, classes, functions,
@@ -1594,7 +1596,7 @@ will only examine the given object, and not any contained objects.</p>
 <a class="reference internal" href="doctest.html#py:method:doctest.DocTestFinder.find"><code class="xref py method docutils literal">DocTestFinder.find()</code></a> will include tests for objects with empty docstrings.</p>
 <p><a class="reference internal" href="doctest.html#py:class:doctest.DocTestFinder"><code class="xref py class docutils literal">DocTestFinder</code></a> defines the following method:</p>
 <dl class="py method">
-  <dt id="py:method:doctest.DocTestFinder.find"><code class="sig-name">find(obj[, name][, module][, globs][, extraglobs])</code></dt>
+  <dt id="py:method:doctest.DocTestFinder.find" data-pagefind-title="doctest.DocTestFinder.find" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">find(obj[, name][, module][, globs][, extraglobs])</code></dt>
   <dd><p>Return a list of the <a class="reference internal" href="doctest.html#py:class:doctest.DocTest"><code class="xref py class docutils literal">DocTest</code></a>s that are defined by <em>obj</em>’s
 docstring, or by any of its contained objects’ docstrings.</p>
 <p>The optional argument <em>name</em> specifies the object’s name; this name will be
@@ -1633,12 +1635,12 @@ If <em>extraglobs</em> is not specified, then it defaults to <code>{}</code>.</p
 <a id="doctest-doctestparser"></a>
 <h3 id="doctestparser-objects">DocTestParser objects</h3>
 <dl class="py class">
-  <dt id="py:class:doctest.DocTestParser"><em class="property">class</em> <code class="sig-name">DocTestParser()</code></dt>
+  <dt id="py:class:doctest.DocTestParser" data-pagefind-title="doctest.DocTestParser" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DocTestParser()</code></dt>
   <dd><p>A processing class used to extract interactive examples from a string, and use
 them to create a <a class="reference internal" href="doctest.html#py:class:doctest.DocTest"><code class="xref py class docutils literal">DocTest</code></a> object.</p>
 <p><a class="reference internal" href="doctest.html#py:class:doctest.DocTestParser"><code class="xref py class docutils literal">DocTestParser</code></a> defines the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:doctest.DocTestParser.get_doctest"><code class="sig-name">get_doctest(string, globs, name, filename, lineno)</code></dt>
+  <dt id="py:method:doctest.DocTestParser.get_doctest" data-pagefind-title="doctest.DocTestParser.get_doctest" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_doctest(string, globs, name, filename, lineno)</code></dt>
   <dd><p>Extract all doctest examples from the given string, and collect them into a
 <a class="reference internal" href="doctest.html#py:class:doctest.DocTest"><code class="xref py class docutils literal">DocTest</code></a> object.</p>
 <p><em>globs</em>, <em>name</em>, <em>filename</em>, and <em>lineno</em> are attributes for the new
@@ -1647,14 +1649,14 @@ information.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:doctest.DocTestParser.get_examples"><code class="sig-name">get_examples(string, name='&lt;string&gt;')</code></dt>
+  <dt id="py:method:doctest.DocTestParser.get_examples" data-pagefind-title="doctest.DocTestParser.get_examples" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_examples(string, name='&lt;string&gt;')</code></dt>
   <dd><p>Extract all doctest examples from the given string, and return them as a list
 of <a class="reference internal" href="doctest.html#py:class:doctest.Example"><code class="xref py class docutils literal">Example</code></a> objects.  Line numbers are 0-based.  The optional argument
 <em>name</em> is a name identifying this string, and is only used for error messages.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:doctest.DocTestParser.parse"><code class="sig-name">parse(string, name='&lt;string&gt;')</code></dt>
+  <dt id="py:method:doctest.DocTestParser.parse" data-pagefind-title="doctest.DocTestParser.parse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parse(string, name='&lt;string&gt;')</code></dt>
   <dd><p>Divide the given string into examples and intervening text, and return them as
 a list of alternating <a class="reference internal" href="doctest.html#py:class:doctest.Example"><code class="xref py class docutils literal">Example</code></a>s and strings. Line numbers for the
 <code class="xref py class docutils literal">Example</code>s are 0-based.  The optional argument <em>name</em> is a name
@@ -1665,19 +1667,19 @@ identifying this string, and is only used for error messages.</p>
 </dl>
 <h3 id="testresults-objects">TestResults objects</h3>
 <dl class="py class">
-  <dt id="py:class:doctest.TestResults"><em class="property">class</em> <code class="sig-name">TestResults(failed, attempted)</code></dt>
+  <dt id="py:class:doctest.TestResults" data-pagefind-title="doctest.TestResults" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">TestResults(failed, attempted)</code></dt>
   <dd><dl class="py attribute">
-  <dt id="py:attribute:doctest.TestResults.failed"><code class="sig-name">failed</code></dt>
+  <dt id="py:attribute:doctest.TestResults.failed" data-pagefind-title="doctest.TestResults.failed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">failed</code></dt>
   <dd><p>Number of failed tests.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.TestResults.attempted"><code class="sig-name">attempted</code></dt>
+  <dt id="py:attribute:doctest.TestResults.attempted" data-pagefind-title="doctest.TestResults.attempted" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">attempted</code></dt>
   <dd><p>Number of attempted tests.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.TestResults.skipped"><code class="sig-name">skipped</code></dt>
+  <dt id="py:attribute:doctest.TestResults.skipped" data-pagefind-title="doctest.TestResults.skipped" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">skipped</code></dt>
   <dd><p>Number of skipped tests.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -1689,7 +1691,7 @@ identifying this string, and is only used for error messages.</p>
 <a id="doctest-doctestrunner"></a>
 <h3 id="doctestrunner-objects">DocTestRunner objects</h3>
 <dl class="py class">
-  <dt id="py:class:doctest.DocTestRunner"><em class="property">class</em> <code class="sig-name">DocTestRunner(checker=None, verbose=None, optionflags=0)</code></dt>
+  <dt id="py:class:doctest.DocTestRunner" data-pagefind-title="doctest.DocTestRunner" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DocTestRunner(checker=None, verbose=None, optionflags=0)</code></dt>
   <dd><p>A processing class used to execute and verify the interactive examples in a
 <a class="reference internal" href="doctest.html#py:class:doctest.DocTest"><code class="xref py class docutils literal">DocTest</code></a>.</p>
 <p>The comparison between expected outputs and actual outputs is done by an
@@ -1721,7 +1723,7 @@ failed and skipped examples is also available via the <a class="reference intern
 <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.summarize"><code class="xref py method docutils literal">summarize()</code></a> methods return a <a class="reference internal" href="doctest.html#py:class:doctest.TestResults"><code class="xref py class docutils literal">TestResults</code></a> instance.</p>
 <p><a class="reference internal" href="doctest.html#py:class:doctest.DocTestRunner"><code class="xref py class docutils literal">DocTestRunner</code></a> defines the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:doctest.DocTestRunner.report_start"><code class="sig-name">report_start(out, test, example)</code></dt>
+  <dt id="py:method:doctest.DocTestRunner.report_start" data-pagefind-title="doctest.DocTestRunner.report_start" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">report_start(out, test, example)</code></dt>
   <dd><p>Report that the test runner is about to process the given example. This method
 is provided to allow subclasses of <a class="reference internal" href="doctest.html#py:class:doctest.DocTestRunner"><code class="xref py class docutils literal">DocTestRunner</code></a> to customize their
 output; it should not be called directly.</p>
@@ -1731,7 +1733,7 @@ containing <em>example</em>.  <em>out</em> is the output function that was passe
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:doctest.DocTestRunner.report_success"><code class="sig-name">report_success(out, test, example, got)</code></dt>
+  <dt id="py:method:doctest.DocTestRunner.report_success" data-pagefind-title="doctest.DocTestRunner.report_success" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">report_success(out, test, example, got)</code></dt>
   <dd><p>Report that the given example ran successfully.  This method is provided to
 allow subclasses of <a class="reference internal" href="doctest.html#py:class:doctest.DocTestRunner"><code class="xref py class docutils literal">DocTestRunner</code></a> to customize their output; it
 should not be called directly.</p>
@@ -1741,7 +1743,7 @@ output function that was passed to <a class="reference internal" href="doctest.h
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:doctest.DocTestRunner.report_failure"><code class="sig-name">report_failure(out, test, example, got)</code></dt>
+  <dt id="py:method:doctest.DocTestRunner.report_failure" data-pagefind-title="doctest.DocTestRunner.report_failure" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">report_failure(out, test, example, got)</code></dt>
   <dd><p>Report that the given example failed.  This method is provided to allow
 subclasses of <a class="reference internal" href="doctest.html#py:class:doctest.DocTestRunner"><code class="xref py class docutils literal">DocTestRunner</code></a> to customize their output; it should not
 be called directly.</p>
@@ -1751,7 +1753,7 @@ output function that was passed to <a class="reference internal" href="doctest.h
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:doctest.DocTestRunner.report_unexpected_exception"><code class="sig-name">report_unexpected_exception(out, test, example, exc_info)</code></dt>
+  <dt id="py:method:doctest.DocTestRunner.report_unexpected_exception" data-pagefind-title="doctest.DocTestRunner.report_unexpected_exception" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">report_unexpected_exception(out, test, example, exc_info)</code></dt>
   <dd><p>Report that the given example raised an unexpected exception. This method is
 provided to allow subclasses of <a class="reference internal" href="doctest.html#py:class:doctest.DocTestRunner"><code class="xref py class docutils literal">DocTestRunner</code></a> to customize their
 output; it should not be called directly.</p>
@@ -1762,7 +1764,7 @@ output function that was passed to <a class="reference internal" href="doctest.h
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:doctest.DocTestRunner.run"><code class="sig-name">run(test, compileflags=None, out=None, clear_globs=True)</code></dt>
+  <dt id="py:method:doctest.DocTestRunner.run" data-pagefind-title="doctest.DocTestRunner.run" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">run(test, compileflags=None, out=None, clear_globs=True)</code></dt>
   <dd><p>Run the examples in <em>test</em> (a <a class="reference internal" href="doctest.html#py:class:doctest.DocTest"><code class="xref py class docutils literal">DocTest</code></a> object), and display the
 results using the writer function <em>out</em>. Return a <a class="reference internal" href="doctest.html#py:class:doctest.TestResults"><code class="xref py class docutils literal">TestResults</code></a>
 instance.</p>
@@ -1779,7 +1781,7 @@ output checker, and the results are formatted by the
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:doctest.DocTestRunner.summarize"><code class="sig-name">summarize(verbose=None)</code></dt>
+  <dt id="py:method:doctest.DocTestRunner.summarize" data-pagefind-title="doctest.DocTestRunner.summarize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">summarize(verbose=None)</code></dt>
   <dd><p>Print a summary of all the test cases that have been run by this DocTestRunner,
 and return a <a class="reference internal" href="doctest.html#py:class:doctest.TestResults"><code class="xref py class docutils literal">TestResults</code></a> instance.</p>
 <p>The optional <em>verbose</em> argument controls how detailed the summary is.  If the
@@ -1789,17 +1791,17 @@ used.</p>
 </dl>
 <p><a class="reference internal" href="doctest.html#py:class:doctest.DocTestParser"><code class="xref py class docutils literal">DocTestParser</code></a> has the following attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.DocTestRunner.tries"><code class="sig-name">tries</code></dt>
+  <dt id="py:attribute:doctest.DocTestRunner.tries" data-pagefind-title="doctest.DocTestRunner.tries" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tries</code></dt>
   <dd><p>Number of attempted examples.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.DocTestRunner.failures"><code class="sig-name">failures</code></dt>
+  <dt id="py:attribute:doctest.DocTestRunner.failures" data-pagefind-title="doctest.DocTestRunner.failures" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">failures</code></dt>
   <dd><p>Number of failed examples.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.DocTestRunner.skips"><code class="sig-name">skips</code></dt>
+  <dt id="py:attribute:doctest.DocTestRunner.skips" data-pagefind-title="doctest.DocTestRunner.skips" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">skips</code></dt>
   <dd><p>Number of skipped examples.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -1811,7 +1813,7 @@ used.</p>
 <a id="doctest-outputchecker"></a>
 <h3 id="outputchecker-objects">OutputChecker objects</h3>
 <dl class="py class">
-  <dt id="py:class:doctest.OutputChecker"><em class="property">class</em> <code class="sig-name">OutputChecker()</code></dt>
+  <dt id="py:class:doctest.OutputChecker" data-pagefind-title="doctest.OutputChecker" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">OutputChecker()</code></dt>
   <dd><p>A class used to check the whether the actual output from a doctest example
 matches the expected output.  <a class="reference internal" href="doctest.html#py:class:doctest.OutputChecker"><code class="xref py class docutils literal">OutputChecker</code></a> defines two methods:
 <a class="reference internal" href="doctest.html#py:method:doctest.OutputChecker.check_output"><code class="xref py method docutils literal">check_output()</code></a>, which compares a given pair of outputs, and returns <code>True</code>
@@ -1819,7 +1821,7 @@ if they match; and <a class="reference internal" href="doctest.html#py:method:do
 the differences between two outputs.</p>
 <p><a class="reference internal" href="doctest.html#py:class:doctest.OutputChecker"><code class="xref py class docutils literal">OutputChecker</code></a> defines the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:doctest.OutputChecker.check_output"><code class="sig-name">check_output(want, got, optionflags)</code></dt>
+  <dt id="py:method:doctest.OutputChecker.check_output" data-pagefind-title="doctest.OutputChecker.check_output" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">check_output(want, got, optionflags)</code></dt>
   <dd><p>Return <code>True</code> iff the actual output from an example (<em>got</em>) matches the
 expected output (<em>want</em>).  These strings are always considered to match if
 they are identical; but depending on what option flags the test runner is
@@ -1828,7 +1830,7 @@ using, several non-exact match types are also possible.  See section
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:doctest.OutputChecker.output_difference"><code class="sig-name">output_difference(example, got, optionflags)</code></dt>
+  <dt id="py:method:doctest.OutputChecker.output_difference" data-pagefind-title="doctest.OutputChecker.output_difference" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">output_difference(example, got, optionflags)</code></dt>
   <dd><p>Return a string describing the differences between the expected output for a
 given example (<em>example</em>) and the actual output (<em>got</em>).  <em>optionflags</em> is the
 set of option flags used to compare <em>want</em> and <em>got</em>.</p>
@@ -1901,7 +1903,7 @@ contains just this module docstring:</p>
 <p>Functions that convert doctests to Python code, and possibly run the synthesized
 code under the debugger:</p>
 <dl class="py function">
-  <dt id="py:function:doctest.script_from_examples"><code class="sig-name">script_from_examples(s)</code></dt>
+  <dt id="py:function:doctest.script_from_examples" data-pagefind-title="doctest.script_from_examples" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">script_from_examples(s)</code></dt>
   <dd><p>Convert text with examples to a script.</p>
 <p>Argument <em>s</em> is a string containing doctest examples.  The string is converted
 to a Python script, where doctest examples in <em>s</em> are converted to regular code,
@@ -1932,7 +1934,7 @@ script.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:doctest.testsource"><code class="sig-name">testsource(module, name)</code></dt>
+  <dt id="py:function:doctest.testsource" data-pagefind-title="doctest.testsource" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">testsource(module, name)</code></dt>
   <dd><p>Convert the doctest for an object to a script.</p>
 <p>Argument <em>module</em> is a module object, or dotted name of a module, containing the
 object whose doctests are of interest.  Argument <em>name</em> is the name (within the
@@ -1948,7 +1950,7 @@ converted to code, and the rest placed in comments.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:doctest.debug"><code class="sig-name">debug(module, name, pm=False)</code></dt>
+  <dt id="py:function:doctest.debug" data-pagefind-title="doctest.debug" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">debug(module, name, pm=False)</code></dt>
   <dd><p>Debug the doctests for an object.</p>
 <p>The <em>module</em> and <em>name</em> arguments are the same as for function
 <a class="reference internal" href="doctest.html#py:function:doctest.testsource"><code class="xref py function docutils literal">testsource()</code></a> above.  The synthesized Python script for the named object’s
@@ -1966,7 +1968,7 @@ passing an appropriate <a class="reference internal" href="functions.html#py:fun
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:doctest.debug_src"><code class="sig-name">debug_src(src, pm=False, globs=None)</code></dt>
+  <dt id="py:function:doctest.debug_src" data-pagefind-title="doctest.debug_src" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">debug_src(src, pm=False, globs=None)</code></dt>
   <dd><p>Debug the doctests in a string.</p>
 <p>This is like function <a class="reference internal" href="doctest.html#py:function:doctest.debug"><code class="xref py function docutils literal">debug()</code></a> above, except that a string containing
 doctest examples is specified directly, via the <em>src</em> argument.</p>
@@ -1981,7 +1983,7 @@ most interest to testing framework authors, and will only be sketched here.  See
 the source code, and especially <a class="reference internal" href="doctest.html#py:class:doctest.DebugRunner"><code class="xref py class docutils literal">DebugRunner</code></a>’s docstring (which is a
 doctest!) for more details:</p>
 <dl class="py class">
-  <dt id="py:class:doctest.DebugRunner"><em class="property">class</em> <code class="sig-name">DebugRunner(checker=None, verbose=None, optionflags=0)</code></dt>
+  <dt id="py:class:doctest.DebugRunner" data-pagefind-title="doctest.DebugRunner" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DebugRunner(checker=None, verbose=None, optionflags=0)</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="doctest.html#py:class:doctest.DocTestRunner"><code class="xref py class docutils literal">DocTestRunner</code></a> that raises an exception as soon as a
 failure is encountered.  If an unexpected exception occurs, an
 <a class="reference internal" href="doctest.html#py:exception:doctest.UnexpectedException"><code class="xref py exception docutils literal">UnexpectedException</code></a> exception is raised, containing the test, the
@@ -1994,7 +1996,7 @@ documentation for <a class="reference internal" href="doctest.html#py:class:doct
 </dl>
 <p>There are two exceptions that may be raised by <a class="reference internal" href="doctest.html#py:class:doctest.DebugRunner"><code class="xref py class docutils literal">DebugRunner</code></a> instances:</p>
 <dl class="py exception">
-  <dt id="py:exception:doctest.DocTestFailure"><em class="property">exception</em> <code class="sig-name">DocTestFailure(test, example, got)</code></dt>
+  <dt id="py:exception:doctest.DocTestFailure" data-pagefind-title="doctest.DocTestFailure" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">DocTestFailure(test, example, got)</code></dt>
   <dd><p>An exception raised by <a class="reference internal" href="doctest.html#py:class:doctest.DocTestRunner"><code class="xref py class docutils literal">DocTestRunner</code></a> to signal that a doctest example’s
 actual output did not match its expected output. The constructor arguments are
 used to initialize the attributes of the same names.</p>
@@ -2002,22 +2004,22 @@ used to initialize the attributes of the same names.</p>
 </dl>
 <p><a class="reference internal" href="doctest.html#py:exception:doctest.DocTestFailure"><code class="xref py exception docutils literal">DocTestFailure</code></a> defines the following attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.DocTestFailure.test"><code class="sig-name">DocTestFailure.test</code></dt>
+  <dt id="py:attribute:doctest.DocTestFailure.test" data-pagefind-title="doctest.DocTestFailure.test" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DocTestFailure.test</code></dt>
   <dd><p>The <a class="reference internal" href="doctest.html#py:class:doctest.DocTest"><code class="xref py class docutils literal">DocTest</code></a> object that was being run when the example failed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.DocTestFailure.example"><code class="sig-name">DocTestFailure.example</code></dt>
+  <dt id="py:attribute:doctest.DocTestFailure.example" data-pagefind-title="doctest.DocTestFailure.example" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DocTestFailure.example</code></dt>
   <dd><p>The <a class="reference internal" href="doctest.html#py:class:doctest.Example"><code class="xref py class docutils literal">Example</code></a> that failed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.DocTestFailure.got"><code class="sig-name">DocTestFailure.got</code></dt>
+  <dt id="py:attribute:doctest.DocTestFailure.got" data-pagefind-title="doctest.DocTestFailure.got" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DocTestFailure.got</code></dt>
   <dd><p>The example’s actual output.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:doctest.UnexpectedException"><em class="property">exception</em> <code class="sig-name">UnexpectedException(test, example, exc_info)</code></dt>
+  <dt id="py:exception:doctest.UnexpectedException" data-pagefind-title="doctest.UnexpectedException" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">UnexpectedException(test, example, exc_info)</code></dt>
   <dd><p>An exception raised by <a class="reference internal" href="doctest.html#py:class:doctest.DocTestRunner"><code class="xref py class docutils literal">DocTestRunner</code></a> to signal that a doctest
 example raised an unexpected exception.  The constructor arguments are used
 to initialize the attributes of the same names.</p>
@@ -2025,17 +2027,17 @@ to initialize the attributes of the same names.</p>
 </dl>
 <p><a class="reference internal" href="doctest.html#py:exception:doctest.UnexpectedException"><code class="xref py exception docutils literal">UnexpectedException</code></a> defines the following attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.UnexpectedException.test"><code class="sig-name">UnexpectedException.test</code></dt>
+  <dt id="py:attribute:doctest.UnexpectedException.test" data-pagefind-title="doctest.UnexpectedException.test" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">UnexpectedException.test</code></dt>
   <dd><p>The <a class="reference internal" href="doctest.html#py:class:doctest.DocTest"><code class="xref py class docutils literal">DocTest</code></a> object that was being run when the example failed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.UnexpectedException.example"><code class="sig-name">UnexpectedException.example</code></dt>
+  <dt id="py:attribute:doctest.UnexpectedException.example" data-pagefind-title="doctest.UnexpectedException.example" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">UnexpectedException.example</code></dt>
   <dd><p>The <a class="reference internal" href="doctest.html#py:class:doctest.Example"><code class="xref py class docutils literal">Example</code></a> that failed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:doctest.UnexpectedException.exc_info"><code class="sig-name">UnexpectedException.exc_info</code></dt>
+  <dt id="py:attribute:doctest.UnexpectedException.exc_info" data-pagefind-title="doctest.UnexpectedException.exc_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">UnexpectedException.exc_info</code></dt>
   <dd><p>A tuple containing information about the unexpected exception, as returned by
 <a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info()</code></a>.</p>
 </dd>

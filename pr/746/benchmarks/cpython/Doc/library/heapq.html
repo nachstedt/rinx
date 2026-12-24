@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>heapq — Heap queue algorithm — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -415,7 +417,7 @@
       
       <h1 id="heapq-heap-queue-algorithm"><code class="xref py module docutils literal">heapq</code> — Heap queue algorithm</h1>
 <dl class="py module">
-  <dt id="py:module:heapq"><code class="sig-name">heapq</code></dt>
+  <dt id="py:module:heapq" data-pagefind-title="heapq" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">heapq</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -471,31 +473,31 @@ into a min-heap or max-heap using the <a class="reference internal" href="heapq.
 functions, respectively.</p>
 <p>The following functions are provided for min-heaps:</p>
 <dl class="py function">
-  <dt id="py:function:heapq.heapify"><code class="sig-name">heapify(x)</code></dt>
+  <dt id="py:function:heapq.heapify" data-pagefind-title="heapq.heapify" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">heapify(x)</code></dt>
   <dd><p>Transform list <em>x</em> into a min-heap, in-place, in linear time.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:heapq.heappush"><code class="sig-name">heappush(heap, item)</code></dt>
+  <dt id="py:function:heapq.heappush" data-pagefind-title="heapq.heappush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">heappush(heap, item)</code></dt>
   <dd><p>Push the value <em>item</em> onto the <em>heap</em>, maintaining the min-heap invariant.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:heapq.heappop"><code class="sig-name">heappop(heap)</code></dt>
+  <dt id="py:function:heapq.heappop" data-pagefind-title="heapq.heappop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">heappop(heap)</code></dt>
   <dd><p>Pop and return the smallest item from the <em>heap</em>, maintaining the min-heap
 invariant.  If the heap is empty, <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> is raised.  To access the
 smallest item without popping it, use <code>heap[0]</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:heapq.heappushpop"><code class="sig-name">heappushpop(heap, item)</code></dt>
+  <dt id="py:function:heapq.heappushpop" data-pagefind-title="heapq.heappushpop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">heappushpop(heap, item)</code></dt>
   <dd><p>Push <em>item</em> on the heap, then pop and return the smallest item from the
 <em>heap</em>.  The combined action runs more efficiently than <a class="reference internal" href="heapq.html#py:function:heapq.heappush"><code class="xref py function docutils literal">heappush()</code></a>
 followed by a separate call to <a class="reference internal" href="heapq.html#py:function:heapq.heappop"><code class="xref py function docutils literal">heappop()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:heapq.heapreplace"><code class="sig-name">heapreplace(heap, item)</code></dt>
+  <dt id="py:function:heapq.heapreplace" data-pagefind-title="heapq.heapreplace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">heapreplace(heap, item)</code></dt>
   <dd><p>Pop and return the smallest item from the <em>heap</em>, and also push the new <em>item</em>.
 The heap size doesn’t change. If the heap is empty, <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> is raised.</p>
 <p>This one step operation is more efficient than a <a class="reference internal" href="heapq.html#py:function:heapq.heappop"><code class="xref py function docutils literal">heappop()</code></a> followed by
@@ -510,7 +512,7 @@ on the heap.</p>
 </dl>
 <p>For max-heaps, the following functions are provided:</p>
 <dl class="py function">
-  <dt id="py:function:heapq.heapify_max"><code class="sig-name">heapify_max(x)</code></dt>
+  <dt id="py:function:heapq.heapify_max" data-pagefind-title="heapq.heapify_max" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">heapify_max(x)</code></dt>
   <dd><p>Transform list <em>x</em> into a max-heap, in-place, in linear time.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -518,7 +520,7 @@ on the heap.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:heapq.heappush_max"><code class="sig-name">heappush_max(heap, item)</code></dt>
+  <dt id="py:function:heapq.heappush_max" data-pagefind-title="heapq.heappush_max" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">heappush_max(heap, item)</code></dt>
   <dd><p>Push the value <em>item</em> onto the max-heap <em>heap</em>, maintaining the max-heap
 invariant.</p>
 <div class="versionadded">
@@ -527,7 +529,7 @@ invariant.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:heapq.heappop_max"><code class="sig-name">heappop_max(heap)</code></dt>
+  <dt id="py:function:heapq.heappop_max" data-pagefind-title="heapq.heappop_max" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">heappop_max(heap)</code></dt>
   <dd><p>Pop and return the largest item from the max-heap <em>heap</em>, maintaining the
 max-heap invariant.  If the max-heap is empty, <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> is raised.
 To access the largest item without popping it, use <code>maxheap[0]</code>.</p>
@@ -537,7 +539,7 @@ To access the largest item without popping it, use <code>maxheap[0]</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:heapq.heappushpop_max"><code class="sig-name">heappushpop_max(heap, item)</code></dt>
+  <dt id="py:function:heapq.heappushpop_max" data-pagefind-title="heapq.heappushpop_max" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">heappushpop_max(heap, item)</code></dt>
   <dd><p>Push <em>item</em> on the max-heap <em>heap</em>, then pop and return the largest item
 from <em>heap</em>.
 The combined action runs more efficiently than <a class="reference internal" href="heapq.html#py:function:heapq.heappush_max"><code class="xref py function docutils literal">heappush_max()</code></a>
@@ -548,7 +550,7 @@ followed by a separate call to <a class="reference internal" href="heapq.html#py
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:heapq.heapreplace_max"><code class="sig-name">heapreplace_max(heap, item)</code></dt>
+  <dt id="py:function:heapq.heapreplace_max" data-pagefind-title="heapq.heapreplace_max" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">heapreplace_max(heap, item)</code></dt>
   <dd><p>Pop and return the largest item from the max-heap <em>heap</em> and also push the
 new <em>item</em>.
 The max-heap size doesn’t change. If the max-heap is empty,
@@ -562,7 +564,7 @@ analogous function <a class="reference internal" href="heapq.html#py:function:he
 </dl>
 <p>The module also offers three general purpose functions based on heaps.</p>
 <dl class="py function">
-  <dt id="py:function:heapq.merge"><code class="sig-name">merge(*iterables, key=None, reverse=False)</code></dt>
+  <dt id="py:function:heapq.merge" data-pagefind-title="heapq.merge" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">merge(*iterables, key=None, reverse=False)</code></dt>
   <dd><p>Merge multiple sorted inputs into a single sorted output (for example, merge
 timestamped entries from multiple log files).  Returns an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a>
 over the sorted values.</p>
@@ -584,7 +586,7 @@ be sorted from largest to smallest.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:heapq.nlargest"><code class="sig-name">nlargest(n, iterable, key=None)</code></dt>
+  <dt id="py:function:heapq.nlargest" data-pagefind-title="heapq.nlargest" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">nlargest(n, iterable, key=None)</code></dt>
   <dd><p>Return a list with the <em>n</em> largest elements from the dataset defined by
 <em>iterable</em>.  <em>key</em>, if provided, specifies a function of one argument that is
 used to extract a comparison key from each element in <em>iterable</em> (for example,
@@ -593,7 +595,7 @@ reverse=True)[:n]</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:heapq.nsmallest"><code class="sig-name">nsmallest(n, iterable, key=None)</code></dt>
+  <dt id="py:function:heapq.nsmallest" data-pagefind-title="heapq.nsmallest" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">nsmallest(n, iterable, key=None)</code></dt>
   <dd><p>Return a list with the <em>n</em> smallest elements from the dataset defined by
 <em>iterable</em>.  <em>key</em>, if provided, specifies a function of one argument that is
 used to extract a comparison key from each element in <em>iterable</em> (for example,

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Context Variables Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -338,90 +340,90 @@ of <a class="reference internal" href="contextvars.html#c:type:PyContext"><code 
 </div>
 <p>This section details the public C API for the <a class="reference internal" href="../library/contextvars.html#py:module:contextvars" title="contextvars: Context Variables"><code class="xref py module docutils literal">contextvars</code></a> module.</p>
 <dl class="c type">
-  <dt id="c:type:PyContext"><code class="sig-name">PyContext</code></dt>
+  <dt id="c:type:PyContext" data-pagefind-title="PyContext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyContext</code></dt>
   <dd><p>The C structure used to represent a <a class="reference internal" href="../library/contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">contextvars.Context</code></a>
 object.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyContextVar"><code class="sig-name">PyContextVar</code></dt>
+  <dt id="c:type:PyContextVar" data-pagefind-title="PyContextVar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyContextVar</code></dt>
   <dd><p>The C structure used to represent a <a class="reference internal" href="../library/contextvars.html#py:class:contextvars.ContextVar"><code class="xref py class docutils literal">contextvars.ContextVar</code></a>
 object.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyContextToken"><code class="sig-name">PyContextToken</code></dt>
+  <dt id="c:type:PyContextToken" data-pagefind-title="PyContextToken" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyContextToken</code></dt>
   <dd><p>The C structure used to represent a <a class="reference internal" href="../library/contextvars.html#py:class:contextvars.Token"><code class="xref py class docutils literal">contextvars.Token</code></a> object.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyContext_Type"><code class="sig-name">PyTypeObject PyContext_Type</code></dt>
+  <dt id="c:member:PyContext_Type" data-pagefind-title="PyContext_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyContext_Type</code></dt>
   <dd><p>The type object representing the <em>context</em> type.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyContextVar_Type"><code class="sig-name">PyTypeObject PyContextVar_Type</code></dt>
+  <dt id="c:member:PyContextVar_Type" data-pagefind-title="PyContextVar_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyContextVar_Type</code></dt>
   <dd><p>The type object representing the <em>context variable</em> type.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyContextToken_Type"><code class="sig-name">PyTypeObject PyContextToken_Type</code></dt>
+  <dt id="c:member:PyContextToken_Type" data-pagefind-title="PyContextToken_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyContextToken_Type</code></dt>
   <dd><p>The type object representing the <em>context variable token</em> type.</p>
 </dd>
 </dl>
 <p>Type-check macros:</p>
 <dl class="c function">
-  <dt id="c:function:PyContext_CheckExact"><code class="sig-name">int PyContext_CheckExact(PyObject *o)</code></dt>
+  <dt id="c:function:PyContext_CheckExact" data-pagefind-title="PyContext_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyContext_CheckExact(PyObject *o)</code></dt>
   <dd><p>Return true if <em>o</em> is of type <a class="reference internal" href="contextvars.html#c:member:PyContext_Type"><code class="xref c member docutils literal">PyContext_Type</code></a>. <em>o</em> must not be
 <code>NULL</code>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyContextVar_CheckExact"><code class="sig-name">int PyContextVar_CheckExact(PyObject *o)</code></dt>
+  <dt id="c:function:PyContextVar_CheckExact" data-pagefind-title="PyContextVar_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyContextVar_CheckExact(PyObject *o)</code></dt>
   <dd><p>Return true if <em>o</em> is of type <a class="reference internal" href="contextvars.html#c:member:PyContextVar_Type"><code class="xref c member docutils literal">PyContextVar_Type</code></a>. <em>o</em> must not be
 <code>NULL</code>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyContextToken_CheckExact"><code class="sig-name">int PyContextToken_CheckExact(PyObject *o)</code></dt>
+  <dt id="c:function:PyContextToken_CheckExact" data-pagefind-title="PyContextToken_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyContextToken_CheckExact(PyObject *o)</code></dt>
   <dd><p>Return true if <em>o</em> is of type <a class="reference internal" href="contextvars.html#c:member:PyContextToken_Type"><code class="xref c member docutils literal">PyContextToken_Type</code></a>.
 <em>o</em> must not be <code>NULL</code>.  This function always succeeds.</p>
 </dd>
 </dl>
 <p>Context object management functions:</p>
 <dl class="c function">
-  <dt id="c:function:PyContext_New"><code class="sig-name">PyObject *PyContext_New(void)</code></dt>
+  <dt id="c:function:PyContext_New" data-pagefind-title="PyContext_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *PyContext_New(void)</code></dt>
   <dd><p>Create a new empty context object.  Returns <code>NULL</code> if an error
 has occurred.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyContext_Copy"><code class="sig-name">PyObject *PyContext_Copy(PyObject *ctx)</code></dt>
+  <dt id="c:function:PyContext_Copy" data-pagefind-title="PyContext_Copy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *PyContext_Copy(PyObject *ctx)</code></dt>
   <dd><p>Create a shallow copy of the passed <em>ctx</em> context object.
 Returns <code>NULL</code> if an error has occurred.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyContext_CopyCurrent"><code class="sig-name">PyObject *PyContext_CopyCurrent(void)</code></dt>
+  <dt id="c:function:PyContext_CopyCurrent" data-pagefind-title="PyContext_CopyCurrent" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *PyContext_CopyCurrent(void)</code></dt>
   <dd><p>Create a shallow copy of the current thread context.
 Returns <code>NULL</code> if an error has occurred.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyContext_Enter"><code class="sig-name">int PyContext_Enter(PyObject *ctx)</code></dt>
+  <dt id="c:function:PyContext_Enter" data-pagefind-title="PyContext_Enter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyContext_Enter(PyObject *ctx)</code></dt>
   <dd><p>Set <em>ctx</em> as the current context for the current thread.
 Returns <code>0</code> on success, and <code>-1</code> on error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyContext_Exit"><code class="sig-name">int PyContext_Exit(PyObject *ctx)</code></dt>
+  <dt id="c:function:PyContext_Exit" data-pagefind-title="PyContext_Exit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyContext_Exit(PyObject *ctx)</code></dt>
   <dd><p>Deactivate the <em>ctx</em> context and restore the previous context as the
 current context for the current thread.  Returns <code>0</code> on success,
 and <code>-1</code> on error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyContext_AddWatcher"><code class="sig-name">int PyContext_AddWatcher(PyContext_WatchCallback callback)</code></dt>
+  <dt id="c:function:PyContext_AddWatcher" data-pagefind-title="PyContext_AddWatcher" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyContext_AddWatcher(PyContext_WatchCallback callback)</code></dt>
   <dd><p>Register <em>callback</em> as a context object watcher for the current interpreter.
 Return an ID which may be passed to <a class="reference internal" href="contextvars.html#c:function:PyContext_ClearWatcher"><code class="xref c function docutils literal">PyContext_ClearWatcher()</code></a>.
 In case of error (e.g. no more watcher IDs available),
@@ -432,7 +434,7 @@ return <code>-1</code> and set an exception.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyContext_ClearWatcher"><code class="sig-name">int PyContext_ClearWatcher(int watcher_id)</code></dt>
+  <dt id="c:function:PyContext_ClearWatcher" data-pagefind-title="PyContext_ClearWatcher" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyContext_ClearWatcher(int watcher_id)</code></dt>
   <dd><p>Clear watcher identified by <em>watcher_id</em> previously returned from
 <a class="reference internal" href="contextvars.html#c:function:PyContext_AddWatcher"><code class="xref c function docutils literal">PyContext_AddWatcher()</code></a> for the current interpreter.
 Return <code>0</code> on success, or <code>-1</code> and set an exception on error
@@ -443,7 +445,7 @@ Return <code>0</code> on success, or <code>-1</code> and set an exception on err
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyContextEvent"><code class="sig-name">PyContextEvent</code></dt>
+  <dt id="c:type:PyContextEvent" data-pagefind-title="PyContextEvent" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyContextEvent</code></dt>
   <dd><p>Enumeration of possible context object watcher events:</p>
 <ul>
 <li><p><code>Py_CONTEXT_SWITCHED</code>: The <a class="reference internal" href="../glossary.html#term-current-context"><span class="xref std std-term">current context</span></a> has switched to a
@@ -458,7 +460,7 @@ current.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyContext_WatchCallback"><code class="sig-name">int (*PyContext_WatchCallback)(PyContextEvent event, PyObject *obj)</code></dt>
+  <dt id="c:type:PyContext_WatchCallback" data-pagefind-title="PyContext_WatchCallback" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*PyContext_WatchCallback)(PyContextEvent event, PyObject *obj)</code></dt>
   <dd><p>Context object watcher callback function.  The object passed to the callback
 is event-specific; see <a class="reference internal" href="contextvars.html#c:type:PyContextEvent"><code class="xref c type docutils literal">PyContextEvent</code></a> for details.</p>
 <p>If the callback returns with an exception set, it must return <code>-1</code>; this
@@ -476,7 +478,7 @@ it before returning.</p>
 </dl>
 <p>Context variable functions:</p>
 <dl class="c function">
-  <dt id="c:function:PyContextVar_New"><code class="sig-name">PyObject *PyContextVar_New(const char *name, PyObject *def)</code></dt>
+  <dt id="c:function:PyContextVar_New" data-pagefind-title="PyContextVar_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *PyContextVar_New(const char *name, PyObject *def)</code></dt>
   <dd><p>Create a new <code>ContextVar</code> object.  The <em>name</em> parameter is used
 for introspection and debug purposes.  The <em>def</em> parameter specifies
 a default value for the context variable, or <code>NULL</code> for no default.
@@ -484,7 +486,7 @@ If an error has occurred, this function returns <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyContextVar_Get"><code class="sig-name">int PyContextVar_Get(PyObject *var, PyObject *default_value, PyObject **value)</code></dt>
+  <dt id="c:function:PyContextVar_Get" data-pagefind-title="PyContextVar_Get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyContextVar_Get(PyObject *var, PyObject *default_value, PyObject **value)</code></dt>
   <dd><p>Get the value of a context variable.  Returns <code>-1</code> if an error has
 occurred during lookup, and <code>0</code> if no error occurred, whether or not
 a value was found.</p>
@@ -502,13 +504,13 @@ If the context variable was <em>not</em> found, <em>value</em> will point to:</p
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyContextVar_Set"><code class="sig-name">PyObject *PyContextVar_Set(PyObject *var, PyObject *value)</code></dt>
+  <dt id="c:function:PyContextVar_Set" data-pagefind-title="PyContextVar_Set" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *PyContextVar_Set(PyObject *var, PyObject *value)</code></dt>
   <dd><p>Set the value of <em>var</em> to <em>value</em> in the current context.  Returns
 a new token object for this change, or <code>NULL</code> if an error has occurred.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyContextVar_Reset"><code class="sig-name">int PyContextVar_Reset(PyObject *var, PyObject *token)</code></dt>
+  <dt id="c:function:PyContextVar_Reset" data-pagefind-title="PyContextVar_Reset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyContextVar_Reset(PyObject *var, PyObject *token)</code></dt>
   <dd><p>Reset the state of the <em>var</em> context variable to that it was in before
 <a class="reference internal" href="contextvars.html#c:function:PyContextVar_Set"><code class="xref c function docutils literal">PyContextVar_Set()</code></a> that returned the <em>token</em> was called.
 This function returns <code>0</code> on success and <code>-1</code> on error.</p>

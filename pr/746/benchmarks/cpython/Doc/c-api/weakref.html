@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Weak Reference Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -320,30 +322,30 @@ specific object types which directly implement weak references.  The first is a
 simple reference object, and the second acts as a proxy for the original object
 as much as it can.</p>
 <dl class="c function">
-  <dt id="c:function:PyWeakref_Check"><code class="sig-name">int PyWeakref_Check(PyObject *ob)</code></dt>
+  <dt id="c:function:PyWeakref_Check" data-pagefind-title="PyWeakref_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyWeakref_Check(PyObject *ob)</code></dt>
   <dd><p>Return non-zero if <em>ob</em> is either a reference or proxy object.  This function
 always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyWeakref_CheckRef"><code class="sig-name">int PyWeakref_CheckRef(PyObject *ob)</code></dt>
+  <dt id="c:function:PyWeakref_CheckRef" data-pagefind-title="PyWeakref_CheckRef" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyWeakref_CheckRef(PyObject *ob)</code></dt>
   <dd><p>Return non-zero if <em>ob</em> is a reference object or a subclass of the reference
 type.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyWeakref_CheckRefExact"><code class="sig-name">int PyWeakref_CheckRefExact(PyObject *ob)</code></dt>
+  <dt id="c:function:PyWeakref_CheckRefExact" data-pagefind-title="PyWeakref_CheckRefExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyWeakref_CheckRefExact(PyObject *ob)</code></dt>
   <dd><p>Return non-zero if <em>ob</em> is a reference object, but not a subclass of the
 reference type.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyWeakref_CheckProxy"><code class="sig-name">int PyWeakref_CheckProxy(PyObject *ob)</code></dt>
+  <dt id="c:function:PyWeakref_CheckProxy" data-pagefind-title="PyWeakref_CheckProxy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyWeakref_CheckProxy(PyObject *ob)</code></dt>
   <dd><p>Return non-zero if <em>ob</em> is a proxy object.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyWeakref_NewRef"><code class="sig-name">PyObject* PyWeakref_NewRef(PyObject *ob, PyObject *callback)</code></dt>
+  <dt id="c:function:PyWeakref_NewRef" data-pagefind-title="PyWeakref_NewRef" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyWeakref_NewRef(PyObject *ob, PyObject *callback)</code></dt>
   <dd><p>Return a weak reference object for the object <em>ob</em>.  This will always return
 a new reference, but is not guaranteed to create a new object; an existing
 reference object may be returned.  The second parameter, <em>callback</em>, can be a
@@ -360,7 +362,7 @@ referenceable.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyWeakref_NewProxy"><code class="sig-name">PyObject* PyWeakref_NewProxy(PyObject *ob, PyObject *callback)</code></dt>
+  <dt id="c:function:PyWeakref_NewProxy" data-pagefind-title="PyWeakref_NewProxy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyWeakref_NewProxy(PyObject *ob, PyObject *callback)</code></dt>
   <dd><p>Return a weak reference proxy object for the object <em>ob</em>.  This will always
 return a new reference, but is not guaranteed to create a new object; an
 existing proxy object may be returned.  The second parameter, <em>callback</em>, can
@@ -377,7 +379,7 @@ referenceable.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyWeakref_GetRef"><code class="sig-name">int PyWeakref_GetRef(PyObject *ref, PyObject **pobj)</code></dt>
+  <dt id="c:function:PyWeakref_GetRef" data-pagefind-title="PyWeakref_GetRef" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyWeakref_GetRef(PyObject *ref, PyObject **pobj)</code></dt>
   <dd><p>Get a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to the referenced object from a weak
 reference, <em>ref</em>, into <em>*pobj</em>.</p>
 <ul>
@@ -395,7 +397,7 @@ referenced object and return 1.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyWeakref_GetObject"><code class="sig-name">PyObject* PyWeakref_GetObject(PyObject *ref)</code></dt>
+  <dt id="c:function:PyWeakref_GetObject" data-pagefind-title="PyWeakref_GetObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyWeakref_GetObject(PyObject *ref)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed reference</span></a> to the referenced object from a weak
 reference, <em>ref</em>.  If the referent is no longer live, returns <code>Py_None</code>.</p>
 <div class="admonition note">
@@ -413,7 +415,7 @@ reference.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyWeakref_GET_OBJECT"><code class="sig-name">PyObject* PyWeakref_GET_OBJECT(PyObject *ref)</code></dt>
+  <dt id="c:function:PyWeakref_GET_OBJECT" data-pagefind-title="PyWeakref_GET_OBJECT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyWeakref_GET_OBJECT(PyObject *ref)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="weakref.html#c:function:PyWeakref_GetObject"><code class="xref c function docutils literal">PyWeakref_GetObject()</code></a>, but does no error checking.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
@@ -423,7 +425,7 @@ reference.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyWeakref_IsDead"><code class="sig-name">int PyWeakref_IsDead(PyObject *ref)</code></dt>
+  <dt id="c:function:PyWeakref_IsDead" data-pagefind-title="PyWeakref_IsDead" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyWeakref_IsDead(PyObject *ref)</code></dt>
   <dd><p>Test if the weak reference <em>ref</em> is dead. Returns 1 if the reference is
 dead, 0 if it is alive, and -1 with an error set if <em>ref</em> is not a weak
 reference object.</p>
@@ -433,7 +435,7 @@ reference object.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_ClearWeakRefs"><code class="sig-name">void PyObject_ClearWeakRefs(PyObject *object)</code></dt>
+  <dt id="c:function:PyObject_ClearWeakRefs" data-pagefind-title="PyObject_ClearWeakRefs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyObject_ClearWeakRefs(PyObject *object)</code></dt>
   <dd><p>This function is called by the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a> handler
 to clear weak references.</p>
 <p>This iterates through the weak references for <em>object</em> and calls callbacks
@@ -442,7 +444,7 @@ been attempted.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_Object_ClearWeakRefsNoCallbacks"><code class="sig-name">void PyUnstable_Object_ClearWeakRefsNoCallbacks(PyObject *object)</code></dt>
+  <dt id="c:function:PyUnstable_Object_ClearWeakRefsNoCallbacks" data-pagefind-title="PyUnstable_Object_ClearWeakRefsNoCallbacks" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyUnstable_Object_ClearWeakRefsNoCallbacks(PyObject *object)</code></dt>
   <dd><p>Clears the weakrefs for <em>object</em> without calling the callbacks.</p>
 <p>This function is called by the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a> handler
 for types with finalizers (i.e., <a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__()</code></a>).  The handler for
