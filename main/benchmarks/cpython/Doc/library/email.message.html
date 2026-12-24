@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>email.message: Representing an email message — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -435,7 +437,7 @@
       
       <h1 id="email-message-representing-an-email-message"><code class="xref py module docutils literal">email.message</code>: Representing an email message</h1>
 <dl class="py module">
-  <dt id="py:module:email.message"><code class="sig-name">email.message</code></dt>
+  <dt id="py:module:email.message" data-pagefind-title="email.message" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.message</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -485,7 +487,7 @@ objects, or a list of <a class="reference internal" href="email.message.html#py:
 documents such as :mimetype:`multipart/\*` and :mimetype:`message/rfc822`
 message objects.</p>
 <dl class="py class">
-  <dt id="py:class:email.message.EmailMessage"><em class="property">class</em> <code class="sig-name">EmailMessage(policy=default)</code></dt>
+  <dt id="py:class:email.message.EmailMessage" data-pagefind-title="email.message.EmailMessage" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">EmailMessage(policy=default)</code></dt>
   <dd><p>If <em>policy</em> is specified use the rules it specifies to update and serialize
 the representation of the message.  If <em>policy</em> is not set, use the
 <a href="#" class="broken-link"><code class="xref py class docutils literal">default</code></a> policy, which follows the rules of the email
@@ -493,7 +495,7 @@ RFCs except for line endings (instead of the RFC mandated <code>\r\n</code>, it 
 the Python standard <code>\n</code> line endings).  For more information see the
 <a class="reference internal" href="email.policy.html#py:module:email.policy" title="email.policy: Controlling the parsing and generating of messages"><code class="xref py module docutils literal">policy</code></a> documentation.</p>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.as_string"><code class="sig-name">as_string(unixfrom=False, maxheaderlen=None, policy=None)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.as_string" data-pagefind-title="email.message.EmailMessage.as_string" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">as_string(unixfrom=False, maxheaderlen=None, policy=None)</code></dt>
   <dd><p>Return the entire message flattened as a string.  When optional
 <em>unixfrom</em> is true, the envelope header is included in the returned
 string.  <em>unixfrom</em> defaults to <code>False</code>.  For backward compatibility
@@ -524,7 +526,7 @@ to the value of <em>max_line_length</em> from the policy.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.__str__"><code class="sig-name">__str__()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.__str__" data-pagefind-title="email.message.EmailMessage.__str__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__str__()</code></dt>
   <dd><p>Equivalent to <code>as_string(policy=self.policy.clone(utf8=True))</code>.  Allows
 <code>str(msg)</code> to produce a string containing the serialized message in a
 readable format.</p>
@@ -537,7 +539,7 @@ being a direct alias for <a class="reference internal" href="email.message.html#
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.as_bytes"><code class="sig-name">as_bytes(unixfrom=False, policy=None)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.as_bytes" data-pagefind-title="email.message.EmailMessage.as_bytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">as_bytes(unixfrom=False, policy=None)</code></dt>
   <dd><p>Return the entire message flattened as a bytes object.  When optional
 <em>unixfrom</em> is true, the envelope header is included in the returned
 string.  <em>unixfrom</em> defaults to <code>False</code>.  The <em>policy</em> argument may be
@@ -556,13 +558,13 @@ serializing messages.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.__bytes__"><code class="sig-name">__bytes__()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.__bytes__" data-pagefind-title="email.message.EmailMessage.__bytes__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__bytes__()</code></dt>
   <dd><p>Equivalent to <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.as_bytes"><code class="xref py method docutils literal">as_bytes()</code></a>.  Allows <code>bytes(msg)</code> to produce a
 bytes object containing the serialized message.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.is_multipart"><code class="sig-name">is_multipart()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.is_multipart" data-pagefind-title="email.message.EmailMessage.is_multipart" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_multipart()</code></dt>
   <dd><p>Return <code>True</code> if the message’s payload is a list of
 sub-<a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a> objects, otherwise return <code>False</code>.  When
 <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.is_multipart"><code class="xref py method docutils literal">is_multipart()</code></a> returns <code>False</code>, the payload should be a string
@@ -574,14 +576,14 @@ For example, <code>is_multipart</code> will return <code>True</code> when the
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.set_unixfrom"><code class="sig-name">set_unixfrom(unixfrom)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.set_unixfrom" data-pagefind-title="email.message.EmailMessage.set_unixfrom" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_unixfrom(unixfrom)</code></dt>
   <dd><p>Set the message’s envelope header to <em>unixfrom</em>, which should be a
 string.  (See <a class="reference internal" href="mailbox.html#py:class:mailbox.mboxMessage"><code class="xref py class docutils literal">mboxMessage</code></a> for a brief description of
 this header.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.get_unixfrom"><code class="sig-name">get_unixfrom()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.get_unixfrom" data-pagefind-title="email.message.EmailMessage.get_unixfrom" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_unixfrom()</code></dt>
   <dd><p>Return the message’s envelope header.  Defaults to <code>None</code> if the
 envelope header was never set.</p>
 </dd>
@@ -601,12 +603,12 @@ convenience in the most common use cases.</p>
 <p>Note that in all cases, any envelope header present in the message is not
 included in the mapping interface.</p>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.__len__"><code class="sig-name">__len__()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.__len__" data-pagefind-title="email.message.EmailMessage.__len__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__len__()</code></dt>
   <dd><p>Return the total number of headers, including duplicates.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.__contains__"><code class="sig-name">__contains__(name)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.__contains__" data-pagefind-title="email.message.EmailMessage.__contains__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__contains__(name)</code></dt>
   <dd><p>Return <code>True</code> if the message object has a field named <em>name</em>. Matching is
 done without regard to case and <em>name</em> does not include the trailing
 colon.  Used for the <code>in</code> operator.  For example:</p>
@@ -616,7 +618,7 @@ colon.  Used for the <code>in</code> operator.  For example:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.__getitem__"><code class="sig-name">__getitem__(name)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.__getitem__" data-pagefind-title="email.message.EmailMessage.__getitem__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__getitem__(name)</code></dt>
   <dd><p>Return the value of the named header field.  <em>name</em> does not include the
 colon field separator.  If the header is missing, <code>None</code> is returned; a
 <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> is never raised.</p>
@@ -629,7 +631,7 @@ instance of a subclass of <a class="reference internal" href="email.headerregist
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.__setitem__"><code class="sig-name">__setitem__(name, val)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.__setitem__" data-pagefind-title="email.message.EmailMessage.__setitem__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__setitem__(name, val)</code></dt>
   <dd><p>Add a header to the message with field name <em>name</em> and value <em>val</em>.  The
 field is appended to the end of the message’s existing headers.</p>
 <p>Note that this does <em>not</em> overwrite or delete any existing header with the same
@@ -647,30 +649,30 @@ existing header in the future.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.__delitem__"><code class="sig-name">__delitem__(name)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.__delitem__" data-pagefind-title="email.message.EmailMessage.__delitem__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__delitem__(name)</code></dt>
   <dd><p>Delete all occurrences of the field with name <em>name</em> from the message’s
 headers.  No exception is raised if the named field isn’t present in the
 headers.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.keys"><code class="sig-name">keys()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.keys" data-pagefind-title="email.message.EmailMessage.keys" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">keys()</code></dt>
   <dd><p>Return a list of all the message’s header field names.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.values"><code class="sig-name">values()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.values" data-pagefind-title="email.message.EmailMessage.values" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">values()</code></dt>
   <dd><p>Return a list of all the message’s field values.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.items"><code class="sig-name">items()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.items" data-pagefind-title="email.message.EmailMessage.items" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">items()</code></dt>
   <dd><p>Return a list of 2-tuples containing all the message’s field headers and
 values.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.get"><code class="sig-name">get(name, failobj=None)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.get" data-pagefind-title="email.message.EmailMessage.get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get(name, failobj=None)</code></dt>
   <dd><p>Return the value of the named header field.  This is identical to
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__()</code></a> except that optional <em>failobj</em> is returned if the
 named header is missing (<em>failobj</em> defaults to <code>None</code>).</p>
@@ -678,14 +680,14 @@ named header is missing (<em>failobj</em> defaults to <code>None</code>).</p>
 </dl>
 <p>Here are some additional useful header related methods:</p>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.get_all"><code class="sig-name">get_all(name, failobj=None)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.get_all" data-pagefind-title="email.message.EmailMessage.get_all" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_all(name, failobj=None)</code></dt>
   <dd><p>Return a list of all the values for the field named <em>name</em>. If there are
 no such named headers in the message, <em>failobj</em> is returned (defaults to
 <code>None</code>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.add_header"><code class="sig-name">add_header(_name, _value, **_params)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.add_header" data-pagefind-title="email.message.EmailMessage.add_header" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_header(_name, _value, **_params)</code></dt>
   <dd><p>Extended header setting.  This method is similar to <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.__setitem__"><code class="xref py method docutils literal">__setitem__()</code></a>
 except that additional header parameters can be provided as keyword
 arguments.  <em>_name</em> is the header field to add and <em>_value</em> is the
@@ -717,7 +719,7 @@ using a <code>CHARSET</code> of <code>utf-8</code> and a <code>LANGUAGE</code> o
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.replace_header"><code class="sig-name">replace_header(_name, _value)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.replace_header" data-pagefind-title="email.message.EmailMessage.replace_header" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">replace_header(_name, _value)</code></dt>
   <dd><p>Replace a header.  Replace the first header found in the message that
 matches <em>_name</em>, retaining header order and field name case of the
 original header.  If no matching header is found, raise a
@@ -725,7 +727,7 @@ original header.  If no matching header is found, raise a
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.get_content_type"><code class="sig-name">get_content_type()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.get_content_type" data-pagefind-title="email.message.EmailMessage.get_content_type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_content_type()</code></dt>
   <dd><p>Return the message’s content type, coerced to lower case of the form
 :mimetype:`maintype/subtype`.  If there is no :mailheader:`Content-Type`
 header in the message return the value returned by
@@ -741,19 +743,19 @@ type be :mimetype:`text/plain`.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.get_content_maintype"><code class="sig-name">get_content_maintype()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.get_content_maintype" data-pagefind-title="email.message.EmailMessage.get_content_maintype" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_content_maintype()</code></dt>
   <dd><p>Return the message’s main content type.  This is the :mimetype:`maintype`
 part of the string returned by <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.get_content_type"><code class="xref py method docutils literal">get_content_type()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.get_content_subtype"><code class="sig-name">get_content_subtype()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.get_content_subtype" data-pagefind-title="email.message.EmailMessage.get_content_subtype" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_content_subtype()</code></dt>
   <dd><p>Return the message’s sub-content type.  This is the :mimetype:`subtype`
 part of the string returned by <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.get_content_type"><code class="xref py method docutils literal">get_content_type()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.get_default_type"><code class="sig-name">get_default_type()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.get_default_type" data-pagefind-title="email.message.EmailMessage.get_default_type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_default_type()</code></dt>
   <dd><p>Return the default content type.  Most messages have a default content
 type of :mimetype:`text/plain`, except for messages that are subparts of
 :mimetype:`multipart/digest` containers.  Such subparts have a default
@@ -761,7 +763,7 @@ content type of :mimetype:`message/rfc822`.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.set_default_type"><code class="sig-name">set_default_type(ctype)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.set_default_type" data-pagefind-title="email.message.EmailMessage.set_default_type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_default_type(ctype)</code></dt>
   <dd><p>Set the default content type.  <em>ctype</em> should either be
 :mimetype:`text/plain` or :mimetype:`message/rfc822`, although this is
 not enforced.  The default content type is not stored in the
@@ -771,7 +773,7 @@ header is present in the message.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.set_param"><code class="sig-name">set_param(param, value, header='Content-Type', requote=True, charset=None, language='', replace=False)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.set_param" data-pagefind-title="email.message.EmailMessage.set_param" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_param(param, value, header='Content-Type', requote=True, charset=None, language='', replace=False)</code></dt>
   <dd><p>Set a parameter in the :mailheader:`Content-Type` header.  If the
 parameter already exists in the header, replace its value with <em>value</em>.
 When <em>header</em> is <code>Content-Type</code> (the default) and the header does not
@@ -799,7 +801,7 @@ header value (for example, <code>msg['Content-Type'].params['charset']</code>).<
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.del_param"><code class="sig-name">del_param(param, header='content-type', requote=True)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.del_param" data-pagefind-title="email.message.EmailMessage.del_param" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">del_param(param, header='content-type', requote=True)</code></dt>
   <dd><p>Remove the given parameter completely from the :mailheader:`Content-Type`
 header.  The header will be re-written in place without the parameter or
 its value.  Optional <em>header</em> specifies an alternative to
@@ -809,7 +811,7 @@ deprecated.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.get_filename"><code class="sig-name">get_filename(failobj=None)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.get_filename" data-pagefind-title="email.message.EmailMessage.get_filename" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_filename(failobj=None)</code></dt>
   <dd><p>Return the value of the <code>filename</code> parameter of the
 :mailheader:`Content-Disposition` header of the message.  If the header
 does not have a <code>filename</code> parameter, this method falls back to looking
@@ -820,7 +822,7 @@ The returned string will always be unquoted as per
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.get_boundary"><code class="sig-name">get_boundary(failobj=None)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.get_boundary" data-pagefind-title="email.message.EmailMessage.get_boundary" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_boundary(failobj=None)</code></dt>
   <dd><p>Return the value of the <code>boundary</code> parameter of the
 :mailheader:`Content-Type` header of the message, or <em>failobj</em> if either
 the header is missing, or has no <code>boundary</code> parameter.  The returned
@@ -828,7 +830,7 @@ string will always be unquoted as per <a class="reference internal" href="email.
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.set_boundary"><code class="sig-name">set_boundary(boundary)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.set_boundary" data-pagefind-title="email.message.EmailMessage.set_boundary" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_boundary(boundary)</code></dt>
   <dd><p>Set the <code>boundary</code> parameter of the :mailheader:`Content-Type` header to
 <em>boundary</em>.  <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.set_boundary"><code class="xref py method docutils literal">set_boundary()</code></a> will always quote <em>boundary</em> if
 necessary.  A <a class="reference internal" href="email.errors.html#py:exception:email.errors.HeaderParseError"><code class="xref py exception docutils literal">HeaderParseError</code></a> is raised if the
@@ -841,14 +843,14 @@ headers.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.get_content_charset"><code class="sig-name">get_content_charset(failobj=None)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.get_content_charset" data-pagefind-title="email.message.EmailMessage.get_content_charset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_content_charset(failobj=None)</code></dt>
   <dd><p>Return the <code>charset</code> parameter of the :mailheader:`Content-Type` header,
 coerced to lower case.  If there is no :mailheader:`Content-Type` header, or if
 that header has no <code>charset</code> parameter, <em>failobj</em> is returned.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.get_charsets"><code class="sig-name">get_charsets(failobj=None)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.get_charsets" data-pagefind-title="email.message.EmailMessage.get_charsets" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_charsets(failobj=None)</code></dt>
   <dd><p>Return a list containing the character set names in the message.  If the
 message is a :mimetype:`multipart`, then the list will contain one element
 for each subpart in the payload, otherwise, it will be a list of length 1.</p>
@@ -860,7 +862,7 @@ MIME type, then that item in the returned list will be <em>failobj</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.is_attachment"><code class="sig-name">is_attachment</code></dt>
+  <dt id="py:method:email.message.EmailMessage.is_attachment" data-pagefind-title="email.message.EmailMessage.is_attachment" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_attachment</code></dt>
   <dd><p>Return <code>True</code> if there is a :mailheader:`Content-Disposition` header
 and its (case insensitive) value is <code>attachment</code>, <code>False</code> otherwise.</p>
 <div class="versionchanged">
@@ -871,7 +873,7 @@ with <a class="reference internal" href="email.compat32-message.html#py:method:e
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.get_content_disposition"><code class="sig-name">get_content_disposition()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.get_content_disposition" data-pagefind-title="email.message.EmailMessage.get_content_disposition" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_content_disposition()</code></dt>
   <dd><p>Return the lowercased value (without parameters) of the message’s
 :mailheader:`Content-Disposition` header if it has one, or <code>None</code>.  The
 possible values for this method are <em>inline</em>, <em>attachment</em> or <code>None</code>
@@ -884,7 +886,7 @@ if the message follows <span class="target" id="index-10"></span><a class="rfc r
 <p>The following methods relate to interrogating and manipulating the content
 (payload) of the message.</p>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.walk"><code class="sig-name">walk()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.walk" data-pagefind-title="email.message.EmailMessage.walk" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">walk()</code></dt>
   <dd><p>The <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.walk"><code class="xref py method docutils literal">walk()</code></a> method is an all-purpose generator which can be used to
 iterate over all the parts and subparts of a message object tree, in
 depth-first traversal order.  You will typically use <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.walk"><code class="xref py method docutils literal">walk()</code></a> as the
@@ -932,7 +934,7 @@ into the subparts.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.get_body"><code class="sig-name">get_body(preferencelist=('related', 'html', 'plain'))</code></dt>
+  <dt id="py:method:email.message.EmailMessage.get_body" data-pagefind-title="email.message.EmailMessage.get_body" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_body(preferencelist=('related', 'html', 'plain'))</code></dt>
   <dd><p>Return the MIME part that is the best candidate to be the “body” of the
 message.</p>
 <p><em>preferencelist</em> must be a sequence of strings from the set <code>related</code>,
@@ -964,7 +966,7 @@ return unexpected results.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.iter_attachments"><code class="sig-name">iter_attachments()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.iter_attachments" data-pagefind-title="email.message.EmailMessage.iter_attachments" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iter_attachments()</code></dt>
   <dd><p>Return an iterator over all of the immediate sub-parts of the message
 that are not candidate “body” parts.  That is, skip the first occurrence
 of each of <code>text/plain</code>, <code>text/html</code>, <code>multipart/related</code>, or
@@ -980,14 +982,14 @@ non-<code>multipart</code>, return an empty iterator.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.iter_parts"><code class="sig-name">iter_parts()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.iter_parts" data-pagefind-title="email.message.EmailMessage.iter_parts" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iter_parts()</code></dt>
   <dd><p>Return an iterator over all of the immediate sub-parts of the message,
 which will be empty for a non-<code>multipart</code>.  (See also
 <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.walk"><code class="xref py method docutils literal">walk()</code></a>.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.get_content"><code class="sig-name">get_content(*args, content_manager=None, **kw)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.get_content" data-pagefind-title="email.message.EmailMessage.get_content" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_content(*args, content_manager=None, **kw)</code></dt>
   <dd><p>Call the <a class="reference internal" href="email.contentmanager.html#py:method:email.contentmanager.ContentManager.get_content"><code class="xref py method docutils literal">get_content()</code></a> method
 of the <em>content_manager</em>, passing self as the message object, and passing
 along any other arguments or keywords as additional arguments.  If
@@ -996,7 +998,7 @@ by the current <a class="reference internal" href="email.policy.html#py:module:e
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.set_content"><code class="sig-name">set_content(*args, content_manager=None, **kw)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.set_content" data-pagefind-title="email.message.EmailMessage.set_content" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_content(*args, content_manager=None, **kw)</code></dt>
   <dd><p>Call the <a class="reference internal" href="email.contentmanager.html#py:method:email.contentmanager.ContentManager.set_content"><code class="xref py method docutils literal">set_content()</code></a> method
 of the <em>content_manager</em>, passing self as the message object, and passing
 along any other arguments or keywords as additional arguments.  If
@@ -1005,7 +1007,7 @@ by the current <a class="reference internal" href="email.policy.html#py:module:e
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.make_related"><code class="sig-name">make_related(boundary=None)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.make_related" data-pagefind-title="email.message.EmailMessage.make_related" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">make_related(boundary=None)</code></dt>
   <dd><p>Convert a non-<code>multipart</code> message into a <code>multipart/related</code> message,
 moving any existing :mailheader:`Content-` headers and payload into a
 (new) first part of the <code>multipart</code>.  If <em>boundary</em> is specified, use
@@ -1015,7 +1017,7 @@ message is serialized).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.make_alternative"><code class="sig-name">make_alternative(boundary=None)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.make_alternative" data-pagefind-title="email.message.EmailMessage.make_alternative" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">make_alternative(boundary=None)</code></dt>
   <dd><p>Convert a non-<code>multipart</code> or a <code>multipart/related</code> into a
 <code>multipart/alternative</code>, moving any existing :mailheader:`Content-`
 headers and payload into a (new) first part of the <code>multipart</code>.  If
@@ -1025,7 +1027,7 @@ needed (for example, when the message is serialized).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.make_mixed"><code class="sig-name">make_mixed(boundary=None)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.make_mixed" data-pagefind-title="email.message.EmailMessage.make_mixed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">make_mixed(boundary=None)</code></dt>
   <dd><p>Convert a non-<code>multipart</code>, a <code>multipart/related</code>, or a
 <code>multipart-alternative</code> into a <code>multipart/mixed</code>, moving any existing
 :mailheader:`Content-` headers and payload into a (new) first part of the
@@ -1035,7 +1037,7 @@ created when it is needed (for example, when the message is serialized).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.add_related"><code class="sig-name">add_related(*args, content_manager=None, **kw)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.add_related" data-pagefind-title="email.message.EmailMessage.add_related" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_related(*args, content_manager=None, **kw)</code></dt>
   <dd><p>If the message is a <code>multipart/related</code>, create a new message
 object, pass all of the arguments to its <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.set_content"><code class="xref py method docutils literal">set_content()</code></a> method,
 and <a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.attach"><code class="xref py method docutils literal">attach()</code></a> it to the <code>multipart</code>.  If
@@ -1048,7 +1050,7 @@ add one with the value <code>inline</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.add_alternative"><code class="sig-name">add_alternative(*args, content_manager=None, **kw)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.add_alternative" data-pagefind-title="email.message.EmailMessage.add_alternative" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_alternative(*args, content_manager=None, **kw)</code></dt>
   <dd><p>If the message is a <code>multipart/alternative</code>, create a new message
 object, pass all of the arguments to its <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.set_content"><code class="xref py method docutils literal">set_content()</code></a> method, and
 <a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.attach"><code class="xref py method docutils literal">attach()</code></a> it to the <code>multipart</code>.  If the
@@ -1060,7 +1062,7 @@ by the current <a class="reference internal" href="email.policy.html#py:module:e
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.add_attachment"><code class="sig-name">add_attachment(*args, content_manager=None, **kw)</code></dt>
+  <dt id="py:method:email.message.EmailMessage.add_attachment" data-pagefind-title="email.message.EmailMessage.add_attachment" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_attachment(*args, content_manager=None, **kw)</code></dt>
   <dd><p>If the message is a <code>multipart/mixed</code>, create a new message object,
 pass all of the arguments to its <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.set_content"><code class="xref py method docutils literal">set_content()</code></a> method, and
 <a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.attach"><code class="xref py method docutils literal">attach()</code></a> it to the <code>multipart</code>.  If the
@@ -1076,19 +1078,19 @@ options to the <code>content_manager</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.clear"><code class="sig-name">clear()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.clear" data-pagefind-title="email.message.EmailMessage.clear" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clear()</code></dt>
   <dd><p>Remove the payload and all of the headers.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.message.EmailMessage.clear_content"><code class="sig-name">clear_content()</code></dt>
+  <dt id="py:method:email.message.EmailMessage.clear_content" data-pagefind-title="email.message.EmailMessage.clear_content" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clear_content()</code></dt>
   <dd><p>Remove the payload and all of the :mailheader:`!Content-` headers, leaving
 all other headers intact and in their original order.</p>
 </dd>
 </dl>
 <p><a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a> objects have the following instance attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:email.message.EmailMessage.preamble"><code class="sig-name">preamble</code></dt>
+  <dt id="py:attribute:email.message.EmailMessage.preamble" data-pagefind-title="email.message.EmailMessage.preamble" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">preamble</code></dt>
   <dd><p>The format of a MIME document allows for some text between the blank line
 following the headers, and the first multipart boundary string. Normally,
 this text is never visible in a MIME-aware mail reader because it falls
@@ -1109,7 +1111,7 @@ will be <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:email.message.EmailMessage.epilogue"><code class="sig-name">epilogue</code></dt>
+  <dt id="py:attribute:email.message.EmailMessage.epilogue" data-pagefind-title="email.message.EmailMessage.epilogue" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">epilogue</code></dt>
   <dd><p>The <em>epilogue</em> attribute acts the same way as the <em>preamble</em> attribute,
 except that it contains text that appears between the last boundary and
 the end of the message.  As with the <a class="reference internal" href="email.message.html#py:attribute:email.message.EmailMessage.preamble"><code class="xref py attribute docutils literal">preamble</code></a>,
@@ -1117,7 +1119,7 @@ if there is no epilog text this attribute will be <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:email.message.EmailMessage.defects"><code class="sig-name">defects</code></dt>
+  <dt id="py:attribute:email.message.EmailMessage.defects" data-pagefind-title="email.message.EmailMessage.defects" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">defects</code></dt>
   <dd><p>The <em>defects</em> attribute contains a list of all the problems found when
 parsing this message.  See <a class="reference internal" href="email.errors.html#py:module:email.errors" title="email.errors: The exception classes used by the email package."><code class="xref py module docutils literal">email.errors</code></a> for a detailed description
 of the possible parsing defects.</p>
@@ -1126,7 +1128,7 @@ of the possible parsing defects.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:email.message.MIMEPart"><em class="property">class</em> <code class="sig-name">MIMEPart(policy=default)</code></dt>
+  <dt id="py:class:email.message.MIMEPart" data-pagefind-title="email.message.MIMEPart" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MIMEPart(policy=default)</code></dt>
   <dd><p>This class represents a subpart of a MIME message.  It is identical to
 <a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a>, except that no :mailheader:`MIME-Version` headers are
 added when <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.set_content"><code class="xref py method docutils literal">set_content()</code></a> is called, since sub-parts do

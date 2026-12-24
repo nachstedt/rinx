@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>xml.sax — Support for SAX2 parsers — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -395,7 +397,7 @@
       
       <h1 id="xml-sax-support-for-sax2-parsers"><code class="xref py module docutils literal">xml.sax</code> — Support for SAX2 parsers</h1>
 <dl class="py module">
-  <dt id="py:module:xml.sax"><code class="sig-name">xml.sax</code></dt>
+  <dt id="py:module:xml.sax" data-pagefind-title="xml.sax" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">xml.sax</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -432,7 +434,7 @@ and argument <a class="reference internal" href="xml.sax.handler.html#py:data:xm
 </div>
 <p>The convenience functions are:</p>
 <dl class="py function">
-  <dt id="py:function:xml.sax.make_parser"><code class="sig-name">make_parser(parser_list=[])</code></dt>
+  <dt id="py:function:xml.sax.make_parser" data-pagefind-title="xml.sax.make_parser" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">make_parser(parser_list=[])</code></dt>
   <dd><p>Create and return a SAX <a class="reference internal" href="xml.sax.reader.html#py:class:xml.sax.xmlreader.XMLReader"><code class="xref py class docutils literal">XMLReader</code></a> object.  The
 first parser found will
 be used.  If <em>parser_list</em> is provided, it must be an iterable of strings which
@@ -445,7 +447,7 @@ in <em>parser_list</em> will be used before modules in the default list of parse
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.sax.parse"><code class="sig-name">parse(filename_or_stream, handler, error_handler=handler.ErrorHandler())</code></dt>
+  <dt id="py:function:xml.sax.parse" data-pagefind-title="xml.sax.parse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parse(filename_or_stream, handler, error_handler=handler.ErrorHandler())</code></dt>
   <dd><p>Create a SAX parser and use it to parse a document.  The document, passed in as
 <em>filename_or_stream</em>, can be a filename or a file object.  The <em>handler</em>
 parameter needs to be a SAX <a class="reference internal" href="xml.sax.handler.html#py:class:xml.sax.handler.ContentHandler"><code class="xref py class docutils literal">ContentHandler</code></a> instance.  If
@@ -456,7 +458,7 @@ return value; all work must be done by the <em>handler</em> passed in.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.sax.parseString"><code class="sig-name">parseString(string, handler, error_handler=handler.ErrorHandler())</code></dt>
+  <dt id="py:function:xml.sax.parseString" data-pagefind-title="xml.sax.parseString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parseString(string, handler, error_handler=handler.ErrorHandler())</code></dt>
   <dd><p>Similar to <a class="reference internal" href="xml.sax.html#py:function:xml.sax.parse"><code class="xref py function docutils literal">parse()</code></a>, but parses from a buffer <em>string</em> received as a
 parameter.  <em>string</em> must be a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> instance or a
 <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>.</p>
@@ -491,7 +493,7 @@ instantiated directly) and the handler classes are also available from
 <p>In addition to these classes, <a class="reference internal" href="xml.sax.html#py:module:xml.sax" title="xml.sax: Package containing SAX2 base classes and convenience functions."><code class="xref py module docutils literal">xml.sax</code></a> provides the following exception
 classes.</p>
 <dl class="py exception">
-  <dt id="py:exception:xml.sax.SAXException"><em class="property">exception</em> <code class="sig-name">SAXException(msg, exception=None)</code></dt>
+  <dt id="py:exception:xml.sax.SAXException" data-pagefind-title="xml.sax.SAXException" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SAXException(msg, exception=None)</code></dt>
   <dd><p>Encapsulate an XML error or warning.  This class can contain basic error or
 warning information from either the XML parser or the application: it can be
 subclassed to provide additional functionality or to add localization.  Note
@@ -506,7 +508,7 @@ that was caught by the parsing code and is being passed along as information.</p
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.sax.SAXParseException"><em class="property">exception</em> <code class="sig-name">SAXParseException(msg, exception, locator)</code></dt>
+  <dt id="py:exception:xml.sax.SAXParseException" data-pagefind-title="xml.sax.SAXParseException" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SAXParseException(msg, exception, locator)</code></dt>
   <dd><p>Subclass of <a class="reference internal" href="xml.sax.html#py:exception:xml.sax.SAXException"><code class="xref py exception docutils literal">SAXException</code></a> raised on parse errors. Instances of this
 class are passed to the methods of the SAX
 <a class="reference internal" href="xml.sax.handler.html#py:class:xml.sax.handler.ErrorHandler"><code class="xref py class docutils literal">ErrorHandler</code></a> interface to provide information
@@ -516,7 +518,7 @@ about the parse error.  This class supports the SAX
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.sax.SAXNotRecognizedException"><em class="property">exception</em> <code class="sig-name">SAXNotRecognizedException(msg, exception=None)</code></dt>
+  <dt id="py:exception:xml.sax.SAXNotRecognizedException" data-pagefind-title="xml.sax.SAXNotRecognizedException" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SAXNotRecognizedException(msg, exception=None)</code></dt>
   <dd><p>Subclass of <a class="reference internal" href="xml.sax.html#py:exception:xml.sax.SAXException"><code class="xref py exception docutils literal">SAXException</code></a> raised when a SAX
 <a class="reference internal" href="xml.sax.reader.html#py:class:xml.sax.xmlreader.XMLReader"><code class="xref py class docutils literal">XMLReader</code></a> is
 confronted with an unrecognized feature or property.  SAX applications and
@@ -524,7 +526,7 @@ extensions may use this class for similar purposes.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.sax.SAXNotSupportedException"><em class="property">exception</em> <code class="sig-name">SAXNotSupportedException(msg, exception=None)</code></dt>
+  <dt id="py:exception:xml.sax.SAXNotSupportedException" data-pagefind-title="xml.sax.SAXNotSupportedException" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SAXNotSupportedException(msg, exception=None)</code></dt>
   <dd><p>Subclass of <a class="reference internal" href="xml.sax.html#py:exception:xml.sax.SAXException"><code class="xref py exception docutils literal">SAXException</code></a> raised when a SAX
 <a class="reference internal" href="xml.sax.reader.html#py:class:xml.sax.xmlreader.XMLReader"><code class="xref py class docutils literal">XMLReader</code></a> is asked to
 enable a feature that is not supported, or to set a property to a value that the
@@ -555,12 +557,12 @@ historical information are also available.</p>
 <h2 id="saxexception-objects">SAXException Objects</h2>
 <p>The <a class="reference internal" href="xml.sax.html#py:exception:xml.sax.SAXException"><code class="xref py class docutils literal">SAXException</code></a> exception class supports the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:xml.sax.SAXException.getMessage"><code class="sig-name">SAXException.getMessage()</code></dt>
+  <dt id="py:method:xml.sax.SAXException.getMessage" data-pagefind-title="xml.sax.SAXException.getMessage" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SAXException.getMessage()</code></dt>
   <dd><p>Return a human-readable message describing the error condition.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.SAXException.getException"><code class="sig-name">SAXException.getException()</code></dt>
+  <dt id="py:method:xml.sax.SAXException.getException" data-pagefind-title="xml.sax.SAXException.getException" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SAXException.getException()</code></dt>
   <dd><p>Return an encapsulated exception object, or <code>None</code>.</p>
 </dd>
 </dl>

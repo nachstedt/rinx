@@ -105,7 +105,13 @@ async function navigate(url, fallback) {
   }
 }
 
-function renderMenu(container, versions, current, href) {
+// Opens in `target` the page being read, by the address it has now: a search
+// page changes its own after it is loaded.
+function openVersion(current, target) {
+  return navigate(targetUrl(current, target, window.location.href), target.url);
+}
+
+function renderMenu(container, versions, current) {
   const select = document.createElement("select");
   select.setAttribute("aria-label", "Documentation version");
   if (!current) {
@@ -117,8 +123,7 @@ function renderMenu(container, versions, current, href) {
     select.add(new Option(version.name, String(position), false, version === current));
   });
   select.addEventListener("change", () => {
-    const target = versions[Number(select.value)];
-    navigate(targetUrl(current, target, href), target.url);
+    openVersion(current, versions[Number(select.value)]);
   });
   container.append(select);
   container.hidden = false;
@@ -139,7 +144,7 @@ function renderBanner(versions, current, href) {
   link.textContent = `Go to the latest release, ${preferred.name}.`;
   link.addEventListener("click", (event) => {
     event.preventDefault();
-    navigate(link.href, preferred.url);
+    openVersion(current, preferred);
   });
   banner.append(bannerText(kind, current), " ", link);
   main.prepend(banner);
@@ -169,12 +174,20 @@ async function start() {
   }
   const href = window.location.href;
   const current = matchVersion(versions, href);
-  renderMenu(container, versions, current, href);
+  renderMenu(container, versions, current);
   renderBanner(versions, current, href);
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { readVersions, matchVersion, targetUrl, isRelease, bannerKind, bannerText };
+  module.exports = {
+    readVersions,
+    matchVersion,
+    targetUrl,
+    isRelease,
+    bannerKind,
+    bannerText,
+    openVersion,
+  };
 } else {
   start();
 }

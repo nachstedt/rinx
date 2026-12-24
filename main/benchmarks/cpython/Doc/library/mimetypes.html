@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>mimetypes — Map filenames to MIME types — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -375,7 +377,7 @@
       
       <h1 id="mimetypes-map-filenames-to-mime-types"><code class="xref py module docutils literal">mimetypes</code> — Map filenames to MIME types</h1>
 <dl class="py module">
-  <dt id="py:module:mimetypes"><code class="sig-name">mimetypes</code></dt>
+  <dt id="py:module:mimetypes" data-pagefind-title="mimetypes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mimetypes</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -396,7 +398,7 @@ interested in the class as well.</p>
 the module has not been initialized, they will call <a class="reference internal" href="mimetypes.html#py:function:mimetypes.init"><code class="xref py function docutils literal">init()</code></a> if they rely on
 the information <a class="reference internal" href="mimetypes.html#py:function:mimetypes.init"><code class="xref py function docutils literal">init()</code></a> sets up.</p>
 <dl class="py function">
-  <dt id="py:function:mimetypes.guess_type"><code class="sig-name">guess_type(url, strict=True)</code></dt>
+  <dt id="py:function:mimetypes.guess_type" data-pagefind-title="mimetypes.guess_type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">guess_type(url, strict=True)</code></dt>
   <dd><span id="index-1"></span>
 <p>Guess the type of a file based on its filename, path or URL, given by <em>url</em>.
 URL can be a string or a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
@@ -428,7 +430,7 @@ Use <a class="reference internal" href="mimetypes.html#py:function:mimetypes.gue
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:mimetypes.guess_file_type"><code class="sig-name">guess_file_type(path, *, strict=True)</code></dt>
+  <dt id="py:function:mimetypes.guess_file_type" data-pagefind-title="mimetypes.guess_file_type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">guess_file_type(path, *, strict=True)</code></dt>
   <dd><span id="index-2"></span>
 <p>Guess the type of a file based on its path, given by <em>path</em>.
 Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_type"><code class="xref py function docutils literal">guess_type()</code></a> function, but accepts a path instead of URL.
@@ -439,7 +441,7 @@ Path can be a string, a bytes object or a <a class="reference internal" href="..
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:mimetypes.guess_all_extensions"><code class="sig-name">guess_all_extensions(type, strict=True)</code></dt>
+  <dt id="py:function:mimetypes.guess_all_extensions" data-pagefind-title="mimetypes.guess_all_extensions" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">guess_all_extensions(type, strict=True)</code></dt>
   <dd><p>Guess the extensions for a file based on its MIME type, given by <em>type</em>. The
 return value is a list of strings giving all possible filename extensions,
 including the leading dot (<code>'.'</code>).  The extensions are not guaranteed to have
@@ -449,7 +451,7 @@ type <em>type</em> by <a class="reference internal" href="mimetypes.html#py:func
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:mimetypes.guess_extension"><code class="sig-name">guess_extension(type, strict=True)</code></dt>
+  <dt id="py:function:mimetypes.guess_extension" data-pagefind-title="mimetypes.guess_extension" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">guess_extension(type, strict=True)</code></dt>
   <dd><p>Guess the extension for a file based on its MIME type, given by <em>type</em>. The
 return value is a string giving a filename extension, including the leading dot
 (<code>'.'</code>).  The extension is not guaranteed to have been associated with any
@@ -462,7 +464,7 @@ If no extension can be guessed for <em>type</em>, <code>None</code> is returned.
 <p>Some additional functions and data items are available for controlling the
 behavior of the module.</p>
 <dl class="py function">
-  <dt id="py:function:mimetypes.init"><code class="sig-name">init(files=None)</code></dt>
+  <dt id="py:function:mimetypes.init" data-pagefind-title="mimetypes.init" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">init(files=None)</code></dt>
   <dd><p>Initialize the internal data structures.  If given, <em>files</em> must be a sequence
 of file names which should be used to augment the default type map.  If omitted,
 the file names to use are taken from <a class="reference internal" href="mimetypes.html#py:data:mimetypes.knownfiles"><code class="xref py data docutils literal">knownfiles</code></a>; on Windows, the
@@ -481,7 +483,7 @@ when called multiple times.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:mimetypes.read_mime_types"><code class="sig-name">read_mime_types(filename)</code></dt>
+  <dt id="py:function:mimetypes.read_mime_types" data-pagefind-title="mimetypes.read_mime_types" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read_mime_types(filename)</code></dt>
   <dd><p>Load the type map given in the file <em>filename</em>, if it exists.  The type map is
 returned as a dictionary mapping filename extensions, including the leading dot
 (<code>'.'</code>), to strings of the form <code>'type/subtype'</code>.  If the file <em>filename</em>
@@ -489,7 +491,7 @@ does not exist or cannot be read, <code>None</code> is returned.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:mimetypes.add_type"><code class="sig-name">add_type(type, ext, strict=True)</code></dt>
+  <dt id="py:function:mimetypes.add_type" data-pagefind-title="mimetypes.add_type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_type(type, ext, strict=True)</code></dt>
   <dd><p>Add a mapping from the MIME type <em>type</em> to the extension <em>ext</em>. When the
 extension is already known, the new type will replace the old one. When the type
 is already known the extension will be added to the list of known extensions.</p>
@@ -498,13 +500,13 @@ official MIME types, otherwise to the non-standard ones.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:mimetypes.inited"><code class="sig-name">inited</code></dt>
+  <dt id="py:data:mimetypes.inited" data-pagefind-title="mimetypes.inited" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">inited</code></dt>
   <dd><p>Flag indicating whether or not the global data structures have been initialized.
 This is set to <code>True</code> by <a class="reference internal" href="mimetypes.html#py:function:mimetypes.init"><code class="xref py function docutils literal">init()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:mimetypes.knownfiles"><code class="sig-name">knownfiles</code></dt>
+  <dt id="py:data:mimetypes.knownfiles" data-pagefind-title="mimetypes.knownfiles" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">knownfiles</code></dt>
   <dd><span id="index-3"></span>
 <p>List of type map file names commonly installed.  These files are typically named
 :file:`mime.types` and are installed in different locations by different
@@ -512,7 +514,7 @@ packages.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:mimetypes.suffix_map"><code class="sig-name">suffix_map</code></dt>
+  <dt id="py:data:mimetypes.suffix_map" data-pagefind-title="mimetypes.suffix_map" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">suffix_map</code></dt>
   <dd><p>Dictionary mapping suffixes to suffixes.  This is used to allow recognition of
 encoded files for which the encoding and the type are indicated by the same
 extension.  For example, the :file:`.tgz` extension is mapped to :file:`.tar.gz`
@@ -520,17 +522,17 @@ to allow the encoding and type to be recognized separately.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:mimetypes.encodings_map"><code class="sig-name">encodings_map</code></dt>
+  <dt id="py:data:mimetypes.encodings_map" data-pagefind-title="mimetypes.encodings_map" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encodings_map</code></dt>
   <dd><p>Dictionary mapping filename extensions to encoding types.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:mimetypes.types_map"><code class="sig-name">types_map</code></dt>
+  <dt id="py:data:mimetypes.types_map" data-pagefind-title="mimetypes.types_map" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">types_map</code></dt>
   <dd><p>Dictionary mapping filename extensions to MIME types.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:mimetypes.common_types"><code class="sig-name">common_types</code></dt>
+  <dt id="py:data:mimetypes.common_types" data-pagefind-title="mimetypes.common_types" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">common_types</code></dt>
   <dd><p>Dictionary mapping filename extensions to non-standard, but commonly found MIME
 types.</p>
 </dd>
@@ -552,7 +554,7 @@ types.</p>
 than one MIME-type database; it provides an interface similar to the one of the
 <a class="reference internal" href="mimetypes.html#py:module:mimetypes" title="mimetypes: Mapping of filename extensions to MIME types."><code class="xref py module docutils literal">mimetypes</code></a> module.</p>
 <dl class="py class">
-  <dt id="py:class:mimetypes.MimeTypes"><em class="property">class</em> <code class="sig-name">MimeTypes(filenames=(), strict=True)</code></dt>
+  <dt id="py:class:mimetypes.MimeTypes" data-pagefind-title="mimetypes.MimeTypes" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MimeTypes(filenames=(), strict=True)</code></dt>
   <dd><p>This class represents a MIME-types database.  By default, it provides access to
 the same database as the rest of this module. The initial database is a copy of
 that provided by the module, and may be extended by loading additional
@@ -562,7 +564,7 @@ loading additional data if the default data is not desired.</p>
 <p>The optional <em>filenames</em> parameter can be used to cause additional files to be
 loaded “on top” of the default database.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:mimetypes.MimeTypes.suffix_map"><code class="sig-name">MimeTypes.suffix_map</code></dt>
+  <dt id="py:attribute:mimetypes.MimeTypes.suffix_map" data-pagefind-title="mimetypes.MimeTypes.suffix_map" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MimeTypes.suffix_map</code></dt>
   <dd><p>Dictionary mapping suffixes to suffixes.  This is used to allow recognition of
 encoded files for which the encoding and the type are indicated by the same
 extension.  For example, the :file:`.tgz` extension is mapped to :file:`.tar.gz`
@@ -571,13 +573,13 @@ copy of the global <a class="reference internal" href="mimetypes.html#py:data:mi
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:mimetypes.MimeTypes.encodings_map"><code class="sig-name">MimeTypes.encodings_map</code></dt>
+  <dt id="py:attribute:mimetypes.MimeTypes.encodings_map" data-pagefind-title="mimetypes.MimeTypes.encodings_map" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MimeTypes.encodings_map</code></dt>
   <dd><p>Dictionary mapping filename extensions to encoding types.  This is initially a
 copy of the global <a class="reference internal" href="mimetypes.html#py:data:mimetypes.encodings_map"><code class="xref py data docutils literal">encodings_map</code></a> defined in the module.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:mimetypes.MimeTypes.types_map"><code class="sig-name">MimeTypes.types_map</code></dt>
+  <dt id="py:attribute:mimetypes.MimeTypes.types_map" data-pagefind-title="mimetypes.MimeTypes.types_map" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MimeTypes.types_map</code></dt>
   <dd><p>Tuple containing two dictionaries, mapping filename extensions to MIME types:
 the first dictionary is for the non-standards types and the second one is for
 the standard types. They are initialized by <a class="reference internal" href="mimetypes.html#py:data:mimetypes.common_types"><code class="xref py data docutils literal">common_types</code></a> and
@@ -585,7 +587,7 @@ the standard types. They are initialized by <a class="reference internal" href="
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:mimetypes.MimeTypes.types_map_inv"><code class="sig-name">MimeTypes.types_map_inv</code></dt>
+  <dt id="py:attribute:mimetypes.MimeTypes.types_map_inv" data-pagefind-title="mimetypes.MimeTypes.types_map_inv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MimeTypes.types_map_inv</code></dt>
   <dd><p>Tuple containing two dictionaries, mapping MIME types to a list of filename
 extensions: the first dictionary is for the non-standards types and the
 second one is for the standard types. They are initialized by
@@ -593,19 +595,19 @@ second one is for the standard types. They are initialized by
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.MimeTypes.guess_extension"><code class="sig-name">MimeTypes.guess_extension(type, strict=True)</code></dt>
+  <dt id="py:method:mimetypes.MimeTypes.guess_extension" data-pagefind-title="mimetypes.MimeTypes.guess_extension" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MimeTypes.guess_extension(type, strict=True)</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_extension"><code class="xref py function docutils literal">guess_extension()</code></a> function, using the tables stored as part
 of the object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.MimeTypes.guess_type"><code class="sig-name">MimeTypes.guess_type(url, strict=True)</code></dt>
+  <dt id="py:method:mimetypes.MimeTypes.guess_type" data-pagefind-title="mimetypes.MimeTypes.guess_type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MimeTypes.guess_type(url, strict=True)</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_type"><code class="xref py function docutils literal">guess_type()</code></a> function, using the tables stored as part of
 the object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.MimeTypes.guess_file_type"><code class="sig-name">MimeTypes.guess_file_type(path, *, strict=True)</code></dt>
+  <dt id="py:method:mimetypes.MimeTypes.guess_file_type" data-pagefind-title="mimetypes.MimeTypes.guess_file_type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MimeTypes.guess_file_type(path, *, strict=True)</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_file_type"><code class="xref py function docutils literal">guess_file_type()</code></a> function, using the tables stored
 as part of the object.</p>
 <div class="versionadded">
@@ -614,13 +616,13 @@ as part of the object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.MimeTypes.guess_all_extensions"><code class="sig-name">MimeTypes.guess_all_extensions(type, strict=True)</code></dt>
+  <dt id="py:method:mimetypes.MimeTypes.guess_all_extensions" data-pagefind-title="mimetypes.MimeTypes.guess_all_extensions" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MimeTypes.guess_all_extensions(type, strict=True)</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_all_extensions"><code class="xref py function docutils literal">guess_all_extensions()</code></a> function, using the tables stored
 as part of the object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.MimeTypes.read"><code class="sig-name">MimeTypes.read(filename, strict=True)</code></dt>
+  <dt id="py:method:mimetypes.MimeTypes.read" data-pagefind-title="mimetypes.MimeTypes.read" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MimeTypes.read(filename, strict=True)</code></dt>
   <dd><p>Load MIME information from a file named <em>filename</em>.  This uses <a class="reference internal" href="mimetypes.html#py:method:mimetypes.MimeTypes.readfp"><code class="xref py method docutils literal">readfp()</code></a> to
 parse the file.</p>
 <p>If <em>strict</em> is <code>True</code>, information will be added to list of standard types,
@@ -628,7 +630,7 @@ else to the list of non-standard types.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.MimeTypes.readfp"><code class="sig-name">MimeTypes.readfp(fp, strict=True)</code></dt>
+  <dt id="py:method:mimetypes.MimeTypes.readfp" data-pagefind-title="mimetypes.MimeTypes.readfp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MimeTypes.readfp(fp, strict=True)</code></dt>
   <dd><p>Load MIME type information from an open file <em>fp</em>.  The file must have the format of
 the standard :file:`mime.types` files.</p>
 <p>If <em>strict</em> is <code>True</code>, information will be added to the list of standard
@@ -636,7 +638,7 @@ types, else to the list of non-standard types.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.MimeTypes.read_windows_registry"><code class="sig-name">MimeTypes.read_windows_registry(strict=True)</code></dt>
+  <dt id="py:method:mimetypes.MimeTypes.read_windows_registry" data-pagefind-title="mimetypes.MimeTypes.read_windows_registry" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MimeTypes.read_windows_registry(strict=True)</code></dt>
   <dd><p>Load MIME type information from the Windows registry.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -650,7 +652,7 @@ types, else to the list of non-standard types.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.MimeTypes.add_type"><code class="sig-name">MimeTypes.add_type(type, ext, strict=True)</code></dt>
+  <dt id="py:method:mimetypes.MimeTypes.add_type" data-pagefind-title="mimetypes.MimeTypes.add_type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MimeTypes.add_type(type, ext, strict=True)</code></dt>
   <dd><p>Add a mapping from the MIME type <em>type</em> to the extension <em>ext</em>.
 Valid extensions start with a ‘.’ or are empty. When the
 extension is already known, the new type will replace the old one. When the type
@@ -676,20 +678,20 @@ official MIME types, otherwise to the non-standard ones.</p>
 </div>
 <p>The following options are accepted:</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:mimetypes.-h"><code class="sig-name">-h</code></dt>
-  <dt id="std:cmdoption:mimetypes.--help"><code class="sig-name">--help</code></dt>
+  <dt id="std:cmdoption:mimetypes.-h" data-pagefind-title="mimetypes.-h" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-h</code></dt>
+  <dt id="std:cmdoption:mimetypes.--help" data-pagefind-title="mimetypes.--help" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--help</code></dt>
   <dd><p>Show the help message and exit.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:mimetypes.-e"><code class="sig-name">-e</code></dt>
-  <dt id="std:cmdoption:mimetypes.--extension"><code class="sig-name">--extension</code></dt>
+  <dt id="std:cmdoption:mimetypes.-e" data-pagefind-title="mimetypes.-e" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-e</code></dt>
+  <dt id="std:cmdoption:mimetypes.--extension" data-pagefind-title="mimetypes.--extension" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--extension</code></dt>
   <dd><p>Guess extension instead of type.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:mimetypes.-l"><code class="sig-name">-l</code></dt>
-  <dt id="std:cmdoption:mimetypes.--lenient"><code class="sig-name">--lenient</code></dt>
+  <dt id="std:cmdoption:mimetypes.-l" data-pagefind-title="mimetypes.-l" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-l</code></dt>
+  <dt id="std:cmdoption:mimetypes.--lenient" data-pagefind-title="mimetypes.--lenient" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--lenient</code></dt>
   <dd><p>Additionally search for some common, but non-standard types.</p>
 </dd>
 </dl>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Policies — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -495,7 +497,7 @@ in the <a class="reference internal" href="asyncio-policy.html#py:class:asyncio.
 <p>The following functions can be used to get and set the policy
 for the current process:</p>
 <dl class="py function">
-  <dt id="py:function:asyncio.get_event_loop_policy"><code class="sig-name">get_event_loop_policy()</code></dt>
+  <dt id="py:function:asyncio.get_event_loop_policy" data-pagefind-title="asyncio.get_event_loop_policy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_event_loop_policy()</code></dt>
   <dd><p>Return the current process-wide policy.</p>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.14:</span></p>
@@ -505,7 +507,7 @@ will be removed in Python 3.16.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio.set_event_loop_policy"><code class="sig-name">set_event_loop_policy(policy)</code></dt>
+  <dt id="py:function:asyncio.set_event_loop_policy" data-pagefind-title="asyncio.set_event_loop_policy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_event_loop_policy(policy)</code></dt>
   <dd><p>Set the current process-wide policy to <em>policy</em>.</p>
 <p>If <em>policy</em> is set to <code>None</code>, the default policy is restored.</p>
 <div class="deprecated">
@@ -519,10 +521,10 @@ will be removed in Python 3.16.</p>
 <h2 id="policy-objects">Policy Objects</h2>
 <p>The abstract event loop policy base class is defined as follows:</p>
 <dl class="py class">
-  <dt id="py:class:asyncio.AbstractEventLoopPolicy"><em class="property">class</em> <code class="sig-name">AbstractEventLoopPolicy</code></dt>
+  <dt id="py:class:asyncio.AbstractEventLoopPolicy" data-pagefind-title="asyncio.AbstractEventLoopPolicy" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">AbstractEventLoopPolicy</code></dt>
   <dd><p>An abstract base class for asyncio policies.</p>
 <dl class="py method">
-  <dt id="py:method:asyncio.AbstractEventLoopPolicy.get_event_loop"><code class="sig-name">get_event_loop()</code></dt>
+  <dt id="py:method:asyncio.AbstractEventLoopPolicy.get_event_loop" data-pagefind-title="asyncio.AbstractEventLoopPolicy.get_event_loop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_event_loop()</code></dt>
   <dd><p>Get the event loop for the current context.</p>
 <p>Return an event loop object implementing the
 <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.AbstractEventLoop"><code class="xref py class docutils literal">AbstractEventLoop</code></a> interface.</p>
@@ -533,12 +535,12 @@ will be removed in Python 3.16.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.AbstractEventLoopPolicy.set_event_loop"><code class="sig-name">set_event_loop(loop)</code></dt>
+  <dt id="py:method:asyncio.AbstractEventLoopPolicy.set_event_loop" data-pagefind-title="asyncio.AbstractEventLoopPolicy.set_event_loop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_event_loop(loop)</code></dt>
   <dd><p>Set the event loop for the current context to <em>loop</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.AbstractEventLoopPolicy.new_event_loop"><code class="sig-name">new_event_loop()</code></dt>
+  <dt id="py:method:asyncio.AbstractEventLoopPolicy.new_event_loop" data-pagefind-title="asyncio.AbstractEventLoopPolicy.new_event_loop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">new_event_loop()</code></dt>
   <dd><p>Create and return a new event loop object.</p>
 <p>This method should never return <code>None</code>.</p>
 </dd>
@@ -553,7 +555,7 @@ will be removed in Python 3.16.</p>
 <a id="asyncio-policy-builtin"></a>
 <p>asyncio ships with the following built-in policies:</p>
 <dl class="py class">
-  <dt id="py:class:asyncio.DefaultEventLoopPolicy"><em class="property">class</em> <code class="sig-name">DefaultEventLoopPolicy</code></dt>
+  <dt id="py:class:asyncio.DefaultEventLoopPolicy" data-pagefind-title="asyncio.DefaultEventLoopPolicy" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DefaultEventLoopPolicy</code></dt>
   <dd><p>The default asyncio policy.  Uses <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.SelectorEventLoop"><code class="xref py class docutils literal">SelectorEventLoop</code></a>
 on Unix and <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.ProactorEventLoop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> on Windows.</p>
 <p>There is no need to install the default policy manually. asyncio
@@ -575,7 +577,7 @@ will be removed in Python 3.16.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:asyncio.WindowsSelectorEventLoopPolicy"><em class="property">class</em> <code class="sig-name">WindowsSelectorEventLoopPolicy</code></dt>
+  <dt id="py:class:asyncio.WindowsSelectorEventLoopPolicy" data-pagefind-title="asyncio.WindowsSelectorEventLoopPolicy" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">WindowsSelectorEventLoopPolicy</code></dt>
   <dd><p>An alternative event loop policy that uses the
 <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.SelectorEventLoop"><code class="xref py class docutils literal">SelectorEventLoop</code></a> event loop implementation.</p>
 <div class="directive-error">
@@ -590,7 +592,7 @@ will be removed in Python 3.16.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:asyncio.WindowsProactorEventLoopPolicy"><em class="property">class</em> <code class="sig-name">WindowsProactorEventLoopPolicy</code></dt>
+  <dt id="py:class:asyncio.WindowsProactorEventLoopPolicy" data-pagefind-title="asyncio.WindowsProactorEventLoopPolicy" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">WindowsProactorEventLoopPolicy</code></dt>
   <dd><p>An alternative event loop policy that uses the
 <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.ProactorEventLoop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> event loop implementation.</p>
 <div class="directive-error">

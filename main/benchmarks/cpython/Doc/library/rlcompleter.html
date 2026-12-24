@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>rlcompleter — Completion function for GNU readline — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -363,7 +365,7 @@
       
       <h1 id="rlcompleter-completion-function-for-gnu-readline"><code class="xref py module docutils literal">rlcompleter</code> — Completion function for GNU readline</h1>
 <dl class="py module">
-  <dt id="py:module:rlcompleter"><code class="sig-name">rlcompleter</code></dt>
+  <dt id="py:module:rlcompleter" data-pagefind-title="rlcompleter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">rlcompleter</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -397,10 +399,10 @@ completion of valid Python <a href="../reference/lexical_analysis.html#identifie
 this module can still be used for custom purposes.</p>
 <a id="completer-objects"></a>
 <dl class="py class">
-  <dt id="py:class:rlcompleter.Completer"><em class="property">class</em> <code class="sig-name">Completer</code></dt>
+  <dt id="py:class:rlcompleter.Completer" data-pagefind-title="rlcompleter.Completer" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Completer</code></dt>
   <dd><p>Completer objects have the following method:</p>
 <dl class="py method">
-  <dt id="py:method:rlcompleter.Completer.complete"><code class="sig-name">Completer.complete(text, state)</code></dt>
+  <dt id="py:method:rlcompleter.Completer.complete" data-pagefind-title="rlcompleter.Completer.complete" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Completer.complete(text, state)</code></dt>
   <dd><p>Return the next possible completion for <em>text</em>.</p>
 <p>When called by the <a class="reference internal" href="readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a> module, this method is called
 successively with <code>state == 0, 1, 2, ...</code> until the method returns

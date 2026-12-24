@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Type Object Structures — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -2006,7 +2008,7 @@ may set a value when the field is set to <code>NULL</code> then there will also 
 a “Default” section.  (Note that many fields set on <a class="reference internal" href="structures.html#c:member:PyBaseObject_Type"><code class="xref c member docutils literal">PyBaseObject_Type</code></a>
 and <a class="reference internal" href="type.html#c:member:PyType_Type"><code class="xref c member docutils literal">PyType_Type</code></a> effectively act as defaults.)</p>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_name"><code class="sig-name">const char* PyTypeObject.tp_name</code></dt>
+  <dt id="c:member:PyTypeObject.tp_name" data-pagefind-title="PyTypeObject.tp_name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* PyTypeObject.tp_name</code></dt>
   <dd><p>Pointer to a NUL-terminated string containing the name of the type. For types
 that are accessible as module globals, the string should be the full module
 name, followed by a dot, followed by the type name; for built-in types, it
@@ -2036,8 +2038,8 @@ in <a href="#" class="broken-link"><code class="xref c function docutils literal
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_basicsize"><code class="sig-name">Py_ssize_t PyTypeObject.tp_basicsize</code></dt>
-  <dt id="c:member:PyTypeObject.tp_itemsize"><code class="sig-name">Py_ssize_t PyTypeObject.tp_itemsize</code></dt>
+  <dt id="c:member:PyTypeObject.tp_basicsize" data-pagefind-title="PyTypeObject.tp_basicsize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyTypeObject.tp_basicsize</code></dt>
+  <dt id="c:member:PyTypeObject.tp_itemsize" data-pagefind-title="PyTypeObject.tp_itemsize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyTypeObject.tp_itemsize</code></dt>
   <dd><p>These fields allow calculating the size in bytes of instances of the type.</p>
 <p>There are two kinds of types: types with fixed-length instances have a zero
 <code class="xref c member docutils literal">tp_itemsize</code> field, types with variable-length instances have a non-zero
@@ -2111,7 +2113,7 @@ depends on the implementation of the base type).</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_dealloc"><code class="sig-name">destructor PyTypeObject.tp_dealloc</code></dt>
+  <dt id="c:member:PyTypeObject.tp_dealloc" data-pagefind-title="PyTypeObject.tp_dealloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">destructor PyTypeObject.tp_dealloc</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_dealloc</pre>
@@ -2242,7 +2244,7 @@ the library.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_vectorcall_offset"><code class="sig-name">Py_ssize_t PyTypeObject.tp_vectorcall_offset</code></dt>
+  <dt id="c:member:PyTypeObject.tp_vectorcall_offset" data-pagefind-title="PyTypeObject.tp_vectorcall_offset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyTypeObject.tp_vectorcall_offset</code></dt>
   <dd><p>An optional offset to a per-instance function that implements calling
 the object using the <a href="call.html#vectorcall">vectorcall protocol</a>,
 a more efficient alternative
@@ -2282,7 +2284,7 @@ always inherited. If it’s not set, then the subclass won’t use
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_getattr"><code class="sig-name">getattrfunc PyTypeObject.tp_getattr</code></dt>
+  <dt id="c:member:PyTypeObject.tp_getattr" data-pagefind-title="PyTypeObject.tp_getattr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getattrfunc PyTypeObject.tp_getattr</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_getattr</pre>
@@ -2299,7 +2301,7 @@ the subtype’s <a class="reference internal" href="typeobj.html#c:member:PyType
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_setattr"><code class="sig-name">setattrfunc PyTypeObject.tp_setattr</code></dt>
+  <dt id="c:member:PyTypeObject.tp_setattr" data-pagefind-title="PyTypeObject.tp_setattr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setattrfunc PyTypeObject.tp_setattr</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_setattr</pre>
@@ -2316,7 +2318,7 @@ the subtype’s <a class="reference internal" href="typeobj.html#c:member:PyType
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_as_async"><code class="sig-name">PyAsyncMethods* PyTypeObject.tp_as_async</code></dt>
+  <dt id="c:member:PyTypeObject.tp_as_async" data-pagefind-title="PyTypeObject.tp_as_async" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyAsyncMethods* PyTypeObject.tp_as_async</code></dt>
   <dd><p>Pointer to an additional structure that contains fields relevant only to
 objects which implement <a class="reference internal" href="../glossary.html#term-awaitable"><span class="xref std std-term">awaitable</span></a> and <a class="reference internal" href="../glossary.html#term-asynchronous-iterator"><span class="xref std std-term">asynchronous iterator</span></a>
 protocols at the C-level.  See <a href="typeobj.html#async-structs">Async Object Structures</a> for details.</p>
@@ -2330,7 +2332,7 @@ but the contained fields are inherited individually.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_repr"><code class="sig-name">reprfunc PyTypeObject.tp_repr</code></dt>
+  <dt id="c:member:PyTypeObject.tp_repr" data-pagefind-title="PyTypeObject.tp_repr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reprfunc PyTypeObject.tp_repr</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_repr</pre>
@@ -2356,7 +2358,7 @@ memory address.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_as_number"><code class="sig-name">PyNumberMethods* PyTypeObject.tp_as_number</code></dt>
+  <dt id="c:member:PyTypeObject.tp_as_number" data-pagefind-title="PyTypeObject.tp_as_number" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyNumberMethods* PyTypeObject.tp_as_number</code></dt>
   <dd><p>Pointer to an additional structure that contains fields relevant only to
 objects which implement the number protocol.  These fields are documented in
 <a href="typeobj.html#number-structs">Number Object Structures</a>.</p>
@@ -2366,7 +2368,7 @@ inherited individually.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_as_sequence"><code class="sig-name">PySequenceMethods* PyTypeObject.tp_as_sequence</code></dt>
+  <dt id="c:member:PyTypeObject.tp_as_sequence" data-pagefind-title="PyTypeObject.tp_as_sequence" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PySequenceMethods* PyTypeObject.tp_as_sequence</code></dt>
   <dd><p>Pointer to an additional structure that contains fields relevant only to
 objects which implement the sequence protocol.  These fields are documented
 in <a href="typeobj.html#sequence-structs">Sequence Object Structures</a>.</p>
@@ -2376,7 +2378,7 @@ are inherited individually.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_as_mapping"><code class="sig-name">PyMappingMethods* PyTypeObject.tp_as_mapping</code></dt>
+  <dt id="c:member:PyTypeObject.tp_as_mapping" data-pagefind-title="PyTypeObject.tp_as_mapping" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyMappingMethods* PyTypeObject.tp_as_mapping</code></dt>
   <dd><p>Pointer to an additional structure that contains fields relevant only to
 objects which implement the mapping protocol.  These fields are documented in
 <a href="typeobj.html#mapping-structs">Mapping Object Structures</a>.</p>
@@ -2386,7 +2388,7 @@ are inherited individually.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_hash"><code class="sig-name">hashfunc PyTypeObject.tp_hash</code></dt>
+  <dt id="c:member:PyTypeObject.tp_hash" data-pagefind-title="PyTypeObject.tp_hash" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hashfunc PyTypeObject.tp_hash</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_hash</pre>
@@ -2421,7 +2423,7 @@ the Python level will result in the <code>tp_hash</code> slot being set to
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_call"><code class="sig-name">ternaryfunc PyTypeObject.tp_call</code></dt>
+  <dt id="c:member:PyTypeObject.tp_call" data-pagefind-title="PyTypeObject.tp_call" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ternaryfunc PyTypeObject.tp_call</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_call</pre>
@@ -2436,7 +2438,7 @@ for <a class="reference internal" href="call.html#c:function:PyObject_Call"><cod
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_str"><code class="sig-name">reprfunc PyTypeObject.tp_str</code></dt>
+  <dt id="c:member:PyTypeObject.tp_str" data-pagefind-title="PyTypeObject.tp_str" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reprfunc PyTypeObject.tp_str</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_str</pre>
@@ -2459,7 +2461,7 @@ representation.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_getattro"><code class="sig-name">getattrofunc PyTypeObject.tp_getattro</code></dt>
+  <dt id="c:member:PyTypeObject.tp_getattro" data-pagefind-title="PyTypeObject.tp_getattro" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getattrofunc PyTypeObject.tp_getattro</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_getattro</pre>
@@ -2480,7 +2482,7 @@ the subtype’s <a class="reference internal" href="typeobj.html#c:member:PyType
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_setattro"><code class="sig-name">setattrofunc PyTypeObject.tp_setattro</code></dt>
+  <dt id="c:member:PyTypeObject.tp_setattro" data-pagefind-title="PyTypeObject.tp_setattro" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setattrofunc PyTypeObject.tp_setattro</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_setattro</pre>
@@ -2503,7 +2505,7 @@ the subtype’s <a class="reference internal" href="typeobj.html#c:member:PyType
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_as_buffer"><code class="sig-name">PyBufferProcs* PyTypeObject.tp_as_buffer</code></dt>
+  <dt id="c:member:PyTypeObject.tp_as_buffer" data-pagefind-title="PyTypeObject.tp_as_buffer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBufferProcs* PyTypeObject.tp_as_buffer</code></dt>
   <dd><p>Pointer to an additional structure that contains fields relevant only to objects
 which implement the buffer interface.  These fields are documented in
 <a href="typeobj.html#buffer-structs">Buffer Object Structures</a>.</p>
@@ -2513,7 +2515,7 @@ but the contained fields are inherited individually.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_flags"><code class="sig-name">unsigned long PyTypeObject.tp_flags</code></dt>
+  <dt id="c:member:PyTypeObject.tp_flags" data-pagefind-title="PyTypeObject.tp_flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned long PyTypeObject.tp_flags</code></dt>
   <dd><p>This field is a bit mask of various flags.  Some flags indicate variant
 semantics for certain situations; others are used to indicate that certain
 fields in the type object (or in the extension structures referenced via
@@ -2541,7 +2543,7 @@ the <code>|</code> operator to form the value of the <a class="reference interna
 <a class="reference internal" href="type.html#c:function:PyType_HasFeature"><code class="xref c function docutils literal">PyType_HasFeature()</code></a> takes a type and a flags value, <em>tp</em> and <em>f</em>, and
 checks whether <code>tp-&gt;tp_flags &amp; f</code> is non-zero.</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_HEAPTYPE"><code class="sig-name">Py_TPFLAGS_HEAPTYPE</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_HEAPTYPE" data-pagefind-title="Py_TPFLAGS_HEAPTYPE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_HEAPTYPE</code></dt>
   <dd><p>This bit is set when the type object itself is allocated on the heap, for
 example, types created dynamically using <a class="reference internal" href="type.html#c:function:PyType_FromSpec"><code class="xref c function docutils literal">PyType_FromSpec()</code></a>.  In this
 case, the <a class="reference internal" href="structures.html#c:member:PyObject.ob_type"><code class="xref c member docutils literal">ob_type</code></a> field of its instances is considered a reference to
@@ -2555,7 +2557,7 @@ as they can form a reference cycle with their own module object.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_BASETYPE"><code class="sig-name">Py_TPFLAGS_BASETYPE</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_BASETYPE" data-pagefind-title="Py_TPFLAGS_BASETYPE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_BASETYPE</code></dt>
   <dd><p>This bit is set when the type can be used as the base type of another type.  If
 this bit is clear, the type cannot be subtyped (similar to a “final” class in
 Java).</p>
@@ -2564,7 +2566,7 @@ Java).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_READY"><code class="sig-name">Py_TPFLAGS_READY</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_READY" data-pagefind-title="Py_TPFLAGS_READY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_READY</code></dt>
   <dd><p>This bit is set when the type object has been fully initialized by
 <a class="reference internal" href="type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready()</code></a>.</p>
 <p><strong>Inheritance:</strong></p>
@@ -2572,7 +2574,7 @@ Java).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_READYING"><code class="sig-name">Py_TPFLAGS_READYING</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_READYING" data-pagefind-title="Py_TPFLAGS_READYING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_READYING</code></dt>
   <dd><p>This bit is set while <a class="reference internal" href="type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready()</code></a> is in the process of initializing
 the type object.</p>
 <p><strong>Inheritance:</strong></p>
@@ -2580,7 +2582,7 @@ the type object.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_HAVE_GC"><code class="sig-name">Py_TPFLAGS_HAVE_GC</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_HAVE_GC" data-pagefind-title="Py_TPFLAGS_HAVE_GC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_HAVE_GC</code></dt>
   <dd><p>This bit is set when the object supports garbage collection.  If this bit
 is set, memory for new instances (see <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a>)
 must be allocated using <a class="reference internal" href="gcsupport.html#c:macro:PyObject_GC_New"><code class="xref c macro docutils literal">PyObject_GC_New</code></a> or
@@ -2598,7 +2600,7 @@ values.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_DEFAULT"><code class="sig-name">Py_TPFLAGS_DEFAULT</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_DEFAULT" data-pagefind-title="Py_TPFLAGS_DEFAULT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_DEFAULT</code></dt>
   <dd><p>This is a bitmask of all the bits that pertain to the existence of certain
 fields in the type object and its extension structures. Currently, it includes
 the following bits: <a href="#" class="broken-link"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_STACKLESS_EXTENSION</code></a>.</p>
@@ -2607,7 +2609,7 @@ the following bits: <a href="#" class="broken-link"><code class="xref c macro do
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_METHOD_DESCRIPTOR"><code class="sig-name">Py_TPFLAGS_METHOD_DESCRIPTOR</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_METHOD_DESCRIPTOR" data-pagefind-title="Py_TPFLAGS_METHOD_DESCRIPTOR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_METHOD_DESCRIPTOR</code></dt>
   <dd><p>This bit indicates that objects behave like unbound methods.</p>
 <p>If this flag is set for <code>type(meth)</code>, then:</p>
 <ul>
@@ -2631,7 +2633,7 @@ inherited whenever <a class="reference internal" href="typeobj.html#c:member:PyT
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_MANAGED_DICT"><code class="sig-name">Py_TPFLAGS_MANAGED_DICT</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_MANAGED_DICT" data-pagefind-title="Py_TPFLAGS_MANAGED_DICT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_MANAGED_DICT</code></dt>
   <dd><p>This bit indicates that instances of the class have a <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>
 attribute, and that the space for the dictionary is managed by the VM.</p>
 <p>If this flag is set, <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a> should also be set.</p>
@@ -2646,7 +2648,7 @@ and its clear function must call <a class="reference internal" href="object.html
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_MANAGED_WEAKREF"><code class="sig-name">Py_TPFLAGS_MANAGED_WEAKREF</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_MANAGED_WEAKREF" data-pagefind-title="Py_TPFLAGS_MANAGED_WEAKREF" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_MANAGED_WEAKREF</code></dt>
   <dd><p>This bit indicates that instances of the class should be weakly
 referenceable.</p>
 <div class="versionadded">
@@ -2658,7 +2660,7 @@ referenceable.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_ITEMS_AT_END"><code class="sig-name">Py_TPFLAGS_ITEMS_AT_END</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_ITEMS_AT_END" data-pagefind-title="Py_TPFLAGS_ITEMS_AT_END" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_ITEMS_AT_END</code></dt>
   <dd><p>Only usable with variable-size types, i.e. ones with non-zero
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_itemsize"><code class="xref c member docutils literal">tp_itemsize</code></a>.</p>
 <p>Indicates that the variable-sized portion of an instance of this type is
@@ -2676,35 +2678,35 @@ Python does not check this.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_LONG_SUBCLASS"><code class="sig-name">Py_TPFLAGS_LONG_SUBCLASS</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_LONG_SUBCLASS" data-pagefind-title="Py_TPFLAGS_LONG_SUBCLASS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_LONG_SUBCLASS</code></dt>
   <dd></dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_LIST_SUBCLASS"><code class="sig-name">Py_TPFLAGS_LIST_SUBCLASS</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_LIST_SUBCLASS" data-pagefind-title="Py_TPFLAGS_LIST_SUBCLASS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_LIST_SUBCLASS</code></dt>
   <dd></dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_TUPLE_SUBCLASS"><code class="sig-name">Py_TPFLAGS_TUPLE_SUBCLASS</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_TUPLE_SUBCLASS" data-pagefind-title="Py_TPFLAGS_TUPLE_SUBCLASS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_TUPLE_SUBCLASS</code></dt>
   <dd></dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_BYTES_SUBCLASS"><code class="sig-name">Py_TPFLAGS_BYTES_SUBCLASS</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_BYTES_SUBCLASS" data-pagefind-title="Py_TPFLAGS_BYTES_SUBCLASS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_BYTES_SUBCLASS</code></dt>
   <dd></dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_UNICODE_SUBCLASS"><code class="sig-name">Py_TPFLAGS_UNICODE_SUBCLASS</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_UNICODE_SUBCLASS" data-pagefind-title="Py_TPFLAGS_UNICODE_SUBCLASS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_UNICODE_SUBCLASS</code></dt>
   <dd></dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_DICT_SUBCLASS"><code class="sig-name">Py_TPFLAGS_DICT_SUBCLASS</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_DICT_SUBCLASS" data-pagefind-title="Py_TPFLAGS_DICT_SUBCLASS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_DICT_SUBCLASS</code></dt>
   <dd></dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_BASE_EXC_SUBCLASS"><code class="sig-name">Py_TPFLAGS_BASE_EXC_SUBCLASS</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_BASE_EXC_SUBCLASS" data-pagefind-title="Py_TPFLAGS_BASE_EXC_SUBCLASS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_BASE_EXC_SUBCLASS</code></dt>
   <dd></dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_TYPE_SUBCLASS"><code class="sig-name">Py_TPFLAGS_TYPE_SUBCLASS</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_TYPE_SUBCLASS" data-pagefind-title="Py_TPFLAGS_TYPE_SUBCLASS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_TYPE_SUBCLASS</code></dt>
   <dd><p>Functions such as <a class="reference internal" href="long.html#c:function:PyLong_Check"><code class="xref c function docutils literal">PyLong_Check()</code></a> will call <a class="reference internal" href="type.html#c:function:PyType_FastSubclass"><code class="xref c function docutils literal">PyType_FastSubclass()</code></a>
 with one of these flags to quickly determine if a type is a subclass
 of a built-in type; such specific checks are faster than a generic
@@ -2715,7 +2717,7 @@ will behave differently depending on what kind of check is used.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_HAVE_FINALIZE"><code class="sig-name">Py_TPFLAGS_HAVE_FINALIZE</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_HAVE_FINALIZE" data-pagefind-title="Py_TPFLAGS_HAVE_FINALIZE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_HAVE_FINALIZE</code></dt>
   <dd><p>This bit is set when the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a> slot is present in the
 type structure.</p>
 <div class="versionadded">
@@ -2730,7 +2732,7 @@ type structure.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_HAVE_VECTORCALL"><code class="sig-name">Py_TPFLAGS_HAVE_VECTORCALL</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_HAVE_VECTORCALL" data-pagefind-title="Py_TPFLAGS_HAVE_VECTORCALL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_HAVE_VECTORCALL</code></dt>
   <dd><p>This bit is set when the class implements
 the <a href="call.html#vectorcall">vectorcall protocol</a>.
 See <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_vectorcall_offset"><code class="xref c member docutils literal">tp_vectorcall_offset</code></a> for details.</p>
@@ -2749,7 +2751,7 @@ inherited.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_IMMUTABLETYPE"><code class="sig-name">Py_TPFLAGS_IMMUTABLETYPE</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_IMMUTABLETYPE" data-pagefind-title="Py_TPFLAGS_IMMUTABLETYPE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_IMMUTABLETYPE</code></dt>
   <dd><p>This bit is set for type objects that are immutable: type attributes cannot be set nor deleted.</p>
 <p><a class="reference internal" href="type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready()</code></a> automatically applies this flag to
 <a href="typeobj.html#static-types">static types</a>.</p>
@@ -2761,7 +2763,7 @@ inherited.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_DISALLOW_INSTANTIATION"><code class="sig-name">Py_TPFLAGS_DISALLOW_INSTANTIATION</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_DISALLOW_INSTANTIATION" data-pagefind-title="Py_TPFLAGS_DISALLOW_INSTANTIATION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_DISALLOW_INSTANTIATION</code></dt>
   <dd><p>Disallow creating instances of the type: set
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> to NULL and don’t create the <code>__new__</code>
 key in the type dictionary.</p>
@@ -2789,7 +2791,7 @@ subclasses.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_MAPPING"><code class="sig-name">Py_TPFLAGS_MAPPING</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_MAPPING" data-pagefind-title="Py_TPFLAGS_MAPPING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_MAPPING</code></dt>
   <dd><p>This bit indicates that instances of the class may match mapping patterns
 when used as the subject of a :keyword:`match` block. It is automatically
 set when registering or subclassing <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.Mapping"><code class="xref py class docutils literal">collections.abc.Mapping</code></a>, and
@@ -2812,7 +2814,7 @@ mutually exclusive; it is an error to enable both flags simultaneously.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_SEQUENCE"><code class="sig-name">Py_TPFLAGS_SEQUENCE</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_SEQUENCE" data-pagefind-title="Py_TPFLAGS_SEQUENCE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_SEQUENCE</code></dt>
   <dd><p>This bit indicates that instances of the class may match sequence patterns
 when used as the subject of a :keyword:`match` block. It is automatically
 set when registering or subclassing <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.Sequence"><code class="xref py class docutils literal">collections.abc.Sequence</code></a>, and
@@ -2835,7 +2837,7 @@ mutually exclusive; it is an error to enable both flags simultaneously.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TPFLAGS_VALID_VERSION_TAG"><code class="sig-name">Py_TPFLAGS_VALID_VERSION_TAG</code></dt>
+  <dt id="c:macro:Py_TPFLAGS_VALID_VERSION_TAG" data-pagefind-title="Py_TPFLAGS_VALID_VERSION_TAG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TPFLAGS_VALID_VERSION_TAG</code></dt>
   <dd><p>Internal. Do not set or unset this flag.
 To indicate that a class has changed call <a class="reference internal" href="type.html#c:function:PyType_Modified"><code class="xref c function docutils literal">PyType_Modified()</code></a></p>
 <div class="admonition warning">
@@ -2848,7 +2850,7 @@ It will be removed in a future version of CPython</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_doc"><code class="sig-name">const char* PyTypeObject.tp_doc</code></dt>
+  <dt id="c:member:PyTypeObject.tp_doc" data-pagefind-title="PyTypeObject.tp_doc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* PyTypeObject.tp_doc</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_doc</pre>
@@ -2861,7 +2863,7 @@ type and instances of the type.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_traverse"><code class="sig-name">traverseproc PyTypeObject.tp_traverse</code></dt>
+  <dt id="c:member:PyTypeObject.tp_traverse" data-pagefind-title="PyTypeObject.tp_traverse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">traverseproc PyTypeObject.tp_traverse</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_traverse</pre>
@@ -2949,7 +2951,7 @@ the subtype.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_clear"><code class="sig-name">inquiry PyTypeObject.tp_clear</code></dt>
+  <dt id="c:member:PyTypeObject.tp_clear" data-pagefind-title="PyTypeObject.tp_clear" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">inquiry PyTypeObject.tp_clear</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_clear</pre>
@@ -3097,7 +3099,7 @@ the subtype.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_richcompare"><code class="sig-name">richcmpfunc PyTypeObject.tp_richcompare</code></dt>
+  <dt id="c:member:PyTypeObject.tp_richcompare" data-pagefind-title="PyTypeObject.tp_richcompare" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">richcmpfunc PyTypeObject.tp_richcompare</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_richcompare</pre>
@@ -3125,7 +3127,7 @@ set an exception condition.</p>
 <tbody>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_LT"><code class="sig-name">Py_LT</code></dt>
+  <dt id="c:macro:Py_LT" data-pagefind-title="Py_LT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_LT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3134,7 +3136,7 @@ set an exception condition.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_LE"><code class="sig-name">Py_LE</code></dt>
+  <dt id="c:macro:Py_LE" data-pagefind-title="Py_LE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_LE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3143,7 +3145,7 @@ set an exception condition.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_EQ"><code class="sig-name">Py_EQ</code></dt>
+  <dt id="c:macro:Py_EQ" data-pagefind-title="Py_EQ" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_EQ</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3152,7 +3154,7 @@ set an exception condition.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_NE"><code class="sig-name">Py_NE</code></dt>
+  <dt id="c:macro:Py_NE" data-pagefind-title="Py_NE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_NE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3161,7 +3163,7 @@ set an exception condition.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_GT"><code class="sig-name">Py_GT</code></dt>
+  <dt id="c:macro:Py_GT" data-pagefind-title="Py_GT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_GT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3170,7 +3172,7 @@ set an exception condition.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:Py_GE"><code class="sig-name">Py_GE</code></dt>
+  <dt id="c:macro:Py_GE" data-pagefind-title="Py_GE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_GE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3181,7 +3183,7 @@ set an exception condition.</p>
 </table>
 <p>The following macro is defined to ease writing rich comparison functions:</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_RETURN_RICHCOMPARE"><code class="sig-name">Py_RETURN_RICHCOMPARE(VAL_A, VAL_B, op)</code></dt>
+  <dt id="c:macro:Py_RETURN_RICHCOMPARE" data-pagefind-title="Py_RETURN_RICHCOMPARE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_RETURN_RICHCOMPARE(VAL_A, VAL_B, op)</code></dt>
   <dd><p>Return <code>Py_True</code> or <code>Py_False</code> from the function, depending on the
 result of a comparison.
 VAL_A and VAL_B must be orderable by C comparison operators (for example,
@@ -3209,7 +3211,7 @@ comparisons.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_weaklistoffset"><code class="sig-name">Py_ssize_t PyTypeObject.tp_weaklistoffset</code></dt>
+  <dt id="c:member:PyTypeObject.tp_weaklistoffset" data-pagefind-title="PyTypeObject.tp_weaklistoffset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyTypeObject.tp_weaklistoffset</code></dt>
   <dd><p>While this field is still supported, <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_MANAGED_WEAKREF"><code class="xref c macro docutils literal">Py_TPFLAGS_MANAGED_WEAKREF</code></a>
 should be used instead, if at all possible.</p>
 <p>If the instances of this type are weakly referenceable, this field is greater
@@ -3235,7 +3237,7 @@ to indicate that it is unsafe to use this field.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_iter"><code class="sig-name">getiterfunc PyTypeObject.tp_iter</code></dt>
+  <dt id="c:member:PyTypeObject.tp_iter" data-pagefind-title="PyTypeObject.tp_iter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getiterfunc PyTypeObject.tp_iter</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_iter</pre>
@@ -3251,7 +3253,7 @@ object.  Its presence normally signals that the instances of this type are
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_iternext"><code class="sig-name">iternextfunc PyTypeObject.tp_iternext</code></dt>
+  <dt id="c:member:PyTypeObject.tp_iternext" data-pagefind-title="PyTypeObject.tp_iternext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iternextfunc PyTypeObject.tp_iternext</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_iternext</pre>
@@ -3273,7 +3275,7 @@ instance).</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_methods"><code class="sig-name">struct PyMethodDef* PyTypeObject.tp_methods</code></dt>
+  <dt id="c:member:PyTypeObject.tp_methods" data-pagefind-title="PyTypeObject.tp_methods" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">struct PyMethodDef* PyTypeObject.tp_methods</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_methods</pre>
@@ -3288,7 +3290,7 @@ different mechanism).</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_members"><code class="sig-name">struct PyMemberDef* PyTypeObject.tp_members</code></dt>
+  <dt id="c:member:PyTypeObject.tp_members" data-pagefind-title="PyTypeObject.tp_members" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">struct PyMemberDef* PyTypeObject.tp_members</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_members</pre>
@@ -3304,7 +3306,7 @@ different mechanism).</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_getset"><code class="sig-name">struct PyGetSetDef* PyTypeObject.tp_getset</code></dt>
+  <dt id="c:member:PyTypeObject.tp_getset" data-pagefind-title="PyTypeObject.tp_getset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">struct PyGetSetDef* PyTypeObject.tp_getset</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_getset</pre>
@@ -3319,7 +3321,7 @@ through a different mechanism).</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_base"><code class="sig-name">PyTypeObject* PyTypeObject.tp_base</code></dt>
+  <dt id="c:member:PyTypeObject.tp_base" data-pagefind-title="PyTypeObject.tp_base" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject* PyTypeObject.tp_base</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_base</pre>
@@ -3349,7 +3351,7 @@ programmers is known as the type <a class="reference internal" href="../library/
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_dict"><code class="sig-name">PyObject* PyTypeObject.tp_dict</code></dt>
+  <dt id="c:member:PyTypeObject.tp_dict" data-pagefind-title="PyTypeObject.tp_dict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyTypeObject.tp_dict</code></dt>
   <dd><p>The type’s dictionary is stored here by <a class="reference internal" href="type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready()</code></a>.</p>
 <p>This field should normally be initialized to <code>NULL</code> before PyType_Ready is
 called; it may also be initialized to a dictionary containing initial attributes
@@ -3381,7 +3383,7 @@ dictionary to it.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_descr_get"><code class="sig-name">descrgetfunc PyTypeObject.tp_descr_get</code></dt>
+  <dt id="c:member:PyTypeObject.tp_descr_get" data-pagefind-title="PyTypeObject.tp_descr_get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">descrgetfunc PyTypeObject.tp_descr_get</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_descr_get</pre>
@@ -3395,7 +3397,7 @@ dictionary to it.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_descr_set"><code class="sig-name">descrsetfunc PyTypeObject.tp_descr_set</code></dt>
+  <dt id="c:member:PyTypeObject.tp_descr_set" data-pagefind-title="PyTypeObject.tp_descr_set" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">descrsetfunc PyTypeObject.tp_descr_set</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_descr_set</pre>
@@ -3411,7 +3413,7 @@ a descriptor’s value.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_dictoffset"><code class="sig-name">Py_ssize_t PyTypeObject.tp_dictoffset</code></dt>
+  <dt id="c:member:PyTypeObject.tp_dictoffset" data-pagefind-title="PyTypeObject.tp_dictoffset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyTypeObject.tp_dictoffset</code></dt>
   <dd><p>While this field is still supported, <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_MANAGED_DICT"><code class="xref c macro docutils literal">Py_TPFLAGS_MANAGED_DICT</code></a> should be
 used instead, if at all possible.</p>
 <p>If the instances of this type have a dictionary containing instance variables,
@@ -3443,7 +3445,7 @@ that it is unsafe to use this field.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_init"><code class="sig-name">initproc PyTypeObject.tp_init</code></dt>
+  <dt id="c:member:PyTypeObject.tp_init" data-pagefind-title="PyTypeObject.tp_init" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">initproc PyTypeObject.tp_init</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_init</pre>
@@ -3473,7 +3475,7 @@ subtype of the original type, the subtype’s <a class="reference internal" href
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_alloc"><code class="sig-name">allocfunc PyTypeObject.tp_alloc</code></dt>
+  <dt id="c:member:PyTypeObject.tp_alloc" data-pagefind-title="PyTypeObject.tp_alloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">allocfunc PyTypeObject.tp_alloc</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_alloc</pre>
@@ -3493,7 +3495,7 @@ subtype of the original type, the subtype’s <a class="reference internal" href
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_new"><code class="sig-name">newfunc PyTypeObject.tp_new</code></dt>
+  <dt id="c:member:PyTypeObject.tp_new" data-pagefind-title="PyTypeObject.tp_new" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">newfunc PyTypeObject.tp_new</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_new</pre>
@@ -3528,7 +3530,7 @@ instances, like a factory function.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_free"><code class="sig-name">freefunc PyTypeObject.tp_free</code></dt>
+  <dt id="c:member:PyTypeObject.tp_free" data-pagefind-title="PyTypeObject.tp_free" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">freefunc PyTypeObject.tp_free</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_free</pre>
@@ -3554,7 +3556,7 @@ to <a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_Del
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_is_gc"><code class="sig-name">inquiry PyTypeObject.tp_is_gc</code></dt>
+  <dt id="c:member:PyTypeObject.tp_is_gc" data-pagefind-title="PyTypeObject.tp_is_gc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">inquiry PyTypeObject.tp_is_gc</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_is_gc</pre>
@@ -3580,7 +3582,7 @@ and <a href="typeobj.html#heap-types">dynamically allocated types</a>.)</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_bases"><code class="sig-name">PyObject* PyTypeObject.tp_bases</code></dt>
+  <dt id="c:member:PyTypeObject.tp_bases" data-pagefind-title="PyTypeObject.tp_bases" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyTypeObject.tp_bases</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_bases</pre>
@@ -3603,7 +3605,7 @@ but some slots will only be inherited from the first base.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_mro"><code class="sig-name">PyObject* PyTypeObject.tp_mro</code></dt>
+  <dt id="c:member:PyTypeObject.tp_mro" data-pagefind-title="PyTypeObject.tp_mro" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyTypeObject.tp_mro</code></dt>
   <dd><p>Tuple containing the expanded set of base types, starting with the type itself
 and ending with <a class="reference internal" href="../library/functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a>, in Method Resolution Order.</p>
 <p>This field should be set to <code>NULL</code> and treated as read-only.
@@ -3614,14 +3616,14 @@ Python will fill it in when the type is <a class="reference internal" href="type
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_cache"><code class="sig-name">PyObject* PyTypeObject.tp_cache</code></dt>
+  <dt id="c:member:PyTypeObject.tp_cache" data-pagefind-title="PyTypeObject.tp_cache" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyTypeObject.tp_cache</code></dt>
   <dd><p>Unused.  Internal use only.</p>
 <p><strong>Inheritance:</strong></p>
 <p>This field is not inherited.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_subclasses"><code class="sig-name">void* PyTypeObject.tp_subclasses</code></dt>
+  <dt id="c:member:PyTypeObject.tp_subclasses" data-pagefind-title="PyTypeObject.tp_subclasses" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyTypeObject.tp_subclasses</code></dt>
   <dd><p>A collection of subclasses.  Internal use only.  May be an invalid pointer.</p>
 <p>To get a list of subclasses, call the Python method
 <a class="reference internal" href="../reference/datamodel.html#py:method:type.__subclasses__"><code class="xref py method docutils literal">__subclasses__()</code></a>.</p>
@@ -3635,7 +3637,7 @@ The type was changed to :c:expr:`void*` to indicate this.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_weaklist"><code class="sig-name">PyObject* PyTypeObject.tp_weaklist</code></dt>
+  <dt id="c:member:PyTypeObject.tp_weaklist" data-pagefind-title="PyTypeObject.tp_weaklist" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyTypeObject.tp_weaklist</code></dt>
   <dd><p>Weak reference list head, for weak references to this type object.  Not
 inherited.  Internal use only.</p>
 <div class="versionchanged">
@@ -3650,7 +3652,7 @@ on <code>PyInterpreterState</code>.  Use the public C-API or the internal
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_del"><code class="sig-name">destructor PyTypeObject.tp_del</code></dt>
+  <dt id="c:member:PyTypeObject.tp_del" data-pagefind-title="PyTypeObject.tp_del" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">destructor PyTypeObject.tp_del</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_del</pre>
@@ -3659,14 +3661,14 @@ on <code>PyInterpreterState</code>.  Use the public C-API or the internal
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_version_tag"><code class="sig-name">unsigned int PyTypeObject.tp_version_tag</code></dt>
+  <dt id="c:member:PyTypeObject.tp_version_tag" data-pagefind-title="PyTypeObject.tp_version_tag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned int PyTypeObject.tp_version_tag</code></dt>
   <dd><p>Used to index into the method cache.  Internal use only.</p>
 <p><strong>Inheritance:</strong></p>
 <p>This field is not inherited.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_finalize"><code class="sig-name">destructor PyTypeObject.tp_finalize</code></dt>
+  <dt id="c:member:PyTypeObject.tp_finalize" data-pagefind-title="PyTypeObject.tp_finalize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">destructor PyTypeObject.tp_finalize</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_finalize</pre>
@@ -3838,7 +3840,7 @@ slots.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_vectorcall"><code class="sig-name">vectorcallfunc PyTypeObject.tp_vectorcall</code></dt>
+  <dt id="c:member:PyTypeObject.tp_vectorcall" data-pagefind-title="PyTypeObject.tp_vectorcall" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">vectorcallfunc PyTypeObject.tp_vectorcall</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_vectorcall</pre>
@@ -3883,7 +3885,7 @@ overridden (using <a href="#" class="broken-link"><code class="xref py function 
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTypeObject.tp_watched"><code class="sig-name">unsigned char PyTypeObject.tp_watched</code></dt>
+  <dt id="c:member:PyTypeObject.tp_watched" data-pagefind-title="PyTypeObject.tp_watched" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned char PyTypeObject.tp_watched</code></dt>
   <dd><p>Internal. Do not use.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -3924,7 +3926,7 @@ flag set.</p>
 <pre class="directive-error-source">.. sectionauthor:: Amaury Forgeot d'Arc</pre>
 </div>
 <dl class="c type">
-  <dt id="c:type:PyNumberMethods"><code class="sig-name">PyNumberMethods</code></dt>
+  <dt id="c:type:PyNumberMethods" data-pagefind-title="PyNumberMethods" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyNumberMethods</code></dt>
   <dd><p>This structure holds pointers to the functions which an object uses to
 implement the number protocol.  Each function is used by the function of
 similar name documented in the <a href="number.html#number">Number Protocol</a> section.</p>
@@ -3990,7 +3992,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_add"><code class="sig-name">binaryfunc PyNumberMethods.nb_add</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_add" data-pagefind-title="PyNumberMethods.nb_add" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_add</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_add</pre>
@@ -3998,7 +4000,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_subtract"><code class="sig-name">binaryfunc PyNumberMethods.nb_subtract</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_subtract" data-pagefind-title="PyNumberMethods.nb_subtract" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_subtract</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_subtract</pre>
@@ -4006,7 +4008,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_multiply"><code class="sig-name">binaryfunc PyNumberMethods.nb_multiply</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_multiply" data-pagefind-title="PyNumberMethods.nb_multiply" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_multiply</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_multiply</pre>
@@ -4014,7 +4016,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_remainder"><code class="sig-name">binaryfunc PyNumberMethods.nb_remainder</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_remainder" data-pagefind-title="PyNumberMethods.nb_remainder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_remainder</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_remainder</pre>
@@ -4022,7 +4024,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_divmod"><code class="sig-name">binaryfunc PyNumberMethods.nb_divmod</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_divmod" data-pagefind-title="PyNumberMethods.nb_divmod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_divmod</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_divmod</pre>
@@ -4030,7 +4032,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_power"><code class="sig-name">ternaryfunc PyNumberMethods.nb_power</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_power" data-pagefind-title="PyNumberMethods.nb_power" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ternaryfunc PyNumberMethods.nb_power</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_power</pre>
@@ -4038,7 +4040,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_negative"><code class="sig-name">unaryfunc PyNumberMethods.nb_negative</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_negative" data-pagefind-title="PyNumberMethods.nb_negative" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unaryfunc PyNumberMethods.nb_negative</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_negative</pre>
@@ -4046,7 +4048,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_positive"><code class="sig-name">unaryfunc PyNumberMethods.nb_positive</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_positive" data-pagefind-title="PyNumberMethods.nb_positive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unaryfunc PyNumberMethods.nb_positive</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_positive</pre>
@@ -4054,7 +4056,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_absolute"><code class="sig-name">unaryfunc PyNumberMethods.nb_absolute</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_absolute" data-pagefind-title="PyNumberMethods.nb_absolute" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unaryfunc PyNumberMethods.nb_absolute</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_absolute</pre>
@@ -4062,7 +4064,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_bool"><code class="sig-name">inquiry PyNumberMethods.nb_bool</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_bool" data-pagefind-title="PyNumberMethods.nb_bool" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">inquiry PyNumberMethods.nb_bool</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_bool</pre>
@@ -4070,7 +4072,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_invert"><code class="sig-name">unaryfunc PyNumberMethods.nb_invert</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_invert" data-pagefind-title="PyNumberMethods.nb_invert" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unaryfunc PyNumberMethods.nb_invert</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_invert</pre>
@@ -4078,7 +4080,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_lshift"><code class="sig-name">binaryfunc PyNumberMethods.nb_lshift</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_lshift" data-pagefind-title="PyNumberMethods.nb_lshift" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_lshift</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_lshift</pre>
@@ -4086,7 +4088,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_rshift"><code class="sig-name">binaryfunc PyNumberMethods.nb_rshift</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_rshift" data-pagefind-title="PyNumberMethods.nb_rshift" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_rshift</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_rshift</pre>
@@ -4094,7 +4096,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_and"><code class="sig-name">binaryfunc PyNumberMethods.nb_and</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_and" data-pagefind-title="PyNumberMethods.nb_and" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_and</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_and</pre>
@@ -4102,7 +4104,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_xor"><code class="sig-name">binaryfunc PyNumberMethods.nb_xor</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_xor" data-pagefind-title="PyNumberMethods.nb_xor" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_xor</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_xor</pre>
@@ -4110,7 +4112,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_or"><code class="sig-name">binaryfunc PyNumberMethods.nb_or</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_or" data-pagefind-title="PyNumberMethods.nb_or" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_or</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_or</pre>
@@ -4118,7 +4120,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_int"><code class="sig-name">unaryfunc PyNumberMethods.nb_int</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_int" data-pagefind-title="PyNumberMethods.nb_int" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unaryfunc PyNumberMethods.nb_int</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_int</pre>
@@ -4126,11 +4128,11 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_reserved"><code class="sig-name">void *PyNumberMethods.nb_reserved</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_reserved" data-pagefind-title="PyNumberMethods.nb_reserved" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void *PyNumberMethods.nb_reserved</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_float"><code class="sig-name">unaryfunc PyNumberMethods.nb_float</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_float" data-pagefind-title="PyNumberMethods.nb_float" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unaryfunc PyNumberMethods.nb_float</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_float</pre>
@@ -4138,7 +4140,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_inplace_add"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_add</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_inplace_add" data-pagefind-title="PyNumberMethods.nb_inplace_add" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_add</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_inplace_add</pre>
@@ -4146,7 +4148,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_inplace_subtract"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_subtract</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_inplace_subtract" data-pagefind-title="PyNumberMethods.nb_inplace_subtract" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_subtract</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_inplace_subtract</pre>
@@ -4154,7 +4156,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_inplace_multiply"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_multiply</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_inplace_multiply" data-pagefind-title="PyNumberMethods.nb_inplace_multiply" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_multiply</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_inplace_multiply</pre>
@@ -4162,7 +4164,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_inplace_remainder"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_remainder</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_inplace_remainder" data-pagefind-title="PyNumberMethods.nb_inplace_remainder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_remainder</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_inplace_remainder</pre>
@@ -4170,7 +4172,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_inplace_power"><code class="sig-name">ternaryfunc PyNumberMethods.nb_inplace_power</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_inplace_power" data-pagefind-title="PyNumberMethods.nb_inplace_power" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ternaryfunc PyNumberMethods.nb_inplace_power</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_inplace_power</pre>
@@ -4178,7 +4180,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_inplace_lshift"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_lshift</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_inplace_lshift" data-pagefind-title="PyNumberMethods.nb_inplace_lshift" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_lshift</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_inplace_lshift</pre>
@@ -4186,7 +4188,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_inplace_rshift"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_rshift</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_inplace_rshift" data-pagefind-title="PyNumberMethods.nb_inplace_rshift" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_rshift</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_inplace_rshift</pre>
@@ -4194,7 +4196,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_inplace_and"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_and</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_inplace_and" data-pagefind-title="PyNumberMethods.nb_inplace_and" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_and</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_inplace_and</pre>
@@ -4202,7 +4204,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_inplace_xor"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_xor</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_inplace_xor" data-pagefind-title="PyNumberMethods.nb_inplace_xor" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_xor</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_inplace_xor</pre>
@@ -4210,7 +4212,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_inplace_or"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_or</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_inplace_or" data-pagefind-title="PyNumberMethods.nb_inplace_or" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_or</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_inplace_or</pre>
@@ -4218,7 +4220,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_floor_divide"><code class="sig-name">binaryfunc PyNumberMethods.nb_floor_divide</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_floor_divide" data-pagefind-title="PyNumberMethods.nb_floor_divide" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_floor_divide</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_floor_divide</pre>
@@ -4226,7 +4228,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_true_divide"><code class="sig-name">binaryfunc PyNumberMethods.nb_true_divide</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_true_divide" data-pagefind-title="PyNumberMethods.nb_true_divide" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_true_divide</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_true_divide</pre>
@@ -4234,7 +4236,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_inplace_floor_divide"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_floor_divide</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_inplace_floor_divide" data-pagefind-title="PyNumberMethods.nb_inplace_floor_divide" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_floor_divide</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_inplace_floor_divide</pre>
@@ -4242,7 +4244,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_inplace_true_divide"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_true_divide</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_inplace_true_divide" data-pagefind-title="PyNumberMethods.nb_inplace_true_divide" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_true_divide</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_inplace_true_divide</pre>
@@ -4250,7 +4252,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_index"><code class="sig-name">unaryfunc PyNumberMethods.nb_index</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_index" data-pagefind-title="PyNumberMethods.nb_index" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unaryfunc PyNumberMethods.nb_index</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_index</pre>
@@ -4258,7 +4260,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_matrix_multiply"><code class="sig-name">binaryfunc PyNumberMethods.nb_matrix_multiply</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_matrix_multiply" data-pagefind-title="PyNumberMethods.nb_matrix_multiply" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_matrix_multiply</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_matrix_multiply</pre>
@@ -4266,7 +4268,7 @@ Python 3.0.1.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyNumberMethods.nb_inplace_matrix_multiply"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_matrix_multiply</code></dt>
+  <dt id="c:member:PyNumberMethods.nb_inplace_matrix_multiply" data-pagefind-title="PyNumberMethods.nb_inplace_matrix_multiply" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyNumberMethods.nb_inplace_matrix_multiply</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_nb_inplace_matrix_multiply</pre>
@@ -4280,13 +4282,13 @@ Python 3.0.1.</p>
 <pre class="directive-error-source">.. sectionauthor:: Amaury Forgeot d'Arc</pre>
 </div>
 <dl class="c type">
-  <dt id="c:type:PyMappingMethods"><code class="sig-name">PyMappingMethods</code></dt>
+  <dt id="c:type:PyMappingMethods" data-pagefind-title="PyMappingMethods" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyMappingMethods</code></dt>
   <dd><p>This structure holds pointers to the functions which an object uses to
 implement the mapping protocol.  It has three members:</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyMappingMethods.mp_length"><code class="sig-name">lenfunc PyMappingMethods.mp_length</code></dt>
+  <dt id="c:member:PyMappingMethods.mp_length" data-pagefind-title="PyMappingMethods.mp_length" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lenfunc PyMappingMethods.mp_length</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_mp_length</pre>
@@ -4297,7 +4299,7 @@ implement the mapping protocol.  It has three members:</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyMappingMethods.mp_subscript"><code class="sig-name">binaryfunc PyMappingMethods.mp_subscript</code></dt>
+  <dt id="c:member:PyMappingMethods.mp_subscript" data-pagefind-title="PyMappingMethods.mp_subscript" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PyMappingMethods.mp_subscript</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_mp_subscript</pre>
@@ -4310,7 +4312,7 @@ otherwise.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyMappingMethods.mp_ass_subscript"><code class="sig-name">objobjargproc PyMappingMethods.mp_ass_subscript</code></dt>
+  <dt id="c:member:PyMappingMethods.mp_ass_subscript" data-pagefind-title="PyMappingMethods.mp_ass_subscript" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">objobjargproc PyMappingMethods.mp_ass_subscript</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_mp_ass_subscript</pre>
@@ -4330,13 +4332,13 @@ assignment and deletion.</p>
 <pre class="directive-error-source">.. sectionauthor:: Amaury Forgeot d'Arc</pre>
 </div>
 <dl class="c type">
-  <dt id="c:type:PySequenceMethods"><code class="sig-name">PySequenceMethods</code></dt>
+  <dt id="c:type:PySequenceMethods" data-pagefind-title="PySequenceMethods" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PySequenceMethods</code></dt>
   <dd><p>This structure holds pointers to the functions which an object uses to
 implement the sequence protocol.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PySequenceMethods.sq_length"><code class="sig-name">lenfunc PySequenceMethods.sq_length</code></dt>
+  <dt id="c:member:PySequenceMethods.sq_length" data-pagefind-title="PySequenceMethods.sq_length" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lenfunc PySequenceMethods.sq_length</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_sq_length</pre>
@@ -4348,7 +4350,7 @@ and the <a class="reference internal" href="typeobj.html#c:member:PySequenceMeth
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PySequenceMethods.sq_concat"><code class="sig-name">binaryfunc PySequenceMethods.sq_concat</code></dt>
+  <dt id="c:member:PySequenceMethods.sq_concat" data-pagefind-title="PySequenceMethods.sq_concat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PySequenceMethods.sq_concat</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_sq_concat</pre>
@@ -4359,7 +4361,7 @@ addition via the <a class="reference internal" href="typeobj.html#c:member:PyNum
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PySequenceMethods.sq_repeat"><code class="sig-name">ssizeargfunc PySequenceMethods.sq_repeat</code></dt>
+  <dt id="c:member:PySequenceMethods.sq_repeat" data-pagefind-title="PySequenceMethods.sq_repeat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ssizeargfunc PySequenceMethods.sq_repeat</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_sq_repeat</pre>
@@ -4370,7 +4372,7 @@ multiplication via the <a class="reference internal" href="typeobj.html#c:member
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PySequenceMethods.sq_item"><code class="sig-name">ssizeargfunc PySequenceMethods.sq_item</code></dt>
+  <dt id="c:member:PySequenceMethods.sq_item" data-pagefind-title="PySequenceMethods.sq_item" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ssizeargfunc PySequenceMethods.sq_item</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_sq_item</pre>
@@ -4387,7 +4389,7 @@ the index is passed as is to the function.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PySequenceMethods.sq_ass_item"><code class="sig-name">ssizeobjargproc PySequenceMethods.sq_ass_item</code></dt>
+  <dt id="c:member:PySequenceMethods.sq_ass_item" data-pagefind-title="PySequenceMethods.sq_ass_item" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ssizeobjargproc PySequenceMethods.sq_ass_item</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_sq_ass_item</pre>
@@ -4401,7 +4403,7 @@ item assignment and deletion.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PySequenceMethods.sq_contains"><code class="sig-name">objobjproc PySequenceMethods.sq_contains</code></dt>
+  <dt id="c:member:PySequenceMethods.sq_contains" data-pagefind-title="PySequenceMethods.sq_contains" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">objobjproc PySequenceMethods.sq_contains</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_sq_contains</pre>
@@ -4413,7 +4415,7 @@ finds a match.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PySequenceMethods.sq_inplace_concat"><code class="sig-name">binaryfunc PySequenceMethods.sq_inplace_concat</code></dt>
+  <dt id="c:member:PySequenceMethods.sq_inplace_concat" data-pagefind-title="PySequenceMethods.sq_inplace_concat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">binaryfunc PySequenceMethods.sq_inplace_concat</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_sq_inplace_concat</pre>
@@ -4427,7 +4429,7 @@ via the <a class="reference internal" href="typeobj.html#c:member:PyNumberMethod
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PySequenceMethods.sq_inplace_repeat"><code class="sig-name">ssizeargfunc PySequenceMethods.sq_inplace_repeat</code></dt>
+  <dt id="c:member:PySequenceMethods.sq_inplace_repeat" data-pagefind-title="PySequenceMethods.sq_inplace_repeat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ssizeargfunc PySequenceMethods.sq_inplace_repeat</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_sq_inplace_repeat</pre>
@@ -4455,14 +4457,14 @@ via the <a class="reference internal" href="typeobj.html#c:member:PyNumberMethod
 <pre class="directive-error-source">.. sectionauthor:: Stefan Krah</pre>
 </div>
 <dl class="c type">
-  <dt id="c:type:PyBufferProcs"><code class="sig-name">PyBufferProcs</code></dt>
+  <dt id="c:type:PyBufferProcs" data-pagefind-title="PyBufferProcs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBufferProcs</code></dt>
   <dd><p>This structure holds pointers to the functions required by the
 <a href="buffer.html#bufferobjects">Buffer protocol</a>. The protocol defines how
 an exporter object can expose its internal data to consumer objects.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyBufferProcs.bf_getbuffer"><code class="sig-name">getbufferproc PyBufferProcs.bf_getbuffer</code></dt>
+  <dt id="c:member:PyBufferProcs.bf_getbuffer" data-pagefind-title="PyBufferProcs.bf_getbuffer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getbufferproc PyBufferProcs.bf_getbuffer</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_bf_getbuffer</pre>
@@ -4514,7 +4516,7 @@ wraps this function.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyBufferProcs.bf_releasebuffer"><code class="sig-name">releasebufferproc PyBufferProcs.bf_releasebuffer</code></dt>
+  <dt id="c:member:PyBufferProcs.bf_releasebuffer" data-pagefind-title="PyBufferProcs.bf_releasebuffer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">releasebufferproc PyBufferProcs.bf_releasebuffer</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_bf_releasebuffer</pre>
@@ -4553,7 +4555,7 @@ wraps this function.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 </div>
 <dl class="c type">
-  <dt id="c:type:PyAsyncMethods"><code class="sig-name">PyAsyncMethods</code></dt>
+  <dt id="c:type:PyAsyncMethods" data-pagefind-title="PyAsyncMethods" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyAsyncMethods</code></dt>
   <dd><p>This structure holds pointers to the functions required to implement
 <a class="reference internal" href="../glossary.html#term-awaitable"><span class="xref std std-term">awaitable</span></a> and <a class="reference internal" href="../glossary.html#term-asynchronous-iterator"><span class="xref std std-term">asynchronous iterator</span></a> objects.</p>
 <p>Here is the structure definition:</p>
@@ -4567,7 +4569,7 @@ wraps this function.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyAsyncMethods.am_await"><code class="sig-name">unaryfunc PyAsyncMethods.am_await</code></dt>
+  <dt id="c:member:PyAsyncMethods.am_await" data-pagefind-title="PyAsyncMethods.am_await" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unaryfunc PyAsyncMethods.am_await</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_am_await</pre>
@@ -4581,7 +4583,7 @@ must return <code>1</code> for it.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyAsyncMethods.am_aiter"><code class="sig-name">unaryfunc PyAsyncMethods.am_aiter</code></dt>
+  <dt id="c:member:PyAsyncMethods.am_aiter" data-pagefind-title="PyAsyncMethods.am_aiter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unaryfunc PyAsyncMethods.am_aiter</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_am_aiter</pre>
@@ -4596,7 +4598,7 @@ asynchronous iteration protocol.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyAsyncMethods.am_anext"><code class="sig-name">unaryfunc PyAsyncMethods.am_anext</code></dt>
+  <dt id="c:member:PyAsyncMethods.am_anext" data-pagefind-title="PyAsyncMethods.am_anext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unaryfunc PyAsyncMethods.am_anext</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_am_anext</pre>
@@ -4610,7 +4612,7 @@ This slot may be set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyAsyncMethods.am_send"><code class="sig-name">sendfunc PyAsyncMethods.am_send</code></dt>
+  <dt id="c:member:PyAsyncMethods.am_send" data-pagefind-title="PyAsyncMethods.am_send" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sendfunc PyAsyncMethods.am_send</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_am_send</pre>
@@ -4628,7 +4630,7 @@ This slot may be set to <code>NULL</code>.</p>
 <a id="slot-typedefs-1"></a>
 <h2 id="slot-type-typedefs">Slot Type typedefs</h2>
 <dl class="c type">
-  <dt id="c:type:allocfunc"><code class="sig-name">PyObject *(*allocfunc)(PyTypeObject *cls, Py_ssize_t nitems)</code></dt>
+  <dt id="c:type:allocfunc" data-pagefind-title="allocfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *(*allocfunc)(PyTypeObject *cls, Py_ssize_t nitems)</code></dt>
   <dd><p>The purpose of this function is to separate memory allocation from memory
 initialization.  It should return a pointer to a block of memory of adequate
 length for the instance, suitably aligned, and initialized to zeros, but with
@@ -4643,126 +4645,126 @@ allocate additional memory; that should be done by <a class="reference internal"
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:destructor"><code class="sig-name">void (*destructor)(PyObject *)</code></dt>
+  <dt id="c:type:destructor" data-pagefind-title="destructor" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void (*destructor)(PyObject *)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:freefunc"><code class="sig-name">void (*freefunc)(void *)</code></dt>
+  <dt id="c:type:freefunc" data-pagefind-title="freefunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void (*freefunc)(void *)</code></dt>
   <dd><p>See <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a>.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:newfunc"><code class="sig-name">PyObject *(*newfunc)(PyTypeObject *, PyObject *, PyObject *)</code></dt>
+  <dt id="c:type:newfunc" data-pagefind-title="newfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *(*newfunc)(PyTypeObject *, PyObject *, PyObject *)</code></dt>
   <dd><p>See <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a>.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:initproc"><code class="sig-name">int (*initproc)(PyObject *, PyObject *, PyObject *)</code></dt>
+  <dt id="c:type:initproc" data-pagefind-title="initproc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*initproc)(PyObject *, PyObject *, PyObject *)</code></dt>
   <dd><p>See <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_init"><code class="xref c member docutils literal">tp_init</code></a>.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:reprfunc"><code class="sig-name">PyObject *(*reprfunc)(PyObject *)</code></dt>
+  <dt id="c:type:reprfunc" data-pagefind-title="reprfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *(*reprfunc)(PyObject *)</code></dt>
   <dd><p>See <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_repr"><code class="xref c member docutils literal">tp_repr</code></a>.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:getattrfunc"><code class="sig-name">PyObject *(*getattrfunc)(PyObject *self, char *attr)</code></dt>
+  <dt id="c:type:getattrfunc" data-pagefind-title="getattrfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *(*getattrfunc)(PyObject *self, char *attr)</code></dt>
   <dd><p>Return the value of the named attribute for the object.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:setattrfunc"><code class="sig-name">int (*setattrfunc)(PyObject *self, char *attr, PyObject *value)</code></dt>
+  <dt id="c:type:setattrfunc" data-pagefind-title="setattrfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*setattrfunc)(PyObject *self, char *attr, PyObject *value)</code></dt>
   <dd><p>Set the value of the named attribute for the object.
 The value argument is set to <code>NULL</code> to delete the attribute.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:getattrofunc"><code class="sig-name">PyObject *(*getattrofunc)(PyObject *self, PyObject *attr)</code></dt>
+  <dt id="c:type:getattrofunc" data-pagefind-title="getattrofunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *(*getattrofunc)(PyObject *self, PyObject *attr)</code></dt>
   <dd><p>Return the value of the named attribute for the object.</p>
 <p>See <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattro"><code class="xref c member docutils literal">tp_getattro</code></a>.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:setattrofunc"><code class="sig-name">int (*setattrofunc)(PyObject *self, PyObject *attr, PyObject *value)</code></dt>
+  <dt id="c:type:setattrofunc" data-pagefind-title="setattrofunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*setattrofunc)(PyObject *self, PyObject *attr, PyObject *value)</code></dt>
   <dd><p>Set the value of the named attribute for the object.
 The value argument is set to <code>NULL</code> to delete the attribute.</p>
 <p>See <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattro"><code class="xref c member docutils literal">tp_setattro</code></a>.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:descrgetfunc"><code class="sig-name">PyObject *(*descrgetfunc)(PyObject *, PyObject *, PyObject *)</code></dt>
+  <dt id="c:type:descrgetfunc" data-pagefind-title="descrgetfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *(*descrgetfunc)(PyObject *, PyObject *, PyObject *)</code></dt>
   <dd><p>See <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_descr_get"><code class="xref c member docutils literal">tp_descr_get</code></a>.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:descrsetfunc"><code class="sig-name">int (*descrsetfunc)(PyObject *, PyObject *, PyObject *)</code></dt>
+  <dt id="c:type:descrsetfunc" data-pagefind-title="descrsetfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*descrsetfunc)(PyObject *, PyObject *, PyObject *)</code></dt>
   <dd><p>See <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_descr_set"><code class="xref c member docutils literal">tp_descr_set</code></a>.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:hashfunc"><code class="sig-name">Py_hash_t (*hashfunc)(PyObject *)</code></dt>
+  <dt id="c:type:hashfunc" data-pagefind-title="hashfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_hash_t (*hashfunc)(PyObject *)</code></dt>
   <dd><p>See <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_hash"><code class="xref c member docutils literal">tp_hash</code></a>.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:richcmpfunc"><code class="sig-name">PyObject *(*richcmpfunc)(PyObject *, PyObject *, int)</code></dt>
+  <dt id="c:type:richcmpfunc" data-pagefind-title="richcmpfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *(*richcmpfunc)(PyObject *, PyObject *, int)</code></dt>
   <dd><p>See <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_richcompare"><code class="xref c member docutils literal">tp_richcompare</code></a>.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:getiterfunc"><code class="sig-name">PyObject *(*getiterfunc)(PyObject *)</code></dt>
+  <dt id="c:type:getiterfunc" data-pagefind-title="getiterfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *(*getiterfunc)(PyObject *)</code></dt>
   <dd><p>See <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_iter"><code class="xref c member docutils literal">tp_iter</code></a>.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:iternextfunc"><code class="sig-name">PyObject *(*iternextfunc)(PyObject *)</code></dt>
+  <dt id="c:type:iternextfunc" data-pagefind-title="iternextfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *(*iternextfunc)(PyObject *)</code></dt>
   <dd><p>See <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_iternext"><code class="xref c member docutils literal">tp_iternext</code></a>.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:lenfunc"><code class="sig-name">Py_ssize_t (*lenfunc)(PyObject *)</code></dt>
+  <dt id="c:type:lenfunc" data-pagefind-title="lenfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t (*lenfunc)(PyObject *)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:getbufferproc"><code class="sig-name">int (*getbufferproc)(PyObject *, Py_buffer *, int)</code></dt>
+  <dt id="c:type:getbufferproc" data-pagefind-title="getbufferproc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*getbufferproc)(PyObject *, Py_buffer *, int)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:releasebufferproc"><code class="sig-name">void (*releasebufferproc)(PyObject *, Py_buffer *)</code></dt>
+  <dt id="c:type:releasebufferproc" data-pagefind-title="releasebufferproc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void (*releasebufferproc)(PyObject *, Py_buffer *)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:unaryfunc"><code class="sig-name">PyObject *(*unaryfunc)(PyObject *)</code></dt>
+  <dt id="c:type:unaryfunc" data-pagefind-title="unaryfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *(*unaryfunc)(PyObject *)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:binaryfunc"><code class="sig-name">PyObject *(*binaryfunc)(PyObject *, PyObject *)</code></dt>
+  <dt id="c:type:binaryfunc" data-pagefind-title="binaryfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *(*binaryfunc)(PyObject *, PyObject *)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:sendfunc"><code class="sig-name">PySendResult (*sendfunc)(PyObject *, PyObject *, PyObject **)</code></dt>
+  <dt id="c:type:sendfunc" data-pagefind-title="sendfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PySendResult (*sendfunc)(PyObject *, PyObject *, PyObject **)</code></dt>
   <dd><p>See <a class="reference internal" href="typeobj.html#c:member:PyAsyncMethods.am_send"><code class="xref c member docutils literal">am_send</code></a>.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:ternaryfunc"><code class="sig-name">PyObject *(*ternaryfunc)(PyObject *, PyObject *, PyObject *)</code></dt>
+  <dt id="c:type:ternaryfunc" data-pagefind-title="ternaryfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *(*ternaryfunc)(PyObject *, PyObject *, PyObject *)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:ssizeargfunc"><code class="sig-name">PyObject *(*ssizeargfunc)(PyObject *, Py_ssize_t)</code></dt>
+  <dt id="c:type:ssizeargfunc" data-pagefind-title="ssizeargfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *(*ssizeargfunc)(PyObject *, Py_ssize_t)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:ssizeobjargproc"><code class="sig-name">int (*ssizeobjargproc)(PyObject *, Py_ssize_t, PyObject *)</code></dt>
+  <dt id="c:type:ssizeobjargproc" data-pagefind-title="ssizeobjargproc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*ssizeobjargproc)(PyObject *, Py_ssize_t, PyObject *)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:objobjproc"><code class="sig-name">int (*objobjproc)(PyObject *, PyObject *)</code></dt>
+  <dt id="c:type:objobjproc" data-pagefind-title="objobjproc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*objobjproc)(PyObject *, PyObject *)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:objobjargproc"><code class="sig-name">int (*objobjargproc)(PyObject *, PyObject *, PyObject *)</code></dt>
+  <dt id="c:type:objobjargproc" data-pagefind-title="objobjargproc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*objobjargproc)(PyObject *, PyObject *, PyObject *)</code></dt>
   <dd></dd>
 </dl>
 <a id="typedef-examples"></a>

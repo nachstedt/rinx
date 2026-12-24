@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>webbrowser — Convenient web-browser controller — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -445,7 +447,7 @@
       
       <h1 id="webbrowser-convenient-web-browser-controller"><code class="xref py module docutils literal">webbrowser</code> — Convenient web-browser controller</h1>
 <dl class="py module">
-  <dt id="py:module:webbrowser"><code class="sig-name">webbrowser</code></dt>
+  <dt id="py:module:webbrowser" data-pagefind-title="webbrowser" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">webbrowser</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -496,12 +498,12 @@ a new tab, with the browser being brought to the foreground. The use of the
 module. It accepts a URL as the argument. It accepts the following optional
 parameters:</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:webbrowser.-n"><a id="std:cmdoption:webbrowser.--new-window"></a><code class="sig-name">-n, --new-window</code></dt>
+  <dt id="std:cmdoption:webbrowser.-n" data-pagefind-title="webbrowser.-n" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:webbrowser.--new-window"></a><code class="sig-name">-n, --new-window</code></dt>
   <dd><p>Opens the URL in a new browser window, if possible.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:webbrowser.-t"><a id="std:cmdoption:webbrowser.--new-tab"></a><code class="sig-name">-t, --new-tab</code></dt>
+  <dt id="std:cmdoption:webbrowser.-t" data-pagefind-title="webbrowser.-t" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:webbrowser.--new-tab"></a><code class="sig-name">-t, --new-tab</code></dt>
   <dd><p>Opens the URL in a new browser tab.</p>
 </dd>
 </dl>
@@ -516,13 +518,13 @@ parameters:</p>
 </div>
 <p>The following exception is defined:</p>
 <dl class="py exception">
-  <dt id="py:exception:webbrowser.Error"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
+  <dt id="py:exception:webbrowser.Error" data-pagefind-title="webbrowser.Error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
   <dd><p>Exception raised when a browser control error occurs.</p>
 </dd>
 </dl>
 <p>The following functions are defined:</p>
 <dl class="py function">
-  <dt id="py:function:webbrowser.open"><code class="sig-name">open(url, new=0, autoraise=True)</code></dt>
+  <dt id="py:function:webbrowser.open" data-pagefind-title="webbrowser.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open(url, new=0, autoraise=True)</code></dt>
   <dd><p>Display <em>url</em> using the default browser. If <em>new</em> is 0, the <em>url</em> is opened
 in the same browser window if possible.  If <em>new</em> is 1, a new browser window
 is opened if possible.  If <em>new</em> is 2, a new browser page (“tab”) is opened
@@ -540,28 +542,28 @@ is neither supported nor portable.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:webbrowser.open_new"><code class="sig-name">open_new(url)</code></dt>
+  <dt id="py:function:webbrowser.open_new" data-pagefind-title="webbrowser.open_new" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open_new(url)</code></dt>
   <dd><p>Open <em>url</em> in a new window of the default browser, if possible, otherwise, open
 <em>url</em> in the only browser window.</p>
 <p>Returns <code>True</code> if a browser was successfully launched, <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:webbrowser.open_new_tab"><code class="sig-name">open_new_tab(url)</code></dt>
+  <dt id="py:function:webbrowser.open_new_tab" data-pagefind-title="webbrowser.open_new_tab" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open_new_tab(url)</code></dt>
   <dd><p>Open <em>url</em> in a new page (“tab”) of the default browser, if possible, otherwise
 equivalent to <a class="reference internal" href="webbrowser.html#py:function:webbrowser.open_new"><code class="xref py function docutils literal">open_new()</code></a>.</p>
 <p>Returns <code>True</code> if a browser was successfully launched, <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:webbrowser.get"><code class="sig-name">get(using=None)</code></dt>
+  <dt id="py:function:webbrowser.get" data-pagefind-title="webbrowser.get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get(using=None)</code></dt>
   <dd><p>Return a controller object for the browser type <em>using</em>.  If <em>using</em> is
 <code>None</code>, return a controller for a default browser appropriate to the
 caller’s environment.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:webbrowser.register"><code class="sig-name">register(name, constructor, instance=None, *, preferred=False)</code></dt>
+  <dt id="py:function:webbrowser.register" data-pagefind-title="webbrowser.register" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">register(name, constructor, instance=None, *, preferred=False)</code></dt>
   <dd><p>Register the browser type <em>name</em>.  Once a browser type is registered, the
 <a class="reference internal" href="webbrowser.html#py:function:webbrowser.get"><code class="xref py function docutils literal">get()</code></a> function can return a controller for that browser type.  If
 <em>instance</em> is not provided, or is <code>None</code>, <em>constructor</em> will be called without
@@ -784,26 +786,26 @@ Skipstone, Iceape, and Firefox versions 35 and below.</p>
 <p>Browser controllers provide the <a class="reference internal" href="webbrowser.html#py:attribute:webbrowser.controller.name"><code class="xref py attribute docutils literal">name</code></a> attribute,
 and the following three methods which parallel module-level convenience functions:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:webbrowser.controller.name"><code class="sig-name">controller.name</code></dt>
+  <dt id="py:attribute:webbrowser.controller.name" data-pagefind-title="webbrowser.controller.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">controller.name</code></dt>
   <dd><p>System-dependent name for the browser.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:webbrowser.controller.open"><code class="sig-name">controller.open(url, new=0, autoraise=True)</code></dt>
+  <dt id="py:method:webbrowser.controller.open" data-pagefind-title="webbrowser.controller.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">controller.open(url, new=0, autoraise=True)</code></dt>
   <dd><p>Display <em>url</em> using the browser handled by this controller. If <em>new</em> is 1, a new
 browser window is opened if possible. If <em>new</em> is 2, a new browser page (“tab”)
 is opened if possible.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:webbrowser.controller.open_new"><code class="sig-name">controller.open_new(url)</code></dt>
+  <dt id="py:method:webbrowser.controller.open_new" data-pagefind-title="webbrowser.controller.open_new" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">controller.open_new(url)</code></dt>
   <dd><p>Open <em>url</em> in a new window of the browser handled by this controller, if
 possible, otherwise, open <em>url</em> in the only browser window.  Alias
 <a class="reference internal" href="webbrowser.html#py:function:webbrowser.open_new"><code class="xref py function docutils literal">open_new()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:webbrowser.controller.open_new_tab"><code class="sig-name">controller.open_new_tab(url)</code></dt>
+  <dt id="py:method:webbrowser.controller.open_new_tab" data-pagefind-title="webbrowser.controller.open_new_tab" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">controller.open_new_tab(url)</code></dt>
   <dd><p>Open <em>url</em> in a new page (“tab”) of the browser handled by this controller, if
 possible, otherwise equivalent to <a class="reference internal" href="webbrowser.html#py:function:webbrowser.open_new"><code class="xref py function docutils literal">open_new()</code></a>.</p>
 </dd>

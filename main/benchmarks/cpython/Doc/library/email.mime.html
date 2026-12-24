@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>email.mime: Creating email and MIME objects from scratch — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -435,7 +437,7 @@
       
       <h1 id="email-mime-creating-email-and-mime-objects-from-scratch"><code class="xref py module docutils literal">email.mime</code>: Creating email and MIME objects from scratch</h1>
 <dl class="py module">
-  <dt id="py:module:email.mime"><code class="sig-name">email.mime</code></dt>
+  <dt id="py:module:email.mime" data-pagefind-title="email.mime" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.mime</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/email/mime/`</p>
@@ -457,11 +459,11 @@ messages though, the <a class="reference internal" href="email.html#py:module:em
 make things easier.</p>
 <p>Here are the classes:</p>
 <dl class="py module">
-  <dt id="py:module:email.mime.base"><code class="sig-name">email.mime.base</code></dt>
+  <dt id="py:module:email.mime.base" data-pagefind-title="email.mime.base" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.mime.base</code></dt>
   <dd></dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:email.mime.base.MIMEBase"><em class="property">class</em> <code class="sig-name">MIMEBase(_maintype, _subtype, *, policy=compat32, **_params)</code></dt>
+  <dt id="py:class:email.mime.base.MIMEBase" data-pagefind-title="email.mime.base.MIMEBase" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MIMEBase(_maintype, _subtype, *, policy=compat32, **_params)</code></dt>
   <dd><p>Module: <a class="reference internal" href="email.mime.html#py:module:email.mime.base" title="email.mime.base"><code class="xref py module docutils literal">email.mime.base</code></a></p>
 <p>This is the base class for all the MIME-specific subclasses of
 <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">Message</code></a>.  Ordinarily you won’t create instances
@@ -485,11 +487,11 @@ key/value dictionary and is passed directly to <a class="reference internal" hre
 </dd>
 </dl>
 <dl class="py module">
-  <dt id="py:module:email.mime.nonmultipart"><code class="sig-name">email.mime.nonmultipart</code></dt>
+  <dt id="py:module:email.mime.nonmultipart" data-pagefind-title="email.mime.nonmultipart" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.mime.nonmultipart</code></dt>
   <dd></dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:email.mime.nonmultipart.MIMENonMultipart"><em class="property">class</em> <code class="sig-name">MIMENonMultipart()</code></dt>
+  <dt id="py:class:email.mime.nonmultipart.MIMENonMultipart" data-pagefind-title="email.mime.nonmultipart.MIMENonMultipart" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MIMENonMultipart()</code></dt>
   <dd><p>Module: <a class="reference internal" href="email.mime.html#py:module:email.mime.nonmultipart" title="email.mime.nonmultipart"><code class="xref py module docutils literal">email.mime.nonmultipart</code></a></p>
 <p>A subclass of <a class="reference internal" href="email.mime.html#py:class:email.mime.base.MIMEBase"><code class="xref py class docutils literal">MIMEBase</code></a>, this is an intermediate base
 class for MIME messages that are not :mimetype:`multipart`.  The primary
@@ -500,11 +502,11 @@ is called, a <a class="reference internal" href="email.errors.html#py:exception:
 </dd>
 </dl>
 <dl class="py module">
-  <dt id="py:module:email.mime.multipart"><code class="sig-name">email.mime.multipart</code></dt>
+  <dt id="py:module:email.mime.multipart" data-pagefind-title="email.mime.multipart" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.mime.multipart</code></dt>
   <dd></dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:email.mime.multipart.MIMEMultipart"><em class="property">class</em> <code class="sig-name">MIMEMultipart(_subtype='mixed', boundary=None, _subparts=None, *, policy=compat32, **_params)</code></dt>
+  <dt id="py:class:email.mime.multipart.MIMEMultipart" data-pagefind-title="email.mime.multipart.MIMEMultipart" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MIMEMultipart(_subtype='mixed', boundary=None, _subparts=None, *, policy=compat32, **_params)</code></dt>
   <dd><p>Module: <a class="reference internal" href="email.mime.html#py:module:email.mime.multipart" title="email.mime.multipart"><code class="xref py module docutils literal">email.mime.multipart</code></a></p>
 <p>A subclass of <a class="reference internal" href="email.mime.html#py:class:email.mime.base.MIMEBase"><code class="xref py class docutils literal">MIMEBase</code></a>, this is an intermediate base
 class for MIME messages that are :mimetype:`multipart`.  Optional <em>_subtype</em>
@@ -529,11 +531,11 @@ dictionary.</p>
 </dd>
 </dl>
 <dl class="py module">
-  <dt id="py:module:email.mime.application"><code class="sig-name">email.mime.application</code></dt>
+  <dt id="py:module:email.mime.application" data-pagefind-title="email.mime.application" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.mime.application</code></dt>
   <dd></dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:email.mime.application.MIMEApplication"><em class="property">class</em> <code class="sig-name">MIMEApplication(_data, _subtype='octet-stream', _encoder=email.encoders.encode_base64, *, policy=compat32, **_params)</code></dt>
+  <dt id="py:class:email.mime.application.MIMEApplication" data-pagefind-title="email.mime.application.MIMEApplication" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MIMEApplication(_data, _subtype='octet-stream', _encoder=email.encoders.encode_base64, *, policy=compat32, **_params)</code></dt>
   <dd><p>Module: <a class="reference internal" href="email.mime.html#py:module:email.mime.application" title="email.mime.application"><code class="xref py module docutils literal">email.mime.application</code></a></p>
 <p>A subclass of <a class="reference internal" href="email.mime.html#py:class:email.mime.nonmultipart.MIMENonMultipart"><code class="xref py class docutils literal">MIMENonMultipart</code></a>, the
 <a class="reference internal" href="email.mime.html#py:class:email.mime.application.MIMEApplication"><code class="xref py class docutils literal">MIMEApplication</code></a> class is used to represent MIME message objects of
@@ -558,11 +560,11 @@ object as necessary.  The default encoding is base64.  See the
 </dd>
 </dl>
 <dl class="py module">
-  <dt id="py:module:email.mime.audio"><code class="sig-name">email.mime.audio</code></dt>
+  <dt id="py:module:email.mime.audio" data-pagefind-title="email.mime.audio" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.mime.audio</code></dt>
   <dd></dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:email.mime.audio.MIMEAudio"><em class="property">class</em> <code class="sig-name">MIMEAudio(_audiodata, _subtype=None, _encoder=email.encoders.encode_base64, *, policy=compat32, **_params)</code></dt>
+  <dt id="py:class:email.mime.audio.MIMEAudio" data-pagefind-title="email.mime.audio.MIMEAudio" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MIMEAudio(_audiodata, _subtype=None, _encoder=email.encoders.encode_base64, *, policy=compat32, **_params)</code></dt>
   <dd><p>Module: <a class="reference internal" href="email.mime.html#py:module:email.mime.audio" title="email.mime.audio"><code class="xref py module docutils literal">email.mime.audio</code></a></p>
 <p>A subclass of <a class="reference internal" href="email.mime.html#py:class:email.mime.nonmultipart.MIMENonMultipart"><code class="xref py class docutils literal">MIMENonMultipart</code></a>, the
 <a class="reference internal" href="email.mime.html#py:class:email.mime.audio.MIMEAudio"><code class="xref py class docutils literal">MIMEAudio</code></a> class is used to create MIME message objects of major type
@@ -590,11 +592,11 @@ object as necessary.  The default encoding is base64.  See the
 </dd>
 </dl>
 <dl class="py module">
-  <dt id="py:module:email.mime.image"><code class="sig-name">email.mime.image</code></dt>
+  <dt id="py:module:email.mime.image" data-pagefind-title="email.mime.image" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.mime.image</code></dt>
   <dd></dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:email.mime.image.MIMEImage"><em class="property">class</em> <code class="sig-name">MIMEImage(_imagedata, _subtype=None, _encoder=email.encoders.encode_base64, *, policy=compat32, **_params)</code></dt>
+  <dt id="py:class:email.mime.image.MIMEImage" data-pagefind-title="email.mime.image.MIMEImage" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MIMEImage(_imagedata, _subtype=None, _encoder=email.encoders.encode_base64, *, policy=compat32, **_params)</code></dt>
   <dd><p>Module: <a class="reference internal" href="email.mime.html#py:module:email.mime.image" title="email.mime.image"><code class="xref py module docutils literal">email.mime.image</code></a></p>
 <p>A subclass of <a class="reference internal" href="email.mime.html#py:class:email.mime.nonmultipart.MIMENonMultipart"><code class="xref py class docutils literal">MIMENonMultipart</code></a>, the
 <a class="reference internal" href="email.mime.html#py:class:email.mime.image.MIMEImage"><code class="xref py class docutils literal">MIMEImage</code></a> class is used to create MIME message objects of major type
@@ -624,11 +626,11 @@ constructor.</p>
 </dd>
 </dl>
 <dl class="py module">
-  <dt id="py:module:email.mime.message"><code class="sig-name">email.mime.message</code></dt>
+  <dt id="py:module:email.mime.message" data-pagefind-title="email.mime.message" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.mime.message</code></dt>
   <dd></dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:email.mime.message.MIMEMessage"><em class="property">class</em> <code class="sig-name">MIMEMessage(_msg, _subtype='rfc822', *, policy=compat32)</code></dt>
+  <dt id="py:class:email.mime.message.MIMEMessage" data-pagefind-title="email.mime.message.MIMEMessage" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MIMEMessage(_msg, _subtype='rfc822', *, policy=compat32)</code></dt>
   <dd><p>Module: <a class="reference internal" href="email.mime.html#py:module:email.mime.message" title="email.mime.message"><code class="xref py module docutils literal">email.mime.message</code></a></p>
 <p>A subclass of <a class="reference internal" href="email.mime.html#py:class:email.mime.nonmultipart.MIMENonMultipart"><code class="xref py class docutils literal">MIMENonMultipart</code></a>, the
 <a class="reference internal" href="email.mime.html#py:class:email.mime.message.MIMEMessage"><code class="xref py class docutils literal">MIMEMessage</code></a> class is used to create MIME objects of main type
@@ -645,11 +647,11 @@ a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><c
 </dd>
 </dl>
 <dl class="py module">
-  <dt id="py:module:email.mime.text"><code class="sig-name">email.mime.text</code></dt>
+  <dt id="py:module:email.mime.text" data-pagefind-title="email.mime.text" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.mime.text</code></dt>
   <dd></dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:email.mime.text.MIMEText"><em class="property">class</em> <code class="sig-name">MIMEText(_text, _subtype='plain', _charset=None, *, policy=compat32)</code></dt>
+  <dt id="py:class:email.mime.text.MIMEText" data-pagefind-title="email.mime.text.MIMEText" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MIMEText(_text, _subtype='plain', _charset=None, *, policy=compat32)</code></dt>
   <dd><p>Module: <a class="reference internal" href="email.mime.html#py:module:email.mime.text" title="email.mime.text"><code class="xref py module docutils literal">email.mime.text</code></a></p>
 <p>A subclass of <a class="reference internal" href="email.mime.html#py:class:email.mime.nonmultipart.MIMENonMultipart"><code class="xref py class docutils literal">MIMENonMultipart</code></a>, the
 <a class="reference internal" href="email.mime.html#py:class:email.mime.text.MIMEText"><code class="xref py class docutils literal">MIMEText</code></a> class is used to create MIME objects of major type

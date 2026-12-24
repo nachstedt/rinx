@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tokenize — Tokenizer for Python source — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -395,7 +397,7 @@
       
       <h1 id="tokenize-tokenizer-for-python-source"><code class="xref py module docutils literal">tokenize</code> — Tokenizer for Python source</h1>
 <dl class="py module">
-  <dt id="py:module:tokenize"><code class="sig-name">tokenize</code></dt>
+  <dt id="py:module:tokenize" data-pagefind-title="tokenize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tokenize</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -428,7 +430,7 @@ point.</p>
 <h2 id="tokenizing-input">Tokenizing Input</h2>
 <p>The primary entry point is a <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a>:</p>
 <dl class="py function">
-  <dt id="py:function:tokenize.tokenize"><code class="sig-name">tokenize(readline)</code></dt>
+  <dt id="py:function:tokenize.tokenize" data-pagefind-title="tokenize.tokenize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tokenize(readline)</code></dt>
   <dd><p>The <a class="reference internal" href="tokenize.html#py:function:tokenize.tokenize"><code class="xref py function docutils literal">tokenize()</code></a> generator requires one argument, <em>readline</em>, which
 must be a callable object which provides the same interface as the
 <a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">io.IOBase.readline()</code></a> method of file objects.  Each call to the
@@ -458,7 +460,7 @@ UTF-8 BOM or encoding cookie, according to <span class="target" id="index-0"></s
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tokenize.generate_tokens"><code class="sig-name">generate_tokens(readline)</code></dt>
+  <dt id="py:function:tokenize.generate_tokens" data-pagefind-title="tokenize.generate_tokens" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">generate_tokens(readline)</code></dt>
   <dd><p>Tokenize a source reading unicode strings instead of bytes.</p>
 <p>Like <a class="reference internal" href="tokenize.html#py:function:tokenize.tokenize"><code class="xref py function docutils literal">tokenize()</code></a>, the <em>readline</em> argument is a callable returning
 a single line of input. However, <a class="reference internal" href="tokenize.html#py:function:tokenize.generate_tokens"><code class="xref py function docutils literal">generate_tokens()</code></a> expects <em>readline</em>
@@ -473,7 +475,7 @@ to return a str object rather than bytes.</p>
 useful for creating tools that tokenize a script, modify the token stream, and
 write back the modified script.</p>
 <dl class="py function">
-  <dt id="py:function:tokenize.untokenize"><code class="sig-name">untokenize(iterable)</code></dt>
+  <dt id="py:function:tokenize.untokenize" data-pagefind-title="tokenize.untokenize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">untokenize(iterable)</code></dt>
   <dd><p>Converts tokens back into Python source code.  The <em>iterable</em> must return
 sequences with at least two elements, the token type and the token string.
 Any additional sequence elements are ignored.</p>
@@ -489,7 +491,7 @@ encoding token in the input, it returns a str instead.</p>
 <p><a class="reference internal" href="tokenize.html#py:function:tokenize.tokenize"><code class="xref py function docutils literal">tokenize()</code></a> needs to detect the encoding of source files it tokenizes. The
 function it uses to do this is available:</p>
 <dl class="py function">
-  <dt id="py:function:tokenize.detect_encoding"><code class="sig-name">detect_encoding(readline)</code></dt>
+  <dt id="py:function:tokenize.detect_encoding" data-pagefind-title="tokenize.detect_encoding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">detect_encoding(readline)</code></dt>
   <dd><p>The <a class="reference internal" href="tokenize.html#py:function:tokenize.detect_encoding"><code class="xref py function docutils literal">detect_encoding()</code></a> function is used to detect the encoding that
 should be used to decode a Python source file. It requires one argument,
 readline, in the same way as the <a class="reference internal" href="tokenize.html#py:function:tokenize.tokenize"><code class="xref py function docutils literal">tokenize()</code></a> generator.</p>
@@ -507,7 +509,7 @@ returned.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tokenize.open"><code class="sig-name">open(filename)</code></dt>
+  <dt id="py:function:tokenize.open" data-pagefind-title="tokenize.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open(filename)</code></dt>
   <dd><p>Open a file in read only mode using the encoding detected by
 <a class="reference internal" href="tokenize.html#py:function:tokenize.detect_encoding"><code class="xref py function docutils literal">detect_encoding()</code></a>.</p>
 <div class="versionadded">
@@ -516,7 +518,7 @@ returned.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:tokenize.TokenError"><em class="property">exception</em> <code class="sig-name">TokenError</code></dt>
+  <dt id="py:exception:tokenize.TokenError" data-pagefind-title="tokenize.TokenError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">TokenError</code></dt>
   <dd><p>Raised when either a docstring or expression that may be split over several
 lines is not completed anywhere in the file, for example:</p>
 <div class="highlight hl-code"><pre>
@@ -542,12 +544,12 @@ It is as simple as:</p>
 </div>
 <p>The following options are accepted:</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:tokenize.-h"><a id="std:cmdoption:tokenize.--help"></a><code class="sig-name">-h, --help</code></dt>
+  <dt id="std:cmdoption:tokenize.-h" data-pagefind-title="tokenize.-h" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:tokenize.--help"></a><code class="sig-name">-h, --help</code></dt>
   <dd><p>show this help message and exit</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:tokenize.-e"><a id="std:cmdoption:tokenize.--exact"></a><code class="sig-name">-e, --exact</code></dt>
+  <dt id="std:cmdoption:tokenize.-e" data-pagefind-title="tokenize.-e" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:tokenize.--exact"></a><code class="sig-name">-e, --exact</code></dt>
   <dd><p>display token names using the exact type</p>
 </dd>
 </dl>

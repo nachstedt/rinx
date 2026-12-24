@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>compression.zstd — Compression compatible with the Zstandard format — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -400,7 +402,7 @@
       
       <h1 id="compression-zstd-compression-compatible-with-the-zstandard-format"><code class="xref py module docutils literal">compression.zstd</code> — Compression compatible with the Zstandard format</h1>
 <dl class="py module">
-  <dt id="py:module:compression.zstd"><code class="sig-name">compression.zstd</code></dt>
+  <dt id="py:module:compression.zstd" data-pagefind-title="compression.zstd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compression.zstd</code></dt>
   <dd></dd>
 </dl>
 <div class="versionadded">
@@ -441,14 +443,14 @@ whoever provided Python to you).
 If you are the distributor, see <a href="../using/configure.html#optional-module-requirements">Requirements for optional modules</a>.</p>
 <h2 id="exceptions">Exceptions</h2>
 <dl class="py exception">
-  <dt id="py:exception:compression.zstd.ZstdError"><em class="property">exception</em> <code class="sig-name">ZstdError</code></dt>
+  <dt id="py:exception:compression.zstd.ZstdError" data-pagefind-title="compression.zstd.ZstdError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ZstdError</code></dt>
   <dd><p>This exception is raised when an error occurs during compression or
 decompression, or while initializing the (de)compressor state.</p>
 </dd>
 </dl>
 <h2 id="reading-and-writing-compressed-files">Reading and writing compressed files</h2>
 <dl class="py function">
-  <dt id="py:function:compression.zstd.open"><code class="sig-name">open(file, /, mode='rb', *, level=None, options=None, zstd_dict=None, encoding=None, errors=None, newline=None)</code></dt>
+  <dt id="py:function:compression.zstd.open" data-pagefind-title="compression.zstd.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open(file, /, mode='rb', *, level=None, options=None, zstd_dict=None, encoding=None, errors=None, newline=None)</code></dt>
   <dd><p>Open a Zstandard-compressed file in binary or text mode, returning a
 <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>.</p>
 <p>The <em>file</em> argument can be either a file name (given as a
@@ -482,7 +484,7 @@ handling behavior, and line endings.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:compression.zstd.ZstdFile"><em class="property">class</em> <code class="sig-name">ZstdFile(file, /, mode='rb', *, level=None, options=None, zstd_dict=None)</code></dt>
+  <dt id="py:class:compression.zstd.ZstdFile" data-pagefind-title="compression.zstd.ZstdFile" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ZstdFile(file, /, mode='rb', *, level=None, options=None, zstd_dict=None)</code></dt>
   <dd><p>Open a Zstandard-compressed file in binary mode.</p>
 <p>A <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdFile"><code class="xref py class docutils literal">ZstdFile</code></a> can wrap an already-open <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>, or operate
 directly on a named file. The <em>file</em> argument specifies either the file
@@ -515,7 +517,7 @@ and <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><c
 Iteration and the :keyword:`with` statement are supported.</p>
 <p>The following method and attributes are also provided:</p>
 <dl class="py method">
-  <dt id="py:method:compression.zstd.ZstdFile.peek"><code class="sig-name">peek(size=-1)</code></dt>
+  <dt id="py:method:compression.zstd.ZstdFile.peek" data-pagefind-title="compression.zstd.ZstdFile.peek" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">peek(size=-1)</code></dt>
   <dd><p>Return buffered data without advancing the file position. At least one
 byte of data will be returned, unless EOF has been reached. The exact
 number of bytes returned is unspecified (the <em>size</em> argument is ignored).</p>
@@ -529,12 +531,12 @@ passing a file object for <em>file</em>).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.ZstdFile.mode"><code class="sig-name">mode</code></dt>
+  <dt id="py:attribute:compression.zstd.ZstdFile.mode" data-pagefind-title="compression.zstd.ZstdFile.mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mode</code></dt>
   <dd><p><code>'rb'</code> for reading and <code>'wb'</code> for writing.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.ZstdFile.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:compression.zstd.ZstdFile.name" data-pagefind-title="compression.zstd.ZstdFile.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name</code></dt>
   <dd><p>The name of the Zstandard file. Equivalent to the <a class="reference internal" href="io.html#py:attribute:io.FileIO.name"><code class="xref py attribute docutils literal">name</code></a>
 attribute of the underlying <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>.</p>
 </dd>
@@ -543,7 +545,7 @@ attribute of the underlying <a class="reference internal" href="../glossary.html
 </dl>
 <h2 id="compressing-and-decompressing-data-in-memory">Compressing and decompressing data in memory</h2>
 <dl class="py function">
-  <dt id="py:function:compression.zstd.compress"><code class="sig-name">compress(data, level=None, options=None, zstd_dict=None)</code></dt>
+  <dt id="py:function:compression.zstd.compress" data-pagefind-title="compression.zstd.compress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compress(data, level=None, options=None, zstd_dict=None)</code></dt>
   <dd><p>Compress <em>data</em> (a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>), returning the compressed
 data as a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.</p>
 <p>The <em>level</em> argument is an integer controlling the level of
@@ -563,7 +565,7 @@ function <a class="reference internal" href="compression.zstd.html#py:function:c
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:compression.zstd.decompress"><code class="sig-name">decompress(data, zstd_dict=None, options=None)</code></dt>
+  <dt id="py:function:compression.zstd.decompress" data-pagefind-title="compression.zstd.decompress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decompress(data, zstd_dict=None, options=None)</code></dt>
   <dd><p>Decompress <em>data</em> (a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>), returning the uncompressed
 data as a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.</p>
 <p>The <em>options</em> argument is a Python dictionary containing advanced
@@ -578,7 +580,7 @@ decompress all of these frames, and return the concatenation of the results.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:compression.zstd.ZstdCompressor"><em class="property">class</em> <code class="sig-name">ZstdCompressor(level=None, options=None, zstd_dict=None)</code></dt>
+  <dt id="py:class:compression.zstd.ZstdCompressor" data-pagefind-title="compression.zstd.ZstdCompressor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ZstdCompressor(level=None, options=None, zstd_dict=None)</code></dt>
   <dd><p>Create a compressor object, which can be used to compress data
 incrementally.</p>
 <p>For a more convenient way of compressing a single chunk of data, see the
@@ -598,7 +600,7 @@ are documented as part of the <a class="reference internal" href="compression.zs
 containing trained data to improve compression efficiency. The
 function <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.train_dict"><code class="xref py function docutils literal">train_dict()</code></a> can be used to generate a Zstandard dictionary.</p>
 <dl class="py method">
-  <dt id="py:method:compression.zstd.ZstdCompressor.compress"><code class="sig-name">compress(data, mode=ZstdCompressor.CONTINUE)</code></dt>
+  <dt id="py:method:compression.zstd.ZstdCompressor.compress" data-pagefind-title="compression.zstd.ZstdCompressor.compress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compress(data, mode=ZstdCompressor.CONTINUE)</code></dt>
   <dd><p>Compress <em>data</em> (a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>), returning a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>
 object with compressed data if possible, or otherwise an empty
 <code class="xref py class docutils literal">bytes</code> object. Some of <em>data</em> may be buffered internally, for
@@ -616,7 +618,7 @@ frame.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:compression.zstd.ZstdCompressor.flush"><code class="sig-name">flush(mode=ZstdCompressor.FLUSH_FRAME)</code></dt>
+  <dt id="py:method:compression.zstd.ZstdCompressor.flush" data-pagefind-title="compression.zstd.ZstdCompressor.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flush(mode=ZstdCompressor.FLUSH_FRAME)</code></dt>
   <dd><p>Finish the compression process, returning a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object
 containing any data stored in the compressor’s internal buffers.</p>
 <p>The <em>mode</em> argument is a <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdCompressor"><code class="xref py class docutils literal">ZstdCompressor</code></a> attribute, either
@@ -624,7 +626,7 @@ containing any data stored in the compressor’s internal buffers.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:compression.zstd.ZstdCompressor.set_pledged_input_size"><code class="sig-name">set_pledged_input_size(size)</code></dt>
+  <dt id="py:method:compression.zstd.ZstdCompressor.set_pledged_input_size" data-pagefind-title="compression.zstd.ZstdCompressor.set_pledged_input_size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_pledged_input_size(size)</code></dt>
   <dd><p>Specify the amount of uncompressed data <em>size</em> that will be provided for
 the next frame. <em>size</em> will be written into the frame header of the next
 frame unless <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.CompressionParameter.content_size_flag"><code class="xref py attribute docutils literal">CompressionParameter.content_size_flag</code></a> is <code>False</code>
@@ -644,14 +646,14 @@ the header unless <code class="xref py method docutils literal">set_pledged_inpu
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.ZstdCompressor.CONTINUE"><code class="sig-name">CONTINUE</code></dt>
+  <dt id="py:attribute:compression.zstd.ZstdCompressor.CONTINUE" data-pagefind-title="compression.zstd.ZstdCompressor.CONTINUE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CONTINUE</code></dt>
   <dd><p>Collect more data for compression, which may or may not generate output
 immediately. This mode optimizes the compression ratio by maximizing the
 amount of data per block and frame.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.ZstdCompressor.FLUSH_BLOCK"><code class="sig-name">FLUSH_BLOCK</code></dt>
+  <dt id="py:attribute:compression.zstd.ZstdCompressor.FLUSH_BLOCK" data-pagefind-title="compression.zstd.ZstdCompressor.FLUSH_BLOCK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FLUSH_BLOCK</code></dt>
   <dd><p>Complete and write a block to the data stream. The data returned so far
 can be immediately decompressed. Past data can still be referenced in
 future blocks generated by calls to <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress()</code></a>,
@@ -659,14 +661,14 @@ improving compression.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.ZstdCompressor.FLUSH_FRAME"><code class="sig-name">FLUSH_FRAME</code></dt>
+  <dt id="py:attribute:compression.zstd.ZstdCompressor.FLUSH_FRAME" data-pagefind-title="compression.zstd.ZstdCompressor.FLUSH_FRAME" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FLUSH_FRAME</code></dt>
   <dd><p>Complete and write out a frame. Future data provided to
 <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress()</code></a> will be written into a new frame and
 <em>cannot</em> reference past data.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.ZstdCompressor.last_mode"><code class="sig-name">last_mode</code></dt>
+  <dt id="py:attribute:compression.zstd.ZstdCompressor.last_mode" data-pagefind-title="compression.zstd.ZstdCompressor.last_mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">last_mode</code></dt>
   <dd><p>The last mode passed to either <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress()</code></a> or <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.flush"><code class="xref py method docutils literal">flush()</code></a>.
 The value can be one of <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.CONTINUE"><code class="xref py attribute docutils literal">CONTINUE</code></a>, <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.FLUSH_BLOCK"><code class="xref py attribute docutils literal">FLUSH_BLOCK</code></a>, or
 <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.FLUSH_FRAME"><code class="xref py attribute docutils literal">FLUSH_FRAME</code></a>. The initial value is <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.FLUSH_FRAME"><code class="xref py attribute docutils literal">FLUSH_FRAME</code></a>,
@@ -676,7 +678,7 @@ signifying that the compressor is at the start of a new frame.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:compression.zstd.ZstdDecompressor"><em class="property">class</em> <code class="sig-name">ZstdDecompressor(zstd_dict=None, options=None)</code></dt>
+  <dt id="py:class:compression.zstd.ZstdDecompressor" data-pagefind-title="compression.zstd.ZstdDecompressor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ZstdDecompressor(zstd_dict=None, options=None)</code></dt>
   <dd><p>Create a decompressor object, which can be used to decompress data
 incrementally.</p>
 <p>For a more convenient way of decompressing an entire compressed stream at
@@ -697,7 +699,7 @@ use <a class="reference internal" href="compression.zstd.html#py:function:compre
 <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>, or multiple <code class="xref py class docutils literal">ZstdDecompressor</code> instances.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:compression.zstd.ZstdDecompressor.decompress"><code class="sig-name">decompress(data, max_length=-1)</code></dt>
+  <dt id="py:method:compression.zstd.ZstdDecompressor.decompress" data-pagefind-title="compression.zstd.ZstdDecompressor.decompress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decompress(data, max_length=-1)</code></dt>
   <dd><p>Decompress <em>data</em> (a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>), returning
 uncompressed data as bytes. Some of <em>data</em> may be buffered
 internally, for use in later calls to <code class="xref py method docutils literal">decompress()</code>.
@@ -719,18 +721,18 @@ and saved in the <a class="reference internal" href="compression.zstd.html#py:at
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.ZstdDecompressor.eof"><code class="sig-name">eof</code></dt>
+  <dt id="py:attribute:compression.zstd.ZstdDecompressor.eof" data-pagefind-title="compression.zstd.ZstdDecompressor.eof" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">eof</code></dt>
   <dd><p><code>True</code> if the end-of-stream marker has been reached.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.ZstdDecompressor.unused_data"><code class="sig-name">unused_data</code></dt>
+  <dt id="py:attribute:compression.zstd.ZstdDecompressor.unused_data" data-pagefind-title="compression.zstd.ZstdDecompressor.unused_data" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unused_data</code></dt>
   <dd><p>Data found after the end of the compressed stream.</p>
 <p>Before the end of the stream is reached, this will be <code>b''</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.ZstdDecompressor.needs_input"><code class="sig-name">needs_input</code></dt>
+  <dt id="py:attribute:compression.zstd.ZstdDecompressor.needs_input" data-pagefind-title="compression.zstd.ZstdDecompressor.needs_input" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">needs_input</code></dt>
   <dd><p><code>False</code> if the <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdDecompressor.decompress"><code class="xref py method docutils literal">decompress()</code></a> method can provide more
 decompressed data before requiring new compressed input.</p>
 </dd>
@@ -739,7 +741,7 @@ decompressed data before requiring new compressed input.</p>
 </dl>
 <h2 id="zstandard-dictionaries">Zstandard dictionaries</h2>
 <dl class="py function">
-  <dt id="py:function:compression.zstd.train_dict"><code class="sig-name">train_dict(samples, dict_size)</code></dt>
+  <dt id="py:function:compression.zstd.train_dict" data-pagefind-title="compression.zstd.train_dict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">train_dict(samples, dict_size)</code></dt>
   <dd><p>Train a Zstandard dictionary, returning a <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdDict"><code class="xref py class docutils literal">ZstdDict</code></a> instance.
 Zstandard dictionaries enable more efficient compression of smaller sizes
 of data, which is traditionally difficult to compress due to less
@@ -757,7 +759,7 @@ compression, but reduce the compression ratio.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:compression.zstd.finalize_dict"><code class="sig-name">finalize_dict(zstd_dict, /, samples, dict_size, level)</code></dt>
+  <dt id="py:function:compression.zstd.finalize_dict" data-pagefind-title="compression.zstd.finalize_dict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">finalize_dict(zstd_dict, /, samples, dict_size, level)</code></dt>
   <dd><p>An advanced function for converting a “raw content” Zstandard dictionary into
 a regular Zstandard dictionary. “Raw content” dictionaries are a sequence of
 bytes that do not need to follow the structure of a normal Zstandard
@@ -776,7 +778,7 @@ level can make compression more efficient.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:compression.zstd.ZstdDict"><em class="property">class</em> <code class="sig-name">ZstdDict(dict_content, /, *, is_raw=False)</code></dt>
+  <dt id="py:class:compression.zstd.ZstdDict" data-pagefind-title="compression.zstd.ZstdDict" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ZstdDict(dict_content, /, *, is_raw=False)</code></dt>
   <dd><p>A wrapper around Zstandard dictionaries. Dictionaries can be used to improve
 the compression of many small chunks of data. Use <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.train_dict"><code class="xref py function docutils literal">train_dict()</code></a> if you
 need to train a new dictionary from sample data.</p>
@@ -844,14 +846,14 @@ dictionary is passed by default when compressing and a digested dictionary
 is generated if necessary and passed by default when decompressing.</p>
 <blockquote>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.ZstdDict.dict_content"><code class="sig-name">dict_content</code></dt>
+  <dt id="py:attribute:compression.zstd.ZstdDict.dict_content" data-pagefind-title="compression.zstd.ZstdDict.dict_content" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dict_content</code></dt>
   <dd><p>The content of the Zstandard dictionary, a <code>bytes</code> object. It’s the
 same as the <em>dict_content</em> argument in the <code>__init__</code> method. It can
 be used with other programs, such as the <code>zstd</code> CLI program.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.ZstdDict.dict_id"><code class="sig-name">dict_id</code></dt>
+  <dt id="py:attribute:compression.zstd.ZstdDict.dict_id" data-pagefind-title="compression.zstd.ZstdDict.dict_id" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dict_id</code></dt>
   <dd><p>Identifier of the Zstandard dictionary, a non-negative int value.</p>
 <p>Non-zero means the dictionary is ordinary, created by Zstandard
 functions and following the Zstandard format.</p>
@@ -866,12 +868,12 @@ function.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.ZstdDict.as_digested_dict"><code class="sig-name">as_digested_dict</code></dt>
+  <dt id="py:attribute:compression.zstd.ZstdDict.as_digested_dict" data-pagefind-title="compression.zstd.ZstdDict.as_digested_dict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">as_digested_dict</code></dt>
   <dd><p>Load as a digested dictionary.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.ZstdDict.as_undigested_dict"><code class="sig-name">as_undigested_dict</code></dt>
+  <dt id="py:attribute:compression.zstd.ZstdDict.as_undigested_dict" data-pagefind-title="compression.zstd.ZstdDict.as_undigested_dict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">as_undigested_dict</code></dt>
   <dd><p>Load as an undigested dictionary.</p>
 </dd>
 </dl>
@@ -880,7 +882,7 @@ function.</p>
 </dl>
 <h2 id="advanced-parameter-control">Advanced parameter control</h2>
 <dl class="py class">
-  <dt id="py:class:compression.zstd.CompressionParameter"><em class="property">class</em> <code class="sig-name">CompressionParameter()</code></dt>
+  <dt id="py:class:compression.zstd.CompressionParameter" data-pagefind-title="compression.zstd.CompressionParameter" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">CompressionParameter()</code></dt>
   <dd><p>An <a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">IntEnum</code></a> containing the advanced compression parameter
 keys that can be used when compressing data.</p>
 <p>The <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.CompressionParameter.bounds"><code class="xref py method docutils literal">bounds()</code></a> method can be used on any attribute to get the valid
@@ -896,7 +898,7 @@ automatically.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">options</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">CompressionParameter</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">window_log</span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">upper</span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">compress</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">venezuelan beaver cheese<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">options</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">options</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <dl class="py method">
-  <dt id="py:method:compression.zstd.CompressionParameter.bounds"><code class="sig-name">bounds()</code></dt>
+  <dt id="py:method:compression.zstd.CompressionParameter.bounds" data-pagefind-title="compression.zstd.CompressionParameter.bounds" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">bounds()</code></dt>
   <dd><p>Return the tuple of int bounds, <code>(lower, upper)</code>, of a compression
 parameter. This method should be called on the attribute you wish to
 retrieve the bounds of. For example, to get the valid values for
@@ -906,7 +908,7 @@ retrieve the bounds of. For example, to get the valid values for
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.compression_level"><code class="sig-name">compression_level</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.compression_level" data-pagefind-title="compression.zstd.CompressionParameter.compression_level" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compression_level</code></dt>
   <dd><p>A high-level means of setting other compression parameters that affect
 the speed and ratio of compressing data.</p>
 <p>Regular compression levels are greater than <code>0</code>. Values greater than
@@ -917,7 +919,7 @@ for worse compression ratios.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.window_log"><code class="sig-name">window_log</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.window_log" data-pagefind-title="compression.zstd.CompressionParameter.window_log" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window_log</code></dt>
   <dd><p>Maximum allowed back-reference distance the compressor can use when
 compressing data, expressed as power of two, <code>1 &lt;&lt; window_log</code> bytes.
 This parameter greatly influences the memory usage of compression. Higher
@@ -926,7 +928,7 @@ values require more memory but gain better compression values.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.hash_log"><code class="sig-name">hash_log</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.hash_log" data-pagefind-title="compression.zstd.CompressionParameter.hash_log" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hash_log</code></dt>
   <dd><p>Size of the initial probe table, as a power of two. The resulting memory
 usage is <code>1 &lt;&lt; (hash_log+2)</code> bytes. Larger tables improve compression
 ratio of strategies &lt;= <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.Strategy.dfast"><code class="xref py attribute docutils literal">dfast</code></a>, and improve compression
@@ -935,7 +937,7 @@ speed of strategies &gt; <a class="reference internal" href="compression.zstd.ht
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.chain_log"><code class="sig-name">chain_log</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.chain_log" data-pagefind-title="compression.zstd.CompressionParameter.chain_log" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">chain_log</code></dt>
   <dd><p>Size of the multi-probe search table, as a power of two. The resulting
 memory usage is <code>1 &lt;&lt; (chain_log+2)</code> bytes. Larger tables result in
 better and slower compression. This parameter has no effect for the
@@ -946,7 +948,7 @@ probe table.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.search_log"><code class="sig-name">search_log</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.search_log" data-pagefind-title="compression.zstd.CompressionParameter.search_log" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">search_log</code></dt>
   <dd><p>Number of search attempts, as a power of two. More attempts result in
 better and slower compression. This parameter is useless for
 <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.Strategy.fast"><code class="xref py attribute docutils literal">fast</code></a> and <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.Strategy.dfast"><code class="xref py attribute docutils literal">dfast</code></a> strategies.</p>
@@ -954,7 +956,7 @@ better and slower compression. This parameter is useless for
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.min_match"><code class="sig-name">min_match</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.min_match" data-pagefind-title="compression.zstd.CompressionParameter.min_match" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">min_match</code></dt>
   <dd><p>Minimum size of searched matches. Larger values increase compression and
 decompression speed, but decrease ratio. Note that Zstandard can still
 find matches of smaller size, it just tweaks its search algorithm to look
@@ -965,7 +967,7 @@ the effective minimum is <code>4</code>; for all strategies
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.target_length"><code class="sig-name">target_length</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.target_length" data-pagefind-title="compression.zstd.CompressionParameter.target_length" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">target_length</code></dt>
   <dd><p>The impact of this field depends on the selected <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.Strategy"><code class="xref py class docutils literal">Strategy</code></a>.</p>
 <p>For strategies <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.Strategy.btopt"><code class="xref py attribute docutils literal">btopt</code></a>, <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.Strategy.btultra"><code class="xref py attribute docutils literal">btultra</code></a> and
 <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.Strategy.btultra2"><code class="xref py attribute docutils literal">btultra2</code></a>, the value is the length of a match
@@ -978,7 +980,7 @@ compression ratio.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.strategy"><code class="sig-name">strategy</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.strategy" data-pagefind-title="compression.zstd.CompressionParameter.strategy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">strategy</code></dt>
   <dd><p>The higher the value of selected strategy, the more complex the
 compression technique used by zstd, resulting in higher compression
 ratios but slower compression.</p>
@@ -989,7 +991,7 @@ ratios but slower compression.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.enable_long_distance_matching"><code class="sig-name">enable_long_distance_matching</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.enable_long_distance_matching" data-pagefind-title="compression.zstd.CompressionParameter.enable_long_distance_matching" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">enable_long_distance_matching</code></dt>
   <dd><p>Long distance matching can be used to improve compression for large
 inputs by finding large matches at greater distances. It increases memory
 usage and window size.</p>
@@ -1003,7 +1005,7 @@ strategy &gt;= <a class="reference internal" href="compression.zstd.html#py:attr
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.ldm_hash_log"><code class="sig-name">ldm_hash_log</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.ldm_hash_log" data-pagefind-title="compression.zstd.CompressionParameter.ldm_hash_log" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ldm_hash_log</code></dt>
   <dd><p>Size of the table for long distance matching, as a power of two. Larger
 values increase memory usage and compression ratio, but decrease
 compression speed.</p>
@@ -1011,14 +1013,14 @@ compression speed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.ldm_min_match"><code class="sig-name">ldm_min_match</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.ldm_min_match" data-pagefind-title="compression.zstd.CompressionParameter.ldm_min_match" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ldm_min_match</code></dt>
   <dd><p>Minimum match size for long distance matcher. Larger or too small values
 can often decrease the compression ratio.</p>
 <p>A value of zero causes the value to be selected automatically.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.ldm_bucket_size_log"><code class="sig-name">ldm_bucket_size_log</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.ldm_bucket_size_log" data-pagefind-title="compression.zstd.CompressionParameter.ldm_bucket_size_log" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ldm_bucket_size_log</code></dt>
   <dd><p>Log size of each bucket in the long distance matcher hash table for
 collision resolution. Larger values improve collision resolution but
 decrease compression speed.</p>
@@ -1026,7 +1028,7 @@ decrease compression speed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.ldm_hash_rate_log"><code class="sig-name">ldm_hash_rate_log</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.ldm_hash_rate_log" data-pagefind-title="compression.zstd.CompressionParameter.ldm_hash_rate_log" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ldm_hash_rate_log</code></dt>
   <dd><p>Frequency of inserting/looking up entries into the long distance matcher
 hash table. Larger values improve compression speed. Deviating far from
 the default value will likely result in a compression ratio decrease.</p>
@@ -1034,7 +1036,7 @@ the default value will likely result in a compression ratio decrease.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.content_size_flag"><code class="sig-name">content_size_flag</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.content_size_flag" data-pagefind-title="compression.zstd.CompressionParameter.content_size_flag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">content_size_flag</code></dt>
   <dd><p>Write the size of the data to be compressed into the Zstandard frame
 header when known prior to compressing.</p>
 <p>This flag only takes effect under the following scenarios:</p>
@@ -1059,7 +1061,7 @@ disable it.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.checksum_flag"><code class="sig-name">checksum_flag</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.checksum_flag" data-pagefind-title="compression.zstd.CompressionParameter.checksum_flag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">checksum_flag</code></dt>
   <dd><p>A four-byte checksum using XXHash64 of the uncompressed content is
 written at the end of each frame. Zstandard’s decompression code verifies
 the checksum. If there is a mismatch a <a class="reference internal" href="compression.zstd.html#py:exception:compression.zstd.ZstdError"><code class="xref py class docutils literal">ZstdError</code></a> exception is
@@ -1069,7 +1071,7 @@ disable it.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.dict_id_flag"><code class="sig-name">dict_id_flag</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.dict_id_flag" data-pagefind-title="compression.zstd.CompressionParameter.dict_id_flag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dict_id_flag</code></dt>
   <dd><p>When compressing with a <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdDict"><code class="xref py class docutils literal">ZstdDict</code></a>, the dictionary’s ID is written
 into the frame header.</p>
 <p><code>True</code> or <code>1</code> enable storing the dictionary ID while <code>False</code> or
@@ -1077,7 +1079,7 @@ into the frame header.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.nb_workers"><code class="sig-name">nb_workers</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.nb_workers" data-pagefind-title="compression.zstd.CompressionParameter.nb_workers" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">nb_workers</code></dt>
   <dd><p>Select how many threads will be spawned to compress in parallel. When
 <code class="xref py attribute docutils literal">nb_workers</code> &gt; 0, enables multi-threaded compression, a value of
 <code>1</code> means “one-thread multi-threaded mode”. More workers improve speed,
@@ -1086,7 +1088,7 @@ but also increase memory usage and slightly reduce compression ratio.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.job_size"><code class="sig-name">job_size</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.job_size" data-pagefind-title="compression.zstd.CompressionParameter.job_size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">job_size</code></dt>
   <dd><p>Size of a compression job, in bytes. This value is enforced only when
 <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.CompressionParameter.nb_workers"><code class="xref py attribute docutils literal">nb_workers</code></a> &gt;= 1. Each compression job is
 completed in parallel, so this value can indirectly impact the number of
@@ -1095,7 +1097,7 @@ active threads.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.CompressionParameter.overlap_log"><code class="sig-name">overlap_log</code></dt>
+  <dt id="py:attribute:compression.zstd.CompressionParameter.overlap_log" data-pagefind-title="compression.zstd.CompressionParameter.overlap_log" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">overlap_log</code></dt>
   <dd><p>Sets how much data is reloaded from previous jobs (threads) for new jobs
 to be used by the look behind window during compression. This value is
 only used when <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.CompressionParameter.nb_workers"><code class="xref py attribute docutils literal">nb_workers</code></a> &gt;= 1. Acceptable
@@ -1117,7 +1119,7 @@ values vary from 0 to 9.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:compression.zstd.DecompressionParameter"><em class="property">class</em> <code class="sig-name">DecompressionParameter()</code></dt>
+  <dt id="py:class:compression.zstd.DecompressionParameter" data-pagefind-title="compression.zstd.DecompressionParameter" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DecompressionParameter()</code></dt>
   <dd><p>An <a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">IntEnum</code></a> containing the advanced decompression parameter
 keys that can be used when decompressing data. Parameters are optional; any
 omitted parameter will have it’s value selected automatically.</p>
@@ -1132,7 +1134,7 @@ values for that parameter.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">options</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">DecompressionParameter</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">window_log_max</span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">upper</span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">decompress</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">data</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">options</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">options</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <dl class="py method">
-  <dt id="py:method:compression.zstd.DecompressionParameter.bounds"><code class="sig-name">bounds()</code></dt>
+  <dt id="py:method:compression.zstd.DecompressionParameter.bounds" data-pagefind-title="compression.zstd.DecompressionParameter.bounds" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">bounds()</code></dt>
   <dd><p>Return the tuple of int bounds, <code>(lower, upper)</code>, of a decompression
 parameter. This method should be called on the attribute you wish to
 retrieve the bounds of.</p>
@@ -1140,7 +1142,7 @@ retrieve the bounds of.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.DecompressionParameter.window_log_max"><code class="sig-name">window_log_max</code></dt>
+  <dt id="py:attribute:compression.zstd.DecompressionParameter.window_log_max" data-pagefind-title="compression.zstd.DecompressionParameter.window_log_max" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window_log_max</code></dt>
   <dd><p>The base-two logarithm of the maximum size of the window used during
 decompression. This can be useful to limit the amount of memory used when
 decompressing data. A larger maximum window size leads to faster
@@ -1151,7 +1153,7 @@ decompression.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:compression.zstd.Strategy"><em class="property">class</em> <code class="sig-name">Strategy()</code></dt>
+  <dt id="py:class:compression.zstd.Strategy" data-pagefind-title="compression.zstd.Strategy" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Strategy()</code></dt>
   <dd><p>An <a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">IntEnum</code></a> containing strategies for compression.
 Higher-numbered strategies correspond to more complex and slower
 compression.</p>
@@ -1163,60 +1165,60 @@ upon. The attributes are listed below in order.</p>
 </div>
 <p>The following strategies are available:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.Strategy.fast"><code class="sig-name">fast</code></dt>
+  <dt id="py:attribute:compression.zstd.Strategy.fast" data-pagefind-title="compression.zstd.Strategy.fast" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fast</code></dt>
   <dd></dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.Strategy.dfast"><code class="sig-name">dfast</code></dt>
+  <dt id="py:attribute:compression.zstd.Strategy.dfast" data-pagefind-title="compression.zstd.Strategy.dfast" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dfast</code></dt>
   <dd></dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.Strategy.greedy"><code class="sig-name">greedy</code></dt>
+  <dt id="py:attribute:compression.zstd.Strategy.greedy" data-pagefind-title="compression.zstd.Strategy.greedy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">greedy</code></dt>
   <dd></dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.Strategy.lazy"><code class="sig-name">lazy</code></dt>
+  <dt id="py:attribute:compression.zstd.Strategy.lazy" data-pagefind-title="compression.zstd.Strategy.lazy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lazy</code></dt>
   <dd></dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.Strategy.lazy2"><code class="sig-name">lazy2</code></dt>
+  <dt id="py:attribute:compression.zstd.Strategy.lazy2" data-pagefind-title="compression.zstd.Strategy.lazy2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lazy2</code></dt>
   <dd></dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.Strategy.btlazy2"><code class="sig-name">btlazy2</code></dt>
+  <dt id="py:attribute:compression.zstd.Strategy.btlazy2" data-pagefind-title="compression.zstd.Strategy.btlazy2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">btlazy2</code></dt>
   <dd></dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.Strategy.btopt"><code class="sig-name">btopt</code></dt>
+  <dt id="py:attribute:compression.zstd.Strategy.btopt" data-pagefind-title="compression.zstd.Strategy.btopt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">btopt</code></dt>
   <dd></dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.Strategy.btultra"><code class="sig-name">btultra</code></dt>
+  <dt id="py:attribute:compression.zstd.Strategy.btultra" data-pagefind-title="compression.zstd.Strategy.btultra" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">btultra</code></dt>
   <dd></dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.Strategy.btultra2"><code class="sig-name">btultra2</code></dt>
+  <dt id="py:attribute:compression.zstd.Strategy.btultra2" data-pagefind-title="compression.zstd.Strategy.btultra2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">btultra2</code></dt>
   <dd></dd>
 </dl>
 </dd>
 </dl>
 <h2 id="miscellaneous">Miscellaneous</h2>
 <dl class="py function">
-  <dt id="py:function:compression.zstd.get_frame_info"><code class="sig-name">get_frame_info(frame_buffer)</code></dt>
+  <dt id="py:function:compression.zstd.get_frame_info" data-pagefind-title="compression.zstd.get_frame_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_frame_info(frame_buffer)</code></dt>
   <dd><p>Retrieve a <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.FrameInfo"><code class="xref py class docutils literal">FrameInfo</code></a> object containing metadata about a Zstandard
 frame. Frames contain metadata related to the compressed data they hold.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:compression.zstd.FrameInfo"><em class="property">class</em> <code class="sig-name">FrameInfo</code></dt>
+  <dt id="py:class:compression.zstd.FrameInfo" data-pagefind-title="compression.zstd.FrameInfo" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">FrameInfo</code></dt>
   <dd><p>Metadata related to a Zstandard frame.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.FrameInfo.decompressed_size"><code class="sig-name">decompressed_size</code></dt>
+  <dt id="py:attribute:compression.zstd.FrameInfo.decompressed_size" data-pagefind-title="compression.zstd.FrameInfo.decompressed_size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decompressed_size</code></dt>
   <dd><p>The size of the decompressed contents of the frame.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.FrameInfo.dictionary_id"><code class="sig-name">dictionary_id</code></dt>
+  <dt id="py:attribute:compression.zstd.FrameInfo.dictionary_id" data-pagefind-title="compression.zstd.FrameInfo.dictionary_id" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dictionary_id</code></dt>
   <dd><p>An integer representing the Zstandard dictionary ID needed for
 decompressing the frame. <code>0</code> means the dictionary ID was not
 recorded in the frame header. This may mean that a Zstandard dictionary
@@ -1226,12 +1228,12 @@ is not needed, or that the ID of a required dictionary was not recorded.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.COMPRESSION_LEVEL_DEFAULT"><code class="sig-name">COMPRESSION_LEVEL_DEFAULT</code></dt>
+  <dt id="py:attribute:compression.zstd.COMPRESSION_LEVEL_DEFAULT" data-pagefind-title="compression.zstd.COMPRESSION_LEVEL_DEFAULT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">COMPRESSION_LEVEL_DEFAULT</code></dt>
   <dd><p>The default compression level for Zstandard: <code>3</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:compression.zstd.zstd_version_info"><code class="sig-name">zstd_version_info</code></dt>
+  <dt id="py:attribute:compression.zstd.zstd_version_info" data-pagefind-title="compression.zstd.zstd_version_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">zstd_version_info</code></dt>
   <dd><p>Version number of the runtime zstd library as a tuple of integers
 (major, minor, release).</p>
 </dd>

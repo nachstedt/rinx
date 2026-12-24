@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Very High Level Layer — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -229,25 +231,25 @@ use different libraries, so care should be taken that :c:expr:`FILE*` parameters
 are only passed to these functions if it is certain that they were created by
 the same library that the Python runtime is using.</p>
 <dl class="c function">
-  <dt id="c:function:PyRun_AnyFile"><code class="sig-name">int PyRun_AnyFile(FILE *fp, const char *filename)</code></dt>
+  <dt id="c:function:PyRun_AnyFile" data-pagefind-title="PyRun_AnyFile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRun_AnyFile(FILE *fp, const char *filename)</code></dt>
   <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_AnyFileExFlags"><code class="xref c function docutils literal">PyRun_AnyFileExFlags()</code></a> below, leaving
 <em>closeit</em> set to <code>0</code> and <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_AnyFileFlags"><code class="sig-name">int PyRun_AnyFileFlags(FILE *fp, const char *filename, PyCompilerFlags *flags)</code></dt>
+  <dt id="c:function:PyRun_AnyFileFlags" data-pagefind-title="PyRun_AnyFileFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRun_AnyFileFlags(FILE *fp, const char *filename, PyCompilerFlags *flags)</code></dt>
   <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_AnyFileExFlags"><code class="xref c function docutils literal">PyRun_AnyFileExFlags()</code></a> below, leaving
 the <em>closeit</em> argument set to <code>0</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_AnyFileEx"><code class="sig-name">int PyRun_AnyFileEx(FILE *fp, const char *filename, int closeit)</code></dt>
+  <dt id="c:function:PyRun_AnyFileEx" data-pagefind-title="PyRun_AnyFileEx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRun_AnyFileEx(FILE *fp, const char *filename, int closeit)</code></dt>
   <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_AnyFileExFlags"><code class="xref c function docutils literal">PyRun_AnyFileExFlags()</code></a> below, leaving
 the <em>flags</em> argument set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_AnyFileExFlags"><code class="sig-name">int PyRun_AnyFileExFlags(FILE *fp, const char *filename, int closeit, PyCompilerFlags *flags)</code></dt>
+  <dt id="c:function:PyRun_AnyFileExFlags" data-pagefind-title="PyRun_AnyFileExFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRun_AnyFileExFlags(FILE *fp, const char *filename, int closeit, PyCompilerFlags *flags)</code></dt>
   <dd><p>If <em>fp</em> refers to a file associated with an interactive device (console or
 terminal input or Unix pseudo-terminal), return the value of
 <a class="reference internal" href="veryhigh.html#c:function:PyRun_InteractiveLoop"><code class="xref c function docutils literal">PyRun_InteractiveLoop()</code></a>, otherwise return the result of
@@ -259,13 +261,13 @@ If <em>closeit</em> is true, the file is closed before
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_SimpleString"><code class="sig-name">int PyRun_SimpleString(const char *command)</code></dt>
+  <dt id="c:function:PyRun_SimpleString" data-pagefind-title="PyRun_SimpleString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRun_SimpleString(const char *command)</code></dt>
   <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_SimpleStringFlags"><code class="xref c function docutils literal">PyRun_SimpleStringFlags()</code></a> below,
 leaving the <a class="reference internal" href="veryhigh.html#c:struct:PyCompilerFlags"><code class="xref c struct docutils literal">PyCompilerFlags</code></a>* argument set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_SimpleStringFlags"><code class="sig-name">int PyRun_SimpleStringFlags(const char *command, PyCompilerFlags *flags)</code></dt>
+  <dt id="c:function:PyRun_SimpleStringFlags" data-pagefind-title="PyRun_SimpleStringFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRun_SimpleStringFlags(const char *command, PyCompilerFlags *flags)</code></dt>
   <dd><p>Executes the Python source code from <em>command</em> in the <a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a> module
 according to the <em>flags</em> argument. If <a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a> does not already exist, it
 is created.  Returns <code>0</code> on success or <code>-1</code> if an exception was raised.  If
@@ -277,19 +279,19 @@ function will not return <code>-1</code>, but exit the process, as long as
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_SimpleFile"><code class="sig-name">int PyRun_SimpleFile(FILE *fp, const char *filename)</code></dt>
+  <dt id="c:function:PyRun_SimpleFile" data-pagefind-title="PyRun_SimpleFile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRun_SimpleFile(FILE *fp, const char *filename)</code></dt>
   <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_SimpleFileExFlags"><code class="xref c function docutils literal">PyRun_SimpleFileExFlags()</code></a> below,
 leaving <em>closeit</em> set to <code>0</code> and <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_SimpleFileEx"><code class="sig-name">int PyRun_SimpleFileEx(FILE *fp, const char *filename, int closeit)</code></dt>
+  <dt id="c:function:PyRun_SimpleFileEx" data-pagefind-title="PyRun_SimpleFileEx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRun_SimpleFileEx(FILE *fp, const char *filename, int closeit)</code></dt>
   <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_SimpleFileExFlags"><code class="xref c function docutils literal">PyRun_SimpleFileExFlags()</code></a> below,
 leaving <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_SimpleFileExFlags"><code class="sig-name">int PyRun_SimpleFileExFlags(FILE *fp, const char *filename, int closeit, PyCompilerFlags *flags)</code></dt>
+  <dt id="c:function:PyRun_SimpleFileExFlags" data-pagefind-title="PyRun_SimpleFileExFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRun_SimpleFileExFlags(FILE *fp, const char *filename, int closeit, PyCompilerFlags *flags)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="veryhigh.html#c:function:PyRun_SimpleStringFlags"><code class="xref c function docutils literal">PyRun_SimpleStringFlags()</code></a>, but the Python source code is read
 from <em>fp</em> instead of an in-memory string. <em>filename</em> should be the name of
 the file, it is decoded from <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a>.
@@ -303,7 +305,7 @@ Otherwise, Python may not handle script file with LF line ending correctly.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_InteractiveOneObject"><code class="sig-name">int PyRun_InteractiveOneObject(FILE *fp, PyObject *filename, PyCompilerFlags *flags)</code></dt>
+  <dt id="c:function:PyRun_InteractiveOneObject" data-pagefind-title="PyRun_InteractiveOneObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRun_InteractiveOneObject(FILE *fp, PyObject *filename, PyCompilerFlags *flags)</code></dt>
   <dd><p>Read and execute a single statement from a file associated with an
 interactive device according to the <em>flags</em> argument.  The user will be
 prompted using <code>sys.ps1</code> and <code>sys.ps2</code>. <em>filename</em> must be a Python
@@ -316,26 +318,26 @@ there was a parse error.  (Note that :file:`errcode.h` is not included by
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_InteractiveOne"><code class="sig-name">int PyRun_InteractiveOne(FILE *fp, const char *filename)</code></dt>
+  <dt id="c:function:PyRun_InteractiveOne" data-pagefind-title="PyRun_InteractiveOne" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRun_InteractiveOne(FILE *fp, const char *filename)</code></dt>
   <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_InteractiveOneFlags"><code class="xref c function docutils literal">PyRun_InteractiveOneFlags()</code></a> below,
 leaving <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_InteractiveOneFlags"><code class="sig-name">int PyRun_InteractiveOneFlags(FILE *fp, const char *filename, PyCompilerFlags *flags)</code></dt>
+  <dt id="c:function:PyRun_InteractiveOneFlags" data-pagefind-title="PyRun_InteractiveOneFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRun_InteractiveOneFlags(FILE *fp, const char *filename, PyCompilerFlags *flags)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="veryhigh.html#c:function:PyRun_InteractiveOneObject"><code class="xref c function docutils literal">PyRun_InteractiveOneObject()</code></a>, but <em>filename</em> is a
 :c:expr:`const char*`, which is decoded from the
 <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_InteractiveLoop"><code class="sig-name">int PyRun_InteractiveLoop(FILE *fp, const char *filename)</code></dt>
+  <dt id="c:function:PyRun_InteractiveLoop" data-pagefind-title="PyRun_InteractiveLoop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRun_InteractiveLoop(FILE *fp, const char *filename)</code></dt>
   <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_InteractiveLoopFlags"><code class="xref c function docutils literal">PyRun_InteractiveLoopFlags()</code></a> below,
 leaving <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_InteractiveLoopFlags"><code class="sig-name">int PyRun_InteractiveLoopFlags(FILE *fp, const char *filename, PyCompilerFlags *flags)</code></dt>
+  <dt id="c:function:PyRun_InteractiveLoopFlags" data-pagefind-title="PyRun_InteractiveLoopFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyRun_InteractiveLoopFlags(FILE *fp, const char *filename, PyCompilerFlags *flags)</code></dt>
   <dd><p>Read and execute statements from a file associated with an interactive device
 until EOF is reached.  The user will be prompted using <code>sys.ps1</code> and
 <code>sys.ps2</code>.  <em>filename</em> is decoded from the <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and
@@ -343,7 +345,7 @@ error handler</span></a>.  Returns <code>0</code> at EOF or a negative number up
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyOS_InputHook"><code class="sig-name">int (*PyOS_InputHook)(void)</code></dt>
+  <dt id="c:member:PyOS_InputHook" data-pagefind-title="PyOS_InputHook" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*PyOS_InputHook)(void)</code></dt>
   <dd><p>Can be set to point to a function with the prototype
 <code>int func(void)</code>.  The function will be called when Python’s
 interpreter prompt is about to become idle and wait for user input
@@ -359,7 +361,7 @@ Python source code.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyOS_ReadlineFunctionPointer"><code class="sig-name">char* (*PyOS_ReadlineFunctionPointer)(FILE *, FILE *, const char *)</code></dt>
+  <dt id="c:member:PyOS_ReadlineFunctionPointer" data-pagefind-title="PyOS_ReadlineFunctionPointer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">char* (*PyOS_ReadlineFunctionPointer)(FILE *, FILE *, const char *)</code></dt>
   <dd><p>Can be set to point to a function with the prototype
 <code>char *func(FILE *stdin, FILE *stdout, char *prompt)</code>,
 overriding the default function used to read a single line of input
@@ -384,13 +386,13 @@ this hook to provide line-editing and tab-completion features.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_String"><code class="sig-name">PyObject* PyRun_String(const char *str, int start, PyObject *globals, PyObject *locals)</code></dt>
+  <dt id="c:function:PyRun_String" data-pagefind-title="PyRun_String" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyRun_String(const char *str, int start, PyObject *globals, PyObject *locals)</code></dt>
   <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_StringFlags"><code class="xref c function docutils literal">PyRun_StringFlags()</code></a> below, leaving
 <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_StringFlags"><code class="sig-name">PyObject* PyRun_StringFlags(const char *str, int start, PyObject *globals, PyObject *locals, PyCompilerFlags *flags)</code></dt>
+  <dt id="c:function:PyRun_StringFlags" data-pagefind-title="PyRun_StringFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyRun_StringFlags(const char *str, int start, PyObject *globals, PyObject *locals, PyCompilerFlags *flags)</code></dt>
   <dd><p>Execute Python source code from <em>str</em> in the context specified by the
 objects <em>globals</em> and <em>locals</em> with the compiler flags specified by
 <em>flags</em>.  <em>globals</em> must be a dictionary; <em>locals</em> can be any object
@@ -401,25 +403,25 @@ exception was raised.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_File"><code class="sig-name">PyObject* PyRun_File(FILE *fp, const char *filename, int start, PyObject *globals, PyObject *locals)</code></dt>
+  <dt id="c:function:PyRun_File" data-pagefind-title="PyRun_File" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyRun_File(FILE *fp, const char *filename, int start, PyObject *globals, PyObject *locals)</code></dt>
   <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_FileExFlags"><code class="xref c function docutils literal">PyRun_FileExFlags()</code></a> below, leaving
 <em>closeit</em> set to <code>0</code> and <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_FileEx"><code class="sig-name">PyObject* PyRun_FileEx(FILE *fp, const char *filename, int start, PyObject *globals, PyObject *locals, int closeit)</code></dt>
+  <dt id="c:function:PyRun_FileEx" data-pagefind-title="PyRun_FileEx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyRun_FileEx(FILE *fp, const char *filename, int start, PyObject *globals, PyObject *locals, int closeit)</code></dt>
   <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_FileExFlags"><code class="xref c function docutils literal">PyRun_FileExFlags()</code></a> below, leaving
 <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_FileFlags"><code class="sig-name">PyObject* PyRun_FileFlags(FILE *fp, const char *filename, int start, PyObject *globals, PyObject *locals, PyCompilerFlags *flags)</code></dt>
+  <dt id="c:function:PyRun_FileFlags" data-pagefind-title="PyRun_FileFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyRun_FileFlags(FILE *fp, const char *filename, int start, PyObject *globals, PyObject *locals, PyCompilerFlags *flags)</code></dt>
   <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_FileExFlags"><code class="xref c function docutils literal">PyRun_FileExFlags()</code></a> below, leaving
 <em>closeit</em> set to <code>0</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyRun_FileExFlags"><code class="sig-name">PyObject* PyRun_FileExFlags(FILE *fp, const char *filename, int start, PyObject *globals, PyObject *locals, int closeit, PyCompilerFlags *flags)</code></dt>
+  <dt id="c:function:PyRun_FileExFlags" data-pagefind-title="PyRun_FileExFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyRun_FileExFlags(FILE *fp, const char *filename, int start, PyObject *globals, PyObject *locals, int closeit, PyCompilerFlags *flags)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="veryhigh.html#c:function:PyRun_StringFlags"><code class="xref c function docutils literal">PyRun_StringFlags()</code></a>, but the Python source code is read from
 <em>fp</em> instead of an in-memory string. <em>filename</em> should be the name of the file,
 it is decoded from the <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a>.
@@ -428,19 +430,19 @@ returns.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_CompileString"><code class="sig-name">PyObject* Py_CompileString(const char *str, const char *filename, int start)</code></dt>
+  <dt id="c:function:Py_CompileString" data-pagefind-title="Py_CompileString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* Py_CompileString(const char *str, const char *filename, int start)</code></dt>
   <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:Py_CompileStringFlags"><code class="xref c function docutils literal">Py_CompileStringFlags()</code></a> below, leaving
 <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_CompileStringFlags"><code class="sig-name">PyObject* Py_CompileStringFlags(const char *str, const char *filename, int start, PyCompilerFlags *flags)</code></dt>
+  <dt id="c:function:Py_CompileStringFlags" data-pagefind-title="Py_CompileStringFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* Py_CompileStringFlags(const char *str, const char *filename, int start, PyCompilerFlags *flags)</code></dt>
   <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:Py_CompileStringExFlags"><code class="xref c function docutils literal">Py_CompileStringExFlags()</code></a> below, with
 <em>optimize</em> set to <code>-1</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_CompileStringObject"><code class="sig-name">PyObject* Py_CompileStringObject(const char *str, PyObject *filename, int start, PyCompilerFlags *flags, int optimize)</code></dt>
+  <dt id="c:function:Py_CompileStringObject" data-pagefind-title="Py_CompileStringObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* Py_CompileStringObject(const char *str, PyObject *filename, int start, PyCompilerFlags *flags, int optimize)</code></dt>
   <dd><p>Parse and compile the Python source code in <em>str</em>, returning the resulting code
 object.  The start symbol is given by <em>start</em>; this can be used to constrain the
 code which can be compiled and should be <a href="veryhigh.html#start-symbols">available start symbols</a>.  The filename specified by
@@ -458,7 +460,7 @@ or <code>2</code> (docstrings are removed too).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_CompileStringExFlags"><code class="sig-name">PyObject* Py_CompileStringExFlags(const char *str, const char *filename, int start, PyCompilerFlags *flags, int optimize)</code></dt>
+  <dt id="c:function:Py_CompileStringExFlags" data-pagefind-title="Py_CompileStringExFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* Py_CompileStringExFlags(const char *str, const char *filename, int start, PyCompilerFlags *flags, int optimize)</code></dt>
   <dd><p>Like <a class="reference internal" href="veryhigh.html#c:function:Py_CompileStringObject"><code class="xref c function docutils literal">Py_CompileStringObject()</code></a>, but <em>filename</em> is a byte string
 decoded from the <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a>.</p>
 <div class="versionadded">
@@ -467,14 +469,14 @@ decoded from the <a class="reference internal" href="../glossary.html#term-files
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_EvalCode"><code class="sig-name">PyObject* PyEval_EvalCode(PyObject *co, PyObject *globals, PyObject *locals)</code></dt>
+  <dt id="c:function:PyEval_EvalCode" data-pagefind-title="PyEval_EvalCode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyEval_EvalCode(PyObject *co, PyObject *globals, PyObject *locals)</code></dt>
   <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyEval_EvalCodeEx"><code class="xref c function docutils literal">PyEval_EvalCodeEx()</code></a>, with just
 the code object, and global and local variables.  The other arguments are
 set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_EvalCodeEx"><code class="sig-name">PyObject* PyEval_EvalCodeEx(PyObject *co, PyObject *globals, PyObject *locals, PyObject *const *args, int argcount, PyObject *const *kws, int kwcount, PyObject *const *defs, int defcount, PyObject *kwdefs, PyObject *closure)</code></dt>
+  <dt id="c:function:PyEval_EvalCodeEx" data-pagefind-title="PyEval_EvalCodeEx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyEval_EvalCodeEx(PyObject *co, PyObject *globals, PyObject *locals, PyObject *const *args, int argcount, PyObject *const *kws, int kwcount, PyObject *const *defs, int defcount, PyObject *kwdefs, PyObject *closure)</code></dt>
   <dd><p>Evaluate a precompiled code object, given a particular environment for its
 evaluation.  This environment consists of a dictionary of global variables,
 a mapping object of local variables, arrays of arguments, keywords and
@@ -482,13 +484,13 @@ defaults, a dictionary of default values for <a href="../glossary.html#keyword-o
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_EvalFrame"><code class="sig-name">PyObject* PyEval_EvalFrame(PyFrameObject *f)</code></dt>
+  <dt id="c:function:PyEval_EvalFrame" data-pagefind-title="PyEval_EvalFrame" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyEval_EvalFrame(PyFrameObject *f)</code></dt>
   <dd><p>Evaluate an execution frame.  This is a simplified interface to
 <a class="reference internal" href="veryhigh.html#c:function:PyEval_EvalFrameEx"><code class="xref c function docutils literal">PyEval_EvalFrameEx()</code></a>, for backward compatibility.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_EvalFrameEx"><code class="sig-name">PyObject* PyEval_EvalFrameEx(PyFrameObject *f, int throwflag)</code></dt>
+  <dt id="c:function:PyEval_EvalFrameEx" data-pagefind-title="PyEval_EvalFrameEx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyEval_EvalFrameEx(PyFrameObject *f, int throwflag)</code></dt>
   <dd><p>This is the main, unvarnished function of Python interpretation.  The code
 object associated with the execution frame <em>f</em> is executed, interpreting
 bytecode and executing calls as needed.  The additional <em>throwflag</em>
@@ -503,13 +505,13 @@ does not silently discard an active exception.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_MergeCompilerFlags"><code class="sig-name">int PyEval_MergeCompilerFlags(PyCompilerFlags *cf)</code></dt>
+  <dt id="c:function:PyEval_MergeCompilerFlags" data-pagefind-title="PyEval_MergeCompilerFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyEval_MergeCompilerFlags(PyCompilerFlags *cf)</code></dt>
   <dd><p>This function changes the flags of the current evaluation frame, and returns
 true on success, false on failure.</p>
 </dd>
 </dl>
 <dl class="c struct">
-  <dt id="c:struct:PyCompilerFlags"><code class="sig-name">PyCompilerFlags</code></dt>
+  <dt id="c:struct:PyCompilerFlags" data-pagefind-title="PyCompilerFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCompilerFlags</code></dt>
   <dd><p>This is the structure used to hold compiler flags.  In cases where code is only
 being compiled, it is passed as <code>int flags</code>, and in cases where code is being
 executed, it is passed as <code>PyCompilerFlags *flags</code>.  In this case, <code>from
@@ -518,12 +520,12 @@ __future__ import</code> can modify <em>flags</em>.</p>
 equal to <code>0</code>, and any modification due to <code>from __future__ import</code> is
 discarded.</p>
 <dl class="c member">
-  <dt id="c:member:PyCompilerFlags.cf_flags"><code class="sig-name">int cf_flags</code></dt>
+  <dt id="c:member:PyCompilerFlags.cf_flags" data-pagefind-title="PyCompilerFlags.cf_flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int cf_flags</code></dt>
   <dd><p>Compiler flags.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyCompilerFlags.cf_feature_version"><code class="sig-name">int cf_feature_version</code></dt>
+  <dt id="c:member:PyCompilerFlags.cf_feature_version" data-pagefind-title="PyCompilerFlags.cf_feature_version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int cf_feature_version</code></dt>
   <dd><p><em>cf_feature_version</em> is the minor Python version. It should be
 initialized to <code>PY_MINOR_VERSION</code>.</p>
 <p>The field is ignored by default, it is used if and only if
@@ -536,10 +538,10 @@ initialized to <code>PY_MINOR_VERSION</code>.</p>
 </div>
 <p>The available compiler flags are accessible as macros:</p>
 <dl class="c macro">
-  <dt id="c:macro:PyCF_ALLOW_TOP_LEVEL_AWAIT"><code class="sig-name">PyCF_ALLOW_TOP_LEVEL_AWAIT</code></dt>
-  <dt id="c:macro:PyCF_ONLY_AST"><code class="sig-name">PyCF_ONLY_AST</code></dt>
-  <dt id="c:macro:PyCF_OPTIMIZED_AST"><code class="sig-name">PyCF_OPTIMIZED_AST</code></dt>
-  <dt id="c:macro:PyCF_TYPE_COMMENTS"><code class="sig-name">PyCF_TYPE_COMMENTS</code></dt>
+  <dt id="c:macro:PyCF_ALLOW_TOP_LEVEL_AWAIT" data-pagefind-title="PyCF_ALLOW_TOP_LEVEL_AWAIT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCF_ALLOW_TOP_LEVEL_AWAIT</code></dt>
+  <dt id="c:macro:PyCF_ONLY_AST" data-pagefind-title="PyCF_ONLY_AST" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCF_ONLY_AST</code></dt>
+  <dt id="c:macro:PyCF_OPTIMIZED_AST" data-pagefind-title="PyCF_OPTIMIZED_AST" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCF_OPTIMIZED_AST</code></dt>
+  <dt id="c:macro:PyCF_TYPE_COMMENTS" data-pagefind-title="PyCF_TYPE_COMMENTS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCF_TYPE_COMMENTS</code></dt>
   <dd><p>See <a href="../library/ast.html#ast-compiler-flags">compiler flags</a> in documentation of the
 <code class="xref py module docutils literal">ast</code> Python module, which exports these constants under
 the same names.</p>
@@ -554,14 +556,14 @@ See <a href="code.html#c-codeobject-flags">Code Object Flags</a> for a complete 
 <a id="start-symbols"></a>
 <h2 id="available-start-symbols">Available start symbols</h2>
 <dl class="c member">
-  <dt id="c:member:Py_eval_input"><code class="sig-name">int Py_eval_input</code></dt>
+  <dt id="c:member:Py_eval_input" data-pagefind-title="Py_eval_input" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_eval_input</code></dt>
   <dd><span id="index-0"></span>
 <p>The start symbol from the Python grammar for isolated expressions; for use with
 <a class="reference internal" href="veryhigh.html#c:function:Py_CompileString"><code class="xref c function docutils literal">Py_CompileString()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_file_input"><code class="sig-name">int Py_file_input</code></dt>
+  <dt id="c:member:Py_file_input" data-pagefind-title="Py_file_input" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_file_input</code></dt>
   <dd><span id="index-1"></span>
 <p>The start symbol from the Python grammar for sequences of statements as read
 from a file or other source; for use with <a class="reference internal" href="veryhigh.html#c:function:Py_CompileString"><code class="xref c function docutils literal">Py_CompileString()</code></a>.  This is
@@ -569,7 +571,7 @@ the symbol to use when compiling arbitrarily long Python source code.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_single_input"><code class="sig-name">int Py_single_input</code></dt>
+  <dt id="c:member:Py_single_input" data-pagefind-title="Py_single_input" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_single_input</code></dt>
   <dd><span id="index-2"></span>
 <p>The start symbol from the Python grammar for a single statement; for use with
 <a class="reference internal" href="veryhigh.html#c:function:Py_CompileString"><code class="xref c function docutils literal">Py_CompileString()</code></a>. This is the symbol used for the interactive
@@ -577,7 +579,7 @@ interpreter loop.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_func_type_input"><code class="sig-name">int Py_func_type_input</code></dt>
+  <dt id="c:member:Py_func_type_input" data-pagefind-title="Py_func_type_input" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_func_type_input</code></dt>
   <dd><span id="index-3"></span>
 <p>The start symbol from the Python grammar for a function type; for use with
 <a class="reference internal" href="veryhigh.html#c:function:Py_CompileString"><code class="xref c function docutils literal">Py_CompileString()</code></a>. This is used to parse “signature type comments”
@@ -603,7 +605,7 @@ from <span class="target" id="index-4"></span><a class="pep reference external" 
 <p><a class="reference internal" href="../library/dis.html#py:function:dis.stack_effect"><code class="xref py function docutils literal">dis.stack_effect()</code></a></p>
 </div>
 <dl class="c macro">
-  <dt id="c:macro:PY_INVALID_STACK_EFFECT"><code class="sig-name">PY_INVALID_STACK_EFFECT</code></dt>
+  <dt id="c:macro:PY_INVALID_STACK_EFFECT" data-pagefind-title="PY_INVALID_STACK_EFFECT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PY_INVALID_STACK_EFFECT</code></dt>
   <dd><p>Sentinel value representing an invalid stack effect.</p>
 <p>This is currently equivalent to <code>INT_MAX</code>.</p>
 <div class="versionadded">
@@ -612,7 +614,7 @@ from <span class="target" id="index-4"></span><a class="pep reference external" 
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCompile_OpcodeStackEffect"><code class="sig-name">int PyCompile_OpcodeStackEffect(int opcode, int oparg)</code></dt>
+  <dt id="c:function:PyCompile_OpcodeStackEffect" data-pagefind-title="PyCompile_OpcodeStackEffect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCompile_OpcodeStackEffect(int opcode, int oparg)</code></dt>
   <dd><p>Compute the stack effect of <em>opcode</em> with argument <em>oparg</em>.</p>
 <p>On success, this function returns the stack effect; on failure, this
 returns <a class="reference internal" href="veryhigh.html#c:macro:PY_INVALID_STACK_EFFECT"><code class="xref c macro docutils literal">PY_INVALID_STACK_EFFECT</code></a>.</p>
@@ -622,7 +624,7 @@ returns <a class="reference internal" href="veryhigh.html#c:macro:PY_INVALID_STA
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCompile_OpcodeStackEffectWithJump"><code class="sig-name">int PyCompile_OpcodeStackEffectWithJump(int opcode, int oparg, int jump)</code></dt>
+  <dt id="c:function:PyCompile_OpcodeStackEffectWithJump" data-pagefind-title="PyCompile_OpcodeStackEffectWithJump" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCompile_OpcodeStackEffectWithJump(int opcode, int oparg, int jump)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="veryhigh.html#c:function:PyCompile_OpcodeStackEffect"><code class="xref c function docutils literal">PyCompile_OpcodeStackEffect()</code></a>, but don’t include the
 stack effect of jumping if <em>jump</em> is zero.</p>
 <p>If <em>jump</em> is <code>0</code>, this will not include the stack effect of jumping, but

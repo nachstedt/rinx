@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Coroutines and Tasks — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -741,7 +743,7 @@ is <a href="#" class="broken-link"><code class="xref py method docutils literal"
 <p><strong>Source code:</strong> :source:`Lib/asyncio/tasks.py`</p>
 <hr />
 <dl class="py function">
-  <dt id="py:function:asyncio.create_task"><code class="sig-name">create_task(coro, *, name=None, context=None, eager_start=None, **kwargs)</code></dt>
+  <dt id="py:function:asyncio.create_task" data-pagefind-title="asyncio.create_task" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_task(coro, *, name=None, context=None, eager_start=None, **kwargs)</code></dt>
   <dd><p>Wrap the <em>coro</em> <a href="asyncio-task.html#coroutine">coroutine</a> into a <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a>
 and schedule its execution.  Return the Task object.</p>
 <p>The full function signature is largely the same as that of the
@@ -824,7 +826,7 @@ remove the cancellation state.</p>
 <p>Task groups combine a task creation API with a convenient
 and reliable way to wait for all tasks in the group to finish.</p>
 <dl class="py class">
-  <dt id="py:class:asyncio.TaskGroup"><em class="property">class</em> <code class="sig-name">TaskGroup()</code></dt>
+  <dt id="py:class:asyncio.TaskGroup" data-pagefind-title="asyncio.TaskGroup" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">TaskGroup()</code></dt>
   <dd><p>An <a href="../reference/datamodel.html#async-context-managers">asynchronous context manager</a>
 holding a group of tasks.
 Tasks can be added to the group using <a class="reference internal" href="asyncio-task.html#py:method:asyncio.TaskGroup.create_task"><code class="xref py method docutils literal">create_task()</code></a>.
@@ -833,7 +835,7 @@ All tasks are awaited when the context manager exits.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
 <dl class="py method">
-  <dt id="py:method:asyncio.TaskGroup.create_task"><code class="sig-name">create_task(coro, *, name=None, context=None, eager_start=None, **kwargs)</code></dt>
+  <dt id="py:method:asyncio.TaskGroup.create_task" data-pagefind-title="asyncio.TaskGroup.create_task" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_task(coro, *, name=None, context=None, eager_start=None, **kwargs)</code></dt>
   <dd><p>Create a task in this task group.
 The signature matches that of <a class="reference internal" href="asyncio-task.html#py:function:asyncio.create_task"><code class="xref py function docutils literal">asyncio.create_task()</code></a>.
 If the task group is inactive (e.g. not yet entered,
@@ -959,7 +961,7 @@ Task 1: done</pre></div>
 </div>
 <h2 id="sleeping"><a class="toc-backref" href="#toc-entry-6">Sleeping</a></h2>
 <dl class="py function">
-  <dt id="py:function:asyncio.sleep"><em class="property">async</em> <code class="sig-name">sleep(delay, result=None)</code></dt>
+  <dt id="py:function:asyncio.sleep" data-pagefind-title="asyncio.sleep" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">sleep(delay, result=None)</code></dt>
   <dd><p>Block for <em>delay</em> seconds.</p>
 <p>If <em>result</em> is provided, it is returned to the caller
 when the coroutine completes.</p>
@@ -1096,7 +1098,7 @@ for 5 seconds:</p>
 </div>
 <h2 id="eager-task-factory"><a class="toc-backref" href="#toc-entry-8">Eager Task Factory</a></h2>
 <dl class="py function">
-  <dt id="py:function:asyncio.eager_task_factory"><code class="sig-name">eager_task_factory(loop, coro, *, name=None, context=None)</code></dt>
+  <dt id="py:function:asyncio.eager_task_factory" data-pagefind-title="asyncio.eager_task_factory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">eager_task_factory(loop, coro, *, name=None, context=None)</code></dt>
   <dd><p>A task factory for eager task execution.</p>
 <p>When using this factory (via <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.set_task_factory"><code class="xref py method docutils literal">loop.set_task_factory(asyncio.eager_task_factory)</code></a>),
 coroutines begin execution synchronously during <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> construction.
@@ -1120,7 +1122,7 @@ the application’s task execution order is likely to change.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio.create_eager_task_factory"><code class="sig-name">create_eager_task_factory(custom_task_constructor)</code></dt>
+  <dt id="py:function:asyncio.create_eager_task_factory" data-pagefind-title="asyncio.create_eager_task_factory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_eager_task_factory(custom_task_constructor)</code></dt>
   <dd><p>Create an eager task factory, similar to <a class="reference internal" href="asyncio-task.html#py:function:asyncio.eager_task_factory"><code class="xref py function docutils literal">eager_task_factory()</code></a>,
 using the provided <em>custom_task_constructor</em> when creating a new task instead
 of the default <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a>.</p>
@@ -1188,7 +1190,7 @@ event loop via <a class="reference internal" href="asyncio-eventloop.html#py:met
 </div>
 <h2 id="timeouts"><a class="toc-backref" href="#toc-entry-10">Timeouts</a></h2>
 <dl class="py function">
-  <dt id="py:function:asyncio.timeout"><code class="sig-name">timeout(delay)</code></dt>
+  <dt id="py:function:asyncio.timeout" data-pagefind-title="asyncio.timeout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">timeout(delay)</code></dt>
   <dd><p>Return an <a href="../reference/datamodel.html#async-context-managers">asynchronous context manager</a>
 that can be used to limit the amount of time spent waiting on
 something.</p>
@@ -1227,7 +1229,7 @@ which means the <a class="reference internal" href="exceptions.html#py:exception
 <p>The context manager produced by <a class="reference internal" href="asyncio-task.html#py:function:asyncio.timeout"><code class="xref py function docutils literal">asyncio.timeout()</code></a> can be
 rescheduled to a different deadline and inspected.</p>
 <dl class="py class">
-  <dt id="py:class:asyncio.Timeout"><em class="property">class</em> <code class="sig-name">Timeout(when)</code></dt>
+  <dt id="py:class:asyncio.Timeout" data-pagefind-title="asyncio.Timeout" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Timeout(when)</code></dt>
   <dd><p>An <a href="../reference/datamodel.html#async-context-managers">asynchronous context manager</a>
 for cancelling overdue coroutines.</p>
 <p><code>when</code> should be an absolute time at which the context should time out,
@@ -1241,18 +1243,18 @@ iteration of the event loop.</p>
 </ul>
 <blockquote>
 <dl class="py method">
-  <dt id="py:method:asyncio.Timeout.when"><code class="sig-name">when() -&gt; float | None</code></dt>
+  <dt id="py:method:asyncio.Timeout.when" data-pagefind-title="asyncio.Timeout.when" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">when() -&gt; float | None</code></dt>
   <dd><p>Return the current deadline, or <code>None</code> if the current
 deadline is not set.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Timeout.reschedule"><code class="sig-name">reschedule(when: float | None)</code></dt>
+  <dt id="py:method:asyncio.Timeout.reschedule" data-pagefind-title="asyncio.Timeout.reschedule" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reschedule(when: float | None)</code></dt>
   <dd><p>Reschedule the timeout.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Timeout.expired"><code class="sig-name">expired() -&gt; bool</code></dt>
+  <dt id="py:method:asyncio.Timeout.expired" data-pagefind-title="asyncio.Timeout.expired" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">expired() -&gt; bool</code></dt>
   <dd><p>Return whether the context manager has exceeded its deadline
 (expired).</p>
 </dd>
@@ -1283,7 +1285,7 @@ deadline is not set.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio.timeout_at"><code class="sig-name">timeout_at(when)</code></dt>
+  <dt id="py:function:asyncio.timeout_at" data-pagefind-title="asyncio.timeout_at" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">timeout_at(when)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="asyncio-task.html#py:function:asyncio.timeout"><code class="xref py function docutils literal">asyncio.timeout()</code></a>, except <em>when</em> is the absolute time
 to stop waiting, or <code>None</code>.</p>
 <p>Example:</p>
@@ -1304,7 +1306,7 @@ to stop waiting, or <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio.wait_for"><em class="property">async</em> <code class="sig-name">wait_for(aw, timeout)</code></dt>
+  <dt id="py:function:asyncio.wait_for" data-pagefind-title="asyncio.wait_for" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">wait_for(aw, timeout)</code></dt>
   <dd><p>Wait for the <em>aw</em> <a href="asyncio-task.html#asyncio-awaitables">awaitable</a>
 to complete with a timeout.</p>
 <p>If <em>aw</em> is a coroutine it is automatically scheduled as a Task.</p>
@@ -1357,7 +1359,7 @@ for <em>aw</em> to be cancelled.  Previously, it raised
 </dl>
 <h2 id="waiting-primitives"><a class="toc-backref" href="#toc-entry-11">Waiting Primitives</a></h2>
 <dl class="py function">
-  <dt id="py:function:asyncio.wait"><em class="property">async</em> <code class="sig-name">wait(aws, *, timeout=None, return_when=ALL_COMPLETED)</code></dt>
+  <dt id="py:function:asyncio.wait" data-pagefind-title="asyncio.wait" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">wait(aws, *, timeout=None, return_when=ALL_COMPLETED)</code></dt>
   <dd><p>Run <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future</code></a> and <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> instances in the <em>aws</em>
 iterable concurrently and block until the condition specified
 by <em>return_when</em>.</p>
@@ -1385,7 +1387,7 @@ be one of the following constants:</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:asyncio.FIRST_COMPLETED"><code class="sig-name">FIRST_COMPLETED</code></dt>
+  <dt id="py:data:asyncio.FIRST_COMPLETED" data-pagefind-title="asyncio.FIRST_COMPLETED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FIRST_COMPLETED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1394,7 +1396,7 @@ be one of the following constants:</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:asyncio.FIRST_EXCEPTION"><code class="sig-name">FIRST_EXCEPTION</code></dt>
+  <dt id="py:data:asyncio.FIRST_EXCEPTION" data-pagefind-title="asyncio.FIRST_EXCEPTION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FIRST_EXCEPTION</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1405,7 +1407,7 @@ then it is equivalent to <a class="reference internal" href="asyncio-task.html#p
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:asyncio.ALL_COMPLETED"><code class="sig-name">ALL_COMPLETED</code></dt>
+  <dt id="py:data:asyncio.ALL_COMPLETED" data-pagefind-title="asyncio.ALL_COMPLETED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ALL_COMPLETED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1431,7 +1433,7 @@ futures when a timeout occurs.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio.as_completed"><code class="sig-name">as_completed(aws, *, timeout=None)</code></dt>
+  <dt id="py:function:asyncio.as_completed" data-pagefind-title="asyncio.as_completed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">as_completed(aws, *, timeout=None)</code></dt>
   <dd><p>Run <a href="asyncio-task.html#asyncio-awaitables">awaitable objects</a> in the <em>aws</em> iterable
 concurrently. The returned object can be iterated to obtain the results
 of the awaitables as they finish.</p>
@@ -1494,7 +1496,7 @@ or as a plain <a class="reference internal" href="../glossary.html#term-iterator
 </dl>
 <h2 id="running-in-threads"><a class="toc-backref" href="#toc-entry-12">Running in Threads</a></h2>
 <dl class="py function">
-  <dt id="py:function:asyncio.to_thread"><em class="property">async</em> <code class="sig-name">to_thread(func, /, *args, **kwargs)</code></dt>
+  <dt id="py:function:asyncio.to_thread" data-pagefind-title="asyncio.to_thread" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">to_thread(func, /, *args, **kwargs)</code></dt>
   <dd><p>Asynchronously run function <em>func</em> in a separate thread.</p>
 <p>Any *args and **kwargs supplied for this function are directly passed
 to <em>func</em>. Also, the current <a class="reference internal" href="contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">contextvars.Context</code></a> is propagated,
@@ -1548,7 +1550,7 @@ have one, <code>asyncio.to_thread()</code> can also be used for CPU-bound functi
 </dl>
 <h2 id="scheduling-from-other-threads"><a class="toc-backref" href="#toc-entry-13">Scheduling From Other Threads</a></h2>
 <dl class="py function">
-  <dt id="py:function:asyncio.run_coroutine_threadsafe"><code class="sig-name">run_coroutine_threadsafe(coro, loop)</code></dt>
+  <dt id="py:function:asyncio.run_coroutine_threadsafe" data-pagefind-title="asyncio.run_coroutine_threadsafe" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">run_coroutine_threadsafe(coro, loop)</code></dt>
   <dd><p>Submit a coroutine to the given event loop.  Thread-safe.</p>
 <p>Return a <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Future"><code class="xref py class docutils literal">concurrent.futures.Future</code></a> to wait for the result
 from another OS thread.</p>
@@ -1631,7 +1633,7 @@ argument to be passed explicitly.</p>
 </dl>
 <h2 id="introspection"><a class="toc-backref" href="#toc-entry-14">Introspection</a></h2>
 <dl class="py function">
-  <dt id="py:function:asyncio.current_task"><code class="sig-name">current_task(loop=None)</code></dt>
+  <dt id="py:function:asyncio.current_task" data-pagefind-title="asyncio.current_task" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">current_task(loop=None)</code></dt>
   <dd><p>Return the currently running <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> instance, or <code>None</code> if
 no task is running.</p>
 <p>If <em>loop</em> is <code>None</code> <a class="reference internal" href="asyncio-eventloop.html#py:function:asyncio.get_running_loop"><code class="xref py function docutils literal">get_running_loop()</code></a> is used to get
@@ -1642,7 +1644,7 @@ the current loop.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio.all_tasks"><code class="sig-name">all_tasks(loop=None)</code></dt>
+  <dt id="py:function:asyncio.all_tasks" data-pagefind-title="asyncio.all_tasks" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">all_tasks(loop=None)</code></dt>
   <dd><p>Return a set of not yet finished <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> objects run by
 the loop.</p>
 <p>If <em>loop</em> is <code>None</code>, <a class="reference internal" href="asyncio-eventloop.html#py:function:asyncio.get_running_loop"><code class="xref py function docutils literal">get_running_loop()</code></a> is used for getting
@@ -1653,7 +1655,7 @@ current loop.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio.iscoroutine"><code class="sig-name">iscoroutine(obj)</code></dt>
+  <dt id="py:function:asyncio.iscoroutine" data-pagefind-title="asyncio.iscoroutine" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iscoroutine(obj)</code></dt>
   <dd><p>Return <code>True</code> if <em>obj</em> is a coroutine object.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -1663,7 +1665,7 @@ current loop.</p>
 <a id="asyncio-task-obj"></a>
 <h2 id="task-object"><a class="toc-backref" href="#toc-entry-15">Task Object</a></h2>
 <dl class="py class">
-  <dt id="py:class:asyncio.Task"><em class="property">class</em> <code class="sig-name">Task(coro, *, loop=None, name=None, context=None, eager_start=False)</code></dt>
+  <dt id="py:class:asyncio.Task" data-pagefind-title="asyncio.Task" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Task(coro, *, loop=None, name=None, context=None, eager_start=False)</code></dt>
   <dd><p>A <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future-like</code></a> object that runs a Python
 <a href="asyncio-task.html#coroutine">coroutine</a>.  Not thread-safe.</p>
 <p>Tasks are used to run coroutines in event loops.
@@ -1722,14 +1724,14 @@ and there is no running event loop.</p>
 <p>Added the <em>eager_start</em> parameter.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.done"><code class="sig-name">done()</code></dt>
+  <dt id="py:method:asyncio.Task.done" data-pagefind-title="asyncio.Task.done" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">done()</code></dt>
   <dd><p>Return <code>True</code> if the Task is <em>done</em>.</p>
 <p>A Task is <em>done</em> when the wrapped coroutine either returned
 a value, raised an exception, or the Task was cancelled.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.result"><code class="sig-name">result()</code></dt>
+  <dt id="py:method:asyncio.Task.result" data-pagefind-title="asyncio.Task.result" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">result()</code></dt>
   <dd><p>Return the result of the Task.</p>
 <p>If the Task is <em>done</em>, the result of the wrapped coroutine
 is returned (or if the coroutine raised an exception, that
@@ -1741,7 +1743,7 @@ an <a class="reference internal" href="asyncio-exceptions.html#py:exception:asyn
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.exception"><code class="sig-name">exception()</code></dt>
+  <dt id="py:method:asyncio.Task.exception" data-pagefind-title="asyncio.Task.exception" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exception()</code></dt>
   <dd><p>Return the exception of the Task.</p>
 <p>If the wrapped coroutine raised an exception that exception
 is returned.  If the wrapped coroutine returned normally
@@ -1753,7 +1755,7 @@ this method returns <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.add_done_callback"><code class="sig-name">add_done_callback(callback, *, context=None)</code></dt>
+  <dt id="py:method:asyncio.Task.add_done_callback" data-pagefind-title="asyncio.Task.add_done_callback" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_done_callback(callback, *, context=None)</code></dt>
   <dd><p>Add a callback to be run when the Task is <em>done</em>.</p>
 <p>This method should only be used in low-level callback-based code.</p>
 <p>See the documentation of <a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.add_done_callback"><code class="xref py method docutils literal">Future.add_done_callback()</code></a>
@@ -1761,7 +1763,7 @@ for more details.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.remove_done_callback"><code class="sig-name">remove_done_callback(callback)</code></dt>
+  <dt id="py:method:asyncio.Task.remove_done_callback" data-pagefind-title="asyncio.Task.remove_done_callback" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remove_done_callback(callback)</code></dt>
   <dd><p>Remove <em>callback</em> from the callbacks list.</p>
 <p>This method should only be used in low-level callback-based code.</p>
 <p>See the documentation of <a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.remove_done_callback"><code class="xref py method docutils literal">Future.remove_done_callback()</code></a>
@@ -1769,7 +1771,7 @@ for more details.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.get_stack"><code class="sig-name">get_stack(*, limit=None)</code></dt>
+  <dt id="py:method:asyncio.Task.get_stack" data-pagefind-title="asyncio.Task.get_stack" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_stack(*, limit=None)</code></dt>
   <dd><p>Return the list of stack frames for this Task.</p>
 <p>If the wrapped coroutine is not done, this returns the stack
 where it is suspended.  If the coroutine has completed
@@ -1787,7 +1789,7 @@ returned.  (This matches the behavior of the traceback module.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.print_stack"><code class="sig-name">print_stack(*, limit=None, file=None)</code></dt>
+  <dt id="py:method:asyncio.Task.print_stack" data-pagefind-title="asyncio.Task.print_stack" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">print_stack(*, limit=None, file=None)</code></dt>
   <dd><p>Print the stack or traceback for this Task.</p>
 <p>This produces output similar to that of the traceback module
 for the frames retrieved by <a class="reference internal" href="asyncio-task.html#py:method:asyncio.Task.get_stack"><code class="xref py method docutils literal">get_stack()</code></a>.</p>
@@ -1797,7 +1799,7 @@ is written; by default output is written to <a class="reference internal" href="
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.get_coro"><code class="sig-name">get_coro()</code></dt>
+  <dt id="py:method:asyncio.Task.get_coro" data-pagefind-title="asyncio.Task.get_coro" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_coro()</code></dt>
   <dd><p>Return the coroutine object wrapped by the <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -1814,7 +1816,7 @@ completed eagerly. See the <a href="asyncio-task.html#eager-task-factory">Eager 
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.get_context"><code class="sig-name">get_context()</code></dt>
+  <dt id="py:method:asyncio.Task.get_context" data-pagefind-title="asyncio.Task.get_context" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_context()</code></dt>
   <dd><p>Return the <a class="reference internal" href="contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">contextvars.Context</code></a> object
 associated with the task.</p>
 <div class="versionadded">
@@ -1823,7 +1825,7 @@ associated with the task.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.get_name"><code class="sig-name">get_name()</code></dt>
+  <dt id="py:method:asyncio.Task.get_name" data-pagefind-title="asyncio.Task.get_name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_name()</code></dt>
   <dd><p>Return the name of the Task.</p>
 <p>If no name has been explicitly assigned to the Task, the default
 asyncio Task implementation generates a default name during
@@ -1834,7 +1836,7 @@ instantiation.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.set_name"><code class="sig-name">set_name(value)</code></dt>
+  <dt id="py:method:asyncio.Task.set_name" data-pagefind-title="asyncio.Task.set_name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_name(value)</code></dt>
   <dd><p>Set the name of the Task.</p>
 <p>The <em>value</em> argument can be any object, which is then
 converted to a string.</p>
@@ -1846,7 +1848,7 @@ in the <a class="reference internal" href="functions.html#py:function:repr"><cod
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.cancel"><code class="sig-name">cancel(msg=None)</code></dt>
+  <dt id="py:method:asyncio.Task.cancel" data-pagefind-title="asyncio.Task.cancel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cancel(msg=None)</code></dt>
   <dd><p>Request the Task to be cancelled.</p>
 <p>If the Task is already <em>done</em> or <em>cancelled</em>, return <code>False</code>,
 otherwise, return <code>True</code>.</p>
@@ -1909,7 +1911,7 @@ the cancellation request:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.cancelled"><code class="sig-name">cancelled()</code></dt>
+  <dt id="py:method:asyncio.Task.cancelled" data-pagefind-title="asyncio.Task.cancelled" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cancelled()</code></dt>
   <dd><p>Return <code>True</code> if the Task is <em>cancelled</em>.</p>
 <p>The Task is <em>cancelled</em> when the cancellation was requested with
 <a class="reference internal" href="asyncio-task.html#py:method:asyncio.Task.cancel"><code class="xref py method docutils literal">cancel()</code></a> and the wrapped coroutine propagated the
@@ -1917,7 +1919,7 @@ the cancellation request:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.uncancel"><code class="sig-name">uncancel()</code></dt>
+  <dt id="py:method:asyncio.Task.uncancel" data-pagefind-title="asyncio.Task.uncancel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">uncancel()</code></dt>
   <dd><p>Decrement the count of cancellation requests to this Task.</p>
 <p>Returns the remaining number of cancellation requests.</p>
 <p>Note that once execution of a cancelled task completed, further
@@ -1962,7 +1964,7 @@ rescinded (by resetting the internal <code>_must_cancel</code> flag).</p>
 <p>Changed to rescind pending cancellation requests upon reaching zero.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.cancelling"><code class="sig-name">cancelling()</code></dt>
+  <dt id="py:method:asyncio.Task.cancelling" data-pagefind-title="asyncio.Task.cancelling" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cancelling()</code></dt>
   <dd><p>Return the number of pending cancellation requests to this Task, i.e.,
 the number of calls to <a class="reference internal" href="asyncio-task.html#py:method:asyncio.Task.cancel"><code class="xref py method docutils literal">cancel()</code></a> less the number of
 <a class="reference internal" href="asyncio-task.html#py:method:asyncio.Task.uncancel"><code class="xref py method docutils literal">uncancel()</code></a> calls.</p>

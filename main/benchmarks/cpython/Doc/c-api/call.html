@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Call Protocol — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -324,7 +326,7 @@ in implementing vectorcall.</p>
 object structure where a <em>vectorcallfunc</em> appears.
 This is a pointer to a function with the following signature:</p>
 <dl class="c type">
-  <dt id="c:type:vectorcallfunc"><code class="sig-name">PyObject *(*vectorcallfunc)(PyObject *callable, PyObject *const *args, size_t nargsf, PyObject *kwnames)</code></dt>
+  <dt id="c:type:vectorcallfunc" data-pagefind-title="vectorcallfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *(*vectorcallfunc)(PyObject *callable, PyObject *const *args, size_t nargsf, PyObject *kwnames)</code></dt>
   <dd></dd>
 </dl>
 <ul>
@@ -356,7 +358,7 @@ If there are no keyword arguments, then <em>kwnames</em> can instead be <em>NULL
 </li>
 </ul>
 <dl class="c macro">
-  <dt id="c:macro:PY_VECTORCALL_ARGUMENTS_OFFSET"><code class="sig-name">PY_VECTORCALL_ARGUMENTS_OFFSET</code></dt>
+  <dt id="c:macro:PY_VECTORCALL_ARGUMENTS_OFFSET" data-pagefind-title="PY_VECTORCALL_ARGUMENTS_OFFSET" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PY_VECTORCALL_ARGUMENTS_OFFSET</code></dt>
   <dd><p>If this flag is set in a vectorcall <em>nargsf</em> argument, the callee is allowed
 to temporarily change <code>args[-1]</code>. In other words, <em>args</em> points to
 argument 1 (not 0) in the allocated vector.
@@ -385,7 +387,7 @@ the callee should use <em>Py_EnterRecursiveCall</em> and <em>Py_LeaveRecursiveCa
 if needed.</p>
 <h3 id="vectorcall-support-api">Vectorcall Support API</h3>
 <dl class="c function">
-  <dt id="c:function:PyVectorcall_NARGS"><code class="sig-name">Py_ssize_t PyVectorcall_NARGS(size_t nargsf)</code></dt>
+  <dt id="c:function:PyVectorcall_NARGS" data-pagefind-title="PyVectorcall_NARGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyVectorcall_NARGS(size_t nargsf)</code></dt>
   <dd><p>Given a vectorcall <em>nargsf</em> argument, return the actual number of
 arguments.
 Currently equivalent to:</p>
@@ -399,7 +401,7 @@ for future extensions.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyVectorcall_Function"><code class="sig-name">vectorcallfunc PyVectorcall_Function(PyObject *op)</code></dt>
+  <dt id="c:function:PyVectorcall_Function" data-pagefind-title="PyVectorcall_Function" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">vectorcallfunc PyVectorcall_Function(PyObject *op)</code></dt>
   <dd><p>If <em>op</em> does not support the vectorcall protocol (either because the type
 does not or because the specific instance does not), return <em>NULL</em>.
 Otherwise, return the vectorcall function pointer stored in <em>op</em>.
@@ -412,7 +414,7 @@ which can be done by checking <code>PyVectorcall_Function(op) != NULL</code>.</p
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyVectorcall_Call"><code class="sig-name">PyObject* PyVectorcall_Call(PyObject *callable, PyObject *tuple, PyObject *dict)</code></dt>
+  <dt id="c:function:PyVectorcall_Call" data-pagefind-title="PyVectorcall_Call" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyVectorcall_Call(PyObject *callable, PyObject *tuple, PyObject *dict)</code></dt>
   <dd><p>Call <em>callable</em>’s <a class="reference internal" href="call.html#c:type:vectorcallfunc"><code class="xref c type docutils literal">vectorcallfunc</code></a> with positional and keyword
 arguments given in a tuple and dict, respectively.</p>
 <p>This is a specialized function, intended to be put in the
@@ -580,7 +582,7 @@ please see individual documentation for details.</p>
 </tbody>
 </table>
 <dl class="c function">
-  <dt id="c:function:PyObject_Call"><code class="sig-name">PyObject* PyObject_Call(PyObject *callable, PyObject *args, PyObject *kwargs)</code></dt>
+  <dt id="c:function:PyObject_Call" data-pagefind-title="PyObject_Call" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyObject_Call(PyObject *callable, PyObject *args, PyObject *kwargs)</code></dt>
   <dd><p>Call a callable Python object <em>callable</em>, with arguments given by the
 tuple <em>args</em>, and named arguments given by the dictionary <em>kwargs</em>.</p>
 <p><em>args</em> must not be <em>NULL</em>; use an empty tuple if no arguments are needed.
@@ -592,7 +594,7 @@ If no named arguments are needed, <em>kwargs</em> can be <em>NULL</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_CallNoArgs"><code class="sig-name">PyObject* PyObject_CallNoArgs(PyObject *callable)</code></dt>
+  <dt id="c:function:PyObject_CallNoArgs" data-pagefind-title="PyObject_CallNoArgs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyObject_CallNoArgs(PyObject *callable)</code></dt>
   <dd><p>Call a callable Python object <em>callable</em> without any arguments. It is the
 most efficient way to call a callable Python object without any argument.</p>
 <p>Return the result of the call on success, or raise an exception and return
@@ -603,7 +605,7 @@ most efficient way to call a callable Python object without any argument.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_CallOneArg"><code class="sig-name">PyObject* PyObject_CallOneArg(PyObject *callable, PyObject *arg)</code></dt>
+  <dt id="c:function:PyObject_CallOneArg" data-pagefind-title="PyObject_CallOneArg" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyObject_CallOneArg(PyObject *callable, PyObject *arg)</code></dt>
   <dd><p>Call a callable Python object <em>callable</em> with exactly 1 positional argument
 <em>arg</em> and no keyword arguments.</p>
 <p>Return the result of the call on success, or raise an exception and return
@@ -614,7 +616,7 @@ most efficient way to call a callable Python object without any argument.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_CallObject"><code class="sig-name">PyObject* PyObject_CallObject(PyObject *callable, PyObject *args)</code></dt>
+  <dt id="c:function:PyObject_CallObject" data-pagefind-title="PyObject_CallObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyObject_CallObject(PyObject *callable, PyObject *args)</code></dt>
   <dd><p>Call a callable Python object <em>callable</em>, with arguments given by the
 tuple <em>args</em>.  If no arguments are needed, then <em>args</em> can be <em>NULL</em>.</p>
 <p>Return the result of the call on success, or raise an exception and return
@@ -623,7 +625,7 @@ tuple <em>args</em>.  If no arguments are needed, then <em>args</em> can be <em>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_CallFunction"><code class="sig-name">PyObject* PyObject_CallFunction(PyObject *callable, const char *format, ...)</code></dt>
+  <dt id="c:function:PyObject_CallFunction" data-pagefind-title="PyObject_CallFunction" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyObject_CallFunction(PyObject *callable, const char *format, ...)</code></dt>
   <dd><p>Call a callable Python object <em>callable</em>, with a variable number of C arguments.
 The C arguments are described using a <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a> style format
 string.  The format can be <em>NULL</em>, indicating that no arguments are provided.</p>
@@ -639,7 +641,7 @@ string.  The format can be <em>NULL</em>, indicating that no arguments are provi
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_CallMethod"><code class="sig-name">PyObject* PyObject_CallMethod(PyObject *obj, const char *name, const char *format, ...)</code></dt>
+  <dt id="c:function:PyObject_CallMethod" data-pagefind-title="PyObject_CallMethod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyObject_CallMethod(PyObject *obj, const char *name, const char *format, ...)</code></dt>
   <dd><p>Call the method named <em>name</em> of object <em>obj</em> with a variable number of C
 arguments.  The C arguments are described by a <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a> format
 string that should produce a tuple.</p>
@@ -657,7 +659,7 @@ string that should produce a tuple.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_CallFunctionObjArgs"><code class="sig-name">PyObject* PyObject_CallFunctionObjArgs(PyObject *callable, ...)</code></dt>
+  <dt id="c:function:PyObject_CallFunctionObjArgs" data-pagefind-title="PyObject_CallFunctionObjArgs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyObject_CallFunctionObjArgs(PyObject *callable, ...)</code></dt>
   <dd><p>Call a callable Python object <em>callable</em>, with a variable number of
 :c:expr:`PyObject *` arguments.  The arguments are provided as a variable number
 of parameters followed by <em>NULL</em>.</p>
@@ -668,7 +670,7 @@ of parameters followed by <em>NULL</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_CallMethodObjArgs"><code class="sig-name">PyObject* PyObject_CallMethodObjArgs(PyObject *obj, PyObject *name, ...)</code></dt>
+  <dt id="c:function:PyObject_CallMethodObjArgs" data-pagefind-title="PyObject_CallMethodObjArgs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyObject_CallMethodObjArgs(PyObject *obj, PyObject *name, ...)</code></dt>
   <dd><p>Call a method of the Python object <em>obj</em>, where the name of the method is given as a
 Python string object in <em>name</em>.  It is called with a variable number of
 :c:expr:`PyObject *` arguments.  The arguments are provided as a variable number
@@ -678,7 +680,7 @@ of parameters followed by <em>NULL</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_CallMethodNoArgs"><code class="sig-name">PyObject* PyObject_CallMethodNoArgs(PyObject *obj, PyObject *name)</code></dt>
+  <dt id="c:function:PyObject_CallMethodNoArgs" data-pagefind-title="PyObject_CallMethodNoArgs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyObject_CallMethodNoArgs(PyObject *obj, PyObject *name)</code></dt>
   <dd><p>Call a method of the Python object <em>obj</em> without arguments,
 where the name of the method is given as a Python string object in <em>name</em>.</p>
 <p>Return the result of the call on success, or raise an exception and return
@@ -689,7 +691,7 @@ where the name of the method is given as a Python string object in <em>name</em>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_CallMethodOneArg"><code class="sig-name">PyObject* PyObject_CallMethodOneArg(PyObject *obj, PyObject *name, PyObject *arg)</code></dt>
+  <dt id="c:function:PyObject_CallMethodOneArg" data-pagefind-title="PyObject_CallMethodOneArg" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyObject_CallMethodOneArg(PyObject *obj, PyObject *name, PyObject *arg)</code></dt>
   <dd><p>Call a method of the Python object <em>obj</em> with a single positional argument
 <em>arg</em>, where the name of the method is given as a Python string object in
 <em>name</em>.</p>
@@ -701,7 +703,7 @@ where the name of the method is given as a Python string object in <em>name</em>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_Vectorcall"><code class="sig-name">PyObject* PyObject_Vectorcall(PyObject *callable, PyObject *const *args, size_t nargsf, PyObject *kwnames)</code></dt>
+  <dt id="c:function:PyObject_Vectorcall" data-pagefind-title="PyObject_Vectorcall" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyObject_Vectorcall(PyObject *callable, PyObject *const *args, size_t nargsf, PyObject *kwnames)</code></dt>
   <dd><p>Call a callable Python object <em>callable</em>.
 The arguments are the same as for <a class="reference internal" href="call.html#c:type:vectorcallfunc"><code class="xref c type docutils literal">vectorcallfunc</code></a>.
 If <em>callable</em> supports <a href="#vectorcall">vectorcall</a>, this directly calls
@@ -714,7 +716,7 @@ the vectorcall function stored in <em>callable</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_VectorcallDict"><code class="sig-name">PyObject* PyObject_VectorcallDict(PyObject *callable, PyObject *const *args, size_t nargsf, PyObject *kwdict)</code></dt>
+  <dt id="c:function:PyObject_VectorcallDict" data-pagefind-title="PyObject_VectorcallDict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyObject_VectorcallDict(PyObject *callable, PyObject *const *args, size_t nargsf, PyObject *kwdict)</code></dt>
   <dd><p>Call <em>callable</em> with positional arguments passed exactly as in the <a href="#vectorcall">vectorcall</a> protocol,
 but with keyword arguments passed as a dictionary <em>kwdict</em>.
 The <em>args</em> array contains only the positional arguments.</p>
@@ -729,7 +731,7 @@ but not a tuple for the positional arguments.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_VectorcallMethod"><code class="sig-name">PyObject* PyObject_VectorcallMethod(PyObject *name, PyObject *const *args, size_t nargsf, PyObject *kwnames)</code></dt>
+  <dt id="c:function:PyObject_VectorcallMethod" data-pagefind-title="PyObject_VectorcallMethod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyObject_VectorcallMethod(PyObject *name, PyObject *const *args, size_t nargsf, PyObject *kwnames)</code></dt>
   <dd><p>Call a method using the vectorcall calling convention. The name of the method
 is given as a Python string <em>name</em>. The object whose method is called is
 <em>args[0]</em>, and the <em>args</em> array starting at <em>args[1]</em> represents the arguments
@@ -750,7 +752,7 @@ this will call the unbound method object with the full
 </dl>
 <h2 id="call-support-api">Call Support API</h2>
 <dl class="c function">
-  <dt id="c:function:PyCallable_Check"><code class="sig-name">int PyCallable_Check(PyObject *o)</code></dt>
+  <dt id="c:function:PyCallable_Check" data-pagefind-title="PyCallable_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCallable_Check(PyObject *o)</code></dt>
   <dd><p>Determine if the object <em>o</em> is callable.  Return <code>1</code> if the object is callable
 and <code>0</code> otherwise.  This function always succeeds.</p>
 </dd>

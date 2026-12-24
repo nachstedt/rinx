@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Number Protocol — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -239,7 +241,7 @@
       <a id="number"></a>
 <h1 id="number-protocol">Number Protocol</h1>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Check"><code class="sig-name">int PyNumber_Check(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Check" data-pagefind-title="PyNumber_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyNumber_Check(PyObject *o)</code></dt>
   <dd><p>Returns <code>1</code> if the object <em>o</em> provides numeric protocols, and false otherwise.
 This function always succeeds.</p>
 <div class="versionchanged">
@@ -249,25 +251,25 @@ This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Add"><code class="sig-name">PyObject* PyNumber_Add(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Add" data-pagefind-title="PyNumber_Add" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Add(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of adding <em>o1</em> and <em>o2</em>, or <code>NULL</code> on failure.  This is the
 equivalent of the Python expression <code>o1 + o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Subtract"><code class="sig-name">PyObject* PyNumber_Subtract(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Subtract" data-pagefind-title="PyNumber_Subtract" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Subtract(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of subtracting <em>o2</em> from <em>o1</em>, or <code>NULL</code> on failure.  This is
 the equivalent of the Python expression <code>o1 - o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Multiply"><code class="sig-name">PyObject* PyNumber_Multiply(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Multiply" data-pagefind-title="PyNumber_Multiply" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Multiply(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of multiplying <em>o1</em> and <em>o2</em>, or <code>NULL</code> on failure.  This is
 the equivalent of the Python expression <code>o1 * o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_MatrixMultiply"><code class="sig-name">PyObject* PyNumber_MatrixMultiply(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_MatrixMultiply" data-pagefind-title="PyNumber_MatrixMultiply" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_MatrixMultiply(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of matrix multiplication on <em>o1</em> and <em>o2</em>, or <code>NULL</code> on
 failure.  This is the equivalent of the Python expression <code>o1 @ o2</code>.</p>
 <div class="versionadded">
@@ -276,13 +278,13 @@ failure.  This is the equivalent of the Python expression <code>o1 @ o2</code>.<
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_FloorDivide"><code class="sig-name">PyObject* PyNumber_FloorDivide(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_FloorDivide" data-pagefind-title="PyNumber_FloorDivide" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_FloorDivide(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Return the floor of <em>o1</em> divided by <em>o2</em>, or <code>NULL</code> on failure.  This is
 the equivalent of the Python expression <code>o1 // o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_TrueDivide"><code class="sig-name">PyObject* PyNumber_TrueDivide(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_TrueDivide" data-pagefind-title="PyNumber_TrueDivide" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_TrueDivide(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Return a reasonable approximation for the mathematical value of <em>o1</em> divided by
 <em>o2</em>, or <code>NULL</code> on failure.  The return value is “approximate” because binary
 floating-point numbers are approximate; it is not possible to represent all real
@@ -291,20 +293,20 @@ passed two integers.  This is the equivalent of the Python expression <code>o1 /
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Remainder"><code class="sig-name">PyObject* PyNumber_Remainder(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Remainder" data-pagefind-title="PyNumber_Remainder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Remainder(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the remainder of dividing <em>o1</em> by <em>o2</em>, or <code>NULL</code> on failure.  This is
 the equivalent of the Python expression <code>o1 % o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Divmod"><code class="sig-name">PyObject* PyNumber_Divmod(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Divmod" data-pagefind-title="PyNumber_Divmod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Divmod(PyObject *o1, PyObject *o2)</code></dt>
   <dd><span id="index-0"></span>
 <p>See the built-in function <a class="reference internal" href="../library/functions.html#py:function:divmod"><code class="xref py function docutils literal">divmod()</code></a>. Returns <code>NULL</code> on failure.  This is
 the equivalent of the Python expression <code>divmod(o1, o2)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Power"><code class="sig-name">PyObject* PyNumber_Power(PyObject *o1, PyObject *o2, PyObject *o3)</code></dt>
+  <dt id="c:function:PyNumber_Power" data-pagefind-title="PyNumber_Power" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Power(PyObject *o1, PyObject *o2, PyObject *o3)</code></dt>
   <dd><span id="index-1"></span>
 <p>See the built-in function <a class="reference internal" href="../library/functions.html#py:function:pow"><code class="xref py function docutils literal">pow()</code></a>. Returns <code>NULL</code> on failure.  This is the
 equivalent of the Python expression <code>pow(o1, o2, o3)</code>, where <em>o3</em> is optional.
@@ -313,83 +315,83 @@ If <em>o3</em> is to be ignored, pass <a class="reference internal" href="none.h
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Negative"><code class="sig-name">PyObject* PyNumber_Negative(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Negative" data-pagefind-title="PyNumber_Negative" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Negative(PyObject *o)</code></dt>
   <dd><p>Returns the negation of <em>o</em> on success, or <code>NULL</code> on failure. This is the
 equivalent of the Python expression <code>-o</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Positive"><code class="sig-name">PyObject* PyNumber_Positive(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Positive" data-pagefind-title="PyNumber_Positive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Positive(PyObject *o)</code></dt>
   <dd><p>Returns <em>o</em> on success, or <code>NULL</code> on failure.  This is the equivalent of the
 Python expression <code>+o</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Absolute"><code class="sig-name">PyObject* PyNumber_Absolute(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Absolute" data-pagefind-title="PyNumber_Absolute" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Absolute(PyObject *o)</code></dt>
   <dd><span id="index-2"></span>
 <p>Returns the absolute value of <em>o</em>, or <code>NULL</code> on failure.  This is the equivalent
 of the Python expression <code>abs(o)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Invert"><code class="sig-name">PyObject* PyNumber_Invert(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Invert" data-pagefind-title="PyNumber_Invert" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Invert(PyObject *o)</code></dt>
   <dd><p>Returns the bitwise negation of <em>o</em> on success, or <code>NULL</code> on failure.  This is
 the equivalent of the Python expression <code>~o</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Lshift"><code class="sig-name">PyObject* PyNumber_Lshift(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Lshift" data-pagefind-title="PyNumber_Lshift" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Lshift(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of left shifting <em>o1</em> by <em>o2</em> on success, or <code>NULL</code> on
 failure.  This is the equivalent of the Python expression <code>o1 &lt;&lt; o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Rshift"><code class="sig-name">PyObject* PyNumber_Rshift(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Rshift" data-pagefind-title="PyNumber_Rshift" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Rshift(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of right shifting <em>o1</em> by <em>o2</em> on success, or <code>NULL</code> on
 failure.  This is the equivalent of the Python expression <code>o1 &gt;&gt; o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_And"><code class="sig-name">PyObject* PyNumber_And(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_And" data-pagefind-title="PyNumber_And" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_And(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the “bitwise and” of <em>o1</em> and <em>o2</em> on success and <code>NULL</code> on failure.
 This is the equivalent of the Python expression <code>o1 &amp; o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Xor"><code class="sig-name">PyObject* PyNumber_Xor(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Xor" data-pagefind-title="PyNumber_Xor" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Xor(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the “bitwise exclusive or” of <em>o1</em> by <em>o2</em> on success, or <code>NULL</code> on
 failure.  This is the equivalent of the Python expression <code>o1 ^ o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Or"><code class="sig-name">PyObject* PyNumber_Or(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Or" data-pagefind-title="PyNumber_Or" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Or(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the “bitwise or” of <em>o1</em> and <em>o2</em> on success, or <code>NULL</code> on failure.
 This is the equivalent of the Python expression <code>o1 | o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_InPlaceAdd"><code class="sig-name">PyObject* PyNumber_InPlaceAdd(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceAdd" data-pagefind-title="PyNumber_InPlaceAdd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_InPlaceAdd(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of adding <em>o1</em> and <em>o2</em>, or <code>NULL</code> on failure.  The operation
 is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent of the Python
 statement <code>o1 += o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_InPlaceSubtract"><code class="sig-name">PyObject* PyNumber_InPlaceSubtract(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceSubtract" data-pagefind-title="PyNumber_InPlaceSubtract" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_InPlaceSubtract(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of subtracting <em>o2</em> from <em>o1</em>, or <code>NULL</code> on failure.  The
 operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent of
 the Python statement <code>o1 -= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_InPlaceMultiply"><code class="sig-name">PyObject* PyNumber_InPlaceMultiply(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceMultiply" data-pagefind-title="PyNumber_InPlaceMultiply" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_InPlaceMultiply(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of multiplying <em>o1</em> and <em>o2</em>, or <code>NULL</code> on failure.  The
 operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent of
 the Python statement <code>o1 *= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_InPlaceMatrixMultiply"><code class="sig-name">PyObject* PyNumber_InPlaceMatrixMultiply(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceMatrixMultiply" data-pagefind-title="PyNumber_InPlaceMatrixMultiply" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_InPlaceMatrixMultiply(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of matrix multiplication on <em>o1</em> and <em>o2</em>, or <code>NULL</code> on
 failure.  The operation is done <em>in-place</em> when <em>o1</em> supports it.  This is
 the equivalent of the Python statement <code>o1 @= o2</code>.</p>
@@ -399,14 +401,14 @@ the equivalent of the Python statement <code>o1 @= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_InPlaceFloorDivide"><code class="sig-name">PyObject* PyNumber_InPlaceFloorDivide(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceFloorDivide" data-pagefind-title="PyNumber_InPlaceFloorDivide" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_InPlaceFloorDivide(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the mathematical floor of dividing <em>o1</em> by <em>o2</em>, or <code>NULL</code> on failure.
 The operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent
 of the Python statement <code>o1 //= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_InPlaceTrueDivide"><code class="sig-name">PyObject* PyNumber_InPlaceTrueDivide(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceTrueDivide" data-pagefind-title="PyNumber_InPlaceTrueDivide" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_InPlaceTrueDivide(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Return a reasonable approximation for the mathematical value of <em>o1</em> divided by
 <em>o2</em>, or <code>NULL</code> on failure.  The return value is “approximate” because binary
 floating-point numbers are approximate; it is not possible to represent all real
@@ -416,14 +418,14 @@ This is the equivalent of the Python statement <code>o1 /= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_InPlaceRemainder"><code class="sig-name">PyObject* PyNumber_InPlaceRemainder(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceRemainder" data-pagefind-title="PyNumber_InPlaceRemainder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_InPlaceRemainder(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the remainder of dividing <em>o1</em> by <em>o2</em>, or <code>NULL</code> on failure.  The
 operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent of
 the Python statement <code>o1 %= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_InPlacePower"><code class="sig-name">PyObject* PyNumber_InPlacePower(PyObject *o1, PyObject *o2, PyObject *o3)</code></dt>
+  <dt id="c:function:PyNumber_InPlacePower" data-pagefind-title="PyNumber_InPlacePower" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_InPlacePower(PyObject *o1, PyObject *o2, PyObject *o3)</code></dt>
   <dd><span id="index-3"></span>
 <p>See the built-in function <a class="reference internal" href="../library/functions.html#py:function:pow"><code class="xref py function docutils literal">pow()</code></a>. Returns <code>NULL</code> on failure.  The operation
 is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent of the Python
@@ -433,56 +435,56 @@ in its place (passing <code>NULL</code> for <em>o3</em> would cause an illegal m
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_InPlaceLshift"><code class="sig-name">PyObject* PyNumber_InPlaceLshift(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceLshift" data-pagefind-title="PyNumber_InPlaceLshift" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_InPlaceLshift(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of left shifting <em>o1</em> by <em>o2</em> on success, or <code>NULL</code> on
 failure.  The operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the
 equivalent of the Python statement <code>o1 &lt;&lt;= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_InPlaceRshift"><code class="sig-name">PyObject* PyNumber_InPlaceRshift(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceRshift" data-pagefind-title="PyNumber_InPlaceRshift" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_InPlaceRshift(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of right shifting <em>o1</em> by <em>o2</em> on success, or <code>NULL</code> on
 failure.  The operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the
 equivalent of the Python statement <code>o1 &gt;&gt;= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_InPlaceAnd"><code class="sig-name">PyObject* PyNumber_InPlaceAnd(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceAnd" data-pagefind-title="PyNumber_InPlaceAnd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_InPlaceAnd(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the “bitwise and” of <em>o1</em> and <em>o2</em> on success and <code>NULL</code> on failure. The
 operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent of
 the Python statement <code>o1 &amp;= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_InPlaceXor"><code class="sig-name">PyObject* PyNumber_InPlaceXor(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceXor" data-pagefind-title="PyNumber_InPlaceXor" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_InPlaceXor(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the “bitwise exclusive or” of <em>o1</em> by <em>o2</em> on success, or <code>NULL</code> on
 failure.  The operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the
 equivalent of the Python statement <code>o1 ^= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_InPlaceOr"><code class="sig-name">PyObject* PyNumber_InPlaceOr(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceOr" data-pagefind-title="PyNumber_InPlaceOr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_InPlaceOr(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the “bitwise or” of <em>o1</em> and <em>o2</em> on success, or <code>NULL</code> on failure.  The
 operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent of
 the Python statement <code>o1 |= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Long"><code class="sig-name">PyObject* PyNumber_Long(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Long" data-pagefind-title="PyNumber_Long" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Long(PyObject *o)</code></dt>
   <dd><span id="index-4"></span>
 <p>Returns the <em>o</em> converted to an integer object on success, or <code>NULL</code> on
 failure.  This is the equivalent of the Python expression <code>int(o)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Float"><code class="sig-name">PyObject* PyNumber_Float(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Float" data-pagefind-title="PyNumber_Float" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Float(PyObject *o)</code></dt>
   <dd><span id="index-5"></span>
 <p>Returns the <em>o</em> converted to a float object on success, or <code>NULL</code> on failure.
 This is the equivalent of the Python expression <code>float(o)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_Index"><code class="sig-name">PyObject* PyNumber_Index(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Index" data-pagefind-title="PyNumber_Index" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_Index(PyObject *o)</code></dt>
   <dd><p>Returns the <em>o</em> converted to a Python int on success or <code>NULL</code> with a
 <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception raised on failure.</p>
 <div class="versionchanged">
@@ -493,7 +495,7 @@ could have been an instance of a subclass of <code>int</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_ToBase"><code class="sig-name">PyObject* PyNumber_ToBase(PyObject *n, int base)</code></dt>
+  <dt id="c:function:PyNumber_ToBase" data-pagefind-title="PyNumber_ToBase" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyNumber_ToBase(PyObject *n, int base)</code></dt>
   <dd><p>Returns the integer <em>n</em> converted to base <em>base</em> as a string.  The <em>base</em>
 argument must be one of 2, 8, 10, or 16.  For base 2, 8, or 16, the
 returned string is prefixed with a base marker of <code>'0b'</code>, <code>'0o'</code>, or
@@ -502,7 +504,7 @@ returned string is prefixed with a base marker of <code>'0b'</code>, <code>'0o'<
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyNumber_AsSsize_t"><code class="sig-name">Py_ssize_t PyNumber_AsSsize_t(PyObject *o, PyObject *exc)</code></dt>
+  <dt id="c:function:PyNumber_AsSsize_t" data-pagefind-title="PyNumber_AsSsize_t" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyNumber_AsSsize_t(PyObject *o, PyObject *exc)</code></dt>
   <dd><p>Returns <em>o</em> converted to a <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> value if <em>o</em> can be interpreted as an
 integer.  If the call fails, an exception is raised and <code>-1</code> is returned.</p>
 <p>If <em>o</em> can be converted to a Python int but the attempt to
@@ -514,7 +516,7 @@ integer or <code>PY_SSIZE_T_MAX</code> for a positive integer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyIndex_Check"><code class="sig-name">int PyIndex_Check(PyObject *o)</code></dt>
+  <dt id="c:function:PyIndex_Check" data-pagefind-title="PyIndex_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyIndex_Check(PyObject *o)</code></dt>
   <dd><p>Returns <code>1</code> if <em>o</em> is an index integer (has the <code>nb_index</code> slot of the
 <code>tp_as_number</code> structure filled in), and <code>0</code> otherwise.
 This function always succeeds.</p>

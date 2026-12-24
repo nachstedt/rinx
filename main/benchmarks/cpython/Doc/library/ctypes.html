@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ctypes — A foreign function library for Python — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -380,7 +382,7 @@
       
       <h1 id="ctypes-a-foreign-function-library-for-python"><code class="xref py module docutils literal">ctypes</code> — A foreign function library for Python</h1>
 <dl class="py module">
-  <dt id="py:module:ctypes"><code class="sig-name">ctypes</code></dt>
+  <dt id="py:module:ctypes" data-pagefind-title="ctypes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ctypes</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -1807,7 +1809,7 @@ For example, on glibc-based Linux, the return may look like:</p>
 <p>There are several ways to load shared libraries into the Python process.  One
 way is to instantiate one of the following classes:</p>
 <dl class="py class">
-  <dt id="py:class:ctypes.CDLL"><em class="property">class</em> <code class="sig-name">CDLL(name, mode=DEFAULT_MODE, handle=None, use_errno=False, use_last_error=False, winmode=None)</code></dt>
+  <dt id="py:class:ctypes.CDLL" data-pagefind-title="ctypes.CDLL" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">CDLL(name, mode=DEFAULT_MODE, handle=None, use_errno=False, use_last_error=False, winmode=None)</code></dt>
   <dd><p>Instances of this class represent loaded shared libraries. Functions in these
 libraries use the standard C calling convention, and are assumed to return
 :c:expr:`int`.</p>
@@ -1832,7 +1834,7 @@ tracing tools.</p>
 – A tool to find DLL dependents.</p>
 </div>
 <dl class="py class">
-  <dt id="py:class:ctypes.OleDLL"><em class="property">class</em> <code class="sig-name">OleDLL(name, mode=DEFAULT_MODE, handle=None, use_errno=False, use_last_error=False, winmode=None)</code></dt>
+  <dt id="py:class:ctypes.OleDLL" data-pagefind-title="ctypes.OleDLL" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">OleDLL(name, mode=DEFAULT_MODE, handle=None, use_errno=False, use_last_error=False, winmode=None)</code></dt>
   <dd><p>Instances of this class represent loaded shared libraries,
 functions in these libraries use the <code>stdcall</code> calling convention, and are
 assumed to return the windows specific <a class="reference internal" href="ctypes.html#py:class:ctypes.HRESULT"><code class="xref py class docutils literal">HRESULT</code></a> code.  <a class="reference internal" href="ctypes.html#py:class:ctypes.HRESULT"><code class="xref py class docutils literal">HRESULT</code></a>
@@ -1855,7 +1857,7 @@ which is now an alias of <a class="reference internal" href="exceptions.html#py:
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.WinDLL"><em class="property">class</em> <code class="sig-name">WinDLL(name, mode=DEFAULT_MODE, handle=None, use_errno=False, use_last_error=False, winmode=None)</code></dt>
+  <dt id="py:class:ctypes.WinDLL" data-pagefind-title="ctypes.WinDLL" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">WinDLL(name, mode=DEFAULT_MODE, handle=None, use_errno=False, use_last_error=False, winmode=None)</code></dt>
   <dd><p>Instances of this class represent loaded shared libraries,
 functions in these libraries use the <code>stdcall</code> calling convention, and are
 assumed to return :c:expr:`int` by default.</p>
@@ -1872,7 +1874,7 @@ assumed to return :c:expr:`int` by default.</p>
 <p>The Python <a class="reference internal" href="../glossary.html#term-global-interpreter-lock"><span class="xref std std-term">global interpreter lock</span></a> is released before calling any
 function exported by these libraries, and reacquired afterwards.</p>
 <dl class="py class">
-  <dt id="py:class:ctypes.PyDLL"><em class="property">class</em> <code class="sig-name">PyDLL(name, mode=DEFAULT_MODE, handle=None)</code></dt>
+  <dt id="py:class:ctypes.PyDLL" data-pagefind-title="ctypes.PyDLL" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">PyDLL(name, mode=DEFAULT_MODE, handle=None)</code></dt>
   <dd><p>Instances of this class behave like <a class="reference internal" href="ctypes.html#py:class:ctypes.CDLL"><code class="xref py class docutils literal">CDLL</code></a> instances, except that the
 Python GIL is <em>not</em> released during the function call, and after the function
 execution the Python error flag is checked. If the error flag is set, a Python
@@ -1951,12 +1953,12 @@ accessing it through an index returns a new object each time:</p>
 <p>The following public attributes are available, their name starts with an
 underscore to not clash with exported function names:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.PyDLL._handle"><code class="sig-name">PyDLL._handle</code></dt>
+  <dt id="py:attribute:ctypes.PyDLL._handle" data-pagefind-title="ctypes.PyDLL._handle" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyDLL._handle</code></dt>
   <dd><p>The system handle used to access the library.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.PyDLL._name"><code class="sig-name">PyDLL._name</code></dt>
+  <dt id="py:attribute:ctypes.PyDLL._name" data-pagefind-title="ctypes.PyDLL._name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyDLL._name</code></dt>
   <dd><p>The name of the library passed in the constructor.</p>
 </dd>
 </dl>
@@ -1965,14 +1967,14 @@ which are instances of the <a class="reference internal" href="ctypes.html#py:cl
 <a class="reference internal" href="ctypes.html#py:method:ctypes.LibraryLoader.LoadLibrary"><code class="xref py method docutils literal">LoadLibrary()</code></a> method, or by retrieving the library as
 attribute of the loader instance.</p>
 <dl class="py class">
-  <dt id="py:class:ctypes.LibraryLoader"><em class="property">class</em> <code class="sig-name">LibraryLoader(dlltype)</code></dt>
+  <dt id="py:class:ctypes.LibraryLoader" data-pagefind-title="ctypes.LibraryLoader" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">LibraryLoader(dlltype)</code></dt>
   <dd><p>Class which loads shared libraries.  <em>dlltype</em> should be one of the
 <a class="reference internal" href="ctypes.html#py:class:ctypes.CDLL"><code class="xref py class docutils literal">CDLL</code></a>, <a class="reference internal" href="ctypes.html#py:class:ctypes.PyDLL"><code class="xref py class docutils literal">PyDLL</code></a>, <a class="reference internal" href="ctypes.html#py:class:ctypes.WinDLL"><code class="xref py class docutils literal">WinDLL</code></a>, or <a class="reference internal" href="ctypes.html#py:class:ctypes.OleDLL"><code class="xref py class docutils literal">OleDLL</code></a> types.</p>
 <p><code class="xref py method docutils literal">__getattr__()</code> has special behavior: It allows loading a shared library by
 accessing it as attribute of a library loader instance.  The result is cached,
 so repeated attribute accesses return the same library each time.</p>
 <dl class="py method">
-  <dt id="py:method:ctypes.LibraryLoader.LoadLibrary"><code class="sig-name">LoadLibrary(name)</code></dt>
+  <dt id="py:method:ctypes.LibraryLoader.LoadLibrary" data-pagefind-title="ctypes.LibraryLoader.LoadLibrary" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LoadLibrary(name)</code></dt>
   <dd><p>Load a shared library into the process and return it.  This method always
 returns a new instance of the library.</p>
 </dd>
@@ -2058,14 +2060,14 @@ True
 &gt;&gt;&gt; lib._FuncPtr is ctypes._CFuncPtr
 False</pre></div>
 <dl class="py class">
-  <dt id="py:class:ctypes._CFuncPtr"><em class="property">class</em> <code class="sig-name">_CFuncPtr</code></dt>
+  <dt id="py:class:ctypes._CFuncPtr" data-pagefind-title="ctypes._CFuncPtr" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">_CFuncPtr</code></dt>
   <dd><p>Base class for C callable foreign functions.</p>
 <p>Instances of foreign functions are also C compatible data types; they
 represent C function pointers.</p>
 <p>This behavior can be customized by assigning to special attributes of the
 foreign function object.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._CFuncPtr.restype"><code class="sig-name">restype</code></dt>
+  <dt id="py:attribute:ctypes._CFuncPtr.restype" data-pagefind-title="ctypes._CFuncPtr.restype" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">restype</code></dt>
   <dd><p>Assign a ctypes type to specify the result type of the foreign function.
 Use <code>None</code> for :c:expr:`void`, a function not returning anything.</p>
 <p>It is possible to assign a callable Python object that is not a ctypes
@@ -2077,7 +2079,7 @@ post processing or error checking use a ctypes data type as
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._CFuncPtr.argtypes"><code class="sig-name">argtypes</code></dt>
+  <dt id="py:attribute:ctypes._CFuncPtr.argtypes" data-pagefind-title="ctypes._CFuncPtr.argtypes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">argtypes</code></dt>
   <dd><p>Assign a tuple of ctypes types to specify the argument types that the
 function accepts.  Functions using the <code>stdcall</code> calling convention can
 only be called with the same number of arguments as the length of this
@@ -2096,7 +2098,7 @@ defining adapters that can adapt custom objects as function parameters.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._CFuncPtr.errcheck"><code class="sig-name">errcheck</code></dt>
+  <dt id="py:attribute:ctypes._CFuncPtr.errcheck" data-pagefind-title="ctypes._CFuncPtr.errcheck" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">errcheck</code></dt>
   <dd><p>Assign a Python function or another callable to this attribute. The
 callable will be called with three or more arguments:</p>
 <dl class="py function">
@@ -2146,7 +2148,7 @@ type and the argument types of the function, and can be used as decorator
 factories, and as such, be applied to functions through the <code>@wrapper</code> syntax.
 See <a href="ctypes.html#ctypes-callback-functions">Callback functions</a> for examples.</p>
 <dl class="py function">
-  <dt id="py:function:ctypes.CFUNCTYPE"><code class="sig-name">CFUNCTYPE(restype, *argtypes, use_errno=False, use_last_error=False)</code></dt>
+  <dt id="py:function:ctypes.CFUNCTYPE" data-pagefind-title="ctypes.CFUNCTYPE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CFUNCTYPE(restype, *argtypes, use_errno=False, use_last_error=False)</code></dt>
   <dd><p>The returned function prototype creates functions that use the standard C
 calling convention.  The function will release the GIL during the call.  If
 <em>use_errno</em> is set to true, the ctypes private copy of the system
@@ -2156,7 +2158,7 @@ code.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.WINFUNCTYPE"><code class="sig-name">WINFUNCTYPE(restype, *argtypes, use_errno=False, use_last_error=False)</code></dt>
+  <dt id="py:function:ctypes.WINFUNCTYPE" data-pagefind-title="ctypes.WINFUNCTYPE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">WINFUNCTYPE(restype, *argtypes, use_errno=False, use_last_error=False)</code></dt>
   <dd><p>The returned function prototype creates functions that use the
 <code>stdcall</code> calling convention.  The function will
 release the GIL during the call.  <em>use_errno</em> and <em>use_last_error</em> have the
@@ -2168,7 +2170,7 @@ same meaning as above.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.PYFUNCTYPE"><code class="sig-name">PYFUNCTYPE(restype, *argtypes)</code></dt>
+  <dt id="py:function:ctypes.PYFUNCTYPE" data-pagefind-title="ctypes.PYFUNCTYPE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PYFUNCTYPE(restype, *argtypes)</code></dt>
   <dd><p>The returned function prototype creates functions that use the Python calling
 convention.  The function will <em>not</em> release the GIL during the call.</p>
 </dd>
@@ -2305,7 +2307,7 @@ instead, the normal processing will no longer take place:</p>
 <a id="ctypes-utility-functions"></a>
 <h3 id="utility-functions">Utility functions</h3>
 <dl class="py function">
-  <dt id="py:function:ctypes.addressof"><code class="sig-name">addressof(obj)</code></dt>
+  <dt id="py:function:ctypes.addressof" data-pagefind-title="ctypes.addressof" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">addressof(obj)</code></dt>
   <dd><p>Returns the address of the memory buffer as integer.  <em>obj</em> must be an
 instance of a ctypes type.</p>
 <div class="directive-error">
@@ -2315,13 +2317,13 @@ instance of a ctypes type.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.alignment"><code class="sig-name">alignment(obj_or_type)</code></dt>
+  <dt id="py:function:ctypes.alignment" data-pagefind-title="ctypes.alignment" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">alignment(obj_or_type)</code></dt>
   <dd><p>Returns the alignment requirements of a ctypes type. <em>obj_or_type</em> must be a
 ctypes type or instance.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.byref"><code class="sig-name">byref(obj[, offset])</code></dt>
+  <dt id="py:function:ctypes.byref" data-pagefind-title="ctypes.byref" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">byref(obj[, offset])</code></dt>
   <dd><p>Returns a light-weight pointer to <em>obj</em>, which must be an instance of a
 ctypes type.  <em>offset</em> defaults to zero, and must be an integer that will be
 added to the internal pointer value.</p>
@@ -2333,7 +2335,7 @@ It behaves similar to <code>pointer(obj)</code>, but the construction is a lot f
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.CopyComPointer"><code class="sig-name">CopyComPointer(src, dst)</code></dt>
+  <dt id="py:function:ctypes.CopyComPointer" data-pagefind-title="ctypes.CopyComPointer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CopyComPointer(src, dst)</code></dt>
   <dd><p>Copies a COM pointer from <em>src</em> to <em>dst</em> and returns the Windows specific
 <code class="xref c type docutils literal">HRESULT</code> value.</p>
 <p>If <em>src</em> is not <code>NULL</code>, its <code>AddRef</code> method is called, incrementing the
@@ -2352,7 +2354,7 @@ necessary.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.cast"><code class="sig-name">cast(obj, type)</code></dt>
+  <dt id="py:function:ctypes.cast" data-pagefind-title="ctypes.cast" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cast(obj, type)</code></dt>
   <dd><p>This function is similar to the cast operator in C. It returns a new instance
 of <em>type</em> which points to the same memory block as <em>obj</em>.  <em>type</em> must be a
 pointer type, and <em>obj</em> must be an object that can be interpreted as a
@@ -2360,7 +2362,7 @@ pointer.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.create_string_buffer"><code class="sig-name">create_string_buffer(init, size=None)</code></dt>
+  <dt id="py:function:ctypes.create_string_buffer" data-pagefind-title="ctypes.create_string_buffer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_string_buffer(init, size=None)</code></dt>
   <dt><code class="sig-name">create_string_buffer(size)</code></dt>
   <dd><p>This function creates a mutable character buffer. The returned object is a
 ctypes array of <a class="reference internal" href="ctypes.html#py:class:ctypes.c_char"><code class="xref py class docutils literal">c_char</code></a>.</p>
@@ -2398,7 +2400,7 @@ not added. Do not treat such a buffer as a C string.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.create_unicode_buffer"><code class="sig-name">create_unicode_buffer(init, size=None)</code></dt>
+  <dt id="py:function:ctypes.create_unicode_buffer" data-pagefind-title="ctypes.create_unicode_buffer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_unicode_buffer(init, size=None)</code></dt>
   <dt><code class="sig-name">create_unicode_buffer(size)</code></dt>
   <dd><p>This function creates a mutable unicode character buffer. The returned object is
 a ctypes array of <a class="reference internal" href="ctypes.html#py:class:ctypes.c_wchar"><code class="xref py class docutils literal">c_wchar</code></a>.</p>
@@ -2411,7 +2413,7 @@ a ctypes array of <a class="reference internal" href="ctypes.html#py:class:ctype
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.DllCanUnloadNow"><code class="sig-name">DllCanUnloadNow()</code></dt>
+  <dt id="py:function:ctypes.DllCanUnloadNow" data-pagefind-title="ctypes.DllCanUnloadNow" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DllCanUnloadNow()</code></dt>
   <dd><p>This function is a hook which allows implementing in-process
 COM servers with ctypes.  It is called from the DllCanUnloadNow function that
 the _ctypes extension dll exports.</p>
@@ -2422,7 +2424,7 @@ the _ctypes extension dll exports.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.DllGetClassObject"><code class="sig-name">DllGetClassObject()</code></dt>
+  <dt id="py:function:ctypes.DllGetClassObject" data-pagefind-title="ctypes.DllGetClassObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DllGetClassObject()</code></dt>
   <dd><p>This function is a hook which allows implementing in-process
 COM servers with ctypes.  It is called from the DllGetClassObject function
 that the <code>_ctypes</code> extension dll exports.</p>
@@ -2433,7 +2435,7 @@ that the <code>_ctypes</code> extension dll exports.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.util.find_library"><code class="sig-name">find_library(name)</code></dt>
+  <dt id="py:function:ctypes.util.find_library" data-pagefind-title="ctypes.util.find_library" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">find_library(name)</code></dt>
   <dd><p>Try to find a library and return a pathname.  <em>name</em> is the library name
 without any prefix like <code>lib</code>, suffix like <code>.so</code>, <code>.dylib</code> or version
 number (this is the form used for the posix linker option <a href="#" class="broken-link"><code class="xref std cmdoption docutils literal">!-l</code></a>).  If
@@ -2442,7 +2444,7 @@ no library can be found, returns <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.util.find_msvcrt"><code class="sig-name">find_msvcrt()</code></dt>
+  <dt id="py:function:ctypes.util.find_msvcrt" data-pagefind-title="ctypes.util.find_msvcrt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">find_msvcrt()</code></dt>
   <dd><p>Returns the filename of the VC runtime library used by Python,
 and by the extension modules.  If the name of the library cannot be
 determined, <code>None</code> is returned.</p>
@@ -2456,7 +2458,7 @@ function in the same library that allocated the memory.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.util.dllist"><code class="sig-name">dllist()</code></dt>
+  <dt id="py:function:ctypes.util.dllist" data-pagefind-title="ctypes.util.dllist" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dllist()</code></dt>
   <dd><p>Try to provide a list of paths of the shared libraries loaded into the current
 process.  These paths are not normalized or processed in any way.  The function
 can raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the underlying platform APIs fail.
@@ -2473,7 +2475,7 @@ executable file. It may be an empty string.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.FormatError"><code class="sig-name">FormatError([code])</code></dt>
+  <dt id="py:function:ctypes.FormatError" data-pagefind-title="ctypes.FormatError" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FormatError([code])</code></dt>
   <dd><p>Returns a textual description of the error code <em>code</em>.  If no error code is
 specified, the last error code is used by calling the Windows API function
 <a class="reference internal" href="ctypes.html#py:function:ctypes.GetLastError"><code class="xref py function docutils literal">GetLastError()</code></a>.</p>
@@ -2484,7 +2486,7 @@ specified, the last error code is used by calling the Windows API function
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.GetLastError"><code class="sig-name">GetLastError()</code></dt>
+  <dt id="py:function:ctypes.GetLastError" data-pagefind-title="ctypes.GetLastError" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">GetLastError()</code></dt>
   <dd><p>Returns the last error code set by Windows in the calling thread.
 This function calls the Windows <code>GetLastError()</code> function directly,
 it does not return the ctypes-private copy of the error code.</p>
@@ -2495,7 +2497,7 @@ it does not return the ctypes-private copy of the error code.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.get_errno"><code class="sig-name">get_errno()</code></dt>
+  <dt id="py:function:ctypes.get_errno" data-pagefind-title="ctypes.get_errno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_errno()</code></dt>
   <dd><p>Returns the current value of the ctypes-private copy of the system
 <a href="#" class="broken-link"><code class="xref py data docutils literal">errno</code></a> variable in the calling thread.</p>
 <div class="directive-error">
@@ -2505,7 +2507,7 @@ it does not return the ctypes-private copy of the error code.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.get_last_error"><code class="sig-name">get_last_error()</code></dt>
+  <dt id="py:function:ctypes.get_last_error" data-pagefind-title="ctypes.get_last_error" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_last_error()</code></dt>
   <dd><p>Returns the current value of the ctypes-private copy of the system
 <code class="xref py data docutils literal">LastError</code> variable in the calling thread.</p>
 <div class="directive-error">
@@ -2519,21 +2521,21 @@ it does not return the ctypes-private copy of the error code.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.memmove"><code class="sig-name">memmove(dst, src, count)</code></dt>
+  <dt id="py:function:ctypes.memmove" data-pagefind-title="ctypes.memmove" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">memmove(dst, src, count)</code></dt>
   <dd><p>Same as the standard C memmove library function: copies <em>count</em> bytes from
 <em>src</em> to <em>dst</em>. <em>dst</em> and <em>src</em> must be integers or ctypes instances that can
 be converted to pointers.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.memset"><code class="sig-name">memset(dst, c, count)</code></dt>
+  <dt id="py:function:ctypes.memset" data-pagefind-title="ctypes.memset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">memset(dst, c, count)</code></dt>
   <dd><p>Same as the standard C memset library function: fills the memory block at
 address <em>dst</em> with <em>count</em> bytes of value <em>c</em>. <em>dst</em> must be an integer
 specifying an address, or a ctypes instance.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.POINTER"><code class="sig-name">POINTER(type, /)</code></dt>
+  <dt id="py:function:ctypes.POINTER" data-pagefind-title="ctypes.POINTER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POINTER(type, /)</code></dt>
   <dd><p>Create or return a ctypes pointer type. Pointer types are cached and
 reused internally, so calling this function repeatedly is cheap.
 <em>type</em> must be a ctypes type.</p>
@@ -2552,7 +2554,7 @@ reused internally, so calling this function repeatedly is cheap.
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.pointer"><code class="sig-name">pointer(obj, /)</code></dt>
+  <dt id="py:function:ctypes.pointer" data-pagefind-title="ctypes.pointer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pointer(obj, /)</code></dt>
   <dd><p>Create a new pointer instance, pointing to <em>obj</em>.
 The returned object is of the type <code>POINTER(type(obj))</code>.</p>
 <p>Note: If you just want to pass a pointer to an object to a foreign function
@@ -2560,7 +2562,7 @@ call, you should use <code>byref(obj)</code> which is much faster.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.resize"><code class="sig-name">resize(obj, size)</code></dt>
+  <dt id="py:function:ctypes.resize" data-pagefind-title="ctypes.resize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">resize(obj, size)</code></dt>
   <dd><p>This function resizes the internal memory buffer of <em>obj</em>, which must be an
 instance of a ctypes type.  It is not possible to make the buffer smaller
 than the native size of the objects type, as given by <code>sizeof(type(obj))</code>,
@@ -2568,7 +2570,7 @@ but it is possible to enlarge the buffer.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.set_errno"><code class="sig-name">set_errno(value)</code></dt>
+  <dt id="py:function:ctypes.set_errno" data-pagefind-title="ctypes.set_errno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_errno(value)</code></dt>
   <dd><p>Set the current value of the ctypes-private copy of the system <a href="#" class="broken-link"><code class="xref py data docutils literal">errno</code></a>
 variable in the calling thread to <em>value</em> and return the previous value.</p>
 <div class="directive-error">
@@ -2578,7 +2580,7 @@ variable in the calling thread to <em>value</em> and return the previous value.<
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.set_last_error"><code class="sig-name">set_last_error(value)</code></dt>
+  <dt id="py:function:ctypes.set_last_error" data-pagefind-title="ctypes.set_last_error" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_last_error(value)</code></dt>
   <dd><p>Sets the current value of the ctypes-private copy of the system
 <code class="xref py data docutils literal">LastError</code> variable in the calling thread to <em>value</em> and return the
 previous value.</p>
@@ -2593,13 +2595,13 @@ previous value.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.sizeof"><code class="sig-name">sizeof(obj_or_type)</code></dt>
+  <dt id="py:function:ctypes.sizeof" data-pagefind-title="ctypes.sizeof" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sizeof(obj_or_type)</code></dt>
   <dd><p>Returns the size in bytes of a ctypes type or instance memory buffer.
 Does the same as the C <code>sizeof</code> operator.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.string_at"><code class="sig-name">string_at(ptr, size=-1)</code></dt>
+  <dt id="py:function:ctypes.string_at" data-pagefind-title="ctypes.string_at" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">string_at(ptr, size=-1)</code></dt>
   <dd><p>Return the byte string at <em>void *ptr</em>.
 If <em>size</em> is specified, it is used as size, otherwise the string is assumed
 to be zero-terminated.</p>
@@ -2610,7 +2612,7 @@ to be zero-terminated.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.WinError"><code class="sig-name">WinError(code=None, descr=None)</code></dt>
+  <dt id="py:function:ctypes.WinError" data-pagefind-title="ctypes.WinError" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">WinError(code=None, descr=None)</code></dt>
   <dd><p>Creates an instance of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.  If <em>code</em> is not specified,
 <a class="reference internal" href="ctypes.html#py:function:ctypes.GetLastError"><code class="xref py function docutils literal">GetLastError()</code></a> is called to determine the error code. If <em>descr</em> is not
 specified, <a class="reference internal" href="ctypes.html#py:function:ctypes.FormatError"><code class="xref py function docutils literal">FormatError()</code></a> is called to get a textual description of the
@@ -2627,7 +2629,7 @@ alias of <a class="reference internal" href="exceptions.html#py:exception:OSErro
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.wstring_at"><code class="sig-name">wstring_at(ptr, size=-1)</code></dt>
+  <dt id="py:function:ctypes.wstring_at" data-pagefind-title="ctypes.wstring_at" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wstring_at(ptr, size=-1)</code></dt>
   <dd><p>Return the wide-character string at <em>void *ptr</em>.
 If <em>size</em> is specified, it is used as the number of
 characters of the string, otherwise the string is assumed to be
@@ -2639,7 +2641,7 @@ zero-terminated.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.memoryview_at"><code class="sig-name">memoryview_at(ptr, size, readonly=False)</code></dt>
+  <dt id="py:function:ctypes.memoryview_at" data-pagefind-title="ctypes.memoryview_at" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">memoryview_at(ptr, size, readonly=False)</code></dt>
   <dd><p>Return a <a class="reference internal" href="stdtypes.html#py:class:memoryview"><code class="xref py class docutils literal">memoryview</code></a> object of length <em>size</em> that references memory
 starting at <em>void *ptr</em>.</p>
 <p>If <em>readonly</em> is true, the returned <code class="xref py class docutils literal">memoryview</code> object can
@@ -2664,7 +2666,7 @@ be given as a <a href="#" class="broken-link"><code class="xref py class docutil
 <a id="ctypes-data-types"></a>
 <h3 id="data-types">Data types</h3>
 <dl class="py class">
-  <dt id="py:class:ctypes._CData"><em class="property">class</em> <code class="sig-name">_CData</code></dt>
+  <dt id="py:class:ctypes._CData" data-pagefind-title="ctypes._CData" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">_CData</code></dt>
   <dd><p>This non-public class is the common base class of all ctypes data types.
 Among other things, all ctypes type instances contain a memory block that
 hold C compatible data; the address of the memory block is returned by the
@@ -2674,7 +2676,7 @@ alive in case the memory block contains pointers.</p>
 <p>Common methods of ctypes data types, these are all class methods (to be
 exact, they are methods of the <a class="reference internal" href="../glossary.html#term-metaclass"><span class="xref std std-term">metaclass</span></a>):</p>
 <dl class="py method">
-  <dt id="py:method:ctypes._CData.from_buffer"><code class="sig-name">_CData.from_buffer(source[, offset])</code></dt>
+  <dt id="py:method:ctypes._CData.from_buffer" data-pagefind-title="ctypes._CData.from_buffer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_CData.from_buffer(source[, offset])</code></dt>
   <dd><p>This method returns a ctypes instance that shares the buffer of the
 <em>source</em> object.  The <em>source</em> object must support the writeable buffer
 interface.  The optional <em>offset</em> parameter specifies an offset into the
@@ -2687,7 +2689,7 @@ large enough a <a class="reference internal" href="exceptions.html#py:exception:
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ctypes._CData.from_buffer_copy"><code class="sig-name">_CData.from_buffer_copy(source[, offset])</code></dt>
+  <dt id="py:method:ctypes._CData.from_buffer_copy" data-pagefind-title="ctypes._CData.from_buffer_copy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_CData.from_buffer_copy(source[, offset])</code></dt>
   <dd><p>This method creates a ctypes instance, copying the buffer from the
 <em>source</em> object buffer which must be readable.  The optional <em>offset</em>
 parameter specifies an offset into the source buffer in bytes; the default
@@ -2700,7 +2702,7 @@ raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ctypes._CData.from_address"><code class="sig-name">from_address(address)</code></dt>
+  <dt id="py:method:ctypes._CData.from_address" data-pagefind-title="ctypes._CData.from_address" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">from_address(address)</code></dt>
   <dd><p>This method returns a ctypes type instance using the memory specified by
 <em>address</em> which must be an integer.</p>
 <div class="directive-error">
@@ -2714,7 +2716,7 @@ raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ctypes._CData.from_param"><code class="sig-name">from_param(obj)</code></dt>
+  <dt id="py:method:ctypes._CData.from_param" data-pagefind-title="ctypes._CData.from_param" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">from_param(obj)</code></dt>
   <dd><p>This method adapts <em>obj</em> to a ctypes type.  It is called with the actual
 object used in a foreign function call when the type is present in the
 foreign function’s <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> tuple;
@@ -2725,7 +2727,7 @@ types accept other objects as well.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ctypes._CData.in_dll"><code class="sig-name">in_dll(library, name)</code></dt>
+  <dt id="py:method:ctypes._CData.in_dll" data-pagefind-title="ctypes._CData.in_dll" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">in_dll(library, name)</code></dt>
   <dd><p>This method returns a ctypes type instance exported by a shared
 library. <em>name</em> is the name of the symbol that exports the data, <em>library</em>
 is the loaded shared library.</p>
@@ -2733,7 +2735,7 @@ is the loaded shared library.</p>
 </dl>
 <p>Common class variables of ctypes data types:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._CData.__pointer_type__"><code class="sig-name">__pointer_type__</code></dt>
+  <dt id="py:attribute:ctypes._CData.__pointer_type__" data-pagefind-title="ctypes._CData.__pointer_type__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__pointer_type__</code></dt>
   <dd><p>The pointer type that was created by calling
 <a class="reference internal" href="ctypes.html#py:function:ctypes.POINTER"><code class="xref py function docutils literal">POINTER()</code></a> for corresponding ctypes data type. If a pointer type
 was not yet created, the attribute is missing.</p>
@@ -2744,7 +2746,7 @@ was not yet created, the attribute is missing.</p>
 </dl>
 <p>Common instance variables of ctypes data types:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._CData._b_base_"><code class="sig-name">_b_base_</code></dt>
+  <dt id="py:attribute:ctypes._CData._b_base_" data-pagefind-title="ctypes._CData._b_base_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_b_base_</code></dt>
   <dd><p>Sometimes ctypes data instances do not own the memory block they contain,
 instead they share part of the memory block of a base object.  The
 <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CData._b_base_"><code class="xref py attribute docutils literal">_b_base_</code></a> read-only member is the root ctypes object that owns the
@@ -2752,13 +2754,13 @@ memory block.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._CData._b_needsfree_"><code class="sig-name">_b_needsfree_</code></dt>
+  <dt id="py:attribute:ctypes._CData._b_needsfree_" data-pagefind-title="ctypes._CData._b_needsfree_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_b_needsfree_</code></dt>
   <dd><p>This read-only variable is true when the ctypes data instance has
 allocated the memory block itself, false otherwise.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._CData._objects"><code class="sig-name">_objects</code></dt>
+  <dt id="py:attribute:ctypes._CData._objects" data-pagefind-title="ctypes._CData._objects" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_objects</code></dt>
   <dd><p>This member is either <code>None</code> or a dictionary containing Python objects
 that need to be kept alive so that the memory block contents is kept
 valid.  This object is only exposed for debugging; never modify the
@@ -2770,7 +2772,7 @@ contents of this dictionary.</p>
 <a id="ctypes-fundamental-data-types-2"></a>
 <h3 id="fundamental-data-types-1">Fundamental data types</h3>
 <dl class="py class">
-  <dt id="py:class:ctypes._SimpleCData"><em class="property">class</em> <code class="sig-name">_SimpleCData</code></dt>
+  <dt id="py:class:ctypes._SimpleCData" data-pagefind-title="ctypes._SimpleCData" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">_SimpleCData</code></dt>
   <dd><p>This non-public class is the base class of all fundamental ctypes data
 types. It is mentioned here because it contains the common attributes of the
 fundamental ctypes data types.  <a class="reference internal" href="ctypes.html#py:class:ctypes._SimpleCData"><code class="xref py class docutils literal">_SimpleCData</code></a> is a subclass of
@@ -2778,7 +2780,7 @@ fundamental ctypes data types.  <a class="reference internal" href="ctypes.html#
 types that are not and do not contain pointers can now be pickled.</p>
 <p>Instances have a single attribute:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._SimpleCData.value"><code class="sig-name">value</code></dt>
+  <dt id="py:attribute:ctypes._SimpleCData.value" data-pagefind-title="ctypes._SimpleCData.value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">value</code></dt>
   <dd><p>This attribute contains the actual value of the instance. For integer and
 pointer types, it is an integer, for character types, it is a single
 character bytes object or string, for character pointer types it is a
@@ -2802,21 +2804,21 @@ receive an instance of this subclass from the function call. Of course, you can
 get the value of the pointer by accessing the <code>value</code> attribute.</p>
 <p>These are the fundamental ctypes data types:</p>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_byte"><em class="property">class</em> <code class="sig-name">c_byte</code></dt>
+  <dt id="py:class:ctypes.c_byte" data-pagefind-title="ctypes.c_byte" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_byte</code></dt>
   <dd><p>Represents the C :c:expr:`signed char` datatype, and interprets the value as
 small integer.  The constructor accepts an optional integer initializer; no
 overflow checking is done.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_char"><em class="property">class</em> <code class="sig-name">c_char</code></dt>
+  <dt id="py:class:ctypes.c_char" data-pagefind-title="ctypes.c_char" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_char</code></dt>
   <dd><p>Represents the C :c:expr:`char` datatype, and interprets the value as a single
 character.  The constructor accepts an optional string initializer, the
 length of the string must be exactly one character.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_char_p"><em class="property">class</em> <code class="sig-name">c_char_p</code></dt>
+  <dt id="py:class:ctypes.c_char_p" data-pagefind-title="ctypes.c_char_p" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_char_p</code></dt>
   <dd><p>Represents the C :c:expr:`char *` datatype when it points to a zero-terminated
 string.  For a general character pointer that may also point to binary data,
 <code>POINTER(c_char)</code> must be used.  The constructor accepts an integer
@@ -2824,26 +2826,26 @@ address, or a bytes object.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_double"><em class="property">class</em> <code class="sig-name">c_double</code></dt>
+  <dt id="py:class:ctypes.c_double" data-pagefind-title="ctypes.c_double" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_double</code></dt>
   <dd><p>Represents the C :c:expr:`double` datatype.  The constructor accepts an
 optional float initializer.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_longdouble"><em class="property">class</em> <code class="sig-name">c_longdouble</code></dt>
+  <dt id="py:class:ctypes.c_longdouble" data-pagefind-title="ctypes.c_longdouble" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_longdouble</code></dt>
   <dd><p>Represents the C :c:expr:`long double` datatype.  The constructor accepts an
 optional float initializer.  On platforms where <code>sizeof(long double) ==
 sizeof(double)</code> it is an alias to <a class="reference internal" href="ctypes.html#py:class:ctypes.c_double"><code class="xref py class docutils literal">c_double</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_float"><em class="property">class</em> <code class="sig-name">c_float</code></dt>
+  <dt id="py:class:ctypes.c_float" data-pagefind-title="ctypes.c_float" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_float</code></dt>
   <dd><p>Represents the C :c:expr:`float` datatype.  The constructor accepts an
 optional float initializer.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_double_complex"><em class="property">class</em> <code class="sig-name">c_double_complex</code></dt>
+  <dt id="py:class:ctypes.c_double_complex" data-pagefind-title="ctypes.c_double_complex" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_double_complex</code></dt>
   <dd><p>Represents the C :c:expr:`double complex` datatype, if available.  The
 constructor accepts an optional <a class="reference internal" href="functions.html#py:class:complex"><code class="xref py class docutils literal">complex</code></a> initializer.</p>
 <div class="versionadded">
@@ -2852,7 +2854,7 @@ constructor accepts an optional <a class="reference internal" href="functions.ht
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_float_complex"><em class="property">class</em> <code class="sig-name">c_float_complex</code></dt>
+  <dt id="py:class:ctypes.c_float_complex" data-pagefind-title="ctypes.c_float_complex" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_float_complex</code></dt>
   <dd><p>Represents the C :c:expr:`float complex` datatype, if available.  The
 constructor accepts an optional <a class="reference internal" href="functions.html#py:class:complex"><code class="xref py class docutils literal">complex</code></a> initializer.</p>
 <div class="versionadded">
@@ -2861,7 +2863,7 @@ constructor accepts an optional <a class="reference internal" href="functions.ht
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_longdouble_complex"><em class="property">class</em> <code class="sig-name">c_longdouble_complex</code></dt>
+  <dt id="py:class:ctypes.c_longdouble_complex" data-pagefind-title="ctypes.c_longdouble_complex" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_longdouble_complex</code></dt>
   <dd><p>Represents the C :c:expr:`long double complex` datatype, if available.  The
 constructor accepts an optional <a class="reference internal" href="functions.html#py:class:complex"><code class="xref py class docutils literal">complex</code></a> initializer.</p>
 <div class="versionadded">
@@ -2870,61 +2872,61 @@ constructor accepts an optional <a class="reference internal" href="functions.ht
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_int"><em class="property">class</em> <code class="sig-name">c_int</code></dt>
+  <dt id="py:class:ctypes.c_int" data-pagefind-title="ctypes.c_int" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_int</code></dt>
   <dd><p>Represents the C :c:expr:`signed int` datatype.  The constructor accepts an
 optional integer initializer; no overflow checking is done.  On platforms
 where <code>sizeof(int) == sizeof(long)</code> it is an alias to <a class="reference internal" href="ctypes.html#py:class:ctypes.c_long"><code class="xref py class docutils literal">c_long</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_int8"><em class="property">class</em> <code class="sig-name">c_int8</code></dt>
+  <dt id="py:class:ctypes.c_int8" data-pagefind-title="ctypes.c_int8" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_int8</code></dt>
   <dd><p>Represents the C 8-bit :c:expr:`signed int` datatype.  It is an alias for
 <a class="reference internal" href="ctypes.html#py:class:ctypes.c_byte"><code class="xref py class docutils literal">c_byte</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_int16"><em class="property">class</em> <code class="sig-name">c_int16</code></dt>
+  <dt id="py:class:ctypes.c_int16" data-pagefind-title="ctypes.c_int16" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_int16</code></dt>
   <dd><p>Represents the C 16-bit :c:expr:`signed int` datatype.  Usually an alias for
 <a class="reference internal" href="ctypes.html#py:class:ctypes.c_short"><code class="xref py class docutils literal">c_short</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_int32"><em class="property">class</em> <code class="sig-name">c_int32</code></dt>
+  <dt id="py:class:ctypes.c_int32" data-pagefind-title="ctypes.c_int32" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_int32</code></dt>
   <dd><p>Represents the C 32-bit :c:expr:`signed int` datatype.  Usually an alias for
 <a class="reference internal" href="ctypes.html#py:class:ctypes.c_int"><code class="xref py class docutils literal">c_int</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_int64"><em class="property">class</em> <code class="sig-name">c_int64</code></dt>
+  <dt id="py:class:ctypes.c_int64" data-pagefind-title="ctypes.c_int64" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_int64</code></dt>
   <dd><p>Represents the C 64-bit :c:expr:`signed int` datatype.  Usually an alias for
 <a class="reference internal" href="ctypes.html#py:class:ctypes.c_longlong"><code class="xref py class docutils literal">c_longlong</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_long"><em class="property">class</em> <code class="sig-name">c_long</code></dt>
+  <dt id="py:class:ctypes.c_long" data-pagefind-title="ctypes.c_long" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_long</code></dt>
   <dd><p>Represents the C :c:expr:`signed long` datatype.  The constructor accepts an
 optional integer initializer; no overflow checking is done.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_longlong"><em class="property">class</em> <code class="sig-name">c_longlong</code></dt>
+  <dt id="py:class:ctypes.c_longlong" data-pagefind-title="ctypes.c_longlong" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_longlong</code></dt>
   <dd><p>Represents the C :c:expr:`signed long long` datatype.  The constructor accepts
 an optional integer initializer; no overflow checking is done.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_short"><em class="property">class</em> <code class="sig-name">c_short</code></dt>
+  <dt id="py:class:ctypes.c_short" data-pagefind-title="ctypes.c_short" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_short</code></dt>
   <dd><p>Represents the C :c:expr:`signed short` datatype.  The constructor accepts an
 optional integer initializer; no overflow checking is done.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_size_t"><em class="property">class</em> <code class="sig-name">c_size_t</code></dt>
+  <dt id="py:class:ctypes.c_size_t" data-pagefind-title="ctypes.c_size_t" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_size_t</code></dt>
   <dd><p>Represents the C <a href="#" class="broken-link"><code class="xref c type docutils literal">size_t</code></a> datatype.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_ssize_t"><em class="property">class</em> <code class="sig-name">c_ssize_t</code></dt>
+  <dt id="py:class:ctypes.c_ssize_t" data-pagefind-title="ctypes.c_ssize_t" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_ssize_t</code></dt>
   <dd><p>Represents the C <a href="#" class="broken-link"><code class="xref c type docutils literal">ssize_t</code></a> datatype.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -2932,7 +2934,7 @@ optional integer initializer; no overflow checking is done.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_time_t"><em class="property">class</em> <code class="sig-name">c_time_t</code></dt>
+  <dt id="py:class:ctypes.c_time_t" data-pagefind-title="ctypes.c_time_t" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_time_t</code></dt>
   <dd><p>Represents the C <a href="#" class="broken-link"><code class="xref c type docutils literal">time_t</code></a> datatype.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -2940,90 +2942,90 @@ optional integer initializer; no overflow checking is done.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_ubyte"><em class="property">class</em> <code class="sig-name">c_ubyte</code></dt>
+  <dt id="py:class:ctypes.c_ubyte" data-pagefind-title="ctypes.c_ubyte" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_ubyte</code></dt>
   <dd><p>Represents the C :c:expr:`unsigned char` datatype, it interprets the value as
 small integer.  The constructor accepts an optional integer initializer; no
 overflow checking is done.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_uint"><em class="property">class</em> <code class="sig-name">c_uint</code></dt>
+  <dt id="py:class:ctypes.c_uint" data-pagefind-title="ctypes.c_uint" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_uint</code></dt>
   <dd><p>Represents the C :c:expr:`unsigned int` datatype.  The constructor accepts an
 optional integer initializer; no overflow checking is done.  On platforms
 where <code>sizeof(int) == sizeof(long)</code> it is an alias for <a class="reference internal" href="ctypes.html#py:class:ctypes.c_ulong"><code class="xref py class docutils literal">c_ulong</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_uint8"><em class="property">class</em> <code class="sig-name">c_uint8</code></dt>
+  <dt id="py:class:ctypes.c_uint8" data-pagefind-title="ctypes.c_uint8" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_uint8</code></dt>
   <dd><p>Represents the C 8-bit :c:expr:`unsigned int` datatype.  It is an alias for
 <a class="reference internal" href="ctypes.html#py:class:ctypes.c_ubyte"><code class="xref py class docutils literal">c_ubyte</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_uint16"><em class="property">class</em> <code class="sig-name">c_uint16</code></dt>
+  <dt id="py:class:ctypes.c_uint16" data-pagefind-title="ctypes.c_uint16" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_uint16</code></dt>
   <dd><p>Represents the C 16-bit :c:expr:`unsigned int` datatype.  Usually an alias for
 <a class="reference internal" href="ctypes.html#py:class:ctypes.c_ushort"><code class="xref py class docutils literal">c_ushort</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_uint32"><em class="property">class</em> <code class="sig-name">c_uint32</code></dt>
+  <dt id="py:class:ctypes.c_uint32" data-pagefind-title="ctypes.c_uint32" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_uint32</code></dt>
   <dd><p>Represents the C 32-bit :c:expr:`unsigned int` datatype.  Usually an alias for
 <a class="reference internal" href="ctypes.html#py:class:ctypes.c_uint"><code class="xref py class docutils literal">c_uint</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_uint64"><em class="property">class</em> <code class="sig-name">c_uint64</code></dt>
+  <dt id="py:class:ctypes.c_uint64" data-pagefind-title="ctypes.c_uint64" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_uint64</code></dt>
   <dd><p>Represents the C 64-bit :c:expr:`unsigned int` datatype.  Usually an alias for
 <a class="reference internal" href="ctypes.html#py:class:ctypes.c_ulonglong"><code class="xref py class docutils literal">c_ulonglong</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_ulong"><em class="property">class</em> <code class="sig-name">c_ulong</code></dt>
+  <dt id="py:class:ctypes.c_ulong" data-pagefind-title="ctypes.c_ulong" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_ulong</code></dt>
   <dd><p>Represents the C :c:expr:`unsigned long` datatype.  The constructor accepts an
 optional integer initializer; no overflow checking is done.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_ulonglong"><em class="property">class</em> <code class="sig-name">c_ulonglong</code></dt>
+  <dt id="py:class:ctypes.c_ulonglong" data-pagefind-title="ctypes.c_ulonglong" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_ulonglong</code></dt>
   <dd><p>Represents the C :c:expr:`unsigned long long` datatype.  The constructor
 accepts an optional integer initializer; no overflow checking is done.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_ushort"><em class="property">class</em> <code class="sig-name">c_ushort</code></dt>
+  <dt id="py:class:ctypes.c_ushort" data-pagefind-title="ctypes.c_ushort" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_ushort</code></dt>
   <dd><p>Represents the C :c:expr:`unsigned short` datatype.  The constructor accepts
 an optional integer initializer; no overflow checking is done.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_void_p"><em class="property">class</em> <code class="sig-name">c_void_p</code></dt>
+  <dt id="py:class:ctypes.c_void_p" data-pagefind-title="ctypes.c_void_p" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_void_p</code></dt>
   <dd><p>Represents the C :c:expr:`void *` type.  The value is represented as integer.
 The constructor accepts an optional integer initializer.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_wchar"><em class="property">class</em> <code class="sig-name">c_wchar</code></dt>
+  <dt id="py:class:ctypes.c_wchar" data-pagefind-title="ctypes.c_wchar" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_wchar</code></dt>
   <dd><p>Represents the C <a href="#" class="broken-link"><code class="xref c type docutils literal">wchar_t</code></a> datatype, and interprets the value as a
 single character unicode string.  The constructor accepts an optional string
 initializer, the length of the string must be exactly one character.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_wchar_p"><em class="property">class</em> <code class="sig-name">c_wchar_p</code></dt>
+  <dt id="py:class:ctypes.c_wchar_p" data-pagefind-title="ctypes.c_wchar_p" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_wchar_p</code></dt>
   <dd><p>Represents the C :c:expr:`wchar_t *` datatype, which must be a pointer to a
 zero-terminated wide character string.  The constructor accepts an integer
 address, or a string.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.c_bool"><em class="property">class</em> <code class="sig-name">c_bool</code></dt>
+  <dt id="py:class:ctypes.c_bool" data-pagefind-title="ctypes.c_bool" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">c_bool</code></dt>
   <dd><p>Represent the C :c:expr:`bool` datatype (more accurately, :c:expr:`_Bool` from
 C99).  Its value can be <code>True</code> or <code>False</code>, and the constructor accepts any object
 that has a truth value.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.HRESULT"><em class="property">class</em> <code class="sig-name">HRESULT</code></dt>
+  <dt id="py:class:ctypes.HRESULT" data-pagefind-title="ctypes.HRESULT" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HRESULT</code></dt>
   <dd><p>Represents a <code class="xref c type docutils literal">HRESULT</code> value, which contains success or
 error information for a function or method call.</p>
 <div class="directive-error">
@@ -3033,7 +3035,7 @@ error information for a function or method call.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.py_object"><em class="property">class</em> <code class="sig-name">py_object</code></dt>
+  <dt id="py:class:ctypes.py_object" data-pagefind-title="ctypes.py_object" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">py_object</code></dt>
   <dd><p>Represents the C :c:expr:`PyObject *` datatype.  Calling this without an
 argument creates a <code>NULL</code> :c:expr:`PyObject *` pointer.</p>
 <div class="versionchanged">
@@ -3048,14 +3050,14 @@ Some useful structures like <code class="xref c type docutils literal">MSG</code
 <a id="ctypes-structured-data-types"></a>
 <h3 id="structured-data-types">Structured data types</h3>
 <dl class="py class">
-  <dt id="py:class:ctypes.Union"><em class="property">class</em> <code class="sig-name">Union(*args, **kw)</code></dt>
+  <dt id="py:class:ctypes.Union" data-pagefind-title="ctypes.Union" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Union(*args, **kw)</code></dt>
   <dd><p>Abstract base class for unions in native byte order.</p>
 <p>Unions share common attributes and behavior with structures;
 see <a class="reference internal" href="ctypes.html#py:class:ctypes.Structure"><code class="xref py class docutils literal">Structure</code></a> documentation for details.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.BigEndianUnion"><em class="property">class</em> <code class="sig-name">BigEndianUnion(*args, **kw)</code></dt>
+  <dt id="py:class:ctypes.BigEndianUnion" data-pagefind-title="ctypes.BigEndianUnion" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BigEndianUnion(*args, **kw)</code></dt>
   <dd><p>Abstract base class for unions in <em>big endian</em> byte order.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -3063,7 +3065,7 @@ see <a class="reference internal" href="ctypes.html#py:class:ctypes.Structure"><
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.LittleEndianUnion"><em class="property">class</em> <code class="sig-name">LittleEndianUnion(*args, **kw)</code></dt>
+  <dt id="py:class:ctypes.LittleEndianUnion" data-pagefind-title="ctypes.LittleEndianUnion" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">LittleEndianUnion(*args, **kw)</code></dt>
   <dd><p>Abstract base class for unions in <em>little endian</em> byte order.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -3071,26 +3073,26 @@ see <a class="reference internal" href="ctypes.html#py:class:ctypes.Structure"><
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.BigEndianStructure"><em class="property">class</em> <code class="sig-name">BigEndianStructure(*args, **kw)</code></dt>
+  <dt id="py:class:ctypes.BigEndianStructure" data-pagefind-title="ctypes.BigEndianStructure" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BigEndianStructure(*args, **kw)</code></dt>
   <dd><p>Abstract base class for structures in <em>big endian</em> byte order.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.LittleEndianStructure"><em class="property">class</em> <code class="sig-name">LittleEndianStructure(*args, **kw)</code></dt>
+  <dt id="py:class:ctypes.LittleEndianStructure" data-pagefind-title="ctypes.LittleEndianStructure" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">LittleEndianStructure(*args, **kw)</code></dt>
   <dd><p>Abstract base class for structures in <em>little endian</em> byte order.</p>
 </dd>
 </dl>
 <p>Structures and unions with non-native byte order cannot contain pointer type
 fields, or any other data types containing pointer type fields.</p>
 <dl class="py class">
-  <dt id="py:class:ctypes.Structure"><em class="property">class</em> <code class="sig-name">Structure(*args, **kw)</code></dt>
+  <dt id="py:class:ctypes.Structure" data-pagefind-title="ctypes.Structure" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Structure(*args, **kw)</code></dt>
   <dd><p>Abstract base class for structures in <em>native</em> byte order.</p>
 <p>Concrete structure and union types must be created by subclassing one of these
 types, and at least define a <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> class variable. <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> will
 create <a class="reference internal" href="../glossary.html#term-descriptor"><span class="xref std std-term">descriptor</span></a>s which allow reading and writing the fields by direct
 attribute accesses.  These are the</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.Structure._fields_"><code class="sig-name">_fields_</code></dt>
+  <dt id="py:attribute:ctypes.Structure._fields_" data-pagefind-title="ctypes.Structure._fields_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_fields_</code></dt>
   <dd><p>A sequence defining the structure fields.  The items must be 2-tuples or
 3-tuples.  The first item is the name of the field, the second item
 specifies the type of the field; it can be any ctypes data type.</p>
@@ -3122,7 +3124,7 @@ plus the <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Str
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.Structure._pack_"><code class="sig-name">_pack_</code></dt>
+  <dt id="py:attribute:ctypes.Structure._pack_" data-pagefind-title="ctypes.Structure._pack_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_pack_</code></dt>
   <dd><p>An optional small integer that allows overriding the alignment of
 structure fields in the instance.</p>
 <p>This is only implemented for the MSVC-compatible memory layout
@@ -3147,7 +3149,7 @@ when <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structu
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.Structure._align_"><code class="sig-name">_align_</code></dt>
+  <dt id="py:attribute:ctypes.Structure._align_" data-pagefind-title="ctypes.Structure._align_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_align_</code></dt>
   <dd><p>An optional small integer that allows increasing the alignment of
 the structure when being packed or unpacked to/from memory.</p>
 <p>The value must not be negative.
@@ -3166,7 +3168,7 @@ when <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structu
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.Structure._layout_"><code class="sig-name">_layout_</code></dt>
+  <dt id="py:attribute:ctypes.Structure._layout_" data-pagefind-title="ctypes.Structure._layout_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_layout_</code></dt>
   <dd><p>An optional string naming the struct/union layout. It can currently
 be set to:</p>
 <ul>
@@ -3201,7 +3203,7 @@ Currently the default will be:</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.Structure._anonymous_"><code class="sig-name">_anonymous_</code></dt>
+  <dt id="py:attribute:ctypes.Structure._anonymous_" data-pagefind-title="ctypes.Structure._anonymous_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_anonymous_</code></dt>
   <dd><p>An optional sequence that lists the names of unnamed (anonymous) fields.
 <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._anonymous_"><code class="xref py attribute docutils literal">_anonymous_</code></a> must be already defined when <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> is
 assigned, otherwise it will have no effect.</p>
@@ -3246,7 +3248,7 @@ present in <a class="reference internal" href="ctypes.html#py:attribute:ctypes.S
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.CField"><em class="property">class</em> <code class="sig-name">CField(*args, **kw)</code></dt>
+  <dt id="py:class:ctypes.CField" data-pagefind-title="ctypes.CField" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">CField(*args, **kw)</code></dt>
   <dd><p>Descriptor for fields of a <a class="reference internal" href="ctypes.html#py:class:ctypes.Structure"><code class="xref py class docutils literal">Structure</code></a> and <a class="reference internal" href="ctypes.html#py:class:ctypes.Union"><code class="xref py class docutils literal">Union</code></a>.
 For example:</p>
 <div class="highlight hl-code"><pre>
@@ -3279,32 +3281,32 @@ and a readable string representation; the <code class="xref py class docutils li
 available directly.</p>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.CField.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:ctypes.CField.name" data-pagefind-title="ctypes.CField.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name</code></dt>
   <dd><p>Name of the field, as a string.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.CField.type"><code class="sig-name">type</code></dt>
+  <dt id="py:attribute:ctypes.CField.type" data-pagefind-title="ctypes.CField.type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">type</code></dt>
   <dd><p>Type of the field, as a <a href="ctypes.html#ctypes-data-types">ctypes class</a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.CField.offset"><code class="sig-name">offset</code></dt>
-  <dt id="py:attribute:ctypes.CField.byte_offset"><code class="sig-name">byte_offset</code></dt>
+  <dt id="py:attribute:ctypes.CField.offset" data-pagefind-title="ctypes.CField.offset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">offset</code></dt>
+  <dt id="py:attribute:ctypes.CField.byte_offset" data-pagefind-title="ctypes.CField.byte_offset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">byte_offset</code></dt>
   <dd><p>Offset of the field, in bytes.</p>
 <p>For bitfields, this is the offset of the underlying byte-aligned
 <em>storage unit</em>; see <a class="reference internal" href="ctypes.html#py:attribute:ctypes.CField.bit_offset"><code class="xref py attribute docutils literal">bit_offset</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.CField.byte_size"><code class="sig-name">byte_size</code></dt>
+  <dt id="py:attribute:ctypes.CField.byte_size" data-pagefind-title="ctypes.CField.byte_size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">byte_size</code></dt>
   <dd><p>Size of the field, in bytes.</p>
 <p>For bitfields, this is the size of the underlying <em>storage unit</em>.
 Typically, it has the same size as the bitfield’s type.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.CField.size"><code class="sig-name">size</code></dt>
+  <dt id="py:attribute:ctypes.CField.size" data-pagefind-title="ctypes.CField.size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">size</code></dt>
   <dd><p>For non-bitfields, equivalent to <a class="reference internal" href="ctypes.html#py:attribute:ctypes.CField.byte_size"><code class="xref py attribute docutils literal">byte_size</code></a>.</p>
 <p>For bitfields, this contains a backwards-compatible bit-packed
 value that combines <a class="reference internal" href="ctypes.html#py:attribute:ctypes.CField.bit_size"><code class="xref py attribute docutils literal">bit_size</code></a> and
@@ -3313,13 +3315,13 @@ Prefer using the explicit attributes instead.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.CField.is_bitfield"><code class="sig-name">is_bitfield</code></dt>
+  <dt id="py:attribute:ctypes.CField.is_bitfield" data-pagefind-title="ctypes.CField.is_bitfield" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_bitfield</code></dt>
   <dd><p>True if this is a bitfield.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.CField.bit_offset"><code class="sig-name">bit_offset</code></dt>
-  <dt id="py:attribute:ctypes.CField.bit_size"><code class="sig-name">bit_size</code></dt>
+  <dt id="py:attribute:ctypes.CField.bit_offset" data-pagefind-title="ctypes.CField.bit_offset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">bit_offset</code></dt>
+  <dt id="py:attribute:ctypes.CField.bit_size" data-pagefind-title="ctypes.CField.bit_size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">bit_size</code></dt>
   <dd><p>The location of a bitfield within its <em>storage unit</em>, that is, within
 <a class="reference internal" href="ctypes.html#py:attribute:ctypes.CField.byte_size"><code class="xref py attribute docutils literal">byte_size</code></a> bytes of memory starting at
 <a class="reference internal" href="ctypes.html#py:attribute:ctypes.CField.byte_offset"><code class="xref py attribute docutils literal">byte_offset</code></a>.</p>
@@ -3331,7 +3333,7 @@ and <code class="xref py attribute docutils literal">bit_size</code> is equal to
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.CField.is_anonymous"><code class="sig-name">is_anonymous</code></dt>
+  <dt id="py:attribute:ctypes.CField.is_anonymous" data-pagefind-title="ctypes.CField.is_anonymous" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_anonymous</code></dt>
   <dd><p>True if this field is anonymous, that is, it contains nested sub-fields
 that should be merged into a containing structure or union.</p>
 </dd>
@@ -3341,7 +3343,7 @@ that should be merged into a containing structure or union.</p>
 <a id="ctypes-arrays-pointers"></a>
 <h3 id="arrays-and-pointers">Arrays and pointers</h3>
 <dl class="py class">
-  <dt id="py:class:ctypes.Array"><em class="property">class</em> <code class="sig-name">Array(*args)</code></dt>
+  <dt id="py:class:ctypes.Array" data-pagefind-title="ctypes.Array" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Array(*args)</code></dt>
   <dd><p>Abstract base class for arrays.</p>
 <p>The recommended way to create concrete array types is by multiplying any
 <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> data type with a non-negative integer.  Alternatively, you can subclass
@@ -3350,14 +3352,14 @@ Array elements can be read and written using standard
 subscript and slice accesses; for slice reads, the resulting object is
 <em>not</em> itself an <a class="reference internal" href="ctypes.html#py:class:ctypes.Array"><code class="xref py class docutils literal">Array</code></a>.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.Array._length_"><code class="sig-name">_length_</code></dt>
+  <dt id="py:attribute:ctypes.Array._length_" data-pagefind-title="ctypes.Array._length_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_length_</code></dt>
   <dd><p>A positive integer specifying the number of elements in the array.
 Out-of-range subscripts result in an <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a>. Will be
 returned by <a class="reference internal" href="functions.html#py:function:len"><code class="xref py function docutils literal">len()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.Array._type_"><code class="sig-name">_type_</code></dt>
+  <dt id="py:attribute:ctypes.Array._type_" data-pagefind-title="ctypes.Array._type_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_type_</code></dt>
   <dd><p>Specifies the type of each element in the array.</p>
 </dd>
 </dl>
@@ -3366,7 +3368,7 @@ initialize the elements in order.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.ARRAY"><code class="sig-name">ARRAY(type, length)</code></dt>
+  <dt id="py:function:ctypes.ARRAY" data-pagefind-title="ctypes.ARRAY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ARRAY(type, length)</code></dt>
   <dd><p>Create an array.
 Equivalent to <code>type * length</code>, where <em>type</em> is a
 <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> data type and <em>length</em> an integer.</p>
@@ -3375,7 +3377,7 @@ There are no plans to remove it.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes._Pointer"><em class="property">class</em> <code class="sig-name">_Pointer</code></dt>
+  <dt id="py:class:ctypes._Pointer" data-pagefind-title="ctypes._Pointer" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">_Pointer</code></dt>
   <dd><p>Private, abstract base class for pointers.</p>
 <p>Concrete pointer types are created by calling <a class="reference internal" href="ctypes.html#py:function:ctypes.POINTER"><code class="xref py function docutils literal">POINTER()</code></a> with the
 type that will be pointed to; this is done automatically by
@@ -3387,12 +3389,12 @@ subscripts will read from the memory <em>before</em> the pointer (as in C), and
 out-of-range subscripts will probably crash with an access violation (if
 you’re lucky).</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._Pointer._type_"><code class="sig-name">_type_</code></dt>
+  <dt id="py:attribute:ctypes._Pointer._type_" data-pagefind-title="ctypes._Pointer._type_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_type_</code></dt>
   <dd><p>Specifies the type pointed to.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._Pointer.contents"><code class="sig-name">contents</code></dt>
+  <dt id="py:attribute:ctypes._Pointer.contents" data-pagefind-title="ctypes._Pointer.contents" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">contents</code></dt>
   <dd><p>Returns the object to which to pointer points.  Assigning to this
 attribute changes the pointer to point to the assigned object.</p>
 </dd>
@@ -3402,26 +3404,26 @@ attribute changes the pointer to point to the assigned object.</p>
 <a id="ctypes-exceptions"></a>
 <h3 id="exceptions">Exceptions</h3>
 <dl class="py exception">
-  <dt id="py:exception:ctypes.ArgumentError"><em class="property">exception</em> <code class="sig-name">ArgumentError</code></dt>
+  <dt id="py:exception:ctypes.ArgumentError" data-pagefind-title="ctypes.ArgumentError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ArgumentError</code></dt>
   <dd><p>This exception is raised when a foreign function call cannot convert one of the
 passed arguments.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ctypes.COMError"><em class="property">exception</em> <code class="sig-name">COMError(hresult, text, details)</code></dt>
+  <dt id="py:exception:ctypes.COMError" data-pagefind-title="ctypes.COMError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">COMError(hresult, text, details)</code></dt>
   <dd><p>This exception is raised when a COM method call failed.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.COMError.hresult"><code class="sig-name">hresult</code></dt>
+  <dt id="py:attribute:ctypes.COMError.hresult" data-pagefind-title="ctypes.COMError.hresult" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hresult</code></dt>
   <dd><p>The integer value representing the error code.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.COMError.text"><code class="sig-name">text</code></dt>
+  <dt id="py:attribute:ctypes.COMError.text" data-pagefind-title="ctypes.COMError.text" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">text</code></dt>
   <dd><p>The error message.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.COMError.details"><code class="sig-name">details</code></dt>
+  <dt id="py:attribute:ctypes.COMError.details" data-pagefind-title="ctypes.COMError.details" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">details</code></dt>
   <dd><p>The 5-tuple <code>(descr, source, helpfile, helpcontext, progid)</code>.</p>
 <p><em>descr</em> is the textual description.  <em>source</em> is the language-dependent
 <code>ProgID</code> for the class or application that raised the error.  <em>helpfile</em>

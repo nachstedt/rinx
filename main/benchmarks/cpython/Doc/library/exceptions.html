@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Built-in Exceptions — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -381,9 +383,9 @@ information on defining exceptions is available in the Python Tutorial under
 <p>Three attributes on exception objects provide information about the context in
 which the exception was raised:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:BaseException.__context__"><code class="sig-name">BaseException.__context__</code></dt>
-  <dt id="py:attribute:BaseException.__cause__"><code class="sig-name">BaseException.__cause__</code></dt>
-  <dt id="py:attribute:BaseException.__suppress_context__"><code class="sig-name">BaseException.__suppress_context__</code></dt>
+  <dt id="py:attribute:BaseException.__context__" data-pagefind-title="BaseException.__context__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BaseException.__context__</code></dt>
+  <dt id="py:attribute:BaseException.__cause__" data-pagefind-title="BaseException.__cause__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BaseException.__cause__</code></dt>
+  <dt id="py:attribute:BaseException.__suppress_context__" data-pagefind-title="BaseException.__suppress_context__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BaseException.__suppress_context__</code></dt>
   <dd><p>When raising a new exception while another exception
 is already being handled, the new exception’s
 <code class="xref py attribute docutils literal">__context__</code> attribute is automatically set to the handled
@@ -432,14 +434,14 @@ attribute, as well as due to possible memory layout incompatibilities.</p>
 <h2 id="base-classes">Base classes</h2>
 <p>The following exceptions are used mostly as base classes for other exceptions.</p>
 <dl class="py exception">
-  <dt id="py:exception:BaseException"><em class="property">exception</em> <code class="sig-name">BaseException</code></dt>
+  <dt id="py:exception:BaseException" data-pagefind-title="BaseException" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BaseException</code></dt>
   <dd><p>The base class for all built-in exceptions.  It is not meant to be directly
 inherited by user-defined classes (for that, use <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>).  If
 <a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a> is called on an instance of this class, the representation of
 the argument(s) to the instance are returned, or the empty string when
 there were no arguments.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:BaseException.args"><code class="sig-name">args</code></dt>
+  <dt id="py:attribute:BaseException.args" data-pagefind-title="BaseException.args" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">args</code></dt>
   <dd><p>The tuple of arguments given to the exception constructor.  Some built-in
 exceptions (like <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>) expect a certain number of arguments and
 assign a special meaning to the elements of this tuple, while others are
@@ -447,7 +449,7 @@ usually called only with a single string giving an error message.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:BaseException.with_traceback"><code class="sig-name">with_traceback(tb)</code></dt>
+  <dt id="py:method:BaseException.with_traceback" data-pagefind-title="BaseException.with_traceback" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">with_traceback(tb)</code></dt>
   <dd><p>This method sets <em>tb</em> as the new traceback for the exception and returns
 the exception object.  It was more commonly used before the exception
 chaining features of <span class="target" id="index-5"></span><a class="pep reference external" href="https://peps.python.org/pep-3134/"><strong>PEP 3134</strong></a> became available.  The following example
@@ -465,14 +467,14 @@ original <code>SomeException</code> had we allowed it to propagate to the caller
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:BaseException.__traceback__"><code class="sig-name">__traceback__</code></dt>
+  <dt id="py:attribute:BaseException.__traceback__" data-pagefind-title="BaseException.__traceback__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__traceback__</code></dt>
   <dd><p>A writable field that holds the
 <a href="../reference/datamodel.html#traceback-objects">traceback object</a> associated with this
 exception. See also: <a href="../reference/simple_stmts.html#raise">The :keyword:`!raise` statement</a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:BaseException.add_note"><code class="sig-name">add_note(note)</code></dt>
+  <dt id="py:method:BaseException.add_note" data-pagefind-title="BaseException.add_note" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_note(note)</code></dt>
   <dd><p>Add the string <code>note</code> to the exception’s notes which appear in the standard
 traceback after the exception string. A <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised if <code>note</code>
 is not a string.</p>
@@ -482,7 +484,7 @@ is not a string.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:BaseException.__notes__"><code class="sig-name">__notes__</code></dt>
+  <dt id="py:attribute:BaseException.__notes__" data-pagefind-title="BaseException.__notes__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__notes__</code></dt>
   <dd><p>A list of the notes of this exception, which were added with <a class="reference internal" href="exceptions.html#py:method:BaseException.add_note"><code class="xref py method docutils literal">add_note()</code></a>.
 This attribute is created when <a class="reference internal" href="exceptions.html#py:method:BaseException.add_note"><code class="xref py method docutils literal">add_note()</code></a> is called.</p>
 <div class="versionadded">
@@ -493,26 +495,26 @@ This attribute is created when <a class="reference internal" href="exceptions.ht
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:Exception"><em class="property">exception</em> <code class="sig-name">Exception</code></dt>
+  <dt id="py:exception:Exception" data-pagefind-title="Exception" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">Exception</code></dt>
   <dd><p>All built-in, non-system-exiting exceptions are derived from this class.  All
 user-defined exceptions should also be derived from this class.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ArithmeticError"><em class="property">exception</em> <code class="sig-name">ArithmeticError</code></dt>
+  <dt id="py:exception:ArithmeticError" data-pagefind-title="ArithmeticError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ArithmeticError</code></dt>
   <dd><p>The base class for those built-in exceptions that are raised for various
 arithmetic errors: <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:ZeroDivisionError"><code class="xref py exception docutils literal">ZeroDivisionError</code></a>,
 <a class="reference internal" href="exceptions.html#py:exception:FloatingPointError"><code class="xref py exception docutils literal">FloatingPointError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:BufferError"><em class="property">exception</em> <code class="sig-name">BufferError</code></dt>
+  <dt id="py:exception:BufferError" data-pagefind-title="BufferError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BufferError</code></dt>
   <dd><p>Raised when a <a href="../c-api/buffer.html#bufferobjects">buffer</a> related operation cannot be
 performed.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:LookupError"><em class="property">exception</em> <code class="sig-name">LookupError</code></dt>
+  <dt id="py:exception:LookupError" data-pagefind-title="LookupError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">LookupError</code></dt>
   <dd><p>The base class for the exceptions that are raised when a key or index used on
 a mapping or sequence is invalid: <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a>.  This
 can be raised directly by <a class="reference internal" href="codecs.html#py:function:codecs.lookup"><code class="xref py function docutils literal">codecs.lookup()</code></a>.</p>
@@ -521,25 +523,25 @@ can be raised directly by <a class="reference internal" href="codecs.html#py:fun
 <h2 id="concrete-exceptions">Concrete exceptions</h2>
 <p>The following exceptions are the exceptions that are usually raised.</p>
 <dl class="py exception">
-  <dt id="py:exception:AssertionError"><em class="property">exception</em> <code class="sig-name">AssertionError</code></dt>
+  <dt id="py:exception:AssertionError" data-pagefind-title="AssertionError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">AssertionError</code></dt>
   <dd><span id="index-3"></span>
 <p>Raised when an :keyword:`assert` statement fails.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:AttributeError"><em class="property">exception</em> <code class="sig-name">AttributeError</code></dt>
+  <dt id="py:exception:AttributeError" data-pagefind-title="AttributeError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">AttributeError</code></dt>
   <dd><p>Raised when an attribute reference (see <a href="../reference/expressions.html#attribute-references">Attribute references</a>) or
 assignment fails.  (When an object does not support attribute references or
 attribute assignments at all, <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised.)</p>
 <p>The optional <em>name</em> and <em>obj</em> keyword-only arguments
 set the corresponding attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:AttributeError.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:AttributeError.name" data-pagefind-title="AttributeError.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name</code></dt>
   <dd><p>The name of the attribute that was attempted to be accessed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:AttributeError.obj"><code class="sig-name">obj</code></dt>
+  <dt id="py:attribute:AttributeError.obj" data-pagefind-title="AttributeError.obj" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">obj</code></dt>
   <dd><p>The object that was accessed for the named attribute.</p>
 </dd>
 </dl>
@@ -550,19 +552,19 @@ set the corresponding attributes:</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:EOFError"><em class="property">exception</em> <code class="sig-name">EOFError</code></dt>
+  <dt id="py:exception:EOFError" data-pagefind-title="EOFError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">EOFError</code></dt>
   <dd><p>Raised when the <a class="reference internal" href="functions.html#py:function:input"><code class="xref py function docutils literal">input()</code></a> function hits an end-of-file condition (EOF)
 without reading any data. (Note: the <code class="xref py method docutils literal">io.IOBase.read()</code> and
 <a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">io.IOBase.readline()</code></a> methods return an empty string when they hit EOF.)</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:FloatingPointError"><em class="property">exception</em> <code class="sig-name">FloatingPointError</code></dt>
+  <dt id="py:exception:FloatingPointError" data-pagefind-title="FloatingPointError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">FloatingPointError</code></dt>
   <dd><p>Not currently used.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:GeneratorExit"><em class="property">exception</em> <code class="sig-name">GeneratorExit</code></dt>
+  <dt id="py:exception:GeneratorExit" data-pagefind-title="GeneratorExit" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">GeneratorExit</code></dt>
   <dd><p>Raised when a <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a> or <a class="reference internal" href="../glossary.html#term-coroutine"><span class="xref std std-term">coroutine</span></a> is closed;
 see <a class="reference internal" href="../reference/expressions.html#py:method:generator.close"><code class="xref py method docutils literal">generator.close()</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:coroutine.close"><code class="xref py method docutils literal">coroutine.close()</code></a>.  It
 directly inherits from <a class="reference internal" href="exceptions.html#py:exception:BaseException"><code class="xref py exception docutils literal">BaseException</code></a> instead of <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a> since
@@ -570,19 +572,19 @@ it is technically not an error.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ImportError"><em class="property">exception</em> <code class="sig-name">ImportError</code></dt>
+  <dt id="py:exception:ImportError" data-pagefind-title="ImportError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ImportError</code></dt>
   <dd><p>Raised when the :keyword:`import` statement has troubles trying to
 load a module.  Also raised when the “from list” in <code>from ... import</code>
 has a name that cannot be found.</p>
 <p>The optional <em>name</em> and <em>path</em> keyword-only arguments
 set the corresponding attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ImportError.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:ImportError.name" data-pagefind-title="ImportError.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name</code></dt>
   <dd><p>The name of the module that was attempted to be imported.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ImportError.path"><code class="sig-name">path</code></dt>
+  <dt id="py:attribute:ImportError.path" data-pagefind-title="ImportError.path" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">path</code></dt>
   <dd><p>The path to any file which triggered the exception.</p>
 </dd>
 </dl>
@@ -593,7 +595,7 @@ set the corresponding attributes:</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ModuleNotFoundError"><em class="property">exception</em> <code class="sig-name">ModuleNotFoundError</code></dt>
+  <dt id="py:exception:ModuleNotFoundError" data-pagefind-title="ModuleNotFoundError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ModuleNotFoundError</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> which is raised by :keyword:`import`
 when a module could not be located.  It is also raised when <code>None</code>
 is found in <a class="reference internal" href="sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a>.</p>
@@ -603,19 +605,19 @@ is found in <a class="reference internal" href="sys.html#py:data:sys.modules"><c
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:IndexError"><em class="property">exception</em> <code class="sig-name">IndexError</code></dt>
+  <dt id="py:exception:IndexError" data-pagefind-title="IndexError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">IndexError</code></dt>
   <dd><p>Raised when a sequence subscript is out of range.  (Slice indices are
 silently truncated to fall in the allowed range; if an index is not an
 integer, <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised.)</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:KeyError"><em class="property">exception</em> <code class="sig-name">KeyError</code></dt>
+  <dt id="py:exception:KeyError" data-pagefind-title="KeyError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">KeyError</code></dt>
   <dd><p>Raised when a mapping (dictionary) key is not found in the set of existing keys.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:KeyboardInterrupt"><em class="property">exception</em> <code class="sig-name">KeyboardInterrupt</code></dt>
+  <dt id="py:exception:KeyboardInterrupt" data-pagefind-title="KeyboardInterrupt" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">KeyboardInterrupt</code></dt>
   <dd><p>Raised when the user hits the interrupt key (normally :kbd:`Control-C` or
 :kbd:`Delete`).  During execution, a check for interrupts is made
 regularly. The exception inherits from <a class="reference internal" href="exceptions.html#py:exception:BaseException"><code class="xref py exception docutils literal">BaseException</code></a> so as to not be
@@ -633,7 +635,7 @@ quickly as possible or avoid raising it entirely. (See
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:MemoryError"><em class="property">exception</em> <code class="sig-name">MemoryError</code></dt>
+  <dt id="py:exception:MemoryError" data-pagefind-title="MemoryError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">MemoryError</code></dt>
   <dd><p>Raised when an operation runs out of memory but the situation may still be
 rescued (by deleting some objects).  The associated value is a string indicating
 what kind of (internal) operation ran out of memory. Note that because of the
@@ -644,13 +646,13 @@ case a run-away program was the cause.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:NameError"><em class="property">exception</em> <code class="sig-name">NameError</code></dt>
+  <dt id="py:exception:NameError" data-pagefind-title="NameError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">NameError</code></dt>
   <dd><p>Raised when a local or global name is not found.  This applies only to
 unqualified names.  The associated value is an error message that includes the
 name that could not be found.</p>
 <p>The optional <em>name</em> keyword-only argument sets the attribute:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:NameError.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:NameError.name" data-pagefind-title="NameError.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name</code></dt>
   <dd><p>The name of the variable that was attempted to be accessed.</p>
 </dd>
 </dl>
@@ -661,7 +663,7 @@ name that could not be found.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:NotImplementedError"><em class="property">exception</em> <code class="sig-name">NotImplementedError</code></dt>
+  <dt id="py:exception:NotImplementedError" data-pagefind-title="NotImplementedError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">NotImplementedError</code></dt>
   <dd><p>This exception is derived from <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a>.  In user defined base
 classes, abstract methods should raise this exception when they require
 derived classes to override the method, or while the class is being
@@ -682,7 +684,7 @@ the built-in constant.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:OSError"><em class="property">exception</em> <code class="sig-name">OSError([arg])</code></dt>
+  <dt id="py:exception:OSError" data-pagefind-title="OSError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">OSError([arg])</code></dt>
   <dt><em class="property">exception</em> <code class="sig-name">OSError(errno, strerror[, filename[, winerror[, filename2]]])</code></dt>
   <dd><span id="index-4"></span>
 <p>This exception is raised when a system function returns a system-related
@@ -699,12 +701,12 @@ the final <a class="reference internal" href="exceptions.html#py:attribute:OSErr
 constructing <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> directly or via an alias, and is not
 inherited when subclassing.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:OSError.errno"><code class="sig-name">errno</code></dt>
+  <dt id="py:attribute:OSError.errno" data-pagefind-title="OSError.errno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">errno</code></dt>
   <dd><p>A numeric error code from the C variable <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:OSError.winerror"><code class="sig-name">winerror</code></dt>
+  <dt id="py:attribute:OSError.winerror" data-pagefind-title="OSError.winerror" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">winerror</code></dt>
   <dd><p>Under Windows, this gives you the native
 Windows error code.  The <a class="reference internal" href="exceptions.html#py:attribute:OSError.errno"><code class="xref py attribute docutils literal">errno</code></a> attribute is then an approximate
 translation, in POSIX terms, of that native error code.</p>
@@ -716,7 +718,7 @@ does not exist.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:OSError.strerror"><code class="sig-name">strerror</code></dt>
+  <dt id="py:attribute:OSError.strerror" data-pagefind-title="OSError.strerror" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">strerror</code></dt>
   <dd><p>The corresponding error message, as provided by
 the operating system.  It is formatted by the C
 functions <code class="xref c function docutils literal">perror()</code> under POSIX, and <code class="xref c function docutils literal">FormatMessage()</code>
@@ -724,8 +726,8 @@ under Windows.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:OSError.filename"><code class="sig-name">filename</code></dt>
-  <dt id="py:attribute:OSError.filename2"><code class="sig-name">filename2</code></dt>
+  <dt id="py:attribute:OSError.filename" data-pagefind-title="OSError.filename" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">filename</code></dt>
+  <dt id="py:attribute:OSError.filename2" data-pagefind-title="OSError.filename2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">filename2</code></dt>
   <dd><p>For exceptions that involve a file system path (such as <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> or
 <a class="reference internal" href="os.html#py:function:os.unlink"><code class="xref py function docutils literal">os.unlink()</code></a>), <a class="reference internal" href="exceptions.html#py:attribute:OSError.filename"><code class="xref py attribute docutils literal">filename</code></a> is the file name passed to the function.
 For functions that involve two file system paths (such as
@@ -750,7 +752,7 @@ constructor argument and attribute was added.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:OverflowError"><em class="property">exception</em> <code class="sig-name">OverflowError</code></dt>
+  <dt id="py:exception:OverflowError" data-pagefind-title="OverflowError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">OverflowError</code></dt>
   <dd><p>Raised when the result of an arithmetic operation is too large to be
 represented.  This cannot occur for integers (which would rather raise
 <a class="reference internal" href="exceptions.html#py:exception:MemoryError"><code class="xref py exception docutils literal">MemoryError</code></a> than give up).  However, for historical reasons,
@@ -760,7 +762,7 @@ handling in C, most floating-point operations are not checked.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:PythonFinalizationError"><em class="property">exception</em> <code class="sig-name">PythonFinalizationError</code></dt>
+  <dt id="py:exception:PythonFinalizationError" data-pagefind-title="PythonFinalizationError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">PythonFinalizationError</code></dt>
   <dd><p>This exception is derived from <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a>.  It is raised when
 an operation is blocked during interpreter shutdown also known as
 <a class="reference internal" href="../glossary.html#term-interpreter-shutdown"><span class="xref std std-term">Python finalization</span></a>.</p>
@@ -786,7 +788,7 @@ an operation is blocked during interpreter shutdown also known as
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:RecursionError"><em class="property">exception</em> <code class="sig-name">RecursionError</code></dt>
+  <dt id="py:exception:RecursionError" data-pagefind-title="RecursionError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">RecursionError</code></dt>
   <dd><p>This exception is derived from <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a>.  It is raised when the
 interpreter detects that the maximum recursion depth (see
 <a class="reference internal" href="sys.html#py:function:sys.getrecursionlimit"><code class="xref py function docutils literal">sys.getrecursionlimit()</code></a>) is exceeded.</p>
@@ -797,7 +799,7 @@ interpreter detects that the maximum recursion depth (see
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ReferenceError"><em class="property">exception</em> <code class="sig-name">ReferenceError</code></dt>
+  <dt id="py:exception:ReferenceError" data-pagefind-title="ReferenceError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ReferenceError</code></dt>
   <dd><p>This exception is raised when a weak reference proxy, created by the
 <a class="reference internal" href="weakref.html#py:function:weakref.proxy"><code class="xref py function docutils literal">weakref.proxy()</code></a> function, is used to access an attribute of the referent
 after it has been garbage collected. For more information on weak references,
@@ -805,19 +807,19 @@ see the <a class="reference internal" href="weakref.html#py:module:weakref" titl
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:RuntimeError"><em class="property">exception</em> <code class="sig-name">RuntimeError</code></dt>
+  <dt id="py:exception:RuntimeError" data-pagefind-title="RuntimeError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">RuntimeError</code></dt>
   <dd><p>Raised when an error is detected that doesn’t fall in any of the other
 categories.  The associated value is a string indicating what precisely went
 wrong.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:StopIteration"><em class="property">exception</em> <code class="sig-name">StopIteration</code></dt>
+  <dt id="py:exception:StopIteration" data-pagefind-title="StopIteration" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">StopIteration</code></dt>
   <dd><p>Raised by built-in function <a class="reference internal" href="functions.html#py:function:next"><code class="xref py function docutils literal">next()</code></a> and an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a>'s
 <a class="reference internal" href="stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__()</code></a> method to signal that there are no further
 items produced by the iterator.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:StopIteration.value"><code class="sig-name">StopIteration.value</code></dt>
+  <dt id="py:attribute:StopIteration.value" data-pagefind-title="StopIteration.value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">StopIteration.value</code></dt>
   <dd><p>The exception object has a single attribute <code class="xref py attribute docutils literal">value</code>, which is
 given as an argument when constructing the exception, and defaults
 to <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.</p>
@@ -848,7 +850,7 @@ error raised in a generator is transformed into a <a class="reference internal" 
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:StopAsyncIteration"><em class="property">exception</em> <code class="sig-name">StopAsyncIteration</code></dt>
+  <dt id="py:exception:StopAsyncIteration" data-pagefind-title="StopAsyncIteration" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">StopAsyncIteration</code></dt>
   <dd><p>Must be raised by <a class="reference internal" href="../reference/datamodel.html#py:method:object.__anext__"><code class="xref py method docutils literal">__anext__()</code></a> method of an
 <a class="reference internal" href="../glossary.html#term-asynchronous-iterator"><span class="xref std std-term">asynchronous iterator</span></a> object to stop the iteration.</p>
 <div class="versionadded">
@@ -857,7 +859,7 @@ error raised in a generator is transformed into a <a class="reference internal" 
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:SyntaxError"><em class="property">exception</em> <code class="sig-name">SyntaxError(message, details)</code></dt>
+  <dt id="py:exception:SyntaxError" data-pagefind-title="SyntaxError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SyntaxError(message, details)</code></dt>
   <dd><p>Raised when the parser encounters a syntax error.  This may occur in an
 :keyword:`import` statement, in a call to the built-in functions
 <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile()</code></a>, <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a>,
@@ -866,35 +868,35 @@ or <a class="reference internal" href="functions.html#py:function:eval"><code cl
 <p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a> of the exception instance returns only the error message.
 Details is a tuple whose members are also available as separate attributes.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:SyntaxError.filename"><code class="sig-name">filename</code></dt>
+  <dt id="py:attribute:SyntaxError.filename" data-pagefind-title="SyntaxError.filename" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">filename</code></dt>
   <dd><p>The name of the file the syntax error occurred in.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:SyntaxError.lineno"><code class="sig-name">lineno</code></dt>
+  <dt id="py:attribute:SyntaxError.lineno" data-pagefind-title="SyntaxError.lineno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lineno</code></dt>
   <dd><p>Which line number in the file the error occurred in. This is
 1-indexed: the first line in the file has a <code>lineno</code> of 1.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:SyntaxError.offset"><code class="sig-name">offset</code></dt>
+  <dt id="py:attribute:SyntaxError.offset" data-pagefind-title="SyntaxError.offset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">offset</code></dt>
   <dd><p>The column in the line where the error occurred. This is
 1-indexed: the first character in the line has an <code>offset</code> of 1.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:SyntaxError.text"><code class="sig-name">text</code></dt>
+  <dt id="py:attribute:SyntaxError.text" data-pagefind-title="SyntaxError.text" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">text</code></dt>
   <dd><p>The source code text involved in the error.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:SyntaxError.end_lineno"><code class="sig-name">end_lineno</code></dt>
+  <dt id="py:attribute:SyntaxError.end_lineno" data-pagefind-title="SyntaxError.end_lineno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">end_lineno</code></dt>
   <dd><p>Which line number in the file the error occurred ends in. This is
 1-indexed: the first line in the file has a <code>lineno</code> of 1.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:SyntaxError.end_offset"><code class="sig-name">end_offset</code></dt>
+  <dt id="py:attribute:SyntaxError.end_offset" data-pagefind-title="SyntaxError.end_offset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">end_offset</code></dt>
   <dd><p>The column in the end line where the error occurred finishes. This is
 1-indexed: the first character in the line has an <code>offset</code> of 1.</p>
 </dd>
@@ -910,19 +912,19 @@ args attribute: (‘f-string: …’, (‘’, 1, 2, ‘(a b)n’, 1, 5)).</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:IndentationError"><em class="property">exception</em> <code class="sig-name">IndentationError</code></dt>
+  <dt id="py:exception:IndentationError" data-pagefind-title="IndentationError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">IndentationError</code></dt>
   <dd><p>Base class for syntax errors related to incorrect indentation.  This is a
 subclass of <a class="reference internal" href="exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:TabError"><em class="property">exception</em> <code class="sig-name">TabError</code></dt>
+  <dt id="py:exception:TabError" data-pagefind-title="TabError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">TabError</code></dt>
   <dd><p>Raised when indentation contains an inconsistent use of tabs and spaces.
 This is a subclass of <a class="reference internal" href="exceptions.html#py:exception:IndentationError"><code class="xref py exception docutils literal">IndentationError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:SystemError"><em class="property">exception</em> <code class="sig-name">SystemError</code></dt>
+  <dt id="py:exception:SystemError" data-pagefind-title="SystemError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SystemError</code></dt>
   <dd><p>Raised when the interpreter finds an internal error, but the situation does not
 look so serious to cause it to abandon all hope. The associated value is a
 string indicating what went wrong (in low-level terms). In <a class="reference internal" href="../glossary.html#term-CPython"><span class="xref std std-term">CPython</span></a>,
@@ -938,7 +940,7 @@ program that triggered the error.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:SystemExit"><em class="property">exception</em> <code class="sig-name">SystemExit</code></dt>
+  <dt id="py:exception:SystemExit" data-pagefind-title="SystemExit" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SystemExit</code></dt>
   <dd><p>This exception is raised by the <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit()</code></a> function.  It inherits from
 <a class="reference internal" href="exceptions.html#py:exception:BaseException"><code class="xref py exception docutils literal">BaseException</code></a> instead of <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a> so that it is not accidentally
 caught by code that catches <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>.  This allows the exception to
@@ -956,7 +958,7 @@ of losing control.  The <a class="reference internal" href="os.html#py:function:
 absolutely positively necessary to exit immediately (for example, in the child
 process after a call to <a class="reference internal" href="os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork()</code></a>).</p>
 <dl class="py attribute">
-  <dt id="py:attribute:SystemExit.code"><code class="sig-name">code</code></dt>
+  <dt id="py:attribute:SystemExit.code" data-pagefind-title="SystemExit.code" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">code</code></dt>
   <dd><p>The exit status or error message that is passed to the constructor.
 (Defaults to <code>None</code>.)</p>
 </dd>
@@ -964,7 +966,7 @@ process after a call to <a class="reference internal" href="os.html#py:function:
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:TypeError"><em class="property">exception</em> <code class="sig-name">TypeError</code></dt>
+  <dt id="py:exception:TypeError" data-pagefind-title="TypeError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">TypeError</code></dt>
   <dd><p>Raised when an operation or function is applied to an object of inappropriate
 type.  The associated value is a string giving details about the type mismatch.</p>
 <p>This exception may be raised by user code to indicate that an attempted
@@ -978,43 +980,43 @@ should result in a <a class="reference internal" href="exceptions.html#py:except
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:UnboundLocalError"><em class="property">exception</em> <code class="sig-name">UnboundLocalError</code></dt>
+  <dt id="py:exception:UnboundLocalError" data-pagefind-title="UnboundLocalError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">UnboundLocalError</code></dt>
   <dd><p>Raised when a reference is made to a local variable in a function or method, but
 no value has been bound to that variable.  This is a subclass of
 <a class="reference internal" href="exceptions.html#py:exception:NameError"><code class="xref py exception docutils literal">NameError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:UnicodeError"><em class="property">exception</em> <code class="sig-name">UnicodeError</code></dt>
+  <dt id="py:exception:UnicodeError" data-pagefind-title="UnicodeError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">UnicodeError</code></dt>
   <dd><p>Raised when a Unicode-related encoding or decoding error occurs.  It is a
 subclass of <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 <p><a class="reference internal" href="exceptions.html#py:exception:UnicodeError"><code class="xref py exception docutils literal">UnicodeError</code></a> has attributes that describe the encoding or decoding
 error.  For example, <code>err.object[err.start:err.end]</code> gives the particular
 invalid input that the codec failed on.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:UnicodeError.encoding"><code class="sig-name">encoding</code></dt>
+  <dt id="py:attribute:UnicodeError.encoding" data-pagefind-title="UnicodeError.encoding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encoding</code></dt>
   <dd><p>The name of the encoding that raised the error.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:UnicodeError.reason"><code class="sig-name">reason</code></dt>
+  <dt id="py:attribute:UnicodeError.reason" data-pagefind-title="UnicodeError.reason" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reason</code></dt>
   <dd><p>A string describing the specific codec error.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:UnicodeError.object"><code class="sig-name">object</code></dt>
+  <dt id="py:attribute:UnicodeError.object" data-pagefind-title="UnicodeError.object" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">object</code></dt>
   <dd><p>The object the codec was attempting to encode or decode.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:UnicodeError.start"><code class="sig-name">start</code></dt>
+  <dt id="py:attribute:UnicodeError.start" data-pagefind-title="UnicodeError.start" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">start</code></dt>
   <dd><p>The first index of invalid data in <a class="reference internal" href="exceptions.html#py:attribute:UnicodeError.object"><code class="xref py attribute docutils literal">object</code></a>.</p>
 <p>This value should not be negative as it is interpreted as an
 absolute offset but this constraint is not enforced at runtime.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:UnicodeError.end"><code class="sig-name">end</code></dt>
+  <dt id="py:attribute:UnicodeError.end" data-pagefind-title="UnicodeError.end" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">end</code></dt>
   <dd><p>The index after the last invalid data in <a class="reference internal" href="exceptions.html#py:attribute:UnicodeError.object"><code class="xref py attribute docutils literal">object</code></a>.</p>
 <p>This value should not be negative as it is interpreted as an
 absolute offset but this constraint is not enforced at runtime.</p>
@@ -1023,32 +1025,32 @@ absolute offset but this constraint is not enforced at runtime.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:UnicodeEncodeError"><em class="property">exception</em> <code class="sig-name">UnicodeEncodeError</code></dt>
+  <dt id="py:exception:UnicodeEncodeError" data-pagefind-title="UnicodeEncodeError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">UnicodeEncodeError</code></dt>
   <dd><p>Raised when a Unicode-related error occurs during encoding.  It is a subclass of
 <a class="reference internal" href="exceptions.html#py:exception:UnicodeError"><code class="xref py exception docutils literal">UnicodeError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:UnicodeDecodeError"><em class="property">exception</em> <code class="sig-name">UnicodeDecodeError</code></dt>
+  <dt id="py:exception:UnicodeDecodeError" data-pagefind-title="UnicodeDecodeError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">UnicodeDecodeError</code></dt>
   <dd><p>Raised when a Unicode-related error occurs during decoding.  It is a subclass of
 <a class="reference internal" href="exceptions.html#py:exception:UnicodeError"><code class="xref py exception docutils literal">UnicodeError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:UnicodeTranslateError"><em class="property">exception</em> <code class="sig-name">UnicodeTranslateError</code></dt>
+  <dt id="py:exception:UnicodeTranslateError" data-pagefind-title="UnicodeTranslateError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">UnicodeTranslateError</code></dt>
   <dd><p>Raised when a Unicode-related error occurs during translating.  It is a subclass
 of <a class="reference internal" href="exceptions.html#py:exception:UnicodeError"><code class="xref py exception docutils literal">UnicodeError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ValueError"><em class="property">exception</em> <code class="sig-name">ValueError</code></dt>
+  <dt id="py:exception:ValueError" data-pagefind-title="ValueError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ValueError</code></dt>
   <dd><p>Raised when an operation or function receives an argument that has the
 right type but an inappropriate value, and the situation is not described by a
 more precise exception such as <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ZeroDivisionError"><em class="property">exception</em> <code class="sig-name">ZeroDivisionError</code></dt>
+  <dt id="py:exception:ZeroDivisionError" data-pagefind-title="ZeroDivisionError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ZeroDivisionError</code></dt>
   <dd><p>Raised when the second argument of a division or modulo operation is zero.  The
 associated value is a string indicating the type of the operands and the
 operation.</p>
@@ -1057,15 +1059,15 @@ operation.</p>
 <p>The following exceptions are kept for compatibility with previous versions;
 starting from Python 3.3, they are aliases of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 <dl class="py exception">
-  <dt id="py:exception:EnvironmentError"><em class="property">exception</em> <code class="sig-name">EnvironmentError</code></dt>
+  <dt id="py:exception:EnvironmentError" data-pagefind-title="EnvironmentError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">EnvironmentError</code></dt>
   <dd></dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:IOError"><em class="property">exception</em> <code class="sig-name">IOError</code></dt>
+  <dt id="py:exception:IOError" data-pagefind-title="IOError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">IOError</code></dt>
   <dd></dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:WindowsError"><em class="property">exception</em> <code class="sig-name">WindowsError</code></dt>
+  <dt id="py:exception:WindowsError" data-pagefind-title="WindowsError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">WindowsError</code></dt>
   <dd><p>Only available on Windows.</p>
 </dd>
 </dl>
@@ -1073,7 +1075,7 @@ starting from Python 3.3, they are aliases of <a class="reference internal" href
 <p>The following exceptions are subclasses of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>, they get raised
 depending on the system error code.</p>
 <dl class="py exception">
-  <dt id="py:exception:BlockingIOError"><em class="property">exception</em> <code class="sig-name">BlockingIOError</code></dt>
+  <dt id="py:exception:BlockingIOError" data-pagefind-title="BlockingIOError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BlockingIOError</code></dt>
   <dd><p>Raised when an operation would block on an object (e.g. socket) set
 for non-blocking operation.
 Corresponds to <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a> <a class="reference internal" href="errno.html#py:data:errno.EAGAIN"><code class="xref py data docutils literal">EAGAIN</code></a>, <a class="reference internal" href="errno.html#py:data:errno.EALREADY"><code class="xref py data docutils literal">EALREADY</code></a>,
@@ -1081,7 +1083,7 @@ Corresponds to <a href="#" class="broken-link"><code class="xref c member docuti
 <p>In addition to those of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:BlockingIOError"><code class="xref py exception docutils literal">BlockingIOError</code></a> can have
 one more attribute:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:BlockingIOError.characters_written"><code class="sig-name">characters_written</code></dt>
+  <dt id="py:attribute:BlockingIOError.characters_written" data-pagefind-title="BlockingIOError.characters_written" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">characters_written</code></dt>
   <dd><p>An integer containing the number of characters written to the stream
 before it blocked.  This attribute is available when using the
 buffered I/O classes from the <a class="reference internal" href="io.html#py:module:io" title="io: Core tools for working with streams."><code class="xref py module docutils literal">io</code></a> module.</p>
@@ -1090,20 +1092,20 @@ buffered I/O classes from the <a class="reference internal" href="io.html#py:mod
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ChildProcessError"><em class="property">exception</em> <code class="sig-name">ChildProcessError</code></dt>
+  <dt id="py:exception:ChildProcessError" data-pagefind-title="ChildProcessError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ChildProcessError</code></dt>
   <dd><p>Raised when an operation on a child process failed.
 Corresponds to <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a> <a class="reference internal" href="errno.html#py:data:errno.ECHILD"><code class="xref py data docutils literal">ECHILD</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ConnectionError"><em class="property">exception</em> <code class="sig-name">ConnectionError</code></dt>
+  <dt id="py:exception:ConnectionError" data-pagefind-title="ConnectionError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ConnectionError</code></dt>
   <dd><p>A base class for connection-related issues.</p>
 <p>Subclasses are <a class="reference internal" href="exceptions.html#py:exception:BrokenPipeError"><code class="xref py exception docutils literal">BrokenPipeError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:ConnectionAbortedError"><code class="xref py exception docutils literal">ConnectionAbortedError</code></a>,
 <a class="reference internal" href="exceptions.html#py:exception:ConnectionRefusedError"><code class="xref py exception docutils literal">ConnectionRefusedError</code></a> and <a class="reference internal" href="exceptions.html#py:exception:ConnectionResetError"><code class="xref py exception docutils literal">ConnectionResetError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:BrokenPipeError"><em class="property">exception</em> <code class="sig-name">BrokenPipeError</code></dt>
+  <dt id="py:exception:BrokenPipeError" data-pagefind-title="BrokenPipeError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BrokenPipeError</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="exceptions.html#py:exception:ConnectionError"><code class="xref py exception docutils literal">ConnectionError</code></a>, raised when trying to write on a
 pipe while the other end has been closed, or trying to write on a socket
 which has been shutdown for writing.
@@ -1111,40 +1113,40 @@ Corresponds to <a href="#" class="broken-link"><code class="xref c member docuti
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ConnectionAbortedError"><em class="property">exception</em> <code class="sig-name">ConnectionAbortedError</code></dt>
+  <dt id="py:exception:ConnectionAbortedError" data-pagefind-title="ConnectionAbortedError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ConnectionAbortedError</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="exceptions.html#py:exception:ConnectionError"><code class="xref py exception docutils literal">ConnectionError</code></a>, raised when a connection attempt
 is aborted by the peer.
 Corresponds to <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a> <a class="reference internal" href="errno.html#py:data:errno.ECONNABORTED"><code class="xref py data docutils literal">ECONNABORTED</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ConnectionRefusedError"><em class="property">exception</em> <code class="sig-name">ConnectionRefusedError</code></dt>
+  <dt id="py:exception:ConnectionRefusedError" data-pagefind-title="ConnectionRefusedError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ConnectionRefusedError</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="exceptions.html#py:exception:ConnectionError"><code class="xref py exception docutils literal">ConnectionError</code></a>, raised when a connection attempt
 is refused by the peer.
 Corresponds to <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a> <a class="reference internal" href="errno.html#py:data:errno.ECONNREFUSED"><code class="xref py data docutils literal">ECONNREFUSED</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ConnectionResetError"><em class="property">exception</em> <code class="sig-name">ConnectionResetError</code></dt>
+  <dt id="py:exception:ConnectionResetError" data-pagefind-title="ConnectionResetError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ConnectionResetError</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="exceptions.html#py:exception:ConnectionError"><code class="xref py exception docutils literal">ConnectionError</code></a>, raised when a connection is
 reset by the peer.
 Corresponds to <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a> <a class="reference internal" href="errno.html#py:data:errno.ECONNRESET"><code class="xref py data docutils literal">ECONNRESET</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:FileExistsError"><em class="property">exception</em> <code class="sig-name">FileExistsError</code></dt>
+  <dt id="py:exception:FileExistsError" data-pagefind-title="FileExistsError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">FileExistsError</code></dt>
   <dd><p>Raised when trying to create a file or directory which already exists.
 Corresponds to <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a> <a class="reference internal" href="errno.html#py:data:errno.EEXIST"><code class="xref py data docutils literal">EEXIST</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:FileNotFoundError"><em class="property">exception</em> <code class="sig-name">FileNotFoundError</code></dt>
+  <dt id="py:exception:FileNotFoundError" data-pagefind-title="FileNotFoundError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">FileNotFoundError</code></dt>
   <dd><p>Raised when a file or directory is requested but doesn’t exist.
 Corresponds to <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a> <a class="reference internal" href="errno.html#py:data:errno.ENOENT"><code class="xref py data docutils literal">ENOENT</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:InterruptedError"><em class="property">exception</em> <code class="sig-name">InterruptedError</code></dt>
+  <dt id="py:exception:InterruptedError" data-pagefind-title="InterruptedError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InterruptedError</code></dt>
   <dd><p>Raised when a system call is interrupted by an incoming signal.
 Corresponds to <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a> <a class="reference internal" href="errno.html#py:data:errno.EINTR"><code class="xref py data docutils literal">EINTR</code></a>.</p>
 <div class="versionchanged">
@@ -1156,14 +1158,14 @@ for the rationale), instead of raising <a class="reference internal" href="excep
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:IsADirectoryError"><em class="property">exception</em> <code class="sig-name">IsADirectoryError</code></dt>
+  <dt id="py:exception:IsADirectoryError" data-pagefind-title="IsADirectoryError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">IsADirectoryError</code></dt>
   <dd><p>Raised when a file operation (such as <a class="reference internal" href="os.html#py:function:os.remove"><code class="xref py function docutils literal">os.remove()</code></a>) is requested
 on a directory.
 Corresponds to <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a> <a class="reference internal" href="errno.html#py:data:errno.EISDIR"><code class="xref py data docutils literal">EISDIR</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:NotADirectoryError"><em class="property">exception</em> <code class="sig-name">NotADirectoryError</code></dt>
+  <dt id="py:exception:NotADirectoryError" data-pagefind-title="NotADirectoryError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">NotADirectoryError</code></dt>
   <dd><p>Raised when a directory operation (such as <a class="reference internal" href="os.html#py:function:os.listdir"><code class="xref py function docutils literal">os.listdir()</code></a>) is requested on
 something which is not a directory.  On most POSIX platforms, it may also be
 raised if an operation attempts to open or traverse a non-directory file as if
@@ -1172,7 +1174,7 @@ Corresponds to <a href="#" class="broken-link"><code class="xref c member docuti
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:PermissionError"><em class="property">exception</em> <code class="sig-name">PermissionError</code></dt>
+  <dt id="py:exception:PermissionError" data-pagefind-title="PermissionError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">PermissionError</code></dt>
   <dd><p>Raised when trying to run an operation without the adequate access
 rights - for example filesystem permissions.
 Corresponds to <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a> <a class="reference internal" href="errno.html#py:data:errno.EACCES"><code class="xref py data docutils literal">EACCES</code></a>,
@@ -1185,13 +1187,13 @@ Corresponds to <a href="#" class="broken-link"><code class="xref c member docuti
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ProcessLookupError"><em class="property">exception</em> <code class="sig-name">ProcessLookupError</code></dt>
+  <dt id="py:exception:ProcessLookupError" data-pagefind-title="ProcessLookupError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ProcessLookupError</code></dt>
   <dd><p>Raised when a given process doesn’t exist.
 Corresponds to <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a> <a class="reference internal" href="errno.html#py:data:errno.ESRCH"><code class="xref py data docutils literal">ESRCH</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:TimeoutError"><em class="property">exception</em> <code class="sig-name">TimeoutError</code></dt>
+  <dt id="py:exception:TimeoutError" data-pagefind-title="TimeoutError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">TimeoutError</code></dt>
   <dd><p>Raised when a system function timed out at the system level.
 Corresponds to <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a> <a class="reference internal" href="errno.html#py:data:errno.ETIMEDOUT"><code class="xref py data docutils literal">ETIMEDOUT</code></a>.</p>
 </dd>
@@ -1209,17 +1211,17 @@ Corresponds to <a href="#" class="broken-link"><code class="xref c member docuti
 <p>The following exceptions are used as warning categories; see the
 <a href="warnings.html#warning-categories">Warning Categories</a> documentation for more details.</p>
 <dl class="py exception">
-  <dt id="py:exception:Warning"><em class="property">exception</em> <code class="sig-name">Warning</code></dt>
+  <dt id="py:exception:Warning" data-pagefind-title="Warning" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">Warning</code></dt>
   <dd><p>Base class for warning categories.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:UserWarning"><em class="property">exception</em> <code class="sig-name">UserWarning</code></dt>
+  <dt id="py:exception:UserWarning" data-pagefind-title="UserWarning" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">UserWarning</code></dt>
   <dd><p>Base class for warnings generated by user code.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:DeprecationWarning"><em class="property">exception</em> <code class="sig-name">DeprecationWarning</code></dt>
+  <dt id="py:exception:DeprecationWarning" data-pagefind-title="DeprecationWarning" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">DeprecationWarning</code></dt>
   <dd><p>Base class for warnings about deprecated features when those warnings are
 intended for other Python developers.</p>
 <p>Ignored by the default warning filters, except in the <code>__main__</code> module
@@ -1229,7 +1231,7 @@ this warning.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:PendingDeprecationWarning"><em class="property">exception</em> <code class="sig-name">PendingDeprecationWarning</code></dt>
+  <dt id="py:exception:PendingDeprecationWarning" data-pagefind-title="PendingDeprecationWarning" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">PendingDeprecationWarning</code></dt>
   <dd><p>Base class for warnings about features which are obsolete and
 expected to be deprecated in the future, but are not deprecated
 at the moment.</p>
@@ -1242,37 +1244,37 @@ Development Mode</a> shows this warning.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:SyntaxWarning"><em class="property">exception</em> <code class="sig-name">SyntaxWarning</code></dt>
+  <dt id="py:exception:SyntaxWarning" data-pagefind-title="SyntaxWarning" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SyntaxWarning</code></dt>
   <dd><p>Base class for warnings about dubious syntax.</p>
 <p>This warning is typically emitted when compiling Python source code, and usually won’t be reported
 when running already compiled code.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:RuntimeWarning"><em class="property">exception</em> <code class="sig-name">RuntimeWarning</code></dt>
+  <dt id="py:exception:RuntimeWarning" data-pagefind-title="RuntimeWarning" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">RuntimeWarning</code></dt>
   <dd><p>Base class for warnings about dubious runtime behavior.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:FutureWarning"><em class="property">exception</em> <code class="sig-name">FutureWarning</code></dt>
+  <dt id="py:exception:FutureWarning" data-pagefind-title="FutureWarning" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">FutureWarning</code></dt>
   <dd><p>Base class for warnings about deprecated features when those warnings are
 intended for end users of applications that are written in Python.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ImportWarning"><em class="property">exception</em> <code class="sig-name">ImportWarning</code></dt>
+  <dt id="py:exception:ImportWarning" data-pagefind-title="ImportWarning" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ImportWarning</code></dt>
   <dd><p>Base class for warnings about probable mistakes in module imports.</p>
 <p>Ignored by the default warning filters. Enabling the <a href="devmode.html#devmode">Python
 Development Mode</a> shows this warning.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:UnicodeWarning"><em class="property">exception</em> <code class="sig-name">UnicodeWarning</code></dt>
+  <dt id="py:exception:UnicodeWarning" data-pagefind-title="UnicodeWarning" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">UnicodeWarning</code></dt>
   <dd><p>Base class for warnings related to Unicode.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:EncodingWarning"><em class="property">exception</em> <code class="sig-name">EncodingWarning</code></dt>
+  <dt id="py:exception:EncodingWarning" data-pagefind-title="EncodingWarning" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">EncodingWarning</code></dt>
   <dd><p>Base class for warnings related to encodings.</p>
 <p>See <a href="io.html#io-encoding-warning">Opt-in EncodingWarning</a> for details.</p>
 <div class="versionadded">
@@ -1281,12 +1283,12 @@ Development Mode</a> shows this warning.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:BytesWarning"><em class="property">exception</em> <code class="sig-name">BytesWarning</code></dt>
+  <dt id="py:exception:BytesWarning" data-pagefind-title="BytesWarning" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BytesWarning</code></dt>
   <dd><p>Base class for warnings related to <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> and <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ResourceWarning"><em class="property">exception</em> <code class="sig-name">ResourceWarning</code></dt>
+  <dt id="py:exception:ResourceWarning" data-pagefind-title="ResourceWarning" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ResourceWarning</code></dt>
   <dd><p>Base class for warnings related to resource usage.</p>
 <p>Ignored by the default warning filters. Enabling the <a href="devmode.html#devmode">Python
 Development Mode</a> shows this warning.</p>
@@ -1303,11 +1305,11 @@ handled with :keyword:`except` like all other exceptions. In addition,
 they are recognised by :keyword:`except*&lt;except_star&gt;`, which matches
 their subgroups based on the types of the contained exceptions.</p>
 <dl class="py exception">
-  <dt id="py:exception:ExceptionGroup"><em class="property">exception</em> <code class="sig-name">ExceptionGroup(msg, excs)</code></dt>
+  <dt id="py:exception:ExceptionGroup" data-pagefind-title="ExceptionGroup" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ExceptionGroup(msg, excs)</code></dt>
   <dd></dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:BaseExceptionGroup"><em class="property">exception</em> <code class="sig-name">BaseExceptionGroup(msg, excs)</code></dt>
+  <dt id="py:exception:BaseExceptionGroup" data-pagefind-title="BaseExceptionGroup" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BaseExceptionGroup(msg, excs)</code></dt>
   <dd><p>Both of these exception types wrap the exceptions in the sequence <code>excs</code>.
 The <code>msg</code> parameter must be a string. The difference between the two
 classes is that <a class="reference internal" href="exceptions.html#py:exception:BaseExceptionGroup"><code class="xref py exception docutils literal">BaseExceptionGroup</code></a> extends <a class="reference internal" href="exceptions.html#py:exception:BaseException"><code class="xref py exception docutils literal">BaseException</code></a> and
@@ -1322,18 +1324,18 @@ automatic. The <a class="reference internal" href="exceptions.html#py:exception:
 raises a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if any contained exception is not an
 <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a> subclass.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:BaseExceptionGroup.message"><code class="sig-name">message</code></dt>
+  <dt id="py:attribute:BaseExceptionGroup.message" data-pagefind-title="BaseExceptionGroup.message" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">message</code></dt>
   <dd><p>The <code>msg</code> argument to the constructor. This is a read-only attribute.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:BaseExceptionGroup.exceptions"><code class="sig-name">exceptions</code></dt>
+  <dt id="py:attribute:BaseExceptionGroup.exceptions" data-pagefind-title="BaseExceptionGroup.exceptions" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exceptions</code></dt>
   <dd><p>A tuple of the exceptions in the <code>excs</code> sequence given to the
 constructor. This is a read-only attribute.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:BaseExceptionGroup.subgroup"><code class="sig-name">subgroup(condition)</code></dt>
+  <dt id="py:method:BaseExceptionGroup.subgroup" data-pagefind-title="BaseExceptionGroup.subgroup" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">subgroup(condition)</code></dt>
   <dd><p>Returns an exception group that contains only the exceptions from the
 current group that match <em>condition</em>, or <code>None</code> if the result is empty.</p>
 <p>The condition can be an exception type or tuple of exception types, in which
@@ -1357,14 +1359,14 @@ true for such an exception group, it is included in the result in full.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:BaseExceptionGroup.split"><code class="sig-name">split(condition)</code></dt>
+  <dt id="py:method:BaseExceptionGroup.split" data-pagefind-title="BaseExceptionGroup.split" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">split(condition)</code></dt>
   <dd><p>Like <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.subgroup"><code class="xref py method docutils literal">subgroup()</code></a>, but returns the pair <code>(match, rest)</code> where <code>match</code>
 is <code>subgroup(condition)</code> and <code>rest</code> is the remaining non-matching
 part.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:BaseExceptionGroup.derive"><code class="sig-name">derive(excs)</code></dt>
+  <dt id="py:method:BaseExceptionGroup.derive" data-pagefind-title="BaseExceptionGroup.derive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">derive(excs)</code></dt>
   <dd><p>Returns an exception group with the same <a class="reference internal" href="exceptions.html#py:attribute:BaseExceptionGroup.message"><code class="xref py attribute docutils literal">message</code></a>, but which
 wraps the exceptions in <code>excs</code>.</p>
 <p>This method is used by <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.subgroup"><code class="xref py method docutils literal">subgroup()</code></a> and <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.split"><code class="xref py method docutils literal">split()</code></a>, which

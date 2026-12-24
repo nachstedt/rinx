@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Code Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -296,31 +298,31 @@
 Each one represents a chunk of executable code that hasn’t yet been
 bound into a function.</p>
 <dl class="c type">
-  <dt id="c:type:PyCodeObject"><code class="sig-name">PyCodeObject</code></dt>
+  <dt id="c:type:PyCodeObject" data-pagefind-title="PyCodeObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCodeObject</code></dt>
   <dd><p>The C structure of the objects used to describe code objects.  The
 fields of this type are subject to change at any time.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyCode_Type"><code class="sig-name">PyTypeObject PyCode_Type</code></dt>
+  <dt id="c:member:PyCode_Type" data-pagefind-title="PyCode_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyCode_Type</code></dt>
   <dd><p>This is an instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> representing the Python
 <a href="../reference/datamodel.html#code-objects">code object</a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCode_Check"><code class="sig-name">int PyCode_Check(PyObject *co)</code></dt>
+  <dt id="c:function:PyCode_Check" data-pagefind-title="PyCode_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCode_Check(PyObject *co)</code></dt>
   <dd><p>Return true if <em>co</em> is a <a href="../reference/datamodel.html#code-objects">code object</a>.
 This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCode_GetNumFree"><code class="sig-name">Py_ssize_t PyCode_GetNumFree(PyCodeObject *co)</code></dt>
+  <dt id="c:function:PyCode_GetNumFree" data-pagefind-title="PyCode_GetNumFree" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyCode_GetNumFree(PyCodeObject *co)</code></dt>
   <dd><p>Return the number of <a class="reference internal" href="../glossary.html#term-closure-variable"><span class="xref std std-term">free (closure) variables</span></a>
 in a code object.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_Code_GetFirstFree"><code class="sig-name">int PyUnstable_Code_GetFirstFree(PyCodeObject *co)</code></dt>
+  <dt id="c:function:PyUnstable_Code_GetFirstFree" data-pagefind-title="PyUnstable_Code_GetFirstFree" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnstable_Code_GetFirstFree(PyCodeObject *co)</code></dt>
   <dd><p>Return the position of the first <a class="reference internal" href="../glossary.html#term-closure-variable"><span class="xref std std-term">free (closure) variable</span></a>
 in a code object.</p>
 <div class="versionchanged">
@@ -332,7 +334,7 @@ signature changes again.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_Code_New"><code class="sig-name">PyCodeObject* PyUnstable_Code_New(int argcount, int kwonlyargcount, int nlocals, int stacksize, int flags, PyObject *code, PyObject *consts, PyObject *names, PyObject *varnames, PyObject *freevars, PyObject *cellvars, PyObject *filename, PyObject *name, PyObject *qualname, int firstlineno, PyObject *linetable, PyObject *exceptiontable)</code></dt>
+  <dt id="c:function:PyUnstable_Code_New" data-pagefind-title="PyUnstable_Code_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCodeObject* PyUnstable_Code_New(int argcount, int kwonlyargcount, int nlocals, int stacksize, int flags, PyObject *code, PyObject *consts, PyObject *names, PyObject *varnames, PyObject *freevars, PyObject *cellvars, PyObject *filename, PyObject *name, PyObject *qualname, int firstlineno, PyObject *linetable, PyObject *exceptiontable)</code></dt>
   <dd><p>Return a new code object.  If you need a dummy code object to create a frame,
 use <a class="reference internal" href="code.html#c:function:PyCode_NewEmpty"><code class="xref c function docutils literal">PyCode_NewEmpty()</code></a> instead.</p>
 <p>Since the definition of the bytecode changes often, calling
@@ -354,7 +356,7 @@ signature changes again.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_Code_NewWithPosOnlyArgs"><code class="sig-name">PyCodeObject* PyUnstable_Code_NewWithPosOnlyArgs(int argcount, int posonlyargcount, int kwonlyargcount, int nlocals, int stacksize, int flags, PyObject *code, PyObject *consts, PyObject *names, PyObject *varnames, PyObject *freevars, PyObject *cellvars, PyObject *filename, PyObject *name, PyObject *qualname, int firstlineno, PyObject *linetable, PyObject *exceptiontable)</code></dt>
+  <dt id="c:function:PyUnstable_Code_NewWithPosOnlyArgs" data-pagefind-title="PyUnstable_Code_NewWithPosOnlyArgs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCodeObject* PyUnstable_Code_NewWithPosOnlyArgs(int argcount, int posonlyargcount, int kwonlyargcount, int nlocals, int stacksize, int flags, PyObject *code, PyObject *consts, PyObject *names, PyObject *varnames, PyObject *freevars, PyObject *cellvars, PyObject *filename, PyObject *name, PyObject *qualname, int firstlineno, PyObject *linetable, PyObject *exceptiontable)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="code.html#c:function:PyUnstable_Code_New"><code class="xref c function docutils literal">PyUnstable_Code_New()</code></a>, but with an extra “posonlyargcount” for positional-only arguments.
 The same caveats that apply to <code>PyUnstable_Code_New</code> also apply to this function.</p>
 <span id="index-2"></span>
@@ -375,21 +377,21 @@ signature changes again.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCode_NewEmpty"><code class="sig-name">PyCodeObject* PyCode_NewEmpty(const char *filename, const char *funcname, int firstlineno)</code></dt>
+  <dt id="c:function:PyCode_NewEmpty" data-pagefind-title="PyCode_NewEmpty" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCodeObject* PyCode_NewEmpty(const char *filename, const char *funcname, int firstlineno)</code></dt>
   <dd><p>Return a new empty code object with the specified filename,
 function name, and first line number. The resulting code
 object will raise an <code>Exception</code> if executed.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCode_Addr2Line"><code class="sig-name">int PyCode_Addr2Line(PyCodeObject *co, int byte_offset)</code></dt>
+  <dt id="c:function:PyCode_Addr2Line" data-pagefind-title="PyCode_Addr2Line" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCode_Addr2Line(PyCodeObject *co, int byte_offset)</code></dt>
   <dd><p>Return the line number of the instruction that occurs on or before <code>byte_offset</code> and ends after it.
 If you just need the line number of a frame, use <a class="reference internal" href="frame.html#c:function:PyFrame_GetLineNumber"><code class="xref c function docutils literal">PyFrame_GetLineNumber()</code></a> instead.</p>
 <p>For efficiently iterating over the line numbers in a code object, use <span class="target" id="index-6"></span><a class="pep reference external" href="https://peps.python.org/pep-0626/#out-of-process-debuggers-and-profilers"><strong>the API described in PEP 626</strong></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCode_Addr2Location"><code class="sig-name">int PyCode_Addr2Location(PyObject *co, int byte_offset, int *start_line, int *start_column, int *end_line, int *end_column)</code></dt>
+  <dt id="c:function:PyCode_Addr2Location" data-pagefind-title="PyCode_Addr2Location" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCode_Addr2Location(PyObject *co, int byte_offset, int *start_line, int *start_column, int *end_line, int *end_column)</code></dt>
   <dd><p>Sets the passed <code>int</code> pointers to the source code line and column numbers
 for the instruction at <code>byte_offset</code>. Sets the value to <code>0</code> when
 information is not available for any particular element.</p>
@@ -400,7 +402,7 @@ information is not available for any particular element.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCode_GetCode"><code class="sig-name">PyObject* PyCode_GetCode(PyCodeObject *co)</code></dt>
+  <dt id="c:function:PyCode_GetCode" data-pagefind-title="PyCode_GetCode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyCode_GetCode(PyCodeObject *co)</code></dt>
   <dd><p>Equivalent to the Python code <code>getattr(co, 'co_code')</code>.
 Returns a strong reference to a <a class="reference internal" href="bytes.html#c:type:PyBytesObject"><code class="xref c type docutils literal">PyBytesObject</code></a> representing the
 bytecode in a code object. On error, <code>NULL</code> is returned and an exception
@@ -414,7 +416,7 @@ primary use case for this function is debuggers and profilers.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCode_GetVarnames"><code class="sig-name">PyObject* PyCode_GetVarnames(PyCodeObject *co)</code></dt>
+  <dt id="c:function:PyCode_GetVarnames" data-pagefind-title="PyCode_GetVarnames" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyCode_GetVarnames(PyCodeObject *co)</code></dt>
   <dd><p>Equivalent to the Python code <code>getattr(co, 'co_varnames')</code>.
 Returns a new reference to a <a class="reference internal" href="tuple.html#c:type:PyTupleObject"><code class="xref c type docutils literal">PyTupleObject</code></a> containing the names of
 the local variables. On error, <code>NULL</code> is returned and an exception
@@ -425,7 +427,7 @@ is raised.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCode_GetCellvars"><code class="sig-name">PyObject* PyCode_GetCellvars(PyCodeObject *co)</code></dt>
+  <dt id="c:function:PyCode_GetCellvars" data-pagefind-title="PyCode_GetCellvars" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyCode_GetCellvars(PyCodeObject *co)</code></dt>
   <dd><p>Equivalent to the Python code <code>getattr(co, 'co_cellvars')</code>.
 Returns a new reference to a <a class="reference internal" href="tuple.html#c:type:PyTupleObject"><code class="xref c type docutils literal">PyTupleObject</code></a> containing the names of
 the local variables that are referenced by nested functions. On error, <code>NULL</code>
@@ -436,7 +438,7 @@ is returned and an exception is raised.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCode_GetFreevars"><code class="sig-name">PyObject* PyCode_GetFreevars(PyCodeObject *co)</code></dt>
+  <dt id="c:function:PyCode_GetFreevars" data-pagefind-title="PyCode_GetFreevars" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyCode_GetFreevars(PyCodeObject *co)</code></dt>
   <dd><p>Equivalent to the Python code <code>getattr(co, 'co_freevars')</code>.
 Returns a new reference to a <a class="reference internal" href="tuple.html#c:type:PyTupleObject"><code class="xref c type docutils literal">PyTupleObject</code></a> containing the names of
 the <a class="reference internal" href="../glossary.html#term-closure-variable"><span class="xref std std-term">free (closure) variables</span></a>. On error, <code>NULL</code> is returned
@@ -447,7 +449,7 @@ and an exception is raised.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCode_AddWatcher"><code class="sig-name">int PyCode_AddWatcher(PyCode_WatchCallback callback)</code></dt>
+  <dt id="c:function:PyCode_AddWatcher" data-pagefind-title="PyCode_AddWatcher" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCode_AddWatcher(PyCode_WatchCallback callback)</code></dt>
   <dd><p>Register <em>callback</em> as a code object watcher for the current interpreter.
 Return an ID which may be passed to <a class="reference internal" href="code.html#c:function:PyCode_ClearWatcher"><code class="xref c function docutils literal">PyCode_ClearWatcher()</code></a>.
 In case of error (e.g. no more watcher IDs available),
@@ -458,7 +460,7 @@ return <code>-1</code> and set an exception.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCode_ClearWatcher"><code class="sig-name">int PyCode_ClearWatcher(int watcher_id)</code></dt>
+  <dt id="c:function:PyCode_ClearWatcher" data-pagefind-title="PyCode_ClearWatcher" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCode_ClearWatcher(int watcher_id)</code></dt>
   <dd><p>Clear watcher identified by <em>watcher_id</em> previously returned from
 <a class="reference internal" href="code.html#c:function:PyCode_AddWatcher"><code class="xref c function docutils literal">PyCode_AddWatcher()</code></a> for the current interpreter.
 Return <code>0</code> on success, or <code>-1</code> and set an exception on error
@@ -469,7 +471,7 @@ Return <code>0</code> on success, or <code>-1</code> and set an exception on err
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyCodeEvent"><code class="sig-name">PyCodeEvent</code></dt>
+  <dt id="c:type:PyCodeEvent" data-pagefind-title="PyCodeEvent" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCodeEvent</code></dt>
   <dd><p>Enumeration of possible code object watcher events:
 - <code>PY_CODE_EVENT_CREATE</code>
 - <code>PY_CODE_EVENT_DESTROY</code></p>
@@ -479,7 +481,7 @@ Return <code>0</code> on success, or <code>-1</code> and set an exception on err
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyCode_WatchCallback"><code class="sig-name">int (*PyCode_WatchCallback)(PyCodeEvent event, PyCodeObject* co)</code></dt>
+  <dt id="c:type:PyCode_WatchCallback" data-pagefind-title="PyCode_WatchCallback" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*PyCode_WatchCallback)(PyCodeEvent event, PyCodeObject* co)</code></dt>
   <dd><p>Type of a code object watcher callback function.</p>
 <p>If <em>event</em> is <code>PY_CODE_EVENT_CREATE</code>, then the callback is invoked
 after <em>co</em> has been fully initialized. Otherwise, the callback is invoked
@@ -509,7 +511,7 @@ it before returning.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCode_Optimize"><code class="sig-name">PyObject *PyCode_Optimize(PyObject *code, PyObject *consts, PyObject *names, PyObject *lnotab_obj)</code></dt>
+  <dt id="c:function:PyCode_Optimize" data-pagefind-title="PyCode_Optimize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *PyCode_Optimize(PyObject *code, PyObject *consts, PyObject *names, PyObject *lnotab_obj)</code></dt>
   <dd><p>This is a <a class="reference internal" href="../glossary.html#term-soft-deprecated"><span class="xref std std-term">soft deprecated</span></a> function that does nothing.</p>
 <p>Prior to Python 3.10, this function would perform basic optimizations to a
 code object.</p>
@@ -544,7 +546,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 <tbody>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_OPTIMIZED"><code class="sig-name">CO_OPTIMIZED</code></dt>
+  <dt id="c:macro:CO_OPTIMIZED" data-pagefind-title="CO_OPTIMIZED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_OPTIMIZED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -553,7 +555,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_NEWLOCALS"><code class="sig-name">CO_NEWLOCALS</code></dt>
+  <dt id="c:macro:CO_NEWLOCALS" data-pagefind-title="CO_NEWLOCALS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_NEWLOCALS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -562,7 +564,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_VARARGS"><code class="sig-name">CO_VARARGS</code></dt>
+  <dt id="c:macro:CO_VARARGS" data-pagefind-title="CO_VARARGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_VARARGS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -571,7 +573,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_VARKEYWORDS"><code class="sig-name">CO_VARKEYWORDS</code></dt>
+  <dt id="c:macro:CO_VARKEYWORDS" data-pagefind-title="CO_VARKEYWORDS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_VARKEYWORDS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -580,7 +582,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_NESTED"><code class="sig-name">CO_NESTED</code></dt>
+  <dt id="c:macro:CO_NESTED" data-pagefind-title="CO_NESTED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_NESTED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -589,7 +591,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_GENERATOR"><code class="sig-name">CO_GENERATOR</code></dt>
+  <dt id="c:macro:CO_GENERATOR" data-pagefind-title="CO_GENERATOR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_GENERATOR</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -598,7 +600,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_COROUTINE"><code class="sig-name">CO_COROUTINE</code></dt>
+  <dt id="c:macro:CO_COROUTINE" data-pagefind-title="CO_COROUTINE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_COROUTINE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -607,7 +609,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_ITERABLE_COROUTINE"><code class="sig-name">CO_ITERABLE_COROUTINE</code></dt>
+  <dt id="c:macro:CO_ITERABLE_COROUTINE" data-pagefind-title="CO_ITERABLE_COROUTINE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_ITERABLE_COROUTINE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -616,7 +618,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_ASYNC_GENERATOR"><code class="sig-name">CO_ASYNC_GENERATOR</code></dt>
+  <dt id="c:macro:CO_ASYNC_GENERATOR" data-pagefind-title="CO_ASYNC_GENERATOR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_ASYNC_GENERATOR</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -625,7 +627,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_HAS_DOCSTRING"><code class="sig-name">CO_HAS_DOCSTRING</code></dt>
+  <dt id="c:macro:CO_HAS_DOCSTRING" data-pagefind-title="CO_HAS_DOCSTRING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_HAS_DOCSTRING</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -634,7 +636,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_METHOD"><code class="sig-name">CO_METHOD</code></dt>
+  <dt id="c:macro:CO_METHOD" data-pagefind-title="CO_METHOD" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_METHOD</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -643,7 +645,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_FUTURE_DIVISION"><code class="sig-name">CO_FUTURE_DIVISION</code></dt>
+  <dt id="c:macro:CO_FUTURE_DIVISION" data-pagefind-title="CO_FUTURE_DIVISION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_FUTURE_DIVISION</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -652,7 +654,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_FUTURE_ABSOLUTE_IMPORT"><code class="sig-name">CO_FUTURE_ABSOLUTE_IMPORT</code></dt>
+  <dt id="c:macro:CO_FUTURE_ABSOLUTE_IMPORT" data-pagefind-title="CO_FUTURE_ABSOLUTE_IMPORT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_FUTURE_ABSOLUTE_IMPORT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -661,7 +663,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_FUTURE_WITH_STATEMENT"><code class="sig-name">CO_FUTURE_WITH_STATEMENT</code></dt>
+  <dt id="c:macro:CO_FUTURE_WITH_STATEMENT" data-pagefind-title="CO_FUTURE_WITH_STATEMENT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_FUTURE_WITH_STATEMENT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -670,7 +672,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_FUTURE_PRINT_FUNCTION"><code class="sig-name">CO_FUTURE_PRINT_FUNCTION</code></dt>
+  <dt id="c:macro:CO_FUTURE_PRINT_FUNCTION" data-pagefind-title="CO_FUTURE_PRINT_FUNCTION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_FUTURE_PRINT_FUNCTION</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -679,7 +681,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_FUTURE_UNICODE_LITERALS"><code class="sig-name">CO_FUTURE_UNICODE_LITERALS</code></dt>
+  <dt id="c:macro:CO_FUTURE_UNICODE_LITERALS" data-pagefind-title="CO_FUTURE_UNICODE_LITERALS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_FUTURE_UNICODE_LITERALS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -688,7 +690,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_FUTURE_GENERATOR_STOP"><code class="sig-name">CO_FUTURE_GENERATOR_STOP</code></dt>
+  <dt id="c:macro:CO_FUTURE_GENERATOR_STOP" data-pagefind-title="CO_FUTURE_GENERATOR_STOP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_FUTURE_GENERATOR_STOP</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -697,7 +699,7 @@ For their meaning, see the linked documentation of their Python equivalents.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:CO_FUTURE_ANNOTATIONS"><code class="sig-name">CO_FUTURE_ANNOTATIONS</code></dt>
+  <dt id="c:macro:CO_FUTURE_ANNOTATIONS" data-pagefind-title="CO_FUTURE_ANNOTATIONS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CO_FUTURE_ANNOTATIONS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -714,7 +716,7 @@ code objects.</p>
 this functionality is a CPython implementation detail, and the API
 may change without deprecation warnings.</p>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_Eval_RequestCodeExtraIndex"><code class="sig-name">Py_ssize_t PyUnstable_Eval_RequestCodeExtraIndex(freefunc free)</code></dt>
+  <dt id="c:function:PyUnstable_Eval_RequestCodeExtraIndex" data-pagefind-title="PyUnstable_Eval_RequestCodeExtraIndex" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyUnstable_Eval_RequestCodeExtraIndex(freefunc free)</code></dt>
   <dd><p>Return a new opaque index value used to adding data to code objects.</p>
 <p>You generally call this function once (per interpreter) and use the result
 with <code>PyCode_GetExtra</code> and <code>PyCode_SetExtra</code> to manipulate
@@ -736,7 +738,7 @@ changes.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_Code_GetExtra"><code class="sig-name">int PyUnstable_Code_GetExtra(PyObject *code, Py_ssize_t index, void **extra)</code></dt>
+  <dt id="c:function:PyUnstable_Code_GetExtra" data-pagefind-title="PyUnstable_Code_GetExtra" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnstable_Code_GetExtra(PyObject *code, Py_ssize_t index, void **extra)</code></dt>
   <dd><p>Set <em>extra</em> to the extra data stored under the given index.
 Return 0 on success. Set an exception and return -1 on failure.</p>
 <p>If no data was set under the index, set <em>extra</em> to <code>NULL</code> and return
@@ -755,7 +757,7 @@ changes.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_Code_SetExtra"><code class="sig-name">int PyUnstable_Code_SetExtra(PyObject *code, Py_ssize_t index, void *extra)</code></dt>
+  <dt id="c:function:PyUnstable_Code_SetExtra" data-pagefind-title="PyUnstable_Code_SetExtra" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnstable_Code_SetExtra(PyObject *code, Py_ssize_t index, void *extra)</code></dt>
   <dd><p>Set the extra data stored under the given index to <em>extra</em>.
 Return 0 on success. Set an exception and return -1 on failure.</p>
 <span id="index-5"></span>

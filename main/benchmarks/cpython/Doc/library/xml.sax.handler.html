@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>xml.sax.handler — Base classes for SAX handlers — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -415,7 +417,7 @@
       
       <h1 id="xml-sax-handler-base-classes-for-sax-handlers"><code class="xref py module docutils literal">xml.sax.handler</code> — Base classes for SAX handlers</h1>
 <dl class="py module">
-  <dt id="py:module:xml.sax.handler"><code class="sig-name">xml.sax.handler</code></dt>
+  <dt id="py:module:xml.sax.handler" data-pagefind-title="xml.sax.handler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">xml.sax.handler</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -435,35 +437,35 @@ they can implement the interfaces in a single object or in multiple objects.
 Handler implementations should inherit from the base classes provided in the
 module <a class="reference internal" href="xml.sax.handler.html#py:module:xml.sax.handler" title="xml.sax.handler: Base classes for SAX event handlers."><code class="xref py module docutils literal">xml.sax.handler</code></a>, so that all methods get default implementations.</p>
 <dl class="py class">
-  <dt id="py:class:xml.sax.handler.ContentHandler"><em class="property">class</em> <code class="sig-name">ContentHandler</code></dt>
+  <dt id="py:class:xml.sax.handler.ContentHandler" data-pagefind-title="xml.sax.handler.ContentHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ContentHandler</code></dt>
   <dd><p>This is the main callback interface in SAX, and the one most important to
 applications. The order of events in this interface mirrors the order of the
 information in the document.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:xml.sax.handler.DTDHandler"><em class="property">class</em> <code class="sig-name">DTDHandler</code></dt>
+  <dt id="py:class:xml.sax.handler.DTDHandler" data-pagefind-title="xml.sax.handler.DTDHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DTDHandler</code></dt>
   <dd><p>Handle DTD events.</p>
 <p>This interface specifies only those DTD events required for basic parsing
 (unparsed entities and attributes).</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:xml.sax.handler.EntityResolver"><em class="property">class</em> <code class="sig-name">EntityResolver</code></dt>
+  <dt id="py:class:xml.sax.handler.EntityResolver" data-pagefind-title="xml.sax.handler.EntityResolver" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">EntityResolver</code></dt>
   <dd><p>Basic interface for resolving entities. If you create an object implementing
 this interface, then register the object with your Parser, the parser will call
 the method in your object to resolve all external entities.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:xml.sax.handler.ErrorHandler"><em class="property">class</em> <code class="sig-name">ErrorHandler</code></dt>
+  <dt id="py:class:xml.sax.handler.ErrorHandler" data-pagefind-title="xml.sax.handler.ErrorHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ErrorHandler</code></dt>
   <dd><p>Interface used by the parser to present error and warning messages to the
 application.  The methods of this object control whether errors are immediately
 converted to exceptions or are handled in some other way.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:xml.sax.handler.LexicalHandler"><em class="property">class</em> <code class="sig-name">LexicalHandler</code></dt>
+  <dt id="py:class:xml.sax.handler.LexicalHandler" data-pagefind-title="xml.sax.handler.LexicalHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">LexicalHandler</code></dt>
   <dd><p>Interface used by the parser to represent low frequency events which may not
 be of interest to many applications.</p>
 </dd>
@@ -471,7 +473,7 @@ be of interest to many applications.</p>
 <p>In addition to these classes, <a class="reference internal" href="xml.sax.handler.html#py:module:xml.sax.handler" title="xml.sax.handler: Base classes for SAX event handlers."><code class="xref py module docutils literal">xml.sax.handler</code></a> provides symbolic constants
 for the feature and property names.</p>
 <dl class="py data">
-  <dt id="py:data:xml.sax.handler.feature_namespaces"><code class="sig-name">feature_namespaces</code></dt>
+  <dt id="py:data:xml.sax.handler.feature_namespaces" data-pagefind-title="xml.sax.handler.feature_namespaces" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">feature_namespaces</code></dt>
   <dd><div class="line-block">
 <div class="line">value: <code>"http://xml.org/sax/features/namespaces"</code></div>
 <div class="line">true: Perform Namespace processing.</div>
@@ -482,7 +484,7 @@ namespace-prefixes; default).</div>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:xml.sax.handler.feature_namespace_prefixes"><code class="sig-name">feature_namespace_prefixes</code></dt>
+  <dt id="py:data:xml.sax.handler.feature_namespace_prefixes" data-pagefind-title="xml.sax.handler.feature_namespace_prefixes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">feature_namespace_prefixes</code></dt>
   <dd><div class="line-block">
 <div class="line">value: <code>"http://xml.org/sax/features/namespace-prefixes"</code></div>
 <div class="line">true: Report the original prefixed names and attributes used for Namespace
@@ -494,7 +496,7 @@ optionally do not report original prefixed names (default).</div>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:xml.sax.handler.feature_string_interning"><code class="sig-name">feature_string_interning</code></dt>
+  <dt id="py:data:xml.sax.handler.feature_string_interning" data-pagefind-title="xml.sax.handler.feature_string_interning" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">feature_string_interning</code></dt>
   <dd><div class="line-block">
 <div class="line">value: <code>"http://xml.org/sax/features/string-interning"</code></div>
 <div class="line">true: All element names, prefixes, attribute names, Namespace URIs, and
@@ -505,7 +507,7 @@ local names are interned using the built-in intern function.</div>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:xml.sax.handler.feature_validation"><code class="sig-name">feature_validation</code></dt>
+  <dt id="py:data:xml.sax.handler.feature_validation" data-pagefind-title="xml.sax.handler.feature_validation" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">feature_validation</code></dt>
   <dd><div class="line-block">
 <div class="line">value: <code>"http://xml.org/sax/features/validation"</code></div>
 <div class="line">true: Report all validation errors (implies external-general-entities and
@@ -516,7 +518,7 @@ external-parameter-entities).</div>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:xml.sax.handler.feature_external_ges"><code class="sig-name">feature_external_ges</code></dt>
+  <dt id="py:data:xml.sax.handler.feature_external_ges" data-pagefind-title="xml.sax.handler.feature_external_ges" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">feature_external_ges</code></dt>
   <dd><div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>Enabling opens a vulnerability to
@@ -534,7 +536,7 @@ before enabling this feature.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:xml.sax.handler.feature_external_pes"><code class="sig-name">feature_external_pes</code></dt>
+  <dt id="py:data:xml.sax.handler.feature_external_pes" data-pagefind-title="xml.sax.handler.feature_external_pes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">feature_external_pes</code></dt>
   <dd><div class="line-block">
 <div class="line">value: <code>"http://xml.org/sax/features/external-parameter-entities"</code></div>
 <div class="line">true: Include all external parameter entities, including the external DTD
@@ -546,12 +548,12 @@ DTD subset.</div>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:xml.sax.handler.all_features"><code class="sig-name">all_features</code></dt>
+  <dt id="py:data:xml.sax.handler.all_features" data-pagefind-title="xml.sax.handler.all_features" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">all_features</code></dt>
   <dd><p>List of all features.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:xml.sax.handler.property_lexical_handler"><code class="sig-name">property_lexical_handler</code></dt>
+  <dt id="py:data:xml.sax.handler.property_lexical_handler" data-pagefind-title="xml.sax.handler.property_lexical_handler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">property_lexical_handler</code></dt>
   <dd><div class="line-block">
 <div class="line">value: <code>"http://xml.org/sax/properties/lexical-handler"</code></div>
 <div class="line">data type: xml.sax.handler.LexicalHandler (not supported in Python 2)</div>
@@ -562,7 +564,7 @@ comments.</div>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:xml.sax.handler.property_declaration_handler"><code class="sig-name">property_declaration_handler</code></dt>
+  <dt id="py:data:xml.sax.handler.property_declaration_handler" data-pagefind-title="xml.sax.handler.property_declaration_handler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">property_declaration_handler</code></dt>
   <dd><div class="line-block">
 <div class="line">value: <code>"http://xml.org/sax/properties/declaration-handler"</code></div>
 <div class="line">data type: xml.sax.sax2lib.DeclHandler (not supported in Python 2)</div>
@@ -573,7 +575,7 @@ than notations and unparsed entities.</div>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:xml.sax.handler.property_dom_node"><code class="sig-name">property_dom_node</code></dt>
+  <dt id="py:data:xml.sax.handler.property_dom_node" data-pagefind-title="xml.sax.handler.property_dom_node" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">property_dom_node</code></dt>
   <dd><div class="line-block">
 <div class="line">value: <code>"http://xml.org/sax/properties/dom-node"</code></div>
 <div class="line">data type: org.w3c.dom.Node (not supported in Python 2)</div>
@@ -584,7 +586,7 @@ a DOM iterator; when not parsing, the root DOM node for iteration.</div>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:xml.sax.handler.property_xml_string"><code class="sig-name">property_xml_string</code></dt>
+  <dt id="py:data:xml.sax.handler.property_xml_string" data-pagefind-title="xml.sax.handler.property_xml_string" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">property_xml_string</code></dt>
   <dd><div class="line-block">
 <div class="line">value: <code>"http://xml.org/sax/properties/xml-string"</code></div>
 <div class="line">data type: Bytes</div>
@@ -595,7 +597,7 @@ current event.</div>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:xml.sax.handler.all_properties"><code class="sig-name">all_properties</code></dt>
+  <dt id="py:data:xml.sax.handler.all_properties" data-pagefind-title="xml.sax.handler.all_properties" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">all_properties</code></dt>
   <dd><p>List of all known property names.</p>
 </dd>
 </dl>
@@ -605,7 +607,7 @@ current event.</div>
 application.  The following methods are called by the parser on the appropriate
 events in the input document:</p>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ContentHandler.setDocumentLocator"><code class="sig-name">ContentHandler.setDocumentLocator(locator)</code></dt>
+  <dt id="py:method:xml.sax.handler.ContentHandler.setDocumentLocator" data-pagefind-title="xml.sax.handler.ContentHandler.setDocumentLocator" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ContentHandler.setDocumentLocator(locator)</code></dt>
   <dd><p>Called by the parser to give the application a locator for locating the origin
 of document events.</p>
 <p>SAX parsers are strongly encouraged (though not absolutely required) to supply a
@@ -624,14 +626,14 @@ any other time.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ContentHandler.startDocument"><code class="sig-name">ContentHandler.startDocument()</code></dt>
+  <dt id="py:method:xml.sax.handler.ContentHandler.startDocument" data-pagefind-title="xml.sax.handler.ContentHandler.startDocument" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ContentHandler.startDocument()</code></dt>
   <dd><p>Receive notification of the beginning of a document.</p>
 <p>The SAX parser will invoke this method only once, before any other methods in
 this interface or in DTDHandler (except for <a class="reference internal" href="xml.sax.handler.html#py:method:xml.sax.handler.ContentHandler.setDocumentLocator"><code class="xref py method docutils literal">setDocumentLocator()</code></a>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ContentHandler.endDocument"><code class="sig-name">ContentHandler.endDocument()</code></dt>
+  <dt id="py:method:xml.sax.handler.ContentHandler.endDocument" data-pagefind-title="xml.sax.handler.ContentHandler.endDocument" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ContentHandler.endDocument()</code></dt>
   <dd><p>Receive notification of the end of a document.</p>
 <p>The SAX parser will invoke this method only once, and it will be the last method
 invoked during the parse. The parser shall not invoke this method until it has
@@ -640,7 +642,7 @@ of input.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ContentHandler.startPrefixMapping"><code class="sig-name">ContentHandler.startPrefixMapping(prefix, uri)</code></dt>
+  <dt id="py:method:xml.sax.handler.ContentHandler.startPrefixMapping" data-pagefind-title="xml.sax.handler.ContentHandler.startPrefixMapping" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ContentHandler.startPrefixMapping(prefix, uri)</code></dt>
   <dd><p>Begin the scope of a prefix-URI Namespace mapping.</p>
 <p>The information from this event is not necessary for normal Namespace
 processing: the SAX XML reader will automatically replace prefixes for element
@@ -660,7 +662,7 @@ guaranteed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ContentHandler.endPrefixMapping"><code class="sig-name">ContentHandler.endPrefixMapping(prefix)</code></dt>
+  <dt id="py:method:xml.sax.handler.ContentHandler.endPrefixMapping" data-pagefind-title="xml.sax.handler.ContentHandler.endPrefixMapping" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ContentHandler.endPrefixMapping(prefix)</code></dt>
   <dd><p>End the scope of a prefix-URI mapping.</p>
 <p>See <a class="reference internal" href="xml.sax.handler.html#py:method:xml.sax.handler.ContentHandler.startPrefixMapping"><code class="xref py method docutils literal">startPrefixMapping()</code></a> for details. This event will always occur after
 the corresponding <a class="reference internal" href="xml.sax.handler.html#py:method:xml.sax.handler.ContentHandler.endElement"><code class="xref py method docutils literal">endElement()</code></a> event, but the order of
@@ -668,7 +670,7 @@ the corresponding <a class="reference internal" href="xml.sax.handler.html#py:me
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ContentHandler.startElement"><code class="sig-name">ContentHandler.startElement(name, attrs)</code></dt>
+  <dt id="py:method:xml.sax.handler.ContentHandler.startElement" data-pagefind-title="xml.sax.handler.ContentHandler.startElement" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ContentHandler.startElement(name, attrs)</code></dt>
   <dd><p>Signals the start of an element in non-namespace mode.</p>
 <p>The <em>name</em> parameter contains the raw XML 1.0 name of the element type as a
 string and the <em>attrs</em> parameter holds an object of the
@@ -680,14 +682,14 @@ object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ContentHandler.endElement"><code class="sig-name">ContentHandler.endElement(name)</code></dt>
+  <dt id="py:method:xml.sax.handler.ContentHandler.endElement" data-pagefind-title="xml.sax.handler.ContentHandler.endElement" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ContentHandler.endElement(name)</code></dt>
   <dd><p>Signals the end of an element in non-namespace mode.</p>
 <p>The <em>name</em> parameter contains the name of the element type, just as with the
 <a class="reference internal" href="xml.sax.handler.html#py:method:xml.sax.handler.ContentHandler.startElement"><code class="xref py method docutils literal">startElement()</code></a> event.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ContentHandler.startElementNS"><code class="sig-name">ContentHandler.startElementNS(name, qname, attrs)</code></dt>
+  <dt id="py:method:xml.sax.handler.ContentHandler.startElementNS" data-pagefind-title="xml.sax.handler.ContentHandler.startElementNS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ContentHandler.startElementNS(name, qname, attrs)</code></dt>
   <dd><p>Signals the start of an element in namespace mode.</p>
 <p>The <em>name</em> parameter contains the name of the element type as a <code>(uri,
 localname)</code> tuple, the <em>qname</em> parameter contains the raw XML 1.0 name used in
@@ -703,14 +705,14 @@ attributes, use the <a href="#" class="broken-link"><code class="xref py method 
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ContentHandler.endElementNS"><code class="sig-name">ContentHandler.endElementNS(name, qname)</code></dt>
+  <dt id="py:method:xml.sax.handler.ContentHandler.endElementNS" data-pagefind-title="xml.sax.handler.ContentHandler.endElementNS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ContentHandler.endElementNS(name, qname)</code></dt>
   <dd><p>Signals the end of an element in namespace mode.</p>
 <p>The <em>name</em> parameter contains the name of the element type, just as with the
 <a class="reference internal" href="xml.sax.handler.html#py:method:xml.sax.handler.ContentHandler.startElementNS"><code class="xref py method docutils literal">startElementNS()</code></a> method, likewise the <em>qname</em> parameter.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ContentHandler.characters"><code class="sig-name">ContentHandler.characters(content)</code></dt>
+  <dt id="py:method:xml.sax.handler.ContentHandler.characters" data-pagefind-title="xml.sax.handler.ContentHandler.characters" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ContentHandler.characters(content)</code></dt>
   <dd><p>Receive notification of character data.</p>
 <p>The Parser will call this method to report each chunk of character data. SAX
 parsers may return all contiguous character data in a single chunk, or they may
@@ -730,7 +732,7 @@ instead of slicing content with the old <em>offset</em> and <em>length</em> para
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ContentHandler.ignorableWhitespace"><code class="sig-name">ContentHandler.ignorableWhitespace(whitespace)</code></dt>
+  <dt id="py:method:xml.sax.handler.ContentHandler.ignorableWhitespace" data-pagefind-title="xml.sax.handler.ContentHandler.ignorableWhitespace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ContentHandler.ignorableWhitespace(whitespace)</code></dt>
   <dd><p>Receive notification of ignorable whitespace in element content.</p>
 <p>Validating Parsers must use this method to report each chunk of ignorable
 whitespace (see the W3C XML 1.0 recommendation, section 2.10): non-validating
@@ -743,7 +745,7 @@ information.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ContentHandler.processingInstruction"><code class="sig-name">ContentHandler.processingInstruction(target, data)</code></dt>
+  <dt id="py:method:xml.sax.handler.ContentHandler.processingInstruction" data-pagefind-title="xml.sax.handler.ContentHandler.processingInstruction" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ContentHandler.processingInstruction(target, data)</code></dt>
   <dd><p>Receive notification of a processing instruction.</p>
 <p>The Parser will invoke this method once for each processing instruction found:
 note that processing instructions may occur before or after the main document
@@ -753,7 +755,7 @@ text declaration (XML 1.0, section 4.3.1) using this method.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ContentHandler.skippedEntity"><code class="sig-name">ContentHandler.skippedEntity(name)</code></dt>
+  <dt id="py:method:xml.sax.handler.ContentHandler.skippedEntity" data-pagefind-title="xml.sax.handler.ContentHandler.skippedEntity" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ContentHandler.skippedEntity(name)</code></dt>
   <dd><p>Receive notification of a skipped entity.</p>
 <p>The Parser will invoke this method once for each entity skipped. Non-validating
 processors may skip entities if they have not seen the declarations (because,
@@ -766,19 +768,19 @@ may skip external entities, depending on the values of the
 <h2 id="dtdhandler-objects">DTDHandler Objects</h2>
 <p><a class="reference internal" href="xml.sax.handler.html#py:class:xml.sax.handler.DTDHandler"><code class="xref py class docutils literal">DTDHandler</code></a> instances provide the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.DTDHandler.notationDecl"><code class="sig-name">DTDHandler.notationDecl(name, publicId, systemId)</code></dt>
+  <dt id="py:method:xml.sax.handler.DTDHandler.notationDecl" data-pagefind-title="xml.sax.handler.DTDHandler.notationDecl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DTDHandler.notationDecl(name, publicId, systemId)</code></dt>
   <dd><p>Handle a notation declaration event.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.DTDHandler.unparsedEntityDecl"><code class="sig-name">DTDHandler.unparsedEntityDecl(name, publicId, systemId, ndata)</code></dt>
+  <dt id="py:method:xml.sax.handler.DTDHandler.unparsedEntityDecl" data-pagefind-title="xml.sax.handler.DTDHandler.unparsedEntityDecl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DTDHandler.unparsedEntityDecl(name, publicId, systemId, ndata)</code></dt>
   <dd><p>Handle an unparsed entity declaration event.</p>
 </dd>
 </dl>
 <a id="entity-resolver-objects"></a>
 <h2 id="entityresolver-objects">EntityResolver Objects</h2>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.EntityResolver.resolveEntity"><code class="sig-name">EntityResolver.resolveEntity(publicId, systemId)</code></dt>
+  <dt id="py:method:xml.sax.handler.EntityResolver.resolveEntity" data-pagefind-title="xml.sax.handler.EntityResolver.resolveEntity" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EntityResolver.resolveEntity(publicId, systemId)</code></dt>
   <dd><p>Resolve the system identifier of an entity and return either the system
 identifier to read from as a string, or an InputSource to read from. The default
 implementation returns <em>systemId</em>.</p>
@@ -796,7 +798,7 @@ and unrecoverable errors.  All methods take a <a class="reference internal" href
 only parameter.  Errors and warnings may be converted to an exception by raising
 the passed-in exception object.</p>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ErrorHandler.error"><code class="sig-name">ErrorHandler.error(exception)</code></dt>
+  <dt id="py:method:xml.sax.handler.ErrorHandler.error" data-pagefind-title="xml.sax.handler.ErrorHandler.error" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ErrorHandler.error(exception)</code></dt>
   <dd><p>Called when the parser encounters a recoverable error.  If this method does not
 raise an exception, parsing may continue, but further document information
 should not be expected by the application.  Allowing the parser to continue may
@@ -804,13 +806,13 @@ allow additional errors to be discovered in the input document.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ErrorHandler.fatalError"><code class="sig-name">ErrorHandler.fatalError(exception)</code></dt>
+  <dt id="py:method:xml.sax.handler.ErrorHandler.fatalError" data-pagefind-title="xml.sax.handler.ErrorHandler.fatalError" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ErrorHandler.fatalError(exception)</code></dt>
   <dd><p>Called when the parser encounters an error it cannot recover from; parsing is
 expected to terminate when this method returns.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.ErrorHandler.warning"><code class="sig-name">ErrorHandler.warning(exception)</code></dt>
+  <dt id="py:method:xml.sax.handler.ErrorHandler.warning" data-pagefind-title="xml.sax.handler.ErrorHandler.warning" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ErrorHandler.warning(exception)</code></dt>
   <dd><p>Called when the parser presents minor warning information to the application.
 Parsing is expected to continue when this method returns, and document
 information will continue to be passed to the application. Raising an exception
@@ -829,31 +831,31 @@ The lexical handlers are used in the same manner as content handlers.</p>
 with the property identifier
 <code>'http://xml.org/sax/properties/lexical-handler'</code>.</p>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.LexicalHandler.comment"><code class="sig-name">LexicalHandler.comment(content)</code></dt>
+  <dt id="py:method:xml.sax.handler.LexicalHandler.comment" data-pagefind-title="xml.sax.handler.LexicalHandler.comment" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LexicalHandler.comment(content)</code></dt>
   <dd><p>Reports a comment anywhere in the document (including the DTD and
 outside the document element).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.LexicalHandler.startDTD"><code class="sig-name">LexicalHandler.startDTD(name, public_id, system_id)</code></dt>
+  <dt id="py:method:xml.sax.handler.LexicalHandler.startDTD" data-pagefind-title="xml.sax.handler.LexicalHandler.startDTD" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LexicalHandler.startDTD(name, public_id, system_id)</code></dt>
   <dd><p>Reports the start of the DTD declarations if the document has an
 associated DTD.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.LexicalHandler.endDTD"><code class="sig-name">LexicalHandler.endDTD()</code></dt>
+  <dt id="py:method:xml.sax.handler.LexicalHandler.endDTD" data-pagefind-title="xml.sax.handler.LexicalHandler.endDTD" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LexicalHandler.endDTD()</code></dt>
   <dd><p>Reports the end of DTD declaration.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.LexicalHandler.startCDATA"><code class="sig-name">LexicalHandler.startCDATA()</code></dt>
+  <dt id="py:method:xml.sax.handler.LexicalHandler.startCDATA" data-pagefind-title="xml.sax.handler.LexicalHandler.startCDATA" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LexicalHandler.startCDATA()</code></dt>
   <dd><p>Reports the start of a CDATA marked section.</p>
 <p>The contents of the CDATA marked section will be reported through
 the characters handler.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.sax.handler.LexicalHandler.endCDATA"><code class="sig-name">LexicalHandler.endCDATA()</code></dt>
+  <dt id="py:method:xml.sax.handler.LexicalHandler.endCDATA" data-pagefind-title="xml.sax.handler.LexicalHandler.endCDATA" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LexicalHandler.endCDATA()</code></dt>
   <dd><p>Reports the end of a CDATA marked section.</p>
 </dd>
 </dl>

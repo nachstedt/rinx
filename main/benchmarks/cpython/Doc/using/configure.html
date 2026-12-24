@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Configure Python — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -431,7 +433,7 @@ and <a href="https://www.freedesktop.org/wiki/Software/pkg-config/">pkg-config</
 <p>See also the :file:`Misc/SpecialBuilds.txt` in the Python source distribution.</p>
 <h3 id="general-options"><span class="section-number">3.3.1. </span>General Options</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-loadable-sqlite-extensions"><code class="sig-name">--enable-loadable-sqlite-extensions</code></dt>
+  <dt id="std:cmdoption:--enable-loadable-sqlite-extensions" data-pagefind-title="--enable-loadable-sqlite-extensions" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--enable-loadable-sqlite-extensions</code></dt>
   <dd><p>Support loadable extensions in the <code class="xref py module docutils literal">_sqlite</code> extension module (default
 is no) of the <a class="reference internal" href="../library/sqlite3.html#py:module:sqlite3" title="sqlite3: A DB-API 2.0 implementation using SQLite 3.x."><code class="xref py module docutils literal">sqlite3</code></a> module.</p>
 <p>See the <a class="reference internal" href="../library/sqlite3.html#py:method:sqlite3.Connection.enable_load_extension"><code class="xref py method docutils literal">sqlite3.Connection.enable_load_extension()</code></a> method of the
@@ -442,13 +444,13 @@ is no) of the <a class="reference internal" href="../library/sqlite3.html#py:mod
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--disable-ipv6"><code class="sig-name">--disable-ipv6</code></dt>
+  <dt id="std:cmdoption:--disable-ipv6" data-pagefind-title="--disable-ipv6" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--disable-ipv6</code></dt>
   <dd><p>Disable IPv6 support (enabled by default if supported), see the
 <a class="reference internal" href="../library/socket.html#py:module:socket" title="socket: Low-level networking interface."><code class="xref py module docutils literal">socket</code></a> module.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-big-digits"><code class="sig-name">--enable-big-digits=[15|30]</code></dt>
+  <dt id="std:cmdoption:--enable-big-digits" data-pagefind-title="--enable-big-digits" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--enable-big-digits=[15|30]</code></dt>
   <dd><p>Define the size in bits of Python <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> digits: 15 or 30 bits.</p>
 <p>By default, the digit size is 30.</p>
 <p>Define the <code>PYLONG_BITS_IN_DIGIT</code> to <code>15</code> or <code>30</code>.</p>
@@ -456,7 +458,7 @@ is no) of the <a class="reference internal" href="../library/sqlite3.html#py:mod
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-suffix"><code class="sig-name">--with-suffix=SUFFIX</code></dt>
+  <dt id="std:cmdoption:--with-suffix" data-pagefind-title="--with-suffix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-suffix=SUFFIX</code></dt>
   <dd><p>Set the Python executable suffix to <em>SUFFIX</em>.</p>
 <p>The default suffix is <code>.exe</code> on Windows and macOS (<code>python.exe</code>
 executable), <code>.js</code> on Emscripten node, <code>.html</code> on Emscripten browser,
@@ -470,7 +472,7 @@ or <code>.wasm</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-tzpath"><code class="sig-name">--with-tzpath=&lt;list of absolute paths separated by pathsep&gt;</code></dt>
+  <dt id="std:cmdoption:--with-tzpath" data-pagefind-title="--with-tzpath" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-tzpath=&lt;list of absolute paths separated by pathsep&gt;</code></dt>
   <dd><p>Select the default time zone search path for <a class="reference internal" href="../library/zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">zoneinfo.TZPATH</code></a>.
 See the <a href="../library/zoneinfo.html#zoneinfo-data-compile-time-config">Compile-time configuration</a> of the <a class="reference internal" href="../library/zoneinfo.html#py:module:zoneinfo" title="zoneinfo: IANA time zone support"><code class="xref py module docutils literal">zoneinfo</code></a> module.</p>
 <p>Default: <code>/usr/share/zoneinfo:/usr/lib/zoneinfo:/usr/share/lib/zoneinfo:/etc/zoneinfo</code>.</p>
@@ -481,7 +483,7 @@ See the <a href="../library/zoneinfo.html#zoneinfo-data-compile-time-config">Com
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--without-decimal-contextvar"><code class="sig-name">--without-decimal-contextvar</code></dt>
+  <dt id="std:cmdoption:--without-decimal-contextvar" data-pagefind-title="--without-decimal-contextvar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--without-decimal-contextvar</code></dt>
   <dd><p>Build the <code>_decimal</code> extension module using a thread-local context rather
 than a coroutine-local context (default), see the <a class="reference internal" href="../library/decimal.html#py:module:decimal" title="decimal: Implementation of the General Decimal Arithmetic Specification."><code class="xref py module docutils literal">decimal</code></a> module.</p>
 <p>See <a class="reference internal" href="../library/decimal.html#py:data:decimal.HAVE_CONTEXTVAR"><code class="xref py data docutils literal">decimal.HAVE_CONTEXTVAR</code></a> and the <a class="reference internal" href="../library/contextvars.html#py:module:contextvars" title="contextvars: Context Variables"><code class="xref py module docutils literal">contextvars</code></a> module.</p>
@@ -491,7 +493,7 @@ than a coroutine-local context (default), see the <a class="reference internal" 
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-dbmliborder"><code class="sig-name">--with-dbmliborder=&lt;list of backend names&gt;</code></dt>
+  <dt id="std:cmdoption:--with-dbmliborder" data-pagefind-title="--with-dbmliborder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-dbmliborder=&lt;list of backend names&gt;</code></dt>
   <dd><p>Override order to check db backends for the <a class="reference internal" href="../library/dbm.html#py:module:dbm" title="dbm: Interfaces to various Unix &quot;database&quot; formats."><code class="xref py module docutils literal">dbm</code></a> module</p>
 <p>A valid value is a colon (<code>:</code>) separated string with the backend names:</p>
 <ul>
@@ -505,14 +507,14 @@ than a coroutine-local context (default), see the <a class="reference internal" 
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--without-c-locale-coercion"><code class="sig-name">--without-c-locale-coercion</code></dt>
+  <dt id="std:cmdoption:--without-c-locale-coercion" data-pagefind-title="--without-c-locale-coercion" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--without-c-locale-coercion</code></dt>
   <dd><p>Disable C locale coercion to a UTF-8 based locale (enabled by default).</p>
 <p>Don’t define the <code>PY_COERCE_C_LOCALE</code> macro.</p>
 <p>See :envvar:`PYTHONCOERCECLOCALE` and the <span class="target" id="index-2"></span><a class="pep reference external" href="https://peps.python.org/pep-0538/"><strong>PEP 538</strong></a>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-platlibdir"><code class="sig-name">--with-platlibdir=DIRNAME</code></dt>
+  <dt id="std:cmdoption:--with-platlibdir" data-pagefind-title="--with-platlibdir" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-platlibdir=DIRNAME</code></dt>
   <dd><p>Python library directory name (default is <code>lib</code>).</p>
 <p>Fedora and SuSE use <code>lib64</code> on 64-bit platforms.</p>
 <p>See <a class="reference internal" href="../library/sys.html#py:data:sys.platlibdir"><code class="xref py data docutils literal">sys.platlibdir</code></a>.</p>
@@ -522,7 +524,7 @@ than a coroutine-local context (default), see the <a class="reference internal" 
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-wheel-pkg-dir"><code class="sig-name">--with-wheel-pkg-dir=PATH</code></dt>
+  <dt id="std:cmdoption:--with-wheel-pkg-dir" data-pagefind-title="--with-wheel-pkg-dir" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-wheel-pkg-dir=PATH</code></dt>
   <dd><p>Directory of wheel packages used by the <a class="reference internal" href="../library/ensurepip.html#py:module:ensurepip" title="ensurepip: Bootstrapping the &quot;pip&quot; installer into an existing Python installation or virtual environment."><code class="xref py module docutils literal">ensurepip</code></a> module
 (none by default).</p>
 <p>Some Linux distribution packaging policies recommend against bundling
@@ -535,7 +537,7 @@ dependencies. For example, Fedora installs wheel packages in the
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-pkg-config"><code class="sig-name">--with-pkg-config=[check|yes|no]</code></dt>
+  <dt id="std:cmdoption:--with-pkg-config" data-pagefind-title="--with-pkg-config" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-pkg-config=[check|yes|no]</code></dt>
   <dd><p>Whether configure should use <strong class="program">pkg-config</strong> to detect build
 dependencies.</p>
 <ul>
@@ -552,7 +554,7 @@ dependencies.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-pystats"><code class="sig-name">--enable-pystats</code></dt>
+  <dt id="std:cmdoption:--enable-pystats" data-pagefind-title="--enable-pystats" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--enable-pystats</code></dt>
   <dd><p>Turn on internal Python performance statistics gathering.</p>
 <p>By default, statistics gathering is off. Use <code>python3 -X pystats</code> command
 or set <code>PYTHONSTATS=1</code> environment variable to turn on statistics
@@ -653,7 +655,7 @@ slot, function “ex”, API, method.</p>
 </dl>
 <a id="free-threading-build"></a>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--disable-gil"><code class="sig-name">--disable-gil</code></dt>
+  <dt id="std:cmdoption:--disable-gil" data-pagefind-title="--disable-gil" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--disable-gil</code></dt>
   <dd><p>Enables support for running Python without the <a class="reference internal" href="../glossary.html#term-global-interpreter-lock"><span class="xref std std-term">global interpreter
 lock</span></a> (GIL): free threading build.</p>
 <p>Defines the <code>Py_GIL_DISABLED</code> macro and adds <code>"t"</code> to
@@ -665,7 +667,7 @@ lock</span></a> (GIL): free threading build.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-experimental-jit"><code class="sig-name">--enable-experimental-jit=[no|yes|yes-off|interpreter]</code></dt>
+  <dt id="std:cmdoption:--enable-experimental-jit" data-pagefind-title="--enable-experimental-jit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--enable-experimental-jit=[no|yes|yes-off|interpreter]</code></dt>
   <dd><p>Indicate how to integrate the <a href="../whatsnew/3.14.html#whatsnew314-jit-compiler">experimental just-in-time compiler</a>.</p>
 <ul>
 <li><p><code>no</code>: Don’t build the JIT.</p>
@@ -695,53 +697,53 @@ information, including how to install the necessary build-time dependencies.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:PKG_CONFIG"><code class="sig-name">PKG_CONFIG</code></dt>
+  <dt id="std:cmdoption:PKG_CONFIG" data-pagefind-title="PKG_CONFIG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PKG_CONFIG</code></dt>
   <dd><p>Path to <code>pkg-config</code> utility.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:PKG_CONFIG_LIBDIR"><code class="sig-name">PKG_CONFIG_LIBDIR</code></dt>
+  <dt id="std:cmdoption:PKG_CONFIG_LIBDIR" data-pagefind-title="PKG_CONFIG_LIBDIR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PKG_CONFIG_LIBDIR</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:PKG_CONFIG_PATH"><code class="sig-name">PKG_CONFIG_PATH</code></dt>
+  <dt id="std:cmdoption:PKG_CONFIG_PATH" data-pagefind-title="PKG_CONFIG_PATH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PKG_CONFIG_PATH</code></dt>
   <dd><p><code>pkg-config</code> options.</p>
 </dd>
 </dl>
 <h3 id="c-compiler-options"><span class="section-number">3.3.2. </span>C compiler options</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:CC"><code class="sig-name">CC</code></dt>
+  <dt id="std:cmdoption:CC" data-pagefind-title="CC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CC</code></dt>
   <dd><p>C compiler command.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:CFLAGS"><code class="sig-name">CFLAGS</code></dt>
+  <dt id="std:cmdoption:CFLAGS" data-pagefind-title="CFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CFLAGS</code></dt>
   <dd><p>C compiler flags.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:CPP"><code class="sig-name">CPP</code></dt>
+  <dt id="std:cmdoption:CPP" data-pagefind-title="CPP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CPP</code></dt>
   <dd><p>C preprocessor command.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:CPPFLAGS"><code class="sig-name">CPPFLAGS</code></dt>
+  <dt id="std:cmdoption:CPPFLAGS" data-pagefind-title="CPPFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CPPFLAGS</code></dt>
   <dd><p>C preprocessor flags, e.g. :samp:`-I{include_dir}`.</p>
 </dd>
 </dl>
 <h3 id="linker-options"><span class="section-number">3.3.3. </span>Linker options</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LDFLAGS"><code class="sig-name">LDFLAGS</code></dt>
+  <dt id="std:cmdoption:LDFLAGS" data-pagefind-title="LDFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LDFLAGS</code></dt>
   <dd><p>Linker flags, e.g. :samp:`-L{library_directory}`.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBS"><code class="sig-name">LIBS</code></dt>
+  <dt id="std:cmdoption:LIBS" data-pagefind-title="LIBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBS</code></dt>
   <dd><p>Libraries to pass to the linker, e.g. :samp:`-l{library}`.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:MACHDEP"><code class="sig-name">MACHDEP</code></dt>
+  <dt id="std:cmdoption:MACHDEP" data-pagefind-title="MACHDEP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MACHDEP</code></dt>
   <dd><p>Name for machine-dependent library files.</p>
 </dd>
 </dl>
@@ -751,60 +753,60 @@ information, including how to install the necessary build-time dependencies.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:BZIP2_CFLAGS"><code class="sig-name">BZIP2_CFLAGS</code></dt>
+  <dt id="std:cmdoption:BZIP2_CFLAGS" data-pagefind-title="BZIP2_CFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BZIP2_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:BZIP2_LIBS"><code class="sig-name">BZIP2_LIBS</code></dt>
+  <dt id="std:cmdoption:BZIP2_LIBS" data-pagefind-title="BZIP2_LIBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BZIP2_LIBS</code></dt>
   <dd><p>C compiler and linker flags to link Python to <code>libbz2</code>, used by <a class="reference internal" href="../library/bz2.html#py:module:bz2" title="bz2: Interfaces for bzip2 compression and decompression."><code class="xref py module docutils literal">bz2</code></a>
 module, overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:CURSES_CFLAGS"><code class="sig-name">CURSES_CFLAGS</code></dt>
+  <dt id="std:cmdoption:CURSES_CFLAGS" data-pagefind-title="CURSES_CFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CURSES_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:CURSES_LIBS"><code class="sig-name">CURSES_LIBS</code></dt>
+  <dt id="std:cmdoption:CURSES_LIBS" data-pagefind-title="CURSES_LIBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CURSES_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libncurses</code> or <code>libncursesw</code>, used by
 <a class="reference internal" href="../library/curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> module, overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:GDBM_CFLAGS"><code class="sig-name">GDBM_CFLAGS</code></dt>
+  <dt id="std:cmdoption:GDBM_CFLAGS" data-pagefind-title="GDBM_CFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">GDBM_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:GDBM_LIBS"><code class="sig-name">GDBM_LIBS</code></dt>
+  <dt id="std:cmdoption:GDBM_LIBS" data-pagefind-title="GDBM_LIBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">GDBM_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>gdbm</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBEDIT_CFLAGS"><code class="sig-name">LIBEDIT_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBEDIT_CFLAGS" data-pagefind-title="LIBEDIT_CFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBEDIT_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBEDIT_LIBS"><code class="sig-name">LIBEDIT_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBEDIT_LIBS" data-pagefind-title="LIBEDIT_LIBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBEDIT_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libedit</code>, used by <a class="reference internal" href="../library/readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a> module,
 overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBFFI_CFLAGS"><code class="sig-name">LIBFFI_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBFFI_CFLAGS" data-pagefind-title="LIBFFI_CFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBFFI_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBFFI_LIBS"><code class="sig-name">LIBFFI_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBFFI_LIBS" data-pagefind-title="LIBFFI_LIBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBFFI_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libffi</code>, used by <a class="reference internal" href="../library/ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> module,
 overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBMPDEC_CFLAGS"><code class="sig-name">LIBMPDEC_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBMPDEC_CFLAGS" data-pagefind-title="LIBMPDEC_CFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBMPDEC_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBMPDEC_LIBS"><code class="sig-name">LIBMPDEC_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBMPDEC_LIBS" data-pagefind-title="LIBMPDEC_LIBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBMPDEC_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libmpdec</code>, used by <a class="reference internal" href="../library/decimal.html#py:module:decimal" title="decimal: Implementation of the General Decimal Arithmetic Specification."><code class="xref py module docutils literal">decimal</code></a> module,
 overriding <code>pkg-config</code>.</p>
 <div class="admonition note">
@@ -815,51 +817,51 @@ overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBLZMA_CFLAGS"><code class="sig-name">LIBLZMA_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBLZMA_CFLAGS" data-pagefind-title="LIBLZMA_CFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBLZMA_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBLZMA_LIBS"><code class="sig-name">LIBLZMA_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBLZMA_LIBS" data-pagefind-title="LIBLZMA_LIBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBLZMA_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>liblzma</code>, used by <a class="reference internal" href="../library/lzma.html#py:module:lzma" title="lzma: A Python wrapper for the liblzma compression library."><code class="xref py module docutils literal">lzma</code></a> module,
 overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBREADLINE_CFLAGS"><code class="sig-name">LIBREADLINE_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBREADLINE_CFLAGS" data-pagefind-title="LIBREADLINE_CFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBREADLINE_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBREADLINE_LIBS"><code class="sig-name">LIBREADLINE_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBREADLINE_LIBS" data-pagefind-title="LIBREADLINE_LIBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBREADLINE_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libreadline</code>, used by <a class="reference internal" href="../library/readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a>
 module, overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBSQLITE3_CFLAGS"><code class="sig-name">LIBSQLITE3_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBSQLITE3_CFLAGS" data-pagefind-title="LIBSQLITE3_CFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBSQLITE3_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBSQLITE3_LIBS"><code class="sig-name">LIBSQLITE3_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBSQLITE3_LIBS" data-pagefind-title="LIBSQLITE3_LIBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBSQLITE3_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libsqlite3</code>, used by <a class="reference internal" href="../library/sqlite3.html#py:module:sqlite3" title="sqlite3: A DB-API 2.0 implementation using SQLite 3.x."><code class="xref py module docutils literal">sqlite3</code></a>
 module, overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBUUID_CFLAGS"><code class="sig-name">LIBUUID_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBUUID_CFLAGS" data-pagefind-title="LIBUUID_CFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBUUID_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBUUID_LIBS"><code class="sig-name">LIBUUID_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBUUID_LIBS" data-pagefind-title="LIBUUID_LIBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBUUID_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libuuid</code>, used by <a class="reference internal" href="../library/uuid.html#py:module:uuid" title="uuid: UUID objects (universally unique identifiers) according to RFC 9562"><code class="xref py module docutils literal">uuid</code></a> module,
 overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBZSTD_CFLAGS"><code class="sig-name">LIBZSTD_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBZSTD_CFLAGS" data-pagefind-title="LIBZSTD_CFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBZSTD_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:LIBZSTD_LIBS"><code class="sig-name">LIBZSTD_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBZSTD_LIBS" data-pagefind-title="LIBZSTD_LIBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LIBZSTD_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libzstd</code>, used by <a class="reference internal" href="../library/compression.zstd.html#py:module:compression.zstd" title="compression.zstd: Low-level interface to compression and decompression routines in the zstd library."><code class="xref py module docutils literal">compression.zstd</code></a> module,
 overriding <code>pkg-config</code>.</p>
 <div class="versionadded">
@@ -868,38 +870,38 @@ overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:PANEL_CFLAGS"><code class="sig-name">PANEL_CFLAGS</code></dt>
+  <dt id="std:cmdoption:PANEL_CFLAGS" data-pagefind-title="PANEL_CFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PANEL_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:PANEL_LIBS"><code class="sig-name">PANEL_LIBS</code></dt>
+  <dt id="std:cmdoption:PANEL_LIBS" data-pagefind-title="PANEL_LIBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PANEL_LIBS</code></dt>
   <dd><p>C compiler and linker flags for PANEL, overriding <code>pkg-config</code>.</p>
 <p>C compiler and linker flags for <code>libpanel</code> or <code>libpanelw</code>, used by
 <a class="reference internal" href="../library/curses.panel.html#py:module:curses.panel" title="curses.panel: A panel stack extension that adds depth to  curses windows."><code class="xref py module docutils literal">curses.panel</code></a> module, overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:TCLTK_CFLAGS"><code class="sig-name">TCLTK_CFLAGS</code></dt>
+  <dt id="std:cmdoption:TCLTK_CFLAGS" data-pagefind-title="TCLTK_CFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">TCLTK_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:TCLTK_LIBS"><code class="sig-name">TCLTK_LIBS</code></dt>
+  <dt id="std:cmdoption:TCLTK_LIBS" data-pagefind-title="TCLTK_LIBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">TCLTK_LIBS</code></dt>
   <dd><p>C compiler and linker flags for TCLTK, overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:ZLIB_CFLAGS"><code class="sig-name">ZLIB_CFLAGS</code></dt>
+  <dt id="std:cmdoption:ZLIB_CFLAGS" data-pagefind-title="ZLIB_CFLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ZLIB_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:ZLIB_LIBS"><code class="sig-name">ZLIB_LIBS</code></dt>
+  <dt id="std:cmdoption:ZLIB_LIBS" data-pagefind-title="ZLIB_LIBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ZLIB_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libzlib</code>, used by <a class="reference internal" href="../library/gzip.html#py:module:gzip" title="gzip: Interfaces for gzip compression and decompression using file objects."><code class="xref py module docutils literal">gzip</code></a> module,
 overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <h3 id="webassembly-options"><span class="section-number">3.3.5. </span>WebAssembly Options</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-wasm-dynamic-linking"><code class="sig-name">--enable-wasm-dynamic-linking</code></dt>
+  <dt id="std:cmdoption:--enable-wasm-dynamic-linking" data-pagefind-title="--enable-wasm-dynamic-linking" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--enable-wasm-dynamic-linking</code></dt>
   <dd><p>Turn on dynamic linking support for WASM.</p>
 <p>Dynamic linking enables <code>dlopen</code>. File size of the executable
 increases due to limited dead code elimination and additional features.</p>
@@ -909,7 +911,7 @@ increases due to limited dead code elimination and additional features.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-wasm-pthreads"><code class="sig-name">--enable-wasm-pthreads</code></dt>
+  <dt id="std:cmdoption:--enable-wasm-pthreads" data-pagefind-title="--enable-wasm-pthreads" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--enable-wasm-pthreads</code></dt>
   <dd><p>Turn on pthreads support for WASM.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -918,7 +920,7 @@ increases due to limited dead code elimination and additional features.</p>
 </dl>
 <h3 id="install-options"><span class="section-number">3.3.6. </span>Install Options</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--prefix"><code class="sig-name">--prefix=PREFIX</code></dt>
+  <dt id="std:cmdoption:--prefix" data-pagefind-title="--prefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--prefix=PREFIX</code></dt>
   <dd><p>Install architecture-independent files in PREFIX. On Unix, it
 defaults to :file:`/usr/local`.</p>
 <p>This value can be retrieved at runtime using <a class="reference internal" href="../library/sys.html#py:data:sys.prefix"><code class="xref py data docutils literal">sys.prefix</code></a>.</p>
@@ -927,13 +929,13 @@ a Python in its home directory.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--exec-prefix"><code class="sig-name">--exec-prefix=EPREFIX</code></dt>
+  <dt id="std:cmdoption:--exec-prefix" data-pagefind-title="--exec-prefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--exec-prefix=EPREFIX</code></dt>
   <dd><p>Install architecture-dependent files in EPREFIX, defaults to <a class="reference internal" href="configure.html#std:cmdoption:--prefix"><code class="xref std cmdoption docutils literal">--prefix</code></a>.</p>
 <p>This value can be retrieved at runtime using <a class="reference internal" href="../library/sys.html#py:data:sys.exec_prefix"><code class="xref py data docutils literal">sys.exec_prefix</code></a>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--disable-test-modules"><code class="sig-name">--disable-test-modules</code></dt>
+  <dt id="std:cmdoption:--disable-test-modules" data-pagefind-title="--disable-test-modules" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--disable-test-modules</code></dt>
   <dd><p>Don’t build nor install test modules, like the <a class="reference internal" href="../library/test.html#py:module:test" title="test: Regression tests package containing the testing suite for Python."><code class="xref py module docutils literal">test</code></a> package or the
 <code class="xref py module docutils literal">_testcapi</code> extension module (built and installed by default).</p>
 <div class="versionadded">
@@ -942,7 +944,7 @@ a Python in its home directory.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-ensurepip"><code class="sig-name">--with-ensurepip=[upgrade|install|no]</code></dt>
+  <dt id="std:cmdoption:--with-ensurepip" data-pagefind-title="--with-ensurepip" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-ensurepip=[upgrade|install|no]</code></dt>
   <dd><p>Select the <a class="reference internal" href="../library/ensurepip.html#py:module:ensurepip" title="ensurepip: Bootstrapping the &quot;pip&quot; installer into an existing Python installation or virtual environment."><code class="xref py module docutils literal">ensurepip</code></a> command run on Python installation:</p>
 <ul>
 <li><p><code>upgrade</code> (default): run <code>python -m ensurepip --altinstall --upgrade</code>
@@ -963,7 +965,7 @@ command.</p>
 recommended for best performance. The experimental <code>--enable-bolt</code> flag can
 also be used to improve performance.</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-optimizations"><code class="sig-name">--enable-optimizations</code></dt>
+  <dt id="std:cmdoption:--enable-optimizations" data-pagefind-title="--enable-optimizations" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--enable-optimizations</code></dt>
   <dd><p>Enable Profile Guided Optimization (PGO) using :envvar:`PROFILE_TASK`
 (disabled by default).</p>
 <p>The C compiler Clang requires <code>llvm-profdata</code> program for PGO. On
@@ -1004,7 +1006,7 @@ To disable these warnings on Clang, manually suppress them by adding
       Task failure is no longer ignored silently.</pre>
 </div>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-lto"><code class="sig-name">--with-lto=[full|thin|no|yes]</code></dt>
+  <dt id="std:cmdoption:--with-lto" data-pagefind-title="--with-lto" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-lto=[full|thin|no|yes]</code></dt>
   <dd><p>Enable Link Time Optimization (LTO) in any build (disabled by default).</p>
 <p>The C compiler Clang requires <code>llvm-ar</code> for LTO (<code>ar</code> on macOS), as well
 as an LTO-aware linker (<code>ld.gold</code> or <code>lld</code>).</p>
@@ -1022,7 +1024,7 @@ as an LTO-aware linker (<code>ld.gold</code> or <code>lld</code>).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-bolt"><code class="sig-name">--enable-bolt</code></dt>
+  <dt id="std:cmdoption:--enable-bolt" data-pagefind-title="--enable-bolt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--enable-bolt</code></dt>
   <dd><p>Enable usage of the <a href="https://github.com/llvm/llvm-project/tree/main/bolt">BOLT post-link binary optimizer</a> (disabled by
 default).</p>
 <p>BOLT is part of the LLVM project but is not always included in their binary
@@ -1045,7 +1047,7 @@ binaries, respectively.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:BOLT_APPLY_FLAGS"><code class="sig-name">BOLT_APPLY_FLAGS</code></dt>
+  <dt id="std:cmdoption:BOLT_APPLY_FLAGS" data-pagefind-title="BOLT_APPLY_FLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BOLT_APPLY_FLAGS</code></dt>
   <dd><p>Arguments to <code>llvm-bolt</code> when creating a <a href="https://github.com/facebookarchive/BOLT">BOLT optimized binary</a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -1053,7 +1055,7 @@ binaries, respectively.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:BOLT_INSTRUMENT_FLAGS"><code class="sig-name">BOLT_INSTRUMENT_FLAGS</code></dt>
+  <dt id="std:cmdoption:BOLT_INSTRUMENT_FLAGS" data-pagefind-title="BOLT_INSTRUMENT_FLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BOLT_INSTRUMENT_FLAGS</code></dt>
   <dd><p>Arguments to <code>llvm-bolt</code> when instrumenting binaries.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -1061,13 +1063,13 @@ binaries, respectively.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-computed-gotos"><code class="sig-name">--with-computed-gotos</code></dt>
+  <dt id="std:cmdoption:--with-computed-gotos" data-pagefind-title="--with-computed-gotos" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-computed-gotos</code></dt>
   <dd><p>Enable computed gotos in evaluation loop (enabled by default on supported
 compilers).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-tail-call-interp"><code class="sig-name">--with-tail-call-interp</code></dt>
+  <dt id="std:cmdoption:--with-tail-call-interp" data-pagefind-title="--with-tail-call-interp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-tail-call-interp</code></dt>
   <dd><p>Enable interpreters using tail calls in CPython. If enabled, enabling PGO
 (<a class="reference internal" href="configure.html#std:cmdoption:--enable-optimizations"><code class="xref std cmdoption docutils literal">--enable-optimizations</code></a>) is highly recommended. This option specifically
 requires a C compiler with proper tail call support, and the
@@ -1079,21 +1081,21 @@ calling convention. For example, Clang 19 and newer supports this feature.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--without-mimalloc"><code class="sig-name">--without-mimalloc</code></dt>
+  <dt id="std:cmdoption:--without-mimalloc" data-pagefind-title="--without-mimalloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--without-mimalloc</code></dt>
   <dd><p>Disable the fast <a href="../c-api/memory.html#mimalloc">mimalloc</a> allocator
 (enabled by default).</p>
 <p>See also :envvar:`PYTHONMALLOC` environment variable.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--without-pymalloc"><code class="sig-name">--without-pymalloc</code></dt>
+  <dt id="std:cmdoption:--without-pymalloc" data-pagefind-title="--without-pymalloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--without-pymalloc</code></dt>
   <dd><p>Disable the specialized Python memory allocator <a href="../c-api/memory.html#pymalloc">pymalloc</a>
 (enabled by default).</p>
 <p>See also :envvar:`PYTHONMALLOC` environment variable.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--without-doc-strings"><code class="sig-name">--without-doc-strings</code></dt>
+  <dt id="std:cmdoption:--without-doc-strings" data-pagefind-title="--without-doc-strings" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--without-doc-strings</code></dt>
   <dd><p>Disable static documentation strings to reduce the memory footprint (enabled
 by default). Documentation strings defined in Python are not affected.</p>
 <p>Don’t define the <code>WITH_DOC_STRINGS</code> macro.</p>
@@ -1101,25 +1103,25 @@ by default). Documentation strings defined in Python are not affected.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-profiling"><code class="sig-name">--enable-profiling</code></dt>
+  <dt id="std:cmdoption:--enable-profiling" data-pagefind-title="--enable-profiling" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--enable-profiling</code></dt>
   <dd><p>Enable C-level code profiling with <code>gprof</code> (disabled by default).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-strict-overflow"><code class="sig-name">--with-strict-overflow</code></dt>
+  <dt id="std:cmdoption:--with-strict-overflow" data-pagefind-title="--with-strict-overflow" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-strict-overflow</code></dt>
   <dd><p>Add <code>-fstrict-overflow</code> to the C compiler flags (by default we add
 <code>-fno-strict-overflow</code> instead).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--without-remote-debug"><code class="sig-name">--without-remote-debug</code></dt>
+  <dt id="std:cmdoption:--without-remote-debug" data-pagefind-title="--without-remote-debug" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--without-remote-debug</code></dt>
   <dd><p>Deactivate remote debugging support described in <span class="target" id="index-3"></span><a class="pep reference external" href="https://peps.python.org/pep-0768/"><strong>PEP 768</strong></a> (enabled by default).
 When this flag is provided the code that allows the interpreter to schedule the
 execution of a Python file in a separate process as described in <span class="target" id="index-4"></span><a class="pep reference external" href="https://peps.python.org/pep-0768/"><strong>PEP 768</strong></a> is
 not compiled. This includes both the functionality to schedule code to be executed
 and the functionality to receive code to be executed.</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_REMOTE_DEBUG"><code class="sig-name">Py_REMOTE_DEBUG</code></dt>
+  <dt id="c:macro:Py_REMOTE_DEBUG" data-pagefind-title="Py_REMOTE_DEBUG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_REMOTE_DEBUG</code></dt>
   <dd><p>This macro is defined by default, unless Python is configured with
 <a class="reference internal" href="configure.html#std:cmdoption:--without-remote-debug"><code class="xref std cmdoption docutils literal">--without-remote-debug</code></a>.</p>
 <p>Note that even if the macro is defined, remote debugging may not be
@@ -1191,13 +1193,13 @@ overflow when downcasting from wide types to narrow types.</p>
 </div>
 <h3 id="debug-options"><span class="section-number">3.3.9. </span>Debug options</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-pydebug"><code class="sig-name">--with-pydebug</code></dt>
+  <dt id="std:cmdoption:--with-pydebug" data-pagefind-title="--with-pydebug" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-pydebug</code></dt>
   <dd><p><a href="configure.html#debug-build">Build Python in debug mode</a>: define the <code>Py_DEBUG</code>
 macro (disabled by default).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-trace-refs"><code class="sig-name">--with-trace-refs</code></dt>
+  <dt id="std:cmdoption:--with-trace-refs" data-pagefind-title="--with-trace-refs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-trace-refs</code></dt>
   <dd><p>Enable tracing references for debugging purpose (disabled by default).</p>
 <p>Effects:</p>
 <ul>
@@ -1221,7 +1223,7 @@ objects and reference counts still alive at Python exit.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-assertions"><code class="sig-name">--with-assertions</code></dt>
+  <dt id="std:cmdoption:--with-assertions" data-pagefind-title="--with-assertions" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-assertions</code></dt>
   <dd><p>Build with C assertions enabled (default is no): <code>assert(...);</code> and
 <code>_PyObject_ASSERT(...);</code>.</p>
 <p>If set, the <code>NDEBUG</code> macro is not defined in the :envvar:`OPT` compiler
@@ -1233,12 +1235,12 @@ variable.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-valgrind"><code class="sig-name">--with-valgrind</code></dt>
+  <dt id="std:cmdoption:--with-valgrind" data-pagefind-title="--with-valgrind" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-valgrind</code></dt>
   <dd><p>Enable Valgrind support (default is no).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-dtrace"><code class="sig-name">--with-dtrace</code></dt>
+  <dt id="std:cmdoption:--with-dtrace" data-pagefind-title="--with-dtrace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-dtrace</code></dt>
   <dd><p>Enable DTrace support (default is no).</p>
 <p>See <a href="../howto/instrumentation.html#instrumentation">Instrumenting CPython with DTrace and SystemTap</a>.</p>
 <div class="versionadded">
@@ -1247,7 +1249,7 @@ variable.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-address-sanitizer"><code class="sig-name">--with-address-sanitizer</code></dt>
+  <dt id="std:cmdoption:--with-address-sanitizer" data-pagefind-title="--with-address-sanitizer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-address-sanitizer</code></dt>
   <dd><p>Enable AddressSanitizer memory error detector, <code>asan</code> (default is no).
 To improve ASan detection capabilities you may also want to combine this
 with <a class="reference internal" href="configure.html#std:cmdoption:--without-pymalloc"><code class="xref std cmdoption docutils literal">--without-pymalloc</code></a> to disable the specialized small-object
@@ -1258,7 +1260,7 @@ allocator whose allocations are not tracked by ASan.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-memory-sanitizer"><code class="sig-name">--with-memory-sanitizer</code></dt>
+  <dt id="std:cmdoption:--with-memory-sanitizer" data-pagefind-title="--with-memory-sanitizer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-memory-sanitizer</code></dt>
   <dd><p>Enable MemorySanitizer allocation error detector, <code>msan</code> (default is no).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
@@ -1266,7 +1268,7 @@ allocator whose allocations are not tracked by ASan.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-undefined-behavior-sanitizer"><code class="sig-name">--with-undefined-behavior-sanitizer</code></dt>
+  <dt id="std:cmdoption:--with-undefined-behavior-sanitizer" data-pagefind-title="--with-undefined-behavior-sanitizer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-undefined-behavior-sanitizer</code></dt>
   <dd><p>Enable UndefinedBehaviorSanitizer undefined behaviour detector, <code>ubsan</code>
 (default is no).</p>
 <div class="versionadded">
@@ -1275,7 +1277,7 @@ allocator whose allocations are not tracked by ASan.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-thread-sanitizer"><code class="sig-name">--with-thread-sanitizer</code></dt>
+  <dt id="std:cmdoption:--with-thread-sanitizer" data-pagefind-title="--with-thread-sanitizer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-thread-sanitizer</code></dt>
   <dd><p>Enable ThreadSanitizer data race detector, <code>tsan</code>
 (default is no).</p>
 <div class="versionadded">
@@ -1285,12 +1287,12 @@ allocator whose allocations are not tracked by ASan.</p>
 </dl>
 <h3 id="linker-options-1"><span class="section-number">3.3.10. </span>Linker options</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-shared"><code class="sig-name">--enable-shared</code></dt>
+  <dt id="std:cmdoption:--enable-shared" data-pagefind-title="--enable-shared" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--enable-shared</code></dt>
   <dd><p>Enable building a shared Python library: <code>libpython</code> (default is no).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--without-static-libpython"><code class="sig-name">--without-static-libpython</code></dt>
+  <dt id="std:cmdoption:--without-static-libpython" data-pagefind-title="--without-static-libpython" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--without-static-libpython</code></dt>
   <dd><p>Do not build <code>libpythonMAJOR.MINOR.a</code> and do not install <code>python.o</code>
 (built and enabled by default).</p>
 <div class="versionadded">
@@ -1300,18 +1302,18 @@ allocator whose allocations are not tracked by ASan.</p>
 </dl>
 <h3 id="libraries-options"><span class="section-number">3.3.11. </span>Libraries options</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-libs"><code class="sig-name">--with-libs='lib1 ...'</code></dt>
+  <dt id="std:cmdoption:--with-libs" data-pagefind-title="--with-libs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-libs='lib1 ...'</code></dt>
   <dd><p>Link against additional libraries (default is no).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-system-expat"><code class="sig-name">--with-system-expat</code></dt>
+  <dt id="std:cmdoption:--with-system-expat" data-pagefind-title="--with-system-expat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-system-expat</code></dt>
   <dd><p>Build the <code class="xref py module docutils literal">pyexpat</code> module using an installed <code>expat</code> library
 (default is no).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-system-libmpdec"><code class="sig-name">--with-system-libmpdec</code></dt>
+  <dt id="std:cmdoption:--with-system-libmpdec" data-pagefind-title="--with-system-libmpdec" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-system-libmpdec</code></dt>
   <dd><p>Build the <code>_decimal</code> extension module using an installed <code>mpdecimal</code>
 library, see the <a class="reference internal" href="../library/decimal.html#py:module:decimal" title="decimal: Implementation of the General Decimal Arithmetic Specification."><code class="xref py module docutils literal">decimal</code></a> module (default is yes).</p>
 <div class="versionadded">
@@ -1341,7 +1343,7 @@ In Python 3.15 only, it can still be selected explicitly using
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-readline"><code class="sig-name">--with-readline=readline|editline</code></dt>
+  <dt id="std:cmdoption:--with-readline" data-pagefind-title="--with-readline" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-readline=readline|editline</code></dt>
   <dd><p>Designate a backend library for the <a class="reference internal" href="../library/readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a> module.</p>
 <ul>
 <li><p>readline: Use readline as the backend.</p>
@@ -1355,7 +1357,7 @@ In Python 3.15 only, it can still be selected explicitly using
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--without-readline"><code class="sig-name">--without-readline</code></dt>
+  <dt id="std:cmdoption:--without-readline" data-pagefind-title="--without-readline" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--without-readline</code></dt>
   <dd><p>Don’t build the <a class="reference internal" href="../library/readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a> module (built by default).</p>
 <p>Don’t define the <code>HAVE_LIBREADLINE</code> macro.</p>
 <div class="versionadded">
@@ -1364,17 +1366,17 @@ In Python 3.15 only, it can still be selected explicitly using
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-libm"><code class="sig-name">--with-libm=STRING</code></dt>
+  <dt id="std:cmdoption:--with-libm" data-pagefind-title="--with-libm" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-libm=STRING</code></dt>
   <dd><p>Override <code>libm</code> math library to <em>STRING</em> (default is system-dependent).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-libc"><code class="sig-name">--with-libc=STRING</code></dt>
+  <dt id="std:cmdoption:--with-libc" data-pagefind-title="--with-libc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-libc=STRING</code></dt>
   <dd><p>Override <code>libc</code> C library to <em>STRING</em> (default is system-dependent).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-openssl"><code class="sig-name">--with-openssl=DIR</code></dt>
+  <dt id="std:cmdoption:--with-openssl" data-pagefind-title="--with-openssl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-openssl=DIR</code></dt>
   <dd><p>Root of the OpenSSL directory.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -1382,7 +1384,7 @@ In Python 3.15 only, it can still be selected explicitly using
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-openssl-rpath"><code class="sig-name">--with-openssl-rpath=[no|auto|DIR]</code></dt>
+  <dt id="std:cmdoption:--with-openssl-rpath" data-pagefind-title="--with-openssl-rpath" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-openssl-rpath=[no|auto|DIR]</code></dt>
   <dd><p>Set runtime library directory (rpath) for OpenSSL libraries:</p>
 <ul>
 <li><p><code>no</code> (default): don’t set rpath;</p>
@@ -1400,7 +1402,7 @@ In Python 3.15 only, it can still be selected explicitly using
 </dl>
 <h3 id="security-options"><span class="section-number">3.3.12. </span>Security Options</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-hash-algorithm"><code class="sig-name">--with-hash-algorithm=[fnv|siphash13|siphash24]</code></dt>
+  <dt id="std:cmdoption:--with-hash-algorithm" data-pagefind-title="--with-hash-algorithm" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-hash-algorithm=[fnv|siphash13|siphash24]</code></dt>
   <dd><p>Select hash algorithm for use in <code>Python/pyhash.c</code>:</p>
 <ul>
 <li><p><code>siphash13</code> (default);</p>
@@ -1420,7 +1422,7 @@ In Python 3.15 only, it can still be selected explicitly using
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-builtin-hashlib-hashes"><a id="std:cmdoption:sha1"></a><a id="std:cmdoption:sha256"></a><a id="std:cmdoption:sha512"></a><a id="std:cmdoption:sha3"></a><a id="std:cmdoption:blake2"></a><code class="sig-name">--with-builtin-hashlib-hashes=md5,sha1,sha256,sha512,sha3,blake2</code></dt>
+  <dt id="std:cmdoption:--with-builtin-hashlib-hashes" data-pagefind-title="--with-builtin-hashlib-hashes" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:sha1"></a><a id="std:cmdoption:sha256"></a><a id="std:cmdoption:sha512"></a><a id="std:cmdoption:sha3"></a><a id="std:cmdoption:blake2"></a><code class="sig-name">--with-builtin-hashlib-hashes=md5,sha1,sha256,sha512,sha3,blake2</code></dt>
   <dd><p>Built-in hash modules:</p>
 <ul>
 <li><p><code>md5</code>;</p>
@@ -1442,7 +1444,7 @@ In Python 3.15 only, it can still be selected explicitly using
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-ssl-default-suites"><code class="sig-name">--with-ssl-default-suites=[python|openssl|STRING]</code></dt>
+  <dt id="std:cmdoption:--with-ssl-default-suites" data-pagefind-title="--with-ssl-default-suites" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-ssl-default-suites=[python|openssl|STRING]</code></dt>
   <dd><p>Override the OpenSSL default cipher suites string:</p>
 <ul>
 <li><p><code>python</code> (default): use Python’s preferred selection;</p>
@@ -1464,7 +1466,7 @@ protocol version.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--disable-safety"><code class="sig-name">--disable-safety</code></dt>
+  <dt id="std:cmdoption:--disable-safety" data-pagefind-title="--disable-safety" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--disable-safety</code></dt>
   <dd><p>Disable compiler options that are <a href="https://github.com/ossf/wg-best-practices-os-developers/blob/main/docs/Compiler-Hardening-Guides/Compiler-Options-Hardening-Guide-for-C-and-C++.md">recommended by OpenSSF</a> for security reasons with no performance overhead.
 If this option is not enabled, CPython will be built based on safety compiler options with no slow down.
 When this option is enabled, CPython will not be built with the compiler options listed below.</p>
@@ -1481,7 +1483,7 @@ When this option is enabled, CPython will not be built with the compiler options
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-slower-safety"><code class="sig-name">--enable-slower-safety</code></dt>
+  <dt id="std:cmdoption:--enable-slower-safety" data-pagefind-title="--enable-slower-safety" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--enable-slower-safety</code></dt>
   <dd><p>Enable compiler options that are <a href="https://github.com/ossf/wg-best-practices-os-developers/blob/main/docs/Compiler-Hardening-Guides/Compiler-Options-Hardening-Guide-for-C-and-C++.md">recommended by OpenSSF</a> for security reasons which require overhead.
 If this option is not enabled, CPython will not be built based on safety compiler options which performance impact.
 When this option is enabled, CPython will be built with the compiler options listed below.</p>
@@ -1498,7 +1500,7 @@ When this option is enabled, CPython will be built with the compiler options lis
 <h3 id="macos-options"><span class="section-number">3.3.13. </span>macOS Options</h3>
 <p>See :source:`Mac/README.rst`.</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-universalsdk"><code class="sig-name">--enable-universalsdk</code></dt>
+  <dt id="std:cmdoption:--enable-universalsdk" data-pagefind-title="--enable-universalsdk" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--enable-universalsdk</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
@@ -1508,7 +1510,7 @@ be used to perform the build (default is no).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-framework"><code class="sig-name">--enable-framework</code></dt>
+  <dt id="std:cmdoption:--enable-framework" data-pagefind-title="--enable-framework" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--enable-framework</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
@@ -1518,7 +1520,7 @@ be used to perform the build (default is no).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-universal-archs"><code class="sig-name">--with-universal-archs=ARCH</code></dt>
+  <dt id="std:cmdoption:--with-universal-archs" data-pagefind-title="--with-universal-archs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-universal-archs=ARCH</code></dt>
   <dd><p>Specify the kind of universal binary that should be created. This option is
 only valid when <a href="#" class="broken-link"><code class="xref std cmdoption docutils literal">--enable-universalsdk</code></a> is set.</p>
 <p>Options:</p>
@@ -1547,13 +1549,13 @@ tags used on macOS</a></p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-framework-name"><code class="sig-name">--with-framework-name=FRAMEWORK</code></dt>
+  <dt id="std:cmdoption:--with-framework-name" data-pagefind-title="--with-framework-name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-framework-name=FRAMEWORK</code></dt>
   <dd><p>Specify the name for the python framework on macOS only valid when
 <a href="#" class="broken-link"><code class="xref std cmdoption docutils literal">--enable-framework</code></a> is set (default: <code>Python</code>).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-app-store-compliance"><code class="sig-name">--with-app-store-compliance</code></dt>
+  <dt id="std:cmdoption:--with-app-store-compliance" data-pagefind-title="--with-app-store-compliance" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-app-store-compliance</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
@@ -1587,17 +1589,17 @@ for another CPU architecture or platform. Cross compiling requires a Python
 interpreter for the build platform. The version of the build Python must match
 the version of the cross compiled host Python.</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--build"><code class="sig-name">--build=BUILD</code></dt>
+  <dt id="std:cmdoption:--build" data-pagefind-title="--build" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--build=BUILD</code></dt>
   <dd><p>configure for building on BUILD, usually guessed by <strong class="program">config.guess</strong>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--host"><code class="sig-name">--host=HOST</code></dt>
+  <dt id="std:cmdoption:--host" data-pagefind-title="--host" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--host=HOST</code></dt>
   <dd><p>cross-compile to build programs to run on HOST (target platform)</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-build-python"><code class="sig-name">--with-build-python=path/to/python</code></dt>
+  <dt id="std:cmdoption:--with-build-python" data-pagefind-title="--with-build-python" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--with-build-python=path/to/python</code></dt>
   <dd><p>path to build <code>python</code> binary for cross compiling</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -1605,7 +1607,7 @@ the version of the cross compiled host Python.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:CONFIG_SITE=file"><code class="sig-name">CONFIG_SITE=file</code></dt>
+  <dt id="std:cmdoption:CONFIG_SITE=file" data-pagefind-title="CONFIG_SITE=file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CONFIG_SITE=file</code></dt>
   <dd><p>An environment variable that points to a file with configure overrides.</p>
 <p>Example <em>config.site</em> file:</p>
 <div class="highlight-ini notranslate">
@@ -1618,7 +1620,7 @@ the version of the cross compiled host Python.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:HOSTRUNNER"><code class="sig-name">HOSTRUNNER</code></dt>
+  <dt id="std:cmdoption:HOSTRUNNER" data-pagefind-title="HOSTRUNNER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HOSTRUNNER</code></dt>
   <dd><p>Program to run CPython for the host platform for cross-compilation.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>

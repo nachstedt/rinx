@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>copyreg — Register pickle support functions — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -360,7 +362,7 @@
       
       <h1 id="copyreg-register-pickle-support-functions"><code class="xref py module docutils literal">copyreg</code> — Register <code class="xref py module docutils literal">pickle</code> support functions</h1>
 <dl class="py module">
-  <dt id="py:module:copyreg"><code class="sig-name">copyreg</code></dt>
+  <dt id="py:module:copyreg" data-pagefind-title="copyreg" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copyreg</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/copyreg.py`</p>
@@ -372,13 +374,13 @@ when pickling/copying those objects.  The module provides configuration
 information about object constructors which are not classes.
 Such constructors may be factory functions or class instances.</p>
 <dl class="py function">
-  <dt id="py:function:copyreg.constructor"><code class="sig-name">constructor(object)</code></dt>
+  <dt id="py:function:copyreg.constructor" data-pagefind-title="copyreg.constructor" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">constructor(object)</code></dt>
   <dd><p>Declares <em>object</em> to be a valid constructor.  If <em>object</em> is not callable (and
 hence not valid as a constructor), raises <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:copyreg.pickle"><code class="sig-name">pickle(type, function, constructor_ob=None)</code></dt>
+  <dt id="py:function:copyreg.pickle" data-pagefind-title="copyreg.pickle" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pickle(type, function, constructor_ob=None)</code></dt>
   <dd><p>Declares that <em>function</em> should be used as a “reduction” function for objects
 of type <em>type</em>.  <em>function</em> must return either a string or a tuple
 containing between two and six elements. See the <a class="reference internal" href="pickle.html#py:attribute:pickle.Pickler.dispatch_table"><code class="xref py attribute docutils literal">dispatch_table</code></a>

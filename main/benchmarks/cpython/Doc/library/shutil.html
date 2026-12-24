@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>shutil — High-level file operations — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -385,7 +387,7 @@
       
       <h1 id="shutil-high-level-file-operations"><code class="xref py module docutils literal">shutil</code> — High-level file operations</h1>
 <dl class="py module">
-  <dt id="py:module:shutil"><code class="sig-name">shutil</code></dt>
+  <dt id="py:module:shutil" data-pagefind-title="shutil" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shutil</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -412,7 +414,7 @@ are not copied.</p>
 <a id="file-operations"></a>
 <h2 id="directory-and-files-operations">Directory and files operations</h2>
 <dl class="py function">
-  <dt id="py:function:shutil.copyfileobj"><code class="sig-name">copyfileobj(fsrc, fdst[, length])</code></dt>
+  <dt id="py:function:shutil.copyfileobj" data-pagefind-title="shutil.copyfileobj" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copyfileobj(fsrc, fdst[, length])</code></dt>
   <dd><p>Copy the contents of the <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file-like object</span></a> <em>fsrc</em> to the file-like object <em>fdst</em>.
 The integer <em>length</em>, if given, is the buffer size. In particular, a negative
 <em>length</em> value means to copy the data without looping over the source data in
@@ -430,7 +432,7 @@ the destination file.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.copyfile"><code class="sig-name">copyfile(src, dst, *, follow_symlinks=True)</code></dt>
+  <dt id="py:function:shutil.copyfile" data-pagefind-title="shutil.copyfile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copyfile(src, dst, *, follow_symlinks=True)</code></dt>
   <dd><p>Copy the contents (no metadata) of the file named <em>src</em> to a file named
 <em>dst</em> and return <em>dst</em> in the most efficient way possible.
 <em>src</em> and <em>dst</em> are <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like objects</span></a> or path names given as strings.</p>
@@ -468,7 +470,7 @@ copy the file more efficiently. See
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:shutil.SpecialFileError"><em class="property">exception</em> <code class="sig-name">SpecialFileError</code></dt>
+  <dt id="py:exception:shutil.SpecialFileError" data-pagefind-title="shutil.SpecialFileError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SpecialFileError</code></dt>
   <dd><p>This exception is raised when <a class="reference internal" href="shutil.html#py:function:shutil.copyfile"><code class="xref py function docutils literal">copyfile()</code></a> or <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree()</code></a> attempt
 to copy a named pipe.</p>
 <div class="versionadded">
@@ -477,7 +479,7 @@ to copy a named pipe.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:shutil.SameFileError"><em class="property">exception</em> <code class="sig-name">SameFileError</code></dt>
+  <dt id="py:exception:shutil.SameFileError" data-pagefind-title="shutil.SameFileError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">SameFileError</code></dt>
   <dd><p>This exception is raised if source and destination in <a class="reference internal" href="shutil.html#py:function:shutil.copyfile"><code class="xref py function docutils literal">copyfile()</code></a>
 are the same file.</p>
 <div class="versionadded">
@@ -486,7 +488,7 @@ are the same file.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.copymode"><code class="sig-name">copymode(src, dst, *, follow_symlinks=True)</code></dt>
+  <dt id="py:function:shutil.copymode" data-pagefind-title="shutil.copymode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copymode(src, dst, *, follow_symlinks=True)</code></dt>
   <dd><p>Copy the permission bits from <em>src</em> to <em>dst</em>.  The file contents, owner, and
 group are unaffected.  <em>src</em> and <em>dst</em> are <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like objects</span></a> or path names
 given as strings.
@@ -507,7 +509,7 @@ is asked to do so, it will do nothing and return.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.copystat"><code class="sig-name">copystat(src, dst, *, follow_symlinks=True)</code></dt>
+  <dt id="py:function:shutil.copystat" data-pagefind-title="shutil.copystat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copystat(src, dst, *, follow_symlinks=True)</code></dt>
   <dd><p>Copy the permission bits, last access time, last modification time, and
 flags from <em>src</em> to <em>dst</em>.  On Linux, <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat()</code></a> also copies the
 “extended attributes” where possible.  The file contents, owner, and
@@ -557,7 +559,7 @@ for more information.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.copy"><code class="sig-name">copy(src, dst, *, follow_symlinks=True)</code></dt>
+  <dt id="py:function:shutil.copy" data-pagefind-title="shutil.copy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy(src, dst, *, follow_symlinks=True)</code></dt>
   <dd><p>Copies the file <em>src</em> to the file or directory <em>dst</em>.  <em>src</em> and <em>dst</em>
 should be <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like objects</span></a> or strings.  If
 <em>dst</em> specifies a directory, the file will be copied into <em>dst</em> using the
@@ -594,7 +596,7 @@ copy the file more efficiently. See
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.copy2"><code class="sig-name">copy2(src, dst, *, follow_symlinks=True)</code></dt>
+  <dt id="py:function:shutil.copy2" data-pagefind-title="shutil.copy2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy2(src, dst, *, follow_symlinks=True)</code></dt>
   <dd><p>Identical to <a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy()</code></a> except that <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2()</code></a>
 also attempts to preserve file metadata.</p>
 <p>When <em>follow_symlinks</em> is false, and <em>src</em> is a symbolic
@@ -631,14 +633,14 @@ copy the file more efficiently. See
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.ignore_patterns"><code class="sig-name">ignore_patterns(*patterns)</code></dt>
+  <dt id="py:function:shutil.ignore_patterns" data-pagefind-title="shutil.ignore_patterns" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ignore_patterns(*patterns)</code></dt>
   <dd><p>This factory function creates a function that can be used as a callable for
 <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree()</code></a>'s <em>ignore</em> argument, ignoring files and directories that
 match one of the glob-style <em>patterns</em> provided.  See the example below.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.copytree"><code class="sig-name">copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2, ignore_dangling_symlinks=False, dirs_exist_ok=False)</code></dt>
+  <dt id="py:function:shutil.copytree" data-pagefind-title="shutil.copytree" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2, ignore_dangling_symlinks=False, dirs_exist_ok=False)</code></dt>
   <dd><p>Recursively copy an entire directory tree rooted at <em>src</em> to a directory
 named <em>dst</em> and return the destination directory.  All intermediate
 directories needed to contain <em>dst</em> will also be created by default.</p>
@@ -702,7 +704,7 @@ copy the file more efficiently. See
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.rmtree"><code class="sig-name">rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None)</code></dt>
+  <dt id="py:function:shutil.rmtree" data-pagefind-title="shutil.rmtree" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None)</code></dt>
   <dd><span id="index-1"></span>
 <p>Delete an entire directory tree; <em>path</em> must point to a directory (but not a
 symbolic link to a directory).  If <em>ignore_errors</em> is true, errors resulting
@@ -764,7 +766,7 @@ Exceptions other than <a class="reference internal" href="exceptions.html#py:exc
 are now always propagated to the caller.</p>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:shutil.rmtree.avoids_symlink_attacks"><code class="sig-name">rmtree.avoids_symlink_attacks</code></dt>
+  <dt id="py:attribute:shutil.rmtree.avoids_symlink_attacks" data-pagefind-title="shutil.rmtree.avoids_symlink_attacks" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">rmtree.avoids_symlink_attacks</code></dt>
   <dd><p>Indicates whether the current platform and implementation provides a
 symlink attack resistant version of <a class="reference internal" href="shutil.html#py:function:shutil.rmtree"><code class="xref py function docutils literal">rmtree()</code></a>.  Currently this is
 only true for platforms supporting fd-based directory access functions.</p>
@@ -776,7 +778,7 @@ only true for platforms supporting fd-based directory access functions.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.move"><code class="sig-name">move(src, dst, copy_function=copy2)</code></dt>
+  <dt id="py:function:shutil.move" data-pagefind-title="shutil.move" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">move(src, dst, copy_function=copy2)</code></dt>
   <dd><p>Recursively move a file or directory (<em>src</em>) to another location and return
 the destination.</p>
 <p>If <em>dst</em> is an existing directory or a symlink to a directory, then <em>src</em>
@@ -822,7 +824,7 @@ copy the file more efficiently. See
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.disk_usage"><code class="sig-name">disk_usage(path)</code></dt>
+  <dt id="py:function:shutil.disk_usage" data-pagefind-title="shutil.disk_usage" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">disk_usage(path)</code></dt>
   <dd><p>Return disk usage statistics about the given path as a <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a>
 with the attributes <em>total</em>, <em>used</em> and <em>free</em>, which are the amount of
 total, used and free space, in bytes. <em>path</em> may be a file or a
@@ -847,7 +849,7 @@ retrieve disk usage information from non-mounted filesystems.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.chown"><code class="sig-name">chown(path, user=None, group=None, *, dir_fd=None, follow_symlinks=True)</code></dt>
+  <dt id="py:function:shutil.chown" data-pagefind-title="shutil.chown" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">chown(path, user=None, group=None, *, dir_fd=None, follow_symlinks=True)</code></dt>
   <dd><p>Change owner <em>user</em> and/or <em>group</em> of the given <em>path</em>.</p>
 <p><em>user</em> can be a system user name or a uid; the same applies to <em>group</em>. At
 least one argument is required.</p>
@@ -870,7 +872,7 @@ least one argument is required.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.which"><code class="sig-name">which(cmd, mode=os.F_OK | os.X_OK, path=None)</code></dt>
+  <dt id="py:function:shutil.which" data-pagefind-title="shutil.which" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">which(cmd, mode=os.F_OK | os.X_OK, path=None)</code></dt>
   <dd><p>Return the path to an executable which would be run if the given <em>cmd</em> was
 called.  If no <em>cmd</em> would be called, return <code>None</code>.</p>
 <p><em>mode</em> is a permission mask passed to <a class="reference internal" href="os.html#py:function:os.access"><code class="xref py function docutils literal">os.access()</code></a>, by default
@@ -922,7 +924,7 @@ have no extension can now be found.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:shutil.Error"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
+  <dt id="py:exception:shutil.Error" data-pagefind-title="shutil.Error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
   <dd><p>This exception collects exceptions that are raised during a multi-file
 operation. For <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree()</code></a>, the exception argument is a list of 3-tuples
 (<em>srcname</em>, <em>dstname</em>, <em>exception</em>).</p>
@@ -1004,7 +1006,7 @@ will propagate.</p>
 <p>High-level utilities to create and read compressed and archived files are also
 provided.  They rely on the <a class="reference internal" href="zipfile.html#py:module:zipfile" title="zipfile: Read and write ZIP-format archive files."><code class="xref py module docutils literal">zipfile</code></a> and <a class="reference internal" href="tarfile.html#py:module:tarfile" title="tarfile: Read and write tar-format archive files."><code class="xref py module docutils literal">tarfile</code></a> modules.</p>
 <dl class="py function">
-  <dt id="py:function:shutil.make_archive"><code class="sig-name">make_archive(base_name, format, [root_dir, [base_dir, [verbose, [dry_run, [owner, [group, [logger]]]]]]])</code></dt>
+  <dt id="py:function:shutil.make_archive" data-pagefind-title="shutil.make_archive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">make_archive(base_name, format, [root_dir, [base_dir, [verbose, [dry_run, [owner, [group, [logger]]]]]]])</code></dt>
   <dd><p>Create an archive file (such as zip or tar) and return its name.</p>
 <p><em>base_name</em> is the name of the file to create, including the path, minus
 any format-specific extension.</p>
@@ -1054,7 +1056,7 @@ the legacy GNU format for archives created with <code>format="tar"</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.get_archive_formats"><code class="sig-name">get_archive_formats()</code></dt>
+  <dt id="py:function:shutil.get_archive_formats" data-pagefind-title="shutil.get_archive_formats" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_archive_formats()</code></dt>
   <dd><p>Return a list of supported formats for archiving.
 Each element of the returned sequence is a tuple <code>(name, description)</code>.</p>
 <p>By default <a class="reference internal" href="shutil.html#py:module:shutil" title="shutil: High-level file operations, including copying."><code class="xref py module docutils literal">shutil</code></a> provides these formats:</p>
@@ -1078,7 +1080,7 @@ formats, by using <a class="reference internal" href="shutil.html#py:function:sh
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.register_archive_format"><code class="sig-name">register_archive_format(name, function, [extra_args, [description]])</code></dt>
+  <dt id="py:function:shutil.register_archive_format" data-pagefind-title="shutil.register_archive_format" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">register_archive_format(name, function, [extra_args, [description]])</code></dt>
   <dd><p>Register an archiver for the format <em>name</em>.</p>
 <p><em>function</em> is the callable that will be used to unpack archives. The callable
 will receive the <em>base_name</em> of the file to create, followed by the
@@ -1101,12 +1103,12 @@ list of archivers.  Defaults to an empty string.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.unregister_archive_format"><code class="sig-name">unregister_archive_format(name)</code></dt>
+  <dt id="py:function:shutil.unregister_archive_format" data-pagefind-title="shutil.unregister_archive_format" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unregister_archive_format(name)</code></dt>
   <dd><p>Remove the archive format <em>name</em> from the list of supported formats.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.unpack_archive"><code class="sig-name">unpack_archive(filename[, extract_dir[, format[, filter]]])</code></dt>
+  <dt id="py:function:shutil.unpack_archive" data-pagefind-title="shutil.unpack_archive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unpack_archive(filename[, extract_dir[, format[, filter]]])</code></dt>
   <dd><p>Unpack an archive. <em>filename</em> is the full path of the archive.</p>
 <p><em>extract_dir</em> is the name of the target directory where the archive is
 unpacked. If not provided, the current working directory is used.</p>
@@ -1148,7 +1150,7 @@ section for tar-specific details.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.register_unpack_format"><code class="sig-name">register_unpack_format(name, extensions, function[, extra_args[, description]])</code></dt>
+  <dt id="py:function:shutil.register_unpack_format" data-pagefind-title="shutil.register_unpack_format" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">register_unpack_format(name, extensions, function[, extra_args[, description]])</code></dt>
   <dd><p>Registers an unpack format. <em>name</em> is the name of the format and
 <em>extensions</em> is a list of extensions corresponding to the format, like
 <code>.zip</code> for Zip files.</p>
@@ -1171,12 +1173,12 @@ by the <a class="reference internal" href="shutil.html#py:function:shutil.get_un
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.unregister_unpack_format"><code class="sig-name">unregister_unpack_format(name)</code></dt>
+  <dt id="py:function:shutil.unregister_unpack_format" data-pagefind-title="shutil.unregister_unpack_format" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unregister_unpack_format(name)</code></dt>
   <dd><p>Unregister an unpack format. <em>name</em> is the name of the format.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shutil.get_unpack_formats"><code class="sig-name">get_unpack_formats()</code></dt>
+  <dt id="py:function:shutil.get_unpack_formats" data-pagefind-title="shutil.get_unpack_formats" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_unpack_formats()</code></dt>
   <dd><p>Return a list of all registered formats for unpacking.
 Each element of the returned sequence is a tuple
 <code>(name, extensions, description)</code>.</p>
@@ -1262,7 +1264,7 @@ structure/content/please_add.txt</pre></div>
 </div>
 <h2 id="querying-the-size-of-the-output-terminal">Querying the size of the output terminal</h2>
 <dl class="py function">
-  <dt id="py:function:shutil.get_terminal_size"><code class="sig-name">get_terminal_size(fallback=(columns, lines))</code></dt>
+  <dt id="py:function:shutil.get_terminal_size" data-pagefind-title="shutil.get_terminal_size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_terminal_size(fallback=(columns, lines))</code></dt>
   <dd><p>Get the size of the terminal window.</p>
 <p>For each of the two dimensions, the environment variable, <code>COLUMNS</code>
 and <code>LINES</code> respectively, is checked. If the variable is defined and
