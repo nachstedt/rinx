@@ -737,6 +737,14 @@
     container.hidden = false;
   }
 
+  // Whether this is the first load of the script on the page. The search page
+  // loads it itself, for a template that does not, so it may come twice.
+  function claimPage(scope) {
+    const isFirst = !scope.rinxSearchStarted;
+    scope.rinxSearchStarted = true;
+    return isFirst;
+  }
+
   function start() {
     const field = document.querySelector(".search[data-root][data-page]");
     const resultsContainer = document.querySelector("[data-search-page]");
@@ -780,8 +788,9 @@
       isTypedInto,
       shortcutLabel,
       movedTo,
+      claimPage,
     };
-  } else {
+  } else if (claimPage(window)) {
     start();
   }
 })();

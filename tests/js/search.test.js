@@ -695,3 +695,13 @@ test("movedTo wraps around the list and ignores other keys", () => {
   assert.equal(search.movedTo("End", 0, 3), 2);
   assert.equal(search.movedTo("a", 1, 3), null);
 });
+
+test("claimPage lets the script start once on a page", () => {
+  // Given a page whose template and whose body both load the script
+  const page = {};
+
+  // When / Then
+  assert.equal(search.claimPage(page), true);
+  assert.equal(search.claimPage(page), false);
+  assert.equal(search.claimPage({}), true);
+});
