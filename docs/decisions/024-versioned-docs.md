@@ -67,9 +67,9 @@ run where a corpus failed to build, publishes without them.
 
 `latest/` and the URLs from before versions existed (the release's tree at
 the branch's root) are **redirects, not copies**: one page per page, each
-relative and keeping the `#fragment` it was opened with. A copy would sit
-under no `url` in `versions.json`, so the switcher would take it for a
-preview; a redirect lands the reader on the real `vX.Y.Z/` page, where it
+relative and keeping the `?query` and `#fragment` it was opened with. A copy
+would sit under no `url` in `versions.json`, so the switcher would take it for
+a preview; a redirect lands the reader on the real `vX.Y.Z/` page, where it
 knows its version. Each `objects.inv` is the exception and *is* copied, since
 a tool fetching one does not follow an HTML redirect (ADR-023). Its entries are
 relative too, so they resolve to the redirects and from there to the real

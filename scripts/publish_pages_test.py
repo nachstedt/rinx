@@ -21,6 +21,7 @@ def fake_site(root: Path, entry: str, marker: str = "") -> Path:
     """A directory shaped like a `rinx_site` output: pages, index, inventory, assets."""
     write(root / entry, f"<p>{marker}</p>")
     write(root / "genindex.html", "<p>index</p>")
+    write(root / "search.html", "<p>search</p>")
     write(root / "default.css", "body {}")
     write(root / "objects.inv", f"inventory {marker}")
     return root
@@ -181,12 +182,21 @@ class TestVersionsManifest:
 
 
 class TestRedirectPage:
-    def test_keeps_the_fragment_and_works_without_scripts(self) -> None:
+    def test_keeps_the_query_and_the_fragment(self) -> None:
+        # Given / When
+        page = publish_pages.redirect_page("../v1.0.0/search.html")
+
+        # Then — appended to a fixed address, so they cannot change where it leads
+        assert (
+            '<script>location.replace("../v1.0.0/search.html" + location.search + location.hash)'
+            "</script>"
+        ) in page
+
+    def test_works_without_scripts(self) -> None:
         # Given / When
         page = publish_pages.redirect_page("../v1.0.0/docs/a.html")
 
         # Then
-        assert 'location.replace("../v1.0.0/docs/a.html" + location.hash)' in page
         assert '<meta http-equiv="refresh" content="0; url=../v1.0.0/docs/a.html">' in page
         assert '<a href="../v1.0.0/docs/a.html">' in page
 
@@ -235,6 +245,7 @@ class TestWriteRedirectTree:
         # Then
         assert redirect_target(root / "latest/docs/index.html") == "../../v1.0.0/docs/index.html"
         assert redirect_target(root / "latest/genindex.html") == "../v1.0.0/genindex.html"
+        assert redirect_target(root / "latest/search.html") == "../v1.0.0/search.html"
 
     def test_copies_inventories_and_skips_assets(self, root: Path) -> None:
         # Given

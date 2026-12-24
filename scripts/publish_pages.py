@@ -235,18 +235,22 @@ def versions_manifest(releases: list[str], *, has_main: bool, base_url: str) -> 
 
 
 def redirect_page(target: str) -> str:
-    """A page sending its reader to `target`, keeping the `#fragment` they asked for.
+    """A page sending its reader to `target`, keeping the `?query` and `#fragment` they asked for.
 
-    A meta refresh alone would drop the fragment, so a script replaces the
-    location first; the refresh and the link cover a reader without scripts.
+    A meta refresh alone would drop both, such as the `?q=` of a search page,
+    so a script replaces the location first; the refresh and the link cover a
+    reader without scripts. What the address holds is only ever appended to
+    `target`, after its path, so it can neither lead to another page nor become
+    markup.
     """
     attribute = html.escape(target, quote=True)
+    destination = f"{script_string(target)} + location.search + location.hash"
     return (
         "<!doctype html>\n"
         '<meta charset="utf-8">\n'
         "<title>Redirecting…</title>\n"
         f'<link rel="canonical" href="{attribute}">\n'
-        f"<script>location.replace({script_string(target)} + location.hash)</script>\n"
+        f"<script>location.replace({destination})</script>\n"
         f'<meta http-equiv="refresh" content="0; url={attribute}">\n'
         f'<p>This page has moved to <a href="{attribute}">{html.escape(target)}</a>.</p>\n'
     )
