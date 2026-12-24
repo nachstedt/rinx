@@ -10,6 +10,7 @@ const {
   isRelease,
   bannerKind,
   bannerText,
+  openVersion,
 } = require("./version_switcher.js");
 
 const JSON_URL = "https://example.org/rinx/versions.json";
@@ -172,4 +173,37 @@ test("bannerText names the version being read", () => {
   assert.match(bannerText("development", main), /development version, main/);
   assert.match(bannerText("unlisted", null), /preview build/);
   assert.equal(bannerText(null, null), "");
+});
+
+test("openVersion keeps the address the page has by then", async (context) => {
+  // Given — a search page, whose address follows what is typed
+  const [latest, main] = versions();
+  const assign = context.mock.fn();
+  context.mock.method(globalThis, "fetch", async () => ({ ok: true }));
+  globalThis.window = { location: { href: "https://example.org/rinx/main/search.html", assign } };
+  context.after(() => delete globalThis.window);
+  window.location.href += "?q=json";
+
+  // When
+  await openVersion(main, latest);
+
+  // Then
+  assert.deepEqual(assign.mock.calls[0].arguments, [
+    "https://example.org/rinx/v1.0.0/search.html?q=json",
+  ]);
+});
+
+test("openVersion opens the root of a version without the page", async (context) => {
+  // Given
+  const [latest, main] = versions();
+  const assign = context.mock.fn();
+  context.mock.method(globalThis, "fetch", async () => ({ ok: false }));
+  globalThis.window = { location: { href: "https://example.org/rinx/main/new.html", assign } };
+  context.after(() => delete globalThis.window);
+
+  // When
+  await openVersion(main, latest);
+
+  // Then
+  assert.deepEqual(assign.mock.calls[0].arguments, [latest.url]);
 });

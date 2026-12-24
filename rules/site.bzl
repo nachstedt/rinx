@@ -517,8 +517,18 @@ mkdir -p "$OUT"
     )
     final_outputs.append(switcher_out)
 
-    # SEARCH_JS_COPY: `if ctx.attr.search:`, copy `ctx.file._search_js`
-    # (//:assets/search.js) to `<name>_site_out/search.js` here, as above.
+    if ctx.attr.search:
+        search_js = ctx.file._search_js
+        search_js_out = ctx.actions.declare_file(ctx.label.name + "_site_out/search.js")
+        ctx.actions.run_shell(
+            command = "cp \"$1\" \"$2\"",
+            arguments = [search_js.path, search_js_out.path],
+            inputs = [search_js],
+            outputs = [search_js_out],
+            mnemonic = "RinxCopySearch",
+            progress_message = "Copying search.js",
+        )
+        final_outputs.append(search_js_out)
 
     # ── The language server's manifest ───────────────────────────────────────
     # Everything the server needs to read this site's documents as the build
@@ -644,6 +654,10 @@ rinx_site = rule(
             doc = "If True, a broken cross-reference (:ref:, hyperlink, :term:, or domain-object " +
                   "role) fails the render action for that page instead of only printing a " +
                   "warning. Off by default so existing sites are unaffected.",
+        ),
+        "_search_js": attr.label(
+            allow_single_file = [".js"],
+            default = Label("//:assets/search.js"),
         ),
         "_version_switcher_js": attr.label(
             allow_single_file = [".js"],
