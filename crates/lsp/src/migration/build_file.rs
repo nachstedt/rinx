@@ -7,7 +7,7 @@
 
 use std::fmt::Write as _;
 
-use super::srcs::SRCS_PATTERN;
+use super::srcs::srcs_pattern;
 
 /// The library's target name.
 pub(crate) const LIBRARY_NAME: &str = "docs";
@@ -91,7 +91,7 @@ impl BuildFile {
 
 /// `srcs`' value: every `.rst` file of the package but `excludes`.
 fn srcs_glob(excludes: &[String]) -> String {
-    let pattern = starlark_string(SRCS_PATTERN);
+    let pattern = starlark_string(&srcs_pattern());
     if excludes.is_empty() {
         return format!("glob([{pattern}])");
     }

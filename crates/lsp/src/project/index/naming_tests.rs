@@ -80,6 +80,20 @@ fn test_root_doc_falls_back_to_contents_as_sphinx_does() {
 }
 
 #[test]
+fn test_root_doc_finds_a_markdown_document() {
+    // Given — one project with `contents.md` alone, one with `index.md` too
+    let mut contents = sphinx("project = 'Demo'\n");
+    contents.record("contents.md".to_string(), labelled("contents.md", "a"));
+    let mut both = sphinx("project = 'Demo'\n");
+    both.record("contents.md".to_string(), labelled("contents.md", "a"));
+    both.record("index.md".to_string(), labelled("index.md", "b"));
+
+    // When / Then
+    assert_eq!(contents.root_doc(), "contents");
+    assert_eq!(both.root_doc(), "index");
+}
+
+#[test]
 fn test_root_doc_keeps_index_when_it_exists_or_is_not_sphinxs() {
     // Given
     let mut project = sphinx("project = 'P'\n");

@@ -13,7 +13,7 @@ use rinx_inventory::{InventoryName, MalformedLine, read_inventory};
 
 use super::artifact_json::read_artifact;
 use super::cli_args::{flag_groups, flag_value, flag_value_opt, flag_values, read_domain_indices};
-use super::diagnostics::{WarningOrigin, format_diagnostic};
+use super::diagnostics::{WarningOrigin, format_diagnostic, format_error_diagnostic};
 use super::entity_schema::load_entity_schema;
 
 /// The serialized index, plus the warnings the caller should print.
@@ -50,6 +50,7 @@ pub(super) fn process_index(
         .collect::<Result<_>>()?;
 
     let mut build = analyzer::build_project_index_reporting(&docs, settings, schema);
+    refuse_failures(&build.failures)?;
     let written = written_reference_targets(ast_jsons)?;
     build.index.domain_indices = site.domain_indices;
     build.index.search = site.search;
@@ -100,6 +101,25 @@ pub(super) fn process_index(
         json: serde_json::to_string(&build.index).context("Serialization error")?,
         warnings,
     })
+}
+
+/// Fails with one `error:` line per diagnostic of `failures`, when there is
+/// any. No `.. noqa:` is consulted: none could make the site buildable.
+fn refuse_failures(failures: &[analyzer::DocumentDiagnostics]) -> Result<()> {
+    if failures.is_empty() {
+        return Ok(());
+    }
+    let lines: Vec<String> = failures
+        .iter()
+        .flat_map(|reported| {
+            let origin = WarningOrigin::new(&reported.source_path, &[]);
+            reported
+                .diagnostics
+                .iter()
+                .map(move |diagnostic| format_error_diagnostic(&origin, diagnostic))
+        })
+        .collect();
+    bail!("Indexing failed:\n{}", lines.join("\n"))
 }
 
 pub(crate) fn cmd_index(args: &[String]) -> Result<()> {
@@ -332,6 +352,40 @@ mod tests {
 
         // Then
         assert!(indexed.warnings.is_empty(), "{:?}", indexed.warnings);
+    }
+
+    #[test]
+    fn test_process_index_refuses_two_documents_of_one_name() {
+        // Given
+        let docs = vec![ast_json("a.rst", ""), ast_json("a.md", "")];
+
+        // When
+        let indexed = process_index(
+            &docs,
+            &analyzer::IndexSettings::new("index"),
+            &EntitySchema::empty(),
+            SiteInputs::default(),
+        );
+
+        // Then
+        let message = indexed
+            .err()
+            .expect("one page for two documents")
+            .to_string();
+        assert!(
+            message.contains(
+                "error: a.md: document.duplicate-name: Documents 'a.md' and 'a.rst' would both \
+                 be written to 'a.html'"
+            ),
+            "{message}"
+        );
+        assert!(message.contains("error: a.rst: "), "{message}");
+    }
+
+    #[test]
+    fn test_refuse_failures_accepts_a_site_without_any() {
+        // When / Then
+        assert!(refuse_failures(&[]).is_ok());
     }
 
     #[test]

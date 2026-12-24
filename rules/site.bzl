@@ -582,7 +582,7 @@ mkdir -p "$OUT"
     )
     lsp_manifest = ctx.actions.declare_file(ctx.label.name + ".lsp_manifest.json")
     ctx.actions.write(lsp_manifest, json.encode_indent(struct(
-        version = 1,
+        version = 2,
         site = struct(
             label = lsp_label(ctx.label),
             config = lsp_file(config_file),

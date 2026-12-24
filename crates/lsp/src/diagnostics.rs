@@ -835,7 +835,7 @@ mod tests {
             &[],
             &RenderFindings {
                 reported: rendered.to_vec(),
-                failing: Vec::new(),
+                ..RenderFindings::default()
             },
             &Strictness::default(),
             &Placement {
@@ -1705,8 +1705,8 @@ mod tests {
     fn test_a_failing_render_finding_is_an_error_a_noqa_silences() {
         // Given — as the build applies `.. noqa:` before `strict_links` fails
         let rendered = RenderFindings {
-            reported: Vec::new(),
             failing: vec![on_line_two(DiagnosticCode::LinkBrokenRef)],
+            ..RenderFindings::default()
         };
 
         // When

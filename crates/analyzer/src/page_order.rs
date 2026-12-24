@@ -31,28 +31,31 @@ pub(super) fn collect_page_order(index: &ProjectIndex, universe: &BTreeSet<Strin
     order
 }
 
-/// Appends `docname` and everything its toctrees reach, depth-first.
+/// Appends `doc_path` and everything its toctrees reach, depth-first.
 fn visit(
-    docname: &str,
+    doc_path: &str,
     index: &ProjectIndex,
     universe: &BTreeSet<String>,
     order: &mut Vec<String>,
     seen: &mut BTreeSet<String>,
 ) {
-    if !seen.insert(docname.to_string()) {
+    if !seen.insert(doc_path.to_string()) {
         return;
     }
-    order.push(docname.to_string());
+    order.push(doc_path.to_string());
 
-    let Some(toctrees) = index.toctrees.get(docname) else {
+    let Some(toctrees) = index.toctrees.get(doc_path) else {
         return;
     };
     for placed in toctrees {
-        let (targets, _) = expand_toctree(&placed.toctree, docname, universe);
+        let (targets, _) = expand_toctree(&placed.toctree, doc_path, universe);
         for target in targets {
             // Sections are not pages, and an external link is not part of this
             // project's reading order.
-            if let TocTarget::Document { docname: child, .. } = target {
+            if let TocTarget::Document {
+                doc_path: child, ..
+            } = target
+            {
                 visit(&child, index, universe, order, seen);
             }
         }
@@ -121,6 +124,24 @@ mod tests {
 
         // Then — a's child comes before b, as a reader clicking "next" would.
         assert_eq!(order, vec!["index.rst", "a.rst", "a1.rst", "b.rst"]);
+    }
+
+    #[test]
+    fn test_collect_page_order_walks_through_documents_of_both_formats() {
+        // Given — index.rst → [a.md, b.rst]; a.md → [a1.rst].
+        let mut index = index_of(&["index"], &[("index", vec![placed(toctree(&["a", "b"]))])]);
+        index
+            .toctrees
+            .insert("a.md".to_string(), vec![placed(toctree(&["a1"]))]);
+        let universe = ["index.rst", "a.md", "a1.rst", "b.rst"]
+            .map(str::to_string)
+            .into();
+
+        // When
+        let order = collect_page_order(&index, &universe);
+
+        // Then
+        assert_eq!(order, vec!["index.rst", "a.md", "a1.rst", "b.rst"]);
     }
 
     #[test]

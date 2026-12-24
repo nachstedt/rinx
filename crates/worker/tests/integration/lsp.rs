@@ -1734,12 +1734,12 @@ fn test_lsp_offers_the_missing_dependency_of_a_toctree_entry() {
         })
     };
     let manifest = json!({
-        "version": 1,
+        "version": 2,
         "site": {"label": "//:site", "config": {"source": "rinx.toml"}, "entity_schema": null},
         "inventories": [],
         "libraries": [
-            library("//:guide", "guide.rst", &["guide"]),
-            library("//:index", "index.rst", &["index"]),
+            library("//:guide", "guide.rst", &["guide.rst"]),
+            library("//:index", "index.rst", &["index.rst"]),
         ],
     });
     for (file, content) in [

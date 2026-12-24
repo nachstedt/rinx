@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "site": {
     "label": "//:site",
     "config": {"source": "rinx.toml"},
@@ -11,7 +11,7 @@
     {
       "label": "//:drawn",
       "srcs": [{"source": "drawn.rst"}],
-      "allowed_docs": ["drawn"],
+      "allowed_docs": ["drawn.rst"],
       "default_domain": "py",
       "default_role": null,
       "rst_prolog": null,
@@ -21,7 +21,7 @@
     {
       "label": "//:guide",
       "srcs": [{"source": "guide.rst"}],
-      "allowed_docs": ["guide"],
+      "allowed_docs": ["guide.rst"],
       "images": ["logo.png"],
       "default_domain": "py",
       "default_role": null,
@@ -32,7 +32,7 @@
     {
       "label": "//:index",
       "srcs": [{"source": "index.rst"}],
-      "allowed_docs": ["index"],
+      "allowed_docs": ["index.rst"],
       "default_domain": "py",
       "default_role": null,
       "rst_prolog": null,
@@ -43,7 +43,7 @@
       "label": "//:templated",
       "srcs": [{"source": "templated.rst"}],
       "parse_data": ["_templates/header.rst"],
-      "allowed_docs": ["templated"],
+      "allowed_docs": ["templated.rst"],
       "jinja": true,
       "jinja_context": {"release": "0.1"},
       "default_domain": "py",

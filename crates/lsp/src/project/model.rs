@@ -16,7 +16,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use rinx_analyzer::IndexSettings;
-use rinx_ast::{Domain, ResolvedLanguage};
+use rinx_ast::{Domain, ResolvedLanguage, SourceFormat};
 use rinx_entity::EntitySchema;
 use rinx_index::DomainIndex;
 use rinx_parser::{DefaultRole, ParserConfig};
@@ -291,17 +291,14 @@ pub struct ProjectSettings {
 /// Sphinx's default root document.
 pub(crate) const DEFAULT_ROOT_DOC: &str = "index";
 
-/// Sphinx's default source suffix, and the only one a folder with no
-/// configuration has.
-pub(crate) const RST_SUFFIX: &str = ".rst";
-
 impl Default for ProjectSettings {
-    /// A folder with no configuration: every `.rst` file under it, parsed,
+    /// A folder with no configuration: every file under it with Sphinx's
+    /// default source suffix, reStructuredText's, parsed,
     /// indexed and rendered with Sphinx's defaults.
     fn default() -> Self {
         Self {
             root_doc: DEFAULT_ROOT_DOC.to_string(),
-            source_suffixes: vec![RST_SUFFIX.to_string()],
+            source_suffixes: vec![SourceFormat::Rst.suffix().to_string()],
             exclusion: Exclusion::none(),
             parse: ParseSettings::default(),
             membership: Membership::Matched,
@@ -335,13 +332,14 @@ impl ProjectModel {
     }
 
     /// The name the build gives the document at `path` — its path relative
-    /// to the source root, `/`-separated, its suffix replaced by `.rst` — or
-    /// `None` when `path` is no document of this project: outside the root,
-    /// inside a hidden or an excluded directory, excluded itself, or without
-    /// a source suffix.
+    /// to the source root, `/`-separated, its suffix replaced by its
+    /// format's — or `None` when `path` is no document of this project:
+    /// outside the root, inside a hidden or an excluded directory, excluded
+    /// itself, or without a source suffix.
     ///
-    /// Every name ends in `.rst` whatever the file's suffix, since that is
-    /// what a toctree entry resolves to; [`Self::source_path`] goes back.
+    /// The name ends in the canonical suffix whatever the file's, since that
+    /// is what tells every later phase the format; [`Self::source_path`] goes
+    /// back.
     #[must_use]
     pub fn doc_path_of(&self, path: &Path) -> Option<String> {
         if let Membership::Listed(listing) = &self.settings.membership {
@@ -367,11 +365,12 @@ impl ProjectModel {
             return None;
         }
         let stem = self.docname_of(file)?;
-        Some(if directory.is_empty() {
-            format!("{stem}{RST_SUFFIX}")
+        // Only reStructuredText's suffixes are among `source_suffixes`.
+        Some(SourceFormat::Rst.path_of(&if directory.is_empty() {
+            stem.to_string()
         } else {
-            format!("{directory}/{stem}{RST_SUFFIX}")
-        })
+            format!("{directory}/{stem}")
+        }))
     }
 
     /// Whether the walk enters the directory at `directory`: under the root,
@@ -420,12 +419,12 @@ impl ProjectModel {
         {
             return listed.path.clone();
         }
-        let stem = doc_path.strip_suffix(RST_SUFFIX).unwrap_or(doc_path);
+        let stem = SourceFormat::docname(doc_path);
         let suffix = self
             .settings
             .source_suffixes
             .first()
-            .map_or(RST_SUFFIX, String::as_str);
+            .map_or(SourceFormat::Rst.suffix(), String::as_str);
         let named = format!("{stem}{suffix}");
         named
             .split('/')

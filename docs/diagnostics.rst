@@ -1053,6 +1053,17 @@ A ``:pyobject:``, which would need a Python parser to find the named class or
 function. Refused rather than ignored, so the page never silently shows the
 whole file where one function was meant.
 
+document
+--------
+
+document.duplicate-name
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Two documents with one name in different formats, ``guide.rst`` beside
+``guide.md``: both would be written to ``guide.html``, and nothing says which
+of them a link to ``guide`` means. This fails the build, so ``.. noqa:`` cannot
+silence it; rename one of the files.
+
 toctree
 -------
 

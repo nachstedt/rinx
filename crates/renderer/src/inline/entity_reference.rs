@@ -117,15 +117,9 @@ fn entity_id_of(target: &str) -> rinx_ast::EntityId {
 
 /// The relative link from `doc_path` to `record`'s anchor.
 pub(crate) fn entity_href(record: &EntityRecord, doc_path: &str, target: &str) -> String {
-    let current_dir = std::path::Path::new(doc_path)
-        .parent()
-        .unwrap_or_else(|| std::path::Path::new(""));
-    let target_html_path = std::path::Path::new(&record.doc_path).with_extension("html");
-    let relative_path =
-        pathdiff::diff_paths(&target_html_path, current_dir).unwrap_or(target_html_path);
     format!(
         "{}#{}",
-        relative_path.display(),
+        rinx_index::relative_doc_href(&record.doc_path, doc_path),
         rinx_ast::entity_anchor(target)
     )
 }
