@@ -1,8 +1,8 @@
 #!/bin/bash
 # test_search.sh
 # Tests that `search` on rinx_site is on by default and load-bearing: the site
-# writes search_symbols.js, search.html and search.js, and `:ref:` links the
-# page; with `search = False` none is an output and that link is broken; and a
+# writes search_symbols.js, search.html, search.js and Pagefind's bundle in
+# _search/, and `:ref:` links the page; with `search = False` none is an output and that link is broken; and a
 # document that would be written to the search page fails the build while
 # analyzing, naming the document and the way out (ADR-053).
 
@@ -46,7 +46,7 @@ if ! OUTPUT=$($BAZEL build //docs:site 2>&1); then
     exit 1
 fi
 OUTPUTS=$(site_outputs //docs:site)
-for file in search_symbols.js search.html search.js; do
+for file in search_symbols.js search.html search.js _search; do
     if ! grep -q "_site_out/$file\$" <<< "$OUTPUTS"; then
         echo "ERROR: $file is not an output of a site with search."
         exit 1
@@ -54,6 +54,12 @@ for file in search_symbols.js search.html search.js; do
 done
 if ! grep -q '^rinxSearchSymbols({"version":1,.*});$' "$SITE/search_symbols.js"; then
     echo "ERROR: search_symbols.js is not the one call the script expects."
+    exit 1
+fi
+# The one file naming the pages of the index: a bundle finding nothing has one.
+PAGES=$(grep -o '"page_count":[0-9]*' "$SITE/_search/pagefind-entry.json" | grep -o '[0-9]*$')
+if [ "${PAGES:-0}" -lt 50 ] || [ ! -f "$SITE/_search/pagefind.js" ]; then
+    echo "ERROR: _search/ does not hold the full text of the site, but ${PAGES:-no} pages."
     exit 1
 fi
 if ! grep -q 'data-search-page' "$SITE/search.html"; then
@@ -76,8 +82,17 @@ if ! grep -q "broken ref 'search'" <<< "$OUTPUT"; then
     echo "ERROR: :ref:\`search\` resolved although the site has no search page."
     exit 1
 fi
-if site_outputs //docs:site | grep -E '_site_out/search(_symbols\.js|\.html|\.js)$'; then
+if site_outputs //docs:site | grep -E '_site_out/(_search|search(_symbols\.js|\.html|\.js))$'; then
     echo "ERROR: a site with search = False writes the files above."
+    exit 1
+fi
+# Not even the tool, or Bazel would download a binary the site never runs.
+if $BAZEL cquery 'deps(//docs:site)' 2>/dev/null | grep pagefind; then
+    echo "ERROR: a site with search = False depends on Pagefind above."
+    exit 1
+fi
+if grep -q 'data-pagefind' -r bazel-bin/docs/site_site_out --include='*.html'; then
+    echo "ERROR: a page of a site with search = False has attributes for Pagefind."
     exit 1
 fi
 echo "SUCCESS: search = False writes and links nothing."

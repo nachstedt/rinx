@@ -7,6 +7,11 @@ one to HTML (Phase 3: render) using the rinx worker binary.
 
 load("//:providers.bzl", "RinxInfo", "RinxInventoryInfo")
 load("//rules:lsp_manifest.bzl", "lsp_file", "lsp_label")
+load("//rules:pagefind.bzl", "run_pagefind")
+
+def _pagefind_label(search):
+    """The default of `_pagefind`: none where it would be downloaded for nothing."""
+    return Label("//rules/pagefind") if search else None
 
 def _compile_diagrams(ctx, plantuml, puml_dir, doc_path):
     """Compiles one document's diagram sources to SVG, returning the SVG dir.
@@ -285,6 +290,7 @@ def _rinx_site_impl(ctx):
 
     html_files = []
     warnings_files = []
+    search_pages = []
     for ast_file in ast_list:
         doc_path = ast_file.short_path.removesuffix(".ast")
         html_out = ctx.actions.declare_file(
@@ -333,6 +339,16 @@ def _rinx_site_impl(ctx):
             puml_dir = ctx.actions.declare_directory(ctx.label.name + "_puml/" + doc_path)
             render_args.extend(["--diagram-outdir", puml_dir.path])
             render_outputs.append(puml_dir)
+
+        # What the full-text search reads of the document: its body, without
+        # the template or anything the navigation decides. The cache firewall
+        # in front of Pagefind, as the directory above is in front of the JVM,
+        # and declared beside the site for the same reason.
+        if ctx.attr.search:
+            search_file = ctx.actions.declare_file(ctx.label.name + "_search/" + doc_path + ".html")
+            render_args.extend(["--search-output", search_file.path])
+            render_outputs.append(search_file)
+            search_pages.append(struct(search_file = search_file, site_path = doc_path + ".html"))
         embeds_file = embeds_by_doc.get(doc_path)
         if embeds_file:
             render_args.extend(["--embeds", embeds_file.path])
@@ -358,6 +374,19 @@ def _rinx_site_impl(ctx):
         if puml_dir:
             puml_dirs.append(puml_dir)
             svg_dirs.append(_compile_diagrams(ctx, plantuml, puml_dir, doc_path))
+
+    # ── Phase 3.5: full-text search ───────────────────────────────────────────
+    # One action over every document, since what a word is worth on one page
+    # depends on all the others.
+    if ctx.attr.search:
+        bundle = ctx.actions.declare_directory(ctx.label.name + "_site_out/_search")
+        run_pagefind(
+            ctx,
+            pagefind = ctx.attr._pagefind[DefaultInfo].files_to_run,
+            pages = search_pages,
+            output = bundle,
+        )
+        search_outputs.append(bundle)
 
     # ── Phase 4: Bundle Images ────────────────────────────────────────────────
     # The diagrams this site just compiled, plus the pictures its authors wrote.
@@ -645,8 +674,9 @@ rinx_site = rule(
         "search": attr.bool(
             default = True,
             doc = "Whether the site has a search: `search_symbols.js`, the names and titles it " +
-                  "finds, and `search.html`, the page listing every result, which `:ref:` links as " +
-                  "`search`. On by default, as in Sphinx. A document named `search` in the " +
+                  "finds, `_search/`, the full text of every document as Pagefind indexes it, and " +
+                  "`search.html`, the page listing every result, which `:ref:` links as `search`. " +
+                  "On by default, as in Sphinx. A document named `search` in the " +
                   "workspace's root would be written to the same page, and needs this off (ADR-053).",
         ),
         "strict_links": attr.bool(
@@ -668,6 +698,12 @@ rinx_site = rule(
             executable = True,
             cfg = "exec",
             doc = "The rinx binary.",
+        ),
+        "_pagefind": attr.label(
+            default = _pagefind_label,
+            executable = True,
+            cfg = "exec",
+            doc = "The tool building the full-text search index. None with `search = False`.",
         ),
         "_plantuml": attr.label(
             default = Label("//:plantuml_tool"),
