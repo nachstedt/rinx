@@ -20,7 +20,7 @@ use rinx_ast::{Domain, ResolvedLanguage};
 use rinx_entity::EntitySchema;
 use rinx_index::DomainIndex;
 use rinx_parser::{DefaultRole, ParserConfig};
-use rinx_renderer::config::SiteConfig;
+use rinx_renderer::config::{SiteConfig, SiteLanguage};
 use unicode_normalization::UnicodeNormalization;
 
 use crate::files::DeclaredReads;
@@ -263,6 +263,8 @@ pub struct ProjectSettings {
     pub numfig_secnum_depth: usize,
     /// The language a code block with none of its own is highlighted as.
     pub highlight_language: ResolvedLanguage,
+    /// The language the documents are written in.
+    pub language: SiteLanguage,
     /// How findings are reported, by what the declared `extensions` explain.
     pub strictness: Strictness,
     /// Whether a broken reference fails the build — a `rinx_site`'s
@@ -309,6 +311,7 @@ impl Default for ProjectSettings {
             numfig: false,
             numfig_secnum_depth: rinx_index::DEFAULT_NUMFIG_SECNUM_DEPTH,
             highlight_language: ResolvedLanguage::default(),
+            language: SiteLanguage::default(),
             strictness: Strictness::default(),
             strict_links: false,
             intersphinx: IntersphinxSettings::default(),
@@ -446,6 +449,7 @@ impl ProjectModel {
             numfig: self.settings.numfig,
             numfig_secnum_depth: self.settings.numfig_secnum_depth,
             highlight_language: self.settings.highlight_language.clone(),
+            language: self.settings.language.clone(),
             ..SiteConfig::default()
         }
     }
@@ -792,6 +796,17 @@ mod tests {
         // Then
         assert_eq!(config.project, "Docs");
         assert_eq!(config.root_doc, "contents");
+    }
+
+    #[test]
+    fn test_site_config_takes_the_language_of_a_project_declaring_no_site() {
+        // Given
+        let mut model = bazel();
+        model.settings.site = None;
+        model.settings.language = SiteLanguage::parse("de").unwrap();
+
+        // When / Then
+        assert_eq!(model.site_config("index").language.as_str(), "de");
     }
 
     #[test]

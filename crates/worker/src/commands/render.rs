@@ -86,7 +86,7 @@ pub(super) fn process_render(
     )?;
     let search_document = index
         .search
-        .then(|| renderer::render_search_document(&render_output, &doc));
+        .then(|| renderer::render_search_document(&render_output, &doc, &config.language));
     Ok(RenderedPage {
         html,
         search_document,

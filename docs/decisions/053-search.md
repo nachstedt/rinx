@@ -361,6 +361,29 @@ Its results are put between the names (§2) when they arrive:
   does. A click on the row now under the pointer then only selects it.
 - A query without a word (`:=`) is not given to Pagefind.
 
+### 7. Pages left out, and the language
+
+**`:no-search:`** at the head of a document, and its older name `:nosearch:`,
+leave it out of the full text, whatever value they have. The renderer decides
+that, when it writes the search file: the file is a page with no text, so Bazel
+gets the output it declared and the published page doesn't change. As in
+Sphinx, objects are still found by name. Sphinx drops the page's title,
+headings and index entries, though, and here `search_symbols.js` keeps them:
+the field is about the text, and a title says where a reader can go. The class
+`no-search`, with which Sphinx skips a part of a page, is not supported.
+
+**`language`** in `rinx.toml` is the `lang` of every page and search file.
+Pagefind makes an index for each language it finds, with the stemmer of that
+language if it has one, and the script loads the one for the page's `lang`: the
+same tag, else the tag's first part, else the index with the most pages. So a
+template with a fixed `lang="en"` on a German site still loads the German one.
+Since all search files of a site have one language, there is only ever one.
+
+The value is checked for the form of a BCP 47 tag, after Sphinx's `_` became
+`-`. A library for tags (`oxilangtag`, `icu_locale_core`) would add a dependency
+for a check of a few lines, and wouldn't know Sphinx's `sr@latin`. Labels of
+rinx's own stay English: translating them is a feature of its own.
+
 ## Alternatives considered
 
 - **Linking the `pagefind` crate.** 90 new crates, among them `selectors`,

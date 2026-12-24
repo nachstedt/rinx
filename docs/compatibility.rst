@@ -196,7 +196,9 @@ Block-level elements
    * - Field lists
      - 🔶
      - - Only a document's leading field list, which may stand below comments
-         and targets, is read, and only ``:orphan:`` is interpreted.
+         and targets, is read, and only ``:orphan:`` and ``:no-search:``
+         (``:nosearch:``) are interpreted.
+       - A ``:no-search:`` page is still found by its title and sections.
        - Field lists are shown as text, and so are a leading ``:abstract:`` and
          ``:dedication:``, which docutils makes topics of.
    * - :ref:`Option lists <option-lists>`
@@ -884,6 +886,11 @@ Document structure
    * - Search page (``search.html``)
      - ✅ ℹ️
      - - Opened from disk, a site finds names and titles only.
+   * - Language of the site (``language``)
+     - 🔶
+     - - Set in ``rinx.toml``: the pages' ``lang`` and the search's word forms.
+       - Labels such as "Note" stay English, and no translations
+         (``locale_dirs``) are read.
 
 Diagnostics
 -----------

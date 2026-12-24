@@ -260,6 +260,10 @@ does not write it; the VS Code extension asks for it with
        document ``search.rst`` in the workspace's root would be written to the
        search page too, and one in a directory ``_search`` there into the
        index, so such a site has to rename them or turn the search off.
+
+       A page that starts with the field ``:no-search:``, or ``:nosearch:`` as
+       Sphinx used to call it, is left out of the full text. Its title,
+       sections and names are still found.
    * - ``strict_links``
      - If ``True``, a broken cross-reference fails the build instead of only
        printing a warning. Off by default.
@@ -300,6 +304,14 @@ freely.
    * - ``root_doc``
      - The document every other one hangs off, without ``.rst``. Defaults to
        ``index``.
+   * - ``language``
+     - The language the pages are written in, as a code such as ``de``,
+       ``pt-BR`` or, in Sphinx's spelling, ``pt_BR``. Browsers, screen readers
+       and translators go by it, and the full-text search finds other forms of
+       a word in the languages `Pagefind supports
+       <https://pagefind.app/docs/multilingual/>`__. Defaults to ``en``.
+       Unlike Sphinx's setting of the same name, it translates none of rinx's
+       own labels, such as "Note", "Search" and "Index".
    * - ``highlight_language``
      - The language of code blocks that name none, like Sphinx's setting of
        the same name. A name that matches no language fails the build.
@@ -395,6 +407,15 @@ default template. A custom template can use the ``version_switcher`` variable
 the same way: it holds ``json_url`` and ``script``, the script's path relative
 to the page. When ``versions.json`` cannot be fetched, which is the case for a
 build opened from disk, the menu stays hidden.
+
+The language in a custom template
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A template gets the site's ``language`` as the code HTML expects:
+
+.. code-block:: html
+
+   <html lang="{{ language }}">
 
 Search in a custom template
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~

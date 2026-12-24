@@ -15,7 +15,7 @@ use std::collections::BTreeMap;
 
 use rinx_entity::needs_conf::ReportEntry;
 use rinx_pyconf::{BoundValue, ModuleReading, Value, ValueKind};
-use rinx_renderer::config::{PepBaseUrl, RfcBaseUrl};
+use rinx_renderer::config::{PepBaseUrl, RfcBaseUrl, SiteLanguage};
 
 use super::conf_eval::ExecutedValue;
 
@@ -33,7 +33,8 @@ pub(crate) const MIGRATION_SETTINGS: &[&str] = &[
 /// The settings the server reads that a migration carries into the files it
 /// writes, beyond [`MIGRATION_SETTINGS`]: one bound to a value reading could
 /// not take is left at its default there too, so it is named in
-/// [`ConfFacts::unread`].
+/// [`ConfFacts::unread`]. So is `language`, which [`FactReader::check_language`]
+/// checks further.
 const CARRIED_SETTINGS: &[&str] = &[
     "root_doc",
     "master_doc",
@@ -115,6 +116,7 @@ pub(crate) fn read_conf_facts(
     for name in CARRIED_SETTINGS {
         reader.literal(name);
     }
+    reader.check_language();
     ConfFacts {
         project,
         version: release.or(version),
@@ -158,6 +160,22 @@ impl<'a> FactReader<'a> {
 
     fn unread(&mut self, name: &str) {
         self.unread.push(name.to_string());
+    }
+
+    /// Records a `language` the server has to leave at its default, too:
+    /// unlike the other settings it reads, one of the right type may still
+    /// name none, such as `german`.
+    fn check_language(&mut self) {
+        let Some(value) = self.literal("language") else {
+            return;
+        };
+        let is_usable = value.kind == ValueKind::None
+            || value
+                .as_str()
+                .is_some_and(|code| SiteLanguage::parse(code).is_ok());
+        if !is_usable {
+            self.unread("language");
+        }
     }
 
     fn string(&mut self, name: &str) -> Option<String> {
@@ -323,6 +341,21 @@ mod tests {
 
         // Then
         assert_eq!(found.unread, ["rst_epilog"]);
+    }
+
+    #[test]
+    fn test_read_conf_facts_names_a_language_no_site_can_have_as_unread() {
+        // When / Then
+        for text in [
+            "language = 'german'\n",
+            "language = 3\n",
+            "language = find()\n",
+        ] {
+            assert_eq!(facts(text).unread, ["language"], "{text}");
+        }
+        for text in ["language = 'pt_BR'\n", "language = None\n", ""] {
+            assert!(facts(text).unread.is_empty(), "{text}");
+        }
     }
 
     #[test]

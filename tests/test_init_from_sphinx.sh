@@ -73,6 +73,10 @@ if ! grep -q 'Spliced in by' "$SITE/index.html"; then
     echo "ERROR: the included fragment did not reach the page."
     exit 1
 fi
+if ! grep -q '^<html lang="en-GB">$' "$SITE/index.html"; then
+    echo "ERROR: conf.py's language did not reach the page."
+    exit 1
+fi
 echo "SUCCESS: the migrated project builds, with exactly Sphinx's documents."
 
 echo "=== Migrating again ==="

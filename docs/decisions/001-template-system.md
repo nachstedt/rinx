@@ -58,7 +58,7 @@ A single `default.css` file is emitted into the site output root directory. Each
 
 ## Configuration
 
-Site metadata — project name and version — is specified in a single `rinx.toml` configuration file. File paths (template, CSS) are **not** part of the config file; they are passed as separate CLI flags (`--template`, `--config`) and as Bazel rule attributes (`template`, `config`, `css`).
+Site metadata — project name, version and language — is specified in a single `rinx.toml` configuration file. File paths (template, CSS) are **not** part of the config file; they are passed as separate CLI flags (`--template`, `--config`) and as Bazel rule attributes (`template`, `config`, `css`).
 
 **File paths in config rejected because:** Bazel runs build actions inside a sandbox where file paths are relocated (e.g., `bazel-out/darwin_x86_64-fastbuild/bin/...`). A config file referencing `template = "templates/default.html"` breaks because that relative path doesn't exist in the sandbox. Attempts to work around this (rewriting the config at build time) are fragile. Keeping file paths as CLI flags lets the build system resolve them correctly without touching the config content.
 

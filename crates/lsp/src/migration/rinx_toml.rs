@@ -6,7 +6,7 @@
 //! project with, so the built site looks as the preview did.
 
 use rinx_ast::ResolvedLanguage;
-use rinx_renderer::config::{PepBaseUrl, RfcBaseUrl};
+use rinx_renderer::config::{PepBaseUrl, RfcBaseUrl, SiteLanguage};
 use toml::{Table, Value};
 
 /// The site settings a migration writes.
@@ -19,6 +19,7 @@ pub(crate) struct SiteSettings {
     pub root_doc: String,
     pub numfig: bool,
     pub numfig_secnum_depth: usize,
+    pub language: SiteLanguage,
     pub highlight_language: ResolvedLanguage,
     pub pep_base_url: Option<PepBaseUrl>,
     pub rfc_base_url: Option<RfcBaseUrl>,
@@ -44,6 +45,9 @@ impl SiteSettings {
         }
         if self.root_doc != DEFAULT_ROOT_DOC {
             set("root_doc", Value::from(self.root_doc.as_str()));
+        }
+        if self.language != SiteLanguage::default() {
+            set("language", Value::from(self.language.as_str()));
         }
         if self.highlight_language != ResolvedLanguage::default() {
             set(
@@ -91,6 +95,7 @@ mod tests {
             root_doc: DEFAULT_ROOT_DOC.to_string(),
             numfig: false,
             numfig_secnum_depth: rinx_index::DEFAULT_NUMFIG_SECNUM_DEPTH,
+            language: SiteLanguage::default(),
             highlight_language: ResolvedLanguage::default(),
             pep_base_url: None,
             rfc_base_url: None,
@@ -119,6 +124,7 @@ mod tests {
             root_doc: "Doc/contents".to_string(),
             numfig: true,
             numfig_secnum_depth: 2,
+            language: SiteLanguage::parse("pt_BR").unwrap(),
             highlight_language: ResolvedLanguage::parse("python3").unwrap(),
             pep_base_url: Some(PepBaseUrl::parse("https://peps.example.org/").unwrap()),
             rfc_base_url: Some(RfcBaseUrl::parse("https://rfc.example.org/").unwrap()),
@@ -134,6 +140,7 @@ mod tests {
         assert_eq!(config.root_doc, "Doc/contents");
         assert!(config.numfig);
         assert_eq!(config.numfig_secnum_depth, 2);
+        assert_eq!(config.language, settings.language);
         assert_eq!(config.highlight_language, settings.highlight_language);
         assert_eq!(config.pep_base_url.as_str(), "https://peps.example.org/");
         assert_eq!(config.rfc_base_url.as_str(), "https://rfc.example.org/");

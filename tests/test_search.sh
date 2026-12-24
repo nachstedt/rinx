@@ -5,7 +5,8 @@
 # _search/, and `:ref:` links the page; with `search = False` none is an output
 # and that link is broken; and a document that would be written to the search
 # page or into the index fails the build while analyzing, naming the document
-# and the way out (ADR-053).
+# and the way out. A document opening with `:no-search:` is left out of the full
+# text, and the site's `language` is that of its pages and its index (ADR-053).
 
 set -euo pipefail
 
@@ -21,8 +22,9 @@ site_outputs() {
 
 SITE=bazel-bin/docs/site_site_out
 DOCUMENT=docs/index.rst
+CONFIG=docs/rinx.toml
 
-for file in search.rst _search BUILD.bazel docs/BUILD.bazel "$DOCUMENT"; do
+for file in search.rst _search BUILD.bazel docs/BUILD.bazel "$DOCUMENT" "$CONFIG"; do
     if [ -e "$file.bak" ] || { [[ "$file" = *search* ]] && [ -e "$file" ]; }; then
         echo "ERROR: $file (or its .bak) is in the way of this test."
         exit 1
@@ -31,10 +33,12 @@ done
 cp BUILD.bazel BUILD.bazel.bak
 cp docs/BUILD.bazel docs/BUILD.bazel.bak
 cp "$DOCUMENT" "$DOCUMENT.bak"
+cp "$CONFIG" "$CONFIG.bak"
 restore() {
     mv BUILD.bazel.bak BUILD.bazel
     mv docs/BUILD.bazel.bak docs/BUILD.bazel
     mv "$DOCUMENT.bak" "$DOCUMENT"
+    mv "$CONFIG.bak" "$CONFIG"
     rm -f search.rst _search/page.rst
     [ ! -d _search ] || rmdir _search
 }
@@ -73,6 +77,45 @@ if ! grep -q 'search.html">Search Page</a>' "$SITE/${DOCUMENT%.rst}.html"; then
     exit 1
 fi
 echo "SUCCESS: the site has a search and links it."
+
+echo "=== Testing a page left out of the full text, in a German site ==="
+{ printf ':no-search:\n\n'; cat "$DOCUMENT.bak"; } > "$DOCUMENT"
+{ echo 'language = "de_DE"'; cat "$CONFIG.bak"; } > "$CONFIG"
+if ! OUTPUT=$($BAZEL build //docs:site 2>&1); then
+    echo "ERROR: a site with a language and a page with :no-search: does not build:"
+    echo "$OUTPUT" | tail -20
+    exit 1
+fi
+PAGE="${DOCUMENT%.rst}.html"
+for page in "$PAGE" genindex.html py-modindex.html search.html; do
+    if ! grep -q '^<html lang="de-DE">$' "$SITE/$page"; then
+        echo "ERROR: $page does not have the site's language."
+        exit 1
+    fi
+done
+if grep -q 'no-search' "$SITE/$PAGE"; then
+    echo "ERROR: the field :no-search: is shown on the page."
+    exit 1
+fi
+if [ "$(grep -c . "bazel-bin/docs/site.search/$PAGE")" != 3 ]; then
+    echo "ERROR: Pagefind reads text of a page with :no-search:."
+    exit 1
+fi
+if ! grep -q "\"$PAGE\"" "$SITE/search_symbols.js"; then
+    echo "ERROR: a page with :no-search: is not found by its title."
+    exit 1
+fi
+# One index, in German, of every page but the one left out.
+if ! grep -q '"languages":{"de-de":{[^}]*"page_count":'"$((PAGES - 1))}}" \
+    "$SITE/_search/pagefind-entry.json"; then
+    echo "ERROR: the index is not a German one of $((PAGES - 1)) pages:"
+    cat "$SITE/_search/pagefind-entry.json"
+    exit 1
+fi
+cp "$DOCUMENT.bak" "$DOCUMENT"
+cp "$CONFIG.bak" "$CONFIG"
+printf '\n:ref:`search`\n' >> "$DOCUMENT"
+echo "SUCCESS: the page is left out of the text only, and the index is German."
 
 echo "=== Testing a site with search = False has none ==="
 # The `:ref:` is a broken link now, which strict_links would turn into a

@@ -28,10 +28,10 @@ pub struct Document {
     ///
     /// Deliberately *not* general field-list support: only the field list at
     /// the head of a document is read, below at most comments and other blocks
-    /// that show nothing, values stay raw strings, and nothing renders it. That is where Sphinx requires
-    /// `:orphan:`, which is the one field that currently means anything, so
-    /// this is the minimum needed rather than a half-built version of a
-    /// construct that deserves its own implementation.
+    /// that show nothing, values stay raw strings, and nothing renders it. That
+    /// is where Sphinx requires `:orphan:` and `:no-search:`, the fields that
+    /// currently mean anything, so this is the minimum needed rather than a
+    /// half-built version of a construct that deserves its own implementation.
     #[serde(default)]
     pub metadata: BTreeMap<String, String>,
     /// The files whose text was spliced into this document by `.. include::`

@@ -55,6 +55,7 @@ const READ_SETTINGS: &[&str] = &[
     "numfig",
     "numfig_secnum_depth",
     "highlight_language",
+    "language",
     "extensions",
     "intersphinx_mapping",
     "intersphinx_cache_limit",

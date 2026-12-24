@@ -133,7 +133,7 @@ Differences from Sphinx
   Sphinx always shows a full stop.
 - A definition cannot have a classifier (``term : classifier``).
 - Field lists (``:name: value``) are shown as text, except for the
-  ``:orphan:`` at the top of a page.
+  ``:orphan:`` and ``:no-search:`` at the top of a page.
 
 See also
 --------

@@ -76,7 +76,7 @@ since it runs Bazel wherever it is asked to.
 
 `MigrationFinding` names each case:
 
-- a setting `conf.py` computes;
+- a setting `conf.py` computes, or whose value rinx does not take;
 - an `intersphinx_mapping` entry, which needs a pinned `rinx_inventory`
   that cannot be written without fetching;
 - a file outside the source root;
@@ -94,6 +94,11 @@ The settings only a migration needs (`project`, `version`/`release`,
 `modindex_common_prefix`) are read quietly in `ConfFacts`. A computed one is
 a migration finding, not a squiggle in `conf.py`, because it changes nothing
 the editor shows. A `conf.py` run is still asked for them.
+
+`language` is written to `rinx.toml` unless it is Sphinx's default, as the tag
+a page's `<html lang>` gets (`zh_CN` is `zh-CN`). One that is no language code,
+such as `german`, is a finding like a computed one. `None`, which Sphinx's
+quickstart used to write, is the default there too, and so no finding.
 
 A search needs no attribute, being on by default as in Sphinx. Only a project
 whose `search.rst` lies in the workspace's root gets `search = False`, since

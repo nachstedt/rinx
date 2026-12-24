@@ -133,6 +133,7 @@ pub fn render_page(
         body => minijinja::Value::from_safe_string(body.to_string()),
         project => &config.project,
         version => &config.version,
+        language => config.language.as_str(),
         css_path => minijinja::Value::from_safe_string(meta.css_path.to_string()),
         page_title => meta.page_title,
         nav_groups => &meta.nav_groups,
