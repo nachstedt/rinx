@@ -298,10 +298,24 @@ relative `baseUrl` is mangled (`/../../library/…`). Result URLs come
 percent-encoded and are used as they are.
 
 `--keep-index-url` is passed, as `file://`-style links to `index.html` are what
-rinx writes everywhere. Two runs over the same input gave identical bytes.
+rinx writes everywhere.
+
+Pagefind numbers the pages in the order the file system lists them, and the
+numbers are in the index: the same pages, copied to a `tmpfs` in two orders,
+gave different bytes. Its command line has no option for the order. The build
+therefore uses the service mode of the same binary, which Pagefind's own
+Node.js and Python packages drive, and adds one page after the other, sorted by
+path (`rules/pagefind/index_pages.sh.tpl`). Two runs over the same pages then
+give identical bytes, whatever the file system.
+
+A site with nothing to index makes Pagefind's command line fail, and a bundle
+without a language makes `pagefind.js` throw. The build then indexes a page
+whose only word is a letter of Linear A, so the bundle works and finds nothing.
 
 For CPython the bundle is 8.5 MB, and a search takes 50 ms (median) on a local
-server. A search loads only the parts it needs. Indexing takes 3 s.
+server. A search loads only the parts it needs. Indexing takes 6 s and
+about 550 MB of memory at its peak. The command line takes 3 s, as it parses
+pages in parallel: that is the price of the order.
 
 ## Alternatives considered
 

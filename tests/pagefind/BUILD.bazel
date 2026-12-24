@@ -1,0 +1,52 @@
+"""Tests for the tool building a site's full-text search index.
+
+Its own package, rather than beside the tool, because every module depending on
+rinx loads that one and rules_shell is a dev dependency only.
+
+  bazel test //tests/pagefind:all
+"""
+
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+load("//rules:pagefind.bzl", "pagefind_tool")
+load(":defs.bzl", "search_bundle")
+
+search_bundle(
+    name = "bundle",
+    pages = {
+        "guide.html": "guide/ä b.html",
+        "start.html": "index.html",
+    },
+)
+
+search_bundle(name = "bundle_of_no_pages")
+
+# What `//rules/pagefind` is on a platform Pagefind has no binary for.
+pagefind_tool(name = "unsupported_platform")
+
+# Fails the tests of refused pages rather than the machine, should they not be
+# refused: Pagefind itself allocates without end when given some of them.
+pagefind_tool(
+    name = "stuck_tool",
+    answer_timeout = 1,
+    binary = "stuck_pagefind.sh",
+)
+
+sh_test(
+    name = "pagefind_test",
+    size = "small",
+    srcs = ["pagefind_test.sh"],
+    args = [
+        "$(rootpath //rules/pagefind)",
+        "$(rootpath :unsupported_platform)",
+        "$(rootpath :stuck_tool)",
+        "$(rootpath :bundle)",
+        "$(rootpath :bundle_of_no_pages)",
+    ],
+    data = [
+        ":bundle",
+        ":bundle_of_no_pages",
+        ":stuck_tool",
+        ":unsupported_platform",
+        "//rules/pagefind",
+    ],
+)

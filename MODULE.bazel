@@ -94,6 +94,43 @@ filegroup(
 """,
 )
 
+# ── Pagefind ──────────────────────────────────────────────────────────────────
+
+# Builds a site's full-text search index (`rules/pagefind.bzl`, ADR 053): the
+# plain binaries of one release, not the larger "extended" ones. Only the one
+# for the platform an action runs on is ever downloaded. An upgrade changes the
+# version in all four, and may change what `rules/pagefind/index_pages.sh.tpl`
+# relies on; `//tests/pagefind` checks that.
+bazel_dep(name = "platforms", version = "1.1.0")
+
+http_archive(
+    name = "pagefind_linux_x86_64",
+    urls = ["https://github.com/Pagefind/pagefind/releases/download/v1.6.0/pagefind-v1.6.0-x86_64-unknown-linux-musl.tar.gz"],
+    sha256 = "004d40c9a644c995dadc42b8031196c6f17e7a6dacf9a6c15c63286dd6ead5f2",
+    build_file_content = """exports_files(["pagefind"])""",
+)
+
+http_archive(
+    name = "pagefind_linux_aarch64",
+    urls = ["https://github.com/Pagefind/pagefind/releases/download/v1.6.0/pagefind-v1.6.0-aarch64-unknown-linux-musl.tar.gz"],
+    sha256 = "ad286f25e3109a2c6c740bb46998f75e1eae93df41f64c4699f0c2bc8db101ce",
+    build_file_content = """exports_files(["pagefind"])""",
+)
+
+http_archive(
+    name = "pagefind_macos_x86_64",
+    urls = ["https://github.com/Pagefind/pagefind/releases/download/v1.6.0/pagefind-v1.6.0-x86_64-apple-darwin.tar.gz"],
+    sha256 = "2459b1ab8b5d27375a4aedf856f1d6060e5508d18a769238d672c07eaca2fe96",
+    build_file_content = """exports_files(["pagefind"])""",
+)
+
+http_archive(
+    name = "pagefind_macos_aarch64",
+    urls = ["https://github.com/Pagefind/pagefind/releases/download/v1.6.0/pagefind-v1.6.0-aarch64-apple-darwin.tar.gz"],
+    sha256 = "43f17bec7ad55947f06c8f9689a1ac2c5d1ea7c96294bceaa3cc4e7152c1cf55",
+    build_file_content = """exports_files(["pagefind"])""",
+)
+
 # ── Python toolchain ──────────────────────────────────────────────────────────
 
 bazel_dep(name = "rules_python", version = "2.0.0")
@@ -134,3 +171,8 @@ use_repo(pip, "pypi")
 # Node.js. The script itself is shipped to sites as a plain file, so no rule of
 # rinx's needs Node and a user of the module never resolves this.
 bazel_dep(name = "aspect_rules_js", version = "3.4.1", dev_dependency = True)
+
+# ── Shell tests ───────────────────────────────────────────────────────────────
+
+# `sh_test` for tests/pagefind/, which Bazel 9 no longer has built in.
+bazel_dep(name = "rules_shell", version = "0.8.0", dev_dependency = True)

@@ -32,6 +32,8 @@ the directory the launcher names in the `rinx.plantuml.fonts` property. The
 above remains for Java itself, which sets up its own fonts before it loads any.
 """
 
+load(":runfiles.bzl", "runfiles_path")
+
 # The oldest runtime the jar's ELK classes load on (class file version 65).
 _PLANTUML_JAVA_RUNTIME = "remotejdk_21"
 _PLANTUML_JAVA_LANGUAGE = "21"
@@ -99,20 +101,6 @@ _pin_java_runtime = transition(
     ],
 )
 
-def _runfiles_path(workspace_name, short_path):
-    """The path of a file below a runfiles directory, given its `short_path`.
-
-    Args:
-      workspace_name: the main repository's name, `ctx.workspace_name`.
-      short_path: the file's `short_path`, `../<repo>/...` for an external one.
-
-    Returns:
-      `<repo>/<path>`, the file's place below `<binary>.runfiles`.
-    """
-    if short_path.startswith("../"):
-        return short_path[len("../"):]
-    return workspace_name + "/" + short_path
-
 def _fontconfig_properties(font_dir, faces):
     """A Java `fontconfig.properties` mapping the logical fonts to font files.
 
@@ -138,7 +126,7 @@ def _fontconfig_properties(font_dir, faces):
 def _plantuml_tool_impl(ctx):
     binary = ctx.attr.binary[0][DefaultInfo]
     fonts = [f for f in ctx.files.fonts if f.extension == "ttf"]
-    font_dirs = {_runfiles_path(ctx.workspace_name, f.short_path).rpartition("/")[0]: None for f in fonts}
+    font_dirs = {runfiles_path(ctx.workspace_name, f.short_path).rpartition("/")[0]: None for f in fonts}
     if len(font_dirs) != 1:
         fail("the fonts must lie in one directory, not %s" % sorted(font_dirs))
     font_dir = font_dirs.keys()[0]
@@ -148,7 +136,7 @@ def _plantuml_tool_impl(ctx):
         output = executable,
         content = _LAUNCHER.format(
             fonts_dir = font_dir,
-            binary = _runfiles_path(ctx.workspace_name, binary.files_to_run.executable.short_path),
+            binary = runfiles_path(ctx.workspace_name, binary.files_to_run.executable.short_path),
             properties = _fontconfig_properties("$fonts", [f.basename[:-len(".ttf")] for f in fonts]),
         ),
         is_executable = True,
