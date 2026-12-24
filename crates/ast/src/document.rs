@@ -61,6 +61,11 @@ pub struct Document {
     pub entity_schema_hash: Option<String>,
 }
 
+/// The fields of a document's metadata that leave it out of the search,
+/// whatever their value: Sphinx's name, and its older one. Names are matched
+/// in this case only, as there.
+const NO_SEARCH_FIELDS: [&str; 2] = ["no-search", "nosearch"];
+
 impl Document {
     #[must_use]
     pub const fn new(path: String, nodes: Vec<Node>) -> Self {
@@ -73,6 +78,15 @@ impl Document {
             source_files: Vec::new(),
             entity_schema_hash: None,
         }
+    }
+
+    /// Whether the document opens with `:no-search:`, so that a search finds
+    /// neither its text nor its titles, only the objects it defines.
+    #[must_use]
+    pub fn is_left_out_of_search(&self) -> bool {
+        NO_SEARCH_FIELDS
+            .iter()
+            .any(|field| self.metadata.contains_key(*field))
     }
 
     /// The path a [`Span`]'s [`file`](Span::file) names, or this document's own
@@ -134,6 +148,22 @@ mod tests {
 
         // Then
         assert_eq!(doc.nodes.len(), 2);
+    }
+
+    #[test]
+    fn test_is_left_out_of_search_by_a_field_of_either_name_and_any_value() {
+        // Given
+        let with_field = |field: &str| {
+            let mut doc = Document::new("a.rst".to_string(), Vec::new());
+            doc.metadata.insert(field.to_string(), "false".to_string());
+            doc
+        };
+
+        // When / Then — in this case only
+        assert!(with_field("no-search").is_left_out_of_search());
+        assert!(with_field("nosearch").is_left_out_of_search());
+        assert!(!with_field("NoSearch").is_left_out_of_search());
+        assert!(!with_field("orphan").is_left_out_of_search());
     }
 
     #[test]

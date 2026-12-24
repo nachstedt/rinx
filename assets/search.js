@@ -137,7 +137,10 @@
     }
     const pages = data.pages.map(([path, title]) => ({ path, title }));
     for (const page of pages) {
-      add(page.title, -1, "page", "title", page, "", undefined);
+      // None if it is there for its objects only, as with `:no-search:`.
+      if (page.title) {
+        add(page.title, -1, "page", "title", page, "", undefined);
+      }
     }
     for (const [name, kind, page, anchor, title] of data.entries) {
       const [label, style] = data.kinds[kind];
@@ -280,7 +283,7 @@
   }
 
   // What a result shows. The page's title says where an entry is; for a page
-  // itself, which has its title as name, its path does.
+  // itself, which has its title as name, and one without a title its path does.
   function resultRow(entry, root) {
     return {
       href: linkTo(root, entry.page.path, entry.anchor),
@@ -288,7 +291,7 @@
       isCode: entry.style === "name",
       title: entry.title || "",
       kind: entry.kind,
-      where: entry.anchor ? entry.page.title : entry.page.path,
+      where: (entry.anchor && entry.page.title) || entry.page.path,
       excerpt: [],
     };
   }

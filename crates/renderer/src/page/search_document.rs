@@ -18,11 +18,6 @@ use super::page_title;
 use crate::RenderOutput;
 use crate::config::SiteLanguage;
 
-/// The fields of a document's metadata that leave it out of the full text,
-/// whatever their value: Sphinx's name, and its older one. Names are matched
-/// in this case only, as there.
-const NO_SEARCH_FIELDS: [&str; 2] = ["no-search", "nosearch"];
-
 /// The body `output` of `document` as a page for Pagefind, without what a
 /// search is not to find. Pagefind skips a file with no outer `<html>`.
 ///
@@ -39,7 +34,7 @@ pub fn render_search_document(
     document: &Document,
     language: &SiteLanguage,
 ) -> String {
-    if is_left_out_of_full_text(document) {
+    if document.is_left_out_of_search() {
         return search_page("", "", language);
     }
     let title = page_title(document);
@@ -52,13 +47,6 @@ pub fn render_search_document(
         )
     };
     search_page(&head, &searched_html(output), language)
-}
-
-/// Whether `document` says that the full-text search is not to find it.
-fn is_left_out_of_full_text(document: &Document) -> bool {
-    NO_SEARCH_FIELDS
-        .iter()
-        .any(|field| document.metadata.contains_key(*field))
 }
 
 /// `head`, a `<head>` element or nothing, and `body` as an HTML page.
@@ -215,10 +203,8 @@ mod tests {
             render_search_document(&output, &document, &SiteLanguage::default())
         };
 
-        // When / Then — whatever its value, but in this case only
+        // When / Then
         assert_eq!(guide("no-search"), empty);
-        assert_eq!(guide("nosearch"), empty);
-        assert_eq!(guide("NoSearch"), search_document(GUIDE, &index));
         assert_eq!(guide("orphan"), search_document(GUIDE, &index));
     }
 

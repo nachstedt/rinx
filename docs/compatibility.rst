@@ -198,7 +198,6 @@ Block-level elements
      - - Only a document's leading field list, which may stand below comments
          and targets, is read, and only ``:orphan:`` and ``:no-search:``
          (``:nosearch:``) are interpreted.
-       - A ``:no-search:`` page is still found by its title and sections.
        - Field lists are shown as text, and so are a leading ``:abstract:`` and
          ``:dedication:``, which docutils makes topics of.
    * - :ref:`Option lists <option-lists>`

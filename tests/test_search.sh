@@ -5,8 +5,8 @@
 # _search/, and `:ref:` links the page; with `search = False` none is an output
 # and that link is broken; and a document that would be written to the search
 # page or into the index fails the build while analyzing, naming the document
-# and the way out. A document opening with `:no-search:` is left out of the full
-# text, and the site's `language` is that of its pages and its index (ADR-053).
+# and the way out. A document opening with `:no-search:` is left out of the
+# search, and the site's `language` is that of its pages and its index (ADR-053).
 
 set -euo pipefail
 
@@ -78,7 +78,7 @@ if ! grep -q 'search.html">Search Page</a>' "$SITE/${DOCUMENT%.rst}.html"; then
 fi
 echo "SUCCESS: the site has a search and links it."
 
-echo "=== Testing a page left out of the full text, in a German site ==="
+echo "=== Testing a page left out of the search, in a German site ==="
 { printf ':no-search:\n\n'; cat "$DOCUMENT.bak"; } > "$DOCUMENT"
 { echo 'language = "de_DE"'; cat "$CONFIG.bak"; } > "$CONFIG"
 if ! OUTPUT=$($BAZEL build //docs:site 2>&1); then
@@ -101,8 +101,8 @@ if [ "$(grep -c . "bazel-bin/docs/site.search/$PAGE")" != 3 ]; then
     echo "ERROR: Pagefind reads text of a page with :no-search:."
     exit 1
 fi
-if ! grep -q "\"$PAGE\"" "$SITE/search_symbols.js"; then
-    echo "ERROR: a page with :no-search: is not found by its title."
+if grep -q "\"$PAGE\"" "$SITE/search_symbols.js"; then
+    echo "ERROR: a page with :no-search: and no objects is in search_symbols.js."
     exit 1
 fi
 # One index, in German, of every page but the one left out.
@@ -115,7 +115,7 @@ fi
 cp "$DOCUMENT.bak" "$DOCUMENT"
 cp "$CONFIG.bak" "$CONFIG"
 printf '\n:ref:`search`\n' >> "$DOCUMENT"
-echo "SUCCESS: the page is left out of the text only, and the index is German."
+echo "SUCCESS: the page is left out of the search, and the index is German."
 
 echo "=== Testing a site with search = False has none ==="
 # The `:ref:` is a broken link now, which strict_links would turn into a

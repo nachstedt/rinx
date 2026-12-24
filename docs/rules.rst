@@ -262,8 +262,8 @@ does not write it; the VS Code extension asks for it with
        index, so such a site has to rename them or turn the search off.
 
        A page that starts with the field ``:no-search:``, or ``:nosearch:`` as
-       Sphinx used to call it, is left out of the full text. Its title,
-       sections and names are still found.
+       Sphinx used to call it, is left out of the search, as in Sphinx: only
+       the API names, options and entities it defines are still found.
    * - ``strict_links``
      - If ``True``, a broken cross-reference fails the build instead of only
        printing a warning. Off by default.

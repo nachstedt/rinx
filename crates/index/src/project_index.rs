@@ -60,6 +60,13 @@ pub struct ProjectIndex {
     /// Per-document data, so it merges.
     #[serde(default)]
     pub documents: BTreeSet<String>,
+    /// The documents that open with `:no-search:`, whose titles and terms a
+    /// search leaves out ([`rinx_ast::Document::is_left_out_of_search`]).
+    ///
+    /// Written only where there is one, so an index without any keeps its
+    /// bytes. Per-document data, so it merges.
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub no_search_documents: BTreeSet<String>,
     /// Each document's `.. toctree::` directives, in document order, with
     /// their entries still unexpanded — a `:glob:` is stored as a pattern.
     ///
@@ -396,6 +403,7 @@ impl ProjectIndex {
 
         self.document_titles.extend(other.document_titles);
         self.documents.extend(other.documents);
+        self.no_search_documents.extend(other.no_search_documents);
         self.document_outlines.extend(other.document_outlines);
         self.toctrees.extend(other.toctrees);
         self.genindex_entries.extend(other.genindex_entries);
@@ -791,6 +799,30 @@ mod tests {
 
         // Then
         assert!(!index.search);
+    }
+
+    #[test]
+    fn test_no_search_documents_merge_and_are_written_only_where_there_are_any() {
+        // Given
+        let mut index = ProjectIndex::default();
+        let mut left_out = ProjectIndex::default();
+        left_out.no_search_documents.insert("a.rst".to_string());
+        assert!(
+            !serde_json::to_string(&index)
+                .unwrap()
+                .contains("no_search_documents")
+        );
+
+        // When
+        index.merge(left_out);
+        let read: ProjectIndex =
+            serde_json::from_str(&serde_json::to_string(&index).unwrap()).unwrap();
+
+        // Then
+        assert_eq!(
+            read.no_search_documents,
+            BTreeSet::from(["a.rst".to_string()])
+        );
     }
 
     #[test]

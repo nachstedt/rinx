@@ -1358,3 +1358,17 @@ fn test_a_diagram_caption_titles_its_name() {
         Some("Trying again")
     );
 }
+
+#[test]
+fn test_analyze_records_a_document_left_out_of_the_search() {
+    // Given
+    let searched = Document::new("a.rst".to_string(), Vec::new());
+    let mut left_out = Document::new("a.rst".to_string(), Vec::new());
+    left_out
+        .metadata
+        .insert("no-search".to_string(), String::new());
+
+    // When / Then
+    assert!(analyze(&searched).no_search_documents.is_empty());
+    assert!(analyze(&left_out).no_search_documents.contains("a.rst"));
+}

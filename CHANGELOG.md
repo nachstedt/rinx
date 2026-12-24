@@ -20,8 +20,8 @@ incompatible ways.
   needs. Where a site documents something
   called `search`, such as a function or a term, `` :any:`search` `` is now
   ambiguous: write the role of what is meant, such as `:py:func:` or `:term:`.
-  A page starting with `:no-search:` or `:nosearch:` is left out of the full
-  text.
+  A page starting with `:no-search:` or `:nosearch:` is left out, but for the
+  objects it defines.
 - `language` in `rinx.toml`, Sphinx's setting of that name: the `lang` of every
   page, also given to templates, and the language whose word forms the search
   knows. `rinx init --from-sphinx` and the language server take it from
