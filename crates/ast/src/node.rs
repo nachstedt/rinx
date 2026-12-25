@@ -25,6 +25,9 @@ pub enum Node {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         name: Option<String>,
         text: Vec<InlineNode>,
+        /// The classes of its element, which only Markdown writes.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        classes: Vec<String>,
         /// What a link names a Markdown heading by, where the library gives
         /// headings of its level a slug.
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -49,6 +52,9 @@ pub enum Node {
     },
     Paragraph {
         content: Vec<InlineNode>,
+        /// The classes of its element, which only Markdown writes.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        classes: Vec<String>,
         /// The lines the block was written over, as the parse's source map
         /// records them.
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -86,6 +92,9 @@ pub enum Node {
     BulletList {
         bullet: char,
         items: Vec<ListItem>,
+        /// The classes of its element, which only Markdown writes.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        classes: Vec<String>,
     },
     /// An enumerated (ordered) list.
     ///
@@ -99,25 +108,29 @@ pub enum Node {
     EnumeratedList {
         start: Enumerator,
         items: Vec<ListItem>,
+        /// The classes of its element, which only Markdown writes.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        classes: Vec<String>,
     },
     DefinitionList {
         items: Vec<DefinitionListItem>,
-        /// The classes of its element, which only a Markdown list has.
+        /// The classes of its element, which only Markdown writes.
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         classes: Vec<String>,
     },
     /// An option list (`-h, --help  Show this help.`), documenting a
     /// program's command-line options. See [`OptionListItem`] for the
     /// option-marker grammar.
-    OptionList {
-        items: Vec<OptionListItem>,
-    },
+    OptionList { items: Vec<OptionListItem> },
     /// A table without options: a grid table (`+---+---+` / `|` / `=`
     /// ASCII-art syntax), a simple one or one in Markdown. `header_rows`
     /// is empty when the table has no `=`-separated header.
     Table {
         header_rows: Vec<TableRow>,
         body_rows: Vec<TableRow>,
+        /// The classes of its element, which only Markdown writes.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        classes: Vec<String>,
         /// The lines the block was written over, as the parse's source map
         /// records them.
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -188,6 +201,9 @@ pub enum Node {
     BlockQuote {
         content: Vec<Node>,
         attribution: Option<Vec<InlineNode>>,
+        /// The classes of its element, which only Markdown writes.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        classes: Vec<String>,
         /// The lines the block was written over, as the parse's source map
         /// records them.
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -217,6 +233,7 @@ impl Node {
         Self::Paragraph {
             content,
             block: None,
+            classes: Vec::new(),
         }
     }
 
@@ -401,6 +418,7 @@ mod tests {
             text: Vec::new(),
             slug: None,
             block: None,
+            classes: Vec::new(),
         };
         let end = Node::SectionEnd {
             level: 2,
@@ -457,6 +475,7 @@ mod tests {
                 }],
             }],
             block: None,
+            classes: Vec::new(),
         };
 
         // When
@@ -476,6 +495,7 @@ mod tests {
             )])],
             attribution: Some(vec![InlineNode::Text("Sherlock Holmes".to_string())]),
             block: None,
+            classes: Vec::new(),
         };
 
         // When
@@ -520,6 +540,7 @@ mod tests {
             Node::Paragraph {
                 content: vec![InlineNode::Text("A.".to_string())],
                 block: None,
+                classes: Vec::new(),
             }
         );
         assert_eq!(
@@ -554,6 +575,7 @@ mod tests {
         let mut list = Node::BulletList {
             bullet: '-',
             items: vec![],
+            classes: Vec::new(),
         };
 
         // When / Then — a list's items are placed, not the list

@@ -15,13 +15,28 @@ use rinx_ast::{HeadingSlug, Node, TargetName};
 
 use crate::RenderCtx;
 
+/// Renders the target `node`. One that leads elsewhere writes nothing.
+pub(super) fn render_target(html: &mut String, node: &Node, ctx: &mut RenderCtx<'_>) {
+    match node {
+        Node::Target {
+            name,
+            destination: None,
+            ..
+        } => render_target_anchor(html, name.value(), ctx),
+        Node::AnonymousTarget {
+            destination: None, ..
+        } => render_anonymous_target_anchor(html, node, ctx),
+        _ => {}
+    }
+}
+
 /// Renders the label `name`: its `<a id>`, unless the page already holds the
 /// name — from an earlier definition of it — or it needs none of its
 /// own ([`rinx_ast::DocumentAnchors::needs_anchor`]).
 ///
 /// The name is claimed either way, so a later definition of it writes no
 /// anchor either.
-pub(crate) fn render_target_anchor(html: &mut String, name: &TargetName, ctx: &mut RenderCtx<'_>) {
+fn render_target_anchor(html: &mut String, name: &TargetName, ctx: &mut RenderCtx<'_>) {
     if let Some(id) = ctx.claim_target_id(Some(name))
         && ctx.anchors.needs_anchor(name)
     {
@@ -32,11 +47,7 @@ pub(crate) fn render_target_anchor(html: &mut String, name: &TargetName, ctx: &m
 /// Renders the internal anonymous target `target` as the `<a id>` the
 /// reference paired with it links — once, though an entity's template may
 /// show the section holding it twice.
-pub(crate) fn render_anonymous_target_anchor(
-    html: &mut String,
-    target: &Node,
-    ctx: &mut RenderCtx<'_>,
-) {
+fn render_anonymous_target_anchor(html: &mut String, target: &Node, ctx: &mut RenderCtx<'_>) {
     if let Some(id) = ctx.anonymous_links.take_anchor_of(target) {
         write_anchor(html, &id);
     }

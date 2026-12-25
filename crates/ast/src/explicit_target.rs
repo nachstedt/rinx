@@ -419,6 +419,7 @@ mod tests {
                     nodes: vec![embedded("Guide", "https://guide.example")],
                     block: None,
                 }],
+                classes: Vec::new(),
             },
         ];
 

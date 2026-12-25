@@ -321,6 +321,7 @@ mod tests {
             level: 1,
             text: vec![rinx_ast::InlineNode::Text("Getting Started".to_string())],
             block: None,
+            classes: Vec::new(),
         }];
 
         // When

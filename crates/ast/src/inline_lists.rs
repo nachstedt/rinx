@@ -281,6 +281,7 @@ mod tests {
                 level: 1,
                 text: text("title"),
                 block: None,
+                classes: Vec::new(),
             },
             Node::DefinitionList {
                 classes: Vec::new(),

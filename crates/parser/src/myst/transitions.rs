@@ -42,6 +42,7 @@ mod tests {
             name: None,
             text: Vec::new(),
             block: None,
+            classes: Vec::new(),
         };
         let above = [
             None,

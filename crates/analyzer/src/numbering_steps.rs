@@ -116,6 +116,7 @@ mod tests {
             level,
             text: vec![InlineNode::Text(title.to_string())],
             block: None,
+            classes: Vec::new(),
         }
     }
 

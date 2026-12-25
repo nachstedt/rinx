@@ -234,6 +234,7 @@ fn test_an_inline_target_takes_its_id_before_the_section_it_titles() {
             level: 2,
             text: vec![inline("The Setup")],
             block: None,
+            classes: Vec::new(),
         },
         Node::paragraph(vec![inline("the setup"), inline("the  set-up!")]),
     ];

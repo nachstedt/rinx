@@ -140,6 +140,7 @@ mod tests {
                 level: 1,
                 text: vec![InlineNode::Text("Title".to_string())],
                 block: None,
+                classes: Vec::new(),
             },
             Node::paragraph(vec![InlineNode::Text("Body".to_string())]),
         ];

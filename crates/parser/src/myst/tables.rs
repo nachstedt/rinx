@@ -43,6 +43,7 @@ impl Lowering<'_, '_> {
             header_rows: vec![head],
             body_rows,
             block: None,
+            classes: Vec::new(),
         }
     }
 

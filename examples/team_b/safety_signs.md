@@ -1,12 +1,12 @@
 ---
 myst:
-  enable_extensions: [attrs_inline]
+  enable_extensions: [attrs_block, attrs_inline, colon_fence, deflist]
 ---
 
 # Safety signs
 
-Braces directly behind some markup say more about it: a name to link to, classes for
-a stylesheet, and options.
+Braces directly behind some markup, or on a line above a block, say more about it: a
+name to link to, classes for a stylesheet, and options.
 
 ## In a sentence
 
@@ -33,3 +33,57 @@ align=center title="Every machine has a red button"}
 
 What has a name is found from anywhere: see [the red button](#red-button), {ref}`the
 plan <machine-plan>` and [the command](#halt).
+
+{#on-blocks .signs}
+## Above a block
+
+{#rule-one .important}
+{.wide}
+Read the signs before you start a machine. Classes add up over several lines.
+
+{.compact}
+- A list may have classes,
+- which are on the list as a whole.
+
+{#steps style=lower-alpha start=3}
+1. A numbered list may start anywhere
+2. and count in letters or Roman numerals.
+
+{#motto attribution="The *safety* officer"}
+> No product is worth an accident.
+
+{#sign-colours .striped}
+| Colour | Meaning |
+|--------|---------|
+| red    | stop    |
+| blue   | do      |
+
+{#stop-code lineno-start=10 emphasize-lines="2"}
+```python
+hall.warn()
+hall.stop()
+```
+
+{.legend}
+
+    code that is indented has classes, too
+
+{.terms}
+sign
+: what tells you something without words
+
+{#box .framed}
+:::notice
+A fence of colons without a directive.
+:::
+
+:::{table} Who may enter
+{#entry .striped}
+| Hall | Who      |
+|------|----------|
+| 3    | trained  |
+:::
+
+These names work as well: [](#on-blocks), [the first rule](#rule-one), [the
+steps](#steps), [the motto](#motto), [the colours](#sign-colours), [the
+code](#stop-code), [the box](#box) and [](#entry).

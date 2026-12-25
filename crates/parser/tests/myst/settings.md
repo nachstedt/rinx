@@ -149,3 +149,91 @@ a
 <string>:1: (WARNING/2) Invalid 'width' attribute value: '1x' [myst.attribute]
 <string>:1: (WARNING/2) Invalid 'width' attribute value: '2x' [myst.attribute]
 .
+
+[attrs_block] --myst-enable-extensions=attrs_block
+.
+{#myid1 .class1 .class2}
+{#myid2 .class3}
+My paragraph
+
+{attribution="Chris Sewell"}
+> Hallo
+.
+<document source="<string>">
+    <paragraph classes="class1 class2 class3" ids="myid2" names="myid2">
+        My paragraph
+    <block_quote>
+        <paragraph>
+            Hallo
+        <attribution>
+            Chris Sewell
+.
+
+[table_caption_attrs_block] --myst-enable-extensions=colon_fence,attrs_block
+.
+:::{table} Cap
+{#mytbl}
+{.striped}
+| a | b |
+|---|---|
+| 1 | 2 |
+:::
+.
+<document source="<string>">
+    <table classes="colwidths-auto striped" ids="mytbl" names="mytbl">
+        <title>
+            Cap
+        <tgroup cols="2">
+            <colspec colwidth="50">
+            <colspec colwidth="50">
+            <thead>
+                <row>
+                    <entry>
+                        <paragraph>
+                            a
+                    <entry>
+                        <paragraph>
+                            b
+            <tbody>
+                <row>
+                    <entry>
+                        <paragraph>
+                            1
+                    <entry>
+                        <paragraph>
+                            2
+.
+
+[table_caption_attrs_block_no_argument] --myst-enable-extensions=attrs_block
+.
+```{table}
+:align: center
+{.striped}
+
+| a | b |
+|---|---|
+| 1 | 2 |
+```
+.
+<document source="<string>">
+    <table align="center" classes="colwidths-auto striped">
+        <tgroup cols="2">
+            <colspec colwidth="50">
+            <colspec colwidth="50">
+            <thead>
+                <row>
+                    <entry>
+                        <paragraph>
+                            a
+                    <entry>
+                        <paragraph>
+                            b
+            <tbody>
+                <row>
+                    <entry>
+                        <paragraph>
+                            1
+                    <entry>
+                        <paragraph>
+                            2
+.

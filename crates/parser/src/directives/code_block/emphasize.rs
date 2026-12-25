@@ -26,17 +26,22 @@ pub(in crate::directives) fn resolve_emphasize_lines(
     let Some(written) = raw else {
         return Vec::new();
     };
-    let value = &written.value;
-    let span = written.span();
-
-    let mut report = |message: String| {
+    emphasized_lines(&written.value, line_count, |message| {
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::CodeBlockEmphasizeLinesInvalid,
             format!("{directive}: :emphasize-lines: {message}"),
-            span,
+            written.span(),
         ));
-    };
+    })
+}
 
+/// The lines of a block of `line_count` that `value` names, sorted and each
+/// once. What is wrong with an entry goes to `report`.
+pub(crate) fn emphasized_lines(
+    value: &str,
+    line_count: usize,
+    mut report: impl FnMut(String),
+) -> Vec<NonZeroU32> {
     let mut lines = BTreeSet::new();
     for part in value.split(',') {
         let part = part.trim();

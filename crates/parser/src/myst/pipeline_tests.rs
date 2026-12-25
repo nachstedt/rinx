@@ -22,6 +22,7 @@ fn quote(content: Vec<Node>) -> Node {
         content,
         attribution: None,
         block: None,
+        classes: Vec::new(),
     }
 }
 
@@ -51,10 +52,12 @@ fn test_blocks_nest_in_quotes_and_lists() {
     let numbered = Node::EnumeratedList {
         start: Enumerator::arabic(EnumeratorFormat::RightParen, 1),
         items: vec![item(vec![paragraph("d")])],
+        classes: Vec::new(),
     };
     let list = Node::BulletList {
         bullet: '-',
         items: vec![item(vec![paragraph("b"), paragraph("c"), numbered])],
+        classes: Vec::new(),
     };
     assert_eq!(nodes, [quote(vec![paragraph("a\nlazy"), list])]);
 }
@@ -70,7 +73,7 @@ fn test_a_tight_list_is_like_a_loose_one() {
 fn test_a_numbered_list_keeps_the_number_it_starts_with() {
     // Given
     let starts = ["0. a\n", "3. a\n7. b\n"].map(|source| match markdown(source).remove(0) {
-        Node::EnumeratedList { start, items } => (start, items.len()),
+        Node::EnumeratedList { start, items, .. } => (start, items.len()),
         node => panic!("a numbered list: {node:?}"),
     });
 

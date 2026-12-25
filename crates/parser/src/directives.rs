@@ -52,7 +52,7 @@ mod button_link;
 mod chart_options;
 mod classes;
 mod code_block;
-pub(crate) use code_block::Clip;
+pub(crate) use code_block::{Clip, emphasized_lines};
 mod conflicting_options;
 mod contents;
 mod data_table;
@@ -101,6 +101,7 @@ mod substitution;
 mod table;
 mod table_options;
 mod table_widths;
+mod targets_above;
 mod toctree;
 mod uml;
 

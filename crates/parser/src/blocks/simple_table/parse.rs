@@ -83,6 +83,7 @@ pub(crate) fn try_parse_simple_table(
             header_rows: all_rows,
             body_rows,
             block: None,
+            classes: Vec::new(),
         },
     ))
 }

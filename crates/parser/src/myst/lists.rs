@@ -20,10 +20,12 @@ impl Lowering<'_, '_> {
             ListKind::Bullet(bullet) => Node::BulletList {
                 bullet: bullet.as_char(),
                 items,
+                classes: Vec::new(),
             },
             ListKind::Ordered { start, delimiter } => Node::EnumeratedList {
                 start: numbered_from(start, delimiter),
                 items,
+                classes: Vec::new(),
             },
         }
     }

@@ -45,6 +45,7 @@ fn heading(map: &mut SourceMap, level: u8, title: &str, span: Option<Span>) -> N
         level,
         text: vec![InlineNode::Text(title.to_string())],
         block: span.map(|span| map.record_block_lines(span)),
+        classes: Vec::new(),
     }
 }
 
