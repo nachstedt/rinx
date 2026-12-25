@@ -22,10 +22,12 @@ arbitrary = { version = "1", features = ["derive"] }
 libfuzzer-sys = "0.4"
 lsp-server = "0.10"
 rinx_ast = { path = "../crates/ast" }
+rinx_index = { path = "../crates/index" }
 rinx_lsp = { path = "../crates/lsp" }
 rinx_markdown = { path = "../crates/markdown" }
 rinx_parser = { path = "../crates/parser" }
 rinx_pyconf = { path = "../crates/pyconf" }
+rinx_renderer = { path = "../crates/renderer" }
 serde_json = "1"
 
 [workspace]

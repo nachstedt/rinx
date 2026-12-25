@@ -361,7 +361,7 @@ fn nested_inline(core: Vec<InlineNode>, levels: usize) -> Vec<InlineNode> {
             InlineNode::Hyperlink {
                 text: content,
                 target: HyperlinkTarget::Uri {
-                    uri: format!("#{level}"),
+                    uri: rinx_ast::LinkAddress::new(&format!("#{level}")).expect("an address"),
                     title: rinx_ast::AdvisoryTitle::new("title"),
                 },
                 span: None,
