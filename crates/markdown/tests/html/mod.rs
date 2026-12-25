@@ -1,0 +1,202 @@
+//! The HTML of a document, as the specification's examples have it
+//! (markdown-it's `renderer`).
+
+#[path = "../plain_text/mod.rs"]
+mod plain_text;
+
+use rinx_markdown::{
+    Block, BlockKind, Document, Inline, InlineKind, Link, LinkDefinitions, List, ListKind, Options,
+    Text, normalize, normalize_link, normalize_link_text, parse, parse_inline,
+};
+
+/// The HTML of `source`.
+pub fn html(source: &str) -> String {
+    let source = normalize(source);
+    let options = Options { nesting_left: 1000 };
+    let Document {
+        blocks,
+        definitions: found,
+        ..
+    } = parse(&source, &options);
+    let mut definitions = LinkDefinitions::default();
+    for definition in found {
+        definitions.enter(definition);
+    }
+    let mut writer = Writer {
+        definitions: &definitions,
+        html: String::new(),
+    };
+    writer.blocks(&blocks, false);
+    writer.html
+}
+
+struct Writer<'d> {
+    definitions: &'d LinkDefinitions,
+    html: String,
+}
+
+impl Writer<'_> {
+    /// Writes `parts` one after the other.
+    fn write(&mut self, parts: &[&str]) {
+        self.html.extend(parts.iter().copied());
+    }
+
+    /// Writes `blocks`, those of an item of a tight list if `in_tight_list`.
+    fn blocks(&mut self, blocks: &[Block], in_tight_list: bool) {
+        for (index, block) in blocks.iter().enumerate() {
+            let is_last = index + 1 == blocks.len();
+            match &block.kind {
+                BlockKind::Paragraph(text) if in_tight_list => {
+                    self.text(text);
+                    self.write(&[if is_last { "" } else { "\n" }]);
+                }
+                BlockKind::Paragraph(text) => {
+                    self.write(&["<p>"]);
+                    self.text(text);
+                    self.write(&["</p>\n"]);
+                }
+                BlockKind::Heading { level, text } => {
+                    let level = level.number().to_string();
+                    self.write(&["<h", &level, ">"]);
+                    self.text(text);
+                    self.write(&["</h", &level, ">\n"]);
+                }
+                BlockKind::ThematicBreak => self.write(&["<hr />\n"]),
+                BlockKind::IndentedCode(text) => self.code("", text),
+                BlockKind::Fence(fence) => {
+                    let info = unescaped(fence.info.text);
+                    self.code(info.split_whitespace().next().unwrap_or(""), &fence.content);
+                }
+                BlockKind::BlockQuote(blocks) => {
+                    self.write(&["<blockquote>\n"]);
+                    self.blocks(blocks, false);
+                    self.write(&["</blockquote>\n"]);
+                }
+                BlockKind::List(list) => self.list(list),
+                BlockKind::Html(text) => self.write(&[&text.joined(), "\n"]),
+                BlockKind::TooDeep(text) => panic!("too deep: {text:?}"),
+            }
+        }
+    }
+
+    fn list(&mut self, list: &List) {
+        let (start, end) = match list.kind {
+            ListKind::Bullet(_) => ("<ul>\n".to_string(), "</ul>\n"),
+            ListKind::Ordered { start: 1, .. } => ("<ol>\n".to_string(), "</ol>\n"),
+            ListKind::Ordered { start, .. } => (format!("<ol start=\"{start}\">\n"), "</ol>\n"),
+        };
+        self.write(&[&start]);
+        for item in &list.items {
+            let starts_with_text = matches!(
+                item.blocks.first(),
+                Some(Block {
+                    kind: BlockKind::Paragraph(_),
+                    ..
+                }) if list.tight
+            );
+            let is_bare = starts_with_text || item.blocks.is_empty();
+            self.write(&["<li>", if is_bare { "" } else { "\n" }]);
+            self.blocks(&item.blocks, list.tight);
+            self.write(&["</li>\n"]);
+        }
+        self.write(&[end]);
+    }
+
+    fn code(&mut self, language: &str, text: &Text) {
+        self.write(&["<pre><code"]);
+        if !language.is_empty() {
+            self.write(&[" class=\"language-", &escaped(language), "\""]);
+        }
+        let end = if text.lines().is_empty() { "" } else { "\n" };
+        self.write(&[">", &escaped(&text.joined()), end, "</code></pre>\n"]);
+    }
+
+    fn text(&mut self, text: &Text) {
+        let options = Options { nesting_left: 1000 };
+        let inlines = parse_inline(text, self.definitions, &options);
+        self.inlines(&inlines.nodes);
+    }
+
+    fn inlines(&mut self, inlines: &[Inline]) {
+        for inline in inlines {
+            match &inline.kind {
+                InlineKind::Text(text) => self.write(&[&escaped(text)]),
+                InlineKind::Escaped(character) => self.write(&[&escaped(&character.to_string())]),
+                InlineKind::Entity(text) => self.write(&[&escaped(text)]),
+                InlineKind::Code(code) => {
+                    self.write(&["<code>", &escaped(&code.content), "</code>"]);
+                }
+                InlineKind::Emphasis(content) => self.element("em", content),
+                InlineKind::Strong(content) => self.element("strong", content),
+                InlineKind::Link(link) => {
+                    self.write(&["<a href=\"", &destination(link), "\"", &title(link), ">"]);
+                    self.inlines(&link.content);
+                    self.write(&["</a>"]);
+                }
+                InlineKind::Image(link) => {
+                    let description = escaped(&plain_text::of(&link.content));
+                    let source = destination(link);
+                    self.write(&["<img src=\"", &source, "\" alt=\"", &description, "\""]);
+                    self.write(&[&title(link), " />"]);
+                }
+                InlineKind::Autolink(autolink) => {
+                    let destination = escaped(&normalize_link(&autolink.destination()));
+                    let text = escaped(&normalize_link_text(&autolink.address));
+                    self.write(&["<a href=\"", &destination, "\">", &text, "</a>"]);
+                }
+                InlineKind::Html(html) => self.write(&[html]),
+                InlineKind::SoftBreak => self.write(&["\n"]),
+                InlineKind::HardBreak => self.write(&["<br />\n"]),
+            }
+        }
+    }
+
+    fn element(&mut self, name: &str, content: &[Inline]) {
+        self.write(&["<", name, ">"]);
+        self.inlines(content);
+        self.write(&["</", name, ">"]);
+    }
+}
+
+/// The `href` or `src` of `link`.
+fn destination(link: &Link) -> String {
+    escaped(&normalize_link(link.target.destination()))
+}
+
+/// The `title` attribute of `link`, if it has one.
+fn title(link: &Link) -> String {
+    let title = link.target.title();
+    title.map_or(String::new(), |title| {
+        format!(" title=\"{}\"", escaped(&title.text))
+    })
+}
+
+/// `text` with its escapes and entities replaced. The tree leaves them in a
+/// fence's info string, as `MyST` does not replace them there.
+fn unescaped(text: &str) -> String {
+    // A link's title follows the same rules. The space keeps a backslash at the
+    // end from escaping the quote.
+    let line = format!("[a](b \"{} \")", text.replace('"', "&quot;"));
+    let document = parse(&line, &Options { nesting_left: 0 });
+    let [block] = &document.blocks[..] else {
+        panic!("a paragraph: {document:?}");
+    };
+    let BlockKind::Paragraph(text) = &block.kind else {
+        panic!("a paragraph: {block:?}");
+    };
+    let definitions = LinkDefinitions::default();
+    let inlines = parse_inline(text, &definitions, &Options { nesting_left: 1 });
+    let InlineKind::Link(found) = &inlines.nodes[0].kind else {
+        panic!("a link: {inlines:?}");
+    };
+    let title = found.target.title();
+    title.map_or(String::new(), |title| title.text.trim_end().to_string())
+}
+
+/// `text` with the characters replaced that HTML reads as markup.
+fn escaped(text: &str) -> String {
+    text.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+}
