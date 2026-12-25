@@ -9,7 +9,8 @@ Contents of a page
 
    .. contents::
 
-A click on the title of a section leads back to the list.
+A click on the title of a section leads back to the list, unless the title holds
+a link.
 
 Part of a page
 --------------

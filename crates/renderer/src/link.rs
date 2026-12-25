@@ -13,6 +13,7 @@
 //! [`render_link`], which ask it, and never an `<a>` itself; the tests at the
 //! end of this module go over every kind of node, and over the sources.
 
+use std::cell::Cell;
 use std::fmt::{self, Write as _};
 use std::ops::{Deref, DerefMut};
 
@@ -27,6 +28,36 @@ pub(crate) enum LinkState {
     Inside,
 }
 
+/// The links of the page being rendered: whether one is open, and whether one
+/// has been written.
+#[derive(Debug)]
+pub(crate) struct Links {
+    state: LinkState,
+    /// Set by whoever writes an `<a>`; see [`draws_link`].
+    drawn: Cell<bool>,
+}
+
+impl Default for Links {
+    fn default() -> Self {
+        Self {
+            state: LinkState::Outside,
+            drawn: Cell::new(false),
+        }
+    }
+}
+
+impl Links {
+    /// A writer to `html` that knows whether a link is open, and tells when it
+    /// writes one.
+    pub(crate) const fn writer<'a>(&'a self, html: &'a mut String) -> LinkWriter<'a> {
+        LinkWriter {
+            html,
+            state: self.state,
+            drawn: Some(&self.drawn),
+        }
+    }
+}
+
 /// The HTML being written, together with whether a link may be written to it.
 ///
 /// What a function that writes a link takes in place of the `String`, so that
@@ -34,11 +65,28 @@ pub(crate) enum LinkState {
 pub(crate) struct LinkWriter<'a> {
     html: &'a mut String,
     state: LinkState,
+    /// [`Links::drawn`], for the page's own writer.
+    drawn: Option<&'a Cell<bool>>,
 }
 
+#[cfg(test)]
 impl<'a> LinkWriter<'a> {
+    /// A writer without a page, whose links nobody asks for.
     pub(crate) const fn new(html: &'a mut String, state: LinkState) -> Self {
-        Self { html, state }
+        Self {
+            html,
+            state,
+            drawn: None,
+        }
+    }
+}
+
+impl LinkWriter<'_> {
+    /// Notes that an `<a>` is written.
+    fn note_link(&self) {
+        if let Some(drawn) = self.drawn {
+            drawn.set(true);
+        }
     }
 
     /// Writes `content` as a link whose `<a>` has `attributes`, both already
@@ -49,7 +97,10 @@ impl<'a> LinkWriter<'a> {
         content: impl fmt::Display,
     ) {
         let _ = match self.state {
-            LinkState::Outside => write!(self.html, "<a {attributes}>{content}</a>"),
+            LinkState::Outside => {
+                self.note_link();
+                write!(self.html, "<a {attributes}>{content}</a>")
+            }
             LinkState::Inside => write!(self.html, "{content}"),
         };
     }
@@ -77,10 +128,11 @@ pub(crate) fn render_link(
     ctx: &mut RenderCtx<'_>,
     content: impl FnOnce(&mut String, &mut RenderCtx<'_>),
 ) {
-    if ctx.links == LinkState::Inside {
+    if ctx.links.state == LinkState::Inside {
         content(html, ctx);
         return;
     }
+    ctx.links.drawn.set(true);
     let _ = write!(html, "<a {attributes}>");
     render_inside_link(html, ctx, content);
     html.push_str("</a>");
@@ -92,9 +144,26 @@ pub(crate) fn render_inside_link(
     ctx: &mut RenderCtx<'_>,
     content: impl FnOnce(&mut String, &mut RenderCtx<'_>),
 ) {
-    let around = std::mem::replace(&mut ctx.links, LinkState::Inside);
+    let around = std::mem::replace(&mut ctx.links.state, LinkState::Inside);
     content(html, ctx);
-    ctx.links = around;
+    ctx.links.state = around;
+}
+
+/// Whether what `content` renders is drawn with a link, resolved or broken.
+///
+/// For a link that is not the author's own, as a heading's back to the
+/// `.. contents::` listing it: it gives way to one that is. Asked of the
+/// writing rather than of the nodes, since a `:numref:` may show its text
+/// alone, by what the index knows of its target.
+pub(crate) fn draws_link(
+    ctx: &mut RenderCtx<'_>,
+    content: impl FnOnce(&mut RenderCtx<'_>),
+) -> bool {
+    let before = ctx.links.drawn.replace(false);
+    content(ctx);
+    let drawn = ctx.links.drawn.get();
+    ctx.links.drawn.set(before || drawn);
+    drawn
 }
 
 #[cfg(test)]
@@ -145,7 +214,7 @@ mod tests {
         with_ctx(|ctx| {
             render_link(&mut html, "href=\"#a\"", ctx, |html, ctx| {
                 render_link(html, "href=\"#b\"", ctx, |html, _| html.push('b'));
-                assert_eq!(ctx.links, LinkState::Inside);
+                assert_eq!(ctx.links.state, LinkState::Inside);
             });
             render_link(&mut html, "href=\"#c\"", ctx, |html, _| html.push('c'));
         });
@@ -163,9 +232,68 @@ mod tests {
         with_ctx(|ctx| {
             render_inside_link(&mut html, ctx, |_, ctx| {
                 render_inside_link(&mut String::new(), ctx, |_, _| {});
-                assert_eq!(ctx.links, LinkState::Inside);
+                assert_eq!(ctx.links.state, LinkState::Inside);
             });
-            assert_eq!(ctx.links, LinkState::Outside);
+            assert_eq!(ctx.links.state, LinkState::Outside);
+        });
+    }
+
+    #[test]
+    fn test_links_writer_knows_the_state_and_notes_the_links_it_writes() {
+        for (state, expected) in [
+            (LinkState::Outside, "<a href=\"#x\">x</a>"),
+            (LinkState::Inside, "x"),
+        ] {
+            // Given
+            let links = Links {
+                state,
+                ..Links::default()
+            };
+            let mut html = String::new();
+
+            // When
+            links
+                .writer(&mut html)
+                .write_link(format_args!("href=\"#x\""), "x");
+
+            // Then
+            assert_eq!(html, expected);
+            assert_eq!(links.drawn.get(), state == LinkState::Outside);
+        }
+    }
+
+    #[test]
+    fn test_note_link_needs_no_page() {
+        // Given
+        let mut html = String::new();
+        let drawn = Cell::new(false);
+        let mut writer = LinkWriter::new(&mut html, LinkState::Outside);
+
+        // When / Then
+        writer.note_link();
+        writer.drawn = Some(&drawn);
+        writer.note_link();
+        assert!(drawn.get());
+    }
+
+    #[test]
+    fn test_draws_link_answers_for_its_own_content_and_forgets_no_link_before() {
+        // Given
+        let link = |ctx: &mut RenderCtx<'_>| {
+            render_link(&mut String::new(), "href=\"#a\"", ctx, |_, _| {});
+        };
+
+        with_ctx(|ctx| {
+            // When / Then
+            assert!(!draws_link(ctx, |_| {}));
+            let around = draws_link(ctx, |ctx| {
+                assert!(draws_link(ctx, link));
+                assert!(!draws_link(ctx, |_| {}));
+            });
+            assert!(around);
+            assert!(!draws_link(ctx, |ctx| {
+                render_inside_link(&mut String::new(), ctx, |_, ctx| link(ctx));
+            }));
         });
     }
 

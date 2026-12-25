@@ -31,6 +31,7 @@ use super::target_anchor::{render_anonymous_target_anchor, render_target_anchor}
 use super::uml::render_uml_directive;
 use crate::RenderCtx;
 use crate::inline::render_inline;
+use crate::link::draws_link;
 use crate::nav::{expand_toctree_entries, write_nav_list};
 
 /// Renders the `<li>` elements shared by both list kinds.
@@ -287,8 +288,15 @@ fn render_heading(
     // `none` wraps it in a link back to the table of contents — cloned out of
     // the map up front, since the map lives on `ctx` and every call below
     // needs `ctx` mutably too. `contents.rs`'s doc comment explains why this
-    // is only ever populated *before* the heading renders.
-    let backlink_href = id.and_then(|id| ctx.contents_backlinks.get(id)).cloned();
+    // is only ever populated *before* the heading renders. A title drawn with a
+    // link of its own gets none, as in docutils, since HTML allows no `<a>`
+    // in another. docutils overlooks what a role links; this does not.
+    let mut title = String::new();
+    let holds_link = draws_link(ctx, |ctx| render_inlines(&mut title, text, ctx));
+    let backlink_href = id
+        .and_then(|id| ctx.contents_backlinks.get(id))
+        .filter(|_| !holds_link)
+        .cloned();
     if let Some(href) = &backlink_href {
         let escaped_href = html_escape::encode_double_quoted_attribute(href);
         let _ = write!(html, "<a class=\"toc-backref\" href=\"{escaped_href}\">");
@@ -303,7 +311,7 @@ fn render_heading(
         let _ = write!(html, "<span class=\"section-number\">{number} </span>");
         ctx.leave_unsearched(&html[from..]);
     }
-    render_inlines(html, text, ctx);
+    html.push_str(&title);
     if backlink_href.is_some() {
         html.push_str("</a>");
     }

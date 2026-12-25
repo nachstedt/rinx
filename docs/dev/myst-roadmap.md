@@ -31,7 +31,7 @@ A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
 - **Done:** #1, #2, #3, #4, #5, #6, #7, #8.
-- **Next: #9, plain Markdown pages, end to end.**
+- **In progress: #9, plain Markdown pages, end to end.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -112,7 +112,7 @@ in linear time.
   inlines too
 - Growth tests with repeated and nested markup on one long line
 
-### 8. What MyST always enables ✅ (this pull request)
+### 8. What MyST always enables ✅ (PR #748)
 
 - Tables, front matter, roles, `(label)=`, `% comment`, `+++`, compared with the
   tokens of MyST-Parser's own parser
@@ -132,7 +132,17 @@ its `.ast` but the positions allowed there. Until step 12, markup that is not
 lowered yet (roles, front matter, `(label)=`, links to pages) is shown as
 written and reported, never dropped.
 
-### 9. Plain Markdown pages, end to end
+### 9. Plain Markdown pages, end to end 🔶
+
+Three pull requests:
+
+- **#741, first:** a heading that holds a link gets no link back to the
+  `.. contents::`, as in docutils, instead of an `<a>` in an `<a>`
+- **The page model:** what the AST and the phases after the parser lack for
+  Markdown
+- **The lowering:** the rest of this step, which makes `.md` files accepted
+
+Together:
 
 - `ParseCtx` carries the format; `parse_blocks` and `scan_inline_text` dispatch
   on it
@@ -155,7 +165,6 @@ written and reported, never dropped.
   `![a](x.png)` is checked, bundled and embedded
 - Broken references inside a link keep the `broken-link` class, which they lose
   with their `<a>`
-- #741, nested `<a>` in headings, is fixed first
 - `rinx parse` and `rinx_library` accept `.md`; `rst_prolog` and `rst_epilog`
   do not apply to it; `rinx_library` fails on `a.rst` beside `a.md`
   (`fail()` in `library.bzl`)
