@@ -55,6 +55,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
+name = "base64"
+version = "0.23.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
+
+[[package]]
 name = "bincode"
 version = "1.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -307,6 +313,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
 
 [[package]]
+name = "frizbee"
+version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "19435f276a44d90570cb403d22fbe4b20c80eabc134f718d6ec0ae888eb47edc"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "futures-core"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -355,9 +370,9 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
 name = "html-escape"
-version = "0.2.15"
+version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c9356095b4b41197bba32173600e1582792cda618f65d12f68e2e77d273413c5"
+checksum = "d45ed4d99334da2a2f221504e8ffc8ad09baf2a452b154465a976bfde697b004"
 
 [[package]]
 name = "hybrid-array"
@@ -464,9 +479,9 @@ dependencies = [
 
 [[package]]
 name = "math-core"
-version = "0.8.2"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7dcaed2ad5cc89c3ad6caa592d1bd163bd96e4face3ce55a7410a6a1e6d70ec7"
+checksum = "990d5368a52ee19be244e8ef6ed8aa1b79ce43da4c8434e295c4de5cb4635dfc"
 dependencies = [
  "hashbrown",
  "kstring",
@@ -475,7 +490,6 @@ dependencies = [
  "phf",
  "rustc-hash",
  "serde",
- "serde-tuple-vec-map",
  "static_assertions",
  "strum",
  "strum_macros",
@@ -483,9 +497,9 @@ dependencies = [
 
 [[package]]
 name = "math-core-renderer-internal"
-version = "0.8.2"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c33d3bd4dd7f004752bed77bad4e061e91d8328a9bf886b8402ad14601f0067d"
+checksum = "3e0cad11ec5de29a2abbf1511a835d7183086e666b2a654b7f1154e4592c6fb5"
 dependencies = [
  "bitflags 2.13.2",
  "dtoa",
@@ -496,7 +510,6 @@ dependencies = [
  "serde",
  "stable-arena",
  "static_assertions",
- "strum",
  "strum_macros",
 ]
 
@@ -754,6 +767,7 @@ dependencies = [
  "libfuzzer-sys",
  "lsp-server",
  "rinx_lsp",
+ "rinx_markdown",
  "rinx_parser",
  "rinx_pyconf",
  "serde_json",
@@ -761,7 +775,7 @@ dependencies = [
 
 [[package]]
 name = "rinx_analyzer"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "rinx_ast",
  "rinx_entity",
@@ -774,7 +788,7 @@ dependencies = [
 
 [[package]]
 name = "rinx_ast"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "rinx_cdecl",
  "rinx_filter",
@@ -787,11 +801,11 @@ dependencies = [
 
 [[package]]
 name = "rinx_cdecl"
-version = "0.1.0"
+version = "0.2.1"
 
 [[package]]
 name = "rinx_entity"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "regex",
  "rinx_ast",
@@ -804,26 +818,27 @@ dependencies = [
 
 [[package]]
 name = "rinx_filter"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "rinx_index"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "pathdiff",
  "rinx_ast",
  "rinx_entity",
  "rinx_filter",
  "rinx_inventory",
+ "rinx_scope",
  "serde",
 ]
 
 [[package]]
 name = "rinx_inventory"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "flate2",
  "regex",
@@ -832,10 +847,12 @@ dependencies = [
 
 [[package]]
 name = "rinx_lsp"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "anyhow",
+ "base64",
  "crossbeam-channel",
+ "frizbee",
  "lsp-server",
  "lsp-types",
  "pathdiff",
@@ -844,17 +861,28 @@ dependencies = [
  "rinx_ast",
  "rinx_entity",
  "rinx_index",
+ "rinx_inventory",
  "rinx_parser",
  "rinx_pyconf",
  "rinx_renderer",
+ "rinx_scope",
  "rinx_toctree",
  "serde",
  "serde_json",
+ "toml",
+ "unicode-normalization",
+]
+
+[[package]]
+name = "rinx_markdown"
+version = "0.2.1"
+dependencies = [
+ "regex",
 ]
 
 [[package]]
 name = "rinx_parser"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "csv",
  "octicons-pack",
@@ -863,18 +891,24 @@ dependencies = [
  "rinx_entity",
  "rinx_filter",
  "rinx_template",
+ "serde",
+ "serde_json",
+ "toml",
+ "unicode-general-category",
+ "unicode-normalization",
  "unicode-width",
 ]
 
 [[package]]
 name = "rinx_pyconf"
-version = "0.1.0"
+version = "0.2.1"
 
 [[package]]
 name = "rinx_renderer"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "anyhow",
+ "base64",
  "html-escape",
  "math-core",
  "minijinja",
@@ -891,25 +925,27 @@ dependencies = [
  "serde",
  "syntect",
  "two-face",
+ "unicode-normalization",
 ]
 
 [[package]]
 name = "rinx_scope"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "rinx_ast",
+ "serde",
 ]
 
 [[package]]
 name = "rinx_template"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "minijinja",
 ]
 
 [[package]]
 name = "rinx_toctree"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "regex",
  "rinx_ast",
@@ -917,7 +953,7 @@ dependencies = [
 
 [[package]]
 name = "rinx_uml"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "minijinja",
  "rinx_ast",
@@ -986,15 +1022,6 @@ checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
 dependencies = [
  "serde_core",
  "serde_derive",
-]
-
-[[package]]
-name = "serde-tuple-vec-map"
-version = "1.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a04d0ebe0de77d7d445bb729a895dcb0a288854b267ca85f030ce51cdc578c82"
-dependencies = [
- "serde",
 ]
 
 [[package]]
@@ -1253,6 +1280,12 @@ name = "typenum"
 version = "1.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+
+[[package]]
+name = "unicode-general-category"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0b993bddc193ae5bd0d623b49ec06ac3e9312875fdae725a975c51db1cc1677f"
 
 [[package]]
 name = "unicode-ident"

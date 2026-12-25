@@ -73,11 +73,18 @@ What the crate offers, so that the lowering can rely on it:
 
 - `parse` reads blocks, `parse_inline` a single run of text. Both take the
   enabled syntax, the link definitions already known and the nesting left.
-- A block carries its line range. The text of a leaf block, a fence's content
-  included, is a list of lines, each with its line number and the number of
-  characters stripped in front of it.
+- A block carries its line range and the column it starts at. The text of a
+  leaf block, a fence's content included, is a list of lines, each with its
+  line number and the number of characters stripped in front of it. Where the
+  indentation taken off a line ends within a tab, the line also says how many
+  spaces are left of the tab.
 - Link definitions are returned beside the blocks: labels normalized, the first
   of a label wins, the others are listed so they can be reported.
+- The time to read a text grows with its length, whatever it holds.
+  markdown-it needs quadratic time for quotes that end early (a fence in a
+  quote, then a line without `>`, over and over), as each looks for its end
+  before its content is read. Here the next quote uses what the last one found,
+  and lines below a deep quote are looked at once, not once per level.
 
 ### 2. The lowering builds what the interpreters already read
 
