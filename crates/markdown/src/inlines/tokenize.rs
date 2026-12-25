@@ -4,11 +4,11 @@
 use super::state::State;
 use super::{
     autolink, backticks, build, emphasis, entity, escape, gfm_autolink, html_inline, link, linkify,
-    math_inline, myst_role, newline, smartquotes, strikethrough,
+    math_inline, myst_role, newline, smartquotes, strikethrough, substitution,
 };
 use crate::definitions::LinkDefinitions;
 use crate::inline_tree::Inlines;
-use crate::options::{Feature, Options, Syntax};
+use crate::options::{Feature, Options, SubstitutionDelimiters, Syntax};
 use crate::text::Text;
 
 /// Reads the markup within `text`, which is that of a paragraph or heading.
@@ -23,12 +23,12 @@ pub fn parse_inline<'a>(
     options: &Options,
 ) -> Inlines<'a> {
     let source = text.joined();
-    let mut state = State::new(&source, definitions, options.syntax);
+    let mut state = State::new(&source, definitions, options);
     tokenize(&mut state);
     let State {
         tokens, refused, ..
     } = state;
-    let tokens = linkify::without_links_in_links(&source, definitions, options.syntax, tokens);
+    let tokens = linkify::without_links_in_links(&source, definitions, options, tokens);
     let roles = emphasis::roles(&source, &tokens);
     let positions = text.positions();
     let mut inlines = build::build(&source, tokens, &roles, &positions, refused, options);
@@ -57,6 +57,10 @@ pub(super) fn tokenize(state: &mut State) {
 /// tried in markdown-it's order.
 pub(super) fn read_token(state: &mut State, byte: u8) {
     let syntax = state.syntax;
+    // Its delimiter may be any character, and markdown-it tries it first.
+    if syntax.has(Feature::SubstitutionInline) && substitution::read(state) {
+        return;
+    }
     match byte {
         b'\n' => newline::read(state),
         b'\\' if syntax.has(Feature::Escape) => escape::read(state),
@@ -81,7 +85,8 @@ pub(super) fn read_token(state: &mut State, byte: u8) {
             } else {
                 &STARTS_MARKUP
             };
-            state.push_text(text_length(state.rest(), starts).max(1));
+            let length = text_length(state.rest(), starts);
+            state.push_text(up_to_substitution(state, length).max(1));
         }
     }
 }
@@ -127,6 +132,19 @@ fn text_length(rest: &str, starts: &[bool; 256]) -> usize {
     let mut bytes = rest.bytes();
     let next = bytes.position(|byte| starts[usize::from(byte)]);
     next.unwrap_or(rest.len())
+}
+
+/// `length`, that of a text at `state.at`, or less when a substitution may start
+/// in it.
+fn up_to_substitution(state: &State, length: usize) -> usize {
+    let SubstitutionDelimiters { open, .. } = state.substitution;
+    let is_markup = open.is_ascii() && STARTS_MARKUP[open as usize];
+    if is_markup || length == 0 || !state.syntax.has(Feature::SubstitutionInline) {
+        return length;
+    }
+    let mut characters = state.rest()[..length].char_indices().skip(1);
+    let next = characters.find(|(_, character)| *character == open);
+    next.map_or(length, |(at, _)| at)
 }
 
 #[cfg(test)]
@@ -185,8 +203,8 @@ mod tests {
     /// The outline of `source`, read as `MyST` without `left_out`.
     fn outline_without(source: &str, left_out: Syntax) -> String {
         let options = Options {
-            nesting_left: 20,
             syntax: Syntax::MYST.without_all(left_out),
+            ..Options::myst(20)
         };
         outline(&parse_inline(&text(source), &abc(), &options))
     }

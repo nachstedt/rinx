@@ -1,7 +1,7 @@
 //! The markup within a text.
 
 use std::borrow::Cow;
-use std::cell::OnceCell;
+use std::cell::{Cell, OnceCell};
 use std::collections::BTreeSet;
 use std::ops::Range;
 
@@ -37,20 +37,22 @@ pub(crate) fn read_markdown_text(
     let raw_text = rinx_markdown::normalize(raw_text);
     let text = Text::of(&raw_text);
     let definitions = state.definitions();
-    let markup = read_markup(&text, &definitions, ctx);
+    let markup = read_markup(&text, &definitions, MAX_INLINE_NESTING, ctx);
     lower_markup(&text, markup, Some(map), &BTreeSet::new(), state, ctx)
 }
 
 /// The markup of `text` as the grammar reads it, whose links are looked up in
-/// `definitions`, with the syntax of `ctx`.
+/// `definitions`, with the syntax of `ctx`. It may nest `nesting_left` deep.
 pub(super) fn read_markup<'a>(
     text: &Text<'a>,
     definitions: &LinkDefinitions,
+    nesting_left: usize,
     ctx: &ParseCtx<'_>,
 ) -> Inlines<'a> {
     let options = Options {
-        nesting_left: MAX_INLINE_NESTING,
+        nesting_left,
         syntax: ctx.myst_config().syntax(),
+        substitution: ctx.myst_config().sub_delimiters,
     };
     rinx_markdown::parse_inline(text, definitions, &options)
 }
@@ -68,27 +70,22 @@ pub(super) fn lower_markup(
     state: &MarkdownState,
     ctx: &ParseCtx<'_>,
 ) -> Vec<InlineNode> {
-    let Inlines {
-        nodes,
-        too_deep,
-        refused_destinations,
-    } = markup;
-    let text = InlineText {
-        text,
-        joined: OnceCell::new(),
-        map,
-        state,
-        ctx,
-    };
-    if let Some(too_deep) = too_deep {
-        state.report(inline_too_deep(text.span(too_deep)));
-    }
-    for destination in refused_destinations {
-        if !reported.contains(&destination.start) {
-            state.report(refused_destination(text.span(destination)));
-        }
-    }
-    text.nodes(&nodes)
+    let text = InlineText::new(text, map, state, ctx);
+    text.lower(markup, reported)
+}
+
+/// The same for a text that a substitution stands for within `around`
+/// containers.
+pub(super) fn lower_nested(
+    text: &Text,
+    markup: Inlines,
+    around: usize,
+    state: &MarkdownState,
+    ctx: &ParseCtx<'_>,
+) -> Vec<InlineNode> {
+    let text = InlineText::new(text, None, state, ctx);
+    text.lists.set(around);
+    text.lower(markup, &BTreeSet::new())
 }
 
 /// The text a title made of `nodes` is called by.
@@ -126,21 +123,82 @@ pub(super) struct InlineText<'t> {
     map: Option<&'t SourceMap>,
     pub(super) state: &'t MarkdownState,
     pub(super) ctx: &'t ParseCtx<'t>,
+    /// How many lists of nodes are being made, each in a container of the one
+    /// before.
+    lists: Cell<usize>,
 }
 
 impl<'t> InlineText<'t> {
+    pub(super) const fn new(
+        text: &'t Text<'t>,
+        map: Option<&'t SourceMap>,
+        state: &'t MarkdownState,
+        ctx: &'t ParseCtx<'t>,
+    ) -> Self {
+        Self {
+            text,
+            joined: OnceCell::new(),
+            map,
+            state,
+            ctx,
+            lists: Cell::new(0),
+        }
+    }
+
+    /// What `markup`, all of the text, becomes. A refused destination at one of
+    /// `reported` is not reported again.
+    fn lower(&self, markup: Inlines, reported: &BTreeSet<ZeroBasedPosition>) -> Vec<InlineNode> {
+        let Inlines {
+            nodes,
+            too_deep,
+            refused_destinations,
+        } = markup;
+        self.report(too_deep, refused_destinations, reported);
+        self.nodes(&nodes)
+    }
+
+    /// Reports what the grammar refused of the text: all from `too_deep` on, and
+    /// `refused_destinations`, but none of those at `reported`.
+    pub(super) fn report(
+        &self,
+        too_deep: Option<ZeroBasedSpan>,
+        refused_destinations: Vec<ZeroBasedSpan>,
+        reported: &BTreeSet<ZeroBasedPosition>,
+    ) {
+        if let Some(too_deep) = too_deep {
+            self.state.report(inline_too_deep(self.span(too_deep)));
+        }
+        for destination in refused_destinations {
+            if !reported.contains(&destination.start) {
+                let place = self.span(destination);
+                self.state.report(refused_destination(place));
+            }
+        }
+    }
+
+    /// In how many containers the node being made stands.
+    pub(super) fn open_containers(&self) -> usize {
+        self.lists.get().saturating_sub(1)
+    }
+
     /// What `inlines` become, neighbouring texts joined: the grammar has a node
     /// for each line, escape and entity, but smart typography looks at the
     /// characters around a quote.
     pub(super) fn nodes(&self, inlines: &[Inline]) -> Vec<InlineNode> {
+        self.lists.update(|lists| lists + 1);
         let mut nodes = Vec::new();
         for inline in inlines {
             match self.node(inline) {
                 Lowered::Text(text) => push_text(&mut nodes, &text),
-                Lowered::Node(InlineNode::Text(text)) => push_text(&mut nodes, &text),
-                Lowered::Node(node) => nodes.push(node),
+                Lowered::Node(node) => push_node(&mut nodes, node),
+                Lowered::Nodes(found) => {
+                    for node in found {
+                        push_node(&mut nodes, node);
+                    }
+                }
             }
         }
+        self.lists.update(|lists| lists - 1);
         nodes
     }
 
@@ -158,6 +216,9 @@ impl<'t> InlineText<'t> {
             InlineKind::SoftBreak => return Lowered::Text(Cow::Borrowed("\n")),
             InlineKind::Code(code) => InlineNode::Literal(code.content.clone()),
             InlineKind::Math(math) => self.math(math, inline.span),
+            InlineKind::Substitution(expression) => {
+                return Lowered::Nodes(self.substitution(expression, inline.span));
+            }
             InlineKind::Emphasis(content) => InlineNode::Emphasis(self.nodes(content)),
             InlineKind::Strong(content) => InlineNode::Strong(self.nodes(content)),
             InlineKind::Strikethrough(content) => InlineNode::Strikethrough(self.nodes(content)),
@@ -229,6 +290,16 @@ enum Lowered<'i> {
     /// Text, to be joined with that around it.
     Text(Cow<'i, str>),
     Node(InlineNode),
+    /// What a substitution stands for.
+    Nodes(Vec<InlineNode>),
+}
+
+/// Adds `node` to `nodes`, joined with the last of them if both are text.
+fn push_node(nodes: &mut Vec<InlineNode>, node: InlineNode) {
+    match node {
+        InlineNode::Text(text) => push_text(nodes, &text),
+        node => nodes.push(node),
+    }
 }
 
 /// Adds `text` to `nodes`, in the last of them if that is text as well.

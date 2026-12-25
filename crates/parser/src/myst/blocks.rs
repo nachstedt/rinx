@@ -4,8 +4,8 @@ use std::collections::BTreeSet;
 use std::ops::Range;
 
 use rinx_ast::{
-    BlockKind as SyntaxBlockKind, Diagnostic, DiagnosticCode, InlineNode, Node, TokenKind,
-    TokenModifier, TokenModifiers,
+    BlockKind as SyntaxBlockKind, Diagnostic, DiagnosticCode, InlineNode, MAX_INLINE_NESTING, Node,
+    Span, TokenKind, TokenModifier, TokenModifiers,
 };
 use rinx_markdown::{
     Block, BlockKind, Document, Feature, Fence, FenceCharacter, Inlines, LinkDefinitions, Options,
@@ -78,6 +78,14 @@ pub(crate) fn parse_markdown_blocks(
             span(definition.label_span, ctx),
         );
         if let Some(repeated) = state.enter(definition) {
+            // A substitution used twice defines the same twice.
+            let counts = state.definitions();
+            let is_same = counts.get(&repeated.label).is_some_and(|counted| {
+                (&counted.destination, &counted.title) == (&repeated.destination, &repeated.title)
+            });
+            if is_same && ctx.open_substitution().is_some() {
+                continue;
+            }
             diagnostics.push(Diagnostic::at(
                 DiagnosticCode::LinkDuplicateDefinition,
                 "a link definition above has the same label; that one counts",
@@ -101,13 +109,18 @@ pub(crate) fn parse_markdown_blocks(
     lowering.blocks(&blocks, lines.len(), ctx)
 }
 
-/// Whether `block` is a quote with nothing in it, such as one of a link
-/// definition alone. As with Sphinx (`HandleCodeBlocks`), the page has none; one
+/// Whether `node`, which `block` became, is a quote with nothing in it, such as
+/// one of a link definition alone or of an empty substitution. As with Sphinx (`HandleCodeBlocks`), the page has none; one
 /// that holds such a quote is drawn.
 ///
 /// Sphinx removes it last, so a transition below it is not at the start.
-fn is_empty_quote(block: &Block) -> bool {
-    matches!(&block.kind, BlockKind::BlockQuote(content) if content.is_empty())
+fn is_empty_quote(block: &Block, node: &Node) -> bool {
+    let BlockKind::BlockQuote(blocks) = &block.kind else {
+        return false;
+    };
+    let is_substitution = |block: &Block| matches!(block.kind, BlockKind::Substitution(_));
+    blocks.iter().all(is_substitution)
+        && matches!(node, Node::BlockQuote { content, .. } if content.is_empty())
 }
 
 /// `nodes` without those at the places in `left_out`, which are in order.
@@ -120,6 +133,15 @@ fn without(mut nodes: Vec<Node>, left_out: &[usize]) -> Vec<Node> {
         !is_left_out
     });
     nodes
+}
+
+/// Places those of `nodes` at `extent` that have no place yet.
+pub(super) fn place_all(nodes: &mut [Node], extent: Option<Span>, ctx: &ParseCtx<'_>) {
+    for slot in nodes.iter_mut().filter_map(Node::block_mut) {
+        if slot.is_none() {
+            *slot = ctx.record_block_lines(extent);
+        }
+    }
 }
 
 /// The fence `block` is and what it names, when that is a directive.
@@ -141,6 +163,7 @@ fn block_options(ctx: &ParseCtx<'_>) -> Options {
         } else {
             syntax.without(Feature::FrontMatter)
         },
+        substitution: ctx.myst_config().sub_delimiters,
     }
 }
 
@@ -158,7 +181,7 @@ pub(super) struct Lowering<'t, 'd> {
     definition_lines: BTreeSet<usize>,
     /// Where the destinations stand that were reported with the text's
     /// definitions. The paragraph such a line belongs to may hold one again.
-    reported_destinations: BTreeSet<ZeroBasedPosition>,
+    pub(super) reported_destinations: BTreeSet<ZeroBasedPosition>,
     /// What the front matter says, until it is lowered.
     pub(super) front_matter: Option<Result<YamlNode, YamlError>>,
     pub(super) state: &'t MarkdownState,
@@ -186,9 +209,6 @@ impl Lowering<'_, '_> {
                 let is_last = index + 1 == blocks.len();
                 self.check_transition(block, nodes.last(), is_last, ctx);
             }
-            if is_empty_quote(block) {
-                empty_quotes.push(nodes.len());
-            }
             if let Some((fence, marker)) = directive_of(block) {
                 nodes.extend(self.directive(block, fence, marker, ctx));
             } else if let BlockKind::FrontMatter(front_matter) = &block.kind
@@ -196,7 +216,10 @@ impl Lowering<'_, '_> {
             {
                 nodes.extend(self.read_front_matter(block, front_matter, head, ctx));
             } else {
-                nodes.push(self.placed_block(block, ctx));
+                nodes.extend(self.placed_block(block, ctx));
+            }
+            if nodes.last().is_some_and(|node| is_empty_quote(block, node)) {
+                empty_quotes.push(nodes.len() - 1);
             }
             // What a directive's interpreter read comes with the directive.
             self.diagnostics.extend(self.state.take_reports());
@@ -238,21 +261,21 @@ impl Lowering<'_, '_> {
         }
     }
 
-    /// The node `block` becomes, placed at its lines unless it is placed
+    /// The nodes `block` becomes, placed at its lines unless they are placed
     /// already.
-    fn placed_block(&mut self, block: &Block, ctx: &ParseCtx<'_>) -> Node {
-        let mut node = self.block(block, ctx);
-        if let Some(slot @ None) = node.block_mut() {
-            let extent = self.lines.extent(block.start(), block.lines.end, ctx);
-            *slot = ctx.record_block_lines(extent);
-        }
-        node
+    fn placed_block(&mut self, block: &Block, ctx: &ParseCtx<'_>) -> Vec<Node> {
+        let mut nodes = self.block(block, ctx);
+        let extent = self.lines.extent(block.start(), block.lines.end, ctx);
+        place_all(&mut nodes, extent, ctx);
+        nodes
     }
 
-    /// The node `block`, which is no directive, becomes.
-    fn block(&mut self, block: &Block, ctx: &ParseCtx<'_>) -> Node {
-        match &block.kind {
-            BlockKind::Paragraph(text) => Node::paragraph(self.prose(text, ctx)),
+    /// The nodes `block`, which is no directive, becomes: one, or any number
+    /// where a substitution stands for blocks.
+    fn block(&mut self, block: &Block, ctx: &ParseCtx<'_>) -> Vec<Node> {
+        let node = match &block.kind {
+            BlockKind::Paragraph(text) => return self.paragraphs(text, ctx),
+            BlockKind::Substitution(content) => return self.substitution(block, content, ctx),
             BlockKind::Heading { level, text } => self.heading(block, *level, text, ctx),
             BlockKind::ThematicBreak => Node::Transition { block: None },
             BlockKind::IndentedCode(text) => self.indented_code(block, text, ctx),
@@ -287,7 +310,8 @@ impl Lowering<'_, '_> {
             BlockKind::Target(label) => target(*label, ctx),
             BlockKind::Footnote(_) => self.footnote(block, ctx),
             BlockKind::TooDeep(text) => self.too_deep(block, text, ctx),
-        }
+        };
+        vec![node]
     }
 
     /// `blocks`, which a quote or list item holds that ends before line `end`.
@@ -305,18 +329,12 @@ impl Lowering<'_, '_> {
         self.blocks(blocks, end, &inner)
     }
 
-    /// The markup of `text`, neither set in smart typography nor reported yet.
-    pub(super) fn scanned(&mut self, text: &Text, ctx: &ParseCtx<'_>) -> Vec<InlineNode> {
-        let markup = self.markup(text, ctx);
-        self.lowered(text, markup, ctx)
-    }
-
     /// The markup of `text` as the grammar reads it.
     pub(super) fn markup<'a>(&self, text: &Text<'a>, ctx: &ParseCtx<'_>) -> Inlines<'a> {
-        read_markup(text, &self.definitions, ctx)
+        read_markup(text, &self.definitions, MAX_INLINE_NESTING, ctx)
     }
 
-    /// What `markup`, that of `text`, becomes: see [`Self::scanned`].
+    /// What `markup`, that of `text`, becomes, not set in smart typography yet.
     pub(super) fn lowered(
         &mut self,
         text: &Text,
@@ -331,7 +349,18 @@ impl Lowering<'_, '_> {
 
     /// The markup of `text`, which is no title.
     pub(super) fn prose(&mut self, text: &Text, ctx: &ParseCtx<'_>) -> Vec<InlineNode> {
-        shown_nodes(self.scanned(text, ctx), ctx)
+        let markup = self.markup(text, ctx);
+        self.typeset(text, markup, ctx)
+    }
+
+    /// What `markup`, that of `text`, becomes in smart typography.
+    pub(super) fn typeset(
+        &mut self,
+        text: &Text,
+        markup: Inlines,
+        ctx: &ParseCtx<'_>,
+    ) -> Vec<InlineNode> {
+        shown_nodes(self.lowered(text, markup, ctx), ctx)
     }
 
     /// Reports a transition where docutils allows none, `before` being the

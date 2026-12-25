@@ -5,8 +5,8 @@
 `disable_code_block.md` are from
 [markdown-it-py](https://github.com/executablebooks/markdown-it-py) 4.4.0
 (`tests/test_port/fixtures/`), `myst_block.md`, `myst_role.md`,
-`amsmath.md`, `colon_fence.md`, `deflist.md`, `dollar_math.md` and
-`gfm_autolink.md` are from
+`amsmath.md`, `colon_fence.md`, `deflist.md`, `dollar_math.md`,
+`gfm_autolink.md` and `substitution.md` are from
 [mdit-py-plugins](https://github.com/executablebooks/mdit-py-plugins) 0.8.0
 (`tests/fixtures/`), all unchanged, but for the settings in the titles of
 `disable_code_block.md`, the titles of the first cases of `strikethrough.md` and
@@ -56,7 +56,7 @@ BLOCKS = {
     "myst_line_comment": "comment",
 }
 EXTENSIONS = {"colon_fence", "deflist", "tasklist", "strikethrough", "alert", "dollarmath", "amsmath",
-              "replacements", "smartquotes", "linkify", "gfm_autolink"}
+              "replacements", "smartquotes", "linkify", "gfm_autolink", "substitution"}
 NAMES = {"myst_block_break": "break", "myst_target": "target"}
 
 
@@ -82,6 +82,8 @@ def markup(tokens):
             piece = f"{token.markup} {quoted(token.content)}"
         elif kind.startswith("math_inline"):
             piece = f"{token.markup} {quoted(token.content)}"
+        elif kind == "substitution_inline":
+            piece = f"substitution {quoted(token.content)}"
         elif kind == "myst_role":
             piece = f"role {token.meta['name']} {quoted(token.content)}"
         elif kind == "footnote_ref":
@@ -181,6 +183,8 @@ def outline(text, title="", max_nesting=1000):
         elif kind == "amsmath":
             numbered = "" if token.meta["numbered"] else " numbered"
             add(f"amsmath{numbered}", token, token.content)
+        elif kind == "substitution_block":
+            add(f"substitution {quoted(token.content)}", token)
         elif kind == "math_block":
             add("math", token, token.content)
         elif kind == "math_block_label":

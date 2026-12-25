@@ -157,8 +157,8 @@ mod tests {
     fn test_starts_asks_for_the_closing() {
         // Given
         let options = Options {
-            nesting_left: 1,
             syntax: Syntax::MYST.with(Feature::AmsMath),
+            ..Options::myst(1)
         };
         let starts = |text| starts(&State::new(text, &options), 0);
 

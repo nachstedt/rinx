@@ -245,7 +245,8 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
    ``reference``, ``table``. ``["code"]``, for example, lets text be indented by
    four spaces or more. ``amsmath``, ``colon_fence``, ``deflist``, ``linkify``,
    ``replacements``, ``smartquotes`` and ``strikethrough`` turn an extension below off
-   for one page, ``math_block`` and ``math_inline`` half of ``dollarmath``, and
+   for one page, ``math_block`` and ``math_inline`` half of ``dollarmath``,
+   ``substitution_block`` and ``substitution_inline`` half of ``substitution``, and
    ``gfm_autolink_www``, ``gfm_autolink_protocol`` and ``gfm_autolink_email`` a part of
    ``gfm_autolink``.
 ``enable_extensions``
@@ -295,6 +296,9 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
       each quote, so few pages need this extension.
    ``strikethrough``
       Text between ``~~`` is struck out.
+   ``substitution``
+      ``{{ name }}`` stands for a value of ``substitutions``. See
+      :ref:`markdown-substitutions`.
    ``tasklist``
       An item of a list may start with a box, ``- [ ]`` or ``- [x]``.
 ``colon_fence_exact_match``
@@ -311,6 +315,11 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
 ``linkify_fuzzy_links``
    Set to ``false``, ``linkify`` leaves ``example.org`` alone, but not
    ``me@example.org`` and ``//example.org``. The default is ``true``.
+``substitutions``
+   The values that ``substitution`` puts into a page, by name.
+``sub_delimiters``
+   What stands twice on either side of the name, as a list of two characters.
+   The default is ``["{", "}"]``.
 ``strikethrough_single_tilde``
    Set to ``true``, ``strikethrough`` takes one ``~`` for ``~~`` as well, and
    three or more are text.
@@ -333,10 +342,50 @@ A page may set these itself, under ``myst`` in its front matter, but for
    ---
 
 What it sets replaces what the library says, a list as a whole, for the page and
-the Markdown it includes. A setting under ``myst`` in an included file has no
+the Markdown it includes. Only its ``substitutions`` are added to the library's. A setting under ``myst`` in an included file has no
 effect, and neither has one of the page for Markdown that is included in
 reStructuredText. The former is reported as ``front-matter.invalid-setting``, as
 is what is wrong in those of a page, whose other settings apply.
+
+.. _markdown-substitutions:
+
+Substitutions in Markdown
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+With the extension ``substitution``, a page can use values that stand in the
+library's ``rinx_parser.toml`` or in its own front matter:
+
+.. code-block:: toml
+
+   [myst]
+   enable_extensions = ["substitution"]
+
+   [myst.substitutions]
+   product = "the *Acme* press"
+   released = 2026-03-01
+   warning = """
+   ```{warning}
+   Unplug {{ product }} first.
+   ```
+   """
+
+.. code-block:: markdown
+
+   {{ warning }}
+
+   We ship {{ product }} since {{ released.strftime("%B %Y") }}.
+
+A value is read as Markdown where it is used, and may use others. Alone on a line it
+may hold any blocks, and within a text only markup, or a single directive.
+Between the braces stands an expression of Jinja, such as ``{{ name | upper }}``,
+``{{ list | join(", ") }}`` or ``{{ table.key }}``, but no statement (``{% … %}``).
+``env.docname`` is the name of the page and ``env.metadata[env.docname]`` holds the
+fields of its front matter. Nothing is replaced in code, in a formula or behind a
+backslash.
+
+What cannot be put in place is shown as written and reported, with a code that
+starts with ``substitution.``: a name without a value, an expression with a
+mistake, or a value that uses itself.
 
 The language server reads the same file beside a Sphinx project's ``conf.py``
 (see :ref:`vscode`).

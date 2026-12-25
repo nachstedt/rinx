@@ -90,6 +90,7 @@ impl Source<'_, '_> {
                 InlineKind::Typeset(text) => shown(text),
                 InlineKind::Code(code) => shown(&code.content),
                 InlineKind::Math(math) => shown(&math.content),
+                InlineKind::Substitution(content) => shown(content),
                 InlineKind::Role(role) => shown(&role.content),
                 InlineKind::Autolink(autolink) => shown(&autolink.address),
                 InlineKind::Image(link) => shown(self.description(link)),
@@ -376,8 +377,8 @@ mod tests {
         // Given
         let definitions = abc();
         let options = Options {
-            nesting_left: 1,
             syntax: Syntax::MYST.with(Feature::SmartQuotes),
+            ..Options::myst(1)
         };
 
         // When

@@ -28,8 +28,8 @@ pub(super) fn outline(text: &str) -> Vec<String> {
 /// The same for `text` read with `syntax`.
 pub(super) fn outline_with(text: &str, syntax: Syntax) -> Vec<String> {
     let options = Options {
-        nesting_left: NESTING,
         syntax,
+        ..Options::myst(NESTING)
     };
     let document = parse(text, &options);
     let mut outline = Vec::new();
@@ -66,6 +66,9 @@ fn add_blocks(blocks: &[Block], depth: usize, outline: &mut Vec<String>) {
                     "amsmath"
                 };
                 with_text(kind, &math.content)
+            }
+            BlockKind::Substitution(content) => {
+                format!("substitution {lines} {:?}", content.text)
             }
             BlockKind::Math(math) => {
                 let label = math.label.map(|label| format!(" ({})", label.text));

@@ -8,7 +8,7 @@ use super::refused::{EXTENSIONS, RULES, refusal};
 use super::setting::{Setting, SettingValue};
 
 /// The extensions rinx has, and what each reads.
-const EXTENSIONS_READ: [(&str, Syntax); 11] = [
+const EXTENSIONS_READ: [(&str, Syntax); 12] = [
     ("alert", Syntax::NONE.with(Feature::Alert)),
     ("amsmath", Syntax::NONE.with(Feature::AmsMath)),
     ("colon_fence", Syntax::NONE.with(Feature::ColonFence)),
@@ -30,6 +30,12 @@ const EXTENSIONS_READ: [(&str, Syntax); 11] = [
     ("replacements", Syntax::NONE.with(Feature::Replacements)),
     ("smartquotes", Syntax::NONE.with(Feature::SmartQuotes)),
     ("strikethrough", Syntax::NONE.with(Feature::Strikethrough)),
+    (
+        "substitution",
+        Syntax::NONE
+            .with(Feature::SubstitutionBlock)
+            .with(Feature::SubstitutionInline),
+    ),
     ("tasklist", Syntax::NONE.with(Feature::TaskList)),
 ];
 
@@ -41,9 +47,13 @@ pub(super) fn read_extensions<P: Copy>(
 ) -> Option<Syntax> {
     // MyST-Parser takes anything it can go through, and so the keys of a
     // mapping.
-    let (SettingValue::List(items) | SettingValue::Names(items)) = &setting.value else {
-        report(setting.place, TAKES_NAMES.to_string());
-        return None;
+    let items: Vec<_> = match &setting.value {
+        SettingValue::List(items) | SettingValue::Names(items) => items.iter().collect(),
+        SettingValue::Mapping(pairs) => pairs.iter().map(|(key, _)| key).collect(),
+        _ => {
+            report(setting.place, TAKES_NAMES.to_string());
+            return None;
+        }
     };
     Some(named(items, report, |name| {
         let mut read = EXTENSIONS_READ.into_iter();
@@ -95,8 +105,8 @@ fn listed<'s, P: Copy>(
 
 /// What `find` finds by the names in `items`. What it says is wrong with one
 /// goes to `report`, as does an item that is no name.
-fn named<T, C: FromIterator<T>, P: Copy>(
-    items: &[Setting<P>],
+fn named<'s, T, C: FromIterator<T>, P: Copy + 's>(
+    items: impl IntoIterator<Item = &'s Setting<P>>,
     report: &mut impl FnMut(P, String),
     find: impl Fn(&str) -> Result<T, String>,
 ) -> C {
@@ -107,7 +117,7 @@ fn named<T, C: FromIterator<T>, P: Copy>(
         };
         found.map_err(|message| report(item.place, message)).ok()
     };
-    items.iter().filter_map(&mut read).collect()
+    items.into_iter().filter_map(&mut read).collect()
 }
 
 #[cfg(test)]

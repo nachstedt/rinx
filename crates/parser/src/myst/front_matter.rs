@@ -12,7 +12,7 @@ use rinx_markdown::{Block, FrontMatter, Text, ZeroBasedPosition};
 
 use super::blocks::Lowering;
 use super::inlines::read_markdown_text;
-use super::page_head::SETTINGS_KEY;
+use super::page_head::{SETTINGS_KEY, SUBSTITUTIONS_KEY};
 use super::refused::delimited;
 use super::title_heading::TITLE_KEY;
 use crate::blocks::{is_displayed, unsupported_in_markdown};
@@ -26,11 +26,11 @@ use crate::inline::{SourceMap, shown_nodes};
 
 /// The keys that set up MyST-Parser as those below `myst` do, and that this
 /// build does not know what to do with yet.
-const UNSUPPORTED_KEYS: &[&str] = &["substitutions", "html_meta"];
+const UNSUPPORTED_KEYS: &[&str] = &["html_meta"];
 
 /// The keys that say nothing about the document: the settings of MyST-Parser,
 /// which are read before the text is, and those of `MyST-NB`.
-const PASSED_OVER_KEYS: &[&str] = &[SETTINGS_KEY, "mystnb"];
+const PASSED_OVER_KEYS: &[&str] = &[SETTINGS_KEY, SUBSTITUTIONS_KEY, "mystnb"];
 
 impl Lowering<'_, '_> {
     /// Reads `front_matter`, which is `block`, into `head`. The nodes are those
@@ -71,6 +71,7 @@ impl Lowering<'_, '_> {
                 ..
             }) => {
                 let fields = self.fields(&mapping, &mut reader, ctx);
+                self.state.substitutions.set_metadata(&fields);
                 let is_heading = ctx.myst_config().title_to_header;
                 let title = fields.get(TITLE_KEY).filter(|_| is_heading).cloned();
                 if !fields.is_empty() {

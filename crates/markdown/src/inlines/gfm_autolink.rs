@@ -311,7 +311,7 @@ mod tests {
     fn test_may_start_looks_at_the_character_before() {
         // Given
         let definitions = crate::LinkDefinitions::default();
-        let mut state = State::new("(aéb", &definitions, Syntax::MYST);
+        let mut state = State::new("(aéb", &definitions, &crate::Options::myst(1));
         state.push_text(2);
 
         // When / Then

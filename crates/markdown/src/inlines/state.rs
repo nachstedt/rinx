@@ -9,7 +9,7 @@ use super::html_inline::{LastEnds, anchor_change};
 use super::link::{Opener, Target};
 use crate::definitions::LinkDefinitions;
 use crate::inline_tree::AutolinkKind;
-use crate::options::Syntax;
+use crate::options::{Options, SubstitutionDelimiters, Syntax};
 
 /// A piece of the text, before the tree is made.
 #[derive(Debug, PartialEq, Eq)]
@@ -35,6 +35,8 @@ pub(super) enum TokenKind {
     Code(usize),
     /// Math between this many `$`.
     Math(usize),
+    /// A substitution between delimiters of this many bytes.
+    Substitution([usize; 2]),
     /// A role whose name has `name` bytes, and whose content stands between runs
     /// of `marker` backticks.
     Role { name: usize, marker: usize },
@@ -73,6 +75,9 @@ pub(super) struct State<'t> {
     pub(super) at: usize,
     pub(super) definitions: &'t LinkDefinitions,
     pub(super) syntax: Syntax,
+    pub(super) substitution: SubstitutionDelimiters,
+    /// Whether no closing delimiter of a substitution stands from here on.
+    pub(super) no_substitution_ends: bool,
     pub(super) tokens: Vec<Token>,
     /// The brackets that are open, the innermost last.
     pub(super) openers: Vec<Opener>,
@@ -105,12 +110,18 @@ impl Token {
 
 impl<'t> State<'t> {
     /// The state at the start of `source`.
-    pub(super) fn new(source: &'t str, definitions: &'t LinkDefinitions, syntax: Syntax) -> Self {
+    pub(super) fn new(
+        source: &'t str,
+        definitions: &'t LinkDefinitions,
+        options: &Options,
+    ) -> Self {
         Self {
             source,
             at: 0,
             definitions,
-            syntax,
+            syntax: options.syntax,
+            substitution: options.substitution,
+            no_substitution_ends: false,
             tokens: Vec::new(),
             openers: Vec::new(),
             footnote_opener: None,
@@ -247,7 +258,7 @@ mod tests {
     fn test_push_text_goes_on_with_the_text_before() {
         // Given
         let definitions = LinkDefinitions::default();
-        let mut state = State::new("ab[cd", &definitions, Syntax::MYST);
+        let mut state = State::new("ab[cd", &definitions, &Options::myst(1));
 
         // When
         state.push_text(1);
@@ -271,7 +282,7 @@ mod tests {
     fn test_take_back_shortens_the_text_before() {
         // Given
         let definitions = LinkDefinitions::default();
-        let mut state = State::new("[abc", &definitions, Syntax::MYST);
+        let mut state = State::new("[abc", &definitions, &Options::myst(1));
         state.push(1, TokenKind::Bracket);
         assert_eq!(state.text_before(), "");
         state.push_text(3);
@@ -295,7 +306,7 @@ mod tests {
     fn test_refuse_notes_nothing_within_what_is_refused() {
         // Given
         let definitions = LinkDefinitions::default();
-        let mut state = State::new("", &definitions, Syntax::MYST);
+        let mut state = State::new("", &definitions, &Options::myst(1));
 
         // When
         for range in [1..5, 1..5, 3..4, 5..6] {
@@ -310,7 +321,7 @@ mod tests {
     fn test_go_back_forgets_what_was_read_since() {
         // Given
         let definitions = LinkDefinitions::default();
-        let mut state = State::new("ab[cd", &definitions, Syntax::MYST);
+        let mut state = State::new("ab[cd", &definitions, &Options::myst(1));
         state.push_text(2);
         state.refuse(0..1);
         let bracket = state.push(1, TokenKind::Bracket);
@@ -331,7 +342,7 @@ mod tests {
     fn test_forget_tokens_closes_the_anchors_opened_in_them() {
         // Given
         let definitions = LinkDefinitions::default();
-        let mut state = State::new("<a><a></a><a>", &definitions, Syntax::MYST);
+        let mut state = State::new("<a><a></a><a>", &definitions, &Options::myst(1));
         while !state.rest().is_empty() {
             assert!(html_inline::read(&mut state));
         }
@@ -353,7 +364,7 @@ mod tests {
             ("  ", 2, None),
             ("a", 0, Some(0..1)),
         ] {
-            let mut state = State::new(text, &definitions, Syntax::MYST);
+            let mut state = State::new(text, &definitions, &Options::myst(1));
             state.push_text(text.len());
 
             // When
@@ -369,7 +380,7 @@ mod tests {
     fn test_trim_spaces_looks_at_text_only() {
         // Given
         let definitions = LinkDefinitions::default();
-        let mut state = State::new("&#32;", &definitions, Syntax::MYST);
+        let mut state = State::new("&#32;", &definitions, &Options::myst(1));
         state.push(5, TokenKind::Entity(" ".to_string()));
 
         // When / Then

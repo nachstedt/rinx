@@ -6,6 +6,7 @@
 
 use rinx_ast::DiagnosticCode;
 use rinx_markdown::{Block, BlockKind, FrontMatter, Text, ZeroBasedPosition};
+use rinx_template::TemplateValue;
 
 use super::front_matter::{Refusal, field_name, place_in};
 use crate::context::ParseCtx;
@@ -15,6 +16,10 @@ use crate::parser_config::{MystConfig, Scope, Setting, SettingValue, read_settin
 
 /// The key in front matter that holds the settings.
 pub(super) const SETTINGS_KEY: &str = "myst";
+
+/// The key that may stand beside [`SETTINGS_KEY`] instead of under it, from a
+/// time when MyST-Parser had no such key.
+pub(super) const SUBSTITUTIONS_KEY: &str = "substitutions";
 
 /// The front matter of a page, or nothing for a text that has none.
 #[derive(Default)]
@@ -40,21 +45,38 @@ pub(super) fn read_page_head(blocks: &[Block], ctx: &ParseCtx<'_>) -> PageHead {
         return PageHead::default();
     };
     let yaml = read_yaml(&content.joined());
-    let settings = yaml.as_ref().ok().and_then(settings_of);
+    let known = yaml.as_ref().ok();
+    let [settings, substitutions] =
+        [SETTINGS_KEY, SUBSTITUTIONS_KEY].map(|key| known.and_then(|yaml| pair_of(yaml, key)));
     if document_head.is_discarding() {
-        let dropped = settings.filter(|(_, settings)| holds_any(&settings.value));
-        let message = format!("the front matter key '{SETTINGS_KEY}' is that of an included file");
-        let fault = dropped.map(|(key, _)| refused_setting(&message, content, key.start));
+        let found = [settings, substitutions].into_iter().flatten();
+        let dropped = found.filter(|(_, settings)| holds_any(&settings.value));
+        let faults = dropped.map(|(key, _)| {
+            let name = field_name(&key.value);
+            let message = format!("the front matter key '{name}' is that of an included file");
+            refused_setting(&message, content, key.start)
+        });
         return PageHead {
-            faults: fault.into_iter().collect(),
+            faults: faults.collect(),
             ..PageHead::default()
         };
     }
     let mut config = None;
     let mut faults = Vec::new();
-    if let Some((_, settings)) = settings {
+    if settings.is_some() || substitutions.is_some() {
         let own = config.insert(ctx.myst_config().clone());
-        faults = read_page_settings(settings, content, own);
+        let mut reader = SettingsReader {
+            content,
+            budget: ExpansionBudget::default(),
+            config: own,
+            faults: &mut faults,
+        };
+        if let Some((_, settings)) = settings {
+            reader.read(settings, substitutions.is_some());
+        }
+        if let Some(pair) = substitutions {
+            reader.read_substitutions(pair);
+        }
     }
     PageHead {
         yaml: Some(yaml),
@@ -68,12 +90,12 @@ fn holds_any(value: &YamlValue) -> bool {
     matches!(value, YamlValue::Mapping(mapping) if !mapping.pairs().is_empty())
 }
 
-/// [`SETTINGS_KEY`] in `yaml`, and its value.
-fn settings_of(yaml: &YamlNode) -> Option<&(YamlNode, YamlNode)> {
+/// The key called `name` in `yaml`, and its value.
+fn pair_of<'y>(yaml: &'y YamlNode, name: &str) -> Option<&'y (YamlNode, YamlNode)> {
     let YamlValue::Mapping(mapping) = &yaml.value else {
         return None;
     };
-    let is_key = |key: &YamlValue| matches!(key, YamlValue::Text(name) if **name == *SETTINGS_KEY);
+    let is_key = |key: &YamlValue| matches!(key, YamlValue::Text(key) if **key == *name);
     let mut pairs = mapping.pairs().iter();
     pairs.find(|(key, _)| is_key(&key.value))
 }
@@ -87,31 +109,73 @@ fn refused_setting(message: &str, content: &Text, at: ZeroBasedPosition) -> Refu
     }
 }
 
-/// Sets in `config` what `settings` say, which is written in `content`, and
-/// returns what is wrong with them.
-fn read_page_settings(
-    settings: &YamlNode,
-    content: &Text,
-    config: &mut MystConfig,
-) -> Vec<Refusal> {
-    let refusal = |message: &str, at| refused_setting(message, content, at);
-    let Some(measured) = Measured::new(&settings.value, &mut ExpansionBudget::default()) else {
-        let message = format!("the front matter key '{SETTINGS_KEY}' is too large");
-        return vec![refusal(&message, settings.start)];
-    };
-    let YamlValue::Mapping(mapping) = measured.value() else {
-        let message = format!("the front matter key '{SETTINGS_KEY}' holds no 'name: value'");
-        return vec![refusal(&message, settings.start)];
-    };
-    let pairs = mapping.pairs().iter();
-    let names: Vec<_> = pairs.map(|(key, _)| field_name(&key.value)).collect();
-    let settings = names.iter().zip(mapping.pairs());
-    let settings = settings.map(|(name, (key, value))| (name.as_str(), key.start, setting(value)));
-    let faults = read_settings(settings, Scope::Page, config);
-    let faults = faults.into_iter();
-    faults
-        .map(|fault| refusal(&fault.message, fault.place))
-        .collect()
+/// Reads the settings of one page into its configuration.
+struct SettingsReader<'p> {
+    /// The YAML they are written in.
+    content: &'p Text<'p>,
+    budget: ExpansionBudget,
+    config: &'p mut MystConfig,
+    /// What is wrong with them.
+    faults: &'p mut Vec<Refusal>,
+}
+
+impl SettingsReader<'_> {
+    /// Sets what `settings`, the value of [`SETTINGS_KEY`], say, but no
+    /// substitutions if there are `others`.
+    fn read(&mut self, settings: &YamlNode, others: bool) {
+        let Some(measured) = Measured::new(&settings.value, &mut self.budget) else {
+            let message = format!("the front matter key '{SETTINGS_KEY}' is too large");
+            return self.refuse(&message, settings.start);
+        };
+        let YamlValue::Mapping(mapping) = measured.value() else {
+            let message = format!("the front matter key '{SETTINGS_KEY}' holds no 'name: value'");
+            return self.refuse(&message, settings.start);
+        };
+        let pairs = mapping.pairs().iter();
+        let names: Vec<_> = pairs.map(|(key, _)| field_name(&key.value)).collect();
+        let settings = names.iter().zip(mapping.pairs());
+        let settings = settings.filter(|(name, _)| !others || *name != SUBSTITUTIONS_KEY);
+        let settings =
+            settings.map(|(name, (key, value))| (name.as_str(), key.start, setting(value)));
+        self.set(settings);
+    }
+
+    /// Sets the substitutions in `pair`, [`SUBSTITUTIONS_KEY`] and its value.
+    fn read_substitutions(&mut self, pair: &(YamlNode, YamlNode)) {
+        let (key, values) = pair;
+        self.faults.push(Refusal {
+            code: DiagnosticCode::FrontMatterInvalidSetting,
+            message: format!(
+                "the front matter key '{SUBSTITUTIONS_KEY}' is deprecated; \
+                 place it under '{SETTINGS_KEY}'"
+            ),
+            at: place_in(self.content, key.start).unwrap_or(key.start),
+        });
+        if Measured::new(&values.value, &mut self.budget).is_none() {
+            let message = format!("the front matter key '{SUBSTITUTIONS_KEY}' is too large");
+            return self.refuse(&message, values.start);
+        }
+        self.set(std::iter::once((
+            SUBSTITUTIONS_KEY,
+            key.start,
+            setting(values),
+        )));
+    }
+
+    /// Sets what `settings` say, each a key, its place and its value.
+    fn set<'k>(
+        &mut self,
+        settings: impl Iterator<Item = (&'k str, ZeroBasedPosition, Setting<ZeroBasedPosition>)>,
+    ) {
+        for fault in read_settings(settings, Scope::Page, self.config) {
+            self.refuse(&fault.message, fault.place);
+        }
+    }
+
+    /// Has a setting written at `at` of the YAML reported.
+    fn refuse(&mut self, message: &str, at: ZeroBasedPosition) {
+        self.faults.push(refused_setting(message, self.content, at));
+    }
 }
 
 /// `node` as a setting. No setting takes a list within a list.
@@ -120,8 +184,9 @@ fn setting(node: &YamlNode) -> Setting<ZeroBasedPosition> {
         YamlValue::List(list) => SettingValue::List(list.items().iter().map(item).collect()),
         YamlValue::Set(set) => SettingValue::Names(set.items().iter().map(item).collect()),
         YamlValue::Mapping(mapping) => {
-            let keys = mapping.pairs().iter().map(|(key, _)| item(key));
-            SettingValue::Names(keys.collect())
+            let pairs = mapping.pairs().iter();
+            let pairs = pairs.map(|(key, value)| (item(key), template_value(&value.value)));
+            SettingValue::Mapping(pairs.collect())
         }
         value => scalar(value),
     };
@@ -147,13 +212,38 @@ fn scalar(value: &YamlValue) -> SettingValue<ZeroBasedPosition> {
         YamlValue::Int(number) => SettingValue::Number(number.clone()),
         YamlValue::Text(text) => SettingValue::Text(text.to_string()),
         YamlValue::Float(_)
-        | YamlValue::Date(_)
-        | YamlValue::DateTime(_)
+        | YamlValue::Moment(_)
         | YamlValue::List(_)
         | YamlValue::Set(_)
         | YamlValue::Mapping(_)
         | YamlValue::Recursive => SettingValue::Other,
     }
+}
+
+/// `value` as an expression has it, or `None` when it holds itself.
+///
+/// It goes as deep as the value, which is bounded when it is read, and takes as
+/// much as its aliases stand for, so that it needs to be [`Measured`].
+fn template_value(value: &YamlValue) -> Option<TemplateValue> {
+    Some(match value {
+        YamlValue::Null => TemplateValue::none(),
+        YamlValue::Bool(flag) => (*flag).into(),
+        YamlValue::Int(digits) => TemplateValue::integer(digits),
+        YamlValue::Float(number) => (*number).into(),
+        YamlValue::Text(text) => (&**text).into(),
+        YamlValue::Moment(moment) => (*moment).into(),
+        YamlValue::List(list) | YamlValue::Set(list) => {
+            let items = list.items().iter().map(|item| template_value(&item.value));
+            TemplateValue::list(items.collect::<Option<_>>()?)
+        }
+        YamlValue::Mapping(mapping) => {
+            let pairs = mapping.pairs().iter();
+            let pairs = pairs
+                .map(|(key, value)| template_value(&key.value).zip(template_value(&value.value)));
+            TemplateValue::mapping(pairs.collect::<Option<_>>()?)
+        }
+        YamlValue::Recursive => return None,
+    })
 }
 
 #[cfg(test)]
@@ -298,6 +388,75 @@ mod tests {
     }
 
     #[test]
+    fn test_substitutions_beside_the_settings_replace_those_under_them() {
+        // Given
+        let yaml =
+            "substitutions: {a: 1, 2: b}\nmyst: {substitutions: {c: 1}, title_to_header: true}";
+
+        // When
+        let (config, faults) = page(yaml);
+        let (alone, _) = page("substitutions: {a: 1}");
+
+        // Then
+        let expected = [("a".to_string(), TemplateValue::integer("1"))].into();
+        let config = config.expect("settings");
+        assert_eq!(config.substitutions, expected);
+        assert!(config.title_to_header);
+        assert_eq!(alone.map(|it| it.substitutions), Some(expected));
+        let [(deprecated, 1, 0), (no_text, 1, 22)] = &faults[..] else {
+            panic!("two reports: {faults:?}");
+        };
+        assert!(deprecated.ends_with("deprecated; place it under 'myst'"));
+        assert!(no_text.starts_with("`myst.substitutions` "));
+    }
+
+    #[test]
+    fn test_substitutions_that_stand_for_too_much_are_not_read() {
+        // Given — each small enough by itself, but not both
+        let long = "x".repeat(9 * 1024 * 1024);
+        let yaml = format!("myst: {{substitutions: {{a: {long}}}}}\nsubstitutions: {{b: {long}}}");
+
+        // When
+        let (config, faults) = page(&yaml);
+
+        // Then
+        assert_eq!(config.map(|it| it.substitutions.len()), Some(0));
+        let [_, (message, 2, 15)] = &faults[..] else {
+            panic!("two reports: {faults:?}");
+        };
+        assert!(
+            message.contains("'substitutions' is too large"),
+            "{message}"
+        );
+    }
+
+    #[test]
+    fn test_template_value_keeps_the_types_of_yaml() {
+        // Given
+        let value = |yaml: &str| template_value(&read_yaml(yaml).expect("YAML").value);
+        let one = || TemplateValue::integer("1");
+
+        // When / Then
+        assert_eq!(value("~"), Some(TemplateValue::none()));
+        assert_eq!(
+            value("[yes, 1.5, !!set {a}]"),
+            Some(TemplateValue::list(vec![
+                true.into(),
+                1.5.into(),
+                TemplateValue::list(vec!["a".into()])
+            ]))
+        );
+        assert_eq!(
+            value("{1: {a: 1}}"),
+            Some(TemplateValue::mapping(vec![(
+                one(),
+                TemplateValue::mapping(vec![("a".into(), one())])
+            )]))
+        );
+        assert_eq!(value("&a [{b: *a}]"), None);
+    }
+
+    #[test]
     fn test_a_text_that_is_not_the_page_s_has_no_head() {
         // Given
         let options = rinx_markdown::Options::myst(1);
@@ -309,6 +468,7 @@ mod tests {
             ("a: 1\nmyst:\n  a: 1\n  b: 2", Some((2, 0))),
             ("a: 1", None),
             ("myst:", None),
+            ("a: 1\nsubstitutions: {a: 1}", Some((2, 0))),
             ("myst: {}", None),
             ("myst: [", None),
         ];
@@ -341,7 +501,8 @@ mod tests {
         let a = |column| name(column, SettingValue::Text("a".to_string()));
 
         // When / Then
-        assert_eq!(value("{a: 1}"), SettingValue::Names(vec![a(1)]));
+        let one = Some(TemplateValue::integer("1"));
+        assert_eq!(value("{a: 1}"), SettingValue::Mapping(vec![(a(1), one)]));
         assert_eq!(value("!!set {a}"), SettingValue::Names(vec![a(7)]));
         assert_eq!(
             value("[a, [b]]"),
