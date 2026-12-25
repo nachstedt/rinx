@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planned maintenance — Megacorp Documentation</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">Megacorp Documentation</h2>
+        <p class="project-version">v2.0-beta</p>
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../team_a/index.html">Team A: Logging in</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Team B: Keeping it running</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Team B: Keeping it running"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="index.html#when-something-is-slow">When something is slow</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="index.html#not-the-network">Not the network</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="maintenance.html">Planned maintenance</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Planned maintenance"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="maintenance.html#when">When</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="maintenance.html#what-you-do">What you do</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="maintenance.html#links">Links</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="maintenance.html#text-from-other-files">Text from other files</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="checks/index.html">Checks of the machines</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="handover.html">Handing over a shift</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="spare_parts.html">How many spare parts we keep</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="notice_board.html">What to write on the notice board</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; Team B: Keeping it running</a>
+        <a class="next" href="checks/index.html">Checks of the machines &rarr;</a>
+      </nav>
+      
+      <h1 id="planned-maintenance">Planned maintenance</h1>
+<p>This page is written in <strong>Markdown</strong>. The other pages of this site are written in
+<em>reStructuredText</em>, and all of them share one navigation and one search.</p>
+<p class="caption"><span class="caption-text">More about it</span></p>
+<ul>
+  <li><a href="checks/index.html">Checks of the machines</a></li>
+</ul>
+<h2 id="when">When</h2>
+<p>We look after the machines on the first Monday of a month:</p>
+<table>
+<thead>
+<tr>
+<th><p>Machine</p>
+</th>
+<th class="text-center"><p>From</p>
+</th>
+<th class="text-center"><p>To</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>mail</code></p>
+</td>
+<td class="text-center"><p>08:00</p>
+</td>
+<td class="text-center"><p>08:30</p>
+</td>
+</tr>
+<tr>
+<td><p><code>build</code></p>
+</td>
+<td class="text-center"><p>09:00</p>
+</td>
+<td class="text-center"><p>11:00</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>Mail sent in that time arrives <em>late</em>.</p>
+</div>
+<h2 id="what-you-do">What you do</h2>
+<ol class="arabic period">
+<li><p>Save your work.</p>
+</li>
+<li><p>Wait for this answer:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-keyword hl-control hl-flow hl-assert hl-python">assert</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">is_running</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">build<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+</li>
+<li><p>If it does not come, <a href="https://github.com/nachstedt/rinx/issues">tell us</a>.</p>
+</li>
+</ol>
+<p>A role is a name in braces before a text in backquotes. This one leads to another
+page: <a class="reference internal" href="../index.html"><span class="doc">Megacorp Documentation</span></a>. It works <em>in <a class="reference internal" href="../index.html"><span class="doc">the emphasis</span></a></em>
+too, which reStructuredText does not allow, and in a table:</p>
+<table>
+<thead>
+<tr>
+<th><p>What</p>
+</th>
+<th><p>How it is written</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><sub>low</sub> and <sup>high</sup></p>
+</td>
+<td><p><code class="code">{sub}</code></p>
+</td>
+</tr>
+<tr>
+<td><p><span class="math notranslate nohighlight"><math><semantics><mrow><mi>T</mi><mo>=</mo><mfrac><mi>n</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">T = \frac{n}{2}</annotation></semantics></math></span></p>
+</td>
+<td><p><code class="code">{math}</code></p>
+</td>
+</tr>
+<tr>
+<td><p><span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0008/"><strong>PEP 8</strong></a></p>
+</td>
+<td><p><code class="code">{pep}</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="links">Links</h2>
+<p>A link leads to a page, a heading, a label or a file. Without a text it shows the
+title of what it leads to:</p>
+<ul>
+<li><p>To a page: <a class="reference internal" href="../index.html">the start page</a>, or <a class="reference internal" href="../index.html"><span class="doc">Megacorp Documentation</span></a>. The path may
+start at the root of the workspace: <a class="reference internal" href="../team_a/index.html"><span class="doc">Team A: Logging in</span></a>.</p>
+</li>
+<li><p>To a heading of a page: <a class="reference internal" href="#what-you-do">What you do</a> on this one, and
+<a class="reference internal" href="maintenance_minutes.html#minutes-of-the-last-maintenance">Minutes of the last maintenance</a> on another.</p>
+</li>
+<li><p>To a label, of this page or any other: <a class="reference internal" href="#links">Links</a> and <a class="reference internal" href="../team_a/index.html#team-a-index">Team A: Logging in</a>.</p>
+</li>
+<li><p>To anything with a name of its own: <a class="reference internal" href="maintenance_minutes.html"><span class="doc">Minutes of the last maintenance</span></a>.</p>
+</li>
+<li><p>To a file the library declares: <a class="reference download internal" download="" href="../../_downloads/examples/team_b/machines.csv" title="As CSV">the list of machines</a>,
+or <a class="reference download internal" download="" href="../../_downloads/examples/team_b/machines.csv"><code class="xref download docutils literal notranslate"><span class="pre">machines.csv</span></code></a>.</p>
+</li>
+<li><p>With the kind of target written out: <a class="reference internal" href="#links">Links</a>,
+<a class="reference internal" href="maintenance_minutes.html"><span class="doc">Minutes of the last maintenance</span></a>.</p>
+</li>
+<li><p>By a name for the address, which stands below: <a href="https://github.com/nachstedt/rinx/issues">the issues</a>.</p>
+</li>
+</ul>
+<p>The minutes of the last time are <a href="#maintenance-minutes" class="broken-link">not written yet</a>,
+those of the time before <a class="reference internal" href="maintenance_minutes.html"><span class="doc">are</span></a>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header sd-bg-info sd-bg-text-info">
+<span class="sd-summary-text">What we do meanwhile</span>
+<span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/></svg></span>
+</summary>
+<div class="sd-summary-content sd-card-body">
+<p class="sd-card-text">The boxes and the table below are directives. Their names and options are those
+of reStructuredText, and their content is Markdown:</p>
+<table class="list-table">
+<colgroup>
+<col style="width: 30.00%" />
+<col style="width: 70.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Step</p>
+</th>
+<th><p>Command</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Stop the queue</p>
+</td>
+<td><p><code>queue stop</code></p>
+</td>
+</tr>
+<tr>
+<td><p>Update, <em>then</em> restart</p>
+</td>
+<td><p><code>apt upgrade</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>This box is written in <strong>reStructuredText</strong>, on the same page.</p>
+</div>
+<blockquote>
+<p>It is never the network.</p>
+</blockquote>
+<h2 id="text-from-other-files">Text from other files</h2>
+<p>A page can include a file. The paths in this one start at the folder it is in,
+which the two options say:</p>
+<p><img src="../../_images/examples/team_b/snippets/machines.svg" alt="Two servers, one above the other" /></p>
+<p>The machines are in <a class="reference download internal" download="" href="../../_downloads/examples/team_b/machines.csv">a list</a>.</p>
+<p>The next one is written in reStructuredText, so it needs <code>:parser:</code>. The heading
+of the last is moved two levels down, below that of this section.</p>
+<h3 id="when-something-is-slow">When something is slow</h3>
+<ol class="arabic period">
+<li><p>Look at the dashboard.</p>
+</li>
+<li><p>Look at what was changed last.</p>
+</li>
+<li><p>Undo that.</p>
+</li>
+</ol>
+<!-- No page of its own: both the start page of the team and the page about the
+     maintenance include it. -->
+<h3 id="whom-to-ask">Whom to ask</h3>
+<p>Write to <a href="https://github.com/nachstedt/rinx/issues">the team</a>, or see
+<a class="reference internal" href="index.html">what we look after</a>.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; Team B: Keeping it running</a>
+        <a class="next" href="checks/index.html">Checks of the machines &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
