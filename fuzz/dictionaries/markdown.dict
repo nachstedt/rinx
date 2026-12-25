@@ -51,6 +51,19 @@
 "[^a]: "
 "[^"
 "{a}`"
+# Links into the project and into inventories.
+"](#a)"
+"[](#a)"
+"](b.md#c)"
+"](/a.rst)"
+"](a%20b)"
+"%23"
+"<project:#"
+"<path:"
+"](project:"
+"](path:"
+"](inv:"
+"<inv:*:std:label#a*>"
 # Fences that are directives, their options in both forms, and what the content
 # of some of them has to look like.
 "```{"
@@ -228,3 +241,8 @@
 "2024-01-02"
 ".inf"
 "0x1f"
+"](javascript:"
+"java%09script:"
+"&#9;"
+"data:image/png;"
+"(<"

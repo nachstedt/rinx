@@ -1,0 +1,6 @@
+# How the pages of this team are read.
+
+# The settings of MyST-Parser, for the Markdown pages.
+[myst]
+# Headings of the first two levels have a name for links: [](#what-you-do).
+heading_anchors = 2
