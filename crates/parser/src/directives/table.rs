@@ -17,7 +17,7 @@ use crate::directives::spec::{Arguments, DirectiveSpec};
 use crate::directives::table_options::{CommonTableOptions, TableOption, read_table_option};
 use crate::directives::table_widths::widths_for_columns;
 use crate::section_levels::SectionLevels;
-use rinx_ast::{DiagnosticCode, Directive, Node};
+use rinx_ast::{DiagnosticCode, Directive, InlineNode, Node, SourceFormat};
 
 /// The directive name, used throughout this module's diagnostics.
 const DIRECTIVE: &str = "table";
@@ -52,7 +52,7 @@ pub(in crate::directives) fn parse_table_directive(
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     let ctx = &invocation.ctx;
-    let title = parse_title_argument(invocation);
+    let mut title = parse_title_argument(invocation);
 
     let mut options = CommonTableOptions::empty();
     for (option, line) in
@@ -65,7 +65,10 @@ pub(in crate::directives) fn parse_table_directive(
     // no position of their own), a wrapped table's cells are full nested
     // parses whose diagnostics must point at the right source line, which the
     // content's own context does.
-    let body_nodes = invocation.content().parse(section_levels, diagnostics);
+    let mut body_nodes = invocation.content().parse(section_levels, diagnostics);
+    if let Some(rest) = take_wrapped_title(&mut body_nodes, invocation) {
+        title = Some(joined_title(title.unwrap_or_default(), rest));
+    }
 
     let node_count = body_nodes.len();
     let [
@@ -99,6 +102,55 @@ pub(in crate::directives) fn parse_table_directive(
     }
 }
 
+/// Takes the rest of a title wrapped onto the lines below out of `nodes`, the
+/// content of `invocation` (MyST-Parser's `MockTableState`).
+///
+/// The argument of a fence is its opening line alone, so what follows it comes
+/// as a paragraph above the table. In reStructuredText it is the argument's.
+fn take_wrapped_title(
+    nodes: &mut Vec<Node>,
+    invocation: &DirectiveInvocation<'_, '_>,
+) -> Option<Vec<InlineNode>> {
+    let is_directly_below = invocation.content_start == invocation.option_lines.end;
+    if invocation.ctx.format() == SourceFormat::Rst || !is_directly_below {
+        return None;
+    }
+    let mut above_table = invocation.lines[invocation.content_start..]
+        .iter()
+        .take_while(|line| !line.trim().is_empty());
+    if above_table.any(|line| line.trim_start().starts_with(':')) {
+        // An option in the wrong place, which would be lost in the title.
+        return None;
+    }
+    if let [Node::Paragraph { content, .. }, Node::Table { .. }] = &mut nodes[..] {
+        let title = std::mem::take(content);
+        nodes.remove(0);
+        return Some(title);
+    }
+    None
+}
+
+/// `title` and the `rest` of it from the lines below, as one text.
+fn joined_title(mut title: Vec<InlineNode>, rest: Vec<InlineNode>) -> Vec<InlineNode> {
+    let mut rest = rest.into_iter().peekable();
+    if !title.is_empty() {
+        let mut between = "\n".to_string();
+        if let Some(InlineNode::Text(before)) = title.pop_if(|node| is_text(node)) {
+            between.insert_str(0, &before);
+        }
+        if let Some(InlineNode::Text(after)) = rest.next_if(is_text) {
+            between.push_str(&after);
+        }
+        title.push(InlineNode::Text(between));
+    }
+    title.extend(rest);
+    title
+}
+
+const fn is_text(node: &InlineNode) -> bool {
+    matches!(node, InlineNode::Text(_))
+}
+
 /// Degrades the directive, saying why its content wasn't exactly one wrapped
 /// table: no content at all, content that isn't a table, or more than one
 /// block.
@@ -110,14 +162,18 @@ fn malformed_table_directive(
     invocation: &DirectiveInvocation<'_, '_>,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
+    let table = match invocation.ctx.format() {
+        SourceFormat::Rst => "grid or simple table",
+        SourceFormat::Markdown => "table",
+    };
     let (code, message) = match node_count {
         0 => (
             DiagnosticCode::TableDirectiveNoContent,
-            format!("{DIRECTIVE}: directive requires content — a single grid or simple table"),
+            format!("{DIRECTIVE}: directive requires content — a single {table}"),
         ),
         1 => (
             DiagnosticCode::TableDirectiveNotATable,
-            format!("{DIRECTIVE}: directive content must be a single grid or simple table"),
+            format!("{DIRECTIVE}: directive content must be a single {table}"),
         ),
         _ => (
             DiagnosticCode::TableDirectiveMultipleBlocks,
@@ -134,6 +190,23 @@ mod tests {
     use super::*;
     use crate::context::ParseCtx;
     use rinx_ast::{Domain, TableAlign, TableWidths, TargetName};
+
+    #[test]
+    fn test_joined_title_makes_one_text_of_two() {
+        // Given
+        let text = |text: &str| InlineNode::Text(text.to_string());
+
+        // When / Then
+        let joined = joined_title(vec![text("a")], vec![text("b")]);
+        assert_eq!(joined, [text("a\nb")]);
+        let code = InlineNode::Literal("c".to_string());
+        assert!(is_text(&joined[0]) && !is_text(&code));
+        assert_eq!(
+            joined_title(vec![code.clone()], vec![code.clone()]),
+            [code.clone(), text("\n"), code]
+        );
+        assert_eq!(joined_title(Vec::new(), vec![text("b")]), [text("b")]);
+    }
 
     #[test]
     fn test_parse_records_the_tables_marker_line_as_its_span() {

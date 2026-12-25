@@ -4,7 +4,7 @@
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::spec::{OptionSpec, OptionSupport, OptionValue};
-use rinx_ast::{Diagnostic, DiagnosticCode, DiagnosticSubject};
+use rinx_ast::{Diagnostic, DiagnosticCode, DiagnosticSubject, SourceFormat};
 
 use super::{DirectiveOptions, OptionLine, OptionRead};
 
@@ -39,7 +39,7 @@ pub(in crate::directives) fn classify_options<'l, O: DirectiveOptions>(
         match O::read(line, directive, diagnostics, ctx) {
             OptionRead::Read(option) => {
                 if spec.is_some_and(|spec| matches!(spec.value, OptionValue::Flag))
-                    && !line.value.is_empty()
+                    && is_misleading_flag_value(&line.value, ctx.format())
                 {
                     report_flag_with_value(line, directive, diagnostics, ctx);
                 }
@@ -73,8 +73,23 @@ fn report_duplicate_option(
     ));
 }
 
-/// Reports a flag written with a value, which docutils refuses; the flag still
-/// applies.
+/// Whether `value`, given to a flag, makes the author expect something the
+/// flag does not do.
+///
+/// Docutils refuses any value. `MyST-Parser` ignores it, so that `hidden: true`
+/// may be written in a block of YAML; one that says no is still reported,
+/// since the flag applies all the same.
+fn is_misleading_flag_value(value: &str, format: SourceFormat) -> bool {
+    match format {
+        SourceFormat::Rst => !value.is_empty(),
+        SourceFormat::Markdown => ["false", "no", "off", "n", "0"]
+            .iter()
+            .any(|no| value.eq_ignore_ascii_case(no)),
+    }
+}
+
+/// Reports a flag written with a value that promises something else; the flag
+/// still applies.
 fn report_flag_with_value(
     line: &OptionLine,
     directive: &str,
@@ -362,6 +377,24 @@ mod tests {
         let found: Vec<_> = diagnostics.iter().collect();
         assert_eq!(found[0].code, DiagnosticCode::DirectiveFlagWithValue);
         assert!(found[0].message.contains("'yes'"), "{}", found[0].message);
+    }
+
+    #[test]
+    fn test_is_misleading_flag_value_depends_on_the_format() {
+        // Given — a value, and whether each format reports it
+        let cases = [
+            ("", false, false),
+            ("true", true, false),
+            ("false", true, true),
+            ("No", true, true),
+        ];
+
+        for (value, in_rst, in_markdown) in cases {
+            // When / Then
+            let is_reported = |format| is_misleading_flag_value(value, format);
+            assert_eq!(is_reported(SourceFormat::Rst), in_rst, "{value}");
+            assert_eq!(is_reported(SourceFormat::Markdown), in_markdown, "{value}");
+        }
     }
 
     #[test]

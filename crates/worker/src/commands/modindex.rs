@@ -29,7 +29,7 @@ pub(super) fn process_modindex(
     let warning = index.modules.is_empty().then(|| {
         format!(
             "warning: {}: domain_indices enables '{}', but no document defines a \
-             `.. py:module::`, so the page is empty",
+             `py:module`, so the page is empty",
             renderer::MODINDEX_PATH,
             DomainIndex::PyModindex
         )

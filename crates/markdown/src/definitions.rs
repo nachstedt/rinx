@@ -1,8 +1,10 @@
 //! Link definitions, `[label]: destination "title"`, and the table links are
 //! looked up in.
 
+use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::collections::btree_map::Entry;
+use std::fmt;
 use std::ops::Range;
 use std::rc::Rc;
 
@@ -64,35 +66,68 @@ pub struct LinkTitle {
 /// Links share them rather than borrow them, so that more can be entered while
 /// what was read from a text is still in use. A document is parsed on one
 /// thread, so an [`Rc`] is enough.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+///
+/// A clone is cheap and does not change when more is entered into the
+/// original: both keep the same table, and each knows how much of it was
+/// there.
+#[derive(Clone, Default)]
 pub struct LinkDefinitions {
-    by_label: BTreeMap<LinkLabel, Rc<LinkDefinition>>,
+    /// Each definition with the number of those entered before it.
+    table: Rc<RefCell<DefinitionTable>>,
+    /// How many definitions of the table are in this value: the first ones.
+    count: usize,
 }
+
+type DefinitionTable = BTreeMap<LinkLabel, (usize, Rc<LinkDefinition>)>;
 
 impl LinkDefinitions {
     /// Enters `definition`, unless its label is defined already: the first
     /// definition of a label counts. Gives back one that does not, so that it
     /// can be reported.
     pub fn enter(&mut self, definition: LinkDefinition) -> Option<LinkDefinition> {
-        match self.by_label.entry(definition.label.clone()) {
+        self.leave_newer_ones();
+        match self.table.borrow_mut().entry(definition.label.clone()) {
             Entry::Vacant(free) => {
-                free.insert(Rc::new(definition));
+                free.insert((self.count, Rc::new(definition)));
+                self.count += 1;
                 None
             }
             Entry::Occupied(_) => Some(definition),
         }
     }
 
+    /// Takes a table of its own if a clone entered more into the shared one.
+    fn leave_newer_ones(&mut self) {
+        if self.table.borrow().len() == self.count {
+            return;
+        }
+        let mut own = self.table.borrow().clone();
+        own.retain(|_, (number, _)| *number < self.count);
+        self.table = Rc::new(RefCell::new(own));
+    }
+
     /// The definition that counts for `label`.
     #[must_use]
-    pub fn get(&self, label: &LinkLabel) -> Option<&Rc<LinkDefinition>> {
-        self.by_label.get(label)
+    pub fn get(&self, label: &LinkLabel) -> Option<Rc<LinkDefinition>> {
+        let table = self.table.borrow();
+        let (number, definition) = table.get(label)?;
+        (*number < self.count).then(|| Rc::clone(definition))
     }
 
     /// Whether there is no definition.
     #[must_use]
-    pub fn is_empty(&self) -> bool {
-        self.by_label.is_empty()
+    pub const fn is_empty(&self) -> bool {
+        self.count == 0
+    }
+}
+
+impl fmt::Debug for LinkDefinitions {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let table = self.table.borrow();
+        let own = table.values().filter(|(number, _)| *number < self.count);
+        f.debug_list()
+            .entries(own.map(|(_, definition)| definition))
+            .finish()
     }
 }
 
@@ -154,6 +189,46 @@ mod tests {
         let found = definitions.get(&label).expect("a definition");
         assert_eq!(found.destination, "/1");
         assert!(!definitions.is_empty());
+    }
+
+    #[test]
+    fn test_a_clone_does_not_change_with_the_original() {
+        // Given
+        let mut original = LinkDefinitions::default();
+        original.enter(definition("a", "/1"));
+        let mut clone = original.clone();
+
+        // When both go on
+        let in_original = original.enter(definition("b", "/2"));
+        let before = format!("{clone:?}");
+        let in_clone = clone.enter(definition("B", "/3"));
+
+        // Then
+        assert_eq!((in_original, in_clone), (None, None));
+        assert!(before.contains("/1") && !before.contains("/2"), "{before}");
+        let label = LinkLabel::new("b").expect("a label");
+        let destination =
+            |from: &LinkDefinitions| from.get(&label).map(|found| found.destination.clone());
+        assert_eq!(destination(&original).as_deref(), Some("/2"));
+        assert_eq!(destination(&clone).as_deref(), Some("/3"));
+        let first = LinkLabel::new("a").expect("a label");
+        assert!(original.get(&first).is_some() && clone.get(&first).is_some());
+    }
+
+    #[test]
+    fn test_leave_newer_ones_copies_only_after_a_clone_entered_more() {
+        // Given
+        let mut definitions = LinkDefinitions::default();
+        definitions.enter(definition("a", "/1"));
+        let mut other = definitions.clone();
+
+        // When / Then
+        definitions.leave_newer_ones();
+        assert!(Rc::ptr_eq(&definitions.table, &other.table));
+        other.enter(definition("b", "/2"));
+        definitions.leave_newer_ones();
+        assert!(!Rc::ptr_eq(&definitions.table, &other.table));
+        assert_eq!(definitions.table.borrow().len(), 1);
     }
 
     #[test]

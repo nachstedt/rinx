@@ -61,7 +61,9 @@ pub(in crate::directives) fn scan_option_lines(
                 text: raw_line.trim_end().to_string(),
                 line_index: index,
                 column: 0,
+                jumps: Vec::new(),
             });
+            previous.end = (index, raw_line.trim_end().chars().count());
             index += 1;
             continue;
         }
@@ -87,7 +89,9 @@ pub(in crate::directives) fn scan_option_lines(
                 line_index: index,
                 // The value ends the line.
                 column: length - value.chars().count(),
+                jumps: Vec::new(),
             }],
+            end: (index, length),
         });
         index += 1;
     }
@@ -169,6 +173,7 @@ mod tests {
             text: text.to_string(),
             line_index,
             column,
+            jumps: Vec::new(),
         };
         assert_eq!(
             options[0].value_lines,

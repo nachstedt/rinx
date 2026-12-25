@@ -32,7 +32,8 @@
 //! the first listing wins — intersphinx reports no ambiguity for `:any:`.
 
 use rinx_ast::{
-    Domain, InventorySelector, ObjectName, ObjectType, TargetName, TargetSearchOrder, TermName,
+    Domain, InventorySelector, ObjectName, ObjectType, SourceFormat, TargetName, TargetSearchOrder,
+    TermName,
 };
 use rinx_index::{EquationLocation, ProjectIndex, SpecialPage, TermLocation, TermLookup};
 use rinx_scope::Scope;
@@ -79,24 +80,28 @@ impl AnyHit<'_> {
     /// The role that names this hit and nothing else, written out with
     /// `target` — what an ambiguous reference's diagnostic suggests instead.
     /// Spelled domain-qualified, as Sphinx's own "more than one target"
-    /// warning spells it.
-    pub(crate) fn disambiguating_role(&self, target: &str) -> String {
+    /// warning spells it, and as the referencing document's `format` writes
+    /// a role.
+    pub(crate) fn disambiguating_role(&self, target: &str, format: SourceFormat) -> String {
         match self {
-            Self::Label { .. } | Self::SpecialPage { .. } => format!(":std:ref:`{target}`"),
+            Self::Label { .. } | Self::SpecialPage { .. } => format.role("std:ref", target),
             // The target may be written in a case several terms match.
-            Self::Term { name, .. } => format!(":std:term:`{}`", name.as_str()),
-            Self::Option { .. } => format!(":std:option:`{target}`"),
-            Self::Document { .. } => format!(":std:doc:`{target}`"),
-            Self::Equation { .. } => format!(":math:eq:`{target}`"),
+            Self::Term { name, .. } => format.role("std:term", name.as_str()),
+            Self::Option { .. } => format.role("std:option", target),
+            Self::Document { .. } => format.role("std:doc", target),
+            Self::Equation { .. } => format.role("math:eq", target),
             Self::DomainObject {
                 object_type,
                 qualified_name,
                 ..
-            } => format!(
-                ":{}:{}:`{qualified_name}`",
-                object_type.domain().as_str(),
-                object_type.role_name()
-            ),
+            } => {
+                let role = format!(
+                    "{}:{}",
+                    object_type.domain().as_str(),
+                    object_type.role_name()
+                );
+                format.role(&role, qualified_name)
+            }
         }
     }
 }
@@ -558,12 +563,14 @@ mod tests {
         };
         let roles: Vec<String> = hits
             .iter()
-            .map(|hit| hit.disambiguating_role("shared"))
+            .map(|hit| hit.disambiguating_role("shared", SourceFormat::Rst))
             .collect();
         assert_eq!(
             roles,
             vec![":std:ref:`shared`", ":c:func:`shared`", ":py:func:`shared`"]
         );
+        let in_markdown = hits[1].disambiguating_role("shared", SourceFormat::Markdown);
+        assert_eq!(in_markdown, "{c:func}`shared`");
     }
 
     #[test]

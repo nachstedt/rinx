@@ -12,7 +12,7 @@ use crate::directives::option_value::Classes;
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use rinx_ast::{Directive, Figure, FigureWidth, InlineNode, Node};
 
-use crate::blocks::{is_empty_comment, parse_blocks};
+use crate::blocks::{parse_blocks, starts_with_empty_comment};
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::error_node::malformed_node;
@@ -113,7 +113,7 @@ fn split_caption_and_legend(
     // An empty comment suppresses the caption, so everything below it is
     // legend. It is dropped rather than kept: a `Node::Comment` in the legend
     // would be a node docutils' own tree does not have.
-    if is_empty_comment(&content_lines, 0) {
+    if starts_with_empty_comment(&content_lines, ctx) {
         nodes.remove(0);
         return FigureBody {
             caption: None,

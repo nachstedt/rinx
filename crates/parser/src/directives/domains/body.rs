@@ -95,7 +95,7 @@ pub(super) fn parse_object_body<O: ObjectOptions>(
 
     let content = invocation
         .content_with_enclosing_titles()
-        .parse(section_levels, diagnostics);
+        .parse_with_own_sections(section_levels, diagnostics);
     ObjectBody {
         options,
         flags,

@@ -23,7 +23,7 @@ use rinx_ast::{DiagnosticCode, Directive};
 const NEEDSERVICE_UNSUPPORTED_MESSAGE: &str = "needservice: querying an external service while \
      building is not supported, since a sandboxed build may only read files declared before it \
      runs; save the needs to a needs.json, declare it in the library's `parse_data` and read it \
-     with `.. needimport::`";
+     with `needimport`";
 
 /// This directive's entry in the table of directives this build implements.
 pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
@@ -125,6 +125,6 @@ mod tests {
         assert_eq!(found[0].code, DiagnosticCode::NeedServiceUnsupported);
         assert!(found[0].message.contains("needs.json"));
         assert!(found[0].message.contains("parse_data"));
-        assert!(found[0].message.contains(".. needimport::"));
+        assert!(found[0].message.contains("`needimport`"));
     }
 }

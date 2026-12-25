@@ -8,7 +8,9 @@
 //! name takes either's options.
 //!
 //! The body is parsed as any container's is, without section titles: both
-//! extensions read it with docutils' plain `nested_parse`.
+//! extensions read it with docutils' plain `nested_parse`. In a Markdown
+//! document it is reStructuredText all the same, as the name says. The
+//! extensions would show the source as such and parse it as Markdown.
 
 use rinx_ast::{
     CodeBlock, CodeBlockSource, CodeLanguage, Directive, InlineNode, Named, RstExample,
@@ -114,8 +116,7 @@ fn parse_rst_example(
 
     let caption = parse_title_argument(invocation);
     let content = invocation.content();
-    let lines: Vec<&str> = content.lines.iter().map(String::as_str).collect();
-    let written = apply_dedent(&lines, dedent);
+    let written = apply_dedent(&content, dedent);
     let emphasize_lines = resolve_emphasize_lines(
         emphasize_lines.as_ref(),
         written.lines().count(),
@@ -141,7 +142,7 @@ fn parse_rst_example(
         output_prefix,
         classes,
         name,
-        body: content.parse(section_levels, diagnostics),
+        body: content.parse_as_rst(section_levels, diagnostics),
         span: invocation.span,
     }))
 }

@@ -2,7 +2,6 @@
 
 use std::cell::RefCell;
 use std::collections::{BTreeMap, HashSet};
-use std::rc::Rc;
 
 use rinx_ast::{Diagnostic, DiagnosticCode, Position};
 use rinx_markdown::{LinkDefinition, LinkDefinitions, LinkLabel, normalize_link};
@@ -18,7 +17,7 @@ const CELL_COST: usize = 64;
 /// [`DocumentRoles`](crate::document_roles::DocumentRoles) is.
 #[derive(Debug, Default)]
 pub(crate) struct MarkdownState {
-    definitions: RefCell<Rc<LinkDefinitions>>,
+    definitions: RefCell<LinkDefinitions>,
     links: RefCell<ExpansionBudget>,
     /// What a link through a definition costs, by its label: measured once, or
     /// each of many links would go through a long address again.
@@ -35,12 +34,12 @@ type ReportKey = (DiagnosticCode, [(u32, u32); 2], Option<rinx_ast::FileId>);
 impl MarkdownState {
     /// Enters `definition`, or gives it back when its label is defined already.
     pub(super) fn enter(&self, definition: LinkDefinition) -> Option<LinkDefinition> {
-        Rc::make_mut(&mut self.definitions.borrow_mut()).enter(definition)
+        self.definitions.borrow_mut().enter(definition)
     }
 
     /// The link definitions as they stand. What is entered later is not in it.
-    pub(super) fn definitions(&self) -> Rc<LinkDefinitions> {
-        Rc::clone(&self.definitions.borrow())
+    pub(super) fn definitions(&self) -> LinkDefinitions {
+        self.definitions.borrow().clone()
     }
 
     /// Counts a copy of what a link takes from `definition`, or returns `false`

@@ -40,6 +40,26 @@ impl SourceFormat {
         split_suffix(path).map(|(_, format)| format)
     }
 
+    /// The directive `name` as an author writes it in this format, for a
+    /// message to name it by: `.. note::` or `{note}`.
+    #[must_use]
+    pub fn directive(self, name: &str) -> String {
+        match self {
+            Self::Rst => format!(".. {name}::"),
+            Self::Markdown => format!("{{{name}}}"),
+        }
+    }
+
+    /// The role `name` holding `text` as an author writes it in this format,
+    /// for a message to suggest: ``:ref:`text` `` or `` {ref}`text` ``.
+    #[must_use]
+    pub fn role(self, name: &str, text: &str) -> String {
+        match self {
+            Self::Rst => format!(":{name}:`{text}`"),
+            Self::Markdown => format!("{{{name}}}`{text}`"),
+        }
+    }
+
     /// The docname of the document at `path`: `api/client` for
     /// `api/client.rst`. A path without a format's suffix is its own.
     #[must_use]
@@ -128,6 +148,20 @@ mod tests {
             // When / Then
             assert_eq!(SourceFormat::of_path(path), None, "{path}");
         }
+    }
+
+    #[test]
+    fn test_directive_is_spelled_as_the_format_writes_it() {
+        // Given / When / Then
+        assert_eq!(SourceFormat::Rst.directive("c:macro"), ".. c:macro::");
+        assert_eq!(SourceFormat::Markdown.directive("c:macro"), "{c:macro}");
+    }
+
+    #[test]
+    fn test_role_is_spelled_as_the_format_writes_it() {
+        // Given / When / Then
+        assert_eq!(SourceFormat::Rst.role("std:ref", "a"), ":std:ref:`a`");
+        assert_eq!(SourceFormat::Markdown.role("std:ref", "a"), "{std:ref}`a`");
     }
 
     #[test]
