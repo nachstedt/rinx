@@ -4,10 +4,12 @@
 `tasklists.md` and `disable_code_block.md` are from
 [markdown-it-py](https://github.com/executablebooks/markdown-it-py) 4.4.0
 (`tests/test_port/fixtures/`), `myst_block.md`, `myst_role.md`,
-`colon_fence.md` and `deflist.md` are from
+`colon_fence.md`, `deflist.md` and `dollar_math.md` are from
 [mdit-py-plugins](https://github.com/executablebooks/mdit-py-plugins) 0.8.0
 (`tests/fixtures/`), all unchanged, but for the settings in the titles of
-`disable_code_block.md` and the title of the first case of `strikethrough.md`,
+`disable_code_block.md`, the title of the first case of `strikethrough.md` and
+the HTML of "display equation with blank lines" in `dollar_math.md`, which
+MyST-Parser allows and the tests of the plugin do not,
 and under the MIT licence, but for the cases of `tables.md` that are from the
 GFM specification: these are under CC-BY-SA 4.0 (`THIRD_PARTY.md`).
 Each case is a title, a text and its HTML, with a `.` on the lines around and
@@ -22,7 +24,8 @@ plugin" are from mdit-py-plugins as well (`footnote.md`, `front_matter.md`);
 the others were written for rinx.
 
 `options.md` is the same with other settings, which its titles end with:
-`(+deflist -code)` turns an extension on and a rule off.
+`(+deflist -code)` turns an extension on and a rule off, `-dmath_allow_space` a
+setting.
 
 After adding a case, with anything for its outline, save the script below
 outside the repository to write all outlines again:
@@ -50,7 +53,7 @@ BLOCKS = {
     "html_block": "html",
     "myst_line_comment": "comment",
 }
-EXTENSIONS = {"colon_fence", "deflist", "tasklist", "strikethrough", "alert"}
+EXTENSIONS = {"colon_fence", "deflist", "tasklist", "strikethrough", "alert", "dollarmath"}
 NAMES = {"myst_block_break": "break", "myst_target": "target"}
 
 
@@ -73,6 +76,8 @@ def markup(tokens):
             name = "escaped" if token.info == "escape" else "entity"
             piece = f"{name} {quoted(token.content)}"
         elif kind == "code_inline":
+            piece = f"{token.markup} {quoted(token.content)}"
+        elif kind.startswith("math_inline"):
             piece = f"{token.markup} {quoted(token.content)}"
         elif kind == "myst_role":
             piece = f"role {token.meta['name']} {quoted(token.content)}"
@@ -107,7 +112,9 @@ def config(title):
     settings = {"disable_syntax": [], "enable_extensions": set()}
     if title.endswith(")"):
         for change in title[:-1].rsplit("(", 1)[-1].split():
-            if change[0] == "-":
+            if change.startswith("-dmath_"):
+                settings[change[1:]] = False
+            elif change[0] == "-":
                 settings["disable_syntax"].append(change[1:])
             elif change[1:] in EXTENSIONS:
                 settings["enable_extensions"].add(change[1:])
@@ -168,6 +175,10 @@ def outline(text, title="", max_nesting=1000):
             add(BLOCKS[kind], token, content if kind == "code_block" or kind == "html_block" else token.content)
         elif kind in NAMES:
             add(f"{NAMES[kind]} {quoted(token.content)}", token)
+        elif kind == "math_block":
+            add("math", token, token.content)
+        elif kind == "math_block_label":
+            add(f"math {quoted(token.info)}", token, token.content)
         elif kind in ("fence", "colon_fence"):
             add(f"fence {quoted(token.markup + token.info)}", token, content)
         elif kind == "table_open":

@@ -3,7 +3,7 @@
 use super::state::State;
 use super::{
     block_break, blockquote, code, deflist, fence, footnote_def, front_matter, heading, hr,
-    html_block, lheading, line_comment, list, paragraph, reference, table, target,
+    html_block, lheading, line_comment, list, math_block, paragraph, reference, table, target,
 };
 use crate::options::{Feature, Syntax};
 use crate::tree::{BlockKind, FenceCharacter};
@@ -16,6 +16,7 @@ pub(super) enum Rule {
     FrontMatter,
     Table,
     Code,
+    MathBlock,
     ColonFence,
     Fence,
     LineComment,
@@ -65,10 +66,11 @@ impl<'a> From<Option<BlockKind<'a>>> for Read<'a> {
 
 impl Rule {
     /// The rules, in the order they are tried.
-    const ALL: [Self; 18] = [
+    const ALL: [Self; 19] = [
         Self::FrontMatter,
         Self::Table,
         Self::Code,
+        Self::MathBlock,
         Self::ColonFence,
         Self::Fence,
         Self::LineComment,
@@ -98,6 +100,7 @@ impl Rule {
             Self::FrontMatter => Feature::FrontMatter,
             Self::Table => Feature::Table,
             Self::Code => Feature::IndentedCode,
+            Self::MathBlock => Feature::MathBlock,
             Self::ColonFence => Feature::ColonFence,
             Self::Fence => Feature::Fence,
             Self::LineComment => Feature::LineComment,
@@ -135,9 +138,12 @@ impl Rule {
                 matches!(interrupted, Interrupted::Paragraph | Interrupted::Reference)
             }
             // Front matter may in markdown-it, but nothing stands above it.
-            Self::FrontMatter | Self::Code | Self::Reference | Self::Lheading | Self::Paragraph => {
-                false
-            }
+            Self::FrontMatter
+            | Self::Code
+            | Self::MathBlock
+            | Self::Reference
+            | Self::Lheading
+            | Self::Paragraph => false,
         }
     }
 
@@ -147,6 +153,7 @@ impl Rule {
     pub(super) const fn can_start_with(self, first: u8) -> bool {
         match self {
             Self::FrontMatter => first == b'-',
+            Self::MathBlock => first == b'$',
             Self::ColonFence => first == b':',
             Self::Fence => matches!(first, b'`' | b'~'),
             Self::LineComment => first == b'%',
@@ -181,9 +188,12 @@ impl Rule {
             Self::HtmlBlock => html_block::ends_paragraph(state, line),
             Self::Heading => heading::starts(state, line),
             Self::Deflist => deflist::starts(state, line),
-            Self::FrontMatter | Self::Code | Self::Reference | Self::Lheading | Self::Paragraph => {
-                false
-            }
+            Self::FrontMatter
+            | Self::Code
+            | Self::MathBlock
+            | Self::Reference
+            | Self::Lheading
+            | Self::Paragraph => false,
         }
     }
 
@@ -194,6 +204,7 @@ impl Rule {
             Self::FrontMatter => front_matter::read(state, start, end).into(),
             Self::Table => table::read(state, start, end).into(),
             Self::Code => code::read(state, start, end).into(),
+            Self::MathBlock => math_block::read(state, start, end).into(),
             Self::ColonFence => fence::read(state, start, end, &[Colon]).into(),
             Self::Fence => fence::read(state, start, end, &[Backtick, Tilde]).into(),
             Self::LineComment => line_comment::read(state, start, end).into(),
@@ -317,6 +328,7 @@ mod tests {
             "",
             "a",
             "``",
+            "$$$",
             "~~",
             "::",
             "--",

@@ -18,7 +18,7 @@ pub(crate) use settings::{Scope, read_settings};
 
 use std::collections::BTreeSet;
 
-use rinx_markdown::Syntax;
+use rinx_markdown::{Feature, Syntax};
 use toml::Table;
 
 use crate::SlugPreset;
@@ -28,8 +28,8 @@ use crate::SlugPreset;
 pub struct MystConfig {
     /// `enable_extensions`: what is read besides what always is.
     pub extensions: Syntax,
-    /// `colon_fence_exact_match` and `strikethrough_single_tilde`: what changes
-    /// how an extension reads.
+    /// `colon_fence_exact_match`, `strikethrough_single_tilde` and those that
+    /// start with `dmath_`: what changes how an extension reads.
     pub variants: Syntax,
     /// `disable_syntax`: what is not read, by the names of markdown-it's rules.
     pub disabled_syntax: Syntax,
@@ -78,7 +78,10 @@ impl Default for MystConfig {
     fn default() -> Self {
         Self {
             extensions: Syntax::NONE,
-            variants: Syntax::NONE,
+            variants: Syntax::NONE
+                .with(Feature::MathLabels)
+                .with(Feature::MathSpaces)
+                .with(Feature::MathDigits),
             disabled_syntax: Syntax::NONE,
             heading_anchors: AnchorDepth::default(),
             heading_slug_func: SlugPreset::default(),
@@ -133,8 +136,6 @@ pub(super) fn read_myst_config(table: &Table) -> Result<MystConfig, Vec<String>>
 
 #[cfg(test)]
 mod tests {
-    use rinx_markdown::Feature;
-
     use super::*;
 
     /// What the `[myst]` table `text` holds.
@@ -152,6 +153,12 @@ mod tests {
         assert!(!config.heading_anchors.covers(1));
         assert_eq!(config.heading_slug_func, SlugPreset::Github);
         assert!(config.heading_anchors_html_ids && !config.all_links_external);
+        let of_math = [
+            Feature::MathLabels,
+            Feature::MathSpaces,
+            Feature::MathDigits,
+        ];
+        assert_eq!(config.variants, Syntax::from_iter(of_math));
     }
 
     #[test]
@@ -162,7 +169,9 @@ mod tests {
                     disable_syntax = [\"table\"]\nnumber_code_blocks = [\"python\"]\n\
                     title_to_header = true\nenable_extensions = [\"alert\"]\n\
                     colon_fence_exact_match = true\nenable_checkboxes = true\n\
-                    strikethrough_single_tilde = true\n";
+                    strikethrough_single_tilde = true\ndmath_double_inline = true\n\
+                    dmath_allow_labels = false\ndmath_allow_space = false\n\
+                    dmath_allow_digits = false\n";
 
         // When / Then
         assert_eq!(
@@ -171,7 +180,8 @@ mod tests {
                 extensions: Syntax::NONE.with(Feature::Alert),
                 variants: Syntax::NONE
                     .with(Feature::ExactColonFence)
-                    .with(Feature::SingleTilde),
+                    .with(Feature::SingleTilde)
+                    .with(Feature::DoubleInlineMath),
                 disabled_syntax: Syntax::NONE.with(Feature::Table),
                 heading_anchors: AnchorDepth(2),
                 heading_slug_func: SlugPreset::Gitlab,
@@ -193,8 +203,9 @@ mod tests {
         let syntax = config.syntax();
 
         // Then
-        assert_eq!(MystConfig::default().syntax(), Syntax::MYST);
-        let expected = Syntax::MYST.without(Feature::Table);
+        let default = MystConfig::default();
+        assert_eq!(default.syntax(), Syntax::MYST.with_all(default.variants));
+        let expected = default.syntax().without(Feature::Table);
         assert_eq!(syntax, expected.without(Feature::Emphasis));
     }
 
@@ -208,8 +219,8 @@ mod tests {
         let syntax = read(text).expect("valid").syntax();
 
         // Then
-        let expected = Syntax::MYST.with(Feature::ExactColonFence);
-        assert_eq!(syntax, expected.with(Feature::Alert));
+        let expected = MystConfig::default().syntax().with(Feature::Alert);
+        assert_eq!(syntax, expected.with(Feature::ExactColonFence));
     }
 
     #[test]
@@ -229,7 +240,7 @@ mod tests {
     fn test_every_fault_is_reported_with_its_key() {
         // Given
         let text = "heading_anchors = 8\nheading_slug_func = \"a.b\"\n\
-                    all_links_external = 1\ndmath_allow_space = true\n\
+                    all_links_external = 1\nurl_schemes = [\"https\"]\n\
                     words_per_minute = 1\nheading_anchor = 1\n";
 
         // When
@@ -238,10 +249,10 @@ mod tests {
         // Then
         let expected = [
             "`myst.all_links_external` takes `true` or `false`",
-            "`myst.dmath_allow_space` is not supported by rinx yet (step 15 of docs/dev/myst-roadmap.md)",
             "`myst.heading_anchor` is no setting of MyST-Parser",
             "`myst.heading_anchors` takes a number from 0 to 7",
             "`myst.heading_slug_func` takes one of \"docutils\", \"github\", \"gitlab\", since rinx runs no Python",
+            "`myst.url_schemes` is not supported by rinx yet (step 17 of docs/dev/myst-roadmap.md)",
             "`myst.words_per_minute` is not supported by rinx: rinx counts no words",
         ];
         let mut errors = errors;

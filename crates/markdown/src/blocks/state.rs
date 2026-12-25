@@ -1,7 +1,10 @@
 //! What the block rules share while one text is read (markdown-it's
 //! `StateBlock`).
 
+use std::cell::OnceCell;
+
 use super::line_marks::LineMarks;
+use super::math_block;
 use super::quoted_lines::{Layers, Surroundings};
 use super::rule::{Interrupted, Rule};
 use crate::characters::{is_space, tab_width};
@@ -40,6 +43,8 @@ pub(super) struct State<'a> {
     pub(super) definitions: Vec<LinkDefinition>,
     /// The destinations of what would be one if a link might lead there.
     pub(super) refused_destinations: Vec<ZeroBasedSpan>,
+    /// The lines that may end a block of math, found when one is looked for.
+    math_endings: OnceCell<Vec<usize>>,
 }
 
 impl<'a> State<'a> {
@@ -73,6 +78,7 @@ impl<'a> State<'a> {
             rules: Rule::all_in(options.syntax),
             definitions: Vec::new(),
             refused_destinations: Vec::new(),
+            math_endings: OnceCell::new(),
         }
     }
 
@@ -143,6 +149,28 @@ impl<'a> State<'a> {
                 && rule.can_end(interrupted)
                 && rule.starts(self, line, interrupted)
         })
+    }
+
+    /// The first line behind `line` and before `end` that may end a block of
+    /// math.
+    pub(super) fn math_ending_below(&self, line: usize, end: usize) -> Option<usize> {
+        // Without this list, many `$$` that nothing ends would each search all
+        // that is behind them.
+        let endings = self.math_endings.get_or_init(|| self.math_endings());
+        let next = endings.partition_point(|&ending| ending <= line);
+        endings.get(next).copied().filter(|&ending| ending < end)
+    }
+
+    /// The lines that may end a block of math, in the order written. They are
+    /// looked at whole: only the first line of a block may have more before it
+    /// than `>` and indentation, and that does not end math started above it.
+    fn math_endings(&self) -> Vec<usize> {
+        let lines = self.line_starts.iter().enumerate();
+        let ending = lines.filter(|&(line, &start)| {
+            let written = &self.source[start..self.marks(line).end];
+            math_block::ending(written, self.syntax).is_some()
+        });
+        ending.map(|(line, _)| line).collect()
     }
 
     /// What decides which lines a quote ending before `end` finds here.

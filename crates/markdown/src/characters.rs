@@ -65,6 +65,41 @@ pub(crate) fn is_punctuation(character: char) -> bool {
     )
 }
 
+/// The characters Python takes for digits although they are not of Unicode's
+/// category for decimal ones, such as `²` and `①`.
+const OTHER_DIGITS: [(char, char); 20] = [
+    ('\u{b2}', '\u{b3}'),
+    ('\u{b9}', '\u{b9}'),
+    ('\u{1369}', '\u{1371}'),
+    ('\u{19da}', '\u{19da}'),
+    ('\u{2070}', '\u{2070}'),
+    ('\u{2074}', '\u{2079}'),
+    ('\u{2080}', '\u{2089}'),
+    ('\u{2460}', '\u{2468}'),
+    ('\u{2474}', '\u{247c}'),
+    ('\u{2488}', '\u{2490}'),
+    ('\u{24ea}', '\u{24ea}'),
+    ('\u{24f5}', '\u{24fd}'),
+    ('\u{24ff}', '\u{24ff}'),
+    ('\u{2776}', '\u{277e}'),
+    ('\u{2780}', '\u{2788}'),
+    ('\u{278a}', '\u{2792}'),
+    ('\u{10a40}', '\u{10a43}'),
+    ('\u{10e60}', '\u{10e68}'),
+    ('\u{11052}', '\u{1105a}'),
+    ('\u{1f100}', '\u{1f10a}'),
+];
+
+/// Whether `character` is a digit beside math (Python's `str.isdigit`).
+pub(crate) fn is_digit(character: char) -> bool {
+    if character.is_ascii() {
+        return character.is_ascii_digit();
+    }
+    let is_between = |&(first, last): &(char, char)| (first..=last).contains(&character);
+    get_general_category(character) == GeneralCategory::DecimalNumber
+        || OTHER_DIGITS.iter().any(is_between)
+}
+
 /// How many columns a tab takes at `column`: up to the next multiple of 4.
 pub(crate) const fn tab_width(column: usize) -> usize {
     4 - column % 4
@@ -125,6 +160,17 @@ mod tests {
         // When / Then
         assert!(punctuation.into_iter().all(is_punctuation));
         assert!(!other.into_iter().any(is_punctuation));
+    }
+
+    #[test]
+    fn test_is_digit_goes_beyond_decimal_numbers() {
+        // Given
+        let digits = ['0', '9', '٣', '²', '①', '🄀'];
+        let other = ['a', '$', '½', 'Ⅳ', '⑩', '四'];
+
+        // When / Then
+        assert!(digits.into_iter().all(is_digit));
+        assert!(!other.into_iter().any(is_digit));
     }
 
     #[test]

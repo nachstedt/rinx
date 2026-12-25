@@ -22,15 +22,16 @@ struct Outcome {
     messages: Vec<String>,
 }
 
-/// A configuration with fences of colons.
-static COLON_FENCE: LazyLock<ParserConfig> = LazyLock::new(|| {
-    load_parser_config("[myst]\nenable_extensions = [\"colon_fence\"]\n").expect("a configuration")
+/// A configuration with fences of colons and math between dollar signs.
+static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
+    load_parser_config("[myst]\nenable_extensions = [\"colon_fence\", \"dollarmath\"]\n")
+        .expect("a configuration")
 });
 
 /// The outcome of `text`, in the format of the suffix of `path`.
 fn outcome(path: &str, text: &str, schema: &EntitySchema) -> Outcome {
     let ctx = ParseCtx::new(Domain::Py, &Files).with_schema(schema);
-    let ctx = ctx.with_parser_config(&COLON_FENCE);
+    let ctx = ctx.with_parser_config(&EXTENDED);
     let document = parse(path, text, &ctx).document;
     let mut nodes = serde_json::json!([document.metadata, document.nodes]);
     strip(&mut nodes);

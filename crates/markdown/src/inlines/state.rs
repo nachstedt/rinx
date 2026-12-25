@@ -33,6 +33,8 @@ pub(super) enum TokenKind {
     Entity(String),
     /// Code between runs of this many backticks.
     Code(usize),
+    /// Math between this many `$`.
+    Math(usize),
     /// A role whose name has `name` bytes, and whose content stands between runs
     /// of `marker` backticks.
     Role { name: usize, marker: usize },

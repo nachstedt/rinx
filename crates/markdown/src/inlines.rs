@@ -21,6 +21,7 @@ mod escape;
 mod footnote_ref;
 mod html_inline;
 mod link;
+mod math_inline;
 mod myst_role;
 mod newline;
 mod state;

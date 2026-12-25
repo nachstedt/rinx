@@ -59,6 +59,10 @@ fn add_blocks(blocks: &[Block], depth: usize, outline: &mut Vec<String>) {
             BlockKind::Fence(fence) => {
                 with_text(&format!("fence {:?}", fence.info.text), &fence.content)
             }
+            BlockKind::Math(math) => {
+                let label = math.label.map(|label| format!(" ({})", label.text));
+                with_text("math", &math.content) + &label.unwrap_or_default()
+            }
             BlockKind::BlockQuote(_) => format!("quote {lines}"),
             BlockKind::Alert(found) => {
                 format!("alert {:?} {:?} {lines}", found.kind, found.marker.text)

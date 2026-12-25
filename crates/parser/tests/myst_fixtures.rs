@@ -101,7 +101,7 @@ const UNKNOWN: &[&str] = &[
 
 /// A configuration with the extensions of the files for them.
 static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
-    let text = "[myst]\nenable_extensions = [\"alert\", \"colon_fence\", \"deflist\", \
+    let text = "[myst]\nenable_extensions = [\"alert\", \"colon_fence\", \"deflist\", \"dollarmath\", \
                 \"strikethrough\", \"tasklist\"]\nstrikethrough_single_tilde = true\n";
     load_parser_config(text).expect("a valid configuration")
 });
@@ -166,6 +166,10 @@ fn docutils_outline(tree: &str) -> Vec<String> {
         }
         if matches!(name, "comment" | "pending") || content.contains("format=\"latex\"") {
             skipped_at = Some(depth);
+        }
+        // What carries the id of an equation, which has it itself on the page.
+        if content.starts_with("<target ids=\"equation-") {
+            continue;
         }
         if matches!(name, "tgroup" | "colspec") || content.contains("format=\"latex\"") {
             continue;
@@ -439,7 +443,12 @@ impl Outline {
             }
             "Sectnum" => self.open("pending", &[]),
             "Highlight" => self.open("highlightlang", &[]),
-            "Math" => self.open("math_block", &[]),
+            "Math" => {
+                self.open("math_block", &[]);
+                for part in fields["parts"].as_array().into_iter().flatten() {
+                    self.text(part.as_str().unwrap_or_default());
+                }
+            }
             "Index" => {
                 self.open("index", &[]);
                 self.open("target", &[]);
@@ -531,6 +540,10 @@ impl Outline {
                     self.inlines(&fields["text"]);
                 }
                 "InlineImage" => self.image(fields),
+                "Math" => {
+                    self.open("math", &[]);
+                    self.text(fields["latex"].as_str().unwrap_or_default());
+                }
                 "Code" => {
                     self.open("literal", &[]);
                     self.text(fields["text"].as_str().unwrap_or_default());
@@ -630,6 +643,7 @@ fn test_the_nodes_of_the_extensions_are_those_of_myst_parser() {
     // Given / When / Then
     assert_same_nodes_with(&EXTENDED, include_str!("myst/containers.md"), &[]);
     assert_same_nodes_with(&EXTENDED, include_str!("myst/definition_lists.md"), &[]);
+    assert_same_nodes_with(&EXTENDED, include_str!("myst/dollarmath.md"), &[]);
     assert_same_nodes_with(
         &EXTENDED,
         include_str!("myst/syntax_extensions.md"),

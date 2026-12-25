@@ -46,8 +46,8 @@ mod url;
 pub use blocks::parse;
 pub use definitions::{LinkDefinition, LinkDefinitions, LinkLabel, LinkTitle};
 pub use inline_tree::{
-    Autolink, AutolinkKind, Code, Inline, InlineKind, Inlines, Link, LinkDestination, LinkTarget,
-    ReferenceForm, Role,
+    Autolink, AutolinkKind, Code, Inline, InlineKind, InlineMath, Inlines, Link, LinkDestination,
+    LinkTarget, ReferenceForm, Role,
 };
 pub use inlines::parse_inline;
 pub use normalize::normalize;
@@ -56,6 +56,6 @@ pub use text::{Slice, Text, TextLine, TextPositions, ZeroBasedPosition, ZeroBase
 pub use tree::{
     Alert, AlertKind, Alignment, Block, BlockKind, Bullet, DefinedTerm, Definition, DefinitionList,
     Delimiter, Document, Fence, FenceCharacter, Footnote, FrontMatter, HeadingLevel, List,
-    ListItem, ListKind, Table, TableRow, Task,
+    ListItem, ListKind, MathBlock, Table, TableRow, Task,
 };
 pub use url::{normalize_link, normalize_link_text};

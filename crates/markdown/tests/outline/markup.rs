@@ -44,6 +44,10 @@ impl Markup {
                 InlineKind::Code(code) => {
                     format!("{} {}", "`".repeat(code.marker), quoted(&code.content))
                 }
+                InlineKind::Math(math) => {
+                    let marker = if math.is_display { "$$" } else { "$" };
+                    format!("{marker} {}", quoted(&math.content))
+                }
                 InlineKind::Emphasis(content) => self.container("em", content),
                 InlineKind::Strong(content) => self.container("strong", content),
                 InlineKind::Strikethrough(content) => self.container("s", content),

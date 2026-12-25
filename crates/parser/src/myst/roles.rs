@@ -99,6 +99,7 @@ mod tests {
             [
                 InlineNode::Math {
                     latex: "\\alpha\\ b".to_string(),
+                    display: false,
                     span: None
                 },
                 text(" "),

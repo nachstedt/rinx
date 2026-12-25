@@ -191,6 +191,82 @@ c = d
 \end{eqnarray}
 ```
 
+%%% math with every option
+.. math:: a = b
+   :name: one
+   :class: wide  red
+
+   c = d
+
+   e = f
+
+.. math::
+   :label: two
+   :no-wrap:
+
+   g
+
+   h
+
+.. math::
+
+:eq:`one`, :math:numref:`two`
+%%%
+```{math} a = b
+:name: one
+:class: wide  red
+c = d
+
+e = f
+```
+
+```{math}
+---
+label: two
+no-wrap:
+---
+g
+
+h
+```
+
+```{math}
+```
+
+{eq}`one`, {math:numref}`two`
+
+%%% math between dollar signs
+.. math:: a = b
+
+.. math::
+   :label: one
+
+   c &= d \\
+   e &= f
+
+   g
+
+* An item with :math:`x \$ y`, *slanted* :math:`z`.
+
+  .. math:: h
+
+A price of $5, and :math:`5` pieces; :eq:`one`
+%%%
+$$a = b$$
+
+$$
+c &= d \\
+e &= f
+
+g
+$$ (one)
+
+* An item with $x \$ y$, *slanted* $z$.
+
+  $$h$$
+
+A price of \$5, and $5$ pieces; {eq}`one`
+
 %%% diagrams
 .. uml::
    :caption: A *diagram*

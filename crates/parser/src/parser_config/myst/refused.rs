@@ -50,10 +50,6 @@ pub(super) const SETTINGS: &[(&str, Refusal)] = &[
     ("substitutions", Refusal::Step(16)),
     ("sub_delimiters", Refusal::Step(16)),
     ("linkify_fuzzy_links", Refusal::Step(16)),
-    ("dmath_allow_labels", Refusal::Step(15)),
-    ("dmath_allow_space", Refusal::Step(15)),
-    ("dmath_allow_digits", Refusal::Step(15)),
-    ("dmath_double_inline", Refusal::Step(15)),
     (
         "update_mathjax",
         Refusal::Never("rinx writes MathML and needs no MathJax"),
@@ -79,7 +75,6 @@ pub(super) const EXTENSIONS: &[(&str, Refusal)] = &[
         Refusal::Never("MyST-Parser gives it up in favour of `attrs_inline`"),
     ),
     ("attrs_inline", Refusal::Step(17)),
-    ("dollarmath", Refusal::Step(15)),
     (
         "fieldlist",
         Refusal::Never("rinx reads no field list but the one at the head of a document"),
@@ -117,8 +112,6 @@ pub(super) const RULES: &[(&str, Refusal)] = &[
     ("gfm_autolink_www", Refusal::Step(16)),
     ("inline", NOT_SYNTAX),
     ("linkify", Refusal::Step(16)),
-    ("math_block", Refusal::Step(15)),
-    ("math_inline", Refusal::Step(15)),
     ("normalize", NOT_SYNTAX),
     ("paragraph", NOT_SYNTAX),
     ("replacements", Refusal::Step(16)),
@@ -158,8 +151,8 @@ mod tests {
 
         // When / Then
         assert_eq!(
-            refused("dmath_allow_space").as_deref(),
-            Some("is not supported by rinx yet (step 15 of docs/dev/myst-roadmap.md)")
+            refused("substitutions").as_deref(),
+            Some("is not supported by rinx yet (step 16 of docs/dev/myst-roadmap.md)")
         );
         assert_eq!(
             refused("words_per_minute").as_deref(),

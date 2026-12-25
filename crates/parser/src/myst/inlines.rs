@@ -156,6 +156,7 @@ impl<'t> InlineText<'t> {
             InlineKind::Entity(text) => return Lowered::Text(Cow::Borrowed(text)),
             InlineKind::SoftBreak => return Lowered::Text(Cow::Borrowed("\n")),
             InlineKind::Code(code) => InlineNode::Literal(code.content.clone()),
+            InlineKind::Math(math) => self.math(math, inline.span),
             InlineKind::Emphasis(content) => InlineNode::Emphasis(self.nodes(content)),
             InlineKind::Strong(content) => InlineNode::Strong(self.nodes(content)),
             InlineKind::Strikethrough(content) => InlineNode::Strikethrough(self.nodes(content)),

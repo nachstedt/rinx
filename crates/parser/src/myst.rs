@@ -17,6 +17,7 @@ mod headings;
 mod inlines;
 mod links;
 mod lists;
+mod math;
 mod page_head;
 mod places;
 mod refused;

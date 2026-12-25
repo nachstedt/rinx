@@ -166,6 +166,7 @@ mod tests {
                 }]),
                 rinx_ast::Node::paragraph(vec![rinx_ast::InlineNode::Math {
                     latex: "\\frac{".to_string(),
+                    display: false,
                     span: on_line(1),
                 }]),
             ],

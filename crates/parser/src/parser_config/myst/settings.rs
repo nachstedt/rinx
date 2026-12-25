@@ -96,6 +96,18 @@ fn set_value<P>(
         "strikethrough_single_tilde" => {
             read_flag(setting).map(|on| turn(&mut config.variants, Feature::SingleTilde, on))
         }
+        "dmath_allow_labels" => {
+            read_flag(setting).map(|on| turn(&mut config.variants, Feature::MathLabels, on))
+        }
+        "dmath_allow_space" => {
+            read_flag(setting).map(|on| turn(&mut config.variants, Feature::MathSpaces, on))
+        }
+        "dmath_allow_digits" => {
+            read_flag(setting).map(|on| turn(&mut config.variants, Feature::MathDigits, on))
+        }
+        "dmath_double_inline" => {
+            read_flag(setting).map(|on| turn(&mut config.variants, Feature::DoubleInlineMath, on))
+        }
         "enable_checkboxes" => set(&mut config.checkboxes, read_checkboxes(setting)),
         "title_to_header" => set(&mut config.title_to_header, read_flag(setting)),
         _ => return None,
