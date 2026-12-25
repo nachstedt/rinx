@@ -130,11 +130,21 @@ pub enum Feature {
     Replacements,
     /// Curly quotes for straight ones.
     SmartQuotes,
+    /// Addresses without brackets, as linkify-it finds them.
+    Linkify,
+    /// That these may be written without a scheme: `example.org`.
+    FuzzyLinks,
+    /// `www.example.org`, as GitHub reads it.
+    GfmWww,
+    /// `https://example.org`, as GitHub reads it.
+    GfmProtocol,
+    /// `me@example.org`, as GitHub reads it.
+    GfmEmail,
 }
 
 impl Feature {
     /// Every feature.
-    pub const ALL: [Self; 42] = [
+    pub const ALL: [Self; 47] = [
         Self::IndentedCode,
         Self::Fence,
         Self::BlockQuote,
@@ -177,6 +187,11 @@ impl Feature {
         Self::AmsMath,
         Self::Replacements,
         Self::SmartQuotes,
+        Self::Linkify,
+        Self::FuzzyLinks,
+        Self::GfmWww,
+        Self::GfmProtocol,
+        Self::GfmEmail,
     ];
 
     /// The one with this [`name`](Self::name).
@@ -205,6 +220,7 @@ impl Feature {
                 | Self::MathSpaces
                 | Self::MathDigits
                 | Self::DoubleInlineMath
+                | Self::FuzzyLinks
         )
     }
 
@@ -255,6 +271,11 @@ impl Feature {
             Self::AmsMath => "amsmath",
             Self::Replacements => "replacements",
             Self::SmartQuotes => "smartquotes",
+            Self::Linkify => "linkify",
+            Self::FuzzyLinks => "linkify_fuzzy_links",
+            Self::GfmWww => "gfm_autolink_www",
+            Self::GfmProtocol => "gfm_autolink_protocol",
+            Self::GfmEmail => "gfm_autolink_email",
         }
     }
 
@@ -335,6 +356,11 @@ impl Syntax {
     #[must_use]
     pub const fn has(self, feature: Feature) -> bool {
         self.0 & feature.bit() != 0
+    }
+
+    /// Whether any feature of `other` is read.
+    pub(crate) const fn has_any(self, other: Self) -> bool {
+        self.0 & other.0 != 0
     }
 }
 

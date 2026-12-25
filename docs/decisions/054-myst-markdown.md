@@ -613,6 +613,15 @@ come first. What they set is a character like any other then, which Sphinx's
 quotes leave alone, so nothing is quoted twice. A quote the extension finds no
 partner for is still straight, and Sphinx's set it.
 
+**Which endings make a link.** Without a scheme, `linkify` knows an address by the
+end of its host. linkify-it-py contains the full list of top-level domains, but
+uses it only when told to, and MyST-Parser does not. What applies is its short
+default: seventeen common endings, `рф`, those of two letters assigned to
+countries, and `xn--…`. rinx has the same as a constant in
+`crates/markdown/src/linkify/host.rs`. The full list would need updates, and
+would link more file names: `.zip`, `.sh` and `.py` are domains, of which the
+short list has the last two already.
+
 `rinx init` and the language server read `myst_*` from `conf.py`. There a
 refused field is reported and left out rather than failing.
 
@@ -756,6 +765,13 @@ refused field is reported and left out rather than failing.
     list item as its start, and `[a](1 (b)\[c]` loses a part of its text.
 44. `smartquotes` leaves the quotes in the address of an autolink as written, for
     the reason of 13. MyST-Parser curls them.
+45. `linkify` finds `example.org` in `example.org<br>`. markdown-it asks first
+    whether the paragraph can have any address, and misses this one unless there
+    is another.
+46. `gfm_autolink` ends an address within open brackets at the next bracket.
+    mdit-py-plugins knows by then whether the brackets are a link, whose text has
+    no address, and otherwise reads up to the next space. They differ for
+    `[www.example.org/a[1]]` without a link.
 
 ## Alternatives considered
 

@@ -294,3 +294,22 @@ a
     <paragraph>
         © © ® ® ™ ™ (p) (P) ± …
 .
+
+[gfm_autolink] --myst-enable-extensions=gfm_autolink
+.
+Visit www.example.com for info.
+
+Contact user@example.com for help.
+.
+<document source="<string>">
+    <paragraph>
+        Visit
+        <reference refuri="http://www.example.com">
+            www.example.com
+         for info.
+    <paragraph>
+        Contact
+        <reference refuri="mailto:user@example.com">
+            user@example.com
+         for help.
+.

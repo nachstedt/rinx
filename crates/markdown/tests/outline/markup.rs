@@ -2,7 +2,7 @@
 
 use rinx_markdown::{
     Feature, Inline, InlineKind, Link, LinkDefinitions, Options, Syntax, Text, normalize_link,
-    normalize_link_text, parse_inline,
+    parse_inline,
 };
 
 use super::quoted;
@@ -55,7 +55,7 @@ impl Markup {
                 InlineKind::Image(link) => self.container_of_link("image", link),
                 InlineKind::Autolink(found) => {
                     let destination = quoted(&normalize_link(&found.destination()));
-                    let address = quoted(&normalize_link_text(&found.address));
+                    let address = quoted(&found.text());
                     format!("autolink {destination} {address}")
                 }
                 InlineKind::Role(role) => format!("role {} {}", role.name, quoted(&role.content)),

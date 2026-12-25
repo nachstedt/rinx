@@ -1030,7 +1030,8 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
    * - The optional syntax of MyST-Parser (``myst_enable_extensions``)
      - 🔶
      - - ``alert``, ``amsmath``, ``colon_fence``, ``deflist``, ``dollarmath``,
-         ``replacements``, ``smartquotes``, ``strikethrough`` and ``tasklist``. Any other is refused with the reason.
+         ``gfm_autolink``, ``linkify``, ``replacements``, ``smartquotes``,
+         ``strikethrough`` and ``tasklist``. Any other is refused with the reason.
        - Content between colons may start with ``---``, a line or a heading.
          Sphinx takes it for front matter and leaves it out.
        - ``strikethrough`` gives no warning. Sphinx warns at each struck text

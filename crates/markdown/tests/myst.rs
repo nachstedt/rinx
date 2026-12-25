@@ -31,13 +31,14 @@ fn syntax_for(title: &str, features: &[Feature]) -> Syntax {
 }
 
 /// The syntax of `MyST` as `title` changes it: `(+table -code)` at its end
-/// turns the first rule on and the second off, and `+dollarmath` both of its
-/// rules on. How that reads math is as MyST-Parser sets it.
+/// turns the first rule on and the second off, `+dollarmath` and
+/// `+gfm_autolink` all of their rules on. How that reads math is as MyST-Parser sets it.
 fn syntax_of(title: &str) -> Syntax {
     let myst = Syntax::MYST
         .with(Feature::MathLabels)
         .with(Feature::MathSpaces)
-        .with(Feature::MathDigits);
+        .with(Feature::MathDigits)
+        .with(Feature::FuzzyLinks);
     let changes = title.strip_suffix(')').and_then(|it| it.rsplit_once('('));
     let changes = changes.map_or("", |(_, changes)| changes).split(' ');
     changes.fold(myst, |syntax, change| {
@@ -48,6 +49,10 @@ fn syntax_of(title: &str) -> Syntax {
             _ if change == "+dollarmath" => {
                 syntax.with(Feature::MathBlock).with(Feature::InlineMath)
             }
+            _ if change == "+gfm_autolink" => syntax
+                .with(Feature::GfmWww)
+                .with(Feature::GfmProtocol)
+                .with(Feature::GfmEmail),
             _ if title.ends_with("DISABLE-CODEBLOCKS") => syntax.without(Feature::IndentedCode),
             _ => syntax,
         }
@@ -78,6 +83,18 @@ fn test_the_blocks_and_markup_are_those_of_myst_parser() {
         slices::assert_stands_in(&source, &document, syntax);
     }
 }
+
+/// The cases whose HTML is another one, with the reason.
+const DIFFERENT: [(&str, &str); 2] = [
+    (
+        "coverage, negative link level",
+        "an address in a link is no link, whatever HTML stands before it",
+    ),
+    (
+        "emails with a punycode domain",
+        "an email address is shown as written, as between brackets",
+    ),
+];
 
 #[test]
 fn test_the_html_is_that_of_the_plugins() {
@@ -112,6 +129,14 @@ fn test_the_html_is_that_of_the_plugins() {
             include_str!("myst/smartquotes.md"),
             &[Feature::Replacements, Feature::SmartQuotes],
         ),
+        (
+            include_str!("myst/linkify.md"),
+            &[Feature::Linkify, Feature::FuzzyLinks],
+        ),
+        (
+            include_str!("myst/gfm_autolink.md"),
+            &[Feature::GfmWww, Feature::GfmProtocol, Feature::GfmEmail],
+        ),
         (include_str!("myst/disable_code_block.md"), &[]),
     ];
     let cases = files.iter().flat_map(|(file, features)| {
@@ -131,8 +156,10 @@ fn test_the_html_is_that_of_the_plugins() {
         // Then
         let html = html.replace(" />", ">");
         let expected = expected.replace(" />", ">").replace("\" >", "\">");
-        assert_eq!(html.trim_end(), expected.trim_end(), "{title}");
+        let is_same = html.trim_end() == expected.trim_end();
+        let is_known = DIFFERENT.iter().any(|(known, _)| *known == title);
+        assert_eq!(is_same, !is_known, "{title}\n{html}\n{expected}");
         compared += 1;
     }
-    assert_eq!(compared, 318);
+    assert_eq!(compared, 383);
 }

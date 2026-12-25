@@ -7,7 +7,6 @@ use rinx_ast::section_slug;
 use rinx_markdown::{Inline, InlineKind};
 use unicode_general_category::{GeneralCategory, get_general_category};
 
-use super::links::autolink_text;
 use crate::inline::is_name_char;
 
 /// How a heading's text becomes its slug: MyST-Parser's `SLUG_PRESETS`.
@@ -141,7 +140,7 @@ fn push_slug_text(markup: &[Inline], text: &mut String) {
                 push_slug_text(content, text);
             }
             InlineKind::Link(link) => push_slug_text(&link.content, text),
-            InlineKind::Autolink(autolink) => text.push_str(&autolink_text(autolink)),
+            InlineKind::Autolink(autolink) => text.push_str(&autolink.text()),
             InlineKind::Image(_)
             | InlineKind::Math(_)
             | InlineKind::Role(_)

@@ -49,7 +49,6 @@ pub(super) const SETTINGS: &[(&str, Refusal)] = &[
     ("words_per_minute", Refusal::Never("rinx counts no words")),
     ("substitutions", Refusal::Step(16)),
     ("sub_delimiters", Refusal::Step(16)),
-    ("linkify_fuzzy_links", Refusal::Step(16)),
     (
         "update_mathjax",
         Refusal::Never("rinx writes MathML and needs no MathJax"),
@@ -78,10 +77,8 @@ pub(super) const EXTENSIONS: &[(&str, Refusal)] = &[
         "fieldlist",
         Refusal::Never("rinx reads no field list but the one at the head of a document"),
     ),
-    ("gfm_autolink", Refusal::Step(16)),
     ("html_admonition", Refusal::Step(17)),
     ("html_image", Refusal::Step(17)),
-    ("linkify", Refusal::Step(16)),
     (
         "section_ref",
         Refusal::Never("rinx reads no `§1.2` as a link to a section"),
@@ -103,11 +100,7 @@ pub(super) const RULES: &[(&str, Refusal)] = &[
         Refusal::Never("rinx does not have the extension either"),
     ),
     ("fragments_join", NOT_SYNTAX),
-    ("gfm_autolink_email", Refusal::Step(16)),
-    ("gfm_autolink_protocol", Refusal::Step(16)),
-    ("gfm_autolink_www", Refusal::Step(16)),
     ("inline", NOT_SYNTAX),
-    ("linkify", Refusal::Step(16)),
     ("normalize", NOT_SYNTAX),
     ("paragraph", NOT_SYNTAX),
     (

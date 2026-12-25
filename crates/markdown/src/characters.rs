@@ -49,6 +49,23 @@ pub(crate) fn is_punctuation(character: char) -> bool {
     if character.is_ascii() {
         return character.is_ascii_punctuation();
     }
+    is_strict_punctuation(character)
+        || matches!(
+            get_general_category(character),
+            Category::MathSymbol
+                | Category::CurrencySymbol
+                | Category::ModifierSymbol
+                | Category::OtherSymbol
+        )
+}
+
+/// Whether `character` is of one of Unicode's categories for punctuation, but
+/// not a symbol such as `$`.
+pub(crate) fn is_strict_punctuation(character: char) -> bool {
+    use GeneralCategory as Category;
+    if character.is_ascii() {
+        return character.is_ascii_punctuation() && !"$+<=>^`|~".contains(character);
+    }
     matches!(
         get_general_category(character),
         Category::ConnectorPunctuation
@@ -58,10 +75,6 @@ pub(crate) fn is_punctuation(character: char) -> bool {
             | Category::InitialPunctuation
             | Category::FinalPunctuation
             | Category::OtherPunctuation
-            | Category::MathSymbol
-            | Category::CurrencySymbol
-            | Category::ModifierSymbol
-            | Category::OtherSymbol
     )
 }
 
@@ -160,6 +173,13 @@ mod tests {
         // When / Then
         assert!(punctuation.into_iter().all(is_punctuation));
         assert!(!other.into_iter().any(is_punctuation));
+    }
+
+    #[test]
+    fn test_is_strict_punctuation_leaves_out_symbols() {
+        // Given / When / Then
+        assert!("!_-/@…。".chars().all(is_strict_punctuation));
+        assert!(!"$+~`|<a €±".chars().any(is_strict_punctuation));
     }
 
     #[test]

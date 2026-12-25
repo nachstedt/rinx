@@ -102,8 +102,8 @@ const UNKNOWN: &[&str] = &[
 /// A configuration with the extensions of the files for them.
 static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
     let text = "[myst]\nenable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \"deflist\", \"dollarmath\", \
-                \"replacements\", \"smartquotes\", \
-                \"strikethrough\", \"tasklist\"]\nstrikethrough_single_tilde = true\n";
+                \"gfm_autolink\", \"linkify\", \
+                \"replacements\", \"smartquotes\", \"strikethrough\", \"tasklist\"]\nstrikethrough_single_tilde = true\n";
     load_parser_config(text).expect("a valid configuration")
 });
 
@@ -520,8 +520,9 @@ impl Outline {
                 }
                 "Hyperlink" => {
                     let target = &fields["target"]["Uri"];
+                    let address = &fields["target"]["Autolink"]["uri"];
                     let attributes = [
-                        ("refuri", target["uri"].as_str()),
+                        ("refuri", target["uri"].as_str().or(address.as_str())),
                         ("reftitle", target["title"].as_str()),
                     ];
                     let embedded = &fields["target"]["Embedded"]["destination"]["Uri"];

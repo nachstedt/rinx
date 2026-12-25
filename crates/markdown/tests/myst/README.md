@@ -1,11 +1,12 @@
 # The syntax of MyST
 
 `tables.md`, `alerts.md`, `strikethrough.md`, `strikethrough_single_tilde.md`,
-`tasklists.md`, `smartquotes.md`, `typographer.md` and `disable_code_block.md`
-are from
+`tasklists.md`, `smartquotes.md`, `typographer.md`, `linkify.md` and
+`disable_code_block.md` are from
 [markdown-it-py](https://github.com/executablebooks/markdown-it-py) 4.4.0
 (`tests/test_port/fixtures/`), `myst_block.md`, `myst_role.md`,
-`amsmath.md`, `colon_fence.md`, `deflist.md` and `dollar_math.md` are from
+`amsmath.md`, `colon_fence.md`, `deflist.md`, `dollar_math.md` and
+`gfm_autolink.md` are from
 [mdit-py-plugins](https://github.com/executablebooks/mdit-py-plugins) 0.8.0
 (`tests/fixtures/`), all unchanged, but for the settings in the titles of
 `disable_code_block.md`, the titles of the first cases of `strikethrough.md` and
@@ -25,8 +26,8 @@ plugin" are from mdit-py-plugins as well (`footnote.md`, `front_matter.md`);
 the others were written for rinx.
 
 `options.md` is the same with other settings, which its titles end with:
-`(+deflist -code)` turns an extension on and a rule off, `-dmath_allow_space` a
-setting.
+`(+deflist -code)` turns an extension on and a rule off, `-dmath_allow_space`
+and `-linkify_fuzzy_links` a setting.
 
 After adding a case, with anything for its outline, save the script below
 outside the repository to write all outlines again:
@@ -55,7 +56,7 @@ BLOCKS = {
     "myst_line_comment": "comment",
 }
 EXTENSIONS = {"colon_fence", "deflist", "tasklist", "strikethrough", "alert", "dollarmath", "amsmath",
-              "replacements", "smartquotes"}
+              "replacements", "smartquotes", "linkify", "gfm_autolink"}
 NAMES = {"myst_block_break": "break", "myst_target": "target"}
 
 
@@ -114,7 +115,7 @@ def config(title):
     settings = {"disable_syntax": [], "enable_extensions": set()}
     if title.endswith(")"):
         for change in title[:-1].rsplit("(", 1)[-1].split():
-            if change.startswith("-dmath_"):
+            if change.startswith(("-dmath_", "-linkify_")):
                 settings[change[1:]] = False
             elif change[0] == "-":
                 settings["disable_syntax"].append(change[1:])
