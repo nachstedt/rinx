@@ -65,10 +65,10 @@ fn image_src(options: &ImageOptions, ctx: &mut RenderCtx) -> String {
 fn dimension_style(options: &ImageOptions) -> Option<String> {
     let mut declarations = Vec::new();
     if let Some(width) = options.rendered_width() {
-        declarations.push(format!("width: {width}"));
+        declarations.push(format!("width: {}", width.css()));
     }
     if let Some(height) = options.rendered_height() {
-        declarations.push(format!("height: {height}"));
+        declarations.push(format!("height: {}", height.css()));
     }
     if declarations.is_empty() {
         None
@@ -315,6 +315,23 @@ mod tests {
         // Then
         assert!(
             html.contains("style=\"width: 50%; height: 3cm\""),
+            "unexpected: {html}"
+        );
+    }
+
+    #[test]
+    fn test_a_size_without_a_unit_is_in_pixels() {
+        // Given
+        let mut options = image("logo.png");
+        options.width = Some(rinx_ast::LengthOrPercentage::new("200").expect("valid"));
+        options.height = Some(rinx_ast::Length::new("50").expect("valid"));
+
+        // When
+        let html = render(options);
+
+        // Then
+        assert!(
+            html.contains("style=\"width: 200px; height: 50px\""),
             "unexpected: {html}"
         );
     }

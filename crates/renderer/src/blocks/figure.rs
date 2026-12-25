@@ -27,7 +27,7 @@ use super::image::render_linked_image;
 /// `docs/decisions/007-image-assets.md`).
 fn figure_width_style(figwidth: &FigureWidth) -> String {
     match figwidth {
-        FigureWidth::Length(length) => format!("width: {length}"),
+        FigureWidth::Length(length) => format!("width: {}", length.css()),
         FigureWidth::Percentage(percentage) => format!("width: {percentage}"),
         FigureWidth::MatchImage => "width: fit-content".to_string(),
     }
