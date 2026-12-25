@@ -7,19 +7,28 @@ use rinx_markdown::{Feature, Syntax};
 use super::refused::{EXTENSIONS, RULES, refusal};
 use super::setting::{Setting, SettingValue};
 
-/// Reads the names of extensions in `setting`, and hands `report` what is wrong
-/// and where.
-pub(super) fn read_extensions<P: Copy>(setting: &Setting<P>, report: &mut impl FnMut(P, String)) {
+/// The extensions rinx has, whose names are those of the features.
+const EXTENSIONS_READ: [Feature; 2] = [Feature::Alert, Feature::ColonFence];
+
+/// The syntax that the extensions named in `setting` add, or `None` when it
+/// holds no names. What is wrong goes to `report`, with its place.
+pub(super) fn read_extensions<P: Copy>(
+    setting: &Setting<P>,
+    report: &mut impl FnMut(P, String),
+) -> Option<Syntax> {
     // MyST-Parser takes anything it can go through, and so the keys of a
     // mapping.
     let (SettingValue::List(items) | SettingValue::Names(items)) = &setting.value else {
         report(setting.place, TAKES_NAMES.to_string());
-        return;
+        return None;
     };
-    let _names: Vec<()> = named(items, report, |name| {
-        Err(refusal(EXTENSIONS, name)
-            .unwrap_or_else(|| "is no extension of MyST-Parser".to_string()))
-    });
+    Some(named(items, report, |name| {
+        let mut read = EXTENSIONS_READ.into_iter();
+        read.find(|it| it.name() == name).ok_or_else(|| {
+            refusal(EXTENSIONS, name)
+                .unwrap_or_else(|| "is no extension of MyST-Parser".to_string())
+        })
+    }))
 }
 
 /// The syntax that the rules named in `setting` read, or `None` when it is no
@@ -114,12 +123,15 @@ mod tests {
 
         // When
         let all = setting(SettingValue::List(list(&names)));
-        let ((), known) = reported(|mut report| read_extensions(&all, &mut report));
-        let wrong = setting(SettingValue::Names(list(&["a"])));
-        let ((), unknown) = reported(|mut report| read_extensions(&wrong, &mut report));
+        let (read, refused) = reported(|mut report| read_extensions(&all, &mut report));
+        let wrong = setting(SettingValue::Names(list(&["a", "alert"])));
+        let (alert, unknown) = reported(|mut report| read_extensions(&wrong, &mut report));
 
         // Then
-        assert!(known.iter().all(|it| !it.contains("is no extension")));
+        assert_eq!(read, Some(Syntax::from_iter(EXTENSIONS_READ)));
+        assert_eq!(refused.len(), names.len() - EXTENSIONS_READ.len());
+        assert!(refused.iter().all(|it| !it.contains("is no extension")));
+        assert_eq!(alert, Some(Syntax::NONE.with(Feature::Alert)));
         assert_eq!(
             unknown,
             ["1 names `a`, which is no extension of MyST-Parser"]
@@ -197,9 +209,10 @@ mod tests {
         let name = setting(SettingValue::Text("deflist".to_string()));
 
         // When
-        let ((), faults) = reported(|mut report| read_extensions(&name, &mut report));
+        let (none, faults) = reported(|mut report| read_extensions(&name, &mut report));
 
         // Then
+        assert_eq!(none, None);
         assert_eq!(faults, ["0 takes a list of names"]);
     }
 }

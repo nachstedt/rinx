@@ -28,6 +28,7 @@ mod chart_figure;
 #[cfg(test)]
 mod chart_test_support;
 mod code_block;
+mod container;
 mod contents;
 mod data_table;
 mod diagram_figure;

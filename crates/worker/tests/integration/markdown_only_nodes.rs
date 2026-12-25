@@ -1,11 +1,11 @@
 //! What Markdown can write and reStructuredText cannot, from the `.ast` to the
 //! page: raw HTML, hard line breaks, links that name nothing, titles of links
-//! and images, and aligned cells. The documents are made by hand.
+//! and images, aligned cells, and blocks in a `<div>`. The documents are made by hand.
 
 use rinx_analyzer::{IndexSettings, build_project_index_reporting};
 use rinx_ast::{
     AdvisoryTitle, AssetUri, Contents, Directive, Document, HyperlinkTarget, ImageOptions,
-    InlineNode, LinkAddress, Node, TableAlign, TableCell, TableRow, explicit_targets,
+    InlineNode, LinkAddress, Node, TableAlign, TableCell, TableRow, TargetName, explicit_targets,
 };
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
@@ -223,6 +223,33 @@ fn test_an_image_in_a_text_shows_its_title_and_is_to_be_declared() {
             .iter()
             .map(|path| path.to_str())
             .eq([Some("a.png")])
+    );
+}
+
+#[test]
+fn test_a_container_shows_its_blocks_and_defines_what_they_do() {
+    // Given
+    let container = Node::directive(Directive::Container {
+        classes: vec!["a".to_string()],
+        body: vec![
+            Node::Target {
+                name: TargetName::new("b").into(),
+                destination: None,
+                block: None,
+            },
+            Node::paragraph(vec![text("In it.")]),
+        ],
+    });
+
+    // When
+    let document = read_back(vec![container]);
+    let html = rinx_renderer::render(&document, &index_of(&document), "page.md").html;
+
+    // Then
+    assert_eq!(explicit_targets(&document.nodes).len(), 1);
+    assert_eq!(
+        html,
+        "<div class=\"a docutils\">\n<a id=\"b\"></a>\n<p>In it.</p>\n</div>\n"
     );
 }
 

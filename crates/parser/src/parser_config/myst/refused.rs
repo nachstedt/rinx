@@ -64,7 +64,6 @@ pub(super) const SETTINGS: &[(&str, Refusal)] = &[
     ),
     ("enable_checkboxes", Refusal::Step(14)),
     ("strikethrough_single_tilde", Refusal::Step(14)),
-    ("colon_fence_exact_match", Refusal::Step(14)),
     (
         "suppress_warnings",
         Refusal::Never("a comment `% noqa: code` above a block suppresses its diagnostics"),
@@ -75,7 +74,6 @@ pub(super) const SETTINGS: &[(&str, Refusal)] = &[
 
 /// The extensions, those of `enable_extensions`.
 pub(super) const EXTENSIONS: &[(&str, Refusal)] = &[
-    ("alert", Refusal::Step(14)),
     ("amsmath", Refusal::Step(15)),
     ("attrs_block", Refusal::Step(17)),
     (
@@ -83,7 +81,6 @@ pub(super) const EXTENSIONS: &[(&str, Refusal)] = &[
         Refusal::Never("MyST-Parser gives it up in favour of `attrs_inline`"),
     ),
     ("attrs_inline", Refusal::Step(17)),
-    ("colon_fence", Refusal::Step(14)),
     ("deflist", Refusal::Step(14)),
     ("dollarmath", Refusal::Step(15)),
     (
@@ -115,7 +112,6 @@ pub(super) const RULES: &[(&str, Refusal)] = &[
     ("attr", Refusal::Step(17)),
     ("balance_pairs", NOT_SYNTAX),
     ("block", NOT_SYNTAX),
-    ("colon_fence", Refusal::Step(14)),
     ("deflist", Refusal::Step(14)),
     (
         "fieldlist",

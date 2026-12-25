@@ -1,7 +1,7 @@
 //! Directives, and reStructuredText embedded as one.
 
 use rinx_ast::{BlockKind as SyntaxBlockKind, Node, Span, TokenKind, TokenModifiers};
-use rinx_markdown::{Block, Fence};
+use rinx_markdown::{Block, Fence, FenceCharacter};
 
 use super::blocks::Lowering;
 use crate::blocks::parse_embedded_rst;
@@ -12,7 +12,8 @@ use crate::embedded_text::EmbeddedText;
 /// The name of the fence whose content is reStructuredText.
 ///
 /// MyST-Parser treats it before any directive, so it is in no table of them,
-/// takes no options and passes over what stands behind its name.
+/// takes no options and passes over what stands behind its name. Not so for a
+/// fence of colons, whose content is Markdown: there it is as unknown.
 const EVAL_RST: &str = "eval-rst";
 
 impl Lowering<'_, '_> {
@@ -31,7 +32,7 @@ impl Lowering<'_, '_> {
             TokenModifiers::NONE,
             marker_span(fence, marker, ctx),
         );
-        if marker.name == EVAL_RST {
+        if marker.name == EVAL_RST && fence.character != FenceCharacter::Colon {
             return self.embedded_rst(fence, ctx);
         }
         let opening = self.lines.rest_of_line(block.start(), ctx);
@@ -77,7 +78,7 @@ mod tests {
     use rinx_ast::{Directive, InlineNode};
 
     use super::*;
-    use crate::myst::test_support::{markdown, reported};
+    use crate::myst::test_support::{extended_reported, markdown, reported};
 
     /// What the only node of `text`, an unknown directive, quotes.
     fn quoted(text: &str) -> String {
@@ -169,6 +170,17 @@ mod tests {
             };
             assert_eq!(block.content, expected, "{text}");
         }
+    }
+
+    #[test]
+    fn test_an_eval_rst_between_colons_is_an_unknown_directive() {
+        // Given
+        let reported =
+            |fence: &str| extended_reported(&format!("{fence}{{eval-rst}}\n*a*\n{fence}\n"));
+
+        // When / Then
+        assert_eq!(reported("```"), []);
+        assert_eq!(reported(":::"), [("directive.unknown", 1, 1)]);
     }
 
     #[test]

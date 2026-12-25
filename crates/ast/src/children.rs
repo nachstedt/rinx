@@ -150,6 +150,7 @@ macro_rules! child_walker {
                     visit($child::Nodes(body));
                 }
                 Directive::VersionChange { body, .. }
+                | Directive::Container { body, .. }
                 // A section that reached this walker was written outside any
                 // entity, so it never got folded into one. Its body is still
                 // ordinary content.

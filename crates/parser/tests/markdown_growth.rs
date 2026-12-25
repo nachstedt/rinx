@@ -55,7 +55,8 @@ impl ParseFileLoader for Files {
 /// the texts in turn, so that a load on the machine meets both. While the second
 /// takes too long there are more: a load passes, a slow parser stays slow.
 fn shortest_times(texts: &[String; 2]) -> [Duration; 2] {
-    let config = load_parser_config("[myst]\nheading_anchors = 7\n").expect("valid");
+    let config = "[myst]\nheading_anchors = 7\nenable_extensions = [\"alert\", \"colon_fence\"]\n";
+    let config = load_parser_config(config).expect("valid");
     let ctx = ParseCtx::new(Domain::Py, &Files).with_parser_config(&config);
     let mut shortest = [Duration::MAX; 2];
     for round in 0..50 {
@@ -138,6 +139,19 @@ fn test_time_grows_with_the_length_of_the_text() {
             "|a|\n|-|\n",
             "|b\\|c [d\\|e](f)|\n",
         ),
+    ];
+
+    for (name, before, repeated) in cases {
+        assert_linear(name, |count| {
+            format!("{before}{}", numbered(repeated, count / repeated.len()))
+        });
+    }
+}
+
+#[test]
+fn test_time_grows_with_the_length_of_directives() {
+    // Given — what is repeated, `a#` numbered, and what stands once before it
+    let cases = [
         ("unknown directives", "", "```{a}\nb\n```\n"),
         ("directives", "", "```{note}\nb\n```\n"),
         (
@@ -154,6 +168,15 @@ fn test_time_grows_with_the_length_of_the_text() {
             "directives in one another defining a link each",
             "",
             "````{note}\n[a#]: /b\n```{note}\n[ca#]: /b\n```\n````\n",
+        ),
+        ("alerts", "", "> [!NOTE]\n> b\n\n"),
+        ("fences of colons", "", ":::a\nb\n:::\n"),
+        ("fences of colons without an end", "", ":::a\n"),
+        ("directives of colons", "", ":::{note}\nb\n:::\n"),
+        (
+            "fences of colons defining a link each",
+            "",
+            "> :::\n> [a#]: /b\n> [a#]\n> :::\n",
         ),
         ("options", "```{note}\n", ":a#: b\n"),
         ("options in a block", "```{note}\n---\n", "a#: b\n"),

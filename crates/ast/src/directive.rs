@@ -94,6 +94,12 @@ pub enum Directive {
         collapsible: Option<bool>,
         body: Vec<Node>,
     },
+    /// Blocks in a `<div>` with `classes`: a fence of colons that names no
+    /// directive, which only Markdown has.
+    Container {
+        classes: Vec<String>,
+        body: Vec<Node>,
+    },
     /// `.. dropdown::` — sphinx-design's collapsible container.
     ///
     /// Boxed for the same reason [`Self::Entity`] is: ten options, an

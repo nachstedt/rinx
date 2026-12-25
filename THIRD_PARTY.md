@@ -158,9 +158,10 @@ published crate leaves them out.
 
 ## Test data of markdown-it-py and mdit-py-plugins
 
-`tables.md`, `myst_block.md` and `myst_role.md` in `crates/markdown/tests/myst/`
-are unchanged test fixtures of the two projects above, under the same licences,
-and some texts in `cases.md` there are from those of the second.
+The files in `crates/markdown/tests/myst/`, but for `README.md`, `cases.md` and
+`options.md`, are test fixtures of the two projects above, under the same
+licences. They are unchanged, but for some titles, to which the settings of the
+case are added. Some texts in `cases.md` are from those of the second.
 
 The cases of `tables.md` titled "GFM 4.10 Tables (extension)" are examples of the
 [GitHub Flavored Markdown specification](https://github.github.com/gfm/)
@@ -173,8 +174,8 @@ crate leaves them out.
 
 ## Test data of MyST-Parser
 
-The files in `crates/parser/tests/myst/`, but for its `README.md`, are unchanged
-test fixtures of
+The files in `crates/parser/tests/myst/`, but for its `README.md`, are test
+fixtures, unchanged but for the cases left out of `syntax_extensions.md`, of
 [MyST-Parser](https://github.com/executablebooks/MyST-Parser) 5.2.1 (MIT,
 Copyright (c) 2020 ExecutableBookProject). They are test data only: no binary
 contains them, and the published crate leaves them out.

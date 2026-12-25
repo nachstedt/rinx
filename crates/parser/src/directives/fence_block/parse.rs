@@ -4,7 +4,8 @@ use rinx_ast::{Node, Span};
 use rinx_markdown::Fence;
 
 use super::marker::FenceMarker;
-use super::reader::FenceBlock;
+use super::reader::{FenceBlock, content_lines};
+use crate::blocks::parse_blocks;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::dispatch::{interpret_directive, record_where_written, resolve_directive};
@@ -39,6 +40,28 @@ pub(crate) fn parse_fence_directive(
     let mut nodes = interpret_directive(&directive, &invocation, &mut state);
     record_where_written(&mut nodes, opening, ctx);
     nodes
+}
+
+/// The blocks between the lines of `fence`, which names no directive. No
+/// section starts among them, and `:heading-offset:` leaves their headings
+/// alone.
+///
+/// `ctx` is the context the lines and columns of `fence` count in.
+pub(crate) fn parse_fence_blocks(
+    fence: &Fence<'_>,
+    section_levels: &mut SectionLevels,
+    diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
+) -> Vec<Node> {
+    let first_line = fence.marker.line + 1;
+    let (lines, shifts) = content_lines(fence, first_line, ctx);
+    let lines: Vec<&str> = lines.iter().map(String::as_str).collect();
+    let ctx = ctx
+        .with_line_shifts(&shifts)
+        .nested(first_line, 0)
+        .without_section_titles()
+        .without_heading_offset();
+    parse_blocks(&lines, section_levels, diagnostics, &ctx)
 }
 
 #[cfg(test)]

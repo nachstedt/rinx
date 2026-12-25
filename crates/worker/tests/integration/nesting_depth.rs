@@ -136,8 +136,15 @@ const CONSTRUCTS: &[(&str, Nest)] = &[
 /// `text` as the content of the directive `opening` starts, in a fence longer
 /// than any in it.
 fn fence(opening: &str, text: &str) -> String {
-    let runs = text.split(|character| character != '`').map(str::len);
-    let marker = "`".repeat(runs.max().unwrap_or(0).max(2) + 1);
+    fence_of('`', opening, text)
+}
+
+/// [`fence`] of `character`.
+fn fence_of(character: char, opening: &str, text: &str) -> String {
+    let runs = text.split(|other| other != character).map(str::len);
+    let marker = character
+        .to_string()
+        .repeat(runs.max().unwrap_or(0).max(2) + 1);
     format!("{marker}{opening}\n{text}{marker}\n")
 }
 
@@ -148,6 +155,14 @@ const MARKDOWN_CONSTRUCTS: &[(&str, Nest)] = &[
     ("Markdown quote", |text| {
         let lines = text.lines().map(|line| format!("> {line}\n"));
         lines.collect()
+    }),
+    ("Markdown alert", |text| {
+        let lines = text.lines().map(|line| format!("> {line}\n"));
+        format!("> [!NOTE]\n{}", lines.collect::<String>())
+    }),
+    ("Markdown fence of colons", |text| fence_of(':', "a", text)),
+    ("Markdown admonition of colons", |text| {
+        fence_of(':', "{note}", text)
     }),
     ("Markdown admonition", |text| fence("{note}", text)),
     ("Markdown version change", |text| {
@@ -237,10 +252,15 @@ struct Built {
     json_nesting: usize,
 }
 
-/// `text`, of the document at `path`, parsed with the test schema.
+/// `text`, of the document at `path`, parsed with the test schema and every
+/// extension of Markdown that nests.
 fn parse(path: &str, text: &str) -> Parsed {
     let schema = schema();
-    let ctx = ParseCtx::with_domain(Domain::Py).with_schema(&schema);
+    let extensions = "[myst]\nenable_extensions = [\"alert\", \"colon_fence\"]\n";
+    let config = rinx_parser::load_parser_config(extensions).expect("a valid configuration");
+    let ctx = ParseCtx::with_domain(Domain::Py)
+        .with_schema(&schema)
+        .with_parser_config(&config);
     rinx_parser::parse(path, text, &ctx)
 }
 
