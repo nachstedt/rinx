@@ -18,8 +18,8 @@
 use std::collections::BTreeMap;
 
 use rinx_ast::{
-    BlockId, BlockKind, Domain, EntityId, FileId, NameId, Position, Span, SuppressionSite,
-    TokenKind, TokenModifiers,
+    BlockId, BlockKind, Domain, EntityId, FileId, NameId, Position, SourceFormat, Span,
+    SuppressionSite, TokenKind, TokenModifiers,
 };
 use rinx_entity::{EntitySchema, EntityType};
 
@@ -28,6 +28,7 @@ use crate::document_head::DocumentHead;
 use crate::document_roles::DocumentRoles;
 use crate::include_stack::IncludedPart;
 use crate::line_shifts::LineShifts;
+use crate::myst::MarkdownState;
 use crate::nesting::MAX_NESTING;
 use crate::parser_config::ParserConfig;
 use crate::syntax_recorder::SyntaxRecorder;
@@ -197,6 +198,12 @@ pub struct ParseCtx<'a> {
     /// [`crate::parse`] from the path it is already given, so no
     /// caller has to remember to supply it twice.
     pub doc_path: &'a str,
+    /// The markup the lines being parsed are written in: that of the document,
+    /// which its path says.
+    format: SourceFormat,
+    /// What the Markdown read so far has defined and used up. State like
+    /// [`Self::document_roles`], and set by [`crate::parse`] the same way.
+    markdown: Option<&'a MarkdownState>,
     /// Whether the document's source is rendered as a Jinja template before
     /// it is parsed, and the names such a template may read.
     ///
@@ -365,6 +372,8 @@ impl<'a> ParseCtx<'a> {
             files,
             schema: EntitySchema::empty_ref(),
             doc_path: "",
+            format: SourceFormat::Rst,
+            markdown: None,
             jinja: None,
             enclosing_entity: None,
             enclosing_entity_id: None,
@@ -390,10 +399,37 @@ impl<'a> ParseCtx<'a> {
         }
     }
 
-    /// The same context, parsing the document at `doc_path`.
+    /// The same context, parsing the document at `doc_path`, in the format of
+    /// its suffix. Text at any other path is reStructuredText.
     #[must_use]
     pub(crate) fn for_document(&self, doc_path: &'a str) -> Self {
-        Self { doc_path, ..*self }
+        Self {
+            doc_path,
+            format: SourceFormat::of_path(doc_path).unwrap_or(SourceFormat::Rst),
+            ..*self
+        }
+    }
+
+    /// The markup the lines being parsed are written in.
+    #[must_use]
+    pub(crate) const fn format(&self) -> SourceFormat {
+        self.format
+    }
+
+    /// The same context, reading and filling in the document's `state` of
+    /// Markdown. Borrows as [`Self::with_document_roles`] does.
+    #[must_use]
+    pub(crate) fn with_markdown_state<'b>(&'b self, state: &'b MarkdownState) -> ParseCtx<'b> {
+        ParseCtx {
+            markdown: Some(state),
+            ..*self
+        }
+    }
+
+    /// The document's state of Markdown, or `None` when this parse keeps none.
+    #[must_use]
+    pub(crate) const fn markdown_state(&self) -> Option<&'a MarkdownState> {
+        self.markdown
     }
 
     /// The same context, recording and reading the document's `.. role::`
@@ -906,6 +942,9 @@ impl<'a> ParseCtx<'a> {
             files: self.files,
             schema: self.schema,
             doc_path: self.doc_path,
+            // The text of a file is read as that of the page naming it.
+            format: self.format,
+            markdown: self.markdown,
             jinja: self.jinja,
             enclosing_entity: self.enclosing_entity,
             enclosing_entity_id: self.enclosing_entity_id,
@@ -1073,6 +1112,35 @@ mod tests {
 
         // Then
         assert_eq!(ctx.default_role().role_name(), Some("sub"));
+    }
+
+    #[test]
+    fn test_for_document_reads_the_format_off_the_path() {
+        // Given
+        let ctx = ParseCtx::default();
+
+        // When
+        let formats = ["a.rst", "a.md", "a.txt", ""].map(|path| ctx.for_document(path).format());
+
+        // Then
+        let rst = SourceFormat::Rst;
+        assert_eq!(formats, [rst, SourceFormat::Markdown, rst, rst]);
+    }
+
+    #[test]
+    fn test_with_markdown_state_is_kept_by_an_included_file() {
+        // Given
+        let state = MarkdownState::default();
+        let base = ParseCtx::default().for_document("a.md");
+        assert!(base.markdown_state().is_none());
+
+        // When
+        let ctx = base.with_markdown_state(&state);
+        let included = ctx.included(FileId::new(0), "b.md", &[]);
+
+        // Then
+        assert!(included.markdown_state().is_some());
+        assert_eq!(included.format(), SourceFormat::Markdown);
     }
 
     #[test]

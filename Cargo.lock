@@ -1158,6 +1158,7 @@ dependencies = [
  "rinx_ast",
  "rinx_entity",
  "rinx_filter",
+ "rinx_markdown",
  "rinx_template",
  "serde",
  "serde_json",

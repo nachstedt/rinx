@@ -108,6 +108,16 @@ diagnostic_codes! {
     /// A domain-object role that resolved only via an object-type alias — the
     /// definition's own type differs from the one the role asked for.
     LinkTypeMismatch => "link.type-mismatch",
+    /// A Markdown link or image to an address no page may link to, such as
+    /// `javascript:…` or `file:…`. It is shown as written.
+    LinkRefusedDestination => "link.refused-destination",
+    /// A Markdown link definition (`[label]: address`) whose label an earlier
+    /// one has. The first one counts.
+    LinkDuplicateDefinition => "link.duplicate-definition",
+    /// Markdown links that repeat a very long address, or title, from a link
+    /// definition so often that they would add more than 16 MiB to the
+    /// document. The links beyond that are shown as written.
+    LinkTotalExceeded => "link.total-exceeded",
     /// An `:external+name:` role naming an inventory the build never declared.
     LinkUnknownInventory => "link.unknown-inventory",
     /// A `:numref:` whose label is in no document's index, or labels
@@ -204,10 +214,15 @@ diagnostic_codes! {
     /// line in between. The lines are read as part of the paragraph, as in
     /// docutils, which does not report it.
     HeadingNoBlankLine => "heading.no-blank-line",
+    /// A Markdown heading that skips a level: `###` in a section of `#`, or
+    /// `##` in none. It is a section directly below the one it stands in, or at
+    /// the top, whatever its number of `#`.
+    HeadingLevelSkipped => "heading.level-skipped",
 
     // --- Transitions -------------------------------------------------------
     /// A transition (horizontal rule) as the document's first element, which
-    /// docutils forbids.
+    /// docutils forbids. In Markdown also one as the first element of a
+    /// section, directly below its heading.
     TransitionAtDocumentStart => "transition.at-document-start",
     /// A transition directly following another transition, with nothing between
     /// them.
@@ -259,6 +274,13 @@ diagnostic_codes! {
     /// A simple table ended at its bottom border by a line directly after it,
     /// with no blank line in between.
     TableSimpleNoBlankLine => "table.simple.no-blank-line",
+    /// A row of a Markdown table with more cells than the table has columns.
+    /// The cells beyond the last column are left out.
+    TableMarkdownSurplusCell => "table.markdown.surplus-cell",
+    /// Markdown tables whose rows leave out so many cells that filling them in
+    /// would make the document very large. A row whose cells no
+    /// longer fit stays short.
+    TableMarkdownTotalExceeded => "table.markdown.total-exceeded",
 
     // --- Lists -------------------------------------------------------------
     /// Adjacent bullet lists with different bullet characters and no blank line
@@ -338,6 +360,15 @@ diagnostic_codes! {
     /// still work, but a link there leads nowhere. Only Markdown can nest them:
     /// reStructuredText has no markup inside emphasis or a link.
     InlineDepthExceeded => "inline.depth-exceeded",
+
+    // --- Markdown ----------------------------------------------------------
+    /// Markdown markup this build knows but does not implement yet: a
+    /// directive, a role, front matter, a `(label)=` target or a link to
+    /// anything but a web or mail address. It is shown as written.
+    MarkdownUnsupported => "markdown.unsupported",
+    /// A footnote, or a reference to one, which this build does not implement.
+    /// It is shown as written.
+    FootnoteUnsupported => "footnote.unsupported",
 
     // --- Directives, generally ---------------------------------------------
     /// A directive name this build does not recognize. Its body is never
@@ -543,6 +574,8 @@ diagnostic_codes! {
     CodeRoleHighlightFailed => "code-role.highlight-failed",
 
     // --- `.. image::` / `.. figure::` --------------------------------------
+    /// A Markdown image without an address: `![alt]()`. It is shown as written.
+    ImageNoDestination => "image.no-destination",
     /// A `:height:`, `:width:` or `:figwidth:` that is not a well-formed
     /// measurement, or that uses a unit CSS does not have.
     ImageInvalidLength => "image.invalid-length",

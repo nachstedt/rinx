@@ -102,7 +102,8 @@ pub struct CodeBlock {
     /// acceptable, which suppresses the render-time diagnostic.
     pub force: bool,
     /// The first line of the code written inline (the marker's, for a block
-    /// without any or a `.. literalinclude::`),
+    /// without any or a `.. literalinclude::`, and the opening fence's in
+    /// Markdown, which names the language),
     /// so the renderer can report an unknown language or a grammar failure
     /// against real source. The `:name:` label is sited at the directive's
     /// marker instead, through its node's block. The second
