@@ -225,6 +225,7 @@ mod tests {
 
     fn heading(title: &str) -> Node {
         Node::Heading {
+            slug: None,
             name: None,
             level: 1,
             text: vec![InlineNode::Text(title.to_string())],

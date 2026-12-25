@@ -6,6 +6,7 @@ use std::collections::{BTreeMap, HashSet};
 use rinx_ast::{Diagnostic, DiagnosticCode, Position};
 use rinx_markdown::{LinkDefinition, LinkDefinitions, LinkLabel, normalize_link};
 
+use super::slugs::SlugNumbers;
 use crate::expansion_budget::ExpansionBudget;
 
 /// What one cell added to a table counts for, in bytes: about what it takes
@@ -23,6 +24,7 @@ pub(crate) struct MarkdownState {
     /// each of many links would go through a long address again.
     link_costs: RefCell<BTreeMap<LinkLabel, usize>>,
     cells: RefCell<ExpansionBudget>,
+    slugs: RefCell<SlugNumbers>,
     reports: RefCell<Vec<Diagnostic>>,
     /// What was reported so far, and where.
     reported: RefCell<HashSet<ReportKey>>,
@@ -61,6 +63,12 @@ impl MarkdownState {
         self.cells
             .borrow_mut()
             .spend(cells.saturating_mul(CELL_COST))
+    }
+
+    /// `slug`, that of the next heading, with a number if an earlier heading
+    /// has the same.
+    pub(super) fn number_slug(&self, slug: String) -> String {
+        self.slugs.borrow_mut().number(slug)
     }
 
     /// Records a problem found in inline text, which is read where no

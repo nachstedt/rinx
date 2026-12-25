@@ -54,6 +54,7 @@ fn test_renderer_step() {
         "test.rst".to_string(),
         vec![
             ast::Node::Heading {
+                slug: None,
                 name: None,
                 level: 1,
                 text: vec![ast::InlineNode::Text("Section".to_string())],

@@ -2,7 +2,8 @@
 //!
 //! What a project tells the parser that is neither a document nor a single
 //! setting a build rule can spell: the roles it ignores, whether its prose is
-//! set in smart typography, and whether a function's name is shown with a `()`.
+//! set in smart typography, whether a function's name is shown with a `()`, and
+//! how its Markdown is read.
 //! Kept apart from the site's `rinx.toml`, which only the renderer reads, so
 //! that each is a cache firewall for the other: editing renderer metadata re-parses
 //! nothing, and editing this re-parses only the libraries naming it.
@@ -11,6 +12,10 @@
 //! names it in `parse_config`; the language server reads the same file beside
 //! a Sphinx project's `conf.py`. Both load it through [`load_parser_config`],
 //! so the two cannot read it differently.
+
+mod myst;
+
+pub use myst::{AnchorDepth, MystConfig};
 
 use std::collections::BTreeSet;
 use std::fmt;
@@ -36,6 +41,8 @@ pub struct ParserConfig {
     /// `conf.py` setting of the same name. Turned off, they also leave out one
     /// the author wrote.
     pub add_function_parentheses: bool,
+    /// How the library's Markdown documents are read.
+    pub myst: MystConfig,
 }
 
 impl Default for ParserConfig {
@@ -44,6 +51,7 @@ impl Default for ParserConfig {
             ignored_roles: IgnoredRoles::default(),
             smartquotes: true,
             add_function_parentheses: true,
+            myst: MystConfig::default(),
         }
     }
 }
@@ -171,11 +179,20 @@ impl fmt::Display for InvalidIgnoredRole {
 ///
 /// One message per fault: text that is not a table of the expected shape — an
 /// unknown key included, so a misspelt one does not silently mean nothing —
-/// or a name [`IgnoredRoles::new`] refuses.
+/// a name [`IgnoredRoles::new`] refuses, or a setting of MyST-Parser rinx does
+/// not have.
 pub fn load_parser_config(text: &str) -> Result<ParserConfig, Vec<String>> {
     let raw: RawParserConfig = toml::from_str(text).map_err(|error| vec![error.to_string()])?;
     let ignored_roles = IgnoredRoles::new(raw.ignored_roles)
-        .map_err(|errors| errors.iter().map(ToString::to_string).collect::<Vec<_>>())?;
+        .map_err(|errors| errors.iter().map(ToString::to_string).collect::<Vec<_>>());
+    let myst = myst::read_myst_config(&raw.myst);
+    let (ignored_roles, myst) = match (ignored_roles, myst) {
+        (Ok(ignored_roles), Ok(myst)) => (ignored_roles, myst),
+        (roles, myst) => {
+            let faults = [roles.err(), myst.err()];
+            return Err(faults.into_iter().flatten().flatten().collect());
+        }
+    };
     let defaults = ParserConfig::empty_ref();
     Ok(ParserConfig {
         ignored_roles,
@@ -183,6 +200,7 @@ pub fn load_parser_config(text: &str) -> Result<ParserConfig, Vec<String>> {
         add_function_parentheses: raw
             .add_function_parentheses
             .unwrap_or(defaults.add_function_parentheses),
+        myst,
     })
 }
 
@@ -193,6 +211,8 @@ struct RawParserConfig {
     ignored_roles: Vec<String>,
     smartquotes: Option<bool>,
     add_function_parentheses: Option<bool>,
+    #[serde(default)]
+    myst: toml::Table,
 }
 
 #[cfg(test)]
@@ -268,6 +288,20 @@ mod tests {
                 "ignored role 'gh' is listed twice",
             ]
         );
+    }
+
+    #[test]
+    fn test_load_parser_config_reports_the_faults_of_both_tables() {
+        // Given
+        let text = "ignored_roles = [\"ref\"]\n[myst]\nheading_anchors = 9\n";
+
+        // When
+        let errors = load_parser_config(text).expect_err("the config should be refused");
+
+        // Then
+        assert_eq!(errors.len(), 2);
+        let config = load_parser_config("[myst]\nheading_anchors = 3\n").expect("valid");
+        assert!(config.myst.heading_anchors.covers(3));
     }
 
     #[test]

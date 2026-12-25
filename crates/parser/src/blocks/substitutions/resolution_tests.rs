@@ -354,6 +354,7 @@ fn test_resolves_a_reference_inside_a_heading() {
     let mut nodes = vec![
         replace_def("v", vec![InlineNode::Text("2.0".to_string())]),
         Node::Heading {
+            slug: None,
             name: None,
             level: 1,
             text: vec![InlineNode::Text("Version ".to_string()), reference("v")],

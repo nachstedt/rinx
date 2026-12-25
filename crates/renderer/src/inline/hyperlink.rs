@@ -250,6 +250,7 @@ mod tests {
     fn test_hyperlink_attributes_section_title_of_this_document() {
         // Given
         let nodes = vec![Node::Heading {
+            slug: None,
             name: None,
             level: 1,
             text: vec![rinx_ast::InlineNode::Text("Getting Started".to_string())],
