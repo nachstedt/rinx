@@ -5,9 +5,12 @@
 
 #![no_main]
 
+mod read_back;
+
 use std::sync::LazyLock;
 
 use libfuzzer_sys::fuzz_target;
+use read_back::read_back;
 use rinx_ast::{Document, HyperlinkTarget, InlineNode, Node, for_each_inline_list, inline_nodes};
 use rinx_index::ProjectIndex;
 use rinx_markdown::normalize;
@@ -80,7 +83,7 @@ fuzz_target!(|text: &str| {
         }
     }
     let ast = serde_json::to_string(&document).expect("the document serializes");
-    let read_back: Document = serde_json::from_str(&ast).expect("the `.ast` deserializes");
+    let read_back = read_back(&ast);
     assert_eq!(read_back, document);
 
     // Embedded reStructuredText may write any address, as anywhere else.

@@ -779,6 +779,7 @@ dependencies = [
  "rinx_parser",
  "rinx_pyconf",
  "rinx_renderer",
+ "serde",
  "serde_json",
 ]
 

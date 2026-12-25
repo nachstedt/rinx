@@ -28,7 +28,8 @@ rinx_markdown = { path = "../crates/markdown" }
 rinx_parser = { path = "../crates/parser" }
 rinx_pyconf = { path = "../crates/pyconf" }
 rinx_renderer = { path = "../crates/renderer" }
-serde_json = "1"
+serde = "1"
+serde_json = { version = "1", features = ["unbounded_depth"] }
 
 [workspace]
 members = ["."]
