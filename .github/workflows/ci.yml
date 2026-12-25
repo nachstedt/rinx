@@ -204,6 +204,9 @@ jobs:
     - name: Fuzz the parser with included files
       run: ./run.sh parse_includes 60
 
+    - name: Fuzz the expressions of substitutions
+      run: ./run.sh expression 60
+
     - name: Upload the crashing inputs
       if: failure()
       uses: actions/upload-artifact@v7
