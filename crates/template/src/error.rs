@@ -82,7 +82,7 @@ impl fmt::Display for TemplateError {
             TemplateErrorKind::WhitespaceControl => write!(
                 f,
                 "whitespace-control modifiers ('{{%-', '-%}}') are not supported when templating \
-                 reStructuredText, because indentation decides what a block contains"
+                 a document, because indentation decides what a block contains"
             ),
             TemplateErrorKind::DynamicName(expression) => write!(
                 f,

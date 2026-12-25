@@ -1,0 +1,35 @@
+"""The checks of the machines: a Markdown page that has a bit of everything.
+
+It is a template, runs examples as tests, draws a diagram, declares entities and
+shows files. All of that works as on a page in reStructuredText.
+"""
+
+load("@rinx//:defs.bzl", "rinx_doctest_tests", "rinx_library")
+
+rinx_library(
+    name = "docs",
+    srcs = ["index.md"],
+    diagrams = True,
+    entity_schema = "entities.toml",
+    jinja = True,
+    jinja_context = {"room": "B 12"},
+    parse_data = [
+        "_templates/head.md",
+        "limits.csv",
+        "load.py",
+        "on_call.md",
+    ],
+    visibility = ["//examples:__subpackages__"],
+)
+
+# `bazel test //examples/team_b/checks:doctests` runs the examples of the page.
+rinx_doctest_tests(
+    name = "doctests",
+    lib = ":docs",
+)
+
+# The site needs the entity types as well.
+exports_files(
+    ["entities.toml"],
+    visibility = ["//examples:__pkg__"],
+)

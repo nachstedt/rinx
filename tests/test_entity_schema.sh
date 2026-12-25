@@ -23,11 +23,16 @@ SITE_BUILD=docs/BUILD.bazel
 LIB_BUILD=docs/entities/BUILD.bazel
 DOC=docs/entities/writing.rst
 
+# The same for entities in Markdown, on the example site.
+MARKDOWN_SITE_BUILD=examples/BUILD.bazel
+MARKDOWN_LIB_BUILD=examples/team_b/checks/BUILD.bazel
+MARKDOWN_DOC=examples/team_b/checks/index.md
+
 restore() {
-    for f in "$SITE_BUILD" "$LIB_BUILD" "$DOC"; do
+    for f in "$SITE_BUILD" "$LIB_BUILD" "$DOC" "$MARKDOWN_SITE_BUILD" "$MARKDOWN_LIB_BUILD" "$MARKDOWN_DOC"; do
         if [ -f "$f.bak" ]; then mv "$f.bak" "$f"; fi
+        rm -f "$f.tmp"
     done
-    rm -f "$SITE_BUILD.tmp" "$LIB_BUILD.tmp" "$DOC.tmp"
 }
 trap restore EXIT
 
@@ -40,9 +45,10 @@ force_reparse() {
 }
 
 echo "=== Baseline: the site builds and renders the entities ==="
-"$BAZEL" build //docs:site > /dev/null 2>&1
-RENDERED=$("$BAZEL" info bazel-bin)/docs/site_site_out/docs/entities/writing.html
-if ! grep -q 'class="entity entity-req"' "$RENDERED"; then
+"$BAZEL" build //docs:site //examples:site > /dev/null 2>&1
+BIN=$("$BAZEL" info bazel-bin)
+if ! grep -q 'class="entity entity-req"' "$BIN/docs/site_site_out/docs/entities/writing.html" ||
+    ! grep -q 'class="entity entity-check"' "$BIN/examples/site_site_out/examples/team_b/checks/index.html"; then
     echo "FAIL: baseline site does not render an entity"
     exit 1
 fi
@@ -55,6 +61,10 @@ cp "$DOC" "$DOC.bak"
 grep -v 'entity_schema = "entities.toml",' "$LIB_BUILD" > "$LIB_BUILD.tmp"
 mv "$LIB_BUILD.tmp" "$LIB_BUILD"
 force_reparse "$DOC"
+cp "$MARKDOWN_LIB_BUILD" "$MARKDOWN_LIB_BUILD.bak"
+cp "$MARKDOWN_DOC" "$MARKDOWN_DOC.bak"
+sed -i.tmp '/^    entity_schema = "entities.toml",$/d' "$MARKDOWN_LIB_BUILD"
+printf '\n%% As above.\n' >> "$MARKDOWN_DOC"
 
 # Without the vocabulary the entities are never defined, so every reference to
 # one dangles — and the example site's `strict_links` turns that into a build
@@ -63,38 +73,43 @@ force_reparse "$DOC"
 # `--keep_going` because this asserts on a diagnostic from *one* render action
 # while several fail: without it Bazel stops at whichever failed first, and
 # which one that is depends on the cache and on scheduling.
-OUTPUT=$("$BAZEL" build --keep_going //docs:site 2>&1 || true)
-if ! echo "$OUTPUT" | grep -q "entity.unknown-target"; then
-    echo "FAIL: dropping the library's entity_schema did not break the entity references"
+#
+# The page in Markdown refers to its own entities only, by a role of the schema.
+OUTPUT=$("$BAZEL" build --keep_going //docs:site //examples:site 2>&1 || true)
+if ! echo "$OUTPUT" | grep -q "entity.unknown-target" ||
+    ! echo "$OUTPUT" | grep -q "checks/index.md:[0-9:]* directive.unknown: .*'check'"; then
+    echo "FAIL: dropping a library's entity_schema did not break its entities"
     echo "$OUTPUT" | tail -20
     exit 1
 fi
 echo "PASS: without the library's entity_schema, the entities are not recognised"
 
-mv "$LIB_BUILD.bak" "$LIB_BUILD"
-mv "$DOC.bak" "$DOC"
+restore
 
 echo
 echo "=== 2. Dropping entity_schema from the site ==="
 cp "$SITE_BUILD" "$SITE_BUILD.bak"
 grep -v 'entity_schema = "//docs/entities:entities.toml",' "$SITE_BUILD" > "$SITE_BUILD.tmp"
 mv "$SITE_BUILD.tmp" "$SITE_BUILD"
+cp "$MARKDOWN_SITE_BUILD" "$MARKDOWN_SITE_BUILD.bak"
+sed -i.tmp '/^    entity_schema = "/d' "$MARKDOWN_SITE_BUILD"
 
 # The index action re-runs because its own arguments changed, so no forced
 # edit is needed here.
-OUTPUT=$("$BAZEL" build //docs:site 2>&1 || true)
-if ! echo "$OUTPUT" | grep -q "entity.schema-mismatch"; then
-    echo "FAIL: the site indexed documents parsed against another schema without saying so"
+OUTPUT=$("$BAZEL" build --keep_going //docs:site //examples:site 2>&1 || true)
+if ! echo "$OUTPUT" | grep -q "entities/writing.rst: entity.schema-mismatch" ||
+    ! echo "$OUTPUT" | grep -q "checks/index.md: entity.schema-mismatch"; then
+    echo "FAIL: a site indexed documents parsed against another schema without saying so"
     echo "$OUTPUT" | tail -20
     exit 1
 fi
 echo "PASS: a schema the site does not share is reported as entity.schema-mismatch"
 
-mv "$SITE_BUILD.bak" "$SITE_BUILD"
+restore
 
 echo
 echo "=== Restoring and rebuilding ==="
-"$BAZEL" build //docs:site > /dev/null 2>&1
-echo "PASS: the site builds again"
+"$BAZEL" build //docs:site //examples:site > /dev/null 2>&1
+echo "PASS: the sites build again"
 echo
 echo "All entity_schema tests passed."

@@ -27,7 +27,8 @@ one:
    pears
 
 What stands in a :doc:`literal block <literal_blocks>` or a
-:doc:`code block <code_blocks>` is only shown, never run.
+:doc:`code block <code_blocks>` is only shown, never run. In a Markdown page, only
+an example in ``{doctest}`` is tested.
 
 Running the tests
 -----------------

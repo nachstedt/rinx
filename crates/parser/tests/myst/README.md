@@ -13,3 +13,6 @@ and adds the fixture files about it.
 `directive_parsing.txt` says what a fence is split into, and the two `.yaml` files
 what a block of options holds. `src/directives/fence_block/fixture_tests.rs` runs
 them.
+
+`../myst_role_fixtures.rs` runs the files about roles, and
+`../myst_include_fixtures.rs` the two about includes.

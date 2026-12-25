@@ -18,4 +18,8 @@ rinx_library(
     # Gives the headings of the Markdown pages names for links.
     parse_config = "rinx_parser.toml",
     visibility = ["//visibility:public"],
+    # The toctree of maintenance.md leads into it.
+    deps = [
+        "//examples/team_b/checks:docs",
+    ],
 )

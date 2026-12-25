@@ -3,6 +3,13 @@
 This page is written in **Markdown**. The other pages of this site are written in
 *reStructuredText*, and all of them share one navigation and one search.
 
+```{toctree}
+:caption: More about it
+:maxdepth: 1
+
+checks/index.md
+```
+
 ## When
 
 We look after the machines on the first Monday of a month:

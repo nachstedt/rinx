@@ -38,6 +38,28 @@ fi
 # Restore the correct BUILD file
 mv examples/BUILD.bazel.bak examples/BUILD.bazel
 
+echo "=== Testing broken dependencies of a Markdown page ==="
+# The toctree of maintenance.md names the page with its suffix.
+TEAM_BUILD=examples/team_b/BUILD.bazel
+cp "$TEAM_BUILD" "$TEAM_BUILD.bak"
+restore_team() { mv "$TEAM_BUILD.bak" "$TEAM_BUILD"; }
+sed -i.tmp '/^        "\/\/examples\/team_b\/checks:docs",$/d' "$TEAM_BUILD"
+rm -f "$TEAM_BUILD.tmp"
+
+if OUTPUT=$($BAZEL build //examples/team_b:docs 2>&1); then
+    echo "ERROR: Build succeeded but it should have FAILED due to missing strict dependency on checks."
+    restore_team
+    exit 1
+elif grep -q "maintenance.md:[0-9]*:[0-9]*: toctree.undeclared-dependency: .*checks/index.md" <<< "$OUTPUT"; then
+    echo "SUCCESS: Build failed as expected, reporting the entry of the Markdown page."
+else
+    echo "ERROR: Build failed, but not with the entry of the Markdown page:"
+    echo "$OUTPUT" | tail -20
+    restore_team
+    exit 1
+fi
+restore_team
+
 echo "=== Testing a :glob: that matches no declared dependency ==="
 # A glob is expanded against the *declared* dependencies here, exactly as it is
 # expanded against the whole project later, so a pattern reaching nothing

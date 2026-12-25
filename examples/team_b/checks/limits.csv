@@ -1,0 +1,4 @@
+Load,What it means
+below 1,idle
+1 to 4,busy
+above 4,too much

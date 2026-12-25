@@ -20,6 +20,7 @@
 - Every `Text` of a tree is read by `read_inlines`. What it reports goes through `MarkdownState::report`, since inline text is read where no `Diagnostics` is at hand.
 - Front matter is read in two halves: `front_matter/` gives YAML the types PyYAML gives it, on top of the events of `saphyr-parser`, and `myst/front_matter.rs` makes the document's metadata of them. An alias shares its value (`Rc`), so ask `YamlValue::extent` before writing one out.
 - A tab stays a character in Markdown, and `rst_prolog`/`rst_epilog` are not added.
+- What an include says about the headings and paths of a file is `ParseCtx::markdown_inclusion`, applied where headings, images and links are lowered, so the `.ast` holds what the page would have written. A new place that lowers a path must ask it, and what it adds counts against the document's budget (`MarkdownState::spend_on_path`). An option of Markdown alone is declared with `in Markdown` in its row.
 
 ## Nesting
 

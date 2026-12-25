@@ -14,6 +14,7 @@ incompatible ways.
 - Documents in MyST Markdown: `rinx_library` takes `.md` files in `srcs`, beside
   `.rst` ones. All of CommonMark, tables, comments and raw HTML work, and these
   pages are in the toctrees, the navigation and the search of the site.
+  They can be Jinja templates, and hold doctests, diagrams and entities.
   Every directive rinx knows works in a fence such as ```` ```{note} ````, with
   its options as `:name: value` or in a YAML block, and `{eval-rst}` holds
   reStructuredText. So does every role, as `` {ref}`name` ``, and a

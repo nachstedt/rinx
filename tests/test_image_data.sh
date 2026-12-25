@@ -22,11 +22,16 @@ BAZEL=${BAZEL:-bazel}
 
 BUILD_FILE=docs/features/BUILD.bazel
 DOC_FILE=docs/features/media/images.rst
+# A Markdown page showing a picture, through a file it includes.
+MARKDOWN_BUILD=examples/team_b/BUILD.bazel
+MARKDOWN_DOC=examples/team_b/maintenance.md
 
 restore() {
     [ -f "$BUILD_FILE.bak" ] && mv "$BUILD_FILE.bak" "$BUILD_FILE"
     [ -f "$DOC_FILE.bak" ] && mv "$DOC_FILE.bak" "$DOC_FILE"
-    rm -f "$BUILD_FILE.tmp" "$DOC_FILE.tmp"
+    [ -f "$MARKDOWN_BUILD.bak" ] && mv "$MARKDOWN_BUILD.bak" "$MARKDOWN_BUILD"
+    [ -f "$MARKDOWN_DOC.bak" ] && mv "$MARKDOWN_DOC.bak" "$MARKDOWN_DOC"
+    rm -f "$BUILD_FILE.tmp" "$DOC_FILE.tmp" "$MARKDOWN_BUILD.tmp"
 }
 trap restore EXIT
 
@@ -53,6 +58,8 @@ echo "SUCCESS: The generated image's bytes are in the page."
 echo "=== Testing undeclared images ==="
 cp "$BUILD_FILE" "$BUILD_FILE.bak"
 cp "$DOC_FILE" "$DOC_FILE.bak"
+cp "$MARKDOWN_BUILD" "$MARKDOWN_BUILD.bak"
+cp "$MARKDOWN_DOC" "$MARKDOWN_DOC.bak"
 
 # Drop the declaration. `docs/features/media/images.rst` and `docs/features/media/figures.rst` still
 # show the file, so the build must fail with it missing from the sandbox. Only
@@ -67,22 +74,32 @@ if sed -n '/^    images = \[/,/^    \],/p' "$BUILD_FILE" | grep -q '"data/apple.
     exit 1
 fi
 
+sed -i.tmp '/^    images = \["snippets\/machines.svg"\],$/d' "$MARKDOWN_BUILD"
+if cmp -s "$MARKDOWN_BUILD" "$MARKDOWN_BUILD.bak"; then
+    echo "ERROR: Could not drop the images of $MARKDOWN_BUILD; update this test."
+    exit 1
+fi
+
 # Bazel does not invalidate an action when an input is merely *removed* — the
 # incremental check only verifies that the inputs still present are unchanged.
 # Editing the document itself changes a digest Bazel does check, which forces
 # the affected actions to re-run so the missing file is actually observed.
 echo "" >> "$DOC_FILE"
 echo ".. This comment exists only to force a re-parse; see tests/test_image_data.sh" >> "$DOC_FILE"
+printf '\n%% As above.\n' >> "$MARKDOWN_DOC"
 
-if output=$($BAZEL build //docs:site 2>&1); then
-    echo "ERROR: Build succeeded but it should have FAILED with data/apple.svg undeclared."
+if output=$($BAZEL build --keep_going //docs:site //examples:site 2>&1); then
+    echo "ERROR: Build succeeded but it should have FAILED with the images undeclared."
     exit 1
-elif ! grep -q 'image.undeclared' <<< "$output"; then
-    echo "ERROR: Build failed, but not with image.undeclared:"
-    echo "$output" | tail -20
-    exit 1
-else
-    echo "SUCCESS: Build failed with image.undeclared for the undeclared image."
 fi
+for expected in "$DOC_FILE:[0-9:]* image.undeclared" \
+    "snippets/machines.md:[0-9]*:[0-9]* (included from $MARKDOWN_DOC): image.undeclared"; do
+    if ! grep -q "$expected" <<< "$output"; then
+        echo "ERROR: Build failed, but does not say: $expected"
+        echo "$output" | tail -20
+        exit 1
+    fi
+done
+echo "SUCCESS: Build failed with image.undeclared for the undeclared images of both formats."
 
 exit 0
