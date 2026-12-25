@@ -141,6 +141,7 @@ impl InlineText<'_> {
         let target = (!is_external).then(|| project_target(destination, is_autolink));
         target
             .flatten()
+            .map(|target| self.ctx.markdown_inclusion().link_target(target))
             .map_or_else(|| Destination::address(destination), Destination::Project)
     }
 
@@ -178,7 +179,7 @@ impl InlineText<'_> {
             alt: Some(self.description(link)),
             title: advisory_title(&link.target),
             span: self.span(written),
-            ..ImageOptions::new(image_uri(destination))
+            ..ImageOptions::new(self.image_uri(destination))
         }))
     }
 
@@ -203,9 +204,24 @@ impl InlineText<'_> {
         inline_plain_text(&nodes).replace('\n', " ")
     }
 
-    /// Whether what `target` copies out of a link definition still fits in the
-    /// document.
+    /// The picture that an image leads to by `destination`: see [`image_uri`]. The
+    /// path of a file starts where the included file says it does.
+    fn image_uri(&self, destination: &str) -> AssetUri {
+        match image_uri(destination) {
+            AssetUri::Document(path) => {
+                AssetUri::Document(self.ctx.markdown_inclusion().image_path(path))
+            }
+            address @ AssetUri::External(_) => address,
+        }
+    }
+
+    /// Whether what `target` copies out of a link definition, and the directory
+    /// an included file puts in front of its path, still fit in the document.
     fn can_afford(&self, target: &LinkTarget) -> bool {
+        let added = self.ctx.markdown_inclusion().added_length();
+        if added > 0 && !self.state.spend_on_path(added) {
+            return false;
+        }
         match target {
             LinkTarget::Inline { .. } => true,
             LinkTarget::Reference { definition, .. } => self.state.spend_on_link(definition),

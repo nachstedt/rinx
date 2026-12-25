@@ -46,7 +46,9 @@ impl DirectiveContent<'_> {
         diagnostics: &mut Diagnostics,
     ) -> Vec<Node> {
         match self.ctx.format() {
-            SourceFormat::Rst => self.parse(section_levels, diagnostics),
+            SourceFormat::Rst => {
+                section_levels.within_open_section(|levels| self.parse(levels, diagnostics))
+            }
             SourceFormat::Markdown => {
                 self.parse(&mut section_levels.inside_open_section(), diagnostics)
             }

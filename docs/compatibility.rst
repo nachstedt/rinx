@@ -318,7 +318,10 @@ Directives
      - - As ``.. image::``.
    * - :doc:`features/structure/includes` (``.. include::``)
      - ✅ ℹ️
-     - - ``:parser:`` is not supported, and ``:encoding:`` is UTF-8 only.
+     - - ``:parser:`` takes the names for reStructuredText and MyST Markdown, and
+         ``:encoding:`` is UTF-8 only.
+       - The path of an include within an included file starts at the folder of
+         that file.
        - The file must be declared in ``parse_data``, and not in ``srcs``.
    * - :doc:`Code from a file <features/code/literalinclude>`
        (``.. literalinclude::``)
@@ -951,6 +954,13 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
    * - reStructuredText in a Markdown page (``{eval-rst}``)
      - ✅ ℹ️
      - - A substitution defined in one can be used there and in later ones.
+   * - :doc:`Text from another file <features/structure/includes>`
+       (``{include}``), also of the other format
+     - ✅ ℹ️
+     - - ``:parser: rst`` reads the file as reStructuredText. MyST-Parser takes the
+         option and reads Markdown all the same.
+       - With ``:relative-images:`` or ``:relative-docs:``, the paths in an include
+         within the file are right as well.
    * - Roles, such as ``{ref}`name```
      - ✅ ℹ️
      - - Every role of the tables above works, to the extent they say.

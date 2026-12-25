@@ -19,6 +19,7 @@ pub(crate) mod include_stack;
 pub(crate) mod indent;
 pub(crate) mod inline;
 pub(crate) mod line_shifts;
+pub(crate) mod markdown_inclusion;
 pub(crate) mod myst;
 pub(crate) mod nesting;
 mod parser_config;

@@ -29,6 +29,7 @@ use crate::document_roles::DocumentRoles;
 use crate::embedded_text::EmbeddedText;
 use crate::include_stack::IncludedPart;
 use crate::line_shifts::LineShifts;
+use crate::markdown_inclusion::MarkdownInclusion;
 use crate::myst::MarkdownState;
 use crate::nesting::MAX_NESTING;
 use crate::parser_config::ParserConfig;
@@ -74,6 +75,13 @@ pub trait ParseFileLoader {
     /// further down.
     fn document_id(&self) -> Option<String> {
         None
+    }
+
+    /// The path by which the project names the file that [`Self::load`] or
+    /// [`Self::document_id`] calls `id`. It differs when a file lies elsewhere
+    /// than where the project has it.
+    fn project_path(&self, id: &str) -> String {
+        id.to_string()
     }
 }
 
@@ -205,6 +213,8 @@ pub struct ParseCtx<'a> {
     /// What the Markdown read so far has defined and used up. State like
     /// [`Self::document_roles`], and set by [`crate::parse`] the same way.
     markdown: Option<&'a MarkdownState>,
+    /// How the Markdown being read fits the page, when an `{include}` says so.
+    markdown_inclusion: MarkdownInclusion<'a>,
     /// Whether the document's source is rendered as a Jinja template before
     /// it is parsed, and the names such a template may read.
     ///
@@ -379,6 +389,7 @@ impl<'a> ParseCtx<'a> {
             doc_path: "",
             format: SourceFormat::Rst,
             markdown: None,
+            markdown_inclusion: MarkdownInclusion::default(),
             jinja: None,
             enclosing_entity: None,
             enclosing_entity_id: None,
@@ -420,6 +431,37 @@ impl<'a> ParseCtx<'a> {
     #[must_use]
     pub(crate) const fn format(&self) -> SourceFormat {
         self.format
+    }
+
+    /// The same context, its lines written in `format`.
+    #[must_use]
+    pub(crate) fn with_format(&self, format: SourceFormat) -> Self {
+        Self { format, ..*self }
+    }
+
+    /// How the Markdown this context reads fits the page.
+    #[must_use]
+    pub(crate) const fn markdown_inclusion(&self) -> MarkdownInclusion<'a> {
+        self.markdown_inclusion
+    }
+
+    /// The same context, whose Markdown fits the page as `inclusion` says.
+    #[must_use]
+    pub(crate) fn with_markdown_inclusion(&self, inclusion: MarkdownInclusion<'a>) -> Self {
+        Self {
+            markdown_inclusion: inclusion,
+            ..*self
+        }
+    }
+
+    /// The same context for the content of a directive, whose headings
+    /// `:heading-offset:` leaves alone, as in MyST-Parser.
+    #[must_use]
+    pub(crate) fn without_heading_offset(&self) -> Self {
+        self.with_markdown_inclusion(MarkdownInclusion {
+            heading_offset: 0,
+            ..self.markdown_inclusion
+        })
     }
 
     /// The directive `name` for a message to name it by, spelled as the
@@ -981,9 +1023,11 @@ impl<'a> ParseCtx<'a> {
             files: self.files,
             schema: self.schema,
             doc_path: self.doc_path,
-            // The text of a file is read as that of the page naming it.
+            // The text of a file is read as that of the page naming it, unless
+            // the include names a parser: see [`Self::with_format`].
             format: self.format,
             markdown: self.markdown,
+            markdown_inclusion: self.markdown_inclusion,
             jinja: self.jinja,
             enclosing_entity: self.enclosing_entity,
             enclosing_entity_id: self.enclosing_entity_id,
@@ -1047,6 +1091,12 @@ impl<'a> ParseCtx<'a> {
     #[must_use]
     pub(crate) fn document_id(&self) -> Option<String> {
         self.files.document_id()
+    }
+
+    /// The path by which the project names the file the loader calls `id`.
+    #[must_use]
+    pub(crate) fn project_path(&self, id: &str) -> String {
+        self.files.project_path(id)
     }
 
     /// The chain of parts currently being included, outermost first.

@@ -20,7 +20,7 @@ use lsp_types::{
     Command, CompletionItem, CompletionItemKind, CompletionItemTag, CompletionTextEdit,
     Documentation, InsertTextFormat, InsertTextMode, TextEdit,
 };
-use rinx_ast::{Domain, EntityId, EntityUpdateSource, UpdateTarget, find_spelling};
+use rinx_ast::{Domain, EntityId, EntityUpdateSource, SourceFormat, UpdateTarget, find_spelling};
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
 use rinx_parser::{
@@ -377,7 +377,10 @@ fn option_items(
     range: lsp_types::Range,
     reopens: bool,
 ) -> Vec<CompletionItem> {
-    let listed = spec.option_specs().filter(|_| context.mode.is_none());
+    // Only reStructuredText is completed.
+    let listed = spec
+        .option_specs()
+        .filter(|option| context.mode.is_none() && option.is_taken_in(SourceFormat::Rst));
     let most = fields.first().map_or(0, |field| field.declared_by);
     let further = fields
         .iter()
