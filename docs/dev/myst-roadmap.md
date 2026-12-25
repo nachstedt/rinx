@@ -272,7 +272,7 @@ The lowering and what follows it:
 - For step 21: the server reads the front matter's settings, but the `myst_*` of
   a `conf.py` not yet
 
-### 15. Math ✅
+### 15. Math ✅ (PR #804, PR #805, PR #806 and PR #807)
 
 - `dollarmath`, `amsmath` and the `dmath_*` settings
 - Both become the nodes of `math`, the directive and the role. What only they can
@@ -284,7 +284,7 @@ The lowering and what follows it:
 - For step 22: the lines of a block and its label are recorded, and the span of
   inline math holds its dollar signs
 
-### 16. Text
+### 16. Text 🔶
 
 - `substitution`, rendered through `rinx_template`
 - `linkify`, `gfm_autolink`, `replacements`, `smartquotes`

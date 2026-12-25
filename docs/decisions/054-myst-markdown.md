@@ -608,7 +608,10 @@ The number is the roadmap step that adds the field.
 
 rinx's own `smartquotes` setting applies to `.md` as well: Sphinx sets quotes
 and dashes in every document, whether or not the MyST extension of that name is
-on.
+on. The extensions `smartquotes` and `replacements` are rules of the syntax and
+come first. What they set is a character like any other then, which Sphinx's
+quotes leave alone, so nothing is quoted twice. A quote the extension finds no
+partner for is still straight, and Sphinx's set it.
 
 `rinx init` and the language server read `myst_*` from `conf.py`. There a
 refused field is reported and left out rather than failing.
@@ -751,6 +754,8 @@ refused field is reported and left out rather than failing.
 43. Where markdown-it-py departs from CommonMark by a slip, rinx follows
     CommonMark. The plugin for front matter reads the `---` of `- a---` in a
     list item as its start, and `[a](1 (b)\[c]` loses a part of its text.
+44. `smartquotes` leaves the quotes in the address of an autolink as written, for
+    the reason of 13. MyST-Parser curls them.
 
 ## Alternatives considered
 

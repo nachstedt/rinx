@@ -242,8 +242,8 @@ mod tests {
 
     #[test]
     fn test_unknown_key_tells_a_setting_of_myst_parser_from_none() {
-        assert!(unknown_key("substitutions").contains("yet"));
-        assert_eq!(unknown_key("substitution"), "is no setting of MyST-Parser");
+        assert!(unknown_key("url_schemes").contains("yet"));
+        assert_eq!(unknown_key("url_scheme"), "is no setting of MyST-Parser");
     }
 
     #[test]

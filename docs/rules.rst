@@ -243,9 +243,9 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
    ``image``, ``lheading``, ``link``, ``list``, ``myst_block_break``,
    ``myst_line_comment``, ``myst_role``, ``myst_target``, ``newline``,
    ``reference``, ``table``. ``["code"]``, for example, lets text be indented by
-   four spaces or more. ``amsmath``, ``colon_fence``, ``deflist``, ``strikethrough``,
-   ``math_block`` and ``math_inline``, the two halves of ``dollarmath``, turn an
-   extension below off for one page.
+   four spaces or more. ``amsmath``, ``colon_fence``, ``deflist``, ``replacements``,
+   ``smartquotes``, ``strikethrough``, and ``math_block`` and ``math_inline``, the two
+   halves of ``dollarmath``, turn an extension below off for one page.
 ``enable_extensions``
    Syntax that is not read by default, as a list of these names:
 
@@ -271,6 +271,15 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
       ``$$x^2$$`` on lines of its own, where ``$$ (name)`` at the end numbers it
       for ``{eq}`name``` and ``[](#name)``. A ``\$`` is a dollar sign. In
       ``$5 and $10`` the ``5 and`` would be a formula, but for the settings below.
+   ``replacements``
+      A few characters stand for a sign: ``(c)``, ``(r)`` and ``(tm)`` for ©, ® and
+      ™, ``+-`` for ±, and ``..`` and more periods for …. Of ``????`` and ``,,`` three
+      question marks and one comma stay.
+   ``smartquotes``
+      Quotes are curly where one opens and another closes, in the same text and
+      markup. rinx sets quotes in all documents without it, unless ``smartquotes
+      = false`` stands above ``[myst]``. That looks only at the characters beside
+      each quote, so few pages need this extension.
    ``strikethrough``
       Text between ``~~`` is struck out.
    ``tasklist``

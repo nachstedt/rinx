@@ -42,6 +42,10 @@ pub enum InlineKind<'a> {
     Escaped(char),
     /// An entity such as `&amp;` or `&#38;`, and what it stands for.
     Entity(String),
+    /// What [`Feature::Replacements`](crate::Feature::Replacements) or
+    /// [`Feature::SmartQuotes`](crate::Feature::SmartQuotes) puts in place of the
+    /// characters written: text like any other.
+    Typeset(&'static str),
     /// Text between backticks.
     Code(Code),
     /// `$x$` or `$$x$$`.

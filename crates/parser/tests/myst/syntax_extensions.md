@@ -285,3 +285,12 @@ a
         a
         \end{equation*}
 .
+
+[replacements] --myst-enable-extensions=replacements
+.
+(c) (C) (r) (R) (tm) (TM) (p) (P) +- ...
+.
+<document source="<string>">
+    <paragraph>
+        © © ® ® ™ ™ (p) (P) ± …
+.

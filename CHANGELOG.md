@@ -31,8 +31,9 @@ incompatible ways.
   `colon_fence` (`:::{note}`, with `colon_fence_exact_match`), `deflist`,
   `strikethrough` (`~~old~~`, with `strikethrough_single_tilde`), `tasklist`
   (`- [ ] todo`, with `enable_checkboxes`), `dollarmath` (`$x^2$` and
-  `$$x^2$$ (label)`, with the `dmath_*` settings) and `amsmath`
-  (`\begin{align}` without a fence).
+  `$$x^2$$ (label)`, with the `dmath_*` settings), `amsmath`
+  (`\begin{align}` without a fence), `replacements` (`(c)`, `+-`, `...`) and
+  `smartquotes`.
 - `:parser:` of `.. include::` and `{include}`, so that a page can include a file
   of the other format: `:parser: myst` or `:parser: rst`.
   `include.unknown-parser` reports a name that is neither.
