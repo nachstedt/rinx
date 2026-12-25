@@ -13,6 +13,10 @@ def _pagefind_label(search):
     """The default of `_pagefind`: none where it would be downloaded for nothing."""
     return Label("//rules/pagefind") if search else None
 
+def _short_path(file):
+    """The path a document names `file` by, from the source root."""
+    return file.short_path
+
 def _compile_diagrams(ctx, plantuml, puml_dir, doc_path):
     """Compiles one document's diagram sources to SVG, returning the SVG dir.
 
@@ -156,6 +160,13 @@ def _rinx_site_impl(ctx):
         index_args.add(inventory.name)
         index_args.add(inventory.base_url)
         index_args.add(inventory.file.path)
+
+    # The paths a link in Markdown may name a file by. The files themselves are
+    # no input, so editing one does not index the site again.
+    all_download_files = depset(
+        transitive = [dep[RinxInfo].download_files for dep in ctx.attr.deps],
+    ).to_list()
+    index_args.add_all(all_download_files, before_each = "--download", map_each = _short_path)
     index_args.add("--inputs")
     index_args.add_all(ast_list)
 
@@ -455,14 +466,12 @@ done
         final_outputs.append(images_out)
 
     # ── Phase 4.25: Bundle Downloads ──────────────────────────────────────────
-    # The files `:download:` links, each at its source-root-relative path
-    # inside `_downloads/` — the `_images/` layout, for the same reason (see
+    # The files `:download:` and links in Markdown name, each at its
+    # source-root-relative path inside `_downloads/` — the `_images/` layout,
+    # for the same reason (see
     # docs/decisions/027-download-role.md). No render action takes these as
     # inputs: a page's href follows from the path alone, so editing a
     # downloadable file re-runs only this copy.
-    all_download_files = depset(
-        transitive = [dep[RinxInfo].download_files for dep in ctx.attr.deps],
-    ).to_list()
     downloads_out = None
     if all_download_files:
         downloads_out = ctx.actions.declare_directory(ctx.label.name + "_site_out/_downloads")

@@ -77,6 +77,7 @@ pub(crate) fn reference_target(
         | InlineNode::TitleReference(_)
         | InlineNode::InternalTarget { .. }
         | InlineNode::Hyperlink { .. }
+        | InlineNode::MarkdownLink(_)
         | InlineNode::AnonymousReference { .. }
         | InlineNode::AnonymousHyperlink { .. }
         | InlineNode::DownloadReference { .. }

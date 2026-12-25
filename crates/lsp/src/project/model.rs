@@ -321,6 +321,23 @@ impl Default for ProjectSettings {
 }
 
 impl ProjectModel {
+    /// Whether the project serves the file at `path`, from the source root, for
+    /// download: when the build declares it, or where no build describes the
+    /// project, when `is_file` says that there is one.
+    #[must_use]
+    pub fn serves_download(&self, path: &str, is_file: impl Fn(&Path) -> bool) -> bool {
+        let mut declarations = self
+            .settings
+            .libraries
+            .iter()
+            .filter_map(|library| library.parse.declarations.as_ref())
+            .peekable();
+        if declarations.peek().is_none() {
+            return is_file(&self.source_root.join(path));
+        }
+        declarations.any(|declared| declared.bundled.downloads.contains(Path::new(path)))
+    }
+
     /// The project of a folder with no configuration, at `root`.
     #[must_use]
     pub fn folder(root: PathBuf) -> Self {
@@ -507,6 +524,39 @@ fn relative_names(root: &Path, path: &Path) -> Option<Vec<String>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::project::declarations::BundledFiles;
+    use rinx_toctree::DeclaredDocuments;
+
+    #[test]
+    fn test_serves_download_asks_the_disk_only_without_a_build() {
+        // Given
+        let on_disk = |path: &Path| path == Path::new("/work/there.txt");
+        let folder = ProjectModel::folder(PathBuf::from("/work"));
+        let library = LibraryModel {
+            label: "//:docs".to_string(),
+            deps: Vec::new(),
+            documents: BTreeSet::new(),
+            parse: ParseSettings {
+                declarations: Some(BuildDeclarations {
+                    toctree_documents: DeclaredDocuments::default(),
+                    diagrams: false,
+                    bundled: Arc::new(BundledFiles {
+                        downloads: [PathBuf::from("declared.txt")].into(),
+                        ..BundledFiles::default()
+                    }),
+                }),
+                ..ParseSettings::default()
+            },
+        };
+        let mut built = folder.clone();
+        built.settings.libraries = vec![library];
+
+        // When / Then
+        assert!(folder.serves_download("there.txt", on_disk));
+        assert!(!folder.serves_download("declared.txt", on_disk));
+        assert!(!built.serves_download("there.txt", on_disk));
+        assert!(built.serves_download("declared.txt", on_disk));
+    }
 
     fn sphinx(suffixes: &[&str], excluded: &[&str]) -> ProjectModel {
         let excluded: Vec<String> = excluded.iter().map(|p| (*p).to_string()).collect();

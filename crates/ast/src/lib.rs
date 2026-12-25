@@ -84,11 +84,13 @@ mod inline_children;
 mod inline_lists;
 mod inline_nesting;
 mod inline_node;
+mod inventory_filter;
 mod inventory_selector;
 mod label_rotation;
 mod line_block;
 mod link_destination;
 mod list_item;
+mod markdown_link;
 mod module_options;
 mod named;
 mod node;
@@ -194,11 +196,13 @@ pub use inline_node::{
     InlineNode, NumberReferenceRefusal, RoleRefusal, UnsupportedMarkdown, inline_plain_text,
     written_name,
 };
+pub use inventory_filter::{InventoryFilter, InventoryMatcher};
 pub use inventory_selector::InventorySelector;
 pub use label_rotation::{InvalidLabelRotation, LabelRotation};
 pub use line_block::LineBlockItem;
 pub use link_destination::{HyperlinkTarget, LinkDestination};
 pub use list_item::ListItem;
+pub use markdown_link::{FragmentedPath, MarkdownLink, MarkdownTarget};
 pub use module_options::{ModuleFlag, ModuleOptions};
 pub use named::{NameId, Named};
 pub use node::Node;

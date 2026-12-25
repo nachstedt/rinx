@@ -693,11 +693,12 @@ fn fold_documents<'f>(
             .iter()
             .map(|(doc_path, indexed)| (doc_path.clone(), indexed.analysis.clone()))
             .collect();
-        let build = build_project_index_from_analyses(
+        let mut build = build_project_index_from_analyses(
             &analyses,
             &model.index_settings(root_doc),
             &model.settings.parse.schema,
         );
+        build.link_files(|path| model.serves_download(path, Path::is_file));
         let mut index = build.index;
         index
             .domain_indices

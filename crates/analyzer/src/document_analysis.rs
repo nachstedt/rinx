@@ -3,7 +3,7 @@
 //!
 //! The project-wide phases of [`crate::build_project_index_from_analyses`]
 //! never need a whole AST: they need what [`crate::analyze`] extracts, plus
-//! two facts read off the document. Holding exactly that is what lets the
+//! a few facts read off the document. Holding exactly that is what lets the
 //! language server keep one of these per workspace document, re-analyse only
 //! the document an edit touched, and fold the map again — so that a label
 //! deleted in the editor really is gone, which a merge into a stale index
@@ -18,6 +18,7 @@ use rinx_ast::{Document, SourceMap};
 use rinx_index::{DefinitionSites, ProjectIndex};
 
 use super::document_index::analyze_with_sites;
+use super::markdown_links::MarkdownLinks;
 
 /// The field a document starts with to say no toctree has to reach it.
 const ORPHAN_FIELD: &str = "orphan";
@@ -31,6 +32,8 @@ pub struct DocumentAnalysis {
     pub(crate) orphan: bool,
     /// The fingerprint of the entity schema the document was parsed against.
     pub(crate) entity_schema_hash: Option<String>,
+    /// What the document's Markdown links name in other files.
+    pub(crate) markdown_links: MarkdownLinks,
     /// Where each definition `index` names was written. Read by no global
     /// phase, so no fold can make a line part of the project's index.
     sites: DefinitionSites,
@@ -48,6 +51,7 @@ impl DocumentAnalysis {
             index,
             orphan: doc.metadata.contains_key(ORPHAN_FIELD),
             entity_schema_hash: doc.entity_schema_hash.clone(),
+            markdown_links: MarkdownLinks::of(doc),
             sites,
         }
     }
@@ -75,6 +79,7 @@ impl DocumentAnalysis {
         self.index == other.index
             && self.orphan == other.orphan
             && self.entity_schema_hash == other.entity_schema_hash
+            && self.markdown_links == other.markdown_links
     }
 }
 
@@ -193,6 +198,26 @@ mod tests {
         // When / Then
         assert!(!original.folds_like(&DocumentAnalysis::of(&orphan, None)));
         assert!(!original.folds_like(&DocumentAnalysis::of(&retitled, None)));
+    }
+
+    #[test]
+    fn test_folds_like_tells_apart_what_markdown_links_name() {
+        // Given
+        let linking = |path: &str| {
+            let link = rinx_ast::MarkdownLink {
+                text: Vec::new(),
+                target: rinx_ast::MarkdownTarget::Path(rinx_ast::FragmentedPath::new(path)),
+                title: None,
+                span: None,
+            };
+            let text = vec![InlineNode::MarkdownLink(Box::new(link))];
+            let doc = Document::new("a.md".to_string(), vec![Node::paragraph(text)]);
+            DocumentAnalysis::of(&doc, None)
+        };
+
+        // When / Then
+        assert!(linking("one.txt").folds_like(&linking("one.txt")));
+        assert!(!linking("one.txt").folds_like(&linking("two.txt")));
     }
 
     #[test]
