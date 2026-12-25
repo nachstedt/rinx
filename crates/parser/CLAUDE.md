@@ -18,6 +18,7 @@
 - `tests/twins/` writes every directive and role in both formats and compares the documents. The halves in `generated.rs` and `generated_roles.rs` follow the specs; a new directive, domain object, scope directive or role also needs a sample in `tests/twins/samples/`, or the test fails.
 - A message naming a directive spells it with `ParseCtx::directive`; a fixed text (an option's advice, a `content_hint`) names it bare. A refused role is quoted in its message as its source has it. The twin test fails on a `.. name::`, a `:role:` or a `.. noqa:` in Markdown.
 - Every `Text` of a tree is read by `read_inlines`. What it reports goes through `MarkdownState::report`, since inline text is read where no `Diagnostics` is at hand.
+- Front matter is read in two halves: `front_matter/` gives YAML the types PyYAML gives it, on top of the events of `saphyr-parser`, and `myst/front_matter.rs` makes the document's metadata of them. An alias shares its value (`Rc`), so ask `YamlValue::extent` before writing one out.
 - A tab stays a character in Markdown, and `rst_prolog`/`rst_epilog` are not added.
 
 ## Nesting

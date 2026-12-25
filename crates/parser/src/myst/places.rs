@@ -25,13 +25,19 @@ pub(super) fn span(written: ZeroBasedSpan, ctx: &ParseCtx<'_>) -> Option<Span> {
 #[derive(Debug)]
 pub(super) struct SourceLines<'t> {
     lines: Vec<&'t str>,
+    /// How many characters each line has without the whitespace at its end,
+    /// counted once: many problems may be on one long line.
+    lengths: Vec<usize>,
 }
 
 impl<'t> SourceLines<'t> {
     /// The lines of `text`.
     pub(super) fn new(text: &'t str) -> Self {
+        let lines: Vec<_> = text.lines().collect();
+        let length = |line: &&str| line.trim_end().chars().count();
         Self {
-            lines: text.lines().collect(),
+            lengths: lines.iter().map(length).collect(),
+            lines,
         }
     }
 
@@ -72,7 +78,7 @@ impl<'t> SourceLines<'t> {
     /// From `start` to the last character of the line at `last` that is no
     /// whitespace.
     fn up_to_line(&self, start: ZeroBasedPosition, last: usize) -> ZeroBasedSpan {
-        let column = self.line(last).trim_end().chars().count();
+        let column = self.lengths.get(last).copied().unwrap_or_default();
         ZeroBasedSpan {
             start,
             end: ZeroBasedPosition {

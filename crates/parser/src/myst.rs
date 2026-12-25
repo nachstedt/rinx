@@ -11,6 +11,7 @@
 mod blocks;
 mod code;
 mod directives;
+mod front_matter;
 mod headings;
 mod inlines;
 mod links;
@@ -23,6 +24,8 @@ mod transitions;
 
 #[cfg(test)]
 mod directive_position_tests;
+#[cfg(test)]
+mod front_matter_pipeline_tests;
 #[cfg(test)]
 mod inline_pipeline_tests;
 #[cfg(test)]

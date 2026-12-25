@@ -36,6 +36,7 @@ use crate::directives::error_node::{malformed_directive, malformed_node};
 use crate::directives::options::{
     DirectiveOptions, OptionLine, classify_options, directive_options,
 };
+use crate::document_head::DocumentHead;
 use crate::include_stack::{IncludedPart, find_include_cycle};
 use crate::section_levels::SectionLevels;
 
@@ -221,9 +222,14 @@ pub(in crate::directives) fn parse_include(
         .included(file_id, &part.file, &stack)
         .nested(lines_above, 0);
     let included_ctx = file_ctx.with_tab_columns(&expansion.columns);
-    let text = match included_ctx.format() {
-        SourceFormat::Rst => vertical_whitespace_as_spaces(&expansion.text),
-        SourceFormat::Markdown => Cow::Borrowed(expansion.text.as_ref()),
+    let discarding = DocumentHead::discarding();
+    let (included_ctx, text) = match included_ctx.format() {
+        SourceFormat::Rst => (included_ctx, vertical_whitespace_as_spaces(&expansion.text)),
+        // As MyST-Parser does, which has front matter for whole documents only.
+        SourceFormat::Markdown => (
+            included_ctx.with_document_head(Some(&discarding)),
+            Cow::Borrowed(expansion.text.as_ref()),
+        ),
     };
     let lines: Vec<&str> = text.lines().collect();
     parse_blocks(&lines, section_levels, diagnostics, &included_ctx)
