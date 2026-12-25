@@ -101,6 +101,7 @@ mod number_format;
 mod object_name;
 mod object_naming;
 mod object_type;
+mod open_sections;
 mod option_list_item;
 mod path_normalization;
 mod py_version_spec;
@@ -217,6 +218,7 @@ pub use object_naming::{
     domain_object_anchor, extract_option_name, extract_python_object_name, split_option_line_specs,
 };
 pub use object_type::{CObjectType, ObjectType, PyObjectType, StdObjectType};
+pub use open_sections::OpenSections;
 pub use option_list_item::{OptionArgument, OptionArgumentDelimiter, OptionListItem, OptionSpec};
 pub use path_normalization::{normalize_path, resolve_from_document};
 pub use py_version_spec::{PyVersionClause, PyVersionSpec, PythonVersion, VersionComparison};

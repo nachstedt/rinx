@@ -5,7 +5,7 @@ use std::borrow::Cow;
 use rinx_ast::SourceFormat::{Markdown, Rst};
 use rinx_ast::{IncludeSite, Node, Span};
 
-use crate::blocks::parse_blocks;
+use crate::blocks::{parse_blocks, section_end};
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::document_head::DocumentHead;
@@ -88,12 +88,17 @@ fn parse_as_part(
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Vec<Node> {
-    let text = match ctx.format() {
-        Rst => vertical_whitespace_as_spaces(text),
-        Markdown => Cow::Borrowed(text),
-    };
+    let text = as_read(text, ctx);
     let lines: Vec<&str> = text.lines().collect();
     parse_blocks(&lines, section_levels, diagnostics, ctx)
+}
+
+/// `text` as the parser of the format in `ctx` reads it.
+fn as_read<'t>(text: &'t str, ctx: &ParseCtx<'_>) -> Cow<'t, str> {
+    match ctx.format() {
+        Rst => vertical_whitespace_as_spaces(text),
+        Markdown => Cow::Borrowed(text),
+    }
 }
 
 /// The blocks of `text`, an included file read with a parser of its own.
@@ -101,22 +106,27 @@ fn parse_as_part(
 /// docutils makes a document of it and takes over what is in that, below the
 /// section the include stands in: neither the styles of its titles nor its link
 /// definitions or its default role are those of the page. Its targets,
-/// substitutions and roles are, as in any included file.
+/// substitutions and roles are, as in any included file. What follows it on the
+/// page goes on in the section the include stands in.
 fn parse_as_document(
     text: &str,
     section_levels: &SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Vec<Node> {
-    let mut section_levels = section_levels.of_other_document();
-    let mut read = || parse_as_part(text, &mut section_levels, diagnostics, ctx);
-    match ctx.format() {
+    let mut inside = section_levels.of_other_document();
+    let text = as_read(text, ctx);
+    let lines: Vec<&str> = text.lines().collect();
+    let mut read = || parse_blocks(&lines, &mut inside, diagnostics, ctx);
+    let mut nodes = match ctx.format() {
         Rst => with_own_default_role(ctx.document_roles(), read),
         Markdown => match ctx.markdown_state() {
             Some(state) => state.with_own_definitions(read),
             None => read(),
         },
-    }
+    };
+    nodes.extend(section_end(&lines, section_levels, &inside, ctx));
+    nodes
 }
 
 /// How the headings, images and links of a file fit the page, which Markdown

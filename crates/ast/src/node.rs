@@ -35,6 +35,18 @@ pub enum Node {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         block: Option<BlockId>,
     },
+    /// Where a text the document embeds ends: an included file with a parser of
+    /// its own, or an `{eval-rst}`. It is a document in the section around it,
+    /// so what follows belongs to that section and not to the last one of the
+    /// text. Written only where a section of the text is still open; draws
+    /// nothing.
+    SectionEnd {
+        /// The level of the section around, 0 for none: every deeper one ends.
+        level: u8,
+        /// The last line of the text, as the parse's source map records it.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        block: Option<BlockId>,
+    },
     Paragraph {
         content: Vec<InlineNode>,
         /// The lines the block was written over, as the parse's source map
@@ -240,22 +252,37 @@ impl Node {
     /// moves an `.. index::` ahead of the targets above it
     /// (`ReorderConsecutiveTargetAndIndexNodes`). A comment, a
     /// `.. highlight::` and a substitution definition do leave a node, which
-    /// docutils moves no target past.
+    /// docutils moves no target past. The end of an embedded text is no node of
+    /// docutils', which goes on with what follows the section.
     #[must_use]
     pub fn hands_targets_on(&self) -> bool {
         self.is_internal_target()
             || matches!(
                 self,
-                Self::Directive {
-                    directive: Directive::Index { .. }
-                        | Directive::PyCurrentModule { .. }
-                        | Directive::CNamespace { .. }
-                        | Directive::CNamespacePush { .. }
-                        | Directive::CNamespacePop
-                        | Directive::StdProgram { .. },
-                    ..
-                }
+                Self::SectionEnd { .. }
+                    | Self::Directive {
+                        directive: Directive::Index { .. }
+                            | Directive::PyCurrentModule { .. }
+                            | Directive::CNamespace { .. }
+                            | Directive::CNamespacePush { .. }
+                            | Directive::CNamespacePop
+                            | Directive::StdProgram { .. },
+                        ..
+                    }
             )
+    }
+
+    /// The level down to which the sections open before this node stay open,
+    /// every deeper one ending here; `None` for a node that ends none. What
+    /// [`OpenSections::close_deeper_than`](crate::OpenSections::close_deeper_than)
+    /// is told at each top-level node.
+    #[must_use]
+    pub const fn sections_kept_open(&self) -> Option<u8> {
+        match self {
+            Self::Heading { level, .. } => Some(level.saturating_sub(1)),
+            Self::SectionEnd { level, .. } => Some(*level),
+            _ => None,
+        }
     }
 
     /// The lines this node was written over, when the parse recorded them:
@@ -264,6 +291,7 @@ impl Node {
     pub fn block(&self) -> Option<BlockId> {
         match self {
             Self::Heading { block, .. }
+            | Self::SectionEnd { block, .. }
             | Self::Paragraph { block, .. }
             | Self::Directive { block, .. }
             | Self::Target { block, .. }
@@ -289,6 +317,7 @@ impl Node {
     pub fn block_mut(&mut self) -> Option<&mut Option<BlockId>> {
         match self {
             Self::Heading { block, .. }
+            | Self::SectionEnd { block, .. }
             | Self::Paragraph { block, .. }
             | Self::Directive { block, .. }
             | Self::Target { block, .. }
@@ -358,6 +387,48 @@ mod tests {
         assert!(Node::directive(Directive::PyCurrentModule { module: None }).hands_targets_on());
         assert!(!Node::Comment.hands_targets_on());
         assert!(!Node::directive(Directive::SeeAlso { body: Vec::new() }).hands_targets_on());
+    }
+
+    #[test]
+    fn test_sections_kept_open_are_those_a_node_does_not_end() {
+        // Given
+        let heading = |level| Node::Heading {
+            level,
+            name: None,
+            text: Vec::new(),
+            slug: None,
+            block: None,
+        };
+        let end = Node::SectionEnd {
+            level: 2,
+            block: None,
+        };
+
+        // When / Then
+        assert_eq!(heading(1).sections_kept_open(), Some(0));
+        assert_eq!(heading(3).sections_kept_open(), Some(2));
+        assert_eq!(end.sections_kept_open(), Some(2));
+        assert_eq!(Node::Comment.sections_kept_open(), None);
+        assert!(end.hands_targets_on(), "to what follows the section");
+    }
+
+    #[test]
+    fn test_section_end_serialization_roundtrip() {
+        // Given
+        let end = Node::SectionEnd {
+            level: 0,
+            block: None,
+        };
+
+        // When
+        let json = serde_json::to_string(&end).expect("serializes");
+
+        // Then
+        assert_eq!(json, r#"{"SectionEnd":{"level":0}}"#);
+        assert_eq!(
+            serde_json::from_str::<Node>(&json).expect("reads back"),
+            end
+        );
     }
 
     #[test]

@@ -111,7 +111,8 @@ pub struct RenderOutput {
     /// it is written there: see [`render_search_document`], which drops them.
     pub(crate) unsearched: std::collections::BTreeSet<String>,
     /// [`Self::html`] with marks around the author's HTML that the search is
-    /// not to read as it stands (see [`raw_markup`]), if there is any.
+    /// not to read as it stands (see [`raw_markup`]), and with the headings
+    /// that only the search reads, if there is any of either.
     pub(crate) marked_html: Option<String>,
 }
 
@@ -258,6 +259,8 @@ pub(crate) struct RenderCtx<'a> {
     /// The HTML written so far that a full-text search is not to read — see
     /// [`RenderCtx::leave_unsearched`].
     pub unsearched: &'a mut std::collections::BTreeSet<String>,
+    /// What only the search reads, each with its place in the page.
+    pub search_headings: Vec<(usize, String)>,
     /// How many pieces of raw HTML [`raw_markup::write_raw_html`] has marked.
     pub marked_pieces: usize,
     /// `numfig`'s settings and this page's caption numbers.
@@ -528,16 +531,20 @@ pub fn render_with_page_assets(
         target_ids: &mut std::collections::BTreeSet::new(),
         anchor_ids: &mut std::collections::BTreeSet::new(),
         unsearched: &mut unsearched,
+        search_headings: Vec::new(),
         marked_pieces: 0,
         scopes,
         places: &places,
     };
 
     render_nodes(&mut html, &doc.nodes, &mut ctx);
-    let (html, marked_html) = if ctx.marked_pieces > 0 {
-        (raw_markup::unmarked(&html), Some(html))
+    let marked = ctx.marked_pieces > 0;
+    let marked_html = (index.search && (marked || !ctx.search_headings.is_empty()))
+        .then(|| with_insertions(&html, &ctx.search_headings));
+    let html = if marked {
+        raw_markup::unmarked(&html)
     } else {
-        (html, None)
+        html
     };
 
     RenderOutput {
@@ -556,9 +563,34 @@ pub fn render_with_page_assets(
     }
 }
 
+/// `html` with each of `insertions` at its place, which are in order.
+fn with_insertions(html: &str, insertions: &[(usize, String)]) -> String {
+    let mut whole = String::with_capacity(html.len());
+    let mut from = 0;
+    for (at, inserted) in insertions {
+        whole.push_str(&html[from..*at]);
+        whole.push_str(inserted);
+        from = *at;
+    }
+    whole.push_str(&html[from..]);
+    whole
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_with_insertions_puts_each_at_its_place() {
+        // Given
+        let insertions = [(0, "1"), (2, "2"), (2, "3"), (3, "4")];
+        let insertions = insertions.map(|(at, text)| (at, text.to_string()));
+
+        // When / Then
+        assert_eq!(with_insertions("abc", &insertions), "1ab23c4");
+        assert_eq!(with_insertions("abc", &[]), "abc");
+    }
+
     use rinx_ast::{
         Directive, Enumerator, EnumeratorFormat, EnumeratorSequence, InlineNode, ListItem, Node,
         TargetName, TargetSearchOrder, Uml, UmlSource,

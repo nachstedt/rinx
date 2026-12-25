@@ -199,6 +199,7 @@ fn block_targets<'a>(
             directive_target(directive, *block, targets);
         }
         Node::Heading { .. }
+        | Node::SectionEnd { .. }
         | Node::Paragraph { .. }
         | Node::AnonymousTarget { .. }
         | Node::BulletList { .. }

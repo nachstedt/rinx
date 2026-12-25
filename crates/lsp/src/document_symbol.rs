@@ -17,8 +17,8 @@
 use lsp_types::{Location, Range, SymbolKind, Uri};
 use rinx_ast::{
     BlockId, BlockKind, CObjectType, Child, Directive, Document, DomainObjectBody, Node,
-    ObjectType, Position, PyObjectType, SourceMap, Span, StdObjectType, for_each_child,
-    inline_plain_text,
+    ObjectType, OpenSections, Position, PyObjectType, SourceMap, Span, StdObjectType,
+    for_each_child, inline_plain_text,
 };
 use rinx_scope::{DefinitionNames, DocumentScopes};
 use serde::{Deserialize, Serialize};
@@ -174,46 +174,45 @@ impl Outline<'_> {
     /// The document's sections, nested by level, each holding the symbols
     /// written under it; the symbols before the first section come first.
     fn sections(&self) -> Vec<OutlineSymbol> {
-        // Each open section, with its level: a heading closes every open one
-        // at its own level or deeper, as the analyzer's outline nests them.
-        let mut open: Vec<(u8, OutlineSymbol)> = Vec::new();
+        let mut open: OpenSections<OutlineSymbol> = OpenSections::default();
         let mut roots: Vec<OutlineSymbol> = Vec::new();
         for node in &self.document.nodes {
-            if let Node::Heading {
-                level, text, block, ..
-            } = node
-            {
-                let Some(title) = self.placed(self.block_lines(*block)) else {
-                    continue;
-                };
-                let selection = self.range_of(title);
-                let closed_at = lsp_types::Position::new(selection.start.line, 0);
-                while open.last().is_some_and(|(at, _)| *at >= *level) {
-                    close(&mut open, &mut roots, closed_at);
-                }
-                open.push((
+            let written = self
+                .placed(self.block_lines(node.block()))
+                .map(|span| self.range_of(span));
+            if matches!(node, Node::Heading { .. }) && written.is_none() {
+                continue;
+            }
+            if let Some(kept) = node.sections_kept_open() {
+                let end = section_end(node, written);
+                open.close_deeper_than(kept, |section, parent| {
+                    attach(section, end, parent, &mut roots);
+                });
+            }
+            if let (Node::Heading { level, text, .. }, Some(title)) = (node, written) {
+                open.open(
                     *level,
                     OutlineSymbol {
                         name: non_empty(inline_plain_text(text), "(untitled)"),
                         detail: None,
                         kind: SymbolKind::STRING,
-                        range: selection,
-                        selection_range: selection,
+                        range: title,
+                        selection_range: title,
                         children: Vec::new(),
                     },
-                ));
+                );
             } else {
-                let held = match open.last_mut() {
-                    Some((_, section)) => &mut section.children,
+                let held = match open.innermost_mut() {
+                    Some(section) => &mut section.children,
                     None => &mut roots,
                 };
                 self.symbols_of(node, held);
             }
         }
         let end = self.document_end();
-        while !open.is_empty() {
-            close(&mut open, &mut roots, end);
-        }
+        open.close_deeper_than(0, |section, parent| {
+            attach(section, end, parent, &mut roots);
+        });
         roots
     }
 
@@ -349,19 +348,28 @@ impl Outline<'_> {
     }
 }
 
-/// Moves the innermost open section into what holds it, ending its range at
-/// `end` unless what it holds reaches further.
-fn close(
-    open: &mut Vec<(u8, OutlineSymbol)>,
-    roots: &mut Vec<OutlineSymbol>,
+/// Where the sections end that `node`, written over `written`, closes: above a
+/// heading, but behind the last line of an embedded text. One that is not in
+/// this document leaves them to end with what they hold.
+fn section_end(node: &Node, written: Option<Range>) -> lsp_types::Position {
+    match (node, written) {
+        (Node::Heading { .. }, Some(title)) => lsp_types::Position::new(title.start.line, 0),
+        (_, Some(last_line)) => last_line.end,
+        (_, None) => lsp_types::Position::new(0, 0),
+    }
+}
+
+/// Puts `section`, which ends at `end` unless what it holds reaches further,
+/// into its `parent`, or into `roots` when it has none.
+fn attach(
+    mut section: OutlineSymbol,
     end: lsp_types::Position,
+    parent: Option<&mut OutlineSymbol>,
+    roots: &mut Vec<OutlineSymbol>,
 ) {
-    let Some((_, mut section)) = open.pop() else {
-        return;
-    };
     section.range.end = end.max(section.selection_range.end);
-    match open.last_mut() {
-        Some((_, parent)) => parent.children.push(section),
+    match parent {
+        Some(parent) => parent.children.push(section),
         None => roots.push(section),
     }
 }
@@ -401,6 +409,7 @@ mod tests {
     use rinx_ast::{Domain, EntityBody, EntityId, IncludeSite, InlineNode};
     use rinx_parser::{ParseCtx, Parsed};
     use std::collections::BTreeMap;
+    use std::fmt::Write as _;
     use std::str::FromStr;
 
     fn outline_of(text: &str) -> Vec<OutlineSymbol> {
@@ -449,6 +458,56 @@ mod tests {
             }
             assert_contained(&symbol.children);
         }
+    }
+
+    /// The titles and lines of the sections in the outline of the Markdown page
+    /// `text`, each indented by its depth.
+    fn markdown_sections(text: &str) -> String {
+        fn show(symbols: &[OutlineSymbol], depth: usize, shown: &mut String) {
+            for symbol in symbols {
+                let (start, end) = (symbol.range.start.line, symbol.range.end.line);
+                let indent = " ".repeat(depth);
+                let _ = writeln!(shown, "{indent}{} {start}-{end}", symbol.name);
+                show(&symbol.children, depth + 1, shown);
+            }
+        }
+        let parsed = rinx_parser::parse("guide.md", text, &ParseCtx::with_domain(Domain::Py));
+        let (document, map) = (&parsed.document, &parsed.source_map);
+        let outline = document_outline(document, map, text, PositionEncoding::Utf16);
+        assert_contained(&outline);
+        let mut shown = String::new();
+        show(&outline, 0, &mut shown);
+        shown
+    }
+
+    #[test]
+    fn test_what_follows_an_embedded_text_is_in_the_section_around_it() {
+        // Given
+        let text = "# Page\n\n```{eval-rst}\nIn\n==\n\nDeep\n----\n\nText.\n```\n\n\
+                    ```{py:function} f()\n```\n\n## Next\n";
+
+        // When / Then
+        assert_eq!(
+            markdown_sections(text),
+            "Page 0-15\n In 3-9\n  Deep 6-9\n f 12-13\n Next 15-15\n"
+        );
+    }
+
+    #[test]
+    fn test_section_end_is_above_a_heading_and_behind_a_text() {
+        // Given
+        let heading = heading(&mut SourceMap::default(), 1, "A", None);
+        let end = Node::SectionEnd {
+            level: 0,
+            block: None,
+        };
+        let written = Some(range((3, 2), (3, 9)));
+
+        // When / Then
+        let position = lsp_types::Position::new;
+        assert_eq!(section_end(&heading, written), position(3, 0));
+        assert_eq!(section_end(&end, written), position(3, 9));
+        assert_eq!(section_end(&end, None), position(0, 0));
     }
 
     /// A heading titled `title`, its line `span` recorded in `source_map`.
