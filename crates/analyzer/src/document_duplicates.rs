@@ -138,7 +138,7 @@ fn duplicate_warnings(
                 DefinitionKey::Term(term) => (
                     DiagnosticCode::GlossaryDuplicateTerm,
                     format!(
-                        "Glossary term '{}' is already defined{place}, so :term: reaches neither; keep one definition.",
+                        "Glossary term '{}' is already defined{place}, so a reference to it reaches neither; keep one definition.",
                         term.as_str()
                     ),
                 ),
@@ -231,7 +231,7 @@ mod tests {
             [(
                 6,
                 "glossary.duplicate-term".to_string(),
-                "Glossary term 'foo' is already defined on line 3, so :term: reaches neither; keep one definition."
+                "Glossary term 'foo' is already defined on line 3, so a reference to it reaches neither; keep one definition."
                     .to_string()
             )]
         );

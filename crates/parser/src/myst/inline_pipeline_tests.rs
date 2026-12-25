@@ -77,9 +77,9 @@ fn test_prose_is_set_in_smart_typography_unless_turned_off() {
 }
 
 #[test]
-fn test_roles_and_footnotes_are_shown_as_written_and_reported() {
+fn test_what_has_no_meaning_is_shown_as_written_and_reported() {
     // Given
-    let source = "a {ref}`b *c*` [^d] {e:f}``g ` h``";
+    let source = "a [b](c.md) [^d] {e:f}``g ` h``";
 
     // When
     let nodes = inlines(source);
@@ -91,8 +91,8 @@ fn test_roles_and_footnotes_are_shown_as_written_and_reported() {
         reported(source),
         [
             ("markdown.unsupported", 1, 3),
-            ("footnote.unsupported", 1, 16),
-            ("markdown.unsupported", 1, 21),
+            ("footnote.unsupported", 1, 13),
+            ("interpreted.unknown-role", 1, 18),
         ]
     );
 }

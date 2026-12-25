@@ -362,9 +362,9 @@ diagnostic_codes! {
     InlineDepthExceeded => "inline.depth-exceeded",
 
     // --- Markdown ----------------------------------------------------------
-    /// Markdown markup this build knows but does not implement yet: a
-    /// directive, a role, front matter, a `(label)=` target or a link to
-    /// anything but a web or mail address. It is shown as written.
+    /// Markdown markup this build knows but does not implement yet: front
+    /// matter, a `(label)=` target or a link to anything but a web or mail
+    /// address. It is shown as written.
     MarkdownUnsupported => "markdown.unsupported",
     /// A footnote, or a reference to one, which this build does not implement.
     /// It is shown as written.
@@ -1463,7 +1463,8 @@ diagnostic_codes! {
     BazelInvalidSetting => "bazel.invalid-setting",
 
     // --- The suppression mechanism itself ----------------------------------
-    /// A `.. noqa:` comment naming an id that is not a diagnostic code. Never
+    /// A `.. noqa:` comment, or `% noqa:` in Markdown, naming an id that is not a
+    /// diagnostic code. Never
     /// suppressible: a suppression that silences the report of its own typo
     /// would be unfixable.
     NoqaUnknownCode => "noqa.unknown-code",

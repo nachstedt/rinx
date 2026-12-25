@@ -27,6 +27,22 @@ Mail sent in that time arrives *late*.
 
 3. If it does not come, [tell us](https://github.com/nachstedt/rinx/issues).
 
+A role is a name in braces before a text in backquotes. This one leads to another
+page: {doc}`/examples/index`. It works *in {doc}`the emphasis </examples/index>`*
+too, which reStructuredText does not allow, and in a table:
+
+| What | How it is written |
+| ---- | ----------------- |
+| {sub}`low` and {sup}`high` | {code}`{sub}` |
+| {math}`T = \frac{n}{2}` | {code}`{math}` |
+| {pep}`8` | {code}`{pep}` |
+
+% A comment. The next one silences a warning about the paragraph below it.
+
+% noqa: link.broken-ref
+
+The minutes of the last time are {ref}`not written yet <maintenance-minutes>`.
+
 ````{dropdown} What we do meanwhile
 :color: info
 

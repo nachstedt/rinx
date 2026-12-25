@@ -138,7 +138,7 @@ fn test_a_default_role_of_another_domain_is_refused_with_its_qualified_spelling(
         reports,
         [(
             DiagnosticCode::DefaultRoleUnknownRole,
-            "default-role: ':macro:' is not a role this build knows; did you mean 'c:macro'?"
+            "default-role: 'macro' is not a role this build knows; did you mean 'c:macro'?"
                 .to_string()
         )]
     );

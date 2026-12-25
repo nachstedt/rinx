@@ -1,15 +1,17 @@
 //! Twins written by hand, in `samples/`.
 //!
 //! A file holds any number of them, each a line `%%% ` with a title, the
-//! reStructuredText, a line `%%%` and the Markdown. A later kind of markup, such
-//! as roles, gets a file of its own or more twins in these. A sample with a
+//! reStructuredText, a line `%%%` and the Markdown. A later kind of markup gets a
+//! file of its own or more twins in these. A sample with a
 //! directive rinx does not know says "unknown directive" in its title.
 
 use std::collections::BTreeSet;
 use std::path::Path;
 
 use crate::compare::{difference, holds_unknown_directive};
-use crate::support::{for_each_directive, schema, written_name};
+use rinx_ast::Domain;
+
+use crate::support::{for_each_directive, for_each_role, schema, written_name};
 
 /// One construct in both formats.
 struct Sample {
@@ -74,6 +76,27 @@ fn names_in(sample: &Sample) -> BTreeSet<String> {
     in_rst.filter(|name| in_myst.contains(name)).collect()
 }
 
+/// The names of the roles `sample` writes in both formats.
+fn roles_in(sample: &Sample) -> BTreeSet<String> {
+    let before = |text: &str, end: &str| -> Vec<String> {
+        let pieces: Vec<&str> = text.split(end).collect();
+        let before = pieces.split_last().map_or(&[][..], |(_, before)| before);
+        before.iter().map(ToString::to_string).collect()
+    };
+    let name_at_end = |text: &String| {
+        let is_in_name =
+            |character: char| character.is_alphanumeric() || "_-+:".contains(character);
+        let start = text.trim_end_matches(is_in_name).len();
+        text[start..].trim_start_matches(':').to_string()
+    };
+    let in_myst: BTreeSet<String> = before(&sample.myst, "}`").iter().map(name_at_end).collect();
+    before(&sample.rst, ":`")
+        .iter()
+        .map(name_at_end)
+        .filter(|name| in_myst.contains(name))
+        .collect()
+}
+
 #[test]
 fn test_samples_read_the_same_in_both_formats() {
     // Given
@@ -135,6 +158,46 @@ fn test_every_directive_has_a_sample() {
     assert!(
         missing.is_empty(),
         "no sample in tests/twins/samples: {missing:?}"
+    );
+}
+
+#[test]
+fn test_every_role_has_a_sample() {
+    // Given
+    let written: BTreeSet<String> = samples().iter().flat_map(roles_in).collect();
+
+    // When
+    let mut missing = Vec::new();
+    for_each_role(&schema(), |names, domains, _| {
+        let is_written = |name: &str| {
+            let qualified = |domain: &Domain| written.contains(&written_name(Some(*domain), name));
+            written.contains(name) || domains.iter().any(qualified)
+        };
+        if !names.iter().any(|name| is_written(name)) {
+            missing.push(names[0].to_string());
+        }
+    });
+
+    // Then
+    assert!(
+        missing.is_empty(),
+        "no sample in tests/twins/samples: {missing:?}"
+    );
+}
+
+#[test]
+fn test_roles_in_finds_those_of_both_formats() {
+    // Given
+    let sample = Sample {
+        title: String::new(),
+        rst: "(:c:func:`a`) :b:`c` :d:`e`".to_string(),
+        myst: "({c:func}`a`) {b}`c` :d:`e` {f}`g`".to_string(),
+    };
+
+    // When / Then
+    assert_eq!(
+        roles_in(&sample),
+        BTreeSet::from(["b".to_string(), "c:func".to_string()])
     );
 }
 

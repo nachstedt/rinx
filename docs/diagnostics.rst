@@ -564,9 +564,9 @@ markdown
 markdown.unsupported
 ~~~~~~~~~~~~~~~~~~~~
 
-Markdown markup this build knows but does not implement yet: a directive, a
-role, front matter, a ``(label)=`` target or a link to anything but a web or
-mail address. It is shown as written.
+Markdown markup this build knows but does not implement yet: front matter, a
+``(label)=`` target or a link to anything but a web or mail address. It is
+shown as written.
 
 footnote
 --------
@@ -2452,6 +2452,6 @@ noqa
 noqa.unknown-code
 ~~~~~~~~~~~~~~~~~
 
-A ``.. noqa:`` comment naming an id that is not a diagnostic code. Never
-suppressible: a suppression that silences the report of its own typo would be
-unfixable.
+A ``.. noqa:`` comment, or ``% noqa:`` in Markdown, naming an id that is not a
+diagnostic code. Never suppressible: a suppression that silences the report of
+its own typo would be unfixable.

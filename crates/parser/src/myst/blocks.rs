@@ -1,6 +1,7 @@
 //! The blocks of a text, one after the other.
 
 use std::collections::BTreeSet;
+use std::ops::Range;
 
 use rinx_ast::{
     BlockKind as SyntaxBlockKind, Diagnostic, DiagnosticCode, Enumerator, EnumeratorFormat,
@@ -16,7 +17,7 @@ use super::links::refused_destination;
 use super::places::{SourceLines, span};
 use super::state::MarkdownState;
 use super::transitions::{MISPLACED_LAST, misplaced_after};
-use crate::blocks::refuse_deep_source;
+use crate::blocks::{PendingNoqa, refuse_deep_source};
 use crate::context::{ParseCtx, SectionTitles};
 use crate::diagnostics::Diagnostics;
 use crate::directives::{FenceMarker, read_fence_marker};
@@ -50,6 +51,10 @@ pub(crate) fn parse_markdown_blocks(
     for destination in &refused_destinations {
         diagnostics.push(refused_destination(span(*destination, ctx)));
     }
+    let definition_lines = definitions
+        .iter()
+        .map(|definition| definition.label_span.start.line)
+        .collect();
     for definition in definitions {
         ctx.record_token(
             TokenKind::Reference,
@@ -67,12 +72,13 @@ pub(crate) fn parse_markdown_blocks(
     let mut lowering = Lowering {
         lines: SourceLines::new(&text),
         definitions: state.definitions(),
+        definition_lines,
         reported_destinations: refused_destinations.iter().map(|at| at.start).collect(),
         state,
         section_levels,
         diagnostics,
     };
-    lowering.blocks(&blocks, ctx)
+    lowering.blocks(&blocks, lines.len(), ctx)
 }
 
 /// Whether `block` is a quote with nothing in it, such as one of a link
@@ -127,6 +133,8 @@ pub(super) struct Lowering<'t, 'd> {
     /// The definitions known once the text's own were entered, which all of
     /// its links are read against.
     definitions: LinkDefinitions,
+    /// The lines the text's own definitions start on, which are no blocks.
+    definition_lines: BTreeSet<usize>,
     /// Where the destinations stand that were reported with the text's
     /// definitions. The paragraph such a line belongs to may hold one again.
     reported_destinations: BTreeSet<ZeroBasedPosition>,
@@ -136,11 +144,20 @@ pub(super) struct Lowering<'t, 'd> {
 }
 
 impl Lowering<'_, '_> {
-    /// `blocks`, which stand directly below each other.
-    fn blocks(&mut self, blocks: &[Block], ctx: &ParseCtx<'_>) -> Vec<Node> {
+    /// `blocks`, which stand directly below each other in a container that
+    /// ends before line `end`.
+    fn blocks(&mut self, blocks: &[Block], end: usize, ctx: &ParseCtx<'_>) -> Vec<Node> {
         let mut nodes = Vec::with_capacity(blocks.len());
         let mut empty_quotes = Vec::new();
+        let mut noqa = PendingNoqa::default();
         for (index, block) in blocks.iter().enumerate() {
+            if let BlockKind::Comment(text) = &block.kind {
+                self.read_noqa(text, &mut noqa, ctx);
+                let next = blocks.get(index + 1).map_or(end, |next| next.lines.start);
+                self.resolve_onto_definition(block.lines.end..next, &mut noqa, ctx);
+            } else if !matches!(block.kind, BlockKind::BlockBreak(_)) {
+                noqa.resolve(block.lines.start, block.lines.len(), self.diagnostics, ctx);
+            }
             if matches!(block.kind, BlockKind::ThematicBreak) {
                 let is_last = index + 1 == blocks.len();
                 self.check_transition(block, nodes.last(), is_last, ctx);
@@ -157,6 +174,37 @@ impl Lowering<'_, '_> {
             self.diagnostics.extend(self.state.take_reports());
         }
         without(nodes, &empty_quotes)
+    }
+
+    /// Takes in each line of the comment `text` that is a `% noqa:`.
+    fn read_noqa(&mut self, text: &Text, noqa: &mut PendingNoqa, ctx: &ParseCtx<'_>) {
+        for line in text.lines() {
+            let start = line.slice.start();
+            let marker = ZeroBasedPosition {
+                column: start.column.saturating_sub("%".len()),
+                ..start
+            };
+            let line_span = self.lines.rest_of_line(marker, ctx);
+            noqa.read_markdown(line.slice.text, line_span, self.diagnostics);
+        }
+    }
+
+    /// Resolves `noqa` onto the first link definition on `lines`, which hold no
+    /// block, if there is one: it is what the comment stands above.
+    fn resolve_onto_definition(
+        &mut self,
+        lines: Range<usize>,
+        noqa: &mut PendingNoqa,
+        ctx: &ParseCtx<'_>,
+    ) {
+        if noqa.is_empty() || lines.is_empty() {
+            return;
+        }
+        let mut definitions = self.definition_lines.range(lines.clone()).copied();
+        if let Some(start) = definitions.next() {
+            let end = definitions.next().unwrap_or(lines.end);
+            noqa.resolve(start, end - start, self.diagnostics, ctx);
+        }
     }
 
     /// The node `block` becomes, placed at its lines unless it is placed
@@ -179,7 +227,7 @@ impl Lowering<'_, '_> {
             BlockKind::IndentedCode(text) => self.indented_code(block, text, ctx),
             BlockKind::Fence(fence) => self.fence(block, fence, ctx),
             BlockKind::BlockQuote(content) => Node::BlockQuote {
-                content: self.contained(content, ctx),
+                content: self.contained(content, block.lines.end, ctx),
                 attribution: None,
                 block: None,
             },
@@ -201,14 +249,14 @@ impl Lowering<'_, '_> {
         }
     }
 
-    /// `blocks`, which a quote or list item holds.
+    /// `blocks`, which a quote or list item holds that ends before line `end`.
     ///
     /// The grammar was given the levels left and puts nothing but a
     /// [`BlockKind::TooDeep`] below the last, so there is one to enter.
-    fn contained(&mut self, blocks: &[Block], ctx: &ParseCtx<'_>) -> Vec<Node> {
+    fn contained(&mut self, blocks: &[Block], end: usize, ctx: &ParseCtx<'_>) -> Vec<Node> {
         let deeper = ctx.one_level_deeper();
         let inner = deeper.as_ref().unwrap_or(ctx).without_section_titles();
-        self.blocks(blocks, &inner)
+        self.blocks(blocks, end, &inner)
     }
 
     /// The markup of `text`, neither set in smart typography nor reported yet.
@@ -246,7 +294,7 @@ impl Lowering<'_, '_> {
 
     /// One item of a list.
     fn list_item(&mut self, item: &ListItem, ctx: &ParseCtx<'_>) -> rinx_ast::ListItem {
-        let nodes = self.contained(&item.blocks, ctx);
+        let nodes = self.contained(&item.blocks, item.lines.end, ctx);
         let extent = self.lines.extent(item.marker.start(), item.lines.end, ctx);
         rinx_ast::ListItem {
             nodes,

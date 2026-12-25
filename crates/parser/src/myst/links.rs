@@ -305,7 +305,7 @@ mod tests {
 
         // Then
         assert_eq!(image.alt.as_deref(), Some("a b c d e g \"h\" {i}`j`"));
-        assert_eq!(reported(source), [("markdown.unsupported", 3, 28)]);
+        assert_eq!(reported(source), [("interpreted.unknown-role", 3, 28)]);
         assert_eq!(super::tests::image("![](a.png)").alt.as_deref(), Some(""));
     }
 

@@ -87,7 +87,7 @@ pub(crate) fn refusal_diagnostic(
             // text rather than stored beside it.
             RegistryTarget::parse(*registry, target).err().map_or_else(
                 || format!("invalid {} number '{target}'", registry.label()),
-                |error| format!(":{}: {error}", registry.role_name()),
+                |error| format!("{} {error}", written_role(text, registry.role_name())),
             ),
             span,
         ),
@@ -95,7 +95,7 @@ pub(crate) fn refusal_diagnostic(
             DiagnosticCode::PepReferenceInvalidNumber,
             DocutilsPepNumber::parse(target).err().map_or_else(
                 || format!("invalid PEP number '{target}'"),
-                |error| format!(":pep-reference: {error}"),
+                |error| format!("{} {error}", written_role(text, "pep-reference")),
             ),
             span,
         ),
@@ -103,13 +103,13 @@ pub(crate) fn refusal_diagnostic(
             DiagnosticCode::RfcReferenceInvalidNumber,
             DocutilsRfcNumber::parse(target).err().map_or_else(
                 || format!("invalid RFC number '{target}'"),
-                |error| format!(":rfc-reference: {error}"),
+                |error| format!("{} {error}", written_role(text, "rfc-reference")),
             ),
             span,
         ),
         RoleRefusal::IndexEntry { entry, .. } => Diagnostic::at(
             index_role_code(entry.entry_type),
-            format!(":index: {entry}"),
+            format!("{} {entry}", written_role(text, "index")),
             span,
         ),
         // docutils' own wording for both.
@@ -172,6 +172,12 @@ pub(crate) fn refusal_diagnostic(
     }
 }
 
+/// The role in `source`, the text it was refused in, as its author wrote it:
+/// `:pep:` or `{pep}`. It is called `name`.
+fn written_role<'s>(source: &'s str, name: &'s str) -> &'s str {
+    source.split_once('`').map_or(name, |(role, _)| role)
+}
+
 /// What a footnote and a reference to one are reported with.
 pub(crate) const UNSUPPORTED_FOOTNOTE: &str =
     "footnotes are not supported by rinx yet; shown as written";
@@ -179,7 +185,6 @@ pub(crate) const UNSUPPORTED_FOOTNOTE: &str =
 /// What Markdown markup that is not implemented yet is reported with.
 fn unsupported_markdown_message(markup: UnsupportedMarkdown) -> String {
     let what = match markup {
-        UnsupportedMarkdown::Role => "roles",
         UnsupportedMarkdown::ProjectLink => {
             "links to anything but an http, https, mailto or ftp address"
         }
@@ -257,16 +262,16 @@ fn number_reference_diagnostic(
             // from it; parsing is cheap, and a second copy of the error in the
             // AST would be one more thing to keep in step.
             NumberFormat::parse(text).err().map_or_else(
-                || format!("':numref:' title '{text}' cannot be applied"),
-                |error| format!(":numref: title {error}"),
+                || format!("title '{text}' cannot be applied by the role 'numref'"),
+                |error| format!("role 'numref': title {error}"),
             ),
             span,
         ),
         NumberReferenceRefusal::External => Diagnostic::at(
             DiagnosticCode::NumrefExternal,
             format!(
-                ":numref:`{text}` cannot resolve through an inventory, which holds no numbers; \
-                 drop the ':external:' prefix"
+                "role 'numref' cannot resolve '{text}' through an inventory, which holds no numbers; \
+                 drop the prefix 'external'"
             ),
             span,
         ),
@@ -515,6 +520,14 @@ mod tests {
             entries[0].message,
             ":rfc-reference: RFC number must be a number greater than or equal to 1; \"0\" is invalid"
         );
+    }
+
+    #[test]
+    fn test_written_role_is_spelled_as_in_the_source() {
+        // Given / When / Then
+        assert_eq!(written_role(":pep:`x`", "pep"), ":pep:");
+        assert_eq!(written_role("{pep}``x``", "pep"), "{pep}");
+        assert_eq!(written_role("x", "pep"), "pep");
     }
 
     #[test]

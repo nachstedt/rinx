@@ -76,6 +76,7 @@ mod start_string_pipeline_tests;
 #[cfg(test)]
 mod test_support;
 
+pub(crate) use dispatch::verbatim_role_node;
 pub(crate) use escapes::{EscapedText, MARKER, is_escaped_at, unescape};
 pub use interpreted::read_role;
 pub(crate) use link_destination::read_target_destination;
@@ -85,6 +86,7 @@ pub use role_table::{is_fixed_role_name, role_specs};
 pub use roles::spec::{ExternalPrefix, RoleSpec};
 pub use simple_name::is_simple_reference_name;
 pub(super) use source_map::SourceMap;
+pub(crate) use syntax::reference_range;
 pub(super) use text::{
     has_substitution, parse_inline_text_mapped, parse_named_inline_text, parse_titling_inline_text,
     shown_nodes, titling_nodes,

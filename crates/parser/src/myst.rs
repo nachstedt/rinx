@@ -16,6 +16,7 @@ mod inlines;
 mod links;
 mod places;
 mod refused;
+mod roles;
 mod state;
 mod tables;
 mod transitions;
@@ -24,6 +25,8 @@ mod transitions;
 mod directive_position_tests;
 #[cfg(test)]
 mod inline_pipeline_tests;
+#[cfg(test)]
+mod noqa_pipeline_tests;
 #[cfg(test)]
 mod pipeline_tests;
 #[cfg(test)]

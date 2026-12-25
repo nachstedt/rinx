@@ -3,8 +3,8 @@
 use rinx_ast::Domain;
 use rinx_entity::EntitySchema;
 use rinx_parser::{
-    DirectiveSpec, EntitySpec, LoadedFile, ParseFileLoader, directive_specs,
-    domain_directive_specs, load_entity_schema,
+    DirectiveSpec, EntitySpec, ExternalPrefix, LoadedFile, ParseFileLoader, directive_specs,
+    domain_directive_specs, load_entity_schema, role_specs,
 };
 
 /// The files the twins name.
@@ -52,6 +52,20 @@ pub(crate) fn for_each_directive(
     }
     for entity_type in schema.types() {
         visit(None, &EntitySpec::new(entity_type).spec());
+    }
+}
+
+/// Calls `visit` with the names, the domains and the prefix of each role there
+/// is: the table's and those of `schema`.
+pub(crate) fn for_each_role(
+    schema: &EntitySchema,
+    mut visit: impl FnMut(&[&str], &[Domain], ExternalPrefix),
+) {
+    for spec in role_specs() {
+        visit(spec.names, spec.domains, spec.external);
+    }
+    for role in schema.roles() {
+        visit(&[&role.name], &[], ExternalPrefix::Unread);
     }
 }
 

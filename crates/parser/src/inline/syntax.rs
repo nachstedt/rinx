@@ -63,23 +63,33 @@ fn inline_tokens(matched: &str, node: &InlineNode) -> Vec<(TokenKind, Range<usiz
     if matched.starts_with(':') && matched[..open].ends_with(':') {
         tokens.push((TokenKind::Role, 0..open));
     }
-    if leads_somewhere(node) {
-        let content = &matched[open + 1..close];
-        let target = if matched[close + 1..].starts_with('_') {
-            link_target_bytes(content)
-        } else {
-            target_bytes(EscapedText::new(content).as_str())
-        };
-        let target = open + 1 + target.start..open + 1 + target.end;
-        if !target.is_empty() {
-            tokens.push((TokenKind::Reference, target));
-        }
+    let content = &matched[open + 1..close];
+    let target = if matched[close + 1..].starts_with('_') {
+        Some(link_target_bytes(content)).filter(|target| !target.is_empty())
+    } else {
+        reference_range(EscapedText::new(content).as_str(), node)
+    };
+    if let Some(target) = target {
+        let content = open + 1;
+        tokens.push((
+            TokenKind::Reference,
+            content + target.start..content + target.end,
+        ));
     }
     let after = &matched[close + 1..];
     if after.len() > 1 && after.starts_with(':') && after.ends_with(':') {
         tokens.push((TokenKind::Role, close + 1..matched.len()));
     }
     tokens
+}
+
+/// What `node`, read from a role's `content`, leads to, as a byte range of that
+/// content; none when it leads nowhere. The content has a marker for each
+/// escaping backslash.
+pub(crate) fn reference_range(content: &str, node: &InlineNode) -> Option<Range<usize>> {
+    leads_somewhere(node)
+        .then(|| target_bytes(content))
+        .filter(|target| !target.is_empty())
 }
 
 /// The name in `matched`, an inline internal target: what stands between its

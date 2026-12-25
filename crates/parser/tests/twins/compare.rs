@@ -1,18 +1,22 @@
 //! Comparing the documents of two texts.
 
-use rinx_ast::Domain;
+use std::collections::BTreeSet;
+use std::fmt::Write as _;
+use std::sync::LazyLock;
+
+use rinx_ast::{Domain, SourceFormat, is_suppressed};
 use rinx_entity::EntitySchema;
-use rinx_parser::{ParseCtx, parse};
+use rinx_parser::{ParseCtx, parse, role_specs};
 use serde_json::Value;
 
-use crate::support::Files;
+use crate::support::{Files, for_each_directive, schema};
 
 /// What a text becomes.
 struct Outcome {
     /// Its nodes, without what differs between twins.
     nodes: String,
-    /// The codes of its diagnostics.
-    codes: Vec<&'static str>,
+    /// The codes of its diagnostics, and whether a comment silences each.
+    codes: Vec<(&'static str, bool)>,
     /// What the diagnostics say.
     messages: Vec<String>,
 }
@@ -23,12 +27,19 @@ fn outcome(path: &str, text: &str, schema: &EntitySchema) -> Outcome {
     let document = parse(path, text, &ctx).document;
     let mut nodes = serde_json::to_value(&document.nodes).expect("the nodes serialize");
     strip(&mut nodes);
+    // Only what is quoted from RST: a page quotes in its own format.
+    if SourceFormat::of_path(path) == Some(SourceFormat::Rst) {
+        respell_roles(&mut nodes);
+    }
     Outcome {
         nodes: serde_json::to_string_pretty(&nodes).expect("a JSON value"),
         codes: document
             .diagnostics
             .iter()
-            .map(|diagnostic| diagnostic.code.as_str())
+            .map(|found| {
+                let silenced = is_suppressed(&document.suppressions, found.code, found.span);
+                (found.code.as_str(), silenced)
+            })
             .collect(),
         messages: document
             .diagnostics
@@ -72,6 +83,41 @@ fn strip(value: &mut Value) {
     }
 }
 
+/// Writes each role that `value` quotes as Markdown does.
+fn respell_roles(value: &mut Value) {
+    match value {
+        Value::Array(items) => items.iter_mut().for_each(respell_roles),
+        Value::Object(fields) => fields.values_mut().for_each(respell_roles),
+        Value::String(text) if text.contains(":`") => *text = respelled(text),
+        _ => {}
+    }
+}
+
+/// `text` with `` {name}` `` for each `` :name:` ``.
+fn respelled(text: &str) -> String {
+    let is_in_name =
+        |character: char| character.is_ascii_alphanumeric() || "_-+:".contains(character);
+    let mut respelled = String::new();
+    let mut rest = text;
+    while let Some(end) = rest.find(":`") {
+        let before = &rest[..end];
+        let start = before.trim_end_matches(is_in_name).len();
+        // Behind a backquote it is an option a message quotes.
+        let role = before[start..]
+            .strip_prefix(':')
+            .filter(|name| !name.is_empty() && !before[..start].ends_with('`'));
+        match role {
+            Some(name) => {
+                respelled.push_str(&before[..end - name.len() - ":".len()]);
+                let _ = write!(respelled, "{{{name}}}`");
+            }
+            None => respelled.push_str(&rest[..end + ":`".len()]),
+        }
+        rest = &rest[end + ":`".len()..];
+    }
+    respelled + rest
+}
+
 /// Whether `value` is a span.
 fn is_position(value: &Value) -> bool {
     value
@@ -85,20 +131,46 @@ fn is_generated_id(text: &str) -> bool {
     hash.is_some_and(|hash| hash.chars().all(|digit| digit.is_ascii_hexdigit()))
 }
 
-/// Whether `message` names a directive as reStructuredText writes it.
+/// Whether `message` names a directive, a role or a comment as
+/// reStructuredText writes it.
 fn is_spelled_in_rst(message: &str) -> bool {
     message.contains("'::'")
+        || message.contains(".. noqa")
+        || respelled(message) != message
+        || names_role(message)
         || message.split(".. ").skip(1).any(|after| {
             let name = after.split(char::is_whitespace).next().unwrap_or("");
             name.trim_end_matches(['`', ',', ';']).ends_with("::")
         })
 }
 
+/// The name of every option of every directive.
+static OPTIONS: LazyLock<BTreeSet<String>> = LazyLock::new(|| {
+    let mut names = BTreeSet::new();
+    for_each_directive(&schema(), |_, spec| {
+        for option in spec.option_specs() {
+            names.extend(option.names().map(ToString::to_string));
+        }
+    });
+    names
+});
+
+/// Whether `message` holds the `:name:` of a role that is no option's too,
+/// which both formats write so.
+fn names_role(message: &str) -> bool {
+    role_specs().flat_map(|spec| spec.names).any(|name| {
+        let before = message.split(&format!(":{name}:")).next().unwrap_or("");
+        // Not the end of a name with a domain, `std:option:`.
+        let is_named = before.len() < message.len() && !before.ends_with(char::is_alphanumeric);
+        is_named && !OPTIONS.contains(*name)
+    })
+}
+
 /// Whether `text`, reStructuredText, holds a directive nothing knows, whose
 /// twins agree whatever they say.
 pub(crate) fn holds_unknown_directive(text: &str, schema: &EntitySchema) -> bool {
     let codes = outcome("a.rst", text, schema).codes;
-    codes.contains(&"directive.unknown")
+    codes.iter().any(|(code, _)| *code == "directive.unknown")
 }
 
 /// How the twins `rst` and `myst` differ, or `None` when they do not.
@@ -146,6 +218,15 @@ fn test_difference_shows_what_twins_do_not_share() {
 }
 
 #[test]
+fn test_respelled_changes_roles_alone() {
+    // Given / When / Then
+    assert_eq!(
+        respelled("é:c:func:`a` :b:`c` d:`e` ::`f` `:g:`"),
+        "é{c:func}`a` {b}`c` d:`e` ::`f` `:g:`"
+    );
+}
+
+#[test]
 fn test_holds_unknown_directive_looks_into_the_content() {
     // Given
     let schema = EntitySchema::empty();
@@ -163,6 +244,11 @@ fn test_is_spelled_in_rst_finds_a_directives_marker() {
     // Given / When / Then
     assert!(is_spelled_in_rst("`.. req::` requires `:title:`"));
     assert!(is_spelled_in_rst("'x' follows the '::'"));
+    assert!(is_spelled_in_rst(":numref: title 'x' is wrong"));
+    assert!(is_spelled_in_rst("use :nope:`x`"));
+    assert!(is_spelled_in_rst("this `.. noqa:` suppresses nothing"));
+    assert!(!is_spelled_in_rst("this `% noqa:` suppresses nothing"));
+    assert!(!is_spelled_in_rst("{pep} is wrong, unlike `:class:`"));
     assert!(!is_spelled_in_rst("`{req}` requires `:title:`"));
     assert!(!is_spelled_in_rst("and so on .. std::vector is a name"));
 }
