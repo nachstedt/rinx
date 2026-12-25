@@ -1,0 +1,16 @@
+{
+  "current_version": "1",
+  "versions": {
+    "1": {
+      "needs": {
+        "REQ_1": {
+          "id": "REQ_1",
+          "type": "req",
+          "title": "An imported requirement",
+          "status": "open",
+          "content": "Its *text*."
+        }
+      }
+    }
+  }
+}

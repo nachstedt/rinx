@@ -56,7 +56,7 @@ pub(in crate::directives) fn apply_dedent(
         None => content.literal_text(),
         Some(Dedent::Full) => strip_common_indent(&lines),
         Some(Dedent::Columns(columns)) => {
-            trim_blank_edges(&strip_columns(&lines, columns)).join("\n")
+            without_blank_end(&strip_columns(&lines, columns)).join("\n")
         }
     }
 }
@@ -85,16 +85,13 @@ fn strip_columns<'t>(lines: &[&'t str], columns: usize) -> Vec<&'t str> {
         .collect()
 }
 
-/// `lines` without the blank ones at either edge.
-fn trim_blank_edges<'a, 't>(lines: &'a [&'t str]) -> &'a [&'t str] {
-    let is_written = |line: &&str| !line.trim().is_empty();
-    match (
-        lines.iter().position(is_written),
-        lines.iter().rposition(is_written),
-    ) {
-        (Some(first), Some(last)) => &lines[first..=last],
-        _ => &[],
-    }
+/// `lines` without the blank ones at the end. One at the start is the text's
+/// (see [`DirectiveInvocation::verbatim_content`]).
+///
+/// [`DirectiveInvocation::verbatim_content`]: crate::directives::invocation::DirectiveInvocation::verbatim_content
+fn without_blank_end<'a, 't>(lines: &'a [&'t str]) -> &'a [&'t str] {
+    let last = lines.iter().rposition(|line| !line.trim().is_empty());
+    &lines[..last.map_or(0, |last| last + 1)]
 }
 
 #[cfg(test)]
@@ -109,13 +106,6 @@ mod tests {
             lines: body.iter().map(ToString::to_string).collect(),
             ctx: ParseCtx::default(),
         }
-    }
-
-    #[test]
-    fn test_trim_blank_edges_keeps_blank_lines_between() {
-        // Given / When / Then
-        assert_eq!(trim_blank_edges(&["", "a", " ", "b", ""]), ["a", " ", "b"]);
-        assert!(trim_blank_edges(&["", " "]).is_empty());
     }
 
     #[test]
@@ -232,9 +222,12 @@ mod tests {
     }
 
     #[test]
-    fn test_trim_blank_edges_keeps_the_blank_lines_between() {
+    fn test_without_blank_end_keeps_the_other_blank_lines() {
         // Given / When / Then
-        assert_eq!(trim_blank_edges(&["", "a", " ", "b", " "]), ["a", " ", "b"]);
-        assert!(trim_blank_edges(&["", " "]).is_empty());
+        assert_eq!(
+            without_blank_end(&["", "a", " ", "b", " "]),
+            ["", "a", " ", "b"]
+        );
+        assert!(without_blank_end(&["", " "]).is_empty());
     }
 }

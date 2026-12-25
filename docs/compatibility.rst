@@ -902,8 +902,8 @@ MyST Markdown
 A document whose name ends in ``.md`` is read as `MyST Markdown
 <https://myst-parser.readthedocs.io/>`__, as MyST-Parser reads it for Sphinx. It
 can stand beside ``.rst`` documents, in the same library and in the same toctree.
-This is new, and only plain Markdown works so far. What is missing is reported,
-and shown on the page as you wrote it.
+This is new, and roles, targets and links between pages do not work yet. What is
+missing is reported, and shown on the page as you wrote it.
 
 .. list-table::
    :header-rows: 1
@@ -937,8 +937,21 @@ and shown on the page as you wrote it.
      - ✅
      -
    * - Directives (a code fence with a name in braces, such as ``{note}``)
-     - ❌
-     - - So a Markdown page cannot have a toctree yet, but be in one.
+     - ✅ ℹ️
+     - - Every directive of the tables above works, with the options and to the
+         extent they say.
+       - Options are lines ``:name: value``, or YAML between two lines ``---``.
+         Their names may be in any case.
+       - A ``#`` starts a comment there and is reported, since it is easily
+         taken for a part of the value.
+       - A flag with the value ``false`` or ``no`` is reported: it applies all
+         the same.
+       - Fields such as ``:param x:`` are no fields, as in Sphinx unless
+         ``fieldlist`` is enabled. Directly below the fence, one is read as an
+         option and reported; below a blank line, it is shown as text.
+   * - reStructuredText in a Markdown page (``{eval-rst}``)
+     - ✅ ℹ️
+     - - A substitution defined in one can be used there and in later ones.
    * - Roles, such as ``{ref}`name```, and ``% noqa:``
      - ❌
      -

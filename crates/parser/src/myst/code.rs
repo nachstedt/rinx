@@ -9,12 +9,9 @@ use super::blocks::Lowering;
 use crate::context::ParseCtx;
 
 impl Lowering<'_, '_> {
-    /// The code between two fences, or a directive written as such.
-    pub(super) fn fence(&mut self, block: &Block, fence: &Fence, ctx: &ParseCtx<'_>) -> Node {
+    /// The code between two fences.
+    pub(super) fn fence(&self, block: &Block, fence: &Fence, ctx: &ParseCtx<'_>) -> Node {
         let language = language_name(fence.info.text);
-        if is_directive_name(language) {
-            return self.directive(block, fence, ctx);
-        }
         self.code(block, CodeLanguage::parse(language), &fence.content, ctx)
     }
 
@@ -55,16 +52,10 @@ fn language_name(info: &str) -> &str {
     info.split_whitespace().next().unwrap_or_default()
 }
 
-/// Whether `name`, the first word behind an opening fence, is that of a
-/// directive: `{note}`.
-fn is_directive_name(name: &str) -> bool {
-    name.starts_with('{') && name.ends_with('}')
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::myst::test_support::{markdown, reported};
+    use crate::myst::test_support::markdown;
 
     /// The language and content of the only node of `text`, a code block.
     fn code(text: &str) -> (CodeLanguage, String) {
@@ -114,19 +105,6 @@ mod tests {
         assert_eq!(block.content, "\na\tb \n  c\n");
         assert_eq!(code("\ta\n\t\tb\n").1, "a\n\tb");
         assert_eq!(code("```\n```\n").1, "");
-    }
-
-    #[test]
-    fn test_braces_name_a_directive() {
-        // Given / When / Then
-        assert_eq!(
-            ["{note}", "{}", "{a", "note", ""].map(is_directive_name),
-            [true, true, false, false, false]
-        );
-        assert_eq!(
-            reported("```{note} x\n```\n"),
-            [("markdown.unsupported", 1, 1)]
-        );
     }
 
     #[test]

@@ -133,6 +133,14 @@ const CONSTRUCTS: &[(&str, Nest)] = &[
     }),
 ];
 
+/// `text` as the content of the directive `opening` starts, in a fence longer
+/// than any in it.
+fn fence(opening: &str, text: &str) -> String {
+    let runs = text.split(|character| character != '`').map(str::len);
+    let marker = "`".repeat(runs.max().unwrap_or(0).max(2) + 1);
+    format!("{marker}{opening}\n{text}{marker}\n")
+}
+
 /// Every construct of Markdown whose content is blocks.
 const MARKDOWN_CONSTRUCTS: &[(&str, Nest)] = &[
     ("Markdown bullet list", |text| beside("- ", text)),
@@ -140,6 +148,37 @@ const MARKDOWN_CONSTRUCTS: &[(&str, Nest)] = &[
     ("Markdown quote", |text| {
         let lines = text.lines().map(|line| format!("> {line}\n"));
         lines.collect()
+    }),
+    ("Markdown admonition", |text| fence("{note}", text)),
+    ("Markdown version change", |text| {
+        fence("{versionadded} 3.1", text)
+    }),
+    ("Markdown dropdown", |text| {
+        fence("{dropdown} Title\n:open:\n", text)
+    }),
+    ("Markdown grid", |text| {
+        fence("{grid}", &fence("{grid-item}", text))
+    }),
+    ("Markdown glossary", |text| {
+        fence("{glossary}", &format!("term\n{}", indented(text, 2)))
+    }),
+    ("Markdown figure", |text| {
+        fence("{figure} a.png\nCaption.\n", text)
+    }),
+    ("Markdown list-table", |text| {
+        fence("{list-table}", &beside("* - ", text))
+    }),
+    ("Markdown python class", |text| fence("{py:class} A", text)),
+    ("Markdown if-builder", |text| {
+        fence("{if-builder} html", text)
+    }),
+    ("Markdown entity", |text| {
+        fence("{req} Title", &fence("{rationale}", text))
+    }),
+    ("Markdown quoted directive in a list", |text| {
+        let quoted = fence("{note}", text);
+        let lines = quoted.lines().map(|line| format!("> {line}\n"));
+        beside("- ", &lines.collect::<String>())
     }),
 ];
 
@@ -276,6 +315,32 @@ fn test_every_construct_nested_without_end_builds_to_a_page_showing_an_error() {
             built.json_nesting
         );
     }
+}
+
+#[test]
+fn test_rst_in_deep_markdown_is_held_to_the_same_limit() {
+    // Given directives in reStructuredText in directives in Markdown, which
+    // each on their own are not too deep
+    let note: Nest = |text| directive("note::", text);
+    let markdown_note: Nest = |text| fence("{note}", text);
+    let rst = fence("{eval-rst}", &nested(note, 20));
+    let text = (0..20).fold(rst, |text, _| markdown_note(&text));
+    let alone = fence("{eval-rst}", &nested(note, 20));
+
+    // When
+    let built = on_a_small_stack("eval-rst", move || build(parse("deep.md", &text)));
+
+    // Then
+    let codes = |diagnostics: &[Diagnostic]| {
+        let codes = diagnostics.iter().map(|diagnostic| diagnostic.code);
+        codes.collect::<Vec<_>>()
+    };
+    assert_eq!(
+        codes(&built.diagnostics),
+        [DiagnosticCode::BlockDepthExceeded]
+    );
+    assert!(built.html.contains("innermost"));
+    assert!(!is_cut_off(&parse("deep.md", &alone)));
 }
 
 /// Whether `parsed` was cut off for nesting too deeply.

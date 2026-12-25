@@ -1,7 +1,7 @@
 //! What this build recognizes but does not implement: shown as written, in an
 //! error block, and reported.
 
-use rinx_ast::{BlockKind as SyntaxBlockKind, Diagnostic, DiagnosticCode, Directive, Node};
+use rinx_ast::{Diagnostic, DiagnosticCode, Directive, Node};
 use rinx_markdown::{Block, Fence, FrontMatter, Slice, Text};
 
 use super::blocks::Lowering;
@@ -9,18 +9,6 @@ use crate::blocks::{UNSUPPORTED_FOOTNOTE, unsupported_in_markdown};
 use crate::context::ParseCtx;
 
 impl Lowering<'_, '_> {
-    /// A directive, written as `fence`.
-    pub(super) fn directive(&mut self, block: &Block, fence: &Fence, ctx: &ParseCtx<'_>) -> Node {
-        let extent = self.lines.extent(block.start(), block.lines.end, ctx);
-        ctx.record_block(SyntaxBlockKind::Directive, extent);
-        let source = delimited(
-            [fence.marker, fence.info],
-            &fence.content,
-            fence.closing.as_ref(),
-        );
-        self.unsupported(block, source, "directives are", ctx)
-    }
-
     /// The document's metadata.
     pub(super) fn front_matter(
         &mut self,
@@ -90,6 +78,15 @@ impl Lowering<'_, '_> {
     }
 }
 
+/// `fence` as it was written, without the indentation or the quote it stands in.
+pub(crate) fn fence_source(fence: &Fence) -> String {
+    delimited(
+        [fence.marker, fence.info],
+        &fence.content,
+        fence.closing.as_ref(),
+    )
+}
+
 /// A block between two delimiters as it was written, without the indentation
 /// or the quote it stands in.
 fn delimited(opening: [Slice; 2], content: &Text, closing: Option<&Slice>) -> String {
@@ -126,25 +123,15 @@ mod tests {
 
     #[test]
     fn test_what_is_not_implemented_is_quoted_and_reported() {
-        // Given — as a text and as it is quoted
-        let unsupported = [
-            ("```{note} A\n:class: b\n\n*c*\n```\n", None),
-            ("~~~~{note}\n~~~\n", None),
-            (
-                "  ```{note}  \n    a\n  ```  \n",
-                Some("```{note}\n  a\n```"),
-            ),
-            ("---\ntitle: a\n---\n", None),
-            ("--- x\na\n...\n", None),
-            ("(a b)=\n", None),
-        ];
+        // Given
+        let unsupported = ["---\ntitle: a\n---\n", "--- x\na\n...\n", "(a b)=\n"];
 
-        for (text, expected) in unsupported {
+        for text in unsupported {
             // When
             let source = quoted(text);
 
             // Then
-            assert_eq!(source, expected.unwrap_or(text.trim_end()), "{text}");
+            assert_eq!(source, text.trim_end(), "{text}");
             let reported = reported(text);
             assert_eq!(reported.len(), 1, "{text}");
             assert_eq!(reported[0].0, "markdown.unsupported", "{text}");

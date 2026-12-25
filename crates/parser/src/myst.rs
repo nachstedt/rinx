@@ -10,6 +10,7 @@
 
 mod blocks;
 mod code;
+mod directives;
 mod headings;
 mod inlines;
 mod links;
@@ -19,6 +20,8 @@ mod state;
 mod tables;
 mod transitions;
 
+#[cfg(test)]
+mod directive_position_tests;
 #[cfg(test)]
 mod inline_pipeline_tests;
 #[cfg(test)]
@@ -30,4 +33,5 @@ mod test_support;
 
 pub(crate) use blocks::parse_markdown_blocks;
 pub(crate) use inlines::{markdown_name, read_markdown_text};
+pub(crate) use refused::fence_source;
 pub(crate) use state::MarkdownState;
