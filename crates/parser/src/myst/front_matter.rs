@@ -355,7 +355,11 @@ fn value_places(text: &str, start: ZeroBasedPosition, content: &Text) -> SourceM
                 let start = place_in(content, start).unwrap_or(start);
                 return SourceMap::single_line("", start.line, start.column);
             };
-            if let Some(found) = source.text[from..].find(written) {
+            let rest = &source.text[from..];
+            // A folded text is longer than any line, and looking for it takes as long
+            // as it is even in a short one.
+            let found = (written.len() <= rest.len()).then(|| rest.find(written));
+            if let Some(found) = found.flatten() {
                 let column = source.text[..from + found].chars().count();
                 map.push(written_offset, written, source.line, source.column + column);
                 // The next line of the value is on a line below.
