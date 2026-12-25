@@ -201,6 +201,7 @@ fn block_targets<'a>(
         | Node::LineBlock { .. }
         | Node::LiteralBlock { .. }
         | Node::DoctestBlock { .. }
+        | Node::RawHtml { .. }
         | Node::Comment
         | Node::Transition { .. } => {}
     }

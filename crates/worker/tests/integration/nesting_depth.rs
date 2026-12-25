@@ -11,8 +11,8 @@
 //! can write that, so those trees are made by hand.
 
 use rinx_ast::{
-    Diagnostic, DiagnosticCode, Document, Domain, HyperlinkTarget, InlineNode, LinkDestination,
-    MAX_INLINE_NESTING, for_each_inline_list_mut, inline_plain_text,
+    Diagnostic, DiagnosticCode, Document, Domain, HyperlinkTarget, InlineNode, MAX_INLINE_NESTING,
+    for_each_inline_list_mut, inline_plain_text,
 };
 use rinx_entity::{EntitySchema, NoReservedNames, load_schema};
 use rinx_parser::{ParseCtx, Parsed};
@@ -273,7 +273,10 @@ fn nested_inline(core: Vec<InlineNode>, levels: usize) -> Vec<InlineNode> {
         } else {
             InlineNode::Hyperlink {
                 text: content,
-                target: HyperlinkTarget::embedded(LinkDestination::Uri(format!("#{level}"))),
+                target: HyperlinkTarget::Uri {
+                    uri: format!("#{level}"),
+                    title: rinx_ast::AdvisoryTitle::new("title"),
+                },
                 span: None,
             }
         }]

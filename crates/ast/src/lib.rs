@@ -34,6 +34,7 @@
 //! share one implementation.
 
 mod admonition_kind;
+mod advisory_title;
 mod anchor_naming;
 mod asset_uri;
 mod block_id;
@@ -98,6 +99,7 @@ mod object_type;
 mod option_list_item;
 mod path_normalization;
 mod py_version_spec;
+mod raw_html;
 mod registry_target;
 mod rst_example;
 mod rubric;
@@ -125,6 +127,7 @@ mod visit;
 mod written_destinations;
 
 pub use admonition_kind::AdmonitionKind;
+pub use advisory_title::{AdvisoryTitle, EmptyAdvisoryTitle};
 pub use anchor_naming::{entity_anchor, entity_of_anchor};
 pub use asset_uri::AssetUri;
 pub use block_id::BlockId;
@@ -206,6 +209,7 @@ pub use object_type::{CObjectType, ObjectType, PyObjectType, StdObjectType};
 pub use option_list_item::{OptionArgument, OptionArgumentDelimiter, OptionListItem, OptionSpec};
 pub use path_normalization::{normalize_path, resolve_from_document};
 pub use py_version_spec::{PyVersionClause, PyVersionSpec, PythonVersion, VersionComparison};
+pub use raw_html::is_start_tag;
 pub use registry_target::{
     CveTarget, CweTarget, InvalidRegistryTarget, InvalidRegistryTargetReason, PepTarget, Registry,
     RegistryTarget, RfcTarget,

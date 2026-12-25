@@ -92,7 +92,8 @@ pub enum Node {
     OptionList {
         items: Vec<OptionListItem>,
     },
-    /// A grid table (`+---+---+` / `|` / `=` ASCII-art syntax). `header_rows`
+    /// A table without options: a grid table (`+---+---+` / `|` / `=`
+    /// ASCII-art syntax), a simple one or one in Markdown. `header_rows`
     /// is empty when the table has no `=`-separated header.
     Table {
         header_rows: Vec<TableRow>,
@@ -130,6 +131,18 @@ pub enum Node {
     /// confusable; separate variants make a mix-up a type error.
     DoctestBlock {
         content: HashedContent,
+        /// The lines the block was written over, as the parse's source map
+        /// records them.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        block: Option<BlockId>,
+    },
+    /// Lines of raw HTML, which go to the page as written. Only Markdown
+    /// writes them; they are trusted as those of [`InlineNode::RawHtml`] are.
+    /// An element may start in one of these and end in another, with blocks
+    /// between them.
+    RawHtml {
+        /// The lines, without the last one's ending.
+        html: String,
         /// The lines the block was written over, as the parse's source map
         /// records them.
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -252,6 +265,7 @@ impl Node {
             | Self::Table { block, .. }
             | Self::LiteralBlock { block, .. }
             | Self::DoctestBlock { block, .. }
+            | Self::RawHtml { block, .. }
             | Self::Transition { block }
             | Self::BlockQuote { block, .. }
             | Self::LineBlock { block, .. } => *block,
@@ -276,6 +290,7 @@ impl Node {
             | Self::Table { block, .. }
             | Self::LiteralBlock { block, .. }
             | Self::DoctestBlock { block, .. }
+            | Self::RawHtml { block, .. }
             | Self::Transition { block }
             | Self::BlockQuote { block, .. }
             | Self::LineBlock { block, .. } => Some(block),
@@ -347,6 +362,7 @@ mod tests {
                 cells: vec![TableCell {
                     colspan: 1,
                     rowspan: 1,
+                    align: None,
                     content: vec![Node::paragraph(vec![InlineNode::Text(
                         "Header".to_string(),
                     )])],
@@ -356,6 +372,7 @@ mod tests {
                 cells: vec![TableCell {
                     colspan: 2,
                     rowspan: 3,
+                    align: None,
                     content: vec![Node::paragraph(vec![InlineNode::Text("Body".to_string())])],
                 }],
             }],
@@ -463,6 +480,12 @@ mod tests {
         assert_eq!(list.block_mut(), None);
         assert_eq!(list.block(), None);
         assert_eq!(Node::Comment.block(), None);
+        let mut raw = Node::RawHtml {
+            html: "<hr>".to_string(),
+            block: None,
+        };
+        assert_eq!(raw.block(), None);
+        assert_eq!(raw.block_mut(), Some(&mut None));
     }
 
     #[test]

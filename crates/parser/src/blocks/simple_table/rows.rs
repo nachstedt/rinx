@@ -193,6 +193,7 @@ fn build_row(
         cells.push(TableCell {
             colspan,
             rowspan: 1,
+            align: None,
             content,
         });
     }

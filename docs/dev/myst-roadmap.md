@@ -138,11 +138,19 @@ Three pull requests:
 
 - **#741, first:** a heading that holds a link gets no link back to the
   `.. contents::`, as in docutils, instead of an `<a>` in an `<a>`
-- **The page model:** what the AST and the phases after the parser lack for
-  Markdown
+- **The page model, second:** what the AST and the phases after the parser lack
+  for Markdown. No document can write it yet
+  - `RawHtml` (block and inline), `LineBreak`, `ImageOptions::title` and
+    `TableCell::align`
+  - `HyperlinkTarget::Uri`, a link that names nothing and may have a title.
+    `HyperlinkTarget::Embedded` makes the link's text a target, as RST does
+  - `HyperlinkTarget::Autolink`, whose text smart typography leaves alone
+  - `for_each_image` sees `InlineImage`, so that `![a](x.png)` is checked,
+    bundled and embedded
+  - A broken reference inside a link keeps the `broken-link` class
 - **The lowering:** the rest of this step, which makes `.md` files accepted
 
-Together:
+The lowering:
 
 - `ParseCtx` carries the format; `parse_blocks` and `scan_inline_text` dispatch
   on it
@@ -152,19 +160,18 @@ Together:
 - Headings, lists, code, quotes, tables, links to URLs, images
 - The lowering fills missing cells, with a limit on how many a short text can
   add, and joins neighbouring `Text` nodes in a cell with `\|`
-- New nodes: raw HTML, hard line breaks, link and image titles, cell alignment
 - A destination no link may lead to (`javascript:`, `file:`) becomes a
   diagnostic, from `refused_destinations` of the grammar's `Document` and
   `Inlines`. That of a link definition can be in both, at the same place
 - A limit on what references to one long destination add to the `.ast`: the
   grammar shares the definition, but each node gets a copy, so that 1,000
   references to 1 MB would make 1 GB
-- A link target kind that names nothing: `HyperlinkTarget::Embedded` makes the
-  link's text a target, as RST does
-- `for_each_image` in the analyzer must see `InlineNode::InlineImage`, so that
-  `![a](x.png)` is checked, bundled and embedded
-- Broken references inside a link keep the `broken-link` class, which they lose
-  with their `<a>`
+- The id of a heading is MyST-Parser's, made of docutils' `clean_astext`: an
+  image, raw HTML and a line break give nothing, so `# ![x](b.png) Project` is
+  `project`. The lowering sets `Heading::name` to that text wherever the plain
+  text of the title differs, so that links from outside survive a migration
+- A title without plain text (`# <img src="logo.svg">`) shows an empty link in
+  the navigation. That is #749, not part of this step
 - `rinx parse` and `rinx_library` accept `.md`; `rst_prolog` and `rst_epilog`
   do not apply to it; `rinx_library` fails on `a.rst` beside `a.md`
   (`fail()` in `library.bzl`)

@@ -201,6 +201,7 @@ mod tests {
                 cells: vec![TableCell {
                     colspan: 1,
                     rowspan: 1,
+                    align: None,
                     content: vec![index_directive()],
                 }],
             }],

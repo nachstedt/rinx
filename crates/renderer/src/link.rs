@@ -6,16 +6,21 @@
 //! is the one that stays: it is what the author wrote around the rest. The
 //! inner one is drawn as anywhere else, but for its `<a>`: a reference still
 //! shows the title of what it refers to, and one that leads nowhere is still
-//! reported.
+//! reported and drawn as broken.
+//!
+//! An `<a>` in raw HTML is the author's own and goes to the page as written,
+//! like all raw HTML.
 //!
 //! [`RenderCtx::links`] says whether a link is open. Whatever renders inline
-//! content writes its links through [`LinkWriter::write_link`] or
-//! [`render_link`], which ask it, and never an `<a>` itself; the tests at the
-//! end of this module go over every kind of node, and over the sources.
+//! content writes its links through a [`LinkWriter`], [`render_link`] or
+//! [`render_broken_link`], which ask it, and never an `<a>` itself; the tests at
+//! the end of this module go over every kind of node, and over the sources.
 
 use std::cell::Cell;
 use std::fmt::{self, Write as _};
 use std::ops::{Deref, DerefMut};
+
+use rinx_ast::is_start_tag;
 
 use crate::RenderCtx;
 
@@ -55,6 +60,15 @@ impl Links {
             state: self.state,
             drawn: Some(&self.drawn),
         }
+    }
+
+    /// Writes `tag`, one piece of raw HTML, unchanged, and notes the link it
+    /// may open.
+    pub(crate) fn write_raw_html(&self, html: &mut String, tag: &str) {
+        if is_start_tag(tag, "a") {
+            self.drawn.set(true);
+        }
+        html.push_str(tag);
     }
 }
 
@@ -104,6 +118,22 @@ impl LinkWriter<'_> {
             LinkState::Inside => write!(self.html, "{content}"),
         };
     }
+
+    /// Writes `content`, already escaped, as a reference that leads nowhere: a
+    /// link to `href`, escaped as well, or a `<span>` inside another link. Both
+    /// have the class by which a reader sees that it is broken.
+    pub(crate) fn write_broken_link(&mut self, href: &str, content: impl fmt::Display) {
+        let _ = match self.state {
+            LinkState::Outside => {
+                self.note_link();
+                write!(
+                    self.html,
+                    "<a href=\"{href}\" class=\"broken-link\">{content}</a>"
+                )
+            }
+            LinkState::Inside => write!(self.html, "<span class=\"broken-link\">{content}</span>"),
+        };
+    }
 }
 
 impl Deref for LinkWriter<'_> {
@@ -136,6 +166,19 @@ pub(crate) fn render_link(
     let _ = write!(html, "<a {attributes}>");
     render_inside_link(html, ctx, content);
     html.push_str("</a>");
+}
+
+/// Writes what `content` renders as a reference that leads nowhere, as
+/// [`LinkWriter::write_broken_link`] does.
+pub(crate) fn render_broken_link(
+    html: &mut String,
+    href: &str,
+    ctx: &mut RenderCtx<'_>,
+    content: impl FnOnce(&mut String, &mut RenderCtx<'_>),
+) {
+    let mut inner = String::new();
+    render_inside_link(&mut inner, ctx, content);
+    ctx.links.writer(html).write_broken_link(href, inner);
 }
 
 /// Renders `content` as what stands in a link the caller writes the `<a>` of.
@@ -191,6 +234,29 @@ mod tests {
     }
 
     #[test]
+    fn test_write_broken_link_keeps_its_class_inside_a_link() {
+        for (state, expected) in [
+            (
+                LinkState::Outside,
+                "<a href=\"#x\" class=\"broken-link\"><b>x</b></a>",
+            ),
+            (
+                LinkState::Inside,
+                "<span class=\"broken-link\"><b>x</b></span>",
+            ),
+        ] {
+            // Given
+            let mut html = String::new();
+
+            // When
+            LinkWriter::new(&mut html, state).write_broken_link("#x", "<b>x</b>");
+
+            // Then
+            assert_eq!(html, expected);
+        }
+    }
+
+    #[test]
     fn test_a_link_writer_is_written_to_like_the_string_it_holds() {
         // Given
         let mut html = String::new();
@@ -221,6 +287,30 @@ mod tests {
 
         // Then
         assert_eq!(html, "<a href=\"#a\">b</a><a href=\"#c\">c</a>");
+    }
+
+    #[test]
+    fn test_render_broken_link_holds_no_link_and_is_none_inside_one() {
+        // Given
+        let mut html = String::new();
+        let broken = |html: &mut String, ctx: &mut RenderCtx<'_>| {
+            render_broken_link(html, "#", ctx, |html, ctx| {
+                render_link(html, "href=\"#b\"", ctx, |html, _| html.push('b'));
+            });
+        };
+
+        // When
+        with_ctx(|ctx| {
+            broken(&mut html, ctx);
+            render_link(&mut html, "href=\"#c\"", ctx, broken);
+        });
+
+        // Then
+        assert_eq!(
+            html,
+            "<a href=\"#\" class=\"broken-link\">b</a>\
+             <a href=\"#c\"><span class=\"broken-link\">b</span></a>"
+        );
     }
 
     #[test]
@@ -259,6 +349,39 @@ mod tests {
             // Then
             assert_eq!(html, expected);
             assert_eq!(links.drawn.get(), state == LinkState::Outside);
+        }
+    }
+
+    #[test]
+    fn test_links_writer_notes_a_broken_link_too() {
+        for (state, is_link) in [(LinkState::Outside, true), (LinkState::Inside, false)] {
+            // Given
+            let links = Links {
+                state,
+                ..Links::default()
+            };
+
+            // When
+            links.writer(&mut String::new()).write_broken_link("#", "x");
+
+            // Then
+            assert_eq!(links.drawn.get(), is_link);
+        }
+    }
+
+    #[test]
+    fn test_write_raw_html_changes_nothing_and_notes_the_link_it_opens() {
+        for (tag, is_link) in [("<A HREF=x>", true), ("</a>", false), ("<abbr>", false)] {
+            // Given
+            let links = Links::default();
+            let mut html = String::new();
+
+            // When
+            links.write_raw_html(&mut html, tag);
+
+            // Then
+            assert_eq!(html, tag);
+            assert_eq!(links.drawn.get(), is_link, "{tag}");
         }
     }
 
@@ -330,7 +453,11 @@ mod tests {
             let written = code
                 .lines()
                 .filter(|line| !line.trim_start().starts_with("//"))
-                .find(|line| line.contains("<a ") || line.contains("</a>"));
+                .find(|line| {
+                    ["<a ", "</a>", "class=\\\"broken-link"]
+                        .iter()
+                        .any(|written| line.contains(written))
+                });
 
             // Then
             assert_eq!(written, None, "{}", file.display());

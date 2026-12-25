@@ -53,7 +53,9 @@ macro_rules! children_accessor {
                     | Self::Math { .. }
                     | Self::EquationReference { .. }
                     | Self::SubstitutionReference { .. }
-                    | Self::InlineImage(_) => None,
+                    | Self::InlineImage(_)
+                    | Self::RawHtml(_)
+                    | Self::LineBreak => None,
                 }
             }
         }

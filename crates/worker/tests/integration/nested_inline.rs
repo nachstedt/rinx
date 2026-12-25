@@ -209,7 +209,7 @@ fn test_a_reference_in_bold_in_a_link_shows_its_title_and_leaves_the_link_whole(
 }
 
 #[test]
-fn test_a_broken_reference_in_a_link_is_reported_and_not_linked() {
+fn test_a_broken_reference_in_a_link_is_reported_and_drawn_as_broken() {
     // Given
     let content = vec![link(vec![reference("nowhere")], "https://e.example")];
 
@@ -218,7 +218,9 @@ fn test_a_broken_reference_in_a_link_is_reported_and_not_linked() {
 
     // Then
     assert!(
-        html.contains("<a href=\"https://e.example\">nowhere</a>"),
+        html.contains(
+            "<a href=\"https://e.example\"><span class=\"broken-link\">nowhere</span></a>"
+        ),
         "{html}"
     );
     assert_eq!(broken, 1);

@@ -43,7 +43,7 @@ pub(super) fn render_inline_term_reference(
             write_external_link(html, &hit, doc_path, &inner);
         }
         TermResolution::Unresolved(kind) => {
-            html.write_link(format_args!("href=\"#\" class=\"broken-link\""), inner);
+            html.write_broken_link("#", inner);
             broken_links.push(BrokenLink {
                 kind,
                 target: term.to_string(),
