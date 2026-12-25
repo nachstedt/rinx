@@ -14,7 +14,7 @@ mod reader;
 mod yaml;
 
 pub(crate) use marker::{FenceMarker, read_fence_marker};
-pub(crate) use parse::parse_fence_directive;
+pub(crate) use parse::{parse_fence_blocks, parse_fence_directive};
 
 #[cfg(test)]
 mod fixture_tests;

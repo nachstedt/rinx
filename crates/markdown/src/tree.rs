@@ -71,6 +71,8 @@ pub enum BlockKind<'a> {
     Fence(Fence<'a>),
     /// Blocks behind `>`.
     BlockQuote(Vec<Block<'a>>),
+    /// The same below a `[!NOTE]` or the like.
+    Alert(Alert<'a>),
     /// A bullet or numbered list.
     List(List<'a>),
     /// Lines of raw HTML.
@@ -156,6 +158,8 @@ pub enum FenceCharacter {
     Backtick,
     /// `~`.
     Tilde,
+    /// `:`. What such a fence holds is Markdown unless a directive reads it.
+    Colon,
 }
 
 /// Metadata between two lines of dashes.
@@ -207,6 +211,32 @@ pub struct TableRow<'a> {
     /// The cells for which the table has no column. markdown-it drops them
     /// silently.
     pub surplus: Vec<Text<'a>>,
+}
+
+/// A quote that says what it is for.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Alert<'a> {
+    /// What it is for.
+    pub kind: AlertKind,
+    /// Where that is written: `[!NOTE]`, in any case.
+    pub marker: Slice<'a>,
+    /// What stands below.
+    pub blocks: Vec<Block<'a>>,
+}
+
+/// The kinds of an [`Alert`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AlertKind {
+    /// `[!NOTE]`.
+    Note,
+    /// `[!TIP]`.
+    Tip,
+    /// `[!IMPORTANT]`.
+    Important,
+    /// `[!WARNING]`.
+    Warning,
+    /// `[!CAUTION]`.
+    Caution,
 }
 
 /// The definition of a footnote.

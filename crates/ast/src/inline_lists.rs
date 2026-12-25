@@ -120,6 +120,7 @@ macro_rules! inline_list_walker {
                     $walk(body, visit);
                 }
                 Directive::VersionChange { body, .. }
+                | Directive::Container { body, .. }
                 | Directive::SeeAlso { body } => $walk(body, visit),
                 // Every section of an entity is ordinary body content.
                 // Attribute values are deliberately *not* visited: they are

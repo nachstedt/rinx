@@ -268,6 +268,7 @@ fn directive_target<'a>(
         | Directive::VersionChange { .. }
         | Directive::EntitySection { .. }
         | Directive::SeeAlso { .. }
+        | Directive::Container { .. }
         | Directive::EntityUpdate(_)
         | Directive::Grid(_)
         | Directive::GridItem(_)

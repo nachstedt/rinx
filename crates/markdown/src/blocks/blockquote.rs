@@ -1,10 +1,12 @@
-//! Block quotes.
+//! Block quotes, and the alerts of GitHub, which are quotes too.
 
 use super::quoted_lines::QuotedLines;
 use super::rule::Interrupted;
 use super::state::State;
 use super::tokenize::read_container;
-use crate::tree::BlockKind;
+use crate::options::Feature;
+use crate::text::Slice;
+use crate::tree::{Alert, AlertKind, BlockKind};
 
 /// Whether a quote starts on `line`.
 pub(super) fn starts(state: &State, line: usize) -> bool {
@@ -30,12 +32,42 @@ pub(super) fn read<'a>(state: &mut State<'a>, start: usize, end: usize) -> Optio
     state.layers.open(lines);
     let block_indent = std::mem::take(&mut state.block_indent);
 
-    let content = read_container(state, start, quote_end);
+    let alert = alert(state, start);
+    let content_start = start + usize::from(alert.is_some());
+    state.line = content_start;
+    let blocks = read_container(state, content_start, quote_end).blocks;
 
     state.block_indent = block_indent;
     state.layers.close();
     state.line_end = line_end;
-    Some(BlockKind::BlockQuote(content.blocks))
+    Some(match alert {
+        Some((kind, marker)) => BlockKind::Alert(Alert {
+            kind,
+            marker,
+            blocks,
+        }),
+        None => BlockKind::BlockQuote(blocks),
+    })
+}
+
+/// The kind of alert the quote is whose content starts on `line`, and where
+/// that is written, which has to be all there is (`_detect_alert`).
+fn alert<'a>(state: &State<'a>, line: usize) -> Option<(AlertKind, Slice<'a>)> {
+    if !state.syntax.has(Feature::Alert) {
+        return None;
+    }
+    let content = state.content(line).trim_end_matches([' ', '\t']);
+    let name = content.strip_prefix("[!")?.strip_suffix(']')?;
+    let kind = match name.to_uppercase().as_str() {
+        "NOTE" => AlertKind::Note,
+        "TIP" => AlertKind::Tip,
+        "IMPORTANT" => AlertKind::Important,
+        "WARNING" => AlertKind::Warning,
+        "CAUTION" => AlertKind::Caution,
+        _ => return None,
+    };
+    let start = state.marks(line).content;
+    Some((kind, state.slice(line, start, start + content.len())))
 }
 
 /// The lines of the quote starting at line `start`: those with a `>`, and
@@ -93,7 +125,8 @@ fn find_lines(state: &State, start: usize, end: usize) -> QuotedLines {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::blocks::test_support::{outline, state};
+    use crate::Syntax;
+    use crate::blocks::test_support::{outline, outline_with, state};
     use crate::tree::Block;
 
     #[test]
@@ -291,5 +324,63 @@ mod tests {
                 "  paragraph 6-8 \"e\\nf\"",
             ]
         );
+    }
+
+    #[test]
+    fn test_an_alert_is_a_quote_whose_first_line_names_its_kind() {
+        // Given
+        let syntax = Syntax::MYST.with(Feature::Alert);
+        let text = "> [!Tip] \n> a\n>\n> > [!CAUTION]\n\n> [!note] a\n\n> [!NOTE]\nb\n";
+
+        // When
+        let alerts = outline_with(text, syntax);
+
+        // Then — the last line would go on with a paragraph only
+        assert_eq!(
+            alerts,
+            [
+                "alert Tip \"[!Tip]\" 0-4",
+                " paragraph 1-2 \"a\"",
+                " alert Caution \"[!CAUTION]\" 3-4",
+                "quote 5-6",
+                " paragraph 5-6 \"[!note] a\"",
+                "alert Note \"[!NOTE]\" 7-8",
+                "paragraph 8-9 \"b\"",
+            ]
+        );
+        assert!(!outline(text).concat().contains("alert"));
+    }
+
+    #[test]
+    fn test_alert_needs_a_kind_between_the_brackets() {
+        // Given
+        let kind = |text: &'static str| {
+            let options = crate::Options {
+                nesting_left: 1,
+                syntax: Syntax::MYST.with(Feature::Alert),
+            };
+            alert(&State::new(text, &options), 0).map(|(kind, marker)| (kind, marker.text))
+        };
+
+        // When / Then
+        assert_eq!(
+            kind("[!warning]\t"),
+            Some((AlertKind::Warning, "[!warning]"))
+        );
+        assert_eq!(
+            kind("  [!Important]"),
+            Some((AlertKind::Important, "[!Important]"))
+        );
+        for text in [
+            "[!]",
+            "[!",
+            "[note]",
+            "[!notes]",
+            "[! note]",
+            "x [!note]",
+            "",
+        ] {
+            assert_eq!(kind(text), None, "{text}");
+        }
     }
 }

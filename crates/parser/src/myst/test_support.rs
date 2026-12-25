@@ -1,8 +1,28 @@
 //! What the tests of the lowering read documents with.
 
-use rinx_ast::{InlineNode, Node, Position, for_each_inline_node_mut};
+use rinx_ast::{Diagnostic, InlineNode, Node, Position, for_each_inline_node_mut};
 
-use crate::parse_document;
+use crate::context::ParseCtx;
+use crate::{Parsed, load_parser_config, parse, parse_document, unplaced};
+
+/// `text`, a Markdown document, read with every extension.
+fn parse_extended(text: &str) -> Parsed {
+    let extensions = "[myst]\nenable_extensions = [\"alert\", \"colon_fence\"]\n";
+    let config = load_parser_config(extensions).expect("a valid configuration");
+    let ctx = ParseCtx::default().with_parser_config(&config);
+    parse("a.md", text, &ctx)
+}
+
+/// The nodes of `text`, a Markdown document read with every extension, none of
+/// them placed.
+pub(super) fn extended(text: &str) -> Vec<Node> {
+    unplaced(&parse_extended(text).document).nodes
+}
+
+/// What [`reported`] gives for a document read with every extension.
+pub(super) fn extended_reported(text: &str) -> Vec<(&'static str, u32, u32)> {
+    places(&parse_extended(text).document.diagnostics)
+}
 
 /// The nodes of `text`, a Markdown document, none of them placed.
 pub(super) fn markdown(text: &str) -> Vec<Node> {
@@ -39,8 +59,12 @@ pub(super) fn text(text: &str) -> InlineNode {
 /// The code of each diagnostic of `text`, a Markdown document, and the line and
 /// column it is reported at.
 pub(super) fn reported(text: &str) -> Vec<(&'static str, u32, u32)> {
-    parse_document("a.md", text)
-        .diagnostics
+    places(&parse_document("a.md", text).diagnostics)
+}
+
+/// The code of each of `diagnostics` and the line and column it is reported at.
+fn places(diagnostics: &[Diagnostic]) -> Vec<(&'static str, u32, u32)> {
+    diagnostics
         .iter()
         .map(|diagnostic| {
             let start = diagnostic.span.expect("a diagnostic has a place").start;

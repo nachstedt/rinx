@@ -1,7 +1,7 @@
 --- # a note beside the dashes
 title: Mistakes
 myst:
-  enable_extensions: [dollarmath]
+  enable_extensions: [dollarmath, alert, colon_fence, colon_fences]
   title_to_header: "ä"
   heading_slug_func: gitlab
 own: &own [*own]
@@ -83,3 +83,20 @@ a
 [twice]: https://example.org/b
 
 ![]()
+
+> [!WARNING]
+> An ä in an alert with {nonesuch}`a role`
+>
+> ::::ä of a fence
+> With	a tab before {ref}`in a fence of colons`
+>
+> :::{note}
+> :nonesuch: 1
+>
+> A role {doc}`nonesuch`
+> :::
+> ::::
+
+:::{eval-rst}
+:nonesuch:`b`
+:::

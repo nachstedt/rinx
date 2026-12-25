@@ -7,9 +7,10 @@
 
 use std::collections::BTreeSet;
 use std::fmt::Write as _;
+use std::sync::LazyLock;
 
 use rinx_ast::{Directive, Node};
-use rinx_parser::ParseCtx;
+use rinx_parser::{ParseCtx, ParserConfig, load_parser_config};
 use serde_json::Value;
 
 /// The cases of `docutil_syntax_elements.md` that differ, and why.
@@ -32,6 +33,12 @@ const DIFFERENT: &[(&str, &str)] = &[
     ),
     ("Front Matter HTML Meta", "rinx writes no `<meta>` elements"),
 ];
+
+/// Those of `syntax_extensions.md`.
+const DIFFERENT_EXTENSIONS: &[(&str, &str)] = &[(
+    "[alert-code-fence] --myst-enable-extensions=alert",
+    "docutils alone colours code in the nodes, Sphinx on the page as rinx does",
+)];
 
 /// Those of `docutil_directives.md`.
 const DIFFERENT_DOCUTILS_DIRECTIVES: &[(&str, &str)] = &[
@@ -92,6 +99,12 @@ const UNKNOWN: &[&str] = &[
     "topic",
 ];
 
+/// A configuration with the extensions of the files for them.
+static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
+    let text = "[myst]\nenable_extensions = [\"alert\", \"colon_fence\"]\n";
+    load_parser_config(text).expect("a valid configuration")
+});
+
 /// The attributes of docutils' nodes that are compared, where not empty. Not the
 /// `level` of a rubric, which Sphinx does not show.
 const ATTRIBUTES: [&str; 6] = ["refuri", "reftitle", "uri", "alt", "title", "start"];
@@ -143,7 +156,7 @@ fn docutils_outline(tree: &str) -> Vec<String> {
         for key in ATTRIBUTES {
             push_attribute(&mut shown, key, attribute(content, key));
         }
-        if matches!(name, "literal_block" | "entry") {
+        if matches!(name, "literal_block" | "entry" | "container") {
             push_attribute(&mut shown, "classes", attribute(content, "classes"));
         }
         // Sphinx's code blocks have an attribute for what is a class in docutils.
@@ -316,6 +329,11 @@ impl Outline {
                 self.title("title", &fields["title"]);
                 self.blocks(&fields["body"]);
             }
+            "Container" => {
+                let class = fields["classes"][0].as_str();
+                self.open("container", &[("classes", class)]);
+                self.blocks(&fields["body"]);
+            }
             "SeeAlso" => {
                 self.open("seealso", &[]);
                 self.blocks(&fields["body"]);
@@ -477,9 +495,10 @@ fn variant(value: &Value) -> (&str, &Value) {
     }
 }
 
-/// The nodes rinx makes of the Markdown `text`.
-fn outline(text: &str) -> Vec<String> {
-    let parsed = rinx_parser::parse("index.md", text, &ParseCtx::default());
+/// The nodes rinx makes of the Markdown `text` with `config`.
+fn outline(text: &str, config: &ParserConfig) -> Vec<String> {
+    let ctx = ParseCtx::default().with_parser_config(config);
+    let parsed = rinx_parser::parse("index.md", text, &ctx);
     let document = serde_json::to_value(&parsed.document).expect("the document serializes");
     let mut outline = Outline::default();
     let fields = document["metadata"].as_object().into_iter().flatten();
@@ -508,6 +527,11 @@ fn unknown_directive(text: &str) -> Option<String> {
 
 /// Checks that the cases of `file` differ that `different` lists, and no other.
 fn assert_same_nodes_but(file: &str, different: &[(&str, &str)]) {
+    assert_same_nodes_with(ParserConfig::empty_ref(), file, different);
+}
+
+/// [`assert_same_nodes_but`] with `config`.
+fn assert_same_nodes_with(config: &ParserConfig, file: &str, different: &[(&str, &str)]) {
     let mut unexpected = String::new();
     let mut seen = Vec::new();
     for (title, text, tree) in cases(file) {
@@ -516,7 +540,7 @@ fn assert_same_nodes_but(file: &str, different: &[(&str, &str)]) {
         if title.starts_with("SKIP") || unknown_directive(text).is_some() {
             continue;
         }
-        let (expected, made) = (docutils_outline(tree), outline(text));
+        let (expected, made) = (docutils_outline(tree), outline(text, config));
         let listed = different.iter().any(|(listed, _)| *listed == title);
         if (expected != made) != listed {
             let _ = writeln!(
@@ -535,6 +559,17 @@ fn assert_same_nodes_but(file: &str, different: &[(&str, &str)]) {
 fn test_the_nodes_of_the_syntax_are_those_of_myst_parser() {
     // Given / When / Then
     assert_same_nodes_but(include_str!("myst/docutil_syntax_elements.md"), DIFFERENT);
+}
+
+#[test]
+fn test_the_nodes_of_the_extensions_are_those_of_myst_parser() {
+    // Given / When / Then
+    assert_same_nodes_with(&EXTENDED, include_str!("myst/containers.md"), &[]);
+    assert_same_nodes_with(
+        &EXTENDED,
+        include_str!("myst/syntax_extensions.md"),
+        DIFFERENT_EXTENSIONS,
+    );
 }
 
 #[test]

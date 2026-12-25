@@ -6,9 +6,10 @@ use std::sync::LazyLock;
 
 use rinx_ast::{Domain, SourceFormat, is_suppressed};
 use rinx_entity::EntitySchema;
-use rinx_parser::{ParseCtx, parse, role_specs};
+use rinx_parser::{ParseCtx, ParserConfig, load_parser_config, parse, role_specs};
 use serde_json::Value;
 
+use crate::colons::with_colons;
 use crate::support::{Files, for_each_directive, schema};
 
 /// What a text becomes.
@@ -21,9 +22,15 @@ struct Outcome {
     messages: Vec<String>,
 }
 
+/// A configuration with fences of colons.
+static COLON_FENCE: LazyLock<ParserConfig> = LazyLock::new(|| {
+    load_parser_config("[myst]\nenable_extensions = [\"colon_fence\"]\n").expect("a configuration")
+});
+
 /// The outcome of `text`, in the format of the suffix of `path`.
 fn outcome(path: &str, text: &str, schema: &EntitySchema) -> Outcome {
     let ctx = ParseCtx::new(Domain::Py, &Files).with_schema(schema);
+    let ctx = ctx.with_parser_config(&COLON_FENCE);
     let document = parse(path, text, &ctx).document;
     let mut nodes = serde_json::json!([document.metadata, document.nodes]);
     strip(&mut nodes);
@@ -173,9 +180,21 @@ pub(crate) fn holds_unknown_directive(text: &str, schema: &EntitySchema) -> bool
     codes.iter().any(|(code, _)| *code == "directive.unknown")
 }
 
-/// How the twins `rst` and `myst` differ, or `None` when they do not.
+/// How the twins `rst` and `myst` differ, the latter with its fences as they are
+/// or written with colons, or `None` when they do not.
 pub(crate) fn difference(rst: &str, myst: &str, schema: &EntitySchema) -> Option<String> {
     let expected = outcome("a.rst", rst, schema);
+    difference_from(&expected, rst, myst, schema)
+        .or_else(|| difference_from(&expected, rst, &with_colons(myst), schema))
+}
+
+/// How `myst` differs from `expected`, the outcome of its twin `rst`.
+fn difference_from(
+    expected: &Outcome,
+    rst: &str,
+    myst: &str,
+    schema: &EntitySchema,
+) -> Option<String> {
     let found = outcome("a.md", myst, schema);
     let foreign = found.messages.iter().find(|it| is_spelled_in_rst(it));
     if expected.nodes == found.nodes && expected.codes == found.codes && foreign.is_none() {
