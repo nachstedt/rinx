@@ -120,6 +120,7 @@ fn with_ctx_over<R>(
         target_ids: &mut std::collections::BTreeSet::new(),
         anchor_ids: &mut std::collections::BTreeSet::new(),
         unsearched: &mut std::collections::BTreeSet::new(),
+        marked_pieces: 0,
         scopes: std::rc::Rc::new(rinx_scope::DocumentScopes::of(nodes)),
     };
 

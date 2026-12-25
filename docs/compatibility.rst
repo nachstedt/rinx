@@ -5,7 +5,8 @@ Supported features
 
 Everything in `reStructuredText <https://docutils.sourceforge.io/rst.html>`__,
 `Sphinx <https://www.sphinx-doc.org/>`__ and popular Sphinx extensions, and how
-much of it rinx supports. Each feature links to its page, which shows how to use
+much of it rinx supports. :ref:`MyST Markdown <compatibility-myst>` has a section
+of its own. Each feature links to its page, which shows how to use
 it and what is different. The notes here are the short version.
 
 If you use something that rinx does not know, you get a warning, and your page
@@ -892,6 +893,72 @@ Document structure
      - - Set in ``rinx.toml``: the pages' ``lang`` and the search's word forms.
        - Labels such as "Note" stay English, and no translations
          (``locale_dirs``) are read.
+
+.. _compatibility-myst:
+
+MyST Markdown
+-------------
+
+A document whose name ends in ``.md`` is read as `MyST Markdown
+<https://myst-parser.readthedocs.io/>`__, as MyST-Parser reads it for Sphinx. It
+can stand beside ``.rst`` documents, in the same library and in the same toctree.
+This is new, and only plain Markdown works so far. What is missing is reported,
+and shown on the page as you wrote it.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 8 52
+
+   * - Feature
+     - Status
+     - Notes
+   * - Headings, paragraphs, emphasis, lists, quotes, code, line breaks and
+       transitions
+     - ✅ ℹ️
+     - - Every example of the `CommonMark specification
+         <https://spec.commonmark.org/0.31.2/>`__ is read as it says.
+       - A heading more than one level below the last is reported.
+   * - Tables
+     - ✅ ℹ️
+     - - A cell for which there is no column is reported.
+   * - Links to web and mail addresses
+     - ✅ ℹ️
+     - - A link to a script or a file of the reader's computer is reported.
+   * - Images
+     - ✅ ℹ️
+     - - The path is taken as written, and the title is shown.
+   * - Raw HTML
+     - ✅ ℹ️
+     - - What it says to the search is ignored.
+   * - Comments (``% text``) and block breaks (``+++``)
+     - ✅
+     -
+   * - Full-text search, navigation, and links from other pages with ``:doc:``
+     - ✅
+     -
+   * - Directives (a code fence with a name in braces, such as ``{note}``)
+     - ❌
+     - - So a Markdown page cannot have a toctree yet, but be in one.
+   * - Roles, such as ``{ref}`name```, and ``% noqa:``
+     - ❌
+     -
+   * - Front matter
+     - ❌
+     -
+   * - Targets (``(name)=``) and links to pages, headings and files
+     - ❌
+     -
+   * - Footnotes
+     - ❌
+     - - Not in reStructuredText either.
+   * - The optional syntax of MyST-Parser (``myst_enable_extensions``)
+     - ❌
+     -
+   * - Markdown in the language server and the VS Code extension
+     - 🔶
+     - - The server checks the documents of a ``rinx_library``. In a project
+         without Bazel it finds only ``.rst`` ones.
+       - The extension does not start for a Markdown file.
 
 Diagnostics
 -----------

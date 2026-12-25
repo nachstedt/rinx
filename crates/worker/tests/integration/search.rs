@@ -6,6 +6,7 @@ use std::fs;
 use std::path::PathBuf;
 use std::process::Command;
 
+use rinx_ast::SourceFormat;
 use serde_json::Value;
 
 const GUIDE: &str = "\
@@ -146,7 +147,7 @@ impl Site {
             "--index",
             "project.index",
             "--doc-path",
-            doc_path.trim_end_matches(".rst"),
+            SourceFormat::docname(doc_path),
             "--output",
             "out.html",
             "--config",
@@ -170,7 +171,7 @@ impl Site {
             "--index",
             "project.index",
             "--doc-path",
-            doc_path.trim_end_matches(".rst"),
+            SourceFormat::docname(doc_path),
             "--output",
             "out.html",
             "--search-output",
@@ -605,4 +606,58 @@ fn test_every_page_and_search_file_names_the_sites_language() {
         site.search_document("api.rst", "")
             .starts_with("<!DOCTYPE html>\n<html lang=\"pt-BR\">")
     );
+}
+
+/// Raw HTML as people write it, and as one may try to speak to the search.
+const PAGE_WITH_HTML: &str = "\
+# An orchard & its trees
+
+Apples <kbd data-pagefind-ignore>K</kbd> ripen.
+
+<div data-pagefind-body>
+
+## Pears
+
+</div>
+</body>
+
+<script>const quince = 1;</script>
+
+After a stray end tag.
+
+<!-- a comment nobody closes
+";
+
+#[test]
+fn test_a_markdown_page_is_searched_by_its_titles_and_its_text() {
+    // Given
+    let documents = [("api.rst", API), ("sub/orchard.md", PAGE_WITH_HTML)];
+    let site = Site::indexed("markdown", &documents, &["--search"]);
+
+    // When
+    let symbols = argument(&site.symbols());
+    let read = site.search_document("sub/orchard.md", "{{ body }}");
+    let page = site.page("sub/orchard.md").0;
+
+    // Then
+    assert_eq!(
+        symbols["pages"][1],
+        serde_json::json!(["sub/orchard.html", "An orchard & its trees"])
+    );
+    let entries = symbols["entries"].as_array().expect("entries");
+    let pears = entries.iter().find(|entry| entry[0] == "Pears");
+    assert_eq!(pears.expect("the section")[3], "pears");
+    assert!(page.contains("id=\"pears\""), "{page}");
+
+    assert!(
+        read.contains(
+            "<title data-pagefind-meta=\"title\">An orchard &amp; its trees</title></head>"
+        ),
+        "{read}"
+    );
+    assert_eq!(read.matches("data-pagefind-").count(), 1, "{read}");
+    assert_eq!(read.matches("</body>").count(), 1, "{read}");
+    assert!(read.contains("After a stray end tag."), "{read}");
+    // The page itself has what the author wrote.
+    assert!(page.contains("<div data-pagefind-body>"), "{page}");
 }

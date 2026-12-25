@@ -11,6 +11,11 @@ incompatible ways.
 
 ### Added
 
+- Documents in MyST Markdown: `rinx_library` takes `.md` files in `srcs`, beside
+  `.rst` ones. All of CommonMark, tables, comments and raw HTML work, and these
+  pages are in the toctrees, the navigation and the search of the site.
+  Directives, roles, front matter, targets and links to other pages do not work
+  yet: they are reported as `markdown.unsupported` and shown as written.
 - Every site has a search, as Sphinx sites do. `Ctrl+K` or `/` opens it on any
   page, and `search.html` lists all results. It finds pages, sections, glossary
   terms, API names, options, entities and index entries by name, and pages by

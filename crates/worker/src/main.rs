@@ -6,7 +6,7 @@
 //! # Subcommands (Bazel phases)
 //!
 //! ```text
-//! rinx parse  --input <file.rst>  --output <file.ast>  [--default-domain <py|c>] [--parse-file <project_path> <file>]...
+//! rinx parse  --input <file.rst|md>  --output <file.ast>  [--default-domain <py|c>] [--parse-file <project_path> <file>]...
 //! rinx validate_toctree --input <file.ast>  [--allowed <path>...]
 //! rinx index  [--domain-index <name>]... [--search] --inputs <a.ast> [<b.ast> ...]  --output <project.index>
 //! rinx render --input <file.ast>  --index <project.index> --doc-path <rel_path> --output <file.html> [--strict-links] [--warnings-output <file.warnings.json>]
@@ -26,7 +26,7 @@
 //! # Legacy mode (quick preview)
 //!
 //! ```text
-//! rinx <file.rst>    # prints HTML to stdout
+//! rinx <file.rst|md> # prints HTML to stdout
 //! ```
 
 mod commands;
@@ -88,8 +88,8 @@ fn run(args: &[String]) -> Result<()> {
             let program = args.first().map_or("rinx", String::as_str);
             let msg = format!(
                 "Usage:\n\
-                   {program} <file.rst>                                   (legacy preview)\n\
-                   {program} parse  --input <file.rst> --output <file.ast> [--default-domain <py|c>] [--diagrams] [--parse-file <project_path> <file>]...\n\
+                   {program} <file.rst|md>                                (legacy preview)\n\
+                   {program} parse  --input <file.rst|md> --output <file.ast> [--default-domain <py|c>] [--diagrams] [--parse-file <project_path> <file>]...\n\
                    {program} extract_doctests --input <file.ast> --output <file.doctests.json>\n\
                    {program} embed_assets --input <file.ast> --output <file.embeds.json> [--image <project_path> <file>]...\n\
                    {program} validate_toctree --input <file.ast.raw> --output <file.ast> [--allowed <path>...]\n\
