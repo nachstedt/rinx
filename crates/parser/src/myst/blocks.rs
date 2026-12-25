@@ -16,6 +16,7 @@ use super::inlines::read_inlines;
 use super::links::refused_destination;
 use super::places::{SourceLines, span};
 use super::state::MarkdownState;
+use super::targets::target;
 use super::transitions::{MISPLACED_LAST, misplaced_after};
 use crate::blocks::{PendingNoqa, refuse_deep_source};
 use crate::context::{ParseCtx, SectionTitles};
@@ -254,7 +255,7 @@ impl Lowering<'_, '_> {
             BlockKind::FrontMatter(front_matter) => {
                 self.front_matter_of_item(block, front_matter, ctx)
             }
-            BlockKind::Target(label) => self.target(block, *label, ctx),
+            BlockKind::Target(label) => target(*label, ctx),
             BlockKind::Footnote(_) => self.footnote(block, ctx),
             BlockKind::TooDeep(text) => self.too_deep(block, text, ctx),
         }

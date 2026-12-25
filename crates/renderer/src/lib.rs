@@ -71,7 +71,7 @@ use copied_content::CopiedContent;
 use highlight::Highlighter;
 use math::MathRenderer;
 use resolution::{DomainObjectResolver, OptionResolver};
-use rinx_ast::{Document, ResolvedLanguage, TargetName, TermName};
+use rinx_ast::{Document, ResolvedLanguage, Rubric, TargetName, TermName};
 use rinx_index::{AnonymousLinks, DocumentHyperlinkTargets, ProjectIndex};
 use rinx_scope::DocumentScopes;
 
@@ -301,6 +301,14 @@ impl<'a> RenderCtx<'a> {
     pub(crate) fn claim_term_id(&mut self, name: &TermName) -> Option<&'a str> {
         let anchors = self.anchors;
         anchors.term(name).filter(|id| self.claim_anchor_id(id))
+    }
+
+    /// The `id` that `rubric`, a heading of Markdown without a section, is
+    /// linked by, when the page does not hold it yet.
+    pub(crate) fn claim_rubric_id(&mut self, rubric: &Rubric) -> Option<&'a str> {
+        let anchors = self.anchors;
+        let id = anchors.rubric(rubric)?.as_str();
+        self.claim_anchor_id(id).then_some(id)
     }
 
     /// The `id` the equation labelled `label` carries, when the page does not

@@ -27,11 +27,12 @@ use std::collections::{BTreeMap, BTreeSet};
 use crate::anchor_naming::entity_anchor;
 use crate::chained_targets::ChainedTargets;
 use crate::directive::Directive;
-use crate::explicit_target::{ExplicitTargetKind, explicit_targets_among};
+use crate::explicit_target::{ExplicitTarget, ExplicitTargetKind, targets_of_node};
 use crate::inline_children::inline_nodes;
 use crate::inline_lists::for_each_inline_list;
 use crate::inline_node::{InlineNode, written_name};
 use crate::node::Node;
+use crate::rubric::Rubric;
 use crate::section_id::{AnchorIdAllocator, SectionId, section_slug};
 use crate::target_name::TargetName;
 use crate::term_name::TermName;
@@ -46,6 +47,9 @@ pub struct DocumentAnchors {
     sections: BTreeMap<usize, SectionId>,
     /// The id of every label, `:name:` and inline target.
     targets: BTreeMap<TargetName, String>,
+    /// The id of every rubric that is a heading of Markdown, keyed by its
+    /// address: it may stand anywhere.
+    rubrics: BTreeMap<usize, SectionId>,
     /// The id of every glossary term.
     terms: BTreeMap<TermName, String>,
     /// The id of every labelled equation but a `:nowrap:` one, which is
@@ -127,6 +131,13 @@ impl DocumentAnchors {
     #[must_use]
     pub fn target<'a>(&'a self, name: &'a TargetName) -> &'a str {
         self.targets.get(name).map_or(name.as_str(), String::as_str)
+    }
+
+    /// The id `rubric`, one of the document's own and no copy, carries as a
+    /// heading of Markdown that starts no section. `None` for a directive.
+    #[must_use]
+    pub fn rubric(&self, rubric: &Rubric) -> Option<&SectionId> {
+        self.rubrics.get(&address(rubric))
     }
 
     /// The id the glossary term `name` carries, or `None` for a term this
@@ -231,11 +242,32 @@ impl DocumentAnchors {
         }
     }
 
-    /// Hands out the ids of the labels, `:name:`s and inline targets `node`
-    /// and everything nested in it define, returning the names given one now.
+    /// Hands out the ids of the labels, `:name:`s, inline targets and rubrics
+    /// `node` and everything nested in it define, returning the names given one
+    /// now.
     fn name_targets(&mut self, node: &Node, chained: &ChainedTargets<'_>) -> Vec<TargetName> {
         let mut named = Vec::new();
-        for target in explicit_targets_among(std::slice::from_ref(node), chained) {
+        walk_nodes(std::slice::from_ref(node), &mut |node| {
+            let mut targets = Vec::new();
+            targets_of_node(node, chained, &mut targets);
+            named.extend(self.name_explicit_targets(targets));
+            if let Node::Directive {
+                directive: Directive::Rubric(rubric),
+                ..
+            } = node
+                && let Some(name) = &rubric.implicit_name
+            {
+                let id = self.allocator.allocate_rubric(name);
+                self.rubrics.insert(address(rubric), id);
+            }
+        });
+        named
+    }
+
+    /// Hands out the ids of `targets`, returning the names given one now.
+    fn name_explicit_targets(&mut self, targets: Vec<ExplicitTarget<'_>>) -> Vec<TargetName> {
+        let mut named = Vec::new();
+        for target in targets {
             let id = match target.kind {
                 ExplicitTargetKind::Chained(_) => {
                     self.chained.insert(target.name);
@@ -256,6 +288,11 @@ impl DocumentAnchors {
         }
         named
     }
+}
+
+/// The key a rubric is looked up by.
+fn address(rubric: &Rubric) -> usize {
+    std::ptr::from_ref(rubric) as usize
 }
 
 /// The id of every top-level heading in `nodes`, a document's node list,
@@ -384,6 +421,58 @@ mod tests {
         };
         assert_eq!(ids("usage"), ["usage", "usage-1"]);
         assert_eq!(ids("getting started"), ["getting-started"]);
+    }
+
+    /// A rubric called `title`, as a heading of Markdown in a quote is one.
+    fn quoted_rubric(title: &str, is_heading: bool) -> Node {
+        Node::BlockQuote {
+            content: vec![Node::directive(Directive::Rubric(Box::new(Rubric {
+                title: vec![InlineNode::Text(title.to_string())],
+                heading_level: None,
+                classes: Vec::new(),
+                name: None,
+                implicit_name: is_heading.then(|| title.to_string()),
+                span: None,
+            })))],
+            attribution: None,
+            block: None,
+        }
+    }
+
+    /// The id of the rubric in `quote`, one of the nodes of `anchors`.
+    fn rubric_id<'a>(anchors: &'a DocumentAnchors, quote: &Node) -> Option<&'a str> {
+        let Node::BlockQuote { content, .. } = quote else {
+            panic!("a quote: {quote:?}");
+        };
+        let Node::Directive {
+            directive: Directive::Rubric(rubric),
+            ..
+        } = &content[0]
+        else {
+            panic!("a rubric: {content:?}");
+        };
+        anchors.rubric(rubric).map(SectionId::as_str)
+    }
+
+    #[test]
+    fn test_a_rubric_made_of_a_heading_takes_its_id_in_document_order() {
+        // Given
+        let nodes = vec![
+            quoted_rubric("Usage", true),
+            heading("Usage"),
+            quoted_rubric("Usage", true),
+            quoted_rubric("Usage", false),
+        ];
+
+        // When
+        let anchors = DocumentAnchors::of(&nodes);
+
+        // Then
+        assert_eq!(rubric_id(&anchors, &nodes[0]), Some("usage"));
+        assert_eq!(anchors.sections()[&1].as_str(), "usage-1");
+        assert_eq!(rubric_id(&anchors, &nodes[2]), Some("usage-2"));
+        assert_eq!(rubric_id(&anchors, &nodes[3]), None);
+        assert_eq!(rubric_id(&anchors, &nodes[2].clone()), None, "a copy");
     }
 
     #[test]

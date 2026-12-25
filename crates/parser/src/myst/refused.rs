@@ -5,16 +5,10 @@ use rinx_ast::{Diagnostic, DiagnosticCode, Directive, Node};
 use rinx_markdown::{Block, Fence, Slice, Text};
 
 use super::blocks::Lowering;
-use crate::blocks::{UNSUPPORTED_FOOTNOTE, unsupported_in_markdown};
+use crate::blocks::UNSUPPORTED_FOOTNOTE;
 use crate::context::ParseCtx;
 
 impl Lowering<'_, '_> {
-    /// `(label)=`.
-    pub(super) fn target(&mut self, block: &Block, label: Slice, ctx: &ParseCtx<'_>) -> Node {
-        let source = format!("({})=", label.text);
-        self.unsupported(block, source, "targets are", ctx)
-    }
-
     /// The text of a footnote.
     pub(super) fn footnote(&mut self, block: &Block, ctx: &ParseCtx<'_>) -> Node {
         let source = self.lines.block_text(block.lines.clone(), block.column);
@@ -23,24 +17,6 @@ impl Lowering<'_, '_> {
             block,
             source,
             DiagnosticCode::FootnoteUnsupported,
-            message,
-            ctx,
-        )
-    }
-
-    /// `block`, whose text is `source`: Markdown a later step implements.
-    fn unsupported(
-        &mut self,
-        block: &Block,
-        source: String,
-        subject: &str,
-        ctx: &ParseCtx<'_>,
-    ) -> Node {
-        let message = unsupported_in_markdown(subject);
-        self.refused(
-            block,
-            source,
-            DiagnosticCode::MarkdownUnsupported,
             message,
             ctx,
         )
@@ -104,16 +80,6 @@ mod tests {
             ] => source.clone(),
             nodes => panic!("an error block: {nodes:?}"),
         }
-    }
-
-    #[test]
-    fn test_what_is_not_implemented_is_quoted_and_reported() {
-        // Given
-        let text = "(a b)=\n";
-
-        // When / Then
-        assert_eq!(quoted(text), "(a b)=");
-        assert_eq!(reported(text), [("markdown.unsupported", 1, 1)]);
     }
 
     #[test]
