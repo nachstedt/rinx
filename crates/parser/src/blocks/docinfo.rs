@@ -61,7 +61,7 @@ pub(super) fn read_document_metadata(lines: &[&str]) -> DocumentMetadata {
 
 /// Whether docutils' `DocInfo` transform makes a topic of the field `name`,
 /// which Sphinx leaves on the page when it takes the others off.
-fn is_displayed(name: &str) -> bool {
+pub(crate) fn is_displayed(name: &str) -> bool {
     ["abstract", "dedication"]
         .iter()
         .any(|topic| name.eq_ignore_ascii_case(topic))

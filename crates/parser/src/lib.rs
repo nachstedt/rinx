@@ -13,6 +13,7 @@ mod embedded_text;
 pub(crate) mod entity_schema;
 pub(crate) mod expansion_budget;
 pub(crate) mod explicit_title;
+pub(crate) mod front_matter;
 pub(crate) mod headings;
 pub(crate) mod include_stack;
 pub(crate) mod indent;

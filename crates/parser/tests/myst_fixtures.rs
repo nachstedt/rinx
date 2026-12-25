@@ -28,11 +28,17 @@ const DIFFERENT: &[(&str, &str)] = &[
         "Footnotes non-numeric manual label sorted with numeric label [APPLY TRANSFORMS]:",
         "#708",
     ),
-    ("Front Matter:", "step 11"),
-    ("Front Matter Biblio:", "step 11"),
-    ("Front Matter Bad Yaml:", "step 11"),
-    ("Front Matter HTML Meta", "step 11"),
-    ("Full Test:", "front matter and a target: steps 11 and 12"),
+    (
+        "Front Matter Biblio:",
+        "a field has its text as written, whose markup only an abstract or a \
+         dedication on the page has",
+    ),
+    (
+        "Front Matter Bad Yaml:",
+        "shown as written, so that nothing is lost",
+    ),
+    ("Front Matter HTML Meta", "step 14"),
+    ("Full Test:", "a target: step 12"),
 ];
 
 /// Those of `docutil_directives.md`.
@@ -130,6 +136,11 @@ fn docutils_outline(tree: &str) -> Vec<String> {
             lines.push(content.trim_end().to_string());
             continue;
         };
+        if name == "field_list" {
+            skipped_at = Some(depth);
+            lines.extend(docutils_fields(tree));
+            continue;
+        }
         if matches!(name, "comment" | "pending") || content.contains("format=\"latex\"") {
             skipped_at = Some(depth);
         }
@@ -154,6 +165,38 @@ fn docutils_outline(tree: &str) -> Vec<String> {
         lines.push(format!("<{shown}>"));
     }
     lines
+}
+
+/// The fields of the one field list in docutils' `tree`, in the order of their
+/// names, each in the form [`outline`] writes.
+fn docutils_fields(tree: &str) -> Vec<String> {
+    let list = tree.split("<field_list>\n").nth(1).unwrap_or_default();
+    let indentation = |line: &str| line.len() - line.trim_start().len();
+    let depth = list.lines().next().map_or(0, indentation);
+    let list: Vec<&str> = list
+        .lines()
+        .take_while(|line| line.trim().is_empty() || indentation(line) >= depth)
+        .collect();
+    let list = list.join("\n");
+    let mut fields: Vec<String> = list
+        .split("<field_name>")
+        .skip(1)
+        .map(|field| {
+            let mut texts = field.lines().map(str::trim);
+            let mut texts = texts.by_ref().filter(|line| !line.starts_with('<'));
+            let name = texts.by_ref().find(|line| !line.is_empty());
+            let text = texts.collect::<Vec<_>>().join(" ");
+            shown_field(name.unwrap_or_default(), &text)
+        })
+        .collect();
+    fields.sort();
+    fields
+}
+
+/// How a metadata field is written in an outline.
+fn shown_field(name: &str, text: &str) -> String {
+    let words: Vec<&str> = text.split_whitespace().collect();
+    format!("field {name}: {}", words.join(" "))
 }
 
 /// The value of the attribute `key` in the tag `tag`.
@@ -441,6 +484,10 @@ fn outline(text: &str) -> Vec<String> {
     let parsed = rinx_parser::parse("index.md", text, &ParseCtx::default());
     let document = serde_json::to_value(&parsed.document).expect("the document serializes");
     let mut outline = Outline::default();
+    let fields = document["metadata"].as_object().into_iter().flatten();
+    outline
+        .lines
+        .extend(fields.map(|(name, text)| shown_field(name, text.as_str().unwrap_or_default())));
     outline.blocks(&document["nodes"]);
     outline.lines
 }
@@ -530,6 +577,18 @@ fn test_the_unknown_directives_are_those_rinx_does_not_have() {
 
     // Then
     assert!(unknown.iter().eq(UNKNOWN), "{unknown:?}");
+}
+
+#[test]
+fn test_docutils_fields_are_sorted_and_have_their_text() {
+    // Given
+    let tree = "<document>\n    <field_list>\n        <field>\n            <field_name>\n                b\n            <field_body>\n                <paragraph>\n                    c\n                    <literal>\n                        d\n        <field>\n            <field_name>\n                a\n            <field_body>\n    <paragraph>\n        e\n";
+
+    // When / Then
+    assert_eq!(
+        docutils_outline(tree),
+        ["field a: ", "field b: c d", "<paragraph>", "e"]
+    );
 }
 
 #[test]

@@ -151,6 +151,7 @@ impl Lowering<'_, '_> {
         let mut empty_quotes = Vec::new();
         let mut noqa = PendingNoqa::default();
         for (index, block) in blocks.iter().enumerate() {
+            let above = nodes.len();
             if let BlockKind::Comment(text) = &block.kind {
                 self.read_noqa(text, &mut noqa, ctx);
                 let next = blocks.get(index + 1).map_or(end, |next| next.lines.start);
@@ -167,11 +168,18 @@ impl Lowering<'_, '_> {
             }
             if let Some((fence, marker)) = directive_of(block) {
                 nodes.extend(self.directive(block, fence, marker, ctx));
+            } else if let BlockKind::FrontMatter(front_matter) = &block.kind
+                && let Some(head) = ctx.document_head()
+            {
+                nodes.extend(self.front_matter(block, front_matter, head, ctx));
             } else {
                 nodes.push(self.placed_block(block, ctx));
             }
             // What a directive's interpreter read comes with the directive.
             self.diagnostics.extend(self.state.take_reports());
+            if let Some(head) = ctx.document_head() {
+                head.pass(&nodes[above..]);
+            }
         }
         without(nodes, &empty_quotes)
     }
@@ -242,7 +250,10 @@ impl Lowering<'_, '_> {
                 ctx.record_block(SyntaxBlockKind::Comment, extent);
                 Node::Comment
             }
-            BlockKind::FrontMatter(front_matter) => self.front_matter(block, front_matter, ctx),
+            // That of a document becomes any number of nodes: see `blocks`.
+            BlockKind::FrontMatter(front_matter) => {
+                self.front_matter_of_item(block, front_matter, ctx)
+            }
             BlockKind::Target(label) => self.target(block, *label, ctx),
             BlockKind::Footnote(_) => self.footnote(block, ctx),
             BlockKind::TooDeep(text) => self.too_deep(block, text, ctx),
@@ -318,7 +329,11 @@ impl Lowering<'_, '_> {
             return;
         }
         let line = self.lines.rest_of_line(block.start(), ctx);
+        // docutils makes an element of the fields, which it is below then.
+        let is_below_fields =
+            before.is_none() && ctx.document_head().is_some_and(DocumentHead::has_fields);
         let misplaced = misplaced_after(before)
+            .filter(|_| !is_below_fields)
             .into_iter()
             .chain(is_last.then_some(MISPLACED_LAST));
         self.diagnostics
