@@ -70,7 +70,7 @@ pub struct ParsedSource {
 /// Files are resolved from the document's real location either way.
 ///
 /// The text is parsed with its line endings as the protocol and docutils
-/// count them (see [`rinx_parser::universal_newlines`]), so every reported
+/// count them (see [`rinx_parser::source_text`]), so every reported
 /// line is one the editor shows.
 ///
 /// The parse uses `settings`, the document's library's or project's — its
@@ -89,7 +89,7 @@ pub fn parse_source(
     settings: &ParseSettings,
     open: &DocumentStore,
 ) -> ParsedSource {
-    let text = rinx_parser::universal_newlines(text).into_owned();
+    let text = rinx_parser::source_text(text).into_owned();
     let (
         Parsed {
             mut document,
@@ -129,7 +129,7 @@ pub fn parse_prefix(
     settings: &ParseSettings,
     open: &DocumentStore,
 ) -> PrefixParse {
-    let text = rinx_parser::universal_newlines(text).into_owned();
+    let text = rinx_parser::source_text(text).into_owned();
     parse_configured(uri, doc_path, source_root, settings, open, |name, ctx| {
         rinx_parser::parse_prefix(name, &text, ctx)
     })
@@ -222,7 +222,7 @@ fn splice_text(splice: Option<&Splice>, unnamed: &str, open: &DocumentStore) -> 
     Some(SpliceText {
         name: file.to_string_lossy().into_owned(),
         file: Some(file.clone()),
-        text: rinx_parser::universal_newlines(&text).into_owned(),
+        text: rinx_parser::source_text(&text).into_owned(),
     })
 }
 
@@ -476,7 +476,7 @@ pub fn conf_diagnostics(
     text: &str,
     encoding: PositionEncoding,
 ) -> Vec<lsp_types::Diagnostic> {
-    let text = rinx_parser::universal_newlines(text);
+    let text = rinx_parser::source_text(text);
     findings
         .iter()
         .map(|finding| {

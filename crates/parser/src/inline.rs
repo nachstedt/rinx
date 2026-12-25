@@ -76,7 +76,7 @@ mod start_string_pipeline_tests;
 #[cfg(test)]
 mod test_support;
 
-pub(crate) use escapes::{EscapedText, is_escaped_at, unescape};
+pub(crate) use escapes::{EscapedText, MARKER, is_escaped_at, unescape};
 pub use interpreted::read_role;
 pub(crate) use link_destination::read_target_destination;
 pub use punctuation::can_precede_start_string as can_precede_inline_markup;
