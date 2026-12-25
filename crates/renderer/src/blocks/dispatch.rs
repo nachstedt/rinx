@@ -6,7 +6,7 @@ use rinx_ast::Named;
 use rinx_ast::{Directive, InlineNode, Node, Toctree, ToctreeFlag};
 use std::fmt::Write as _;
 
-use super::admonitions::{render_admonition, render_seealso, render_version_change};
+use super::admonitions::render_callout;
 use super::block_quote::render_block_quote;
 use super::contents::render_contents_directive;
 use super::data_table::{DataTableParams, render_data_table};
@@ -432,18 +432,9 @@ fn render_directive(html: &mut String, directive: &Directive, ctx: &mut RenderCt
         Directive::GridItem(item) => super::grid::render_grid_item(html, item, ctx),
         Directive::Image(options) => render_image_directive(html, options, ctx),
         Directive::Figure(figure) => render_figure_directive(html, figure, number, ctx),
-        Directive::Admonition {
-            kind,
-            title,
-            collapsible,
-            body,
-        } => render_admonition(html, *kind, title.as_deref(), *collapsible, body, ctx),
-        Directive::VersionChange {
-            kind,
-            version,
-            body,
-        } => render_version_change(html, *kind, version, body, ctx),
-        Directive::SeeAlso { body } => render_seealso(html, body, ctx),
+        directive @ (Directive::Admonition { .. }
+        | Directive::VersionChange { .. }
+        | Directive::SeeAlso { .. }) => render_callout(html, directive, ctx),
         Directive::Container { classes, body } => {
             super::container::render_container(html, classes, body, ctx);
         }

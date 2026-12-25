@@ -8,8 +8,8 @@ use crate::target_name::TargetName;
 
 /// Calls `found` with each target of `nodes`, one node list, that has a title,
 /// and that title: the heading an internal target is written directly above, or
-/// the caption of a figure, table, code block or diagram, or a rubric — for the
-/// targets above it and for its own `:name:` alike, as Sphinx takes them.
+/// the caption of a figure, table, code block or diagram, or a rubric or an admonition with a title of
+/// its own — for the targets above it and for its own `:name:` alike, as Sphinx takes them.
 ///
 /// Follows docutils' `PropagateTargets`: consecutive targets chain onto the
 /// same element, across a directive that leaves none
@@ -49,9 +49,9 @@ fn element_title(node: &Node) -> (Option<&TargetName>, Option<&[InlineNode]>) {
     };
     let (name, title) = match directive {
         Directive::Figure(figure) => (figure.image.name.as_ref(), figure.caption.as_deref()),
-        Directive::Table { title, name, .. } | Directive::DataTable { title, name, .. } => {
-            (name.as_ref(), title.as_deref())
-        }
+        Directive::Table { title, name, .. }
+        | Directive::DataTable { title, name, .. }
+        | Directive::Admonition { title, name, .. } => (name.as_ref(), title.as_deref()),
         Directive::CodeBlock(block) => (block.name.as_ref(), block.caption.as_deref()),
         Directive::Uml(uml) => (uml.name.as_ref(), uml.caption.as_deref()),
         Directive::Rubric(rubric) => (rubric.name.as_ref(), Some(rubric.title.as_slice())),

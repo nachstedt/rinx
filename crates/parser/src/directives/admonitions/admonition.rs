@@ -4,10 +4,11 @@
 use crate::diagnostics::Diagnostics;
 use crate::directives::inline_text::parse_title_argument;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
+use crate::directives::option_value::Classes;
 use crate::directives::options::{DirectiveOptions, classify_options, directive_options};
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use crate::section_levels::SectionLevels;
-use rinx_ast::{AdmonitionKind, Directive, InlineNode};
+use rinx_ast::{AdmonitionKind, Directive, InlineNode, Named, TargetName};
 
 /// The title a generic `.. admonition::` shows: its argument, or a
 /// placeholder when the argument is missing — which the reader has reported.
@@ -16,15 +17,39 @@ fn generic_title(invocation: &DirectiveInvocation<'_, '_>) -> Vec<InlineNode> {
         .unwrap_or_else(|| vec![InlineNode::Text("Admonition".to_string())])
 }
 
-/// The advice for the options this build does not draw on a callout.
-const NOT_DRAWN: &str = "a callout is drawn with its kind's class and no label";
-
 directive_options! {
-    /// The options every callout takes from docutils, neither drawn here.
+    /// The options every callout takes from docutils.
     pub(super) enum CalloutOption {
-        _ => (["class"], Classes, "Classes for the callout.", NOT_DRAWN),
-        _ => (["name"], Text, "A label to reference the callout by.", NOT_DRAWN),
+        /// `:class:`.
+        Class(Classes) => (["class"], "Classes for the callout."),
+        /// `:name:`.
+        Name(Named<TargetName>) => (["name"], "A label to reference the callout by."),
     }
+}
+
+/// What the [`CalloutOption`]s of a callout say.
+#[derive(Default)]
+pub(super) struct Callout {
+    pub(super) classes: Vec<String>,
+    pub(super) name: Option<Named<TargetName>>,
+}
+
+impl Callout {
+    /// Takes in `option`.
+    pub(super) fn set(&mut self, option: CalloutOption) {
+        match option {
+            CalloutOption::Class(classes) => self.classes = classes.0,
+            CalloutOption::Name(name) => self.name = Some(name),
+        }
+    }
+}
+
+/// Whether the text of a callout with `classes` is folded, and then whether it
+/// starts unfolded. The classes are those of the extension sphinx-togglebutton,
+/// which many pages fold a callout with.
+fn folded_by_class(classes: &[String]) -> Option<bool> {
+    let has = |name: &str| classes.iter().any(|class| class == name);
+    has("dropdown").then(|| has("toggle-shown"))
 }
 
 directive_options! {
@@ -113,6 +138,7 @@ pub(super) fn parse_admonition(
 ) -> Directive {
     // `:collapsible:` alone or `:collapsible: closed` starts closed.
     let mut collapsible = None;
+    let mut callout = Callout::default();
     for (option, line) in classify_options::<AdmonitionOption>(
         &invocation.options,
         invocation.name,
@@ -123,13 +149,15 @@ pub(super) fn parse_admonition(
             AdmonitionOption::Collapsible => {
                 collapsible = Some(line.value.eq_ignore_ascii_case("open"));
             }
-            AdmonitionOption::Callout(option) => match option {},
+            AdmonitionOption::Callout(option) => callout.set(option),
         }
     }
     Directive::Admonition {
         kind,
         title,
-        collapsible,
+        collapsible: collapsible.or_else(|| folded_by_class(&callout.classes)),
+        classes: callout.classes,
+        name: callout.name,
         body: invocation.content().parse(section_levels, diagnostics),
     }
 }
@@ -242,6 +270,64 @@ mod tests {
         };
         assert_eq!(collapsible, Some(true));
         assert_eq!(body.len(), 1);
+    }
+
+    #[test]
+    fn test_parse_admonition_keeps_its_classes_and_its_name() {
+        // Given
+        let lines = [":class: tip wide", ":name: A  b", "", "Content"];
+
+        // When
+        let directive = admonition(AdmonitionKind::Note, None, &lines);
+
+        // Then
+        let Directive::Admonition {
+            collapsible,
+            classes,
+            name,
+            ..
+        } = directive
+        else {
+            panic!("Expected Admonition directive");
+        };
+        assert_eq!(collapsible, None);
+        assert_eq!(classes, ["tip", "wide"]);
+        assert_eq!(
+            name.map(|it| it.value().clone()),
+            Some(TargetName::new("a b"))
+        );
+    }
+
+    #[test]
+    fn test_folded_by_class_is_what_sphinx_togglebutton_does() {
+        // Given
+        let folded = |classes: &str| {
+            let classes: Vec<_> = classes.split_whitespace().map(str::to_string).collect();
+            folded_by_class(&classes)
+        };
+
+        // When / Then
+        assert_eq!(folded("a toggle-shown"), None);
+        assert_eq!(folded("a dropdown"), Some(false));
+        assert_eq!(folded("dropdown toggle-shown"), Some(true));
+    }
+
+    #[test]
+    fn test_the_option_wins_over_the_class_that_folds() {
+        // Given
+        let lines = [":class: dropdown", ":collapsible: open", "", "Content"];
+
+        // When
+        let directive = admonition(AdmonitionKind::Note, None, &lines);
+
+        // Then
+        assert!(matches!(
+            directive,
+            Directive::Admonition {
+                collapsible: Some(true),
+                ..
+            }
+        ));
     }
 
     #[test]

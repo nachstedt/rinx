@@ -1,38 +1,95 @@
 //! Admonition-family directive rendering: `note`/`warning`/etc.,
 //! `versionadded`/`versionchanged`/`deprecated`, and `seealso`.
 
-use rinx_ast::{InlineNode, Node};
+use rinx_ast::{Directive, InlineNode, Named, Node, TargetName};
 use std::fmt::Write as _;
 
 use crate::RenderCtx;
+use crate::class_attribute::class_attribute;
 use crate::inline::render_inlines;
 
+/// Renders `directive`, one of the admonition family.
+pub(super) fn render_callout(html: &mut String, directive: &Directive, ctx: &mut RenderCtx<'_>) {
+    match directive {
+        Directive::Admonition {
+            kind,
+            title,
+            collapsible,
+            classes,
+            name,
+            body,
+        } => {
+            let name = name.as_ref().map(Named::value);
+            let callout = Callout { classes, name };
+            render_admonition(
+                html,
+                *kind,
+                title.as_deref(),
+                *collapsible,
+                &callout,
+                body,
+                ctx,
+            );
+        }
+        Directive::VersionChange {
+            kind,
+            version,
+            body,
+        } => render_version_change(html, *kind, version, body, ctx),
+        Directive::SeeAlso {
+            classes,
+            name,
+            body,
+        } => {
+            let name = name.as_ref().map(Named::value);
+            render_seealso(html, &Callout { classes, name }, body, ctx);
+        }
+        _ => unreachable!("render_directive routes every other variant to its own arm"),
+    }
+}
+
+/// What stands on the box of an admonition beside the class of its kind.
+struct Callout<'a> {
+    /// The classes of its own.
+    classes: &'a [String],
+    /// The name it can be referenced by.
+    name: Option<&'a TargetName>,
+}
+
+impl Callout<'_> {
+    /// The attributes of the box of an admonition of `kind`.
+    fn attributes(&self, kind: &str, ctx: &mut RenderCtx<'_>) -> String {
+        let own = self.classes.iter().map(String::as_str);
+        let mut attributes = class_attribute(["admonition", kind].into_iter().chain(own));
+        if let Some(id) = ctx.claim_target_id(self.name) {
+            let id = html_escape::encode_double_quoted_attribute(id);
+            let _ = write!(attributes, " id=\"{id}\"");
+        }
+        attributes
+    }
+}
+
 /// Renders an admonition directive (note, warning, hint, etc.) as HTML.
-pub(super) fn render_admonition(
+fn render_admonition(
     html: &mut String,
     kind: rinx_ast::AdmonitionKind,
     title: Option<&[InlineNode]>,
     collapsible: Option<bool>,
+    callout: &Callout<'_>,
     body: &[Node],
     ctx: &mut RenderCtx<'_>,
 ) {
-    let kind_str = kind.as_str();
-
-    let kind_escaped = html_escape::encode_text(kind_str);
-
+    let attributes = callout.attributes(kind.as_str(), ctx);
     if let Some(open) = collapsible {
         let open_attr = if open { " open" } else { "" };
-        let _ = writeln!(
-            html,
-            "<details class=\"admonition {kind_escaped}\"{open_attr}>"
-        );
+        let _ = writeln!(html, "<details{attributes}{open_attr}>");
         html.push_str("  <summary class=\"admonition-title\">");
         render_admonition_title(html, kind, title, ctx);
         let _ = writeln!(html, "</summary>");
         super::render_nodes(html, body, ctx);
         let _ = writeln!(html, "</details>");
     } else {
-        let _ = writeln!(html, "<div class=\"admonition {kind_escaped}\">");
+        let _ = writeln!(html, "<div{attributes}>");
         html.push_str("  <p class=\"admonition-title\">");
         render_admonition_title(html, kind, title, ctx);
         let _ = writeln!(html, "</p>");
@@ -60,7 +117,7 @@ fn render_admonition_title(
 }
 
 /// Renders a versionadded / versionchanged / deprecated directive as HTML.
-pub(super) fn render_version_change(
+fn render_version_change(
     html: &mut String,
     kind: rinx_ast::VersionChangeKind,
     version: &str,
@@ -102,8 +159,13 @@ pub(super) fn render_version_change(
 }
 
 /// Renders a `seealso` directive as an admonition-style HTML block.
-pub(super) fn render_seealso(html: &mut String, body: &[Node], ctx: &mut RenderCtx<'_>) {
-    let _ = writeln!(html, "<div class=\"admonition seealso\">");
+fn render_seealso(
+    html: &mut String,
+    callout: &Callout<'_>,
+    body: &[Node],
+    ctx: &mut RenderCtx<'_>,
+) {
+    let _ = writeln!(html, "<div{}>", callout.attributes("seealso", ctx));
     let _ = writeln!(html, "  <p class=\"admonition-title\">See also</p>");
     super::render_nodes(html, body, ctx);
     let _ = writeln!(html, "</div>");
@@ -112,6 +174,12 @@ pub(super) fn render_seealso(html: &mut String, body: &[Node], ctx: &mut RenderC
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A box with nothing of its own.
+    const PLAIN: Callout<'_> = Callout {
+        classes: &[],
+        name: None,
+    };
     use crate::blocks::render_test_support::with_ctx;
     use rinx_ast::{Directive, Document, InlineNode, TargetSearchOrder};
     use rinx_index::ProjectIndex;
@@ -133,6 +201,8 @@ mod tests {
                 body: vec![Node::paragraph(vec![InlineNode::Text(
                     "Note body".to_string(),
                 )])],
+                classes: Vec::new(),
+                name: None,
             })],
         );
 
@@ -158,6 +228,8 @@ mod tests {
                 body: vec![Node::paragraph(vec![InlineNode::Text(
                     "Warning body".to_string(),
                 )])],
+                classes: Vec::new(),
+                name: None,
             })],
         );
 
@@ -180,7 +252,15 @@ mod tests {
 
         // When
         with_ctx(|ctx| {
-            render_admonition(&mut html, kind, title.as_deref(), collapsible, &body, ctx);
+            render_admonition(
+                &mut html,
+                kind,
+                title.as_deref(),
+                collapsible,
+                &PLAIN,
+                &body,
+                ctx,
+            );
         });
 
         // Then
@@ -202,7 +282,15 @@ mod tests {
 
         // When
         with_ctx(|ctx| {
-            render_admonition(&mut html, kind, title.as_deref(), collapsible, &body, ctx);
+            render_admonition(
+                &mut html,
+                kind,
+                title.as_deref(),
+                collapsible,
+                &PLAIN,
+                &body,
+                ctx,
+            );
         });
 
         // Then
@@ -281,6 +369,8 @@ mod tests {
                 body: vec![Node::paragraph(vec![InlineNode::Text(
                     "The other page.".to_string(),
                 )])],
+                classes: Vec::new(),
+                name: None,
             })],
         );
 
@@ -339,6 +429,8 @@ mod tests {
                         },
                     ],
                 }],
+                classes: Vec::new(),
+                name: None,
             })],
         );
 
@@ -362,7 +454,7 @@ mod tests {
         )])];
 
         // When
-        with_ctx(|ctx| render_seealso(&mut html, &body, ctx));
+        with_ctx(|ctx| render_seealso(&mut html, &PLAIN, &body, ctx));
 
         // Then
         assert!(html.contains("<div class=\"admonition seealso\""));
@@ -397,5 +489,44 @@ mod tests {
         assert!(!result.contains("Unix, Windows"));
         assert!(!result.contains("Greeting utilities."));
         assert!(!result.contains("Deprecated"));
+    }
+
+    #[test]
+    fn test_a_box_has_its_classes_and_its_id_behind_the_class_of_its_kind() {
+        // Given
+        let classes = || vec!["tip".to_string(), "a\"".to_string()];
+        let name = |name: &str| Some(Named::unplaced(TargetName::new(name)));
+        let admonition = |collapsible, id: &str| Directive::Admonition {
+            kind: rinx_ast::AdmonitionKind::Admonition,
+            title: Some(vec![InlineNode::Text("T".to_string())]),
+            collapsible,
+            classes: classes(),
+            name: name(id),
+            body: Vec::new(),
+        };
+        let document = rinx_ast::Document::new(
+            "a.rst".to_string(),
+            vec![
+                Node::directive(admonition(None, "One")),
+                Node::directive(admonition(Some(true), "Two")),
+                Node::directive(Directive::SeeAlso {
+                    classes: classes(),
+                    name: name("Three"),
+                    body: Vec::new(),
+                }),
+            ],
+        );
+
+        // When
+        let html = crate::render(&document, &ProjectIndex::default(), "a.rst").html;
+
+        // Then
+        for tag in [
+            "<div class=\"admonition admonition tip a&quot;\" id=\"one\">",
+            "<details class=\"admonition admonition tip a&quot;\" id=\"two\" open>",
+            "<div class=\"admonition seealso tip a&quot;\" id=\"three\">",
+        ] {
+            assert!(html.contains(tag), "{tag}: {html}");
+        }
     }
 }

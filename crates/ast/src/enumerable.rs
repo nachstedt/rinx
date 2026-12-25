@@ -278,6 +278,8 @@ mod tests {
             Node::Comment,
             Node::directive(Directive::SeeAlso {
                 body: vec![figure(Some("Nested"), None)],
+                classes: Vec::new(),
+                name: None,
             }),
             figure(Some("After"), None),
         ];

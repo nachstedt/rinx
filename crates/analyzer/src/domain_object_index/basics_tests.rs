@@ -739,6 +739,8 @@ fn test_analyze_registers_domain_object_nested_in_admonition_body() {
                     body: vec![],
                 },
             })],
+            classes: Vec::new(),
+            name: None,
         })],
     );
 

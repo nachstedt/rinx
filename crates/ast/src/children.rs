@@ -158,7 +158,7 @@ macro_rules! child_walker {
                 // entity, so it never got folded into one. Its body is still
                 // ordinary content.
                 | Directive::EntitySection { body, .. }
-                | Directive::SeeAlso { body } => visit($child::Nodes(body)),
+                | Directive::SeeAlso { body, .. } => visit($child::Nodes(body)),
                 // Both halves carry markup: the title is inline-parsed, and the
                 // body is ordinary block content.
                 Directive::Dropdown(dropdown) => {
@@ -433,6 +433,8 @@ mod tests {
             title: Some(text("title")),
             collapsible: None,
             body: vec![Node::Comment],
+            classes: Vec::new(),
+            name: None,
         });
         let mut uml = crate::Uml::new(crate::UmlSource::PlantUml, "A -> B".to_string());
         uml.caption = Some(text("caption"));

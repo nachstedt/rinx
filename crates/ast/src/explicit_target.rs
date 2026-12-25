@@ -239,9 +239,10 @@ fn directive_target<'a>(
         }
         Directive::Toctree(toctree) => (toctree.options.name.as_ref(), TargetSite::Span(None)),
         Directive::Contents(contents) => (contents.options.name.as_ref(), TargetSite::Span(None)),
-        Directive::DataTable { name, .. } | Directive::Table { name, .. } => {
-            (name.as_ref(), TargetSite::Block(block))
-        }
+        Directive::DataTable { name, .. }
+        | Directive::Table { name, .. }
+        | Directive::Admonition { name, .. }
+        | Directive::SeeAlso { name, .. } => (name.as_ref(), TargetSite::Block(block)),
         // Not `code.span`: that is the first line of code, where a
         // highlighting failure is reported, while the label is the
         // directive's.
@@ -264,10 +265,8 @@ fn directive_target<'a>(
         Directive::Rubric(rubric) => (rubric.name.as_ref(), TargetSite::Span(rubric.span)),
         // A `.. math::` label is an equation's, in a namespace of its own.
         Directive::Math { .. }
-        | Directive::Admonition { .. }
         | Directive::VersionChange { .. }
         | Directive::EntitySection { .. }
-        | Directive::SeeAlso { .. }
         | Directive::Container { .. }
         | Directive::EntityUpdate(_)
         | Directive::Grid(_)

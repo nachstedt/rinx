@@ -146,6 +146,8 @@ mod tests {
             title: None,
             collapsible: None,
             body: vec![index_directive()],
+            classes: Vec::new(),
+            name: None,
         })];
         let mut counter = 0;
 

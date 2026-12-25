@@ -473,12 +473,12 @@ mod tests {
     #[test]
     fn test_options_and_content_are_positioned_where_they_were_written() {
         // Given — the marker on line 1, an option on line 2, content on 4
-        let input = ".. note:: Text\n   :class: wide\n\n   .. bogus::\n";
+        let input = ".. note:: Text\n   :colour: red\n\n   .. bogus::\n";
 
         // When
         let document = crate::parse_document("index.rst", input);
 
-        // Then — the unsupported option on its line, the unknown directive
+        // Then — the unknown option on its line, the unknown directive
         // on its
         let starts: Vec<Position> = document
             .diagnostics

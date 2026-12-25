@@ -139,6 +139,8 @@ fn test_equations_are_numbered_in_document_order() {
         title: None,
         collapsible: None,
         body: vec![equation("nested", false)],
+        classes: Vec::new(),
+        name: None,
     });
     let nodes = vec![
         equation("first", false),
