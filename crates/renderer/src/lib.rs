@@ -32,6 +32,7 @@ mod numfig_format;
 mod octicon;
 mod page;
 mod page_assets;
+mod raw_markup;
 mod reference_target;
 mod registry_base_url;
 mod reported;
@@ -109,6 +110,9 @@ pub struct RenderOutput {
     /// The parts of [`Self::html`] that are no text of the document, each as
     /// it is written there: see [`render_search_document`], which drops them.
     pub(crate) unsearched: std::collections::BTreeSet<String>,
+    /// [`Self::html`] with marks around the author's HTML that the search is
+    /// not to read as it stands (see [`raw_markup`]), if there is any.
+    pub(crate) marked_html: Option<String>,
 }
 
 /// Shared rendering state threaded through the node traversal.
@@ -254,6 +258,8 @@ pub(crate) struct RenderCtx<'a> {
     /// The HTML written so far that a full-text search is not to read — see
     /// [`RenderCtx::leave_unsearched`].
     pub unsearched: &'a mut std::collections::BTreeSet<String>,
+    /// How many pieces of raw HTML [`raw_markup::write_raw_html`] has marked.
+    pub marked_pieces: usize,
     /// `numfig`'s settings and this page's caption numbers.
     pub numbering: &'a numbering::Numbering<'a>,
     /// The names every domain object on the page is qualified to, and the
@@ -506,10 +512,16 @@ pub fn render_with_page_assets(
         target_ids: &mut std::collections::BTreeSet::new(),
         anchor_ids: &mut std::collections::BTreeSet::new(),
         unsearched: &mut unsearched,
+        marked_pieces: 0,
         scopes,
     };
 
     render_nodes(&mut html, &doc.nodes, &mut ctx);
+    let (html, marked_html) = if ctx.marked_pieces > 0 {
+        (raw_markup::unmarked(&html), Some(html))
+    } else {
+        (html, None)
+    };
 
     RenderOutput {
         html,
@@ -523,6 +535,7 @@ pub fn render_with_page_assets(
         image_errors,
         entity_template_errors,
         unsearched,
+        marked_html,
     }
 }
 

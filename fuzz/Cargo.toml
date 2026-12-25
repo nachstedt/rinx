@@ -21,6 +21,7 @@ cargo-fuzz = true
 arbitrary = { version = "1", features = ["derive"] }
 libfuzzer-sys = "0.4"
 lsp-server = "0.10"
+rinx_ast = { path = "../crates/ast" }
 rinx_lsp = { path = "../crates/lsp" }
 rinx_markdown = { path = "../crates/markdown" }
 rinx_parser = { path = "../crates/parser" }
@@ -54,6 +55,13 @@ bench = false
 [[bin]]
 name = "markdown"
 path = "fuzz_targets/markdown.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_markdown"
+path = "fuzz_targets/parse_markdown.rs"
 test = false
 doc = false
 bench = false

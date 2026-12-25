@@ -43,6 +43,7 @@ their code. The project in `examples/
      team_b/
        BUILD.bazel        the library of team B
        index.rst
+       maintenance.md     a page in Markdown
 
 Each team has a library, with the settings that it likes:
 
@@ -71,8 +72,9 @@ teams, so it depends on their libraries. The site needs only this one:
 rinx_library
 ------------
 
-Parses a set of reStructuredText documents. Its output is a parsed form of each
-document that a ``rinx_site`` renders, not HTML.
+Parses a set of documents, in reStructuredText or :ref:`MyST Markdown
+<compatibility-myst>`. Its output is a parsed form of each document that a
+``rinx_site`` renders, not HTML.
 
 .. list-table::
    :header-rows: 1
@@ -80,8 +82,9 @@ document that a ``rinx_site`` renders, not HTML.
    * - Attribute
      - Description
    * - ``srcs``
-     - The ``.rst`` documents this library owns. Each becomes a page of the
-       site, at its path in the workspace. A document a Bazel rule generates
+     - The ``.rst`` and ``.md`` documents this library owns. Each becomes a page
+       of the site, at its path in the workspace, so ``a.rst`` and ``a.md``
+       cannot both be there. A document a Bazel rule generates
        has the path it would have beside its source, and what it names, such as
        an image or a toctree entry, resolves relative to that.
    * - ``deps``
@@ -98,7 +101,7 @@ document that a ``rinx_site`` renders, not HTML.
        directive is written in, or to the source root with a leading ``/``.
        A file a Bazel rule generates is named by its path in the workspace,
        as if it lay beside its source.
-       An ``.rst`` file included this way must not also be in ``srcs``, or it
+       A document included this way must not also be in ``srcs``, or it
        is published as a page of its own too.
    * - ``images``
      - The pictures ``.. image::`` and ``.. figure::`` show. They are copied
@@ -121,7 +124,7 @@ document that a ``rinx_site`` renders, not HTML.
        ``.. req::``; see :ref:`entities`. Every library of a site and the site
        itself must name the same file.
    * - ``jinja``
-     - Whether the ``.rst`` sources are rendered as Jinja templates before they
+     - Whether the sources are rendered as Jinja templates before they
        are parsed, the transform a Sphinx project gets from a ``source-read``
        hook. Off by default, since ``{{`` and ``{%`` are ordinary text in most
        documents. A document holding no Jinja delimiter is not rendered at all.
@@ -140,15 +143,15 @@ document that a ``rinx_site`` renders, not HTML.
        overrides it for the rest of its document; an unknown name fails the
        build.
    * - ``rst_prolog``
-     - A reStructuredText file parsed at the start of every document, after
-       its leading field list, like Sphinx's ``rst_prolog`` (which is a string
+     - A reStructuredText file parsed at the start of every ``.rst`` document,
+       after its leading field list, like Sphinx's ``rst_prolog`` (which is a string
        in ``conf.py``). Typically substitutions, ``.. role::`` definitions and
        link targets every page shares. A mistake in it is reported at its own
        line in this file. It must not also be in ``srcs``, and editing it
        re-parses every document of the library. An ``.. include::`` in it
        resolves against the document, as in Sphinx.
    * - ``rst_epilog``
-     - The same, parsed at the end of every document, like Sphinx's
+     - The same, parsed at the end of every ``.rst`` document, like Sphinx's
        ``rst_epilog``.
    * - ``parse_config``
      - The library's parse configuration, conventionally

@@ -9,6 +9,8 @@ repository.workspace = true
 homepage.workspace = true
 authors.workspace = true
 keywords.workspace = true
+# The test data in it is of others: see THIRD_PARTY.md.
+exclude = ["tests/"]
 
 [dependencies]
 rinx_ast.workspace = true

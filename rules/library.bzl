@@ -1,7 +1,7 @@
 """
 rinx_library rule.
 
-Parses every .rst source file (Phase 1) into a .ast JSON file using the
+Parses every .rst or .md source file (Phase 1) into a .ast JSON file using the
 rinx worker binary and propagates them via RinxInfo.
 """
 
@@ -36,6 +36,20 @@ def _stem(src):
     (`rules/site.bzl`).
     """
     return src.basename.removesuffix("." + src.extension)
+
+def _refuse_two_formats(label, srcs):
+    """Fails where two of `srcs` differ in nothing but their suffix.
+
+    A page's address has no suffix, so both would be the same page. Bazel would
+    say so as well, but of the actions writing its `.ast`.
+    """
+    seen = {}
+    for src in srcs:
+        page = src.short_path.removesuffix("." + src.extension)
+        if page in seen:
+            fail("%s: '%s' and '%s' would both become the page '%s.html'. Rename or remove one of them." %
+                 (label, seen[page], src.short_path, page))
+        seen[page] = src.short_path
 
 def _rinx_library_impl(ctx):
     worker = ctx.executable._worker
@@ -110,6 +124,7 @@ def _rinx_library_impl(ctx):
         allowed_doc_names_list.extend(dep[RinxInfo].direct_doc_names)
     
     allowed_doc_names = depset(allowed_doc_names_list)
+    _refuse_two_formats(ctx.label, ctx.files.srcs)
 
     for src in ctx.files.srcs:
         # Phase 1: parse
@@ -196,7 +211,7 @@ def _rinx_library_impl(ctx):
         #
         # Every declared image joins this action's inputs, because Bazel cannot
         # know at analysis time which of them a document actually embeds — that
-        # is written inside the .rst. Choosing the coarser granularity here is
+        # is written inside the document. Choosing the coarser granularity here is
         # what keeps the *render* action fine-grained: it takes only this
         # sidecar, so an image edit re-runs this cheap AST walk for every
         # document but leaves the bytes identical for every document that does
@@ -296,12 +311,12 @@ rinx_library = rule(
     implementation = _rinx_library_impl,
     attrs = {
         "srcs": attr.label_list(
-            allow_files = [".rst"],
-            doc = "reStructuredText source files owned by this library. Each becomes a page at its path in the workspace. A file a rule generates has the path it would have beside its source, and whatever it names resolves relative to that.",
+            allow_files = [".rst", ".md"],
+            doc = "The documents owned by this library: reStructuredText (`.rst`) or MyST Markdown (`.md`), also side by side. Each becomes a page at its path in the workspace, so `a.rst` and `a.md` cannot both be there. A file a rule generates has the path it would have beside its source, and whatever it names resolves relative to that.",
         ),
         "parse_data": attr.label_list(
             allow_files = True,
-            doc = "Files this library's documents read *at parse time*: the data behind `.. csv-table::`'s `:file:` option, and the sources spliced in by `.. include::` and `.. literalinclude::`. Paths in the document resolve relative to the file the directive was written in (the document, or an including fragment), or to the source root with a leading `/`; declaring the file here is what puts it in the parse action's sandbox. A file a rule generates is named by its path in the workspace too, as if it lay beside its source. An `.rst` included this way must NOT also appear in `srcs` — that would additionally publish it as a page of its own.",
+            doc = "Files this library's documents read *at parse time*: the data behind `.. csv-table::`'s `:file:` option, and the sources spliced in by `.. include::` and `.. literalinclude::`. Paths in the document resolve relative to the file the directive was written in (the document, or an including fragment), or to the source root with a leading `/`; declaring the file here is what puts it in the parse action's sandbox. A file a rule generates is named by its path in the workspace too, as if it lay beside its source. A document included this way must NOT also appear in `srcs` — that would additionally publish it as a page of its own.",
         ),
         "images": attr.label_list(
             allow_files = True,
@@ -325,7 +340,7 @@ rinx_library = rule(
         ),
         "jinja": attr.bool(
             default = False,
-            doc = "Whether this library's `.rst` sources are rendered as Jinja templates before they are parsed — the transform a Sphinx project gets by connecting the `source-read` event in its `conf.py`. Off by default, because a document is free to contain `{{` and `{%` as text and most projects mean nothing by them. The templates an `{% include %}` reads are declared in `parse_data`, like every other file the parser reads, and must not also appear in `srcs`.",
+            doc = "Whether this library's sources are rendered as Jinja templates before they are parsed — the transform a Sphinx project gets by connecting the `source-read` event in its `conf.py`. Off by default, because a document is free to contain `{{` and `{%` as text and most projects mean nothing by them. The templates an `{% include %}` reads are declared in `parse_data`, like every other file the parser reads, and must not also appear in `srcs`.",
         ),
         "jinja_context": attr.string_dict(
             doc = "Names a Jinja-rendered source may read, the way a Sphinx project's `html_context` binds them. Values only; a name bound by neither this nor a `{% set %}` is reported rather than silently rendered as the empty string. Meaningless without `jinja = True`.",
@@ -341,7 +356,7 @@ rinx_library = rule(
         ),
         "rst_prolog": attr.label(
             allow_single_file = True,
-            doc = "reStructuredText parsed at the start of every document of this library, after its leading field list — Sphinx's `rst_prolog`, kept in a file rather than a string. Typically substitutions, `.. role::` definitions and link targets shared by every page. A diagnostic in it names this file. Unlike an `.. include::`, it is parsed with each document rather than spliced into one, so it must not also appear in `srcs`, and editing it re-parses the whole library. An `.. include::` written in it resolves against the document, as in Sphinx.",
+            doc = "reStructuredText parsed at the start of every reStructuredText document of this library, after its leading field list — Sphinx's `rst_prolog`, kept in a file rather than a string. Typically substitutions, `.. role::` definitions and link targets shared by every page. A diagnostic in it names this file. Unlike an `.. include::`, it is parsed with each document rather than spliced into one, so it must not also appear in `srcs`, and editing it re-parses the whole library. An `.. include::` written in it resolves against the document, as in Sphinx.",
         ),
         "parse_config": attr.label(
             allow_single_file = [".toml"],
@@ -359,7 +374,7 @@ rinx_library = rule(
         ),
     },
     doc = """
-Parses a set of reStructuredText files into AST files (Phase 1).
+Parses a set of reStructuredText and MyST Markdown files into AST files (Phase 1).
 
 Diagrams are opt-in with `diagrams = True`; see that attribute. Note this rule
 does *not* compile them itself. A `.. needuml::` is expanded
@@ -368,7 +383,7 @@ been indexed, so diagram compilation belongs to `rinx_site` — and a
 plain `.. plantuml::` goes the same way, because two compile paths would mean
 two hash populations and the compiled set could drift from the validated one.
 
-Each .rst file becomes an independently cacheable .ast file. Declare
+Each file becomes an independently cacheable .ast file. Declare
 strict structural dependencies (i.e. targets included in a `.. toctree::`) in `deps`.
 Standard cross-references/hyperlinks do not need to be declared in `deps` as they are
 resolved late during the site rendering phase.

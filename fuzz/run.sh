@@ -6,6 +6,7 @@
 #   ./run.sh lsp_session 600
 #   ./run.sh pyconf 60
 #   ./run.sh markdown 60
+#   ./run.sh parse_markdown 60
 #
 # New inputs collect in corpus/<target>; a crashing one lands in
 # artifacts/<target>/, and `cargo fuzz run <target> <file>` replays it.
@@ -34,9 +35,10 @@ case "$target" in
     exec cargo fuzz run --target "$host" pyconf "corpus/pyconf" ../crates/pyconf/testdata -- \
       -max_len=8192 -max_total_time="$seconds"
     ;;
-  # The Markdown this repository has as seeds.
-  markdown)
-    exec cargo fuzz run --target "$host" markdown "corpus/markdown" ../docs ../crates/markdown/tests/spec \
+  # The Markdown this repository has as seeds: `markdown` is the grammar alone,
+  # `parse_markdown` what the parser makes of it.
+  markdown | parse_markdown)
+    exec cargo fuzz run --target "$host" "$target" "corpus/$target" ../docs ../crates/markdown/tests/spec \
       ../crates/markdown/tests/myst -- \
       -dict=dictionaries/markdown.dict -max_len=4096 -max_total_time="$seconds"
     ;;

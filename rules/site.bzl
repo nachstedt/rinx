@@ -95,7 +95,14 @@ def _rinx_site_impl(ctx):
     # message, two actions writing one file, would name neither the document
     # nor the way out.
     if ctx.attr.search:
+        # Without the search, a site may have one file from two libraries.
+        owners = {}
         for ast_file in ast_list:
+            if ast_file.short_path in owners:
+                fail(("%s: %s and %s both have a document '%s', which would be one page. A `.rst` and " +
+                      "a `.md` document of one name are that, too. Rename or remove one of them.") %
+                     (ctx.label, owners[ast_file.short_path], ast_file.owner, ast_file.short_path.removesuffix(".ast")))
+            owners[ast_file.short_path] = ast_file.owner
             if ast_file.short_path == "search.ast":
                 fail(("%s: the document 'search' in the workspace's root is written to search.html, " +
                       "where the site's search page goes. Rename the document, or set `search = False` " +

@@ -2,6 +2,10 @@ load("@rinx//:defs.bzl", "rinx_library")
 
 rinx_library(
     name = "docs",
-    srcs = glob(["*.rst"]),
+    # This team writes some pages in Markdown.
+    srcs = glob([
+        "*.md",
+        "*.rst",
+    ]),
     visibility = ["//visibility:public"],
 )

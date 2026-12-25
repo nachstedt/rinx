@@ -336,6 +336,17 @@ bytes of an embedded image. And since Pagefind joins the text of neighbouring
 inline elements, it puts a space between the type, title and id in an entity's
 header, which only the stylesheet sets apart.
 
+Raw HTML, which only Markdown can hold (ADR-054), says nothing to Pagefind: a
+single `data-pagefind-body` would take every page without one out of the index.
+In this file, and never on the page, the names of such attributes are therefore
+broken, and the tags `<html>`, `<head>` and `<body>` renamed: Pagefind stops
+reading at a stray one, which a browser ignores. This is done to the text of the
+raw HTML alone, wherever such a name stands in it, and not only where a tag is
+open: a comment or a quoted value may start in one piece of raw HTML and end in
+another. `data-pagefind-` becomes `data-pagefind&#45;`, which shows the same in a
+text and is no attribute of Pagefind's in a tag. Scripts, styles and comments are passed over by Pagefind
+itself, and what an unclosed one swallows cannot be read on the page either.
+
 For CPython the bundle is 8.4 MB, and a search takes 50 ms (median) on a local
 server. A search loads only the parts it needs. Indexing takes 6 s and
 about 550 MB of memory at its peak. The command line takes 3 s, as it parses

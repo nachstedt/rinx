@@ -158,6 +158,14 @@ too, so these cases are under that licence.
 All of these are test data only: no binary contains them, and the published
 crate leaves them out.
 
+## Test data of MyST-Parser
+
+`docutil_syntax_elements.md` and `tables.md` in `crates/parser/tests/myst/` are
+unchanged test fixtures of
+[MyST-Parser](https://github.com/executablebooks/MyST-Parser) 5.2.1 (MIT,
+Copyright (c) 2020 ExecutableBookProject). They are test data only: no binary
+contains them, and the published crate leaves them out.
+
 ## Everything else
 
 The remaining dependencies are listed in each crate's `Cargo.toml` and resolved
