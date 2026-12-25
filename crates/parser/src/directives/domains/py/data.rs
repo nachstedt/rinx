@@ -4,18 +4,18 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::{DirectiveOptions, directive_options};
 use crate::directives::spec::{Arguments, DirectiveSpec};
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::{DescriptionFlags, DomainObjectBody, NonEmptyVector};
 
 /// Parses a `.. py:data::` body: its option block, then its content.
 pub(crate) fn parse_py_data(
     signatures: NonEmptyVector<String>,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> DomainObjectBody {
     let parsed =
-        parse_object_body::<DataOptions>("py:data", invocation, adornment_order, diagnostics);
+        parse_object_body::<DataOptions>("py:data", invocation, section_levels, diagnostics);
     DomainObjectBody::PyData {
         flags: parsed.flags,
         module: parsed.options.module,

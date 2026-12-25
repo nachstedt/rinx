@@ -13,7 +13,7 @@ use super::options::{ListTableOption, SharedTableOptions, parse_list_table_optio
 use crate::directives::error_node::malformed_directive;
 use crate::directives::options::DirectiveOptions;
 use crate::directives::table_widths::widths_for_columns;
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 
 /// This directive's entry in the table of directives this build implements.
 pub(in crate::directives) const LIST_TABLE_SPEC: DirectiveSpec = DirectiveSpec {
@@ -33,7 +33,7 @@ pub(in crate::directives) fn interpret_list_table(
 ) -> Vec<rinx_ast::Node> {
     single(parse_list_table(
         input,
-        state.adornment_order,
+        state.section_levels,
         state.diagnostics,
     ))
 }
@@ -43,7 +43,7 @@ pub(in crate::directives) fn interpret_list_table(
 /// rather than character-art.
 pub(in crate::directives) fn parse_list_table(
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     let ctx = &invocation.ctx;
@@ -51,7 +51,7 @@ pub(in crate::directives) fn parse_list_table(
 
     let options = parse_list_table_options(&invocation.options, diagnostics, ctx);
 
-    let body_nodes = invocation.content().parse(adornment_order, diagnostics);
+    let body_nodes = invocation.content().parse(section_levels, diagnostics);
 
     let [
         Node::BulletList {
@@ -203,7 +203,7 @@ mod tests {
     }
 
     fn parse(body_lines: &[&str]) -> (Directive, Diagnostics) {
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
         let ctx = ParseCtx::with_domain(Domain::Py);
         let written = crate::directives::rst_block::written_after_blank(body_lines);
@@ -215,7 +215,7 @@ mod tests {
             &mut diagnostics,
             &ctx,
         );
-        let directive = parse_list_table(&invocation, &mut adornment_order, &mut diagnostics);
+        let directive = parse_list_table(&invocation, &mut section_levels, &mut diagnostics);
         (directive, diagnostics)
     }
 
@@ -255,7 +255,7 @@ mod tests {
     fn test_parse_list_table_with_title() {
         // Given
         let body_lines = vec!["   * - Cell"];
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
 
         // When
@@ -269,7 +269,7 @@ mod tests {
             &mut diagnostics,
             &ctx,
         );
-        let directive = parse_list_table(&invocation, &mut adornment_order, &mut diagnostics);
+        let directive = parse_list_table(&invocation, &mut section_levels, &mut diagnostics);
 
         // Then
         if let Directive::DataTable { title, .. } = directive {

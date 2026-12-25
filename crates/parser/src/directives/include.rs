@@ -34,8 +34,8 @@ use crate::directives::error_node::{malformed_directive, malformed_node};
 use crate::directives::options::{
     DirectiveOptions, OptionLine, classify_options, directive_options,
 };
-use crate::headings::Adornment;
 use crate::include_stack::{IncludedPart, find_include_cycle};
+use crate::section_levels::SectionLevels;
 
 use super::code_block::{Clip, ClippedText, LineNumbering, check_encoding};
 use crate::tab_expansion::{TabWidth, expand_tabs};
@@ -90,7 +90,7 @@ pub(in crate::directives) fn interpret_include(
     input: &DirectiveInvocation<'_, '_>,
     state: &mut ParseState<'_>,
 ) -> Vec<rinx_ast::Node> {
-    parse_include(input, state.adornment_order, state.diagnostics)
+    parse_include(input, state.section_levels, state.diagnostics)
 }
 
 /// Parses a `.. include::`, returning the nodes its file contributed.
@@ -102,7 +102,7 @@ pub(in crate::directives) fn interpret_include(
 /// into a failed build.
 pub(in crate::directives) fn parse_include(
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Vec<Node> {
     let argument = invocation.argument(0);
@@ -198,7 +198,7 @@ pub(in crate::directives) fn parse_include(
 
     // The included text is parsed under a context that starts again at line 1
     // and stamps this file onto every span it builds, so a diagnostic from
-    // inside the fragment names the fragment. `adornment_order` is *not*
+    // inside the fragment names the fragment. `section_levels` is *not*
     // reset: an included section heading takes its level from the document's
     // own adornment sequence, which is what makes transclusion transparent.
     // A selection is rebased on the line it starts at, so a position inside it
@@ -216,7 +216,7 @@ pub(in crate::directives) fn parse_include(
     let included_ctx = file_ctx.with_tab_columns(&expansion.columns);
     let text = vertical_whitespace_as_spaces(&expansion.text);
     let lines: Vec<&str> = text.lines().collect();
-    parse_blocks(&lines, adornment_order, diagnostics, &included_ctx)
+    parse_blocks(&lines, section_levels, diagnostics, &included_ctx)
 }
 
 /// Why `part`, whose `length` bytes would be parsed, must not be included:
@@ -600,7 +600,7 @@ mod tests {
         );
 
         // Then — the fragment's heading takes its level from the document's
-        // own adornment order, which is what makes transclusion transparent
+        // own section levels, which is what makes transclusion transparent
         let levels: Vec<u8> = document
             .nodes
             .iter()

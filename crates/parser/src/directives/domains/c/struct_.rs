@@ -4,7 +4,7 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::DirectiveOptions;
 use crate::directives::spec::{Arguments, DirectiveSpec};
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::{CSignature, DomainObjectBody, NonEmptyVector};
 
 /// Parses a `.. c:struct::` body: the object-description flags, then its
@@ -12,11 +12,11 @@ use rinx_ast::{CSignature, DomainObjectBody, NonEmptyVector};
 pub(crate) fn parse_c_struct(
     signatures: NonEmptyVector<CSignature>,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> DomainObjectBody {
     let parsed =
-        parse_object_body::<CObjectOptions>("c:struct", invocation, adornment_order, diagnostics);
+        parse_object_body::<CObjectOptions>("c:struct", invocation, section_levels, diagnostics);
     DomainObjectBody::CStruct {
         signatures,
         flags: parsed.flags,

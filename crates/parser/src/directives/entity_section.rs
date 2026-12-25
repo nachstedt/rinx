@@ -64,7 +64,7 @@ pub(in crate::directives) fn parse_entity_section(
     };
     Directive::EntitySection {
         name: name.to_string(),
-        body: content.parse(state.adornment_order, state.diagnostics),
+        body: content.parse(state.section_levels, state.diagnostics),
         span: invocation.span,
     }
 }

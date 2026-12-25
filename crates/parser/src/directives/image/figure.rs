@@ -19,7 +19,7 @@ use crate::directives::error_node::malformed_node;
 use crate::directives::options::{
     DirectiveOptions, OptionLine, classify_options, directive_options,
 };
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 
 use super::image_directive::{image_uri, report_option_conflicts};
 use super::options::{
@@ -94,7 +94,7 @@ struct FigureBody {
 /// inside a legend depends on it.
 fn split_caption_and_legend(
     lines: &[String],
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> FigureBody {
@@ -108,7 +108,7 @@ fn split_caption_and_legend(
 
     let content_lines: Vec<&str> = lines[first_content..].iter().map(String::as_str).collect();
     let content_ctx = ctx.nested(first_content, 0);
-    let mut nodes = parse_blocks(&content_lines, adornment_order, diagnostics, &content_ctx);
+    let mut nodes = parse_blocks(&content_lines, section_levels, diagnostics, &content_ctx);
 
     // An empty comment suppresses the caption, so everything below it is
     // legend. It is dropped rather than kept: a `Node::Comment` in the legend
@@ -161,7 +161,7 @@ pub(in crate::directives) fn interpret_figure(
 ) -> Vec<rinx_ast::Node> {
     single(parse_figure_directive(
         input,
-        state.adornment_order,
+        state.section_levels,
         state.diagnostics,
     ))
 }
@@ -173,7 +173,7 @@ pub(in crate::directives) fn interpret_figure(
 /// figure.
 pub(in crate::directives) fn parse_figure_directive(
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     let ctx = &invocation.ctx;
@@ -193,7 +193,7 @@ pub(in crate::directives) fn parse_figure_directive(
     report_option_conflicts(&image, option_lines, DIRECTIVE, diagnostics, ctx);
 
     let content = invocation.content();
-    let body = split_caption_and_legend(&content.lines, adornment_order, diagnostics, &content.ctx);
+    let body = split_caption_and_legend(&content.lines, section_levels, diagnostics, &content.ctx);
 
     Directive::Figure(Box::new(Figure {
         image,
@@ -213,7 +213,7 @@ mod tests {
 
     fn parse(argument: &str, body: &[&str]) -> (Directive, Diagnostics) {
         let mut diagnostics = Diagnostics::default();
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let ctx = ParseCtx::with_domain(Domain::Py);
         let written = crate::directives::rst_block::written_after_blank(body);
         let invocation = crate::directives::rst_block::test_invocation(
@@ -224,7 +224,7 @@ mod tests {
             &mut diagnostics,
             &ctx,
         );
-        let directive = parse_figure_directive(&invocation, &mut adornment_order, &mut diagnostics);
+        let directive = parse_figure_directive(&invocation, &mut section_levels, &mut diagnostics);
         (directive, diagnostics)
     }
 

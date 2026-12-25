@@ -5,7 +5,7 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
 use rinx_ast::{DomainObjectBody, NonEmptyVector};
 
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 
 use super::c::parse_c_domain_object;
 use super::object_type::DirectiveObjectType;
@@ -19,7 +19,7 @@ use super::std_::cmdoption::parse_cmdoption;
 pub(crate) fn parse_domain_object(
     object_type: DirectiveObjectType,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> DomainObjectBody {
     let signature_span = invocation.span;
@@ -39,14 +39,14 @@ pub(crate) fn parse_domain_object(
             object_type,
             &signatures,
             invocation,
-            adornment_order,
+            section_levels,
             diagnostics,
             signature_span,
         ),
         DirectiveObjectType::StdCmdoption => parse_cmdoption(
             signatures,
             invocation,
-            adornment_order,
+            section_levels,
             diagnostics,
             signature_span,
         ),
@@ -54,7 +54,7 @@ pub(crate) fn parse_domain_object(
             object_type,
             signatures,
             invocation,
-            adornment_order,
+            section_levels,
             diagnostics,
         ),
     }
@@ -104,7 +104,7 @@ mod tests {
         let object_type = DirectiveObjectType::PyFunction;
         let signature = "greet(name)".to_string();
         let body_lines = vec!["   Greets the given name."];
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
 
         // When
@@ -121,7 +121,7 @@ mod tests {
         let domain_object = parse_domain_object(
             object_type,
             &invocation,
-            &mut adornment_order,
+            &mut section_levels,
             &mut diagnostics,
         );
 
@@ -150,7 +150,7 @@ mod tests {
         let object_type = DirectiveObjectType::CFunction;
         let signature = "int add(int a, int b)".to_string();
         let body_lines = vec!["   * Adds two numbers.", "   * Returns their sum."];
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
 
         // When
@@ -167,7 +167,7 @@ mod tests {
         let domain_object = parse_domain_object(
             object_type,
             &invocation,
-            &mut adornment_order,
+            &mut section_levels,
             &mut diagnostics,
         );
 
@@ -185,7 +185,7 @@ mod tests {
         let object_type = DirectiveObjectType::PyFunction;
         let signature = "greet(name)".to_string();
         let body_lines: Vec<&str> = vec![];
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
 
         // When
@@ -202,7 +202,7 @@ mod tests {
         let domain_object = parse_domain_object(
             object_type,
             &invocation,
-            &mut adornment_order,
+            &mut section_levels,
             &mut diagnostics,
         );
 
@@ -219,7 +219,7 @@ mod tests {
         let object_type = DirectiveObjectType::PyFunction;
         let signature = "greet(name)".to_string();
         let body_lines = vec!["     Indented more than needed."];
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
 
         // When
@@ -236,7 +236,7 @@ mod tests {
         let domain_object = parse_domain_object(
             object_type,
             &invocation,
-            &mut adornment_order,
+            &mut section_levels,
             &mut diagnostics,
         );
 
@@ -265,7 +265,7 @@ mod tests {
         let object_type = DirectiveObjectType::PyFunction;
         let signature = "greet(name)".to_string();
         let body_lines = vec!["   First line normal indent.", "  éfoo"];
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
 
         // When parsing the domain object body
@@ -282,7 +282,7 @@ mod tests {
         let domain_object = parse_domain_object(
             object_type,
             &invocation,
-            &mut adornment_order,
+            &mut section_levels,
             &mut diagnostics,
         );
 

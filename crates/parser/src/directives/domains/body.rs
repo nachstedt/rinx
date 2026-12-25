@@ -12,7 +12,7 @@
 use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::{DirectiveOptions, classify_options, directive_options};
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::{DescriptionFlag, DescriptionFlags, Node};
 
 directive_options! {
@@ -82,7 +82,7 @@ pub(super) struct ObjectBody<O> {
 pub(super) fn parse_object_body<O: ObjectOptions>(
     directive: &str,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> ObjectBody<O> {
     let mut options = O::default();
@@ -95,7 +95,7 @@ pub(super) fn parse_object_body<O: ObjectOptions>(
 
     let content = invocation
         .content_with_enclosing_titles()
-        .parse(adornment_order, diagnostics);
+        .parse(section_levels, diagnostics);
     ObjectBody {
         options,
         flags,
