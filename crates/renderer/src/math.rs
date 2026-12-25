@@ -11,6 +11,10 @@
 //! rinx diagnostic instead of a silent failure in someone's browser.
 //! See `docs/decisions/004-math-rendering.md`.
 
+mod meaning;
+mod nesting;
+mod tokens;
+
 use std::cell::OnceCell;
 
 use math_core::{LatexToMathML, MathCoreConfig, MathDisplay, TaggingStrategy};
@@ -125,6 +129,13 @@ fn convert(
     display: MathDisplay,
     place: MathDisplay,
 ) -> Result<String, MathFailure> {
+    if let Err(too_much) = nesting::levels(latex) {
+        let message = too_much.message();
+        return Err(MathFailure {
+            html: refused_latex(latex, place, &message),
+            message,
+        });
+    }
     match converter.convert_with_local_state(latex, display) {
         Ok(result) => Ok(result.mathml),
         Err(error) => Err(MathFailure {
@@ -132,6 +143,18 @@ fn convert(
             message: error.error_message(),
         }),
     }
+}
+
+/// `latex` as it is written with `message` as a tooltip, as `math-core` shows
+/// what it rejects.
+fn refused_latex(latex: &str, place: MathDisplay, message: &str) -> String {
+    let tag = match place {
+        MathDisplay::Block => "p",
+        MathDisplay::Inline => "span",
+    };
+    let message = html_escape::encode_double_quoted_attribute(message);
+    let latex = html_escape::encode_text(latex);
+    format!("<{tag} class=\"math-error\" title=\"{message}\"><code>{latex}</code></{tag}>")
 }
 
 /// Joins the parts of a math body into the single LaTeX string the backend is
@@ -390,6 +413,28 @@ mod tests {
             "{}",
             failure.message
         );
+    }
+
+    #[test]
+    fn test_a_formula_that_nests_too_deeply_is_shown_as_it_is_written() {
+        // Given
+        let renderer = MathRenderer::new();
+        let latex = "{".repeat(20_000) + "\"<";
+
+        // When
+        let block = renderer.to_html(&latex, MathDisplay::Block);
+        let inline = renderer.to_html_within_text(&latex, MathDisplay::Block);
+
+        // Then
+        let block = block.expect_err("it nests too deeply");
+        assert!(block.message.contains("32 levels"), "{}", block.message);
+        let title = format!("title=\"{}\"", block.message);
+        let start = format!("<p class=\"math-error\" {title}><code>{{{{");
+        assert!(block.html.starts_with(&start));
+        assert!(block.html.ends_with("{\"&lt;</code></p>"));
+        let inline = inline.expect_err("it nests too deeply").html;
+        assert!(inline.starts_with("<span class=\"math-error\""));
+        assert!(inline.ends_with("</code></span>"));
     }
 
     #[test]

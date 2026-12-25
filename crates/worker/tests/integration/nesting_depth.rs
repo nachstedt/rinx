@@ -9,6 +9,7 @@
 //!
 //! Emphasis and links nest as well, inside the deepest block. Only Markdown
 //! can write that, so those trees are made by hand for the constructs of RST.
+//! In that text stands a formula, whose LaTeX nests as deeply as it may.
 
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Document, Domain, HyperlinkTarget, InlineNode, MAX_INLINE_NESTING,
@@ -406,8 +407,18 @@ fn nested_inline(core: Vec<InlineNode>, levels: usize) -> Vec<InlineNode> {
     })
 }
 
+/// A formula that nests as deeply as one may.
+fn deepest_formula() -> InlineNode {
+    InlineNode::Math {
+        latex: format!("{}x{}", r"\frac{".repeat(16), "}{y}".repeat(16)),
+        display: false,
+        span: None,
+    }
+}
+
 /// As many levels of the construct `nest` writes as the parser follows, the
-/// text in the innermost one nested as deeply as inline content may be.
+/// text in the innermost one nested as deeply as inline content may be, and
+/// the deepest formula behind it.
 fn deepest(path: &str, nest: Nest) -> Parsed {
     let (mut followed, mut cut_off) = (0, LEVELS);
     while cut_off - followed > 1 {
@@ -422,7 +433,9 @@ fn deepest(path: &str, nest: Nest) -> Parsed {
     let mut deepened = 0;
     for_each_inline_list_mut(&mut parsed.document.nodes, &mut |inlines| {
         if inline_plain_text(inlines) == "innermost" {
-            *inlines = nested_inline(std::mem::take(inlines), MAX_INLINE_NESTING);
+            let mut core = std::mem::take(inlines);
+            core.push(deepest_formula());
+            *inlines = nested_inline(core, MAX_INLINE_NESTING);
             deepened += 1;
         }
     });
@@ -438,7 +451,8 @@ fn test_the_deepest_text_in_the_deepest_block_builds_to_a_page() {
         let built = on_a_small_stack(name, move || build(deepest(path, nest)));
 
         // Then — the outermost link alone is left of them
-        assert!(built.html.contains("<em>innermost</em>"), "{name}");
+        assert!(built.html.contains("<em>innermost<span"), "{name}");
+        assert_eq!(built.html.matches("<mfrac>").count(), 16, "{name}");
         assert_eq!(built.html.matches("href=\"#").count(), 1, "{name}");
         assert!(
             built.json_nesting < MAX_JSON_NESTING,

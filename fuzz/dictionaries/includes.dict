@@ -66,3 +66,15 @@
 "\\begin{align}\x0a"
 "\\end{align}\x0a"
 "~~"
+
+# LaTeX that nests, which the build hands to a recursive reader.
+"{{{{{{{{"
+"}}}}}}}}"
+"\\frac{\\frac{\\frac{"
+"\\hat\\hat\\hat\\hat"
+"x^{x^{x^{x^{"
+"\\left(\\left(\\left("
+"\\begin{matrix}\\begin{matrix}"
+"\\displaystyle x\\displaystyle x"
+"(((((((("
+"\\def\\a{\\hat\\a}\\a"
