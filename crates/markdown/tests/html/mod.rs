@@ -80,6 +80,10 @@ impl Writer<'_> {
                     self.code(class.as_deref().unwrap_or(""), &fence.content);
                 }
                 BlockKind::Math(math) => self.math(math),
+                BlockKind::Environment(math) => {
+                    let content = escaped(&math.content.joined());
+                    self.write(&["<div class=\"math amsmath\">\n", &content, "\n</div>\n"]);
+                }
                 BlockKind::BlockQuote(blocks) => {
                     self.write(&["<blockquote>\n"]);
                     self.blocks(blocks, false);

@@ -30,8 +30,9 @@ incompatible ways.
   in its front matter. `enable_extensions` turns on `alert` (`> [!NOTE]`),
   `colon_fence` (`:::{note}`, with `colon_fence_exact_match`), `deflist`,
   `strikethrough` (`~~old~~`, with `strikethrough_single_tilde`), `tasklist`
-  (`- [ ] todo`, with `enable_checkboxes`) and `dollarmath` (`$x^2$` and
-  `$$x^2$$ (label)`, with the `dmath_*` settings).
+  (`- [ ] todo`, with `enable_checkboxes`), `dollarmath` (`$x^2$` and
+  `$$x^2$$ (label)`, with the `dmath_*` settings) and `amsmath`
+  (`\begin{align}` without a fence).
 - `:parser:` of `.. include::` and `{include}`, so that a page can include a file
   of the other format: `:parser: myst` or `:parser: rst`.
   `include.unknown-parser` reports a name that is neither.

@@ -403,6 +403,7 @@ New, each added by the step that first needs it:
 | `slug` on `Node::Heading` and `Rubric` | `heading_anchors` |
 | `checkbox` on `ListItem` | `tasklist` |
 | `further_definitions` on `DefinitionListItem`, `classes` on `Node::DefinitionList` | `deflist` |
+| `is_numbered` on `Directive::Math` | a number without a label, `amsmath` |
 | `display` on `InlineNode::Math` | `$$x$$` within a text, `dmath_double_inline` |
 | `InlineNode::Strikethrough` | `strikethrough` |
 | `Directive::Container`, `InlineNode::Span` | `:::name` without braces, `[x]{.class}` |
@@ -743,6 +744,13 @@ refused field is reported and left out rather than failing.
 41. `$$x$$` within a text is a `<span>` in the paragraph. With
     `dmath_double_inline` MyST-Parser puts a block there, a `<div>` in a `<p>`,
     which browsers take out of it.
+42. The id of a numbered environment of `amsmath` is `equation-0`, `equation-1`
+    and so on. MyST-Parser makes a random one for each build. The page shows
+    its number, one for the whole environment. LaTeX numbers each row, and
+    Sphinx's page shows none, though Sphinx counts it.
+43. Where markdown-it-py departs from CommonMark by a slip, rinx follows
+    CommonMark. The plugin for front matter reads the `---` of `- a---` in a
+    list item as its start, and `[a](1 (b)\[c]` loses a part of its text.
 
 ## Alternatives considered
 

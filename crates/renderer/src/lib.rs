@@ -71,7 +71,10 @@ use copied_content::CopiedContent;
 use highlight::Highlighter;
 use math::MathRenderer;
 use resolution::{DomainObjectResolver, OptionResolver};
-use rinx_ast::{Document, LinkAddress, ResolvedLanguage, Rubric, TargetName, TermName};
+use rinx_ast::{
+    Directive, Document, LinkAddress, NumberedEquation, ResolvedLanguage, Rubric, TargetName,
+    TermName,
+};
 use rinx_index::{AnonymousLinks, DocumentHyperlinkTargets, ProjectIndex};
 use rinx_scope::DocumentScopes;
 
@@ -322,7 +325,19 @@ impl<'a> RenderCtx<'a> {
         let anchors = self.anchors;
         anchors
             .equation(label)
+            .map(|equation| equation.id.as_str())
             .filter(|id| self.claim_anchor_id(id))
+    }
+
+    /// The number and id of the equation `directive` is, which it has without
+    /// a label, and whether the page does not hold the id yet.
+    pub(crate) fn claim_unlabelled_equation(
+        &mut self,
+        directive: &Directive,
+    ) -> Option<(&'a NumberedEquation, bool)> {
+        let anchors = self.anchors;
+        let equation = anchors.unlabelled_equation(directive)?;
+        Some((equation, self.claim_anchor_id(&equation.id)))
     }
 
     /// The anchor the general index links an entry to, `id`, to be written —

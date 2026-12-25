@@ -124,11 +124,13 @@ pub enum Feature {
     MathDigits,
     /// `$$x$$` within a text.
     DoubleInlineMath,
+    /// `\begin{align}`.
+    AmsMath,
 }
 
 impl Feature {
     /// Every feature.
-    pub const ALL: [Self; 39] = [
+    pub const ALL: [Self; 40] = [
         Self::IndentedCode,
         Self::Fence,
         Self::BlockQuote,
@@ -168,6 +170,7 @@ impl Feature {
         Self::MathSpaces,
         Self::MathDigits,
         Self::DoubleInlineMath,
+        Self::AmsMath,
     ];
 
     /// The one with this [`name`](Self::name).
@@ -243,6 +246,7 @@ impl Feature {
             Self::MathSpaces => "dmath_allow_space",
             Self::MathDigits => "dmath_allow_digits",
             Self::DoubleInlineMath => "dmath_double_inline",
+            Self::AmsMath => "amsmath",
         }
     }
 

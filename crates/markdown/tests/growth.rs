@@ -217,6 +217,15 @@ fn test_time_to_read_blocks_of_math_grows_with_the_length_of_the_text() {
         ("open math in list items", "", "- $$\n"),
         ("math that ends outside of its item", "", "- $$\na$$\n"),
         ("quotes that end early in math", "", "> $$\nb\n"),
+        ("environments", "", "\\begin{align}\n\\end{align}\n"),
+        ("open environments", "", "\\begin{align}\n"),
+        ("open environments in list items", "", "- \\begin{align}\n"),
+        (
+            "quotes that end early in environments",
+            "",
+            "> \\begin{align}\nb\n",
+        ),
+        ("closed environments", "\\begin{align}\n", "\\end{align*}\n"),
         ("math that is none for what follows it", "", "$$a$$ b\n"),
         ("open labels of math", "$$ a $$ (", "("),
     ];

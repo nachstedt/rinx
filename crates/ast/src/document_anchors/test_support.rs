@@ -29,6 +29,19 @@ pub(super) fn equation(name: &str, nowrap: bool) -> Node {
         parts: Vec::new(),
         label: Some(TargetName::new(name).into()),
         nowrap,
+        is_numbered: false,
+        classes: Vec::new(),
+        span: None,
+    })
+}
+
+/// An equation without a label, which has a number if `is_numbered`.
+pub(super) fn unlabelled_equation(is_numbered: bool) -> Node {
+    Node::directive(Directive::Math {
+        parts: Vec::new(),
+        label: None,
+        nowrap: true,
+        is_numbered,
         classes: Vec::new(),
         span: None,
     })

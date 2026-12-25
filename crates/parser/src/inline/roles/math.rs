@@ -81,6 +81,19 @@ mod tests {
     }
 
     #[test]
+    fn test_math_is_stored_without_the_field_only_markdown_sets() {
+        // Given
+        let result = role_node(":math:`x`", Domain::Py);
+
+        // When
+        let stored = serde_json::to_string(&result).expect("a node serializes");
+
+        // Then
+        assert!(stored.contains("latex"), "{stored}");
+        assert!(!stored.contains("display"), "{stored}");
+    }
+
+    #[test]
     fn test_handle_math_role_does_not_split_an_angle_bracket_as_a_title() {
         // Given LaTeX that looks like an explicit-title override but is an
         // inequality

@@ -9,7 +9,8 @@ use rinx_parser::{ParseCtx, load_parser_config};
 /// The documents `sources`, each a path and a text, read with the extensions
 /// about math, written to an `.ast` and read back.
 fn documents(sources: &[(&str, &str)]) -> Vec<Document> {
-    let config = "[myst]\nenable_extensions = [\"dollarmath\"]\ndmath_double_inline = true\n";
+    let config =
+        "[myst]\nenable_extensions = [\"amsmath\", \"dollarmath\"]\ndmath_double_inline = true\n";
     let config = load_parser_config(config).expect("a valid configuration");
     let ctx = ParseCtx::default().with_parser_config(&config);
     let read = |(path, source): &(&str, &str)| {
@@ -171,4 +172,78 @@ fn test_math_in_a_title_is_in_its_text_but_not_in_its_slug() {
     assert_eq!(index.document_title("a.md"), Some("On x^2 and"));
     assert!(output.html.contains("id=\"on-x-2-and\""), "{}", output.html);
     assert_eq!(output.diagnostics(), []);
+}
+
+#[test]
+fn test_environments_and_labelled_equations_are_counted_together() {
+    // Given — one in a note, and those that have no number
+    let markdown = "\\begin{align}\na &= b \\\\\nc &= d\n\\end{align}\n\n\
+                    \\begin{gather*}\nx\n\\end{gather*}\n\n$$y$$\n\n\
+                    ```{note}\n\\begin{equation}\nz\n\\end{equation}\n```\n\n\
+                    $$w$$ (last)\n\n{eq}`last`\n";
+
+    // When
+    let (pages, found) = site(&[("a.md", markdown)]);
+
+    // Then
+    assert_eq!(found, Vec::<String>::new());
+    assert_eq!(links(&pages[0]), [("a.html#equation-last", "(3)")]);
+    let start = |id: &str| {
+        let class = "math notranslate nohighlight";
+        format!("<div class=\"{class}{id}\">\n<span class=\"eqno\">")
+    };
+    assert!(pages[0].starts_with(&start(" amsmath\" id=\"equation-0")));
+    assert!(pages[0].contains(&start(" amsmath\" id=\"equation-1")));
+    assert!(pages[0].contains(&start("\" id=\"equation-last")));
+    for number in ["(1)", "(2)"] {
+        assert_eq!(pages[0].matches(number).count(), 1, "{}", pages[0]);
+    }
+}
+
+#[test]
+fn test_every_environment_is_drawn_or_reported_where_it_is_written() {
+    // Given
+    let names = "equation multline gather align alignat flalign matrix pmatrix bmatrix Bmatrix \
+                 vmatrix Vmatrix eqnarray";
+    let mut lacking = Vec::new();
+
+    for name in names
+        .split(' ')
+        .flat_map(|name| [name.to_string(), format!("{name}*")])
+    {
+        // When
+        let columns = if name.starts_with("alignat") {
+            "{1}"
+        } else {
+            ""
+        };
+        let markdown = format!("a\n\n  \\begin{{{name}}}{columns}\n  x\n  \\end{{{name}}}\n");
+        let rst = format!(
+            ":orphan:\n\n.. math::\n   :nowrap:\n\n   \\begin{{{name}}}{columns}\n   x\n   \\end{{{name}}}\n"
+        );
+        let (pages, found) = site(&[("a.md", &markdown), ("b.rst", &rst)]);
+
+        // Then — as in reStructuredText
+        assert_eq!(
+            pages[0].contains("<math display=\"block\">"),
+            found.is_empty()
+        );
+        if !found.is_empty() {
+            assert_eq!(
+                found,
+                ["math.invalid-latex 3:3", "math.invalid-latex 6:4"],
+                "{name}"
+            );
+            assert!(
+                pages[0].contains(&format!("\\begin{{{name}}}")),
+                "{}",
+                pages[0]
+            );
+            lacking.push(name);
+        }
+    }
+
+    let expected = "alignat alignat* flalign flalign* matrix* pmatrix* bmatrix* Bmatrix* \
+                    vmatrix* Vmatrix* eqnarray eqnarray*";
+    assert_eq!(lacking.join(" "), expected);
 }
