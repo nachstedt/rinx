@@ -902,8 +902,7 @@ MyST Markdown
 A document whose name ends in ``.md`` is read as `MyST Markdown
 <https://myst-parser.readthedocs.io/>`__, as MyST-Parser reads it for Sphinx. It
 can stand beside ``.rst`` documents, in the same library and in the same toctree.
-This is new, and Markdown links between pages do not work yet. What is missing is
-reported, and shown on the page as you wrote it.
+This is new. What is missing is reported, and shown on the page as you wrote it.
 
 .. list-table::
    :header-rows: 1
@@ -980,10 +979,25 @@ reported, and shown on the page as you wrote it.
      - ✅ ℹ️
      - - They label what follows them, as ``.. _name:`` does.
        - A heading in a quote or a list item starts no section, but can be linked
-         to by its id.
-   * - Links to pages, headings and files
-     - ❌
-     -
+         to: from its own page by its id, from others by its slug.
+   * - Links to pages, headings, labels and files (``[](page.md#heading)``,
+       ``[](#label)``, ``<project:…>``, ``<path:…>``)
+     - ✅ ℹ️
+     - - A heading is linked by its slug, where ``heading_anchors`` under
+         ``[myst]`` in the :ref:`rinx_parser.toml <parser-config>` gives it one, or
+         by its id on the page, which Sphinx reports.
+       - A file must be declared in ``downloads``.
+       - A name of several things leads to none of them. Sphinx takes the first
+         and warns.
+       - A page or name that is missing is reported, and the text stays.
+       - The text of a heading in lower case (``[](<#my heading>)``) is no address
+         for it, as it is with Sphinx. Use its slug or id.
+   * - Links into other sites (``<inv:key:domain:type#name>``, with ``*`` in any
+       part)
+     - ✅ ℹ️
+     - - Matches with different addresses lead to none of them. Sphinx takes the
+         first and warns.
+       - The tooltip is that of every link into an inventory: “(in Python v3.14)”.
    * - Footnotes
      - ❌
      - - Not in reStructuredText either.
