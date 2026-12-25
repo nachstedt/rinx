@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bazel rules — rinx</title>
+  <link rel="stylesheet" href="../default.css">
+  <script defer src="../version_switcher.js"></script>
+  <script defer src="../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../" data-page="../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 current has-children">
+            <a href="rules.html">Bazel rules</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Bazel rules"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="rules.html#several-teams-one-site">Several teams, one site</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="rules.html#rinx-library">rinx_library</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="rules.html#rinx-site">rinx_site</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="rules.html#rinx-inventory">rinx_inventory</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="rules.html#rinx-doctest-tests">rinx_doctest_tests</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="entities/importing.html">&larr; Importing a needs.json</a>
+        <a class="next" href="intersphinx.html">Linking between documentation sites &rarr;</a>
+      </nav>
+      
+      <a id="rules"></a>
+<h1 id="bazel-rules">Bazel rules</h1>
+<p>The rules are loaded from <code>@rinx//:defs.bzl</code>:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">load</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">@rinx//:defs.bzl<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">rinx_doctest_tests<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">rinx_inventory<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">rinx_library<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">rinx_site<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+<p>They work like <code>cc_library</code> and <code>cc_binary</code>. A <code>rinx_library</code> parses a
+set of documents, and a <code>rinx_site</code> assembles libraries into one HTML site.
+Each document is parsed and rendered by an action of its own, so Bazel rebuilds
+only what an edit affects.</p>
+<a id="several-teams"></a>
+<h2 id="several-teams-one-site">Several teams, one site</h2>
+<p>A small project needs one library and one site, in one <code>BUILD.bazel</code>: see
+<a href="getting_started.html#getting-started">Getting started</a>. In a larger one, everyone keeps their documents beside
+their code. The project in <a href="https://github.com/nachstedt/rinx/tree/main/examples">examples/</a> shows how. It is
+<a href="../example-site/examples/index.html">published, too</a>.</p>
+<div class="highlight-none notranslate">
+<div class="highlight hl-code"><pre>
+examples/
+  BUILD.bazel          the site
+  index.rst            its front page
+  rinx.toml            its name and version
+  team_a/
+    BUILD.bazel        the library of team A
+    index.rst
+  team_b/
+    BUILD.bazel        the library of team B
+    index.rst
+    maintenance.md     a page in Markdown
+    checks/
+      BUILD.bazel      a library with other settings
+      index.md</pre></div>
+</div>
+<p>Each team has a library, with the settings that it likes:</p>
+<div class="highlight-python notranslate">
+<div class="code-block-caption"><span class="caption-number">Listing 6 </span><span class="caption-text">examples/team_a/BUILD.bazel</span></div>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">load</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">@rinx//:defs.bzl<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">rinx_library<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+<span class="hl-source hl-python"></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rinx_library</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">name</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">docs<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">srcs</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">glob</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">*.rst<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> This team writes C: a `.. function::` is one of C.</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">default_domain</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">c<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> And it draws diagrams, which Team B does not pay for.</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">diagrams</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">visibility</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">//visibility:public<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+</pre></div>
+</div>
+<p>The front page belongs to a library as well. Its toctree lists the pages of the
+teams, so it depends on their libraries. The site needs only this one:</p>
+<div class="highlight-python notranslate">
+<div class="code-block-caption"><span class="caption-number">Listing 7 </span><span class="caption-text">examples/BUILD.bazel</span></div>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">load</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">@rinx//:defs.bzl<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">rinx_library<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">rinx_site<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+<span class="hl-source hl-python"></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rinx_library</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">name</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">root_docs<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">srcs</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">index.rst<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> The toctree of index.rst leads into these.</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">deps</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span></span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-meta hl-sequence hl-list hl-python">        <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">//examples/team_a:docs<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span></span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-meta hl-sequence hl-list hl-python">        <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">//examples/team_b:docs<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span></span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-meta hl-sequence hl-list hl-python">    <span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+<span class="hl-source hl-python"></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rinx_site</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">name</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">site<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">config</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">rinx.toml<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Those of one library, which the site needs as well.</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">entity_schema</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">//examples/team_b/checks:entities.toml<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">strict_links</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> The libraries of the teams come along with this one.</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">deps</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">:root_docs<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+</pre></div>
+</div>
+<p><code>bazel build //examples:site</code> builds everything, and <code>bazel build
+//examples/team_a:docs</code> checks the documents of team A alone.</p>
+<ul>
+<li><p><strong>A toctree needs a dependency.</strong> If you list a page of another library, add
+the library to <code>deps</code>. If you forget it, the build fails and names the
+library. The editor can <a href="vscode.html#vscode">add it for you</a>.</p>
+</li>
+<li><p><strong>A link does not.</strong> The teams link to each other’s pages as they like, without
+depending on each other.</p>
+</li>
+</ul>
+<h2 id="rinx-library">rinx_library</h2>
+<p>Parses a set of documents, in reStructuredText or <a href="compatibility.html#compatibility-myst">MyST Markdown</a>. Its output is a parsed form of each document that a
+<code>rinx_site</code> renders, not HTML.</p>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>Attribute</p>
+</th>
+<th><p>Description</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>srcs</code></p>
+</td>
+<td><p>The <code>.rst</code> and <code>.md</code> documents this library owns. Each becomes a page
+of the site, at its path in the workspace, so <code>a.rst</code> and <code>a.md</code>
+cannot both be there. A document a Bazel rule generates
+has the path it would have beside its source, and what it names, such as
+an image or a toctree entry, resolves relative to that.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>deps</code></p>
+</td>
+<td><p>Other <code>rinx_library</code> targets whose documents this library’s
+toctrees include. Only toctrees need this: cross-references and links
+between documents are resolved across the whole site without it. A
+toctree naming a document that no library in <code>deps</code> provides fails
+the build.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>parse_data</code></p>
+</td>
+<td><p>Files the documents read while they are parsed: the file behind a
+<code>.. csv-table:: :file:</code>, the sources <code>.. include::</code> and
+<code>.. literalinclude::</code> splice in, and the templates a Jinja
+<code>{% include %}</code> reads. A path resolves relative to the file the
+directive is written in, or to the source root with a leading <code>/</code>.
+A file a Bazel rule generates is named by its path in the workspace,
+as if it lay beside its source.
+A document included this way must not also be in <code>srcs</code>, or it
+is published as a page of its own too.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>images</code></p>
+</td>
+<td><p>The pictures <code>.. image::</code> and <code>.. figure::</code> show. They are copied
+into the site’s <code>_images/</code> directory. An image a document shows but
+that is not declared here fails the site’s build.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>downloads</code></p>
+</td>
+<td><p>The files the <code>:download:</code> role and links in Markdown lead to. They are
+copied into the
+site’s <code>_downloads/</code> directory, keeping their path from the workspace
+root, and are read by nothing else, so editing one re-renders no page.
+A file a document links but that is not declared here fails the site’s
+build as <code>download.undeclared</code>. A Markdown link to a path without
+<code>path:</code> in front is a broken link then (<code>link.broken-markdown</code>), since
+it might be meant for a page.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>diagrams</code></p>
+</td>
+<td><p>Whether the documents may hold PlantUML diagrams (<code>.. uml::</code>,
+<code>.. plantuml::</code> and the entity diagrams). Off by default, so a library
+without diagrams pays nothing for them. A diagram in a library without
+it fails the build, naming this attribute. Keep diagram documents in a
+library of their own to keep the cost on them.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>entity_schema</code></p>
+</td>
+<td><p>The project’s entity schema, which declares directives such as
+<code>.. req::</code>; see <a href="entities/index.html#entities">Entities</a>. Every library of a site and the site
+itself must name the same file.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>jinja</code></p>
+</td>
+<td><p>Whether the sources are rendered as Jinja templates before they
+are parsed, the transform a Sphinx project gets from a <code>source-read</code>
+hook. Off by default, since <code>{{</code> and <code>{%</code> are ordinary text in most
+documents. A document holding no Jinja delimiter is not rendered at all.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>jinja_context</code></p>
+</td>
+<td><p>A dictionary of names a Jinja-rendered document may read, like Sphinx’s
+<code>html_context</code>. A name that nothing binds is reported rather than
+rendered as the empty string.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>default_domain</code></p>
+</td>
+<td><p>The domain unprefixed directives and roles such as <code>.. function::</code>
+belong to: <code>"py"</code> (the default) or <code>"c"</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>default_role</code></p>
+</td>
+<td><p>The role text in single backquotes is read as when no role is written,
+like Sphinx’s <code>default_role</code>: any role rinx knows, such as <code>"any"</code>,
+<code>"py:func"</code> or an entity role. Empty (the default) keeps docutils’
+<code>title-reference</code>, shown as a citation. A <code>.. default-role::</code>
+overrides it for the rest of its document; an unknown name fails the
+build.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>rst_prolog</code></p>
+</td>
+<td><p>A reStructuredText file parsed at the start of every <code>.rst</code> document,
+after its leading field list, like Sphinx’s <code>rst_prolog</code> (which is a string
+in <code>conf.py</code>). Typically substitutions, <code>.. role::</code> definitions and
+link targets every page shares. A mistake in it is reported at its own
+line in this file. It must not also be in <code>srcs</code>, and editing it
+re-parses every document of the library. An <code>.. include::</code> in it
+resolves against the document, as in Sphinx.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>rst_epilog</code></p>
+</td>
+<td><p>The same, parsed at the end of every <code>.rst</code> document, like Sphinx’s
+<code>rst_epilog</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>parse_config</code></p>
+</td>
+<td><p>The library’s parse configuration, conventionally
+<code>rinx_parser.toml</code>: what it tells the parser beyond these attributes
+(see <a href="rules.html#parser-config">Parse configuration</a>). Editing it re-parses every document of the
+library, and only that: the site’s <code>rinx.toml</code> is a separate file,
+read when rendering.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<a id="parser-config"></a>
+<h3 id="parse-configuration">Parse configuration</h3>
+<p>A <code>rinx_parser.toml</code> holds these settings, each of them optional:</p>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> The roles this library&#39;s documents write that rinx does not implement —</span></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> a Sphinx extension of the project&#39;s own would provide them.</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">ignored_roles</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>issue<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>cite:p<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> Whether quotes, dashes and dots in prose become typographic ones.</span></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> The default is true.</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">smartquotes</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">false</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> Whether &quot;()&quot; follows the name a :func: or :meth: reference shows.</span></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> The default is true.</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">add_function_parentheses</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">false</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> How Markdown is read.</span></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-begin hl-toml">[</span><span class="hl-meta hl-tag hl-table hl-toml"><span class="hl-entity hl-name hl-table hl-toml">myst</span></span><span class="hl-punctuation hl-definition hl-table hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">heading_anchors</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-numeric hl-integer hl-toml">3</span></span></pre></div>
+</div>
+<p>An ignored role is shown as its text, as docutils shows a role it has no
+meaning for: <code>:issue:`4321`</code> reads <code>4321</code>, and it is not reported. A role
+rinx neither implements nor ignores keeps the source it was written as, and is
+reported as <code>interpreted.unknown-role</code> (<code>interpreted.unsupported-role</code> for
+one Sphinx defines). A role a <code>.. role::</code> defines
+or the entity schema declares is never ignored, and listing a role rinx
+implements whatever the default domain, an unknown key or a name no role is written with fails the build.</p>
+<p><code>smartquotes</code> is Sphinx’s setting of the same name (see <a href="features/text/typography.html#typography">Quotes, dashes and dots</a>). The
+quotes are English ones, so turn it off for documents in a language quoting
+differently.</p>
+<p><code>add_function_parentheses</code> is Sphinx’s setting of the same name too: by
+default <code>:func:`print`</code> is shown as <code>print()</code>. Turned off, a <code>()</code> the author
+wrote is left out as well. A title of the reference’s own is never changed.</p>
+<p>The settings under <code>[myst]</code> are those of MyST-Parser, without the <code>myst_</code>
+they have in a <code>conf.py</code>. They apply to the library’s Markdown documents:</p>
+<dl>
+<dt><code>heading_anchors</code></dt>
+<dd><p>Down to which level headings get a <em>slug</em>, by which a link names them, such as
+<code>[](#my-heading)</code>. The default is 0, for none. The slug is an id on the page
+as well, unless something else has that id.</p>
+</dd>
+<dt><code>heading_slug_func</code></dt>
+<dd><p>How a slug is made of the heading’s text: <code>"github"</code>, the default,
+<code>"gitlab"</code> or <code>"docutils"</code>, which gives the same ids as in
+reStructuredText. A Python function cannot be named, since rinx runs no
+Python.</p>
+</dd>
+<dt><code>heading_anchors_html_ids</code></dt>
+<dd><p>Set to <code>false</code>, the slugs are only for links between the pages of the site
+and no ids. The default is <code>true</code>.</p>
+</dd>
+<dt><code>all_links_external</code></dt>
+<dd><p>Set to <code>true</code>, every link leads to its address as written, whatever that
+names in the project. The default is <code>false</code>.</p>
+</dd>
+<dt><code>title_to_header</code></dt>
+<dd><p>Set to <code>true</code>, the <code>title</code> in the front matter of a page is also its first
+heading. It may hold markup. The default is <code>false</code>.</p>
+</dd>
+<dt><code>number_code_blocks</code></dt>
+<dd><p>The languages whose code has numbered lines, as written behind a code fence:
+<code>["python", "c"]</code>. A fence without a language counts as one of the last
+<code>{highlight}</code> above it, and as <code>"default"</code> where there is none, also in a
+site that sets <code>highlight_language</code>.</p>
+</dd>
+<dt><code>disable_syntax</code></dt>
+<dd><p>Syntax that is read as text, by the names of the rules of <a href="https://markdown-it-py.readthedocs.io/">markdown-it-py</a>:
+<code>autolink</code>, <code>backticks</code>, <code>blockquote</code>, <code>code</code>, <code>emphasis</code>,
+<code>entity</code>, <code>escape</code>, <code>fence</code>, <code>footnote_def</code>, <code>footnote_ref</code>,
+<code>front_matter</code>, <code>heading</code>, <code>hr</code>, <code>html_block</code>, <code>html_inline</code>,
+<code>image</code>, <code>lheading</code>, <code>link</code>, <code>list</code>, <code>myst_block_break</code>,
+<code>myst_line_comment</code>, <code>myst_role</code>, <code>myst_target</code>, <code>newline</code>,
+<code>reference</code>, <code>table</code>. <code>["code"]</code>, for example, lets text be indented by
+four spaces or more. <code>colon_fence</code>, <code>deflist</code>, <code>strikethrough</code>,
+<code>math_block</code> and <code>math_inline</code>, the two halves of <code>dollarmath</code>, turn an
+extension below off for one page.</p>
+</dd>
+<dt><code>enable_extensions</code></dt>
+<dd><p>Syntax that is not read by default, as a list of these names:</p>
+<dl>
+<dt><code>alert</code></dt>
+<dd><p>A quote starting with <code>&gt; [!NOTE]</code> is a note, as on GitHub. <code>TIP</code>,
+<code>IMPORTANT</code>, <code>WARNING</code> and <code>CAUTION</code> are the others. The line holds
+nothing else.</p>
+</dd>
+<dt><code>colon_fence</code></dt>
+<dd><p>A directive may stand between colons, <code>:::{note}</code> to <code>:::</code>, so that an
+editor shows its content as text. One around others needs more colons than
+they have. <code>:::name</code> without braces puts its content in a <code>&lt;div&gt;</code> with
+the class <code>name</code>. <code>{eval-rst}</code> needs backticks.</p>
+</dd>
+<dt><code>deflist</code></dt>
+<dd><p>A line followed by one starting with <code>:</code> or <code>~</code> and a space is a term
+with its definition. A term may have several. A definition goes on in the
+lines indented as far as its text.</p>
+</dd>
+<dt><code>dollarmath</code></dt>
+<dd><p>LaTeX between dollar signs is a formula: <code>$x^2$</code> in a sentence, and
+<code>$$x^2$$</code> on lines of its own, where <code>$$ (name)</code> at the end numbers it
+for <code>{eq}`name`</code> and <code>[](#name)</code>. A <code>\$</code> is a dollar sign. In
+<code>$5 and $10</code> the <code>5 and</code> would be a formula, but for the settings below.</p>
+</dd>
+<dt><code>strikethrough</code></dt>
+<dd><p>Text between <code>~~</code> is struck out.</p>
+</dd>
+<dt><code>tasklist</code></dt>
+<dd><p>An item of a list may start with a box, <code>- [ ]</code> or <code>- [x]</code>.</p>
+</dd>
+</dl>
+</dd>
+<dt><code>colon_fence_exact_match</code></dt>
+<dd><p>Set to <code>true</code>, a fence of colons ends only at a line with as many colons as
+it began with. By default a longer one ends it too.</p>
+</dd>
+<dt><code>dmath_allow_labels</code>, <code>dmath_allow_space</code>, <code>dmath_allow_digits</code></dt>
+<dd><p>What <code>dollarmath</code> reads as formulas, all <code>true</code> by default. Set to
+<code>false</code>, <code>$$x$$ (name)</code> names nothing, <code>$ x $</code> with a space inside a dollar
+sign is text, and so is <code>1$x$2</code> with a digit outside one. The last two
+leave amounts of money alone.</p>
+</dd>
+<dt><code>dmath_double_inline</code></dt>
+<dd><p>Set to <code>true</code>, <code>$$x$$</code> within a sentence is a formula too, drawn as large as
+one on lines of its own. The default is <code>false</code>.</p>
+</dd>
+<dt><code>strikethrough_single_tilde</code></dt>
+<dd><p>Set to <code>true</code>, <code>strikethrough</code> takes one <code>~</code> for <code>~~</code> as well, and
+three or more are text.</p>
+</dd>
+<dt><code>enable_checkboxes</code></dt>
+<dd><p>Set to <code>true</code>, a reader can click the boxes of <code>tasklist</code>. The page does
+not remember it. The default is <code>false</code>.</p>
+</dd>
+</dl>
+<p>Any other setting or extension of MyST-Parser fails the build, which says why.</p>
+<p>A page may set these itself, under <code>myst</code> in its front matter, but for
+<code>heading_slug_func</code>:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-separator hl-thematic-break hl-markdown"><span class="hl-punctuation hl-definition hl-thematic-break hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">title: My page</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">myst:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">  title_to_header: true</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">  disable_syntax: [html_block]</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-heading hl-2 hl-setext hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-setext hl-markdown">---</span></span></span></span></pre></div>
+</div>
+<p>What it sets replaces what the library says, a list as a whole, for the page and
+the Markdown it includes. A setting under <code>myst</code> in an included file has no
+effect, and neither has one of the page for Markdown that is included in
+reStructuredText. The former is reported as <code>front-matter.invalid-setting</code>, as
+is what is wrong in those of a page, whose other settings apply.</p>
+<p>The language server reads the same file beside a Sphinx project’s <code>conf.py</code>
+(see <a href="vscode.html#vscode">VS Code Extension</a>).</p>
+<h2 id="rinx-site">rinx_site</h2>
+<p>Assembles a site from <code>rinx_library</code> targets: it indexes every document the
+libraries bring in (transitively), renders one page per document, compiles the
+diagrams, and copies the images, the downloads and the stylesheet. The output is the directory
+<code>&lt;name&gt;_site_out</code>. The site also writes an <code>objects.inv</code>, the inventory
+other Sphinx or rinx sites link into it through, available as the target’s
+<code>inventory</code> output group.</p>
+<p>The <code>lsp_manifest</code> output group writes <code>&lt;name&gt;.lsp_manifest.json</code>, which
+tells the language server every library’s sources and parse settings, and the
+site’s configuration, schema and inventories, so the editor reads each
+document as the build does (see <a href="vscode.html#vscode-bazel-projects">Bazel projects</a>). Building the site
+does not write it; the VS Code extension asks for it with
+<code>bazel build --output_groups=lsp_manifest</code>.</p>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>Attribute</p>
+</th>
+<th><p>Description</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>deps</code></p>
+</td>
+<td><p>The <code>rinx_library</code> targets of the site.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>config</code></p>
+</td>
+<td><p>A <code>rinx.toml</code> with the site’s metadata; see <a href="rules.html#site-config">The configuration file</a>
+below. Defaults to one naming the project “Documentation”.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>template</code></p>
+</td>
+<td><p>The MiniJinja HTML template every page is rendered into. Defaults to the
+bundled one, whose sidebar starts collapsed except for the path to the
+current page; every other branch unfolds with its chevron.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>css</code></p>
+</td>
+<td><p>The stylesheet copied into the site. Defaults to the bundled one.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>entity_schema</code></p>
+</td>
+<td><p>The same schema file the libraries name, if they name one.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>entity_templates</code></p>
+</td>
+<td><p>Per-type HTML templates a schema’s <code>template = "name.html"</code> refers to
+by basename. Omit it for the built-in rendering.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>inventories</code></p>
+</td>
+<td><p><code>rinx_inventory</code> targets: other sites this one links into. See
+<a href="intersphinx.html#intersphinx">Linking between documentation sites</a>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>domain_indices</code></p>
+</td>
+<td><p>The domain index pages the site writes, named as Sphinx’s
+<code>html_domain_indices</code> names them. Only <code>"py-modindex"</code> exists: the
+Python Module Index, listing every <code>.. py:module::</code> with its
+<code>:synopsis:</code>, <code>:platform:</code> and <code>:deprecated:</code>, and linked from
+every page’s sidebar. A package’s submodules fold behind a toggle.
+<code>:ref:`py-modindex`</code> and <code>:ref:`modindex`</code> link it. Off by default,
+unlike Sphinx: Bazel declares every page before reading any document,
+and a site without Python has no use for one.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>search</code></p>
+</td>
+<td><p>Whether the site has a <a href="features/search.html#search-guide">search</a>. On by default, as
+in Sphinx. The site then has the files <code>search.html</code>, <code>search.js</code>
+and <code>search_symbols.js</code> and the directory <code>_search</code>, with the index
+of the full text and the licences of its code.</p>
+<p>The index is built by <a href="https://pagefind.app">Pagefind</a>, which Bazel
+downloads for Linux and macOS on x86-64 and ARM. A build on another
+platform needs <code>False</code>. With that, nothing of the search is written,
+linked or downloaded.</p>
+<p>A document <code>search.rst</code> in the workspace’s root, or one in a directory
+<code>_search</code> there, would be written to the same place, and fails the
+build. Rename it, or turn the search off.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>strict_links</code></p>
+</td>
+<td><p>If <code>True</code>, a broken cross-reference fails the build instead of only
+printing a warning. Off by default.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<a id="site-config"></a>
+<h3 id="the-configuration-file">The configuration file</h3>
+<p>The site’s <code>config</code> is a TOML file holding metadata only. It never contains
+paths: those are attributes of the rule, so that Bazel can move files around
+freely.</p>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">project</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>My Project<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">version</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>1.2<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">root_doc</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>index<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">highlight_language</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>python<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">numfig</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-begin hl-toml">[</span><span class="hl-meta hl-tag hl-table hl-toml"><span class="hl-entity hl-name hl-table hl-toml">uml_configs</span></span><span class="hl-punctuation hl-definition hl-table hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">monochrome</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>skinparam monochrome true<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-begin hl-toml">[</span><span class="hl-meta hl-tag hl-table hl-toml"><span class="hl-entity hl-name hl-table hl-toml">numfig_format</span></span><span class="hl-punctuation hl-definition hl-table hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">figure</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Figure %s<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span></pre></div>
+</div>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>Key</p>
+</th>
+<th><p>Meaning</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>project</code></p>
+</td>
+<td><p>The name shown in the sidebar and in each page’s title.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>version</code></p>
+</td>
+<td><p>The version shown in the sidebar.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>root_doc</code></p>
+</td>
+<td><p>The document every other one hangs off, without <code>.rst</code>. Defaults to
+<code>index</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>language</code></p>
+</td>
+<td><p>The language the pages are written in, as a code such as <code>de</code>,
+<code>pt-BR</code> or, in Sphinx’s spelling, <code>pt_BR</code>. Browsers, screen readers
+and translators go by it, and the full-text search finds other forms of
+a word in the languages <a href="https://pagefind.app/docs/multilingual/">Pagefind supports</a>. Defaults to <code>en</code>.
+Unlike Sphinx’s setting of the same name, it translates none of rinx’s
+own labels, such as “Note”, “Search” and “Index”.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>highlight_language</code></p>
+</td>
+<td><p>The language of code blocks that name none, like Sphinx’s setting of
+the same name. A name that matches no language fails the build.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>collapse_navigation</code></p>
+</td>
+<td><p>Whether the sidebar nests only the branch holding the current page,
+like Sphinx themes’ option of the same name. On by default; <code>false</code>
+writes the whole site’s tree into every page and folds it in the
+browser, which suits a small site but grows with the square of its
+page count.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>collapse_entities</code></p>
+</td>
+<td><p>Whether an entity’s details are folded behind a disclosure. On by
+default.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>show_entity_updates</code></p>
+</td>
+<td><p>Whether <code>.. entity-update::</code> renders a visible box of the changes it
+makes. On by default. A broken link in the justification is reported
+either way.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>numfig</code></p>
+</td>
+<td><p>Whether captioned figures, tables and code blocks are numbered, and
+<code>:numref:</code> can show those numbers. Off by default, as in Sphinx.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>numfig_secnum_depth</code></p>
+</td>
+<td><p>How many levels of the section number a figure’s number starts with,
+under a <code>:numbered:</code> toctree. Defaults to 1, so the third figure of
+chapter 2 is <code>2.3</code>; <code>0</code> numbers straight through the site.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>numfig_format</code></p>
+</td>
+<td><p>A table of the text each kind of number is shown in, with the keys
+<code>figure</code>, <code>table</code>, <code>code-block</code> and <code>section</code>. Defaults to
+Sphinx’s <code>Fig. %s</code>, <code>Table %s</code>, <code>Listing %s</code> and <code>Section %s</code>.
+<code>{number}</code> works in place of <code>%s</code>; <code>{name}</code> is refused here, since
+the same text is written in front of the caption it would name.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>uml_configs</code></p>
+</td>
+<td><p>Named PlantUML preambles a diagram selects with <code>:config:</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>pep_base_url</code></p>
+</td>
+<td><p>The PEP index a <code>:pep:</code> role links into, docutils’ setting of the
+same name. Defaults to <code>https://peps.python.org/</code>. It must be an
+<code>http(s)://</code> URL or start with <code>/</code>, and end with <code>/</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>rfc_base_url</code></p>
+</td>
+<td><p>The RFC index an <code>:rfc:</code> role links into, docutils’ setting of the
+same name. Defaults to Sphinx’s
+<code>https://datatracker.ietf.org/doc/html/</code>, and takes the same forms as
+<code>pep_base_url</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>modindex_common_prefix</code></p>
+</td>
+<td><p>Module name prefixes the Python Module Index sets aside when filing a
+module, Sphinx’s setting of the same name: with <code>["email."]</code>,
+<code>email.message</code> is listed under “m”. Only read by a site whose
+<code>domain_indices</code> enables the index.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>version_switcher</code></p>
+</td>
+<td><p>A table whose <code>json_url</code> lists the site’s published versions. See
+<a href="rules.html#version-switcher">Publishing several versions</a>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<a id="version-switcher"></a>
+<h3 id="publishing-several-versions">Publishing several versions</h3>
+<p>A site published in several versions side by side, for example one directory
+per release plus one for the development branch, can show a menu of those
+versions in the sidebar. Every page other than the preferred version also gets
+a banner that links to the same page in the preferred version:</p>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-begin hl-toml">[</span><span class="hl-meta hl-tag hl-table hl-toml"><span class="hl-entity hl-name hl-table hl-toml">version_switcher</span></span><span class="hl-punctuation hl-definition hl-table hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">json_url</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>https://example.org/docs/versions.json<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span></pre></div>
+</div>
+<p><code>json_url</code> is fetched by the browser. It must be an <code>http(s)://</code> URL or
+start with <code>/</code>. The file lists the versions in pydata-sphinx-theme’s format,
+so a tool that writes one for that theme writes one for this:</p>
+<div class="highlight-json notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-json">[</span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-sequence hl-json">  <span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-json">{</span></span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>version<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>v1.2.0<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span> </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>name<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>v1.2.0 (latest)<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json">   </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>url<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>https://example.org/docs/v1.2.0/<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span> </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>preferred<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-constant hl-language hl-json">true</span><span class="hl-punctuation hl-section hl-mapping hl-end hl-json">}</span></span><span class="hl-punctuation hl-separator hl-sequence hl-json">,</span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-sequence hl-json">  <span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-json">{</span></span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>version<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>main<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span> </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>name<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>main (development)<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json">   </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>url<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>https://example.org/docs/main/<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-section hl-mapping hl-end hl-json">}</span></span><span class="hl-punctuation hl-separator hl-sequence hl-json">,</span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-sequence hl-json">  <span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-json">{</span></span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>version<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>v1.1.0<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span> </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>url<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>https://example.org/docs/v1.1.0/<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-section hl-mapping hl-end hl-json">}</span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-punctuation hl-section hl-sequence hl-end hl-json">]</span></span></span></pre></div>
+</div>
+<p>A page finds its own version by its address: the entry whose <code>url</code> is the
+longest prefix of it. So the build never needs to be told which version it is,
+and the same commit built for two directories produces identical pages. A page
+under no listed <code>url</code>, such as a pull-request preview, is labelled a preview
+build. Switching versions keeps the current page, and goes to the version’s
+root when that page does not exist there.</p>
+<p>The banner depends on the version being read. On the entry marked
+<code>preferred</code> it is absent. On a version whose name starts with a number, such
+as <code>v1.1.0</code>, it says that is an older release. On any other version, such as
+<code>main</code>, it says that is the development version.</p>
+<p><code>rinx_site</code> writes <code>version_switcher.js</code> next to <code>default.css</code> for the
+default template. A custom template can use the <code>version_switcher</code> variable
+the same way: it holds <code>json_url</code> and <code>script</code>, the script’s path relative
+to the page. When <code>versions.json</code> cannot be fetched, which is the case for a
+build opened from disk, the menu stays hidden.</p>
+<h3 id="the-language-in-a-custom-template">The language in a custom template</h3>
+<p>A template gets the site’s <code>language</code> as the code HTML expects:</p>
+<div class="highlight-html notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-basic"><span class="hl-meta hl-tag hl-structure hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-structure hl-any hl-html">html</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">lang</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>{{ language }}<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></pre></div>
+</div>
+<a id="search-in-templates"></a>
+<h3 id="search-in-a-custom-template">Search in a custom template</h3>
+<p>A template gets the <code>search</code> variable, which is undefined in a site with
+<code>search = False</code>. It holds three paths relative to the page: <code>script</code> is
+<code>search.js</code>, <code>page_href</code> is the search page, and <code>root</code> is the site’s root
+and always ends in <code>/</code>. A template that ignores it still gets a working
+search page, which <code>:ref:`search`</code> links.</p>
+<h2 id="rinx-inventory">rinx_inventory</h2>
+<p>Declares another site’s <code>objects.inv</code> that a <code>rinx_site</code> may link into,
+Sphinx’s intersphinx. Nothing is downloaded while building: the file is
+vendored, pinned by an <code>http_file</code> with a <code>sha256</code>, or produced by another
+<code>rinx_site</code>. See <a href="intersphinx.html#intersphinx">Linking between documentation sites</a>.</p>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>Attribute</p>
+</th>
+<th><p>Description</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>src</code></p>
+</td>
+<td><p>The <code>objects.inv</code> file. Required.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>base_url</code></p>
+</td>
+<td><p>Where that site’s pages are published: an absolute URL, or a path
+relative to the consuming site’s root for a site deployed next to it.
+Required.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>inventory_name</code></p>
+</td>
+<td><p>The name documents select this inventory by, as in
+<code>:external+python:ref:`tut`</code>. Defaults to the target’s name.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rinx-doctest-tests">rinx_doctest_tests</h2>
+<p>Runs the <code>.. doctest::</code> and <code>.. testcode::</code> blocks of one library’s
+documents as a Bazel test, on the Python toolchain rinx brings along. Building
+a site never runs them; <code>bazel test</code> does. A test’s result stays cached until
+the code in the blocks changes. Prose edits do not re-run it.</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rinx_doctest_tests</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">name</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">doctests<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">lib</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">:docs<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>Argument</p>
+</th>
+<th><p>Description</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>name</code></p>
+</td>
+<td><p>The name of the generated <code>py_test</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>lib</code></p>
+</td>
+<td><p>The <code>rinx_library</code> whose documents are tested. Its <code>deps</code> are not
+tested; each library carries its own doctest target.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>py_deps</code></p>
+</td>
+<td><p><code>py_library</code> targets the documented code imports.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>global_setup</code>, <code>global_cleanup</code></p>
+</td>
+<td><p>A <code>.py</code> file run before or after every group, like Sphinx’s
+<code>doctest_global_setup</code> and <code>doctest_global_cleanup</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>size</code>, <code>tags</code>, …</p>
+</td>
+<td><p>Passed on to the generated <code>py_test</code>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Every document of a library runs in one interpreter, and a change to one
+document’s code re-runs the whole library’s test. To narrow that, put the
+documents with doctests in a library of their own.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="entities/importing.html">&larr; Importing a needs.json</a>
+        <a class="next" href="intersphinx.html">Linking between documentation sites &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
