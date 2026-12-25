@@ -20,6 +20,7 @@ mod refused;
 mod roles;
 mod state;
 mod tables;
+mod targets;
 mod transitions;
 
 #[cfg(test)]

@@ -2,13 +2,13 @@
 
 use rinx_ast::{
     BlockKind as SyntaxBlockKind, Diagnostic, DiagnosticCode, Directive, InlineNode, Node, Rubric,
-    for_each_inline_node_mut,
+    for_each_inline_node_mut, written_name,
 };
 use rinx_markdown::{Block, HeadingLevel, Text};
 
 use super::blocks::Lowering;
 use crate::context::{ParseCtx, SectionTitles};
-use crate::inline::{shown_nodes, titling_nodes};
+use crate::inline::titling_nodes;
 use crate::section_levels::MarkdownLevel;
 
 impl Lowering<'_, '_> {
@@ -51,8 +51,10 @@ impl Lowering<'_, '_> {
 
     /// The rubric showing `title`, a heading that starts no section.
     fn rubric(&self, block: &Block, title: Vec<InlineNode>, ctx: &ParseCtx<'_>) -> Node {
+        let (title, name) = titling_nodes(title, ctx);
         Node::directive(Directive::Rubric(Box::new(Rubric {
-            title: shown_nodes(title, ctx),
+            implicit_name: Some(written_name(name.as_deref(), &title).into_owned()),
+            title,
             // MyST-Parser notes the level, but Sphinx writes a `<p>`.
             heading_level: None,
             classes: Vec::new(),

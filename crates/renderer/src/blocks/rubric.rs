@@ -20,7 +20,10 @@ pub(super) fn render_rubric(html: &mut String, rubric: &Rubric, ctx: &mut Render
         "<{tag} class=\"{}\"",
         html_escape::encode_double_quoted_attribute(&classes.join(" "))
     );
-    if let Some(id) = ctx.claim_target_id(rubric.name.as_ref().map(Named::value)) {
+    let id = ctx
+        .claim_target_id(rubric.name.as_ref().map(Named::value))
+        .or_else(|| ctx.claim_rubric_id(rubric));
+    if let Some(id) = id {
         let _ = write!(
             html,
             " id=\"{}\"",
@@ -53,6 +56,7 @@ mod tests {
             heading_level: None,
             classes: Vec::new(),
             name: None,
+            implicit_name: None,
             span: None,
         }
     }
@@ -75,6 +79,27 @@ mod tests {
             html,
             "<p class=\"rubric\">Pears &amp; <strong>apples</strong></p>\n"
         );
+    }
+
+    #[test]
+    fn test_a_heading_in_a_quote_carries_an_id_once_on_the_page() {
+        // Given
+        let source = "> # *What*'s new\n\n(what-s-new)=\n- # !\n\n```{rubric} What's new\n```\n";
+        let ctx = rinx_parser::ParseCtx::default();
+        let doc = rinx_parser::parse("a.md", source, &ctx).document;
+
+        // When
+        let html = crate::render(&doc, &ProjectIndex::default(), "a.md").html;
+
+        // Then
+        let ids: Vec<&str> = html.split(" id=\"").skip(1).collect();
+        let ids: Vec<&str> = ids.iter().filter_map(|id| id.split('"').next()).collect();
+        assert_eq!(ids, ["what-s-new", "what-s-new-1", "rubric-1"], "{html}");
+        assert!(
+            html.contains("<p class=\"rubric\" id=\"what-s-new\">"),
+            "{html}"
+        );
+        assert!(html.contains("<p class=\"rubric\">What"), "{html}");
     }
 
     #[test]

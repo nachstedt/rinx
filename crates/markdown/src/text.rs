@@ -47,6 +47,18 @@ impl Slice<'_> {
         }
     }
 
+    /// Where all of it stands.
+    #[must_use]
+    pub fn span(&self) -> ZeroBasedSpan {
+        ZeroBasedSpan {
+            start: self.start(),
+            end: ZeroBasedPosition {
+                line: self.line,
+                column: self.column + self.text.chars().count(),
+            },
+        }
+    }
+
     /// The slice without the ASCII whitespace at its start.
     #[must_use]
     pub fn trimmed_start(self) -> Self {
@@ -399,6 +411,16 @@ mod tests {
 
     fn padded(padding: usize, slice: Slice) -> TextLine {
         TextLine { padding, slice }
+    }
+
+    #[test]
+    fn test_the_span_of_a_slice_counts_characters() {
+        // Given / When / Then
+        let expected = ZeroBasedSpan {
+            start: at(2, 3),
+            end: at(2, 5),
+        };
+        assert_eq!(slice(2, 3, "äb").span(), expected);
     }
 
     #[test]

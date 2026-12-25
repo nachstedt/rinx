@@ -114,22 +114,31 @@ pub fn explicit_targets(nodes: &[Node]) -> Vec<ExplicitTarget<'_>> {
     explicit_targets_among(nodes, &ChainedTargets::of(nodes))
 }
 
-/// [`explicit_targets`] of a part of a document, whose chained targets are
-/// `chained`.
-pub(crate) fn explicit_targets_among<'a>(
+/// [`explicit_targets`] of a document whose chained targets are `chained`.
+fn explicit_targets_among<'a>(
     nodes: &'a [Node],
     chained: &ChainedTargets<'a>,
 ) -> Vec<ExplicitTarget<'a>> {
     let mut targets = Vec::new();
     walk_nodes(nodes, &mut |node| {
-        block_targets(node, chained, &mut targets);
-        for_each_child(node, &mut |child| {
-            if let Child::Inline(inlines) = child {
-                inline_targets(inlines, &mut targets);
-            }
-        });
+        targets_of_node(node, chained, &mut targets);
     });
     targets
+}
+
+/// Adds the explicit targets `node` defines itself or in its inline content,
+/// but not those of the blocks in it, to `targets`.
+pub(crate) fn targets_of_node<'a>(
+    node: &'a Node,
+    chained: &ChainedTargets<'a>,
+    targets: &mut Vec<ExplicitTarget<'a>>,
+) {
+    block_targets(node, chained, targets);
+    for_each_child(node, &mut |child| {
+        if let Child::Inline(inlines) = child {
+            inline_targets(inlines, targets);
+        }
+    });
 }
 
 /// The names `targets` define more than once, each with all its definitions

@@ -144,6 +144,7 @@ fn moved_up(source: &str, lines: u64) -> serde_json::Value {
                     let is_line = matches!(key.as_str(), "line" | "start_line" | "end_line");
                     match value.as_u64() {
                         Some(line) if is_line => *value = (line - lines).into(),
+                        _ if key == "message" => move_named_line_up(value, lines),
                         _ => move_up(value, lines),
                     }
                 }
@@ -154,6 +155,15 @@ fn moved_up(source: &str, lines: u64) -> serde_json::Value {
                 }
             }
             _ => {}
+        }
+    }
+    // A name defined twice is reported with the line it is defined on first.
+    fn move_named_line_up(message: &mut serde_json::Value, lines: u64) {
+        let text = message.as_str().expect("a message is a text");
+        if let Some((before, after)) = text.split_once(" is already defined on line ") {
+            let (line, rest) = after.split_once(',').expect("a comma follows the line");
+            let line = line.parse::<u64>().expect("a number") - lines;
+            *message = format!("{before} is already defined on line {line},{rest}").into();
         }
     }
     let document = parse("a.md", source, &ParseCtx::default()).document;
