@@ -31,6 +31,7 @@ mod lsp_parity;
 mod markdown_addresses;
 mod markdown_links;
 mod markdown_only_nodes;
+mod mixed_formats;
 mod named_references;
 mod needs_schema;
 mod nested_inline;

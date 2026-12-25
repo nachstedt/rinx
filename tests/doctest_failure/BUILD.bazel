@@ -1,8 +1,8 @@
-"""A document whose doctests fail on purpose.
+"""Documents whose doctests fail on purpose, one of each format.
 
-`tests/test_doctest_failure.sh` asserts two things about it: that
-`bazel test` reports the failure, and that building HTML from the very same
-document still succeeds. That pairing is the point of keeping rendering and
+`tests/test_doctest_failure.sh` asserts two things about them: that
+`bazel test` reports the failures, and that building HTML from the very same
+documents still succeeds. That pairing is the point of keeping rendering and
 execution on opposite sides of Bazel's build/test line — a broken example must
 not stop the documentation from being published.
 """
@@ -11,7 +11,10 @@ load("@rinx//:defs.bzl", "rinx_doctest_tests", "rinx_library", "rinx_site")
 
 rinx_library(
     name = "docs",
-    srcs = ["failing.rst"],
+    srcs = [
+        "failing.rst",
+        "failing_markdown.md",
+    ],
     visibility = ["//visibility:public"],
 )
 

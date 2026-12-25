@@ -30,8 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12.
-- **Next: #13, mixing formats.**
+- **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13.
+- **Next: #14, the rest of the configuration, and structure.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -218,7 +218,7 @@ The lowering and what follows it:
   overrides of step 14 and the substitutions of step 16. Until then the keys
   `myst`, `substitutions` and `html_meta` are `markdown.unsupported`
 
-### 12. Links and targets ✅
+### 12. Links and targets ✅ (PR #774 to #779)
 
 - `(label)=`, `[text](#label)`, `[](page.md#heading)`, `<project:…>`,
   `<path:…>`, `<inv:…>`, links to files as downloads
@@ -235,13 +235,20 @@ The lowering and what follows it:
   Renaming a label that one uses is refused, and completion knows none of them.
   The labels of `[](#…)` are found by `MarkdownLinkResolver`
 
-### 13. Mixing formats
+### 13. Mixing formats ✅
 
 - Toctrees across formats; `literalinclude`, Jinja, doctests, diagrams and
   entities from `.md`
 - Includes in both directions: the accepted `:parser:` names,
   `:heading-offset:`, `:relative-docs:` and `:relative-images:`
-- A `.md` case in each matching `tests/test_*.sh`
+- A `.md` case in each matching `tests/test_*.sh`, on the library
+  `//examples/team_b/checks`
+- `mixed_formats.rs` runs one document in both formats through every phase and
+  compares the bytes. What a later step adds to a phase belongs in there too
+- For step 14: an option of one format only is declared with `in Markdown` in the
+  option table, and the completion leaves it out in the other
+- For step 22: completion offers `:heading-offset:`, `:relative-images:` and
+  `:relative-docs:` nowhere yet, as it knows no Markdown
 
 ---
 
@@ -327,7 +334,8 @@ May be two pull requests, the `classes` field and the attributes first.
 ### 22. Language server: features reading the text
 
 - Completion of directives, options, roles and targets; rename, hover, folding,
-  semantic tokens; the `% noqa:` and dependency quick fixes
+  semantic tokens; the `% noqa:` quick fix. That for a missing dependency works
+  since step 13
 
 ### 23. VS Code, Neovim, Emacs and Helix
 

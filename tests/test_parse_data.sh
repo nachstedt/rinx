@@ -15,6 +15,9 @@
 # edit is a parameter rather than a constant: `entities.toml` is a parse-time
 # input too, so the entity documents have a library of their own.
 #
+# From a Markdown page the same files must be declared, which
+# examples/team_b/checks/index.md checks for the first three.
+#
 # A file a rule generates is declared alike and read through each of them,
 # although it lies below `bazel-out/` rather than at the path the document
 # names. So is a document in `srcs`, whose own paths resolve from its path in
@@ -32,10 +35,13 @@ CSV_DOC=docs/features/tables/csv_table.rst
 INCLUDE_DOC=docs/features/structure/includes.rst
 LITERAL_DOC=docs/features/code/literalinclude.rst
 IMPORT_DOC=docs/entities/importing.rst
+MARKDOWN_BUILD=examples/team_b/checks/BUILD.bazel
+MARKDOWN_DOC=examples/team_b/checks/index.md
 
 # Every file this run has copied aside, so a failure at any point puts the
 # working tree back exactly as it found it.
-EDITED=("$ROOT_BUILD" "$ENTITY_BUILD" "$CSV_DOC" "$INCLUDE_DOC" "$LITERAL_DOC" "$IMPORT_DOC")
+EDITED=("$ROOT_BUILD" "$ENTITY_BUILD" "$CSV_DOC" "$INCLUDE_DOC" "$LITERAL_DOC" "$IMPORT_DOC"
+    "$MARKDOWN_BUILD" "$MARKDOWN_DOC")
 
 restore() {
     for f in "${EDITED[@]}"; do
@@ -133,6 +139,26 @@ expect_failure_without "$ROOT_BUILD"   "shared/picking_rules.rst" "$INCLUDE_DOC"
 expect_failure_without "$ROOT_BUILD"   "shared/press.py"       "$LITERAL_DOC" "literalinclude source"
 expect_failure_without "$ROOT_BUILD"   "//docs/features/structure/generated:generated_note.rst" "$INCLUDE_DOC" "generated include source"
 expect_failure_without "$ENTITY_BUILD" "needs.json"            "$IMPORT_DOC"  "needimport source"
+
+echo "=== Testing undeclared files a Markdown page reads ==="
+# All at once: one parse names every file it could not read.
+cp "$MARKDOWN_BUILD" "$MARKDOWN_BUILD.bak"
+cp "$MARKDOWN_DOC" "$MARKDOWN_DOC.bak"
+sed -i.tmp -E '/^        "(limits\.csv|load\.py|on_call\.md)",$/d' "$MARKDOWN_BUILD"
+printf '\n%% This comment exists only to force a re-parse; see tests/test_parse_data.sh\n' >> "$MARKDOWN_DOC"
+if OUTPUT=$($BAZEL build //examples/team_b/checks:docs 2>&1); then
+    echo "ERROR: Build succeeded but should have FAILED with the files of $MARKDOWN_DOC undeclared."
+    exit 1
+fi
+for file in limits.csv load.py on_call.md; do
+    if ! grep -q "index.md: cannot read 'examples/team_b/checks/$file'" <<< "$OUTPUT"; then
+        echo "ERROR: the build does not name $file:"
+        echo "$OUTPUT" | tail -20
+        exit 1
+    fi
+done
+echo "SUCCESS: Build failed as expected, naming each file."
+restore
 
 echo "=== All parse_data cases behaved correctly ==="
 exit 0

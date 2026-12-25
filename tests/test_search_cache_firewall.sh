@@ -12,37 +12,41 @@
 set -euo pipefail
 
 BAZEL=${BAZEL:-bazel}
-TARGET=//docs:site
+# The second has pages in Markdown.
+TARGETS=(//docs:site //examples:site)
 CSS=assets/default.css
 TEMPLATE=templates/default.html
 DOCUMENT=docs/index.rst
+MARKDOWN_DOCUMENT=examples/team_b/maintenance.md
 
-for file in "$CSS" "$TEMPLATE" "$DOCUMENT"; do
+for file in "$CSS" "$TEMPLATE" "$DOCUMENT" "$MARKDOWN_DOCUMENT"; do
     if [ -e "$file.bak" ]; then
         echo "ERROR: $file.bak is in the way of this test."
         exit 1
     fi
 done
 restore() {
-    for file in "$CSS" "$TEMPLATE" "$DOCUMENT"; do
+    for file in "$CSS" "$TEMPLATE" "$DOCUMENT" "$MARKDOWN_DOCUMENT"; do
         if [ -e "$file.bak" ]; then mv "$file.bak" "$file"; fi
     done
 }
 trap restore EXIT
 
-# Builds, leaving in $ran the mnemonic of every action whose key changed. `-s`
+# Builds, leaving in $ran the mnemonic of every action whose key changed, and in
+# $pagefind_runs how often Pagefind's did. `-s`
 # prints those, and one whose result a disk or remote cache supplies too:
 # whether the key changed is the question, not what an earlier run left in a
 # cache. See test_diagram_cache_firewall.sh.
 build() {
     local output
-    if ! output=$($BAZEL build -s "$TARGET" 2>&1); then
-        echo "ERROR: 'bazel build $TARGET' failed. That says nothing about the"
+    if ! output=$($BAZEL build -s "${TARGETS[@]}" 2>&1); then
+        echo "ERROR: 'bazel build ${TARGETS[*]}' failed. That says nothing about the"
         echo "       cache firewall — fix the failure below first."
         echo "$output" | tail -20
         exit 1
     fi
     ran=$(grep '^SUBCOMMAND' <<< "$output" | grep -o 'mnemonic: [A-Za-z]*' | sort -u || true)
+    pagefind_runs=$(grep '^SUBCOMMAND' <<< "$output" | grep -c 'mnemonic: RinxPagefind[^A-Za-z]' || true)
 }
 
 # Builds after an edit that must rerun action $2 (or the edit reached nothing,
@@ -91,18 +95,27 @@ if ! grep -q ':numbered:' "$DOCUMENT"; then
     echo "ERROR: $DOCUMENT has no hidden toctree to edit any more."
     exit 1
 fi
+cp "$MARKDOWN_DOCUMENT" "$MARKDOWN_DOCUMENT.bak"
+sed -i.tmp 's/^:maxdepth: 1$/:hidden:/' "$MARKDOWN_DOCUMENT"
+rm -f "$MARKDOWN_DOCUMENT.tmp"
+if cmp -s "$MARKDOWN_DOCUMENT" "$MARKDOWN_DOCUMENT.bak"; then
+    echo "ERROR: $MARKDOWN_DOCUMENT has no toctree to edit any more."
+    exit 1
+fi
 expect_no_pagefind "the navigation" RinxRender
 
 echo "=== Testing that an edit of what a document says DOES run Pagefind ==="
 cp "$DOCUMENT" "$DOCUMENT.bak"
 printf '\nA paragraph for the search to find.\n' >> "$DOCUMENT"
+cp "$MARKDOWN_DOCUMENT" "$MARKDOWN_DOCUMENT.bak"
+printf '\nA *paragraph* for the search to find.\n' >> "$MARKDOWN_DOCUMENT"
 build
-if ! grep -q 'mnemonic: RinxPagefind$' <<< "$ran"; then
-    echo "ERROR: Pagefind did not run although a document says something else."
+if [ "$pagefind_runs" != 2 ]; then
+    echo "ERROR: Pagefind ran for $pagefind_runs of the two sites although a document of each says something else."
     echo "       The search would not find it. Actions that ran:"
     echo "$ran"
     exit 1
 fi
-echo "SUCCESS: Pagefind indexed the edited document."
+echo "SUCCESS: Pagefind indexed the edited documents."
 
 exit 0

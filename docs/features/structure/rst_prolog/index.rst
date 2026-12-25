@@ -22,6 +22,8 @@ So it can use what is defined there:
    Welcome to |orchard| in |year|. Find us on the map_, or run
    :python:`print("apple")`.
 
+Pages in Markdown get neither of the two.
+
 **Bazel setup:** both are attributes of the ``rinx_library``. Do not list the
 files in ``srcs``.
 

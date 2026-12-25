@@ -7,8 +7,8 @@ Jinja templates
 ===============
 
 The pages of a library can be `Jinja <https://jinja.palletsprojects.com>`_
-templates. They are filled in before the reStructuredText is read. Sphinx projects
-do this with a ``source-read`` hook in ``conf.py``.
+templates, in reStructuredText or Markdown. They are filled in before the markup is
+read. Sphinx projects do this with a ``source-read`` hook in ``conf.py``.
 
 A loop writes what repeats itself:
 
@@ -40,6 +40,16 @@ all of its pages. Files that the templates include go into ``parse_data``.
    )
 
 Without ``jinja = True``, braces are ordinary text.
+
+A line with a tag leaves an empty line behind, which would end a table in
+Markdown. There, start each row behind the tag of the loop:
+
+.. code-block:: jinja
+
+   {% raw %}| Month | Fruit |
+   | ----- | ----- |
+   {% for month, fruit in harvest %}| {{ month }} | {{ fruit }} |
+   {% endfor %}{% endraw %}
 
 Shared templates
 ----------------
