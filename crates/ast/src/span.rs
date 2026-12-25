@@ -77,7 +77,7 @@ impl FileId {
 ///
 /// A span never crosses *documents*, but since `.. include::` it may name a
 /// file other than the document being processed — see [`Self::file`].
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub struct Span {
     pub start: Position,
     pub end: Position,

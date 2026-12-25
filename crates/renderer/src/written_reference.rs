@@ -13,8 +13,8 @@
 
 use rinx_ast::{
     AnchorIdAllocator, Child, Directive, Document, HyperlinkTarget, InlineNode, LinkDestination,
-    Node, NonEmptyVector, SourceMap, Span, TargetName, TocEntry, WrittenDestinations,
-    explicit_targets, for_each_child, inline_nodes, walk_nodes,
+    MarkdownTarget, Node, NonEmptyVector, SourceMap, Span, TargetName, TocEntry,
+    WrittenDestinations, explicit_targets, for_each_child, inline_nodes, walk_nodes,
 };
 use rinx_entity::EntitySchema;
 use rinx_index::{AnonymousLinks, ProjectIndex};
@@ -22,7 +22,7 @@ use rinx_scope::{DocumentScopes, Scope};
 
 use crate::config::SiteConfig;
 use crate::numbering::Numbering;
-use crate::resolution::{DomainObjectResolver, EntityResolver, OptionResolver};
+use crate::resolution::{DomainObjectResolver, EntityResolver, LinkPlaces, OptionResolver};
 use crate::{ReferenceResolver, ReferenceTarget};
 
 /// One place a document leads into the project from.
@@ -168,6 +168,7 @@ fn written_reference(inline: &InlineNode, scopes: &DocumentScopes<'_>) -> Option
         | InlineNode::NumberReference { .. }
         | InlineNode::EquationReference { .. }
         | InlineNode::EntityReference { .. } => None,
+        InlineNode::MarkdownLink(link) if !matches!(link.target, MarkdownTarget::File(_)) => None,
         _ => return None,
     };
     Some(WrittenUse::Reference {
@@ -202,6 +203,7 @@ impl<'a> UseResolver<'a> {
                 entities: EntityResolver::new(index, schema),
                 numbering: Numbering::without_captions(config),
                 scopes: DocumentScopes::of(&[]),
+                places: LinkPlaces::new(index, None),
             },
         }
     }
@@ -279,6 +281,23 @@ mod tests {
 
         // When / Then
         assert!(use_lines(text).is_empty());
+    }
+
+    #[test]
+    fn test_written_uses_lists_markdown_links_but_those_to_files() {
+        // Given
+        let text = "[](#a)\n[](b.md)\n[](path:c.txt)\n[](inv:#d)\n<https://e.org>\n";
+
+        // When
+        let uses = uses_of(&rinx_parser::parse(
+            "index.md",
+            text,
+            &rinx_parser::ParseCtx::default(),
+        ));
+
+        // Then
+        let lines: Vec<u32> = uses.iter().map(|one| one.span().start.line).collect();
+        assert_eq!(lines, [1, 2, 4]);
     }
 
     #[test]

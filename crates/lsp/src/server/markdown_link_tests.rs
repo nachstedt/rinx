@@ -1,0 +1,105 @@
+//! The links of Markdown, which hover, go to definition, find references and
+//! rename resolve as the page does.
+
+use super::bazel_manifest_tests::{bazel_workspace, granted, library, manifest};
+use super::test_support::*;
+use lsp_types::{GotoDefinitionResponse, Position};
+
+/// A label above the title, a heading with an id only, and a use of the label.
+const GUIDE: &str = "(install)=\n# Installing\n\n## First steps\n\n{ref}`install`\n";
+
+/// Links to the label, the heading and the document, and to nothing.
+const NOTES: &str = "[](#install)\n[a](guide.md#first-steps)\n[](guide.md)\n[](#no)\n";
+
+/// A server over [`GUIDE`] and [`NOTES`], the second one open.
+fn server(name: &str) -> (Workspace, ServerState) {
+    let manifest = manifest(
+        "//:site",
+        vec![library(
+            "//:docs",
+            &["guide.md", "notes.md"],
+            &serde_json::json!({}),
+        )],
+    );
+    let files = [
+        ("guide.md", GUIDE),
+        ("notes.md", NOTES),
+        ("site.lsp_manifest.json", &manifest),
+    ];
+    let workspace = bazel_workspace(name, &files);
+    let mut state = granted(&workspace);
+    handle_notification(&mut state, workspace.open("notes.md", NOTES));
+    (workspace, state)
+}
+
+#[test]
+fn test_hover_shows_what_a_markdown_link_leads_to() {
+    // Given
+    let (workspace, mut state) = server("markdown_link_hover");
+    let mut hover = |line| hover_markdown(&mut state, workspace.uri("notes.md"), line, 3);
+
+    // When / Then
+    for (line, title) in [(0, "Installing"), (1, "First steps"), (2, "Installing")] {
+        let shown = hover(line).unwrap_or_default();
+        assert!(
+            shown.starts_with(&format!("**{title}**")),
+            "{line}: {shown}"
+        );
+    }
+    assert_eq!(hover(3), None);
+}
+
+#[test]
+fn test_definition_of_a_markdown_link_is_the_line_of_its_target() {
+    // Given
+    let (workspace, mut state) = server("markdown_link_definition");
+    let mut start = |line| match definition_at(&mut state, workspace.uri("notes.md"), line, 3) {
+        Some(GotoDefinitionResponse::Scalar(location)) => {
+            Some((location.uri, location.range.start))
+        }
+        _ => None,
+    };
+
+    // When / Then
+    for (line, expected) in [(0, 0), (1, 3), (2, 0)] {
+        let found = start(line);
+        let expected = Some((workspace.uri("guide.md"), Position::new(expected, 0)));
+        assert_eq!(found, expected, "{line}");
+    }
+    assert_eq!(start(3), None);
+}
+
+#[test]
+fn test_references_of_a_label_have_the_markdown_links_to_it() {
+    // Given
+    let (workspace, mut state) = server("markdown_link_references");
+
+    // When
+    let found = references_at(&mut state, workspace.uri("notes.md"), 0, 3, false);
+
+    // Then
+    let found: Vec<_> = found
+        .expect("the uses")
+        .into_iter()
+        .map(|location| (location.uri, location.range.start))
+        .collect();
+    assert_eq!(
+        found,
+        [
+            (workspace.uri("guide.md"), Position::new(5, 0)),
+            (workspace.uri("notes.md"), Position::new(0, 0)),
+        ]
+    );
+}
+
+#[test]
+fn test_a_label_that_a_markdown_link_names_is_not_renamed() {
+    // Given — no edit is known for the link, which a rename would break
+    let (workspace, mut state) = server("markdown_link_rename");
+
+    // When
+    let edit = rename_at(&mut state, workspace.uri("guide.md"), 5, 8, "setup");
+
+    // Then
+    assert!(!matches!(edit, Ok(Some(_))), "{edit:?}");
+}

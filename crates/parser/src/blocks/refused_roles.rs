@@ -15,7 +15,7 @@
 use rinx_ast::{
     Diagnostic, DiagnosticCode, DiagnosticSubject, DocutilsPepNumber, DocutilsRfcNumber,
     IndexEntryType, InlineNode, Node, NumberFormat, NumberReferenceRefusal, Registry,
-    RegistryTarget, RoleRefusal, Span, StartString, UnsupportedMarkdown, for_each_inline_list_mut,
+    RegistryTarget, RoleRefusal, Span, StartString, for_each_inline_list_mut,
     for_each_inline_node_mut,
 };
 
@@ -61,7 +61,6 @@ fn lowered(text: String, refusal: &RoleRefusal, span: Option<Span>) -> InlineNod
         | RoleRefusal::UnsupportedRole { .. }
         | RoleRefusal::UnclosedStartString(_)
         | RoleRefusal::FootnoteReference
-        | RoleRefusal::UnsupportedMarkdown(_)
         | RoleRefusal::ImageWithoutAddress
         | RoleRefusal::LinkTotalExceeded => InlineNode::Text(text),
         RoleRefusal::IndexEntry { title, .. } => InlineNode::IndexReference {
@@ -164,11 +163,6 @@ pub(crate) fn refusal_diagnostic(
              this one is shown as written",
             span,
         ),
-        RoleRefusal::UnsupportedMarkdown(markup) => Diagnostic::at(
-            DiagnosticCode::MarkdownUnsupported,
-            unsupported_markdown_message(*markup),
-            span,
-        ),
     }
 }
 
@@ -181,16 +175,6 @@ fn written_role<'s>(source: &'s str, name: &'s str) -> &'s str {
 /// What a footnote and a reference to one are reported with.
 pub(crate) const UNSUPPORTED_FOOTNOTE: &str =
     "footnotes are not supported by rinx yet; shown as written";
-
-/// What Markdown markup that is not implemented yet is reported with.
-fn unsupported_markdown_message(markup: UnsupportedMarkdown) -> String {
-    let what = match markup {
-        UnsupportedMarkdown::ProjectLink => {
-            "links to anything but an http, https, mailto or ftp address"
-        }
-    };
-    unsupported_in_markdown(&format!("{what} are"))
-}
 
 /// The message for Markdown that is not implemented yet, `subject` saying what
 /// it is, with its verb.

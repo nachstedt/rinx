@@ -122,6 +122,7 @@ fn with_ctx_over<R>(
         unsearched: &mut std::collections::BTreeSet::new(),
         marked_pieces: 0,
         scopes: std::rc::Rc::new(rinx_scope::DocumentScopes::of(nodes)),
+        places: &crate::resolution::LinkPlaces::new(index, None),
     };
 
     body(&mut ctx)

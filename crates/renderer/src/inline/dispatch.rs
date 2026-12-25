@@ -20,6 +20,7 @@ use super::download_reference::{DownloadRef, render_inline_download_reference};
 use super::hyperlink::hyperlink_attributes;
 use super::index_reference::render_inline_index_reference;
 use super::internal_target::render_internal_target;
+use super::markdown_link::render_markdown_link;
 use super::math::{render_equation_reference, render_inline_math};
 use super::number_reference::render_number_reference_node;
 use super::option_reference::render_inline_option_reference;
@@ -117,7 +118,7 @@ pub(crate) fn render_inline(
         rinx_ast::InlineNode::InlineImage(options) => {
             render_inline_image(html, options, ctx);
         }
-        rinx_ast::InlineNode::MarkdownLink(link) => render_inlines(html, &link.text, ctx),
+        rinx_ast::InlineNode::MarkdownLink(link) => render_markdown_link(html, link, ctx),
         rinx_ast::InlineNode::RawHtml(raw) => crate::raw_markup::write_raw_html(html, raw, ctx),
         rinx_ast::InlineNode::LineBreak => html.push_str("<br />\n"),
         // A file, not something a document defines: its href follows from the
@@ -259,7 +260,6 @@ fn render_refused_role(html: &mut String, text: &str, refusal: &rinx_ast::RoleRe
         | rinx_ast::RoleRefusal::UnsupportedRole { .. }
         | rinx_ast::RoleRefusal::UnclosedStartString(_)
         | rinx_ast::RoleRefusal::FootnoteReference
-        | rinx_ast::RoleRefusal::UnsupportedMarkdown(_)
         | rinx_ast::RoleRefusal::ImageWithoutAddress
         | rinx_ast::RoleRefusal::LinkTotalExceeded => {
             let _ = write!(html, "{}", html_escape::encode_text(text));
@@ -409,7 +409,7 @@ fn render_cross_reference(
                     link: *link,
                     span: *span,
                     inventory,
-                    written_in: ctx.written_in(),
+                    written_in: ctx.places.indexed_path(ctx.written_in()),
                 },
                 &AnyResolver {
                     index: ctx.index,

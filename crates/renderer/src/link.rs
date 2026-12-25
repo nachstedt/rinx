@@ -20,7 +20,7 @@ use std::cell::Cell;
 use std::fmt::{self, Write as _};
 use std::ops::{Deref, DerefMut};
 
-use rinx_ast::is_start_tag;
+use rinx_ast::{AdvisoryTitle, LinkAddress, is_start_tag};
 
 use crate::RenderCtx;
 
@@ -123,12 +123,18 @@ impl LinkWriter<'_> {
     /// link to `href`, escaped as well, or a `<span>` inside another link. Both
     /// have the class by which a reader sees that it is broken.
     pub(crate) fn write_broken_link(&mut self, href: &str, content: impl fmt::Display) {
+        self.write_broken(format_args!("href=\"{href}\""), content);
+    }
+
+    /// [`Self::write_broken_link`], with all `attributes` of its `<a>` but the
+    /// class.
+    fn write_broken(&mut self, attributes: fmt::Arguments<'_>, content: impl fmt::Display) {
         let _ = match self.state {
             LinkState::Outside => {
                 self.note_link();
                 write!(
                     self.html,
-                    "<a href=\"{href}\" class=\"broken-link\">{content}</a>"
+                    "<a {attributes} class=\"broken-link\">{content}</a>"
                 )
             }
             LinkState::Inside => write!(self.html, "<span class=\"broken-link\">{content}</span>"),
@@ -181,6 +187,47 @@ pub(crate) fn render_broken_link(
     ctx.links.writer(html).write_broken_link(href, inner);
 }
 
+/// Writes what `content` renders as a link of Markdown that leads nowhere: to
+/// the `address` the author wrote, with their `title`, or to none where no
+/// browser can or may follow it.
+///
+/// The one way for a destination that Markdown could not resolve to reach a
+/// page, which is why it takes no text for it.
+pub(crate) fn render_broken_address(
+    html: &mut String,
+    address: Option<&LinkAddress>,
+    title: Option<&AdvisoryTitle>,
+    ctx: &mut RenderCtx<'_>,
+    content: impl FnOnce(&mut String, &mut RenderCtx<'_>),
+) {
+    let Some(address) = address else {
+        render_unlinked(html, ctx, content);
+        return;
+    };
+    let address = ctx.page_address(address);
+    let href = html_escape::encode_double_quoted_attribute(address.as_str());
+    let title = title.map_or_else(String::new, |title| {
+        let title = html_escape::encode_double_quoted_attribute(title.as_str());
+        format!(" title=\"{title}\"")
+    });
+    let mut inner = String::new();
+    render_inside_link(&mut inner, ctx, content);
+    let mut writer = ctx.links.writer(html);
+    writer.write_broken(format_args!("href=\"{href}\"{title}"), inner);
+}
+
+/// Writes what `content` renders as a reference that leads nowhere and has no
+/// address either: marked as broken, but no link.
+fn render_unlinked(
+    html: &mut String,
+    ctx: &mut RenderCtx<'_>,
+    content: impl FnOnce(&mut String, &mut RenderCtx<'_>),
+) {
+    html.push_str("<span class=\"broken-link\">");
+    content(html, ctx);
+    html.push_str("</span>");
+}
+
 /// Renders `content` as what stands in a link the caller writes the `<a>` of.
 pub(crate) fn render_inside_link(
     html: &mut String,
@@ -215,6 +262,34 @@ mod tests {
 
     use super::*;
     use crate::blocks::render_test_support::with_ctx;
+
+    #[test]
+    fn test_render_broken_address_links_only_what_has_one() {
+        // Given
+        let address = LinkAddress::new("a b").expect("an address");
+        let title = AdvisoryTitle::new("t\"");
+        let drawn = |address: Option<&LinkAddress>, title: Option<&AdvisoryTitle>| {
+            let mut html = String::new();
+            with_ctx(|ctx| {
+                render_broken_address(&mut html, address, title, ctx, |html, _| html.push('x'));
+            });
+            html
+        };
+
+        // When / Then
+        assert_eq!(
+            drawn(Some(&address), title.as_ref()),
+            "<a href=\"a%20b\" title=\"t&quot;\" class=\"broken-link\">x</a>"
+        );
+        assert_eq!(
+            drawn(Some(&address), None),
+            "<a href=\"a%20b\" class=\"broken-link\">x</a>"
+        );
+        assert_eq!(
+            drawn(None, title.as_ref()),
+            "<span class=\"broken-link\">x</span>"
+        );
+    }
 
     #[test]
     fn test_write_link_writes_the_content_alone_inside_a_link() {
@@ -310,6 +385,25 @@ mod tests {
             html,
             "<a href=\"#\" class=\"broken-link\">b</a>\
              <a href=\"#c\"><span class=\"broken-link\">b</span></a>"
+        );
+    }
+
+    #[test]
+    fn test_render_unlinked_marks_the_content_and_lets_it_hold_links() {
+        // Given
+        let mut html = String::new();
+
+        // When
+        with_ctx(|ctx| {
+            render_unlinked(&mut html, ctx, |html, ctx| {
+                render_link(html, "href=\"#b\"", ctx, |html, _| html.push('b'));
+            });
+        });
+
+        // Then
+        assert_eq!(
+            html,
+            "<span class=\"broken-link\"><a href=\"#b\">b</a></span>"
         );
     }
 

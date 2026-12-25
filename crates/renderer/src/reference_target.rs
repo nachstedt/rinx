@@ -15,7 +15,7 @@ use rinx_scope::DocumentScopes;
 
 use crate::config::SiteConfig;
 use crate::numbering::Numbering;
-use crate::resolution::{DomainObjectResolver, EntityResolver, OptionResolver};
+use crate::resolution::{DomainObjectResolver, EntityResolver, LinkPlaces, OptionResolver};
 
 /// What a cross-reference resolved to.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -119,6 +119,7 @@ pub struct ReferenceResolver<'a> {
     pub(crate) entities: EntityResolver<'a>,
     pub(crate) numbering: Numbering<'a>,
     pub(crate) scopes: DocumentScopes<'a>,
+    pub(crate) places: LinkPlaces<'a>,
 }
 
 impl<'a> ReferenceResolver<'a> {
@@ -139,6 +140,7 @@ impl<'a> ReferenceResolver<'a> {
             entities: EntityResolver::new(index, schema),
             numbering: Numbering::new(doc, index, config),
             scopes: DocumentScopes::of(&doc.nodes),
+            places: LinkPlaces::new(index, Some(doc)),
         }
     }
 

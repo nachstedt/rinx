@@ -176,12 +176,12 @@ fn test_a_jinja_template_is_rendered_before_it_is_read() {
     // Given
     let context = [("name".to_string(), "b".to_string())];
     let ctx = ParseCtx::default().with_jinja(&context);
-    let source = "{% if true %}\n# {{ name }}\n{% endif %}\n[x](y.md)\n";
+    let source = "{% if true %}\n# {{ name }}\n{% endif %}\n[^x]\n";
 
     // When
     let document = parse("a.md", source, &ctx).document;
 
-    // Then — the link is reported where it stands in the template
+    // Then — the footnote is reported where it stands in the template
     assert!(
         matches!(&document.nodes[0], Node::Heading { text: title, .. } if *title == [text("b")])
     );

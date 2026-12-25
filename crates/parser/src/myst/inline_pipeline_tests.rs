@@ -79,7 +79,7 @@ fn test_prose_is_set_in_smart_typography_unless_turned_off() {
 #[test]
 fn test_what_has_no_meaning_is_shown_as_written_and_reported() {
     // Given
-    let source = "a [b](c.md) [^d] {e:f}``g ` h``";
+    let source = "a [^d] {e:f}``g ` h``";
 
     // When
     let nodes = inlines(source);
@@ -90,9 +90,8 @@ fn test_what_has_no_meaning_is_shown_as_written_and_reported() {
     assert_eq!(
         reported(source),
         [
-            ("markdown.unsupported", 1, 3),
-            ("footnote.unsupported", 1, 13),
-            ("interpreted.unknown-role", 1, 18),
+            ("footnote.unsupported", 1, 3),
+            ("interpreted.unknown-role", 1, 8),
         ]
     );
 }

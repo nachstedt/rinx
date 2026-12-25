@@ -1,0 +1,164 @@
+//! Tests for the files a document links for download.
+
+use super::*;
+use rinx_ast::{AssetUri, FragmentedPath, ListItem, MarkdownLink, SubstitutionDefinition};
+use test_support::{Bundled, codes, document, download, lines, span_on};
+
+/// A Markdown link to `target`, written on `line`.
+fn markdown_link(target: MarkdownTarget, line: u32) -> InlineNode {
+    InlineNode::MarkdownLink(Box::new(MarkdownLink {
+        text: Vec::new(),
+        target,
+        title: None,
+        span: Some(span_on(line)),
+    }))
+}
+
+#[test]
+fn test_a_link_to_a_path_scheme_needs_a_declared_download() {
+    // Given
+    let file = |path: &str| MarkdownTarget::File(path.to_string());
+    let doc = document(
+        "guide/a.md",
+        vec![Node::paragraph(vec![
+            markdown_link(file("data.csv"), 1),
+            markdown_link(file("/data.csv"), 2),
+            markdown_link(MarkdownTarget::Path(FragmentedPath::new("no.csv")), 3),
+            markdown_link(MarkdownTarget::Name("no".to_string()), 4),
+        ])],
+    );
+    let declared = Bundled {
+        images: Vec::new(),
+        downloads: vec!["data.csv"],
+    };
+
+    // When
+    let found = undeclared_assets(&doc, &declared);
+    let required = required_declarations(&doc);
+
+    // Then — which file a plain path means, the index decides
+    assert_eq!(codes(&found), [DiagnosticCode::DownloadUndeclared]);
+    assert_eq!(lines(&found), [1]);
+    let paths = ["data.csv", "guide/data.csv"].map(PathBuf::from);
+    assert_eq!(required.downloads, BTreeSet::from(paths));
+}
+
+#[test]
+fn test_shown_path_names_a_path_on_one_line() {
+    // Given / When / Then
+    for (path, shown) in [("a/b c", "a/b c"), ("a\nb", "a\\nb"), ("", ".")] {
+        assert_eq!(shown_path(Path::new(path)), shown);
+    }
+}
+
+#[test]
+fn test_named_download_reads_only_what_is_linked_for_download() {
+    // Given
+    let mut unlinked = download("a.txt", 1);
+    if let InlineNode::DownloadReference { link, .. } = &mut unlinked {
+        *link = false;
+    }
+
+    // When / Then
+    assert_eq!(
+        named_download(&download("a.txt", 1), "b/c.rst"),
+        Some((PathBuf::from("b/a.txt"), Some(span_on(1))))
+    );
+    assert_eq!(named_download(&unlinked, "b/c.rst"), None);
+    assert_eq!(
+        named_download(&InlineNode::Text("a.txt".to_string()), "b/c.rst"),
+        None
+    );
+}
+
+#[test]
+fn test_written_files_keep_their_order_and_each_place_once() {
+    // Given
+    let mut files = WrittenFiles::default();
+
+    // When
+    for (path, line) in [("b", 1), ("a", 2), ("b", 1), ("b", 3)] {
+        files.add(PathBuf::from(path), Some(span_on(line)));
+    }
+
+    // Then
+    let written: Vec<_> = files
+        .paths
+        .iter()
+        .map(|(path, span)| (path.to_str(), span.map(|span| span.start.line)))
+        .collect();
+    assert_eq!(
+        written,
+        [
+            (Some("b"), Some(1)),
+            (Some("a"), Some(2)),
+            (Some("b"), Some(3))
+        ]
+    );
+}
+
+#[test]
+fn test_download_paths_find_a_role_nested_in_a_container() {
+    // Given — a role inside a list item, which no block walk reaches
+    let doc = document(
+        "guide/intro.rst",
+        vec![Node::BulletList {
+            bullet: '-',
+            items: vec![ListItem {
+                nodes: vec![Node::paragraph(vec![download("../data/a.csv", 3)])],
+                block: None,
+            }],
+        }],
+    );
+
+    // When
+    let paths = download_paths(&doc);
+
+    // Then
+    assert_eq!(paths, [(PathBuf::from("data/a.csv"), Some(span_on(3)))]);
+}
+
+#[test]
+fn test_download_paths_skip_external_urls_and_the_bang_form() {
+    // Given — neither names a file the site bundles
+    let unlinked = InlineNode::DownloadReference {
+        display: None,
+        target: AssetUri::new("tool.py"),
+        link: false,
+        span: None,
+    };
+    let doc = document(
+        "index.rst",
+        vec![Node::paragraph(vec![
+            download("https://example.com/tool.zip", 1),
+            unlinked,
+        ])],
+    );
+
+    // When / Then
+    assert!(download_paths(&doc).is_empty());
+}
+
+#[test]
+fn test_download_paths_report_a_substituted_role_once_where_it_was_written() {
+    // Given — a `replace::` holding a role, copied into a paragraph by the
+    // parser's substitution pass with the definition's span
+    let doc = document(
+        "index.rst",
+        vec![
+            Node::directive(Directive::SubstitutionDefinition(SubstitutionDefinition {
+                name: "data".to_string(),
+                kind: SubstitutionKind::Replace(vec![download("a.csv", 1)]),
+                span: Some(span_on(1)),
+            })),
+            Node::paragraph(vec![download("a.csv", 1)]),
+            Node::paragraph(vec![download("a.csv", 1)]),
+        ],
+    );
+
+    // When
+    let paths = download_paths(&doc);
+
+    // Then
+    assert_eq!(paths, [(PathBuf::from("a.csv"), Some(span_on(1)))]);
+}

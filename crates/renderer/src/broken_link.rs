@@ -89,7 +89,26 @@ pub enum BrokenLinkKind {
     UnnumberedReference,
     /// A `:numref:` whose format shows `{name}` for something with no caption.
     UncaptionedReference,
-    /// An `:external+name:` role whose `name` the build declared no
+    /// A Markdown link to a name that nothing has.
+    Link,
+    /// A Markdown link to a path that names no document, no file the site
+    /// serves and nothing else.
+    LinkToPath,
+    /// A Markdown link with `project:` to a document this site does not have.
+    LinkToDocument,
+    /// A Markdown link to a place that `document` does not have.
+    LinkIntoDocument { document: String },
+    /// A Markdown link whose target names several things of this site at once;
+    /// each candidate is the role that would name it alone, as for
+    /// [`Self::AmbiguousAnyReference`].
+    AmbiguousLink { candidates: Vec<String> },
+    /// A Markdown link with `inv:` that no inventory lists anything for.
+    InventoryLink,
+    /// A Markdown link with `inv:` that matches listings with different
+    /// addresses. Deliberately unresolved, where MyST-Parser takes the first;
+    /// each candidate is the destination that would match it alone.
+    AmbiguousInventoryLink { candidates: Vec<String> },
+    /// An `:external+name:` role or an `inv:` link whose `name` the build declared no
     /// inventory under — so nothing was searched, and the fix is the name or
     /// the site's `inventories`, not the target.
     UnknownInventory(InventoryName),
@@ -142,10 +161,18 @@ impl BrokenLinkKind {
             Self::AmbiguousDomainObjectReference { .. } => DiagnosticCode::LinkAmbiguousObject,
             Self::DocReference => DiagnosticCode::LinkBrokenDoc,
             Self::AnyReference => DiagnosticCode::LinkBrokenAny,
-            Self::AmbiguousAnyReference { .. } => DiagnosticCode::LinkAmbiguousAny,
+            Self::AmbiguousAnyReference { .. } | Self::AmbiguousLink { .. } => {
+                DiagnosticCode::LinkAmbiguousAny
+            }
             Self::AmbiguousTarget { .. } | Self::AmbiguousTermReference { .. } => {
                 DiagnosticCode::LinkAmbiguousTarget
             }
+            Self::Link
+            | Self::LinkToPath
+            | Self::LinkToDocument
+            | Self::LinkIntoDocument { .. } => DiagnosticCode::LinkBrokenMarkdown,
+            Self::InventoryLink => DiagnosticCode::LinkBrokenInventory,
+            Self::AmbiguousInventoryLink { .. } => DiagnosticCode::LinkAmbiguousInventory,
             Self::UnknownInventory(_) => DiagnosticCode::LinkUnknownInventory,
             Self::NumberReference => DiagnosticCode::LinkBrokenNumref,
             Self::NumberingDisabled => DiagnosticCode::NumrefDisabled,
@@ -166,7 +193,11 @@ impl BrokenLinkKind {
                 Some(DiagnosticSubject::DomainReference(object_type.domain()))
             }
             Self::OptionReference { .. } => Some(DiagnosticSubject::DomainReference(Domain::Std)),
-            Self::AnyReference => Some(DiagnosticSubject::AnyReference),
+            // A link finds all that `:any:` does, and what no inventory lists
+            // may be in one that is not loaded.
+            Self::AnyReference | Self::Link | Self::LinkToPath | Self::InventoryLink => {
+                Some(DiagnosticSubject::AnyReference)
+            }
             Self::UnknownInventory(name) => Some(DiagnosticSubject::Inventory(name.clone())),
             _ => None,
         }
@@ -191,6 +222,12 @@ impl BrokenLinkKind {
             Self::AmbiguousAnyReference { .. } => "ambiguous any reference",
             Self::AmbiguousTarget { .. } => "ambiguous target",
             Self::AmbiguousTermReference { .. } => "ambiguous term",
+            Self::Link
+            | Self::LinkToPath
+            | Self::LinkToDocument
+            | Self::LinkIntoDocument { .. }
+            | Self::InventoryLink => "link",
+            Self::AmbiguousLink { .. } | Self::AmbiguousInventoryLink { .. } => "ambiguous link",
             Self::UnknownInventory(_) => "reference into an undeclared inventory",
             Self::NumberReference
             | Self::NumberingDisabled
@@ -260,7 +297,19 @@ impl BrokenLinkKind {
                 object_type.domain_qualified_str(),
                 candidates.join(", ")
             ),
-            Self::AmbiguousAnyReference { candidates } => {
+            Self::Link => " (no label, heading or anything else has this name)".to_string(),
+            Self::LinkToPath => " (there is no such document or name; a file has to be in the \
+                                 library's downloads)"
+                .to_string(),
+            Self::LinkToDocument => " (there is no such document)".to_string(),
+            Self::LinkIntoDocument { document } => {
+                format!(" (no heading or label of {document} has this name)")
+            }
+            Self::InventoryLink => " (no inventory lists such a name)".to_string(),
+            Self::AmbiguousInventoryLink { candidates } => {
+                format!(" (could be {})", candidates.join(", "))
+            }
+            Self::AmbiguousAnyReference { candidates } | Self::AmbiguousLink { candidates } => {
                 format!(" (could be {})", candidates.join(" or "))
             }
             Self::AmbiguousTermReference { candidates } => {
@@ -625,5 +674,82 @@ mod tests {
 
         // When / Then
         assert_eq!(kind.code(), DiagnosticCode::LinkBrokenDoc);
+    }
+
+    #[test]
+    fn test_a_broken_markdown_link_says_what_it_missed() {
+        // Given
+        let candidates = || vec!["a".to_string(), "b".to_string()];
+        let cases = [
+            (
+                BrokenLinkKind::Link,
+                "link.broken-markdown",
+                "broken link 'x' (no label, heading or anything else has this name)",
+            ),
+            (
+                BrokenLinkKind::LinkToPath,
+                "link.broken-markdown",
+                "broken link 'x' (there is no such document or name; a file has to be in the \
+                 library's downloads)",
+            ),
+            (
+                BrokenLinkKind::LinkToDocument,
+                "link.broken-markdown",
+                "broken link 'x' (there is no such document)",
+            ),
+            (
+                BrokenLinkKind::LinkIntoDocument {
+                    document: "a.md".to_string(),
+                },
+                "link.broken-markdown",
+                "broken link 'x' (no heading or label of a.md has this name)",
+            ),
+            (
+                BrokenLinkKind::AmbiguousLink {
+                    candidates: candidates(),
+                },
+                "link.ambiguous-any",
+                "broken ambiguous link 'x' (could be a or b)",
+            ),
+            (
+                BrokenLinkKind::InventoryLink,
+                "link.broken-inventory",
+                "broken link 'x' (no inventory lists such a name)",
+            ),
+            (
+                BrokenLinkKind::AmbiguousInventoryLink {
+                    candidates: candidates(),
+                },
+                "link.ambiguous-inventory",
+                "broken ambiguous link 'x' (could be a, b)",
+            ),
+        ];
+
+        for (kind, code, message) in cases {
+            // When
+            let link = link(kind, "x");
+
+            // Then
+            assert_eq!(
+                (link.code().as_str(), link.message().as_str()),
+                (code, message)
+            );
+        }
+    }
+
+    #[test]
+    fn test_subject_of_a_markdown_link_is_that_of_any() {
+        // Given
+        let searches_all = [
+            BrokenLinkKind::Link,
+            BrokenLinkKind::LinkToPath,
+            BrokenLinkKind::InventoryLink,
+        ];
+
+        // When / Then — a document is one of this project's
+        for kind in searches_all {
+            assert_eq!(kind.subject(), Some(DiagnosticSubject::AnyReference));
+        }
+        assert_eq!(BrokenLinkKind::LinkToDocument.subject(), None);
     }
 }

@@ -69,23 +69,11 @@ pub enum RoleRefusal {
     UnclosedStartString(StartString),
     /// A Markdown footnote reference (`[^label]`), lowered to its source text.
     FootnoteReference,
-    /// Markdown markup this build does not implement yet, lowered to its
-    /// source text.
-    UnsupportedMarkdown(UnsupportedMarkdown),
     /// A Markdown image without an address, lowered to its source text.
     ImageWithoutAddress,
     /// A Markdown link or image that repeats more of its definition than may be
     /// added to a document, lowered to its source text.
     LinkTotalExceeded,
-}
-
-/// The inline Markdown markup that is not implemented yet — see
-/// [`RoleRefusal::UnsupportedMarkdown`].
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum UnsupportedMarkdown {
-    /// A link to a page, a file, a label or an inventory.
-    ProjectLink,
 }
 
 /// Why the parser refused a `:numref:` — see [`RoleRefusal::NumberReference`].
