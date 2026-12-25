@@ -2,9 +2,11 @@
 
 use std::collections::BTreeMap;
 
-use minijinja::{Environment, ErrorKind, UndefinedBehavior};
+use minijinja::syntax::SyntaxConfig;
+use minijinja::{Environment, ErrorKind, UndefinedBehavior, Value, escape_formatter};
 
 use crate::error::{TemplateError, TemplateErrorKind};
+use crate::limits::{charge_contents, charge_for_written_values};
 use crate::loader::TemplateLoader;
 use crate::marker::{SourceLine, inject, strip};
 use crate::scan::{Scan, scan};
@@ -20,6 +22,22 @@ const DOCUMENT: &str = "<document>";
 /// A backstop rather than the mechanism — a genuine cycle is caught exactly,
 /// and this only bounds a chain that is long without repeating.
 const MAX_DEPTH: usize = 16;
+
+/// How much the rendering of a document may take, in `MiniJinja`'s unit: an
+/// instruction, or 64 bytes of what it makes.
+///
+/// A page of 1 MB with a tag in it takes 20,000, and a loop that writes a table
+/// of 10,000 rows and 10 columns 1,300,000. All of it is spent in half a
+/// second in a debug build, or on 256 MB.
+const FUEL: u64 = 4_000_000;
+
+/// The most bytes that a document may become. Parsing takes many times that.
+const MAX_BYTES: usize = 8 * 1024 * 1024;
+
+/// How deep macros, recursive loops and blocks may call each other, in
+/// `MiniJinja`'s unit. Its own 500 needs more than a thread's stack in a debug
+/// build.
+const MAX_RECURSION: usize = 300;
 
 /// A document's source after the Jinja pass, and where each line came from.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -159,10 +177,12 @@ fn render_marked(
     let mut environment = Environment::new();
     // Strict rather than Jinja2's silent default: see `TemplateErrorKind::Undefined`.
     environment.set_undefined_behavior(UndefinedBehavior::Strict);
+    charge_for_written_values(&mut environment);
     // MiniJinja drops a template's final newline unless told not to. Here that
     // would delete a blank line — which in reStructuredText ends a block — both
     // at the end of the document and at the end of every included fragment.
-    environment.set_keep_trailing_newline(true);
+    let syntax = SyntaxConfig::builder().keep_trailing_newline(true).build();
+    environment.set_syntax(syntax.map_err(|error| translate(&error, templates))?);
     for template in templates {
         environment
             .add_template_owned(template.name.clone(), template.marked.clone())
@@ -171,14 +191,26 @@ fn render_marked(
     environment
         .add_template_owned(DOCUMENT, marked.to_string())
         .map_err(|error| translate(&error, templates))?;
-    let values: BTreeMap<&str, &str> = context
+    environment.set_fuel(Some(FUEL));
+    environment.set_recursion_limit(MAX_RECURSION);
+    environment.set_formatter(|output, state, value| {
+        charge_contents(state, value)?;
+        escape_formatter(output, state, value)
+    });
+    let values: BTreeMap<String, Value> = context
         .iter()
-        .map(|(name, value)| (name.as_str(), value.as_str()))
+        .map(|(name, value)| (name.clone(), Value::from(value.as_str())))
         .collect();
-    environment
+    let rendered = environment
         .get_template(DOCUMENT)
-        .and_then(|template| template.render(values))
-        .map_err(|error| translate(&error, templates))
+        .and_then(|template| template.render(Value::from(values)))
+        .map_err(|error| translate(&error, templates))?;
+    if rendered.len() > MAX_BYTES {
+        let message = "the page becomes larger than 8 MB".to_string();
+        let kind = TemplateErrorKind::Render(message);
+        return Err(TemplateError::in_document(kind, None));
+    }
+    Ok(rendered)
 }
 
 /// Turns a `MiniJinja` failure into one of ours, attributed to the file it
@@ -207,6 +239,9 @@ fn translate(error: &minijinja::Error, templates: &[Template]) -> TemplateError 
     let kind = match cause.kind() {
         ErrorKind::SyntaxError => TemplateErrorKind::Syntax(message),
         ErrorKind::UndefinedError => TemplateErrorKind::Undefined(message),
+        ErrorKind::OutOfFuel => {
+            TemplateErrorKind::Render("it takes too much work or memory".to_string())
+        }
         _ => TemplateErrorKind::Render(message),
     };
     let position = located.unwrap_or(cause);
@@ -482,5 +517,176 @@ mod tests {
 
         // Then
         assert_eq!(rendered.text, "\n{{ not_a_value }}\n\n");
+    }
+
+    /// The message for `text`, which is rendered on as little stack as there is
+    /// when the language server parses.
+    fn message_of(text: String) -> Option<String> {
+        let thread = std::thread::Builder::new().stack_size(1536 * 1024);
+        let work = move || render_source(&text, &RejectTemplates, &[]);
+        let rendered = thread.spawn(work).expect("a thread").join();
+        let error = rendered.expect("no panic").err()?;
+        Some(error.to_string())
+    }
+
+    #[test]
+    fn test_a_template_that_takes_too_much_is_reported() {
+        for (text, expected) in [
+            ("{{ 'a' * 10 ** 9 }}", "too much work"),
+            ("{{ [[0] * 10 ** 5] * 10 ** 5 }}", "too much work"),
+            ("{{ ([[0] * 10 ** 5] * 10 ** 5)|string }}", "too much work"),
+            ("{{ ([[0] * 10 ** 5] * 10 ** 5)|join }}", "too much work"),
+            ("{{ 1 in [2] * 10 ** 15 }}", "too large"),
+            ("{{ '%.70000f'|format(1.5) * 9999 }}", "too much work"),
+            (
+                "{% for i in range(99999) %}{% for j in range(99999) %}{% endfor %}{% endfor %}",
+                "too much work",
+            ),
+            (
+                "{% set all = namespace(x='abcdefgh') %}{% for i in range(60) %}\
+                 {% set all.x = all.x ~ all.x %}{% endfor %}",
+                "too much work",
+            ),
+            (
+                "{% set all = namespace() %}{% set all.x = all %}{{ all }}",
+                "holds itself",
+            ),
+            (
+                "{% set all = namespace() %}{% set all.x = all %}{{ all|string }}",
+                "holds itself",
+            ),
+            (
+                "{% set all = namespace() %}{% set all.x = all %}{{ [all]|join }}",
+                "holds itself",
+            ),
+            (
+                "{% macro f() %}{{ f() }}{% endmacro %}{{ f() }}",
+                "recursion limit",
+            ),
+            ("{{ 'a\n' * 9000000 }}", "larger than 8 MB"),
+        ] {
+            // Given / When
+            let message = message_of(text.to_string()).unwrap_or_default();
+
+            // Then
+            assert!(message.contains(expected), "{text}: {message}");
+        }
+    }
+
+    #[test]
+    fn test_a_large_page_is_rendered() {
+        // Given
+        let prose = "A line of prose, as long as most of them are.\n".repeat(20_000);
+        let table = "{% for row in range(10000) %}\n{% for column in range(10) %}| {{ row }} \
+                     {% endfor %}|\n{% endfor %}";
+
+        // When / Then
+        assert_eq!(message_of(format!("{{% set x = 1 %}}\n{prose}")), None);
+        assert_eq!(message_of(table.to_string()), None);
+    }
+
+    #[test]
+    fn test_values_are_written_as_jinja2_writes_them() {
+        for (expression, expected) in [
+            ("['a', 1.5, true, none]", "['a', 1.5, True, None]"),
+            ("{'b': 1, 'a': 2}", "{'b': 1, 'a': 2}"),
+            ("(1, 2)", "(1, 2)"),
+            ("2.5|round", "2.0"),
+            ("7 // -2", "-4"),
+            ("\"don't\"|title", "Don't"),
+            ("'abc'[2:0:-1]", "cb"),
+            ("[1, 'a']|string|upper", "[1, 'A']"),
+            ("[1, 'a']|join('-')", "1-a"),
+            ("[{'a': 1}, {'a': 2}]|join(', ', attribute='a')", "1, 2"),
+            ("[1, 2]|map('string')|join(d='/')", "1/2"),
+        ] {
+            // Given
+            let text = format!("{{{{ {expression} }}}}");
+
+            // When / Then
+            assert_eq!(render(&text, &RejectTemplates).text, expected);
+        }
+    }
+
+    #[test]
+    fn test_what_ended_the_process_is_a_value_or_an_error() {
+        for (text, expected) in [
+            ("{{ ''[::-1] }}{{ [][::-1] }}{{ 'abc'[1:2:-1] }}", "[]"),
+            ("{{ 'abc'|slice(2)|list }}", "[['a', 'b'], ['c']]"),
+        ] {
+            // Given / When / Then
+            assert_eq!(render(text, &RejectTemplates).text, expected, "{text}");
+        }
+        for text in [
+            "{{ 3 is divisibleby(0) }}",
+            "{{ ([1] * 2 ** 62)[::-1] }}",
+            "{{ [1, 2] * 2 ** 63 }}",
+        ] {
+            // Given / When / Then
+            assert!(message_of(text.to_string()).is_some(), "{text}");
+        }
+    }
+
+    #[test]
+    fn test_nothing_hides_how_deep_a_template_is() {
+        let long = "1 if 1 else ".repeat(4_000);
+        for text in [
+            "{{ 1".to_string() + &"\nor\n1".repeat(20_000) + " }}",
+            "{% if 0 %}".to_string() + &"{% elif\n0 %}".repeat(1_000) + "{% endif %}",
+            "{% if 0 %}".to_string() + &"{% elif-0 %}".repeat(1_000) + "{% endif %}",
+            "{% set a|replace(old=1) %}".repeat(4_000) + &"{% endset %}".repeat(4_000),
+            format!("{{{{ {{'a': {{}}}} if 1 else {long} 1 }}}}"),
+            format!("{{% raw %}}{{% ' %}}{{% endraw %}}{{{{ {long} 1 }}}}"),
+            format!("{{% raw %}}{{%- endraw %}}{{{{ {long} 1 }}}}"),
+            format!("{{% raw+%}}{{{{ ' {{% endraw %}}{{{{ {long} 1 }}}}"),
+        ] {
+            // Given / When
+            let start = text[..40].to_string();
+            let message = message_of(text).unwrap_or_default();
+
+            // Then
+            assert!(message.contains("within each other"), "{start}: {message}");
+        }
+    }
+
+    #[test]
+    fn test_nothing_that_is_accepted_needs_more_stack() {
+        let expressions: [fn(usize) -> String; 10] = [
+            |times| format!("'a'{}", "|e".repeat(times)),
+            |times| format!("x{}", "[0]".repeat(times)),
+            |times| format!("x{}", ".k()".repeat(times)),
+            |times| format!("1{}", " ~ 1".repeat(times)),
+            |times| format!("(1{})", " if 1 else 1".repeat(times)),
+            |times| format!("{}1", "-".repeat(times)),
+            |times| format!("(1{})", "\nif\n1\nelse\n1".repeat(times)),
+            |times| format!("(1{})", "if 1else 1".repeat(times)),
+            |times| format!("1{}", "\nis\ndefined".repeat(times)),
+            |times| format!("{}1", "not\n".repeat(times)),
+        ];
+        for blocks in [0, 60, 120] {
+            for elifs in [0, 60] {
+                for expression in expressions {
+                    // Given
+                    let page = |times| {
+                        let start = "{% if 1 %}".repeat(blocks) + "{% if 0 %}";
+                        let conditions = "{% elif 0 %}".repeat(elifs);
+                        let end = "{% endif %}".repeat(blocks + 1);
+                        format!("{start}{conditions}{{% elif {} %}}{end}", expression(times))
+                    };
+                    let is_accepted = |times: usize| scan(&page(times)).is_ok();
+
+                    // When — the largest that is accepted, and one more
+                    let times = (0..10).rev().fold(0, |times, bit| {
+                        let more = times + (1 << bit);
+                        if is_accepted(more) { more } else { times }
+                    });
+
+                    // Then — nothing of it ends the process
+                    message_of(page(times));
+                    let message = message_of(page(times + 1)).unwrap_or_default();
+                    assert!(message.contains("within each other"), "{message}");
+                }
+            }
+        }
     }
 }

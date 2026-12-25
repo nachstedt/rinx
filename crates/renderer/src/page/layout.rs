@@ -3,6 +3,7 @@
 use crate::config::SiteConfig;
 use crate::nav::{PageLink, ResolvedNavEntry, SidebarGroup, page_neighbors};
 use anyhow::{Context, Result};
+use minijinja::value::Serde;
 use rinx_index::ProjectIndex;
 
 /// Computes the relative path from a document at `doc_path` to a file
@@ -136,12 +137,12 @@ pub fn render_page(
         language => config.language.as_str(),
         css_path => minijinja::Value::from_safe_string(meta.css_path.to_string()),
         page_title => meta.page_title,
-        nav_groups => &meta.nav_groups,
-        nav_tree => nav_tree,
+        nav_groups => Serde(&meta.nav_groups),
+        nav_tree => Serde(&nav_tree),
         genindex_href => genindex_href,
         modindex_href => modindex_href,
-        prev => &meta.previous,
-        next => &meta.next,
+        prev => Serde(&meta.previous),
+        next => Serde(&meta.next),
         version_switcher => version_switcher,
         search => search,
     };

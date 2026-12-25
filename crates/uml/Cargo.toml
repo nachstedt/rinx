@@ -15,7 +15,7 @@ rinx_ast.workspace = true
 rinx_entity.workspace = true
 rinx_filter.workspace = true
 rinx_index.workspace = true
-minijinja = "2"
+minijinja = "3.1"
 
 [lints]
 workspace = true
