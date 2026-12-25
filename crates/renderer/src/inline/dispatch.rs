@@ -117,6 +117,7 @@ pub(crate) fn render_inline(
         rinx_ast::InlineNode::InlineImage(options) => {
             render_inline_image(html, options, ctx);
         }
+        rinx_ast::InlineNode::MarkdownLink(link) => render_inlines(html, &link.text, ctx),
         rinx_ast::InlineNode::RawHtml(raw) => crate::raw_markup::write_raw_html(html, raw, ctx),
         rinx_ast::InlineNode::LineBreak => html.push_str("<br />\n"),
         // A file, not something a document defines: its href follows from the
@@ -449,6 +450,7 @@ fn render_cross_reference(
         | rinx_ast::InlineNode::Script { .. }
         | rinx_ast::InlineNode::TitleReference(_)
         | rinx_ast::InlineNode::InternalTarget { .. }
+        | rinx_ast::InlineNode::MarkdownLink(_)
         | rinx_ast::InlineNode::RawHtml(_)
         | rinx_ast::InlineNode::LineBreak => {
             unreachable!("render_inline routes only cross-reference variants here")

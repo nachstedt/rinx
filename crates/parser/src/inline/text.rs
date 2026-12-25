@@ -325,6 +325,14 @@ pub(super) fn unescape_node(mut node: InlineNode) -> InlineNode {
                 .map(unescape_node)
                 .collect();
         }
+        // Only Markdown writes one, whose escapes its own grammar reads; a
+        // container like the ones above all the same.
+        InlineNode::MarkdownLink(link) => {
+            link.text = std::mem::take(&mut link.text)
+                .into_iter()
+                .map(unescape_node)
+                .collect();
+        }
         // A refusal shows the source as it is written. Its own fields were
         // unescaped before it was refused.
         InlineNode::RefusedRole { text, .. } => *text = unescape_keeping_backslashes(text),

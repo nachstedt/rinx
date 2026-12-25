@@ -12,6 +12,7 @@ use crate::index_entry::{IndexEntry, InvalidIndexEntry};
 use crate::inline_children::inline_nodes;
 use crate::inventory_selector::InventorySelector;
 use crate::link_destination::{HyperlinkTarget, LinkDestination};
+use crate::markdown_link::MarkdownLink;
 use crate::named::Named;
 use crate::number_format::NumberFormat;
 use crate::registry_target::{Registry, RegistryTarget};
@@ -133,6 +134,9 @@ pub enum InlineNode {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         span: Option<Span>,
     },
+    /// A link that Markdown writes to something of the project or of an
+    /// inventory. Boxed because few links are one.
+    MarkdownLink(Box<MarkdownLink>),
     AnonymousReference {
         text: String,
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -577,6 +581,7 @@ impl InlineNode {
             | Self::Code { span, .. }
             | Self::EquationReference { span, .. }
             | Self::SubstitutionReference { span, .. } => *span,
+            Self::MarkdownLink(link) => link.span,
             _ => None,
         }
     }
@@ -611,6 +616,7 @@ impl InlineNode {
             | Self::Code { span, .. }
             | Self::EquationReference { span, .. }
             | Self::SubstitutionReference { span, .. } => *span = at,
+            Self::MarkdownLink(link) => link.span = at,
             _ => {}
         }
         self
@@ -624,7 +630,7 @@ impl InlineNode {
     /// than keeping a list of variants each — two lists that a new linking
     /// role would silently leave disagreeing.
     ///
-    /// A [`Self::Hyperlink`]'s text does not ask: what stands there is drawn
+    /// The text of a [`Self::Hyperlink`] or [`Self::MarkdownLink`] does not ask: what stands there is drawn
     /// as anywhere else, and the renderer writes no `<a>` while inside one.
     ///
     /// A [`Self::DomainObjectReference`] written with a `!` prefix has
@@ -635,6 +641,7 @@ impl InlineNode {
         match self {
             Self::Reference { .. }
             | Self::Hyperlink { .. }
+            | Self::MarkdownLink(_)
             | Self::AnonymousReference { .. }
             | Self::AnonymousHyperlink { .. }
             | Self::TermReference { .. }
@@ -685,6 +692,9 @@ pub fn inline_plain_text(nodes: &[InlineNode]) -> String {
                 InlineNode::Emphasis(_)
                 | InlineNode::Strong(_)
                 | InlineNode::Hyperlink { .. } => "",
+                InlineNode::MarkdownLink(link) if !link.text.is_empty() => "",
+                // The title it shows is not known here.
+                InlineNode::MarkdownLink(link) => return Cow::Owned(link.target.to_string()),
                 InlineNode::RawHtml(html) if !is_start_tag(html, "br") => "",
                 InlineNode::Text(text)
                 | InlineNode::Literal(text)
@@ -758,7 +768,45 @@ pub fn inline_plain_text(nodes: &[InlineNode]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::markdown_link::{FragmentedPath, MarkdownTarget};
     use crate::object_type::PyObjectType;
+
+    /// A Markdown link to `target`, without a text.
+    fn link_to(target: &str) -> MarkdownLink {
+        MarkdownLink {
+            text: Vec::new(),
+            target: MarkdownTarget::Path(FragmentedPath::new(target)),
+            title: None,
+            span: None,
+        }
+    }
+
+    #[test]
+    fn test_inline_plain_text_of_a_markdown_link_is_its_text_or_else_its_target() {
+        // Given
+        let bare = InlineNode::MarkdownLink(Box::new(link_to("page.md#a")));
+        let titled = InlineNode::MarkdownLink(Box::new(MarkdownLink {
+            text: vec![InlineNode::Strong(vec![InlineNode::Text("t".to_string())])],
+            ..link_to("page.md")
+        }));
+
+        // When / Then
+        assert_eq!(inline_plain_text(&[bare]), "page.md#a");
+        assert_eq!(inline_plain_text(&[titled]), "t");
+    }
+
+    #[test]
+    fn test_with_span_places_a_markdown_link() {
+        // Given
+        let at = Some(Span::whole_line(3, "text"));
+        let link = InlineNode::MarkdownLink(Box::new(link_to("a")));
+
+        // When
+        let placed = link.with_span(at);
+
+        // Then
+        assert_eq!(placed.span(), at);
+    }
 
     #[test]
     fn test_renders_as_link_is_true_for_every_reference_role() {
@@ -775,6 +823,7 @@ mod tests {
                 target: HyperlinkTarget::Reference(crate::TargetName::new("u")),
                 span: None,
             },
+            InlineNode::MarkdownLink(Box::new(link_to("u"))),
             InlineNode::AnonymousReference {
                 text: "t".to_string(),
                 span: None,
