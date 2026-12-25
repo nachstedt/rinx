@@ -15,6 +15,9 @@ pub enum BlockKind {
     /// A section title, adornment lines included, at its nesting level
     /// (1 for the document's title).
     Heading { level: u8 },
+    /// The last line of a text the document embeds, whose sections deeper than
+    /// `level` end with it: see [`Node::SectionEnd`](crate::Node::SectionEnd).
+    SectionEnd { level: u8 },
     /// A directive: its marker line and its whole indented block.
     Directive,
     /// A comment: `.. text` with its indented continuation, or `% text` and
@@ -25,6 +28,19 @@ pub enum BlockKind {
     LiteralBlock,
     /// A grid or simple table, or one in Markdown.
     Table,
+}
+
+impl BlockKind {
+    /// The level down to which the sections open before such a block stay open,
+    /// as [`Node::sections_kept_open`](crate::Node::sections_kept_open) says.
+    #[must_use]
+    pub const fn sections_kept_open(self) -> Option<u8> {
+        match self {
+            Self::Heading { level } => Some(level.saturating_sub(1)),
+            Self::SectionEnd { level } => Some(level),
+            Self::Directive | Self::Comment | Self::LiteralBlock | Self::Table => None,
+        }
+    }
 }
 
 /// One block of the source, from its first written line to its last
@@ -143,6 +159,15 @@ impl SyntaxTable {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_sections_kept_open_are_as_a_node_says() {
+        // When / Then
+        let kept = |kind: BlockKind| kind.sections_kept_open();
+        assert_eq!(kept(BlockKind::Heading { level: 3 }), Some(2));
+        assert_eq!(kept(BlockKind::SectionEnd { level: 0 }), Some(0));
+        assert_eq!(kept(BlockKind::Comment), None);
+    }
 
     #[test]
     fn test_token_modifiers_start_empty() {

@@ -9,7 +9,7 @@
 //! nothing of it.
 
 use lsp_types::{FoldingRange, FoldingRangeKind};
-use rinx_ast::{BlockKind, SyntaxBlock, SyntaxTable};
+use rinx_ast::{BlockKind, OpenSections, SyntaxBlock, SyntaxTable};
 
 /// The folding ranges of a document whose text is `text` and whose parse
 /// recorded `syntax`, at most `limit` of them when the client sets one.
@@ -33,33 +33,40 @@ pub fn folding_ranges(syntax: &SyntaxTable, text: &str, limit: Option<usize>) ->
 }
 
 /// Each section's range: from its title line to the last written line before
-/// the next heading at its level or above, or before the document's end.
+/// what ends it, a heading or the end of an embedded text, or before the
+/// document's end.
 fn section_ranges(blocks: &[&SyntaxBlock], lines: &[&str]) -> Vec<FoldingRange> {
-    let headings: Vec<(u8, u32, u32)> = blocks
-        .iter()
-        .filter_map(|block| match block.kind {
-            // 0-based: where the heading's lines start, and its title line,
-            // the one above its underline.
-            BlockKind::Heading { level } => Some((
-                level,
-                block.lines.start.line.saturating_sub(1),
-                block.lines.end.line.saturating_sub(2),
-            )),
-            _ => None,
-        })
-        .collect();
-    let document_end = u32::try_from(lines.len()).unwrap_or(u32::MAX);
-    headings
-        .iter()
-        .enumerate()
-        .map(|(at, &(level, _, title))| {
-            let next = headings[at + 1..]
-                .iter()
-                .find(|(other, _, _)| *other <= level)
-                .map_or(document_end, |&(_, start, _)| start);
-            line_range(title, last_written_line(lines, title, next), None)
-        })
-        .collect()
+    let mut ranges = Vec::new();
+    // The title line of each open section, 0-based.
+    let mut open = OpenSections::default();
+    let mut close = |open: &mut OpenSections<u32>, kept, end| {
+        open.close_deeper_than(kept, |title, _| {
+            ranges.push(line_range(
+                title,
+                last_written_line(lines, title, end),
+                None,
+            ));
+        });
+    };
+    for block in blocks {
+        let Some(kept) = block.kind.sections_kept_open() else {
+            continue;
+        };
+        // 0-based and not part of the sections: a heading's first line, or the
+        // line below the last one of the text.
+        let first = block.lines.start.line.saturating_sub(1);
+        let end = match block.kind {
+            BlockKind::SectionEnd { .. } => block.lines.end.line,
+            _ => first,
+        };
+        close(&mut open, kept, end);
+        if let BlockKind::Heading { level } = block.kind {
+            // The line above the underline, or the only one.
+            open.open(level, block.lines.end.line.saturating_sub(2).max(first));
+        }
+    }
+    close(&mut open, 0, u32::try_from(lines.len()).unwrap_or(u32::MAX));
+    ranges
 }
 
 /// The 0-based index of the last non-blank line from `first` up to, not
@@ -78,7 +85,7 @@ fn last_written_line(lines: &[&str], first: u32, end: u32) -> u32 {
 /// The range a block other than a heading folds over.
 fn block_range(block: &SyntaxBlock) -> Option<FoldingRange> {
     let kind = match block.kind {
-        BlockKind::Heading { .. } => return None,
+        BlockKind::Heading { .. } | BlockKind::SectionEnd { .. } => return None,
         BlockKind::Comment => Some(FoldingRangeKind::Comment),
         BlockKind::Directive | BlockKind::LiteralBlock | BlockKind::Table => None,
     };
@@ -162,6 +169,25 @@ mod tests {
         // Then — the first section holds its subsection, both closing before
         // the second top-level title
         assert_eq!(found, vec![(0, 6, None), (3, 6, None), (8, 11, None)]);
+    }
+
+    #[test]
+    fn test_a_section_of_an_embedded_text_ends_with_it() {
+        // Given
+        let text = "# Page\n\n## Part\n\n```{eval-rst}\nIn\n==\n\nText.\n\n```\n\n\
+                    More.\n\n## Next\n\nEnd.\n";
+        let ctx = ParseCtx::with_domain(Domain::Py);
+        let parsed = rinx_parser::parse("guide.md", text, &ctx);
+
+        // When
+        let found = folding_ranges(&parsed.source_map.syntax, text, None);
+
+        // Then — and `Part` goes on behind it
+        let lines: Vec<_> = found
+            .iter()
+            .map(|range| (range.start_line, range.end_line))
+            .collect();
+        assert_eq!(lines, [(0, 16), (2, 12), (4, 10), (5, 8), (14, 16)]);
     }
 
     #[test]

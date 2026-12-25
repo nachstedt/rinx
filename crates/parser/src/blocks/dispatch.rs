@@ -344,9 +344,30 @@ pub(crate) fn parse_embedded_rst(
     let ctx = ctx.embedded(SourceFormat::Rst, &expansion.columns, written);
     let input = vertical_whitespace_as_spaces(&expansion.text);
     let lines: Vec<&str> = input.lines().collect();
-    let mut section_levels = section_levels.inside_open_section();
-    with_own_default_role(ctx.document_roles(), || {
-        parse_blocks(&lines, &mut section_levels, diagnostics, &ctx)
+    let mut inside = section_levels.inside_open_section();
+    let mut nodes = with_own_default_role(ctx.document_roles(), || {
+        parse_blocks(&lines, &mut inside, diagnostics, &ctx)
+    });
+    nodes.extend(section_end(&lines, section_levels, &inside, &ctx));
+    nodes
+}
+
+/// What ends the sections that `lines`, a document of its own inside another,
+/// leave open. `around` are the levels of the section it is in, and `inside`
+/// its own at its end.
+pub(crate) fn section_end(
+    lines: &[&str],
+    around: &SectionLevels,
+    inside: &SectionLevels,
+    ctx: &ParseCtx<'_>,
+) -> Option<Node> {
+    let level = around.open_again_after(inside)?;
+    let last = lines.iter().rposition(|line| !line.trim().is_empty())?;
+    let line = ctx.line_span(last, lines[last].trim_end());
+    ctx.record_block(BlockKind::SectionEnd { level }, line);
+    Some(Node::SectionEnd {
+        level,
+        block: ctx.record_block_lines(line),
     })
 }
 
