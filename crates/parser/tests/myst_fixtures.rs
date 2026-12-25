@@ -5,28 +5,24 @@
 //! attributes rinx has, as a flat list. How deep a node nests, the ids and the
 //! space around text are not: the unit tests of the lowering look at these.
 
+use std::collections::BTreeSet;
 use std::fmt::Write as _;
 
+use rinx_ast::{Directive, Node};
 use rinx_parser::ParseCtx;
 use serde_json::Value;
 
 /// The cases of `docutil_syntax_elements.md` that differ, and why.
 const DIFFERENT: &[(&str, &str)] = &[
-    (
-        "Fenced Code no language:",
-        "the language is that of the page, as Sphinx takes it",
-    ),
-    (
-        "Fenced Code no language with trailing whitespace:",
-        "the language is that of the page, as Sphinx takes it",
-    ),
     ("Image empty:", "reported, since no page can show it"),
     ("Sphinx Role containing backtick:", "step 11"),
     ("Target:", "step 12"),
     ("Target with whitespace:", "step 12"),
-    ("Block Quotes:", "step 10"),
-    ("Link Definition in directive:", "step 10"),
-    ("Link Definition in nested directives:", "step 10"),
+    ("Link Definition in directive:", "a link to a page: step 12"),
+    (
+        "Link Definition in nested directives:",
+        "a link to a page: step 12",
+    ),
     ("Footnotes [APPLY TRANSFORMS]:", "#708"),
     ("Footnotes nested blocks [APPLY TRANSFORMS]:", "#708"),
     (
@@ -42,6 +38,65 @@ const DIFFERENT: &[(&str, &str)] = &[
 
 /// Those of `tables.md`.
 const DIFFERENT_TABLES: &[(&str, &str)] = &[("Nested syntax:", "a role: step 11")];
+
+/// Those of `docutil_directives.md`.
+const DIFFERENT_DOCUTILS_DIRECTIVES: &[(&str, &str)] = &[
+    (
+        "[class] (`docutils.parsers.rst.directives.misc.Class`):",
+        "a class of Python, as in Sphinx, whose default domain has the name",
+    ),
+    (
+        "[role] (`docutils.parsers.rst.directives.misc.Role`) + raw (`docutils.parsers.rst.roles.raw_role`):",
+        "no role may be made of `raw`",
+    ),
+];
+
+/// Those of `sphinx_directives.md`.
+const DIFFERENT_SPHINX_DIRECTIVES: &[(&str, &str)] = &[
+    (
+        "table wrapped caption:",
+        "joined by a line break, as in reStructuredText, not a space",
+    ),
+    (
+        "table caption, then a separate paragraph (not a wrapped caption):",
+        "reported by a diagnostic, not a node",
+    ),
+    (
+        "cmdoption (`sphinx.domains.std.Cmdoption`):",
+        "a description has other nodes",
+    ),
+];
+
+/// The directives of these files rinx does not have in either format.
+const UNKNOWN: &[&str] = &[
+    "acks",
+    "centered",
+    "codeauthor",
+    "compound",
+    "container",
+    "default-domain",
+    "epigraph",
+    "footer",
+    "header",
+    "highlights",
+    "hlist",
+    "line-block",
+    "moduleauthor",
+    "object",
+    "only",
+    "parsed-literal",
+    "pull-quote",
+    "raw",
+    "restructuredtext-test-directive",
+    "rst:directive",
+    "sectionauthor",
+    "sidebar",
+    "sourcecode",
+    "tabularcolumns",
+    "target-notes",
+    "title",
+    "topic",
+];
 
 /// The attributes of docutils' nodes that are compared, where not empty. Not the
 /// `level` of a rubric, which Sphinx does not show.
@@ -79,7 +134,7 @@ fn docutils_outline(tree: &str) -> Vec<String> {
             lines.push(content.trim_end().to_string());
             continue;
         };
-        if name == "comment" || content.contains("format=\"latex\"") {
+        if matches!(name, "comment" | "pending") || content.contains("format=\"latex\"") {
             skipped_at = Some(depth);
         }
         if matches!(name, "tgroup" | "colspec") || content.contains("format=\"latex\"") {
@@ -91,6 +146,14 @@ fn docutils_outline(tree: &str) -> Vec<String> {
         }
         if matches!(name, "literal_block" | "entry") {
             push_attribute(&mut shown, "classes", attribute(content, "classes"));
+        }
+        // Sphinx's code blocks have an attribute for what is a class in docutils.
+        match attribute(content, "language") {
+            Some("default") => shown.push_str(" classes=\"code\""),
+            Some(language) => {
+                let _ = write!(shown, " classes=\"code {language}\"");
+            }
+            None => {}
         }
         lines.push(format!("<{shown}>"));
     }
@@ -205,7 +268,8 @@ impl Outline {
                 let language = &fields["language"];
                 let class = match language["Named"].as_str() {
                     Some(name) => format!("code {name}"),
-                    None if language == "None" => "code".to_string(),
+                    // The language of the page, which the fixtures do not set.
+                    None if language == "None" || language == "Inherit" => "code".to_string(),
                     None => format!("code ({language})"),
                 };
                 self.open("literal_block", &[("classes", Some(&class))]);
@@ -215,7 +279,100 @@ impl Outline {
                 self.open("rubric", &[]);
                 self.inlines(&fields["title"]);
             }
+            "Admonition" => {
+                self.open(fields["kind"].as_str().unwrap_or_default(), &[]);
+                self.title("title", &fields["title"]);
+                self.blocks(&fields["body"]);
+            }
+            "SeeAlso" => {
+                self.open("seealso", &[]);
+                self.blocks(&fields["body"]);
+            }
+            "VersionChange" => {
+                self.open("versionmodified", &[]);
+                self.open("paragraph", &[]);
+                self.open("inline", &[]);
+                let label = match fields["kind"].as_str() {
+                    Some("added") => "Added in",
+                    Some("changed") => "Changed in",
+                    _ => "Deprecated since",
+                };
+                let version = fields["version"].as_str().unwrap_or_default();
+                self.lines.push(format!("{label} version {version}."));
+                self.blocks(&fields["body"]);
+            }
+            "Image" => self.image(fields),
+            "Figure" => {
+                self.open("figure", &[]);
+                self.image(&fields["image"]);
+                self.title("caption", &fields["caption"]);
+                if fields["legend"].as_array().is_some_and(|it| !it.is_empty()) {
+                    self.open("legend", &[]);
+                    self.blocks(&fields["legend"]);
+                }
+            }
+            "Table" => {
+                self.open("table", &[]);
+                self.title("title", &fields["title"]);
+                self.rows("thead", &fields["header_rows"]);
+                self.rows("tbody", &fields["body_rows"]);
+            }
+            "DataTable" => {
+                self.open("table", &[]);
+                self.title("title", &fields["title"]);
+                self.rows("tbody", &fields["rows"]);
+            }
+            "Glossary" => self.glossary(&fields["entries"]),
+            "Contents" => {
+                self.open("topic", &[]);
+                self.title("title", &fields["title"]);
+                self.open("pending", &[]);
+            }
+            "Sectnum" => self.open("pending", &[]),
+            "Highlight" => self.open("highlightlang", &[]),
+            "Math" => self.open("math_block", &[]),
+            "Index" => {
+                self.open("index", &[]);
+                self.open("target", &[]);
+            }
+            "Toctree" => {
+                self.open("compound", &[]);
+                self.open("toctree", &[]);
+            }
             _ => self.open(kind, &[]),
+        }
+    }
+
+    /// The node `name` of `title`, if there is one.
+    fn title(&mut self, name: &str, title: &Value) {
+        if !title.is_null() {
+            self.open(name, &[]);
+            self.inlines(title);
+        }
+    }
+
+    fn image(&mut self, image: &Value) {
+        let (_, uri) = variant(&image["uri"]);
+        let attributes = [
+            ("uri", uri.as_str()),
+            ("alt", image["alt"].as_str()),
+            ("title", image["title"].as_str()),
+        ];
+        self.open("image", &attributes);
+    }
+
+    fn glossary(&mut self, entries: &Value) {
+        self.open("glossary", &[]);
+        self.open("definition_list", &[]);
+        for entry in entries.as_array().into_iter().flatten() {
+            self.open("definition_list_item", &[]);
+            for term in entry["terms"].as_array().into_iter().flatten() {
+                self.open("term", &[]);
+                self.inlines(&term["text"]);
+                self.open("index", &[]);
+            }
+            self.open("definition", &[]);
+            self.blocks(&entry["definition"]);
         }
     }
 
@@ -243,18 +400,18 @@ impl Outline {
                         ("refuri", target["uri"].as_str()),
                         ("reftitle", target["title"].as_str()),
                     ];
+                    let embedded = &fields["target"]["Embedded"]["destination"]["Uri"];
+                    if embedded.is_string() {
+                        let refuri = [("refuri", embedded.as_str())];
+                        self.open("reference", &refuri);
+                        self.inlines(&fields["text"]);
+                        self.open("target", &refuri);
+                        continue;
+                    }
                     self.open("reference", &attributes);
                     self.inlines(&fields["text"]);
                 }
-                "InlineImage" => {
-                    let (_, uri) = variant(&fields["uri"]);
-                    let attributes = [
-                        ("uri", uri.as_str()),
-                        ("alt", fields["alt"].as_str()),
-                        ("title", fields["title"].as_str()),
-                    ];
-                    self.open("image", &attributes);
-                }
+                "InlineImage" => self.image(fields),
                 _ => self.open(kind, &[]),
             }
         }
@@ -278,12 +435,32 @@ fn outline(text: &str) -> Vec<String> {
     outline.lines
 }
 
+/// The name of the first directive in the Markdown `text` rinx does not know.
+fn unknown_directive(text: &str) -> Option<String> {
+    let parsed = rinx_parser::parse("index.md", text, &ParseCtx::default());
+    let mut name = None;
+    rinx_ast::walk_nodes(&parsed.document.nodes, &mut |node| {
+        if let Node::Directive {
+            directive: Directive::Unknown { name: unknown, .. },
+            ..
+        } = node
+        {
+            name.get_or_insert_with(|| unknown.clone());
+        }
+    });
+    name
+}
+
 /// Checks that the cases of `file` differ that `different` lists, and no other.
 fn assert_same_nodes_but(file: &str, different: &[(&str, &str)]) {
     let mut unexpected = String::new();
     let mut seen = Vec::new();
     for (title, text, tree) in cases(file) {
         seen.push(title);
+        // MyST-Parser does not test these.
+        if title.starts_with("SKIP") || unknown_directive(text).is_some() {
+            continue;
+        }
         let (expected, made) = (docutils_outline(tree), outline(text));
         let listed = different.iter().any(|(listed, _)| *listed == title);
         if (expected != made) != listed {
@@ -309,6 +486,40 @@ fn test_the_nodes_of_the_syntax_are_those_of_myst_parser() {
 fn test_the_nodes_of_tables_are_those_of_myst_parser() {
     // Given / When / Then
     assert_same_nodes_but(include_str!("myst/tables.md"), DIFFERENT_TABLES);
+}
+
+#[test]
+fn test_the_nodes_of_directives_are_those_of_myst_parser() {
+    // Given / When / Then
+    assert_same_nodes_but(
+        include_str!("myst/docutil_directives.md"),
+        DIFFERENT_DOCUTILS_DIRECTIVES,
+    );
+    assert_same_nodes_but(
+        include_str!("myst/sphinx_directives.md"),
+        DIFFERENT_SPHINX_DIRECTIVES,
+    );
+    assert_same_nodes_but(include_str!("myst/eval_rst.md"), &[]);
+}
+
+#[test]
+fn test_the_unknown_directives_are_those_rinx_does_not_have() {
+    // Given
+    let files = [
+        include_str!("myst/docutil_directives.md"),
+        include_str!("myst/sphinx_directives.md"),
+    ];
+
+    // When
+    let unknown: BTreeSet<String> = files
+        .iter()
+        .flat_map(|file| cases(file))
+        .filter(|(title, ..)| !title.starts_with("SKIP"))
+        .filter_map(|(_, text, _)| unknown_directive(text))
+        .collect();
+
+    // Then
+    assert!(unknown.iter().eq(UNKNOWN), "{unknown:?}");
 }
 
 #[test]

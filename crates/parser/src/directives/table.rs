@@ -191,6 +191,61 @@ mod tests {
     use crate::context::ParseCtx;
     use rinx_ast::{Domain, TableAlign, TableWidths, TargetName};
 
+    /// The title of the table directive `text`, a Markdown document, is.
+    fn markdown_title(text: &str) -> Option<Vec<InlineNode>> {
+        match &crate::parse_document("a.md", text).nodes[..] {
+            [
+                Node::Directive {
+                    directive: Directive::Table { title, .. },
+                    ..
+                },
+            ] => title.clone(),
+            nodes => panic!("a table: {nodes:?}"),
+        }
+    }
+
+    #[test]
+    fn test_take_wrapped_title_takes_the_lines_below_a_fences_opening() {
+        // Given
+        let table = "|c|\n|-|\n|d|\n```\n";
+
+        // When
+        let wrapped = markdown_title(&format!("```{{table}} a\n*b*\nc\n\n{table}"));
+        let alone = markdown_title(&format!("```{{table}} a\n\n{table}"));
+
+        // Then
+        let text = |text: &str| InlineNode::Text(text.to_string());
+        assert_eq!(
+            wrapped,
+            Some(vec![
+                text("a\n"),
+                InlineNode::Emphasis(vec![text("b")]),
+                text("\nc")
+            ])
+        );
+        assert_eq!(alone, Some(vec![text("a")]));
+    }
+
+    #[test]
+    fn test_take_wrapped_title_leaves_text_that_is_no_title() {
+        // Given a paragraph behind a blank line, and an option in it
+        for text in [
+            "```{table}\n:name: x\n\na\n\n|c|\n|-|\n```\n",
+            "```{table} a\nb\n:name: x\n\n|c|\n|-|\n```\n",
+        ] {
+            // When
+            let document = crate::parse_document("a.md", text);
+
+            // Then
+            let codes: Vec<_> = document.diagnostics.iter().map(|it| it.code).collect();
+            assert_eq!(
+                codes,
+                [DiagnosticCode::TableDirectiveMultipleBlocks],
+                "{text}"
+            );
+        }
+    }
+
     #[test]
     fn test_joined_title_makes_one_text_of_two() {
         // Given
@@ -206,6 +261,18 @@ mod tests {
             [code.clone(), text("\n"), code]
         );
         assert_eq!(joined_title(Vec::new(), vec![text("b")]), [text("b")]);
+    }
+
+    #[test]
+    fn test_a_markdown_author_is_not_told_about_grid_tables() {
+        // Given / When
+        let document = crate::parse_document("a.md", "```{table}\na\n```\n");
+
+        // Then
+        assert_eq!(
+            document.diagnostics[0].message,
+            "table: directive content must be a single table"
+        );
     }
 
     #[test]

@@ -18,5 +18,5 @@ mod value;
 pub(in crate::directives) use classify::read_quietly;
 pub(in crate::directives) use classify::{classify_options, report_unknown_options};
 pub(in crate::directives) use declare::{DirectiveOptions, OptionRead, directive_options};
-pub(in crate::directives) use line::{OptionLine, ValueLine, record_option_names};
+pub(in crate::directives) use line::{OptionLine, ValueJump, ValueLine, record_option_names};
 pub(in crate::directives) use value::{choice_names, parse_percentage, uri_argument};

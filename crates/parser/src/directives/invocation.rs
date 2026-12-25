@@ -12,23 +12,39 @@ use crate::context::{ParseCtx, SectionTitles};
 use crate::diagnostics::Diagnostics;
 use crate::document_head::DocumentHead;
 use crate::indent::{indent_width, strip_indent};
+use crate::myst::fence_source;
 use crate::section_levels::SectionLevels;
-use rinx_ast::{Directive, Node, Span};
+use rinx_ast::{Directive, Node, SourceFormat, Span};
+use rinx_markdown::Fence;
 
 use super::body::DirectiveContent;
 use super::error_node::unknown_directive;
 use super::options::OptionLine;
 
-/// The lines a directive was written on, from the one its name stands on.
+/// A directive as its author wrote it.
 ///
-/// Lent by the reader and copied only where a node quotes them, which few do.
+/// Lent by the reader and copied only where a node quotes it, which few do.
 #[derive(Debug, Clone, Copy)]
-pub(in crate::directives) struct DirectiveSource<'a>(&'a [&'a str]);
+pub(in crate::directives) struct DirectiveSource<'a>(WrittenAs<'a>);
+
+/// What a directive's source is made of.
+#[derive(Debug, Clone, Copy)]
+enum WrittenAs<'a> {
+    /// The lines from the one its name stands on, which may end with blank ones.
+    Lines(&'a [&'a str]),
+    /// A fence of Markdown.
+    Fence(&'a Fence<'a>),
+}
 
 impl<'a> DirectiveSource<'a> {
     /// The source on `lines`, which may end with blank ones.
     pub(in crate::directives) const fn new(lines: &'a [&'a str]) -> Self {
-        Self(lines)
+        Self(WrittenAs::Lines(lines))
+    }
+
+    /// The source written as `fence`.
+    pub(in crate::directives) const fn of_fence(fence: &'a Fence<'a>) -> Self {
+        Self(WrittenAs::Fence(fence))
     }
 
     /// The directive as its author wrote it, but without what its place in the
@@ -37,9 +53,13 @@ impl<'a> DirectiveSource<'a> {
     /// up or down does not change it. Indenting it otherwise can: tabs
     /// are expanded by column before it is read.
     pub(in crate::directives) fn quoted(self) -> String {
-        let indent = self.0.first().map_or(0, |line| indent_width(line));
+        let lines = match self.0 {
+            WrittenAs::Lines(lines) => lines,
+            WrittenAs::Fence(fence) => return fence_source(fence),
+        };
+        let indent = lines.first().map_or(0, |line| indent_width(line));
         let mut quoted = String::new();
-        for line in self.0 {
+        for line in lines {
             let line = line.trim_end();
             quoted.push_str(strip_indent(line, indent.min(indent_width(line))));
             quoted.push('\n');
@@ -124,7 +144,12 @@ impl<'c> DirectiveInvocation<'_, 'c> {
     /// any option line among them blanked so every index stays the same,
     /// under a context positioned on that first line.
     pub(in crate::directives) fn content(&self) -> DirectiveContent<'c> {
-        let start = self.content_start.min(self.lines.len());
+        self.content_from(self.content_start)
+    }
+
+    /// The block's lines from `start` on, as [`Self::content`] has them.
+    fn content_from(&self, start: usize) -> DirectiveContent<'c> {
+        let start = start.min(self.lines.len());
         let lines = self.lines[start..]
             .iter()
             .enumerate()
@@ -140,6 +165,21 @@ impl<'c> DirectiveInvocation<'_, 'c> {
         DirectiveContent {
             lines,
             ctx: self.ctx.nested(start, 0),
+        }
+    }
+
+    /// [`Self::content`] for text that is shown as it is, where a blank line
+    /// above counts.
+    ///
+    /// In Markdown one blank line above the content belongs to the directive, and
+    /// any further one to the text, as in `MyST-Parser`. docutils takes all of
+    /// them off.
+    pub(in crate::directives) fn verbatim_content(&self) -> DirectiveContent<'c> {
+        match self.ctx.format() {
+            SourceFormat::Rst => self.content(),
+            SourceFormat::Markdown => {
+                self.content_from(self.content_start.min(self.option_lines.end + 1))
+            }
         }
     }
 

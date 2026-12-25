@@ -39,7 +39,7 @@ case "$target" in
   # `parse_markdown` what the parser makes of it.
   markdown | parse_markdown)
     exec cargo fuzz run --target "$host" "$target" "corpus/$target" ../docs ../crates/markdown/tests/spec \
-      ../crates/markdown/tests/myst -- \
+      ../crates/markdown/tests/myst ../crates/parser/tests/myst ../crates/parser/tests/twins/samples -- \
       -dict=dictionaries/markdown.dict -max_len=4096 -max_total_time="$seconds"
     ;;
   *)

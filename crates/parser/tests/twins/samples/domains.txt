@@ -1,0 +1,197 @@
+Domain objects and the directives that move their scope.
+
+%%% a function
+.. py:function:: f(a, b=1) -> int
+   :async:
+   :no-index:
+
+   Some *text*.
+
+   .. note:: a
+
+.. function:: g()
+%%%
+````{py:function} f(a, b=1) -> int
+:async:
+:no-index:
+
+Some *text*.
+
+```{note} a
+```
+````
+
+```{function} g()
+```
+
+%%% a module and its objects
+.. py:module:: m
+   :synopsis: A module
+   :platform: Unix
+   :deprecated:
+
+.. py:data:: x
+   :type: int
+   :value: 1
+
+.. py:exception:: E(a)
+
+.. py:decorator:: d(a)
+
+   Text.
+
+.. py:currentmodule:: n
+
+.. py:function:: h()
+
+.. py:currentmodule:: None
+%%%
+```{py:module} m
+:synopsis: A module
+:platform: Unix
+:deprecated:
+```
+
+```{py:data} x
+:type: int
+:value: 1
+```
+
+```{py:exception} E(a)
+```
+
+```{py:decorator} d(a)
+Text.
+```
+
+```{py:currentmodule} n
+```
+
+```{py:function} h()
+```
+
+```{py:currentmodule} None
+```
+
+%%% a class with members
+.. py:class:: C(a)
+   :final:
+
+   Text.
+
+   .. py:method:: m(self)
+      :abstractmethod:
+
+      Its *text*.
+
+   .. py:classmethod:: k()
+
+   .. py:staticmethod:: s()
+
+   .. py:decoratormethod:: d
+
+   .. py:attribute:: a
+      :type: str
+%%%
+`````{py:class} C(a)
+:final:
+
+Text.
+
+````{py:method} m(self)
+:abstractmethod:
+
+Its *text*.
+````
+
+```{py:classmethod} k()
+```
+
+```{py:staticmethod} s()
+```
+
+```{py:decoratormethod} d
+```
+
+```{py:attribute} a
+:type: str
+```
+`````
+
+%%% C
+.. c:namespace:: ns
+
+.. c:struct:: S
+
+   .. c:member:: int x
+
+.. c:union:: U
+
+.. c:function:: int f(int *a, char b[2])
+
+   Text.
+
+.. c:macro:: M(a)
+
+.. c:type:: int T
+
+.. c:namespace-push:: p
+
+.. c:function:: void g(void)
+
+.. c:namespace-pop::
+
+.. c:function:: int broken(
+%%%
+```{c:namespace} ns
+```
+
+````{c:struct} S
+
+```{c:member} int x
+```
+````
+
+```{c:union} U
+```
+
+```{c:function} int f(int *a, char b[2])
+Text.
+```
+
+```{c:macro} M(a)
+```
+
+```{c:type} int T
+```
+
+```{c:namespace-push} p
+```
+
+```{c:function} void g(void)
+```
+
+```{c:namespace-pop}
+```
+
+```{c:function} int broken(
+```
+
+%%% a command line
+.. program:: rm
+
+.. option:: -r, --recursive <depth>
+
+   Text.
+
+.. option:: broken option
+%%%
+```{program} rm
+```
+
+```{option} -r, --recursive <depth>
+Text.
+```
+
+```{option} broken option
+```

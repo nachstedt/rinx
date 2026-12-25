@@ -1,0 +1,161 @@
+Entities, and the directives that ask for them.
+
+%%% an entity
+.. req:: The *title*
+   :id: REQ_1
+   :status: closed
+   :tags: a, b
+   :effort: 3
+   :links: REQ_2, REQ_3
+
+   Text.
+
+   .. verification-criteria::
+
+      * one
+
+   .. note:: a
+
+.. req:: Another
+   :id: REQ_2
+%%%
+````{req} The *title*
+:id: REQ_1
+:status: closed
+:tags: a, b
+:effort: 3
+:links: REQ_2, REQ_3
+
+Text.
+
+```{verification-criteria}
+* one
+```
+
+```{note} a
+```
+````
+
+```{req} Another
+:id: REQ_2
+```
+
+%%% errors of an entity
+.. req:: x
+   :id: not an id
+   :status: nonesuch
+   :color: red
+
+.. verification-criteria::
+
+   Alone.
+%%%
+```{req} x
+:id: not an id
+:status: nonesuch
+:color: red
+```
+
+```{verification-criteria}
+Alone.
+```
+
+%%% imported entities
+.. needimport:: needs.json
+   :id_prefix: X_
+
+.. needimport:: missing.json
+%%%
+```{needimport} needs.json
+:id_prefix: X_
+```
+
+```{needimport} missing.json
+```
+
+%%% tables and diagrams of entities
+.. entity-table:: A title
+   :filter: status == "open" and "a" in tags
+   :columns: id, title
+   :sort: id
+
+.. entity-flow:: A title
+   :filter: type == "req"
+   :link_types: links
+
+.. entity-sequence:: A title
+   :start: REQ_1
+
+.. entity-table::
+   :filter: status ==
+%%%
+```{entity-table} A title
+:filter: status == "open" and "a" in tags
+:columns: id, title
+:sort: id
+```
+
+```{entity-flow} A title
+:filter: type == "req"
+:link_types: links
+```
+
+```{entity-sequence} A title
+:start: REQ_1
+```
+
+```{entity-table}
+:filter: status ==
+```
+
+%%% charts of entities
+.. entity-pie:: Shares
+   :labels: open, closed
+   :legend:
+
+   status == "open"
+   status == "closed"
+
+.. entity-bar:: Counts
+   :xlabels: a, b
+   :ylabels: x, y
+
+   status == "open", 1
+   3, status == "closed"
+%%%
+```{entity-pie} Shares
+:labels: open, closed
+:legend:
+
+status == "open"
+status == "closed"
+```
+
+```{entity-bar} Counts
+:xlabels: a, b
+:ylabels: x, y
+
+status == "open", 1
+3, status == "closed"
+```
+
+%%% a change and a service
+.. entity-update:: REQ_1
+   :status: closed
+   :+tags: c
+
+   Because of *this*.
+
+.. needservice:: github-issues
+   :query: a
+%%%
+```{entity-update} REQ_1
+:status: closed
+:+tags: c
+
+Because of *this*.
+```
+
+```{needservice} github-issues
+:query: a
+```
