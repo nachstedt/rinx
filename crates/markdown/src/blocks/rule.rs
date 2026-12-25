@@ -2,18 +2,26 @@
 
 use super::state::State;
 use super::{
-    blockquote, code, fence, heading, hr, html_block, lheading, list, paragraph, reference,
+    block_break, blockquote, code, fence, footnote_def, front_matter, heading, hr, html_block,
+    lheading, line_comment, list, paragraph, reference, table, target,
 };
+use crate::options::{Extension, Syntax};
 use crate::tree::BlockKind;
 
 /// A block rule, by markdown-it's name for it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Rule {
+    FrontMatter,
+    Table,
     Code,
     Fence,
+    LineComment,
     Blockquote,
+    BlockBreak,
+    Target,
     Hr,
     List,
+    FootnoteDef,
     Reference,
     HtmlBlock,
     Heading,
@@ -31,6 +39,8 @@ pub(super) enum Interrupted {
     Blockquote,
     /// A list, between two items.
     List,
+    /// The rows of a table.
+    Table,
 }
 
 /// What a rule read.
@@ -51,12 +61,18 @@ impl<'a> From<Option<BlockKind<'a>>> for Read<'a> {
 
 impl Rule {
     /// The rules, in the order they are tried.
-    pub(super) const ALL: [Self; 10] = [
+    const ALL: [Self; 16] = [
+        Self::FrontMatter,
+        Self::Table,
         Self::Code,
         Self::Fence,
+        Self::LineComment,
         Self::Blockquote,
+        Self::BlockBreak,
+        Self::Target,
         Self::Hr,
         Self::List,
+        Self::FootnoteDef,
         Self::Reference,
         Self::HtmlBlock,
         Self::Heading,
@@ -64,15 +80,77 @@ impl Rule {
         Self::Paragraph,
     ];
 
+    /// The rules that read `syntax`, in the order they are tried.
+    pub(super) fn all_in(syntax: Syntax) -> Vec<Self> {
+        let is_read = |rule: &Self| rule.extension().is_none_or(|it| syntax.has(it));
+        Self::ALL.into_iter().filter(is_read).collect()
+    }
+
+    /// The extension the rule belongs to, unless it is one of `CommonMark`.
+    const fn extension(self) -> Option<Extension> {
+        match self {
+            Self::FrontMatter => Some(Extension::FrontMatter),
+            Self::Table => Some(Extension::Table),
+            Self::LineComment => Some(Extension::LineComment),
+            Self::BlockBreak => Some(Extension::BlockBreak),
+            Self::Target => Some(Extension::Target),
+            Self::FootnoteDef => Some(Extension::Footnote),
+            Self::Code
+            | Self::Fence
+            | Self::Blockquote
+            | Self::Hr
+            | Self::List
+            | Self::Reference
+            | Self::HtmlBlock
+            | Self::Heading
+            | Self::Lheading
+            | Self::Paragraph => None,
+        }
+    }
+
     /// Whether a block of this rule may end `interrupted` without a blank
-    /// line between them (the rule's `alt`).
+    /// line between them (the rule's `alt`). What ends a quote ends the rows
+    /// of a table.
     pub(super) const fn can_end(self, interrupted: Interrupted) -> bool {
         match self {
-            Self::Fence | Self::Blockquote | Self::Hr => true,
+            Self::Fence
+            | Self::Blockquote
+            | Self::Hr
+            | Self::LineComment
+            | Self::BlockBreak
+            | Self::Target => true,
             Self::List | Self::HtmlBlock | Self::Heading => {
                 !matches!(interrupted, Interrupted::List)
             }
-            Self::Code | Self::Reference | Self::Lheading | Self::Paragraph => false,
+            Self::Table | Self::FootnoteDef => {
+                matches!(interrupted, Interrupted::Paragraph | Interrupted::Reference)
+            }
+            // Front matter may in markdown-it, but nothing stands above it.
+            Self::FrontMatter | Self::Code | Self::Reference | Self::Lheading | Self::Paragraph => {
+                false
+            }
+        }
+    }
+
+    /// Whether a line on which a block of this rule starts may have `first` as
+    /// its first byte after the indentation. Asking this saves asking most
+    /// rules about most lines, as nearly all start with a letter.
+    pub(super) const fn can_start_with(self, first: u8) -> bool {
+        match self {
+            Self::FrontMatter => first == b'-',
+            Self::Fence => matches!(first, b'`' | b'~'),
+            Self::LineComment => first == b'%',
+            Self::Blockquote => first == b'>',
+            Self::BlockBreak => first == b'+',
+            // Whitespace that is no indentation may stand before the `(`.
+            Self::Target => first == b'(' || !first.is_ascii_graphic(),
+            Self::Hr => matches!(first, b'*' | b'-' | b'_'),
+            Self::List => matches!(first, b'*' | b'-' | b'+' | b'0'..=b'9'),
+            Self::FootnoteDef | Self::Reference => first == b'[',
+            Self::HtmlBlock => first == b'<',
+            Self::Heading => first == b'#',
+            // What makes these is the line below, or the indentation.
+            Self::Table | Self::Code | Self::Lheading | Self::Paragraph => true,
         }
     }
 
@@ -80,13 +158,20 @@ impl Rule {
     /// (the rule in `silent` mode). `false` for a rule that ends nothing.
     pub(super) fn starts(self, state: &State, line: usize, interrupted: Interrupted) -> bool {
         match self {
+            Self::Table => table::starts(state, line),
             Self::Fence => fence::starts(state, line),
+            Self::LineComment => line_comment::starts(state, line),
             Self::Blockquote => blockquote::starts(state, line),
+            Self::BlockBreak => block_break::starts(state, line),
+            Self::Target => target::starts(state, line),
             Self::Hr => hr::starts(state, line),
             Self::List => list::starts(state, line, interrupted),
+            Self::FootnoteDef => footnote_def::starts(state, line),
             Self::HtmlBlock => html_block::ends_paragraph(state, line),
             Self::Heading => heading::starts(state, line),
-            Self::Code | Self::Reference | Self::Lheading | Self::Paragraph => false,
+            Self::FrontMatter | Self::Code | Self::Reference | Self::Lheading | Self::Paragraph => {
+                false
+            }
         }
     }
 
@@ -94,11 +179,17 @@ impl Rule {
     /// `state.line` below it. The block ends before `end` at the latest.
     pub(super) fn read<'a>(self, state: &mut State<'a>, start: usize, end: usize) -> Read<'a> {
         match self {
+            Self::FrontMatter => front_matter::read(state, start, end).into(),
+            Self::Table => table::read(state, start, end).into(),
             Self::Code => code::read(state, start, end).into(),
             Self::Fence => fence::read(state, start, end).into(),
+            Self::LineComment => line_comment::read(state, start, end).into(),
             Self::Blockquote => blockquote::read(state, start, end).into(),
+            Self::BlockBreak => block_break::read(state, start).into(),
+            Self::Target => target::read(state, start).into(),
             Self::Hr => hr::read(state, start).into(),
             Self::List => list::read(state, start, end).into(),
+            Self::FootnoteDef => footnote_def::read(state, start, end).into(),
             Self::Reference if reference::read(state, start) => Read::Definition,
             Self::Reference => Read::Nothing,
             Self::HtmlBlock => html_block::read(state, start, end).into(),
@@ -133,22 +224,54 @@ mod tests {
         };
 
         // When / Then
-        let any = [Rule::Fence, Rule::Blockquote, Rule::Hr];
-        let text = [&any[..], &[Rule::List, Rule::HtmlBlock, Rule::Heading]].concat();
+        let any = [
+            Rule::Fence,
+            Rule::LineComment,
+            Rule::Blockquote,
+            Rule::BlockBreak,
+            Rule::Target,
+            Rule::Hr,
+        ];
+        let blocks = [&any[..], &[Rule::List, Rule::HtmlBlock, Rule::Heading]].concat();
         assert_eq!(ending(Interrupted::List), any);
-        assert_eq!(ending(Interrupted::Paragraph), text);
-        assert_eq!(ending(Interrupted::Reference), text);
-        assert_eq!(ending(Interrupted::Blockquote), text);
+        assert_eq!(ending(Interrupted::Blockquote), blocks);
+        assert_eq!(ending(Interrupted::Table), blocks);
+        for text in [Interrupted::Paragraph, Interrupted::Reference] {
+            let mut found = ending(text);
+            found.retain(|rule| !matches!(rule, Rule::Table | Rule::FootnoteDef));
+            assert_eq!(found, blocks);
+            assert_eq!(ending(text).len(), blocks.len() + 2);
+        }
+    }
+
+    #[test]
+    fn test_all_in_a_syntax_leaves_out_what_it_lacks() {
+        // Given
+        let front_matter = Syntax::MYST.without(Extension::FrontMatter);
+
+        // When
+        let commonmark = Rule::all_in(Syntax::COMMONMARK);
+
+        // Then
+        assert_eq!(commonmark.len(), 10);
+        assert!(commonmark.iter().all(|rule| rule.extension().is_none()));
+        assert_eq!(Rule::all_in(Syntax::MYST), Rule::ALL);
+        assert_eq!(Rule::all_in(front_matter), Rule::ALL[1..]);
     }
 
     #[test]
     fn test_starts_and_read_agree_on_the_rules_that_end_a_paragraph() {
         // Given
         let cases = [
+            ("a|b\n-|-", Rule::Table),
             ("```", Rule::Fence),
+            ("% a", Rule::LineComment),
             ("> a", Rule::Blockquote),
+            ("+++", Rule::BlockBreak),
+            ("(a)=", Rule::Target),
             ("***", Rule::Hr),
             ("- a", Rule::List),
+            ("[^a]: b", Rule::FootnoteDef),
             ("<div>", Rule::HtmlBlock),
             ("# a", Rule::Heading),
         ];
@@ -157,7 +280,7 @@ mod tests {
             for rule in Rule::ALL {
                 // When
                 let starts = rule.starts(&state(text), 0, Interrupted::Paragraph);
-                let read = rule.read(&mut state(text), 0, 1);
+                let read = rule.read(&mut state(text), 0, text.lines().count());
 
                 // Then
                 assert_eq!(starts, rule == expected, "{rule:?} on {text}");
@@ -166,6 +289,62 @@ mod tests {
                 assert_eq!(reads, starts || takes_anything, "{rule:?} on {text}");
             }
         }
+    }
+
+    #[test]
+    fn test_can_start_with_leaves_out_no_block() {
+        // Given — every first character there is one for, before all that a
+        // block may go on with
+        let rest = [
+            "",
+            "a",
+            "``",
+            "~~",
+            "--",
+            "**",
+            "__",
+            "++",
+            "a)=",
+            "(a)=",
+            " a",
+            ". a",
+            ") a",
+            "^a]: b",
+            "a]: b",
+            "div>",
+            "!-- a",
+            "a|b\n-|-",
+            "\n=",
+            "\n-",
+            "\n-|-",
+            "--\n---",
+            "- --\n  ---",
+        ];
+        let spaces = ['\u{85}', '\u{a0}', '\u{2003}', '\u{3000}', 'é', '€', '😀'];
+        let characters = (1..=127).map(char::from).chain(spaces);
+        let interrupted = [Interrupted::Paragraph, Interrupted::List];
+        let mut seen = Vec::new();
+
+        for first in characters.filter(|first| !" \t\n".contains(*first)) {
+            for text in rest.map(|rest| format!("{first}{rest}")) {
+                for rule in Rule::ALL {
+                    // When
+                    let byte = text.as_bytes()[0];
+                    let starts = interrupted.map(|it| rule.starts(&state(&text), 0, it));
+                    let read = rule.read(&mut state(&text), 0, text.lines().count());
+
+                    // Then
+                    let is_one = starts.contains(&true) || !matches!(read, Read::Nothing);
+                    assert!(!is_one || rule.can_start_with(byte), "{rule:?} on {text:?}");
+                    if is_one && !seen.contains(&rule) {
+                        seen.push(rule);
+                    }
+                }
+            }
+        }
+        // A rule that none of the texts is for is not tested; code is indented.
+        let unseen = Rule::ALL.into_iter().filter(|rule| !seen.contains(rule));
+        assert_eq!(unseen.collect::<Vec<_>>(), [Rule::Code]);
     }
 
     #[test]

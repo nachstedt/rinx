@@ -1,16 +1,17 @@
 //! What the tests of the block rules share.
 
 use super::state::State;
-use super::tokenize::{Options, parse};
+use super::tokenize::parse;
+use crate::options::Options;
 use crate::text::{Slice, Text};
-use crate::tree::{Block, BlockKind, ListKind};
+use crate::tree::{Block, BlockKind, Footnote, ListKind, TableRow};
 
 /// How deep blocks may nest in the tests, unless one is about that.
 pub(super) const NESTING: usize = 32;
 
-/// The state before the first line of `text`.
+/// The state before the first line of `text`, read as `MyST`.
 pub(super) fn state(text: &str) -> State<'_> {
-    State::new(text, NESTING)
+    State::new(text, &Options::myst(NESTING))
 }
 
 /// A piece of a line of the source.
@@ -21,10 +22,7 @@ pub(super) const fn slice(line: usize, column: usize, text: &str) -> Slice<'_> {
 /// The blocks and definitions of `text`, one per line, each indented below
 /// the block around it, with the lines it covers and its text.
 pub(super) fn outline(text: &str) -> Vec<String> {
-    let options = Options {
-        nesting_left: NESTING,
-    };
-    let document = parse(text, &options);
+    let document = parse(text, &Options::myst(NESTING));
     let mut outline = Vec::new();
     add_blocks(&document.blocks, 0, &mut outline);
     for found in &document.definitions {
@@ -64,11 +62,26 @@ fn add_blocks(blocks: &[Block], depth: usize, outline: &mut Vec<String>) {
                 format!("list {marker} {spacing} {lines}")
             }
             BlockKind::Html(text) => with_text("html", text),
+            BlockKind::FrontMatter(found) => with_text("front matter", &found.content),
+            BlockKind::Table(table) => {
+                let cells = |row: &TableRow| {
+                    let cells: Vec<_> = row.cells.iter().map(Text::joined).collect();
+                    format!(" {cells:?}")
+                };
+                let rows = std::iter::once(&table.head).chain(&table.rows);
+                format!("table {lines}{}", rows.map(cells).collect::<String>())
+            }
+            BlockKind::Comment(text) => with_text("comment", text),
+            BlockKind::BlockBreak(text) => format!("break {lines} {:?}", text.text),
+            BlockKind::Target(label) => format!("target {lines} {:?}", label.text),
+            BlockKind::Footnote(found) => format!("footnote {:?} {lines}", found.label.text),
             BlockKind::TooDeep(text) => with_text("too deep", text),
         };
         outline.push(" ".repeat(depth) + &line);
         match &block.kind {
-            BlockKind::BlockQuote(blocks) => add_blocks(blocks, depth + 1, outline),
+            BlockKind::BlockQuote(blocks) | BlockKind::Footnote(Footnote { blocks, .. }) => {
+                add_blocks(blocks, depth + 1, outline);
+            }
             BlockKind::List(list) => {
                 for item in &list.items {
                     let lines = &item.lines;

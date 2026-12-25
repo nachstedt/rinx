@@ -5,7 +5,7 @@
 mod outline;
 mod slices;
 
-use rinx_markdown::{Options, parse};
+use rinx_markdown::{Options, Syntax, parse};
 
 /// The specification's examples, each with the outline of its blocks.
 fn examples() -> Vec<(String, Vec<&'static str>)> {
@@ -31,7 +31,7 @@ fn examples() -> Vec<(String, Vec<&'static str>)> {
 fn test_the_blocks_of_the_specification_are_those_of_markdown_it() {
     // Given
     let examples = examples();
-    let options = Options { nesting_left: 32 };
+    let options = Options::commonmark(32);
 
     for (index, (markdown, expected)) in examples.iter().enumerate() {
         // When
@@ -39,7 +39,11 @@ fn test_the_blocks_of_the_specification_are_those_of_markdown_it() {
 
         // Then
         let number = index + 1;
-        assert_eq!(&outline::outline(&document), expected, "example {number}");
-        slices::assert_stands_in(markdown, &document);
+        assert_eq!(
+            &outline::outline(&document, false),
+            expected,
+            "example {number}"
+        );
+        slices::assert_stands_in(markdown, &document, Syntax::COMMONMARK);
     }
 }

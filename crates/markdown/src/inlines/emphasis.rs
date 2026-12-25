@@ -226,6 +226,7 @@ impl Flanks {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::Syntax;
     use crate::definitions::LinkDefinitions;
     use crate::inlines::test_support::{read as outline, tokens};
     use crate::inlines::tokenize::tokenize;
@@ -281,7 +282,7 @@ mod tests {
         // Given
         let definitions = LinkDefinitions::default();
         let source = "**a** *";
-        let mut state = State::new(source, &definitions);
+        let mut state = State::new(source, &definitions, Syntax::MYST);
         tokenize(&mut state);
 
         // When
@@ -347,7 +348,7 @@ mod tests {
             ("*", Beside::Space, Beside::Space),
             ("é*\u{a0}", Beside::Other, Beside::Space),
         ] {
-            let mut state = State::new(source, &definitions);
+            let mut state = State::new(source, &definitions, Syntax::MYST);
             tokenize(&mut state);
             let is_run = |token: &Token| token.kind == TokenKind::Delimiters;
             let index = state.tokens.iter().position(is_run).expect("a run");

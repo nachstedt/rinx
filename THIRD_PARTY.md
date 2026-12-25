@@ -123,7 +123,10 @@ are data derived from the site's own pages.
 [markdown-it-py](https://github.com/executablebooks/markdown-it-py)
 4.4 (MIT, Copyright (c) 2020 ExecutableBookProject), itself a port of
 [markdown-it](https://github.com/markdown-it/markdown-it) (MIT, Copyright (c)
-2014 Vitaly Puzrin, Alex Kocharin), and of the part of
+2014 Vitaly Puzrin, Alex Kocharin), of the rules MyST-Parser takes from
+[mdit-py-plugins](https://github.com/executablebooks/mdit-py-plugins) 0.8 (MIT,
+Copyright (c) 2020 ExecutableBookProject, (c) 2016-2020 ParkSB, and (c)
+2014-2015 Vitaly Puzrin, Alex Kocharin), and of the part of
 [mdurl](https://github.com/executablebooks/mdurl) that takes a URL apart (MIT,
 Copyright (c) 2015 Vitaly Puzrin, Alex Kocharin, (c) 2021 Taneli Hukkinen, and
 Joyent, Inc. and other Node contributors). The notices are in
@@ -139,6 +142,21 @@ John MacFarlane, licensed under
 examples' text taken apart into the blocks markdown-it-py reads, and is under
 CC-BY-SA 4.0 as well. Both are test data only: no binary contains them, and the
 published crate leaves them out.
+
+## Test data of markdown-it-py and mdit-py-plugins
+
+`tables.md`, `myst_block.md` and `myst_role.md` in `crates/markdown/tests/myst/`
+are unchanged test fixtures of the two projects above, under the same licences,
+and some texts in `cases.md` there are from those of the second.
+
+The cases of `tables.md` titled "GFM 4.10 Tables (extension)" are examples of the
+[GitHub Flavored Markdown specification](https://github.github.com/gfm/)
+0.29-gfm. It is based on the CommonMark specification by John MacFarlane and
+licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+too, so these cases are under that licence.
+
+All of these are test data only: no binary contains them, and the published
+crate leaves them out.
 
 ## Everything else
 

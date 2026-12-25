@@ -30,8 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1, #2, #3, #4, #5, #6, #7.
-- **Next: #8, what MyST always enables.**
+- **Done:** #1, #2, #3, #4, #5, #6, #7, #8.
+- **Next: #9, plain Markdown pages, end to end.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -102,7 +102,7 @@ in linear time.
 - `THIRD_PARTY.md`: the ported code (MIT) and the examples (CC-BY-SA, not in
   the published crate)
 
-### 7. Inlines ✅ (this pull request and the one before)
+### 7. Inlines ✅ (PR #746 and PR #747)
 
 - All CommonMark inline rules, with the place of each node, its markers,
   destination and label
@@ -112,20 +112,16 @@ in linear time.
   inlines too
 - Growth tests with repeated and nested markup on one long line
 
-### 8. What MyST always enables
+### 8. What MyST always enables ✅ (this pull request)
 
-- Tables, front matter, roles, `(label)=`, `% comment`, `+++`
-- Footnotes, recognised in order to be refused
-- A table cell with `\|` is a `Text` of several slices of one source line, which
-  `Text` must join without a newline; `Text::lines` is then no longer one entry
-  per line. The end of a node before the `\|` needs a lookup of its own:
-  `TextPositions::at` gives the start of the next slice, behind the backslash.
-  `span()` in `inlines/build.rs` asks for it, and `tests/slices` gets the case
-  `| *b*\|c |`
-- No link may stand around a footnote reference, so `link::close` sets
-  `holds_link` for one
-- `Options` can turn front matter off, for nested content: a directive's
-  content may start with `---`
+- Tables, front matter, roles, `(label)=`, `% comment`, `+++`, compared with the
+  tokens of MyST-Parser's own parser
+- Footnotes, recognised in order to be refused. No link stands around one
+- A table cell with `\|` is a `Text` of several slices of one source line, joined
+  without a newline: `Text::lines` is not always one entry per line.
+  `TextPositions::end_at` finds the end of a node before the `\|`
+- `Options` say which syntax is read. A directive's content is to be read without
+  `Extension::FrontMatter`, as it may start with `---`
 
 ---
 
@@ -144,6 +140,8 @@ written and reported, never dropped.
 - One function converts the grammar's `ZeroBasedPosition` to the position of
   `rinx_ast`, which counts from 1
 - Headings, lists, code, quotes, tables, links to URLs, images
+- The lowering fills missing cells, with a limit on how many a short text can
+  add, and joins neighbouring `Text` nodes in a cell with `\|`
 - New nodes: raw HTML, hard line breaks, link and image titles, cell alignment
 - A destination no link may lead to (`javascript:`, `file:`) becomes a
   diagnostic, from `refused_destinations` of the grammar's `Document` and
@@ -213,6 +211,8 @@ written and reported, never dropped.
 
 - Every field and extension of ADR-054's tables is read or refused by name
 - Overrides in a document's front matter
+- `Syntax` holds CommonMark's rules too, and footnotes are two entries, for
+  `disable_syntax`
 - `colon_fence`, `deflist`, `tasklist`, `strikethrough`, `alert`
 
 ### 15. Math
