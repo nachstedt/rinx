@@ -1,10 +1,6 @@
-use rinx_ast::{Domain, InlineNode, ObjectType};
+use rinx_ast::Domain;
 
-use crate::inline::backquotes::backquoted_text;
-use crate::inline::regexes::MOD_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
-
-use super::super::target::{parse_domain_object_target, written_domain};
 
 /// The role this module reads, as the role table lists it.
 pub(crate) const SPEC: RoleSpec = RoleSpec {
@@ -14,26 +10,14 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Reference a Python module.",
 };
 
-/// Builds the `InlineNode` for a matched `:mod:`/`:py:mod:` role, or
-/// `None` if the role doesn't resolve for the given domain
-/// (`mod` is Python-only, so a bare role under a `c` default domain fails).
-pub(crate) fn handle_mod_match(m_str: &str, default_domain: Domain) -> Option<InlineNode> {
-    let caps = MOD_ROLE_REGEX.captures(m_str).unwrap();
-    let domain = written_domain(&caps, default_domain);
-    let object_type = ObjectType::from_role_name(domain, "mod")?;
-    Some(parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type))
-}
-
 #[cfg(test)]
 mod tests {
-    use super::*;
-    use crate::context::ParseCtx;
-    use crate::inline::dispatch::handle_inline_match;
-    use rinx_ast::TargetSearchOrder;
+    use crate::inline::test_support::{domain_role_node, role_node};
+    use rinx_ast::{Domain, InlineNode, ObjectType, TargetSearchOrder};
 
     #[test]
-    fn test_handle_mod_match_resolves_when_domain_defines_mod_role() {
-        let result = handle_mod_match(":mod:`greetings`", Domain::Py).unwrap();
+    fn test_handle_mod_role_resolves_when_domain_defines_mod_role() {
+        let result = domain_role_node(":mod:`greetings`", Domain::Py).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -48,19 +32,13 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_mod_match_answers_none_when_domain_lacks_mod_role() {
-        let result = handle_mod_match(":mod:`greetings`", Domain::C);
+    fn test_handle_mod_role_answers_none_when_domain_lacks_mod_role() {
+        let result = domain_role_node(":mod:`greetings`", Domain::C);
         assert_eq!(result, None);
     }
     #[test]
-    fn test_handle_inline_match_mod_variant_bare_uses_default_domain() {
-        let result = handle_inline_match(
-            "mod",
-            ":mod:`greetings`",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+    fn test_handle_role_mod_variant_bare_uses_default_domain() {
+        let result = role_node(":mod:`greetings`", Domain::Py);
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -75,14 +53,8 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_mod_variant_explicit_py_domain() {
-        let result = handle_inline_match(
-            "mod",
-            ":py:mod:`greetings`",
-            None,
-            Domain::C,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+    fn test_handle_role_mod_variant_explicit_py_domain() {
+        let result = role_node(":py:mod:`greetings`", Domain::C);
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -97,14 +69,8 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_mod_variant_bang_prefix_suppresses_link() {
-        let result = handle_inline_match(
-            "mod",
-            ":mod:`!curses`",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+    fn test_handle_role_mod_variant_bang_prefix_suppresses_link() {
+        let result = role_node(":mod:`!curses`", Domain::Py);
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -119,14 +85,8 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_mod_variant_tilde_prefix_shortens_display() {
-        let result = handle_inline_match(
-            "mod",
-            ":mod:`~pkg.submodule`",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+    fn test_handle_role_mod_variant_tilde_prefix_shortens_display() {
+        let result = role_node(":mod:`~pkg.submodule`", Domain::Py);
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -141,16 +101,10 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_mod_variant_is_refused_when_unresolvable() {
+    fn test_handle_role_mod_variant_is_refused_when_unresolvable() {
         // Given — the `mod` role is Python-only, so a bare `:mod:` role in a
         // library whose default domain is `c` doesn't resolve to any object type.
-        let result = handle_inline_match(
-            "mod",
-            ":mod:`greetings`",
-            None,
-            Domain::C,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+        let result = role_node(":mod:`greetings`", Domain::C);
         assert!(
             matches!(&result, InlineNode::RefusedRole { text, .. } if text == ":mod:`greetings`"),
             "{result:?}"

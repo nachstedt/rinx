@@ -103,13 +103,16 @@ do:
   the content. One blank line above the content is dropped.
 - Shape errors and unknown options have the codes ADR-043 gave them.
 
-**Roles.** The handlers in `inline/roles/` re-read ``:name:`text` `` with
-regular expressions. They get a `RoleInvocation` instead: the name as written
-and its domain, what an `external` prefix asks for, the text, and the source
-for a refusal to quote. The RST scanner builds one from a match, the lowering
-from ``{name}`text` ``. The text's type must keep the two apart: RST text
-carries escape markers (`EscapedText`), while in a MyST role a backslash is a
-character like any other.
+**Roles.** A `RoleInvocation` holds the name as written, the text, and the
+source for a refusal to quote. The RST scanner builds one from
+``:name:`text` ``, the lowering from ``{name}`text` ``, and `handle_role` does
+the rest: `resolve_role` finds what the name means, its domain and `external`
+prefix included, and the handler in `inline/roles/` gets the text alone. RST
+text has escapes, while in a MyST role a backslash is a character like any
+other. Both are a `MarkedText`, in which a marker stands for each escaping
+backslash: one made with `MarkedText::verbatim` has none. Handlers, smart
+typography and the final `unescape_node` therefore treat both alike. Where
+MyST-Parser does not, section 12 says so.
 
 **Quoting.** An error block shows a fence where a fence was written.
 `Directive::Unknown` and `Directive::Malformed` therefore keep the source
@@ -484,6 +487,10 @@ refused field is reported and left out rather than failing.
 9. An unresolved `project:`, `path:` or `inv:` link always leaves its text.
    MyST-Parser does so for `project:missing.md`, but drops the text of an
    `inv:` link and gives `project:missing` a link to `project:missing`.
+10. A backslash the author wrote stays: ``{sup}`a\-b` `` shows `a\-b`, and so
+    does `a\\-b` in ordinary text. MyST-Parser drops one before `"`, `'`, `.`,
+    `-`, `` ` `` and another backslash, since docutils' smart quotes read it as
+    an RST escape.
 
 ## Alternatives considered
 

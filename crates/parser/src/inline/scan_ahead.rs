@@ -11,18 +11,32 @@
 //! text start, may be new, and interpreted text after a role written there
 //! may read differently (see [`Ahead::forget_if`]).
 
+/// What one finder found, as start and end byte offsets and the construct.
+type Find<T> = Option<(usize, usize, T)>;
+
 /// One finder's earliest find at or after the position the scan last asked
-/// about, as its start and end byte offsets and what it found.
+/// about.
 pub(super) struct Ahead<T> {
     asked: Option<usize>,
-    found: Option<(usize, usize, T)>,
+    /// What starts right at `asked` and only a scan resuming there sees.
+    here: Find<T>,
+    /// What the last search found, "nothing" included. Kept beside `here`,
+    /// which says nothing about what is further ahead.
+    found: Find<T>,
+    /// How often the finder searched on, which is what costs the rest of the
+    /// paragraph.
+    #[cfg(test)]
+    pub(super) searches: usize,
 }
 
 impl<T: Clone> Ahead<T> {
     pub(super) const fn new() -> Self {
         Self {
             asked: None,
+            here: None,
             found: None,
+            #[cfg(test)]
+            searches: 0,
         }
     }
 
@@ -35,7 +49,7 @@ impl<T: Clone> Ahead<T> {
             .as_ref()
             .is_some_and(|(start, _, _)| outdated(*start))
         {
-            *self = Self::new();
+            self.asked = None;
         }
     }
 
@@ -48,23 +62,28 @@ impl<T: Clone> Ahead<T> {
     pub(super) fn find(
         &mut self,
         from: usize,
-        at: impl FnOnce() -> Option<(usize, usize, T)>,
-        search: impl FnOnce() -> Option<(usize, usize, T)>,
-    ) -> Option<(usize, usize, T)> {
+        at: impl FnOnce() -> Find<T>,
+        search: impl FnOnce() -> Find<T>,
+    ) -> Find<T> {
         if self.asked != Some(from) {
             let still_ahead = self.asked.is_some_and(|asked| asked < from)
                 && self
                     .found
                     .as_ref()
                     .is_none_or(|(start, _, _)| *start > from);
-            self.found = if still_ahead {
-                at().or_else(|| self.found.take())
+            if still_ahead {
+                self.here = at();
             } else {
-                search()
-            };
+                self.here = None;
+                self.found = search();
+                #[cfg(test)]
+                {
+                    self.searches += 1;
+                }
+            }
             self.asked = Some(from);
         }
-        self.found.clone()
+        self.here.clone().or_else(|| self.found.clone())
     }
 }
 
@@ -121,6 +140,26 @@ mod tests {
 
         // Then
         assert_eq!(found, Some((2, 3, 'y')));
+    }
+
+    #[test]
+    fn test_find_keeps_what_is_ahead_past_what_started_where_it_resumed() {
+        // Given — something ahead, and nothing
+        for ahead_of_it in [Some((6, 8, 'x')), None] {
+            let mut ahead = Ahead::new();
+            ahead.find(0, || None, || ahead_of_it);
+            let here = ahead.find(2, || Some((2, 3, 'y')), || panic!("searched again"));
+
+            // When
+            let again = ahead.find(2, || panic!("read again"), || panic!("searched again"));
+            let next = ahead.find(4, || None, || panic!("searched again"));
+
+            // Then
+            assert_eq!(here, Some((2, 3, 'y')));
+            assert_eq!(again, here);
+            assert_eq!(next, ahead_of_it);
+            assert_eq!(ahead.searches, 1);
+        }
     }
 
     #[test]
