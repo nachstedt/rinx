@@ -12,7 +12,7 @@
 
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Document, Domain, HyperlinkTarget, InlineNode, MAX_INLINE_NESTING,
-    for_each_inline_list_mut, inline_plain_text,
+    MarkdownLink, MarkdownTarget, for_each_inline_list_mut, inline_plain_text,
 };
 use rinx_entity::{EntitySchema, NoReservedNames, load_schema};
 use rinx_parser::{ParseCtx, Parsed};
@@ -355,17 +355,23 @@ fn is_cut_off(parsed: &Parsed) -> bool {
 /// `core` in `levels` links and emphases inside each other.
 fn nested_inline(core: Vec<InlineNode>, levels: usize) -> Vec<InlineNode> {
     (0..levels).fold(core, |content, level| {
-        vec![if level % 4 == 0 {
-            InlineNode::Emphasis(content)
-        } else {
-            InlineNode::Hyperlink {
+        let title = rinx_ast::AdvisoryTitle::new("title");
+        vec![match level % 4 {
+            0 => InlineNode::Emphasis(content),
+            1 => InlineNode::MarkdownLink(Box::new(MarkdownLink {
+                text: content,
+                target: MarkdownTarget::Name(level.to_string()),
+                title,
+                span: None,
+            })),
+            _ => InlineNode::Hyperlink {
                 text: content,
                 target: HyperlinkTarget::Uri {
                     uri: rinx_ast::LinkAddress::new(&format!("#{level}")).expect("an address"),
-                    title: rinx_ast::AdvisoryTitle::new("title"),
+                    title,
                 },
                 span: None,
-            }
+            },
         }]
     })
 }

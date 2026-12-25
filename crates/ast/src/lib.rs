@@ -48,6 +48,7 @@ mod code_block;
 mod code_language;
 mod container_content;
 mod contents;
+mod control_characters;
 mod definition_list_item;
 mod definition_place;
 mod description_flags;
@@ -145,6 +146,7 @@ pub use children::{Child, ChildMut, for_each_child, for_each_child_mut};
 pub use code_block::{CodeBlock, CodeBlockSource};
 pub use code_language::{CodeLanguage, EmptyLanguageName, LanguageName, ResolvedLanguage};
 pub use contents::{Contents, ContentsBacklinks, ContentsOptions};
+pub use control_characters::escape_control_characters;
 pub use definition_list_item::DefinitionListItem;
 pub use definition_place::where_defined;
 pub use description_flags::{DescriptionFlag, DescriptionFlags};
@@ -195,8 +197,7 @@ pub use inline_children::{InlineNodes, for_each_inline_node_mut, inline_nodes};
 pub use inline_lists::{for_each_inline_list, for_each_inline_list_mut};
 pub use inline_nesting::{InlineTooDeep, MAX_INLINE_NESTING, limit_inline_nesting};
 pub use inline_node::{
-    InlineNode, NumberReferenceRefusal, RoleRefusal, UnsupportedMarkdown, inline_plain_text,
-    written_name,
+    InlineNode, NumberReferenceRefusal, RoleRefusal, inline_plain_text, written_name,
 };
 pub use inventory_filter::{InventoryFilter, InventoryMatcher};
 pub use inventory_selector::InventorySelector;

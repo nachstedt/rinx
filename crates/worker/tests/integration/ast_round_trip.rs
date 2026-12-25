@@ -96,6 +96,23 @@ fn test_directives_in_markdown_read_back_as_they_were_parsed() {
 }
 
 #[test]
+fn test_links_in_markdown_read_back_as_they_were_parsed() {
+    // Given one of each kind, and names no encoding may change
+    let text = "[*a*](b.md#c \"d\") [](#e%20f) <project:g.md> [](path:h.txt) [i][j]\n\
+                [](inv:k:std:label#l*) [](#a%2Fb) [](m%23n.md) <https://o.org>\n\n\
+                [j]: p#q\n\n(r)=\n# S\n";
+    let parsed = rinx_parser::parse("a.md", text, &ParseCtx::default()).document;
+
+    // When
+    let ast = serde_json::to_string(&parsed).expect("the document serializes");
+    let read_back: Document = serde_json::from_str(&ast).expect("the `.ast` deserializes");
+
+    // Then
+    assert_eq!(read_back, parsed);
+    assert_eq!(ast.matches("MarkdownLink").count(), 8);
+}
+
+#[test]
 fn test_every_corpus_document_reads_back_from_its_ast_as_it_was_parsed() {
     // Given
     let root = repository_root();

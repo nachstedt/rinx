@@ -12,6 +12,9 @@
 //! [`any_reference`] — the last drawing each kind it finds through the other
 //! modules' href builders.
 //!
+//! [`markdown_link`] draws the links that Markdown writes to a page, a file, a
+//! name or an inventory.
+//!
 //! A reference that no document of this site defines but another site's
 //! inventory lists is written by [`external_link`], whichever role found it.
 //!
@@ -52,6 +55,7 @@ mod external_link;
 mod hyperlink;
 mod index_reference;
 mod internal_target;
+mod markdown_link;
 mod math;
 mod number_reference;
 mod option_reference;

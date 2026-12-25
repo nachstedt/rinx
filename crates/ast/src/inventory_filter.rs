@@ -109,6 +109,13 @@ impl InventoryMatcher {
             && matches_part(self.object_type.as_ref(), object_type)
     }
 
+    /// The one inventory this asks for, or `None` when it may be any or there is
+    /// a wildcard in its name.
+    #[must_use]
+    pub fn literal_inventory(&self) -> Option<&str> {
+        self.inventory.as_ref()?.literal()
+    }
+
     /// The one name this asks for, or `None` when a wildcard stands in it.
     #[must_use]
     pub fn literal_name(&self) -> Option<&str> {
@@ -252,6 +259,23 @@ mod tests {
         for (written, literal) in cases {
             let matcher = InventoryFilter::new("", written).matcher();
             assert_eq!(matcher.literal_name(), literal, "{written}");
+        }
+    }
+
+    #[test]
+    fn test_literal_inventory_is_none_when_it_may_be_several() {
+        for (parts, inventory) in [
+            ("py", Some("py")),
+            ("py:std", Some("py")),
+            ("p*", None),
+            ("", None),
+            ("*", None),
+        ] {
+            // Given
+            let matcher = InventoryFilter::new(parts, "a").matcher();
+
+            // When / Then
+            assert_eq!(matcher.literal_inventory(), inventory, "{parts}");
         }
     }
 

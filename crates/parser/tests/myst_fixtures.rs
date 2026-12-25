@@ -15,11 +15,6 @@ use serde_json::Value;
 /// The cases of `docutil_syntax_elements.md` that differ, and why.
 const DIFFERENT: &[(&str, &str)] = &[
     ("Image empty:", "reported, since no page can show it"),
-    ("Link Definition in directive:", "a link to a page: step 12"),
-    (
-        "Link Definition in nested directives:",
-        "a link to a page: step 12",
-    ),
     ("Footnotes [APPLY TRANSFORMS]:", "#708"),
     ("Footnotes nested blocks [APPLY TRANSFORMS]:", "#708"),
     (
@@ -35,7 +30,6 @@ const DIFFERENT: &[(&str, &str)] = &[
         "Front Matter Bad Yaml:",
         "shown as written, so that nothing is lost",
     ),
-    ("Full Test:", "a link to a page: step 12"),
     ("Front Matter HTML Meta", "step 14"),
 ];
 
@@ -447,6 +441,11 @@ impl Outline {
                         continue;
                     }
                     self.open("reference", &attributes);
+                    self.inlines(&fields["text"]);
+                }
+                // What it leads to is looked up when the page is rendered.
+                "MarkdownLink" => {
+                    self.open("reference", &[("reftitle", fields["title"].as_str())]);
                     self.inlines(&fields["text"]);
                 }
                 "InlineImage" => self.image(fields),

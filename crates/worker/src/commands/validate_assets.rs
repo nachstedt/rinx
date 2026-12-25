@@ -14,9 +14,10 @@
 //! - **Authored images** — what a `.. image::` or `.. figure::` names, which
 //!   must have been declared in its library's `images` attribute. Reported
 //!   as an `image.undeclared` error at the directive.
-//! - **Downloads** — what a `:download:` names, which must have been declared
-//!   in its library's `downloads` attribute and so reached `_downloads/`.
-//!   Reported as a `download.undeclared` error at the role's position.
+//! - **Downloads** — what a `:download:` or a Markdown link to a `path:` names,
+//!   which must have been declared in its library's `downloads` attribute and so
+//!   reached `_downloads/`. Reported as a `download.undeclared` error at the
+//!   position of the role or link.
 //!
 //! The last two are [`rinx_analyzer::undeclared_assets`], which the language
 //! server asks against the manifest's declarations, so the editor underlines
@@ -97,10 +98,11 @@ fn failed_diagram_compiles(diagram_dir: &Path, image_dir: Option<&Path>) -> Resu
     Ok(missing)
 }
 
-/// Whether `path` is present under the bundle directory `dir`; nothing is
-/// when the site bundled no such directory at all.
+/// Whether the file `path` is present under the bundle directory `dir`; nothing
+/// is when the site bundled no such directory at all. A directory is no file:
+/// `[](path:)` leads to the bundle itself.
 fn is_bundled(dir: Option<&Path>, path: &Path) -> bool {
-    dir.is_some_and(|dir| dir.join(path).exists())
+    dir.is_some_and(|dir| dir.join(path).is_file())
 }
 
 /// The directories a site bundled, each `None` when it bundled none.
@@ -108,7 +110,7 @@ fn is_bundled(dir: Option<&Path>, path: &Path) -> bool {
 pub(super) struct Bundles<'a> {
     /// `_images/`: compiled diagrams and authored images.
     pub(super) images: Option<&'a Path>,
-    /// `_downloads/`: the files `:download:` links.
+    /// `_downloads/`: the files `:download:` and Markdown links lead to.
     pub(super) downloads: Option<&'a Path>,
 }
 
@@ -525,5 +527,30 @@ mod tests {
     fn test_is_bundled_is_false_without_a_directory() {
         // Given / When / Then
         assert!(!is_bundled(None, Path::new("anything")));
+    }
+
+    #[test]
+    fn test_a_link_to_a_directory_leads_to_no_bundled_file() {
+        // Given — `[](path:)`, `[](path:.)` and `[](path:sub/)`
+        let dir = temp_dir("rinx_validate_directory");
+        fs::create_dir(dir.join("sub")).unwrap();
+        let links = ["", ".", "sub/"].map(|path| {
+            ast::InlineNode::MarkdownLink(Box::new(ast::MarkdownLink {
+                text: Vec::new(),
+                target: ast::MarkdownTarget::File(path.to_string()),
+                title: None,
+                span: None,
+            }))
+        });
+        let doc = document_with_inlines("index.md", links.into());
+
+        // When
+        let result = validate_downloads(&doc, Some(&dir));
+
+        // Then
+        let message = result.expect_err("should fail").to_string();
+        assert!(message.contains("download file . was not"), "{message}");
+        assert!(message.contains("download file sub was not"), "{message}");
+        fs::remove_dir_all(&dir).unwrap();
     }
 }
