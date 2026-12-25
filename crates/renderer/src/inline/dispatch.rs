@@ -277,7 +277,8 @@ fn render_refused_role(html: &mut String, text: &str, refusal: &rinx_ast::RoleRe
         | rinx_ast::RoleRefusal::UnclosedStartString(_)
         | rinx_ast::RoleRefusal::FootnoteReference
         | rinx_ast::RoleRefusal::ImageWithoutAddress
-        | rinx_ast::RoleRefusal::LinkTotalExceeded => {
+        | rinx_ast::RoleRefusal::LinkTotalExceeded
+        | rinx_ast::RoleRefusal::RefusedAddress => {
             let _ = write!(html, "{}", html_escape::encode_text(text));
         }
         rinx_ast::RoleRefusal::IndexEntry { title, .. } => {

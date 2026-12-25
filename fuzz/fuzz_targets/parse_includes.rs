@@ -20,13 +20,15 @@ use rinx_parser::{LoadedFile, ParseCtx, ParseFileLoader, ParserConfig, load_pars
 
 /// A configuration with every extension rinx has.
 static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
-    let extensions = "[myst]\nenable_checkboxes = true\nstrikethrough_single_tilde = true\n\
+    let extensions = "[myst]\nlinks_external_new_tab = true\nenable_checkboxes = true\nstrikethrough_single_tilde = true\n\
                       dmath_double_inline = true\n\
                       title_to_header = true\n\
                       enable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \"deflist\", \
                       \"dollarmath\", \"gfm_autolink\", \"html_admonition\", \"html_image\", \"linkify\", \
                       \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
                       \"tasklist\"]\n\
+                      [myst.url_schemes]\nhttps = {}\nab = \"{{path}}\"\n\
+                      cd = { url = \"{{fragment}}:{{ query }}{{x\", title = \"{{uri}}\", classes = [\"w\"] }\n\
                       [myst.substitutions]\na = \"b *c* {{ e }}\"\ne = \"{{ a }} [d]\"\n\
                       n = \"```{note} {{ a }}\\n- {{ m[0] }}\\n```\"\nm = [1, 2020-01-02]\n";
     load_parser_config(extensions).expect("a valid configuration")

@@ -8,7 +8,8 @@ use rinx_template::TemplateValue;
 use super::names::{read_extensions, read_languages, read_rules};
 use super::refused::{SETTINGS, refusal};
 use super::setting::{Setting, SettingValue};
-use super::{AnchorDepth, Checkboxes, MystConfig};
+use super::url_schemes::read_url_schemes;
+use super::{AddressTab, AnchorDepth, Checkboxes, MystConfig};
 use crate::SlugPreset;
 
 /// What is wrong in a file with settings.
@@ -68,6 +69,11 @@ pub(crate) fn read_settings<'k, P: Copy>(
                     config.number_code_blocks = languages;
                 }
             }
+            "url_schemes" => {
+                if let Some(schemes) = read_url_schemes(&setting, &mut report) {
+                    config.url_schemes = schemes;
+                }
+            }
             "substitutions" => {
                 let values = read_substitutions(&setting, &mut report);
                 config.substitutions.extend(values);
@@ -98,6 +104,13 @@ fn set_value<P>(
         "heading_slug_func" => set(&mut config.heading_slug_func, read_preset(setting)),
         "heading_anchors_html_ids" => set(&mut config.heading_anchors_html_ids, read_flag(setting)),
         "all_links_external" => set(&mut config.all_links_external, read_flag(setting)),
+        "links_external_new_tab" => read_flag(setting).map(|on| {
+            config.address_tab = if on {
+                AddressTab::New
+            } else {
+                AddressTab::Same
+            };
+        }),
         "colon_fence_exact_match" => {
             read_flag(setting).map(|on| turn(&mut config.variants, Feature::ExactColonFence, on))
         }
@@ -296,7 +309,7 @@ mod tests {
 
     #[test]
     fn test_unknown_key_tells_a_setting_of_myst_parser_from_none() {
-        assert!(unknown_key("url_schemes").contains("yet"));
+        assert!(unknown_key("html_meta").contains("not supported"));
         assert_eq!(unknown_key("url_scheme"), "is no setting of MyST-Parser");
     }
 

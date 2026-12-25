@@ -12,9 +12,11 @@ mod names;
 mod refused;
 mod setting;
 mod settings;
+mod url_schemes;
 
 pub(crate) use setting::{Setting, SettingValue};
 pub(crate) use settings::{Scope, read_settings};
+pub use url_schemes::{AddressConversion, UrlSchemes};
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -44,6 +46,11 @@ pub struct MystConfig {
     /// `all_links_external`: whether every link leads to its address as written,
     /// whatever that names in the project.
     pub all_links_external: bool,
+    /// `links_external_new_tab`: where a browser opens the address of a link.
+    pub address_tab: AddressTab,
+    /// `url_schemes`: the schemes of the addresses a link leads to as they are,
+    /// and what it makes of them.
+    pub url_schemes: UrlSchemes,
     /// `number_code_blocks`: the languages, as written behind a fence, whose
     /// code has numbered lines.
     pub number_code_blocks: BTreeSet<String>,
@@ -66,6 +73,16 @@ pub enum Checkboxes {
     Shown,
     /// Check them off, which nothing remembers.
     Enabled,
+}
+
+/// Where a browser opens the address a link leads to.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum AddressTab {
+    /// In the tab of the page.
+    #[default]
+    Same,
+    /// In one of its own.
+    New,
 }
 
 impl MystConfig {
@@ -93,6 +110,8 @@ impl Default for MystConfig {
             heading_slug_func: SlugPreset::default(),
             heading_anchors_html_ids: true,
             all_links_external: false,
+            address_tab: AddressTab::default(),
+            url_schemes: UrlSchemes::default(),
             number_code_blocks: BTreeSet::new(),
             title_to_header: false,
             checkboxes: Checkboxes::default(),
@@ -181,6 +200,7 @@ mod tests {
                     strikethrough_single_tilde = true\ndmath_double_inline = true\n\
                     dmath_allow_labels = false\ndmath_allow_space = false\n\
                     dmath_allow_digits = false\nlinkify_fuzzy_links = false\n\
+                    links_external_new_tab = true\nurl_schemes = [\"a\"]\n\
                     sub_delimiters = [\"|\", \"|\"]\nsubstitutions = { a = 1 }\n";
 
         // When / Then
@@ -197,6 +217,8 @@ mod tests {
                 heading_slug_func: SlugPreset::Gitlab,
                 heading_anchors_html_ids: false,
                 all_links_external: true,
+                address_tab: AddressTab::New,
+                url_schemes: UrlSchemes::as_written(["a"]),
                 number_code_blocks: BTreeSet::from(["python".to_string()]),
                 title_to_header: true,
                 checkboxes: Checkboxes::Enabled,
@@ -255,7 +277,7 @@ mod tests {
     fn test_every_fault_is_reported_with_its_key() {
         // Given
         let text = "heading_anchors = 8\nheading_slug_func = \"a.b\"\n\
-                    all_links_external = 1\nurl_schemes = [\"https\"]\n\
+                    all_links_external = 1\nhtml_meta = 1\n\
                     words_per_minute = 1\nheading_anchor = 1\n";
 
         // When
@@ -267,7 +289,7 @@ mod tests {
             "`myst.heading_anchor` is no setting of MyST-Parser",
             "`myst.heading_anchors` takes a number from 0 to 7",
             "`myst.heading_slug_func` takes one of \"docutils\", \"github\", \"gitlab\", since rinx runs no Python",
-            "`myst.url_schemes` is not supported by rinx yet (step 17 of docs/dev/myst-roadmap.md)",
+            "`myst.html_meta` is not supported by rinx: rinx writes no `<meta>` elements of a page's own",
             "`myst.words_per_minute` is not supported by rinx: rinx counts no words",
         ];
         let mut errors = errors;
