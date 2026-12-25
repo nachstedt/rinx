@@ -72,6 +72,16 @@ A -> B
 Text.
 ```
 
+```{include} part.md
+:parser: myst
+```
+
+```{include} part.rst
+:parser: rst
+```
+
+Behind them.
+
 ```{entity-flow}
 ```
 

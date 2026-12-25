@@ -1,0 +1,62 @@
+# Page
+
+```{include} a.md
+:heading-offset: 1
+```
+
+```{include} b.rst
+:parser: rst
+```
+
+Between.
+
+```{eval-rst}
+Embedded
+========
+
+.. include:: d/c.md
+   :parser: myst
+```
+
+```{toctree}
+a
+```
+(a)=
+# A
+
+> ```{include} d/e.rst
+> :parser: rst
+> :start-line: 1
+> ```
+
+[b]: d/c.md
+[b]
+B
+=
+
+Sub
+---
+
+.. include:: a.md
+   :parser: myst
+   :end-before: ]:
+
+.. literalinclude:: d/c.md
+
+.. note::
+
+   .. include:: d/e.rst
+# C
+
+- one
+
+  ```{include} e.rst
+  :parser: rst
+  ```
+
+{ref}`a`
+.. _e:
+
+E is :ref:`a`.
+
+.. include:: ../b.rst
