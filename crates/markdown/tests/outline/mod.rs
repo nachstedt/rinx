@@ -65,6 +65,10 @@ impl Outline {
                     let opening = quoted(&format!("{}{}", fence.marker.text, fence.info.text));
                     (format!("fence {opening}"), Some(&fence.content))
                 }
+                BlockKind::Environment(math) => {
+                    let numbered = if math.is_numbered { " numbered" } else { "" };
+                    (format!("amsmath{numbered}"), Some(&math.content))
+                }
                 BlockKind::Math(math) => {
                     let label = math
                         .label

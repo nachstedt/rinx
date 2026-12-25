@@ -69,6 +69,8 @@ fn markdown_like() -> impl Strategy<Value = String> {
         "$",
         "$$",
         "$$ (a)",
+        "\\begin{align}",
+        "\\end{align}",
     ]);
     let piece = prop_oneof![4 => markup.prop_map(str::to_string), 1 => "[a-c ]{0,3}"];
     let pieces = prop::collection::vec(piece, 0..40).prop_map(|pieces| pieces.concat());

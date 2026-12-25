@@ -159,7 +159,7 @@ pub use doctest::{
     DocTestBlock, DocTestFlag, DocTestFlagName, DocTestGroup, DocTestGroupSelector, DocTestTrim,
 };
 pub use document::Document;
-pub use document_anchors::{DocumentAnchors, allocate_section_ids};
+pub use document_anchors::{DocumentAnchors, NumberedEquation, allocate_section_ids};
 pub use docutils_pep_number::{DocutilsPepNumber, InvalidDocutilsPepNumber};
 pub use docutils_rfc_number::{DocutilsRfcNumber, InvalidDocutilsRfcNumber};
 pub use domain::Domain;

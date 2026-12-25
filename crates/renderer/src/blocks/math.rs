@@ -14,7 +14,7 @@
 use std::fmt::Write as _;
 
 use math_core::MathDisplay;
-use rinx_ast::{Span, TargetName};
+use rinx_ast::{Directive, Named};
 
 use crate::RenderCtx;
 use crate::math::{MathError, assemble_latex};
@@ -37,29 +37,43 @@ fn render_equation_number(html: &mut String, number: usize, href: &str) {
 /// does: the body is handed to the backend untouched, and no number is emitted
 /// even when the directive carries a label — under `:nowrap:` the author owns
 /// the LaTeX environment, so numbering is theirs to write.
-pub(super) fn render_math(
-    html: &mut String,
-    parts: &[String],
-    label: Option<&TargetName>,
-    nowrap: bool,
-    classes: &[String],
-    span: Option<Span>,
-    ctx: &mut RenderCtx<'_>,
-) {
-    let latex = if nowrap {
+///
+/// One that has a number without a label, as `\begin{align}` in Markdown, has
+/// it from the ids of the page, and the environment writes none.
+pub(super) fn render_math(html: &mut String, directive: &Directive, ctx: &mut RenderCtx<'_>) {
+    let Directive::Math {
+        parts,
+        label,
+        nowrap,
+        is_numbered,
+        classes,
+        span,
+    } = directive
+    else {
+        return;
+    };
+    let latex = if *nowrap {
         parts.join("\n")
     } else {
         assemble_latex(parts)
     };
 
-    // An equation is numbered only if the analyzer gave it one, which it does
+    // A labelled equation is numbered only if the analyzer gave it one, which it does
     // for a labeled, non-`:nowrap:` block. Reading the number back out of the
     // index rather than recomputing it here keeps one source of truth: the
     // same lookup an `:eq:` in another document performs.
+    let label = label.as_ref().map(Named::value).filter(|_| !nowrap);
     let location = label
-        .filter(|_| !nowrap)
         .and_then(|name| ctx.index.equations.get(name))
         .filter(|location| location.doc_path == ctx.original_doc_path);
+    let unlabelled = ctx.claim_unlabelled_equation(directive);
+    let id = match unlabelled {
+        Some((equation, is_new)) => is_new.then_some(equation.id.as_str()),
+        None => label.and_then(|name| ctx.claim_equation_id(name)),
+    };
+    let numbered = unlabelled
+        .map(|(equation, _)| (equation.number, equation.id.as_str()))
+        .or_else(|| location.map(|location| (location.number, location.anchor.as_str())));
 
     let mut class_names = String::from("math notranslate nohighlight");
     for class in classes {
@@ -71,30 +85,32 @@ pub(super) fn render_math(
     }
 
     let _ = write!(html, "<div class=\"{class_names}\"");
-    if let Some(id) = label
-        .filter(|_| !nowrap)
-        .and_then(|name| ctx.claim_equation_id(name))
-    {
+    if let Some(id) = id {
         let id_attr = html_escape::encode_double_quoted_attribute(id);
         let _ = write!(html, " id=\"{id_attr}\"");
     }
     let _ = writeln!(html, ">");
 
-    if let Some(location) = location {
+    if let Some((number, anchor)) = numbered {
         // A copy on another page carries no id, so it links the original.
-        let href = ctx.page_uri(&format!("#{}", location.anchor)).into_owned();
+        let href = ctx.page_uri(&format!("#{anchor}")).into_owned();
         let from = html.len();
-        render_equation_number(html, location.number, &href);
+        render_equation_number(html, number, &href);
         ctx.leave_unsearched(&html[from..]);
     }
 
-    match ctx.math.to_html(&latex, MathDisplay::Block) {
+    let mathml = if *is_numbered {
+        ctx.math.to_html_without_numbers(&latex)
+    } else {
+        ctx.math.to_html(&latex, MathDisplay::Block)
+    };
+    match mathml {
         Ok(mathml) => html.push_str(&mathml),
         Err(failure) => {
             html.push_str(&failure.html);
             ctx.math_errors.push(MathError {
                 message: failure.message,
-                span,
+                span: *span,
             });
         }
     }
@@ -122,6 +138,7 @@ mod tests {
 
 #[cfg(test)]
 mod render_tests {
+    use crate::blocks::render_test_support::with_ctx_over;
     use rinx_ast::{Directive, Document, Node, TargetName};
     use rinx_index::{EquationLocation, ProjectIndex};
 
@@ -130,6 +147,7 @@ mod render_tests {
             parts: parts.iter().map(|p| (*p).to_string()).collect(),
             label: label.map(|text| TargetName::new(text).into()),
             nowrap,
+            is_numbered: false,
             classes,
             span: None,
         })
@@ -217,6 +235,59 @@ mod render_tests {
             "{}",
             output.html
         );
+    }
+
+    #[test]
+    fn test_render_math_numbers_an_environment_without_a_label() {
+        // Given
+        let mut environment = math_node(None, true, vec![], &[r"\begin{align}a &= b\end{align}"]);
+        if let Node::Directive {
+            directive: Directive::Math { is_numbered, .. },
+            ..
+        } = &mut environment
+        {
+            *is_numbered = true;
+        }
+
+        // When
+        let output = render_with(&ProjectIndex::default(), environment);
+
+        // Then — by rinx, and not by the environment as well
+        let start = "<div class=\"math notranslate nohighlight\" id=\"equation-0\">\n\
+                     <span class=\"eqno\">(1)<a class=\"headerlink\" href=\"#equation-0\"";
+        assert!(output.html.starts_with(start), "{}", output.html);
+        assert_eq!(output.html.matches("(1)").count(), 1, "{}", output.html);
+    }
+
+    #[test]
+    fn test_a_numbered_environment_shown_twice_has_its_id_once() {
+        // Given
+        let mut environment = math_node(None, true, vec![], &["a"]);
+        if let Node::Directive {
+            directive: Directive::Math { is_numbered, .. },
+            ..
+        } = &mut environment
+        {
+            *is_numbered = true;
+        }
+        let Node::Directive { directive, .. } = &environment else {
+            unreachable!("a directive was made")
+        };
+        let (nodes, index) = (std::slice::from_ref(&environment), ProjectIndex::default());
+        let assets = crate::EmbeddedAssets::new();
+        let (mut first, mut second) = (String::new(), String::new());
+
+        // When
+        let language = rinx_ast::ResolvedLanguage::default();
+        with_ctx_over(nodes, &index, "a.md", language, &assets, |ctx| {
+            super::render_math(&mut first, directive, ctx);
+            super::render_math(&mut second, directive, ctx);
+        });
+
+        // Then — the number leads to the first
+        assert!(first.contains(" id=\"equation-0\""), "{first}");
+        assert!(!second.contains(" id="), "{second}");
+        assert!(second.contains("href=\"#equation-0\""), "{second}");
     }
 
     #[test]

@@ -15,7 +15,6 @@ use super::definition_spans::DefinitionSpans;
 use super::document_duplicates::contest_duplicates;
 use super::domain_object_index::index_domain_object;
 use super::entity_update_index::index_entity_updates;
-use super::equation_numbering::number_equations;
 use super::label_aliases::index_label_aliases;
 use super::linked_headings::headings_by_slug;
 use super::numbering_steps::collect_numbering;
@@ -120,10 +119,9 @@ pub(crate) fn analyze_with_definitions<'m>(
     index.numref_targets.extend(numbering.targets);
     // Once every label's own title, anchor and number subject is recorded.
     index_label_aliases(&doc.nodes, &anchors, &doc.path, &mut index);
-    for (label, number) in number_equations(doc) {
-        let anchor = anchors.equation(&label).unwrap_or_default();
-        let location = EquationLocation::new(doc.path.clone(), number, anchor);
-        index.equations.insert(label, location);
+    for (label, equation) in anchors.equations() {
+        let location = EquationLocation::new(doc.path.clone(), equation.number, &equation.id);
+        index.equations.insert(label.clone(), location);
     }
     contest_duplicates(&spans.duplicates(), &doc.path, &mut index);
     // Last, once everything a justification may name is recorded.
@@ -363,9 +361,9 @@ fn index_node(
             index_domain_object(object, lines, doc_path, index, spans, scopes);
         }
         Directive::Sectnum(options) => index_sectnum(options, doc_path, index),
-        // The equation itself is numbered by its own document-order pass
-        // (`number_equations`); only where its label stands is recorded
-        // here, with every other definition's.
+        // The equation itself is numbered with the ids of the document
+        // (`DocumentAnchors::equations`); only where its label stands is
+        // recorded here, with every other definition's.
         Directive::Math {
             label: Some(label),
             span,

@@ -5,7 +5,7 @@ use rinx_ast::{
     BlockKind as SyntaxBlockKind, Directive, InlineNode, Named, Node, TargetName, TokenKind,
     TokenModifier, TokenModifiers,
 };
-use rinx_markdown::{Block, InlineMath, MathBlock, Slice, Text, ZeroBasedSpan};
+use rinx_markdown::{Block, Environment, InlineMath, MathBlock, Slice, Text, ZeroBasedSpan};
 
 use super::blocks::Lowering;
 use super::inlines::InlineText;
@@ -25,8 +25,30 @@ impl Lowering<'_, '_> {
             parts: split_equations(&lines),
             label: math.label.map(|label| equation_label(label, ctx)),
             nowrap: false,
+            is_numbered: false,
             classes: Vec::new(),
             span: self.lines.rest_of_line(first, ctx),
+        })
+    }
+
+    /// The equation `math`, which `block` is: that of a directive with
+    /// `:nowrap:`, but for the number it has without a label. No `\label` in it
+    /// is one either, as in MyST-Parser.
+    pub(super) fn environment(
+        &self,
+        block: &Block,
+        math: &Environment,
+        ctx: &ParseCtx<'_>,
+    ) -> Node {
+        let extent = self.lines.extent(block.start(), block.lines.end, ctx);
+        ctx.record_block(SyntaxBlockKind::LiteralBlock, extent);
+        Node::directive(Directive::Math {
+            parts: vec![math.content.joined().into_owned()],
+            label: None,
+            nowrap: true,
+            is_numbered: math.is_numbered,
+            classes: vec!["amsmath".to_string()],
+            span: self.lines.rest_of_line(block.start(), ctx),
         })
     }
 }
@@ -225,6 +247,59 @@ mod tests {
             panic!("math: {content:?}");
         };
         assert_eq!((latex.as_str(), *display), ("b", true));
+    }
+
+    #[test]
+    fn test_an_environment_is_what_the_directive_makes_of_it_without_wrapping() {
+        // Given
+        let latex = "\\begin{align*}\na &= b\n\n  c\n\\end{align*}";
+        let directive = format!("```{{math}}\n:nowrap:\n:class: amsmath\n{latex}\n```");
+
+        // When
+        let [environment, directive] = [extended(latex), markdown(&directive)].map(|nodes| {
+            let mut node = nodes[0].clone();
+            unplace(&mut node);
+            node
+        });
+
+        // Then
+        assert_eq!(environment, directive);
+    }
+
+    #[test]
+    fn test_an_environment_without_a_star_has_a_number_and_no_label() {
+        // Given
+        let source = "- a\n\n  \\begin{gather}\n  é \\label{b}\n  \\end{gather}  \n";
+
+        // When
+        let parsed = parse_with("enable_extensions = [\"amsmath\"]\n", source);
+
+        // Then
+        let Node::BulletList { items, .. } = &parsed.document.nodes[0] else {
+            panic!("a list: {:?}", parsed.document.nodes);
+        };
+        let Node::Directive {
+            directive:
+                Directive::Math {
+                    parts,
+                    label: None,
+                    nowrap: true,
+                    is_numbered: true,
+                    classes,
+                    span: Some(span),
+                },
+            block: Some(_),
+        } = &items[0].nodes[1]
+        else {
+            panic!("a numbered equation: {items:?}");
+        };
+        assert_eq!(
+            parts[..],
+            ["\\begin{gather}\né \\label{b}\n\\end{gather}  "]
+        );
+        assert_eq!(classes[..], ["amsmath"]);
+        let place = (span.start.line, span.start.column, span.end.column);
+        assert_eq!(place, (3, 3, 17));
     }
 
     #[test]

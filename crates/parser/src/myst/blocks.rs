@@ -261,6 +261,7 @@ impl Lowering<'_, '_> {
             }
             BlockKind::Fence(fence) => self.fence(block, fence, ctx),
             BlockKind::Math(math) => self.math(block, math, ctx),
+            BlockKind::Environment(math) => self.environment(block, math, ctx),
             BlockKind::Alert(alert) => self.alert(block, alert, ctx),
             BlockKind::BlockQuote(content) => Node::BlockQuote {
                 content: self.contained(content, block.lines.end, ctx),

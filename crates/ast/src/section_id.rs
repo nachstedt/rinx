@@ -16,7 +16,6 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use unicode_normalization::UnicodeNormalization;
 
-use crate::target_name::TargetName;
 use crate::term_name::TermName;
 
 /// Characters docutils replaces with a two-letter ASCII expansion before
@@ -297,11 +296,11 @@ impl AnchorIdAllocator {
     }
 
     /// The id for the next equation, labelled `label`: docutils' `make_id` of
-    /// `equation-<label>`, as in Sphinx. A label that leaves nothing usable,
-    /// and one whose id is taken, get `equation-0`, `equation-1`, …, where
-    /// Sphinx writes one id twice.
-    pub(crate) fn allocate_equation(&mut self, label: &TargetName) -> String {
-        let slug = section_slug(&format!("equation-{}", label.as_str()));
+    /// `equation-<label>`, as in Sphinx. A label that leaves nothing usable, as
+    /// an empty one for none, and one whose id is taken, get `equation-0`,
+    /// `equation-1`, …, where Sphinx writes one id twice.
+    pub(crate) fn allocate_equation(&mut self, label: &str) -> String {
+        let slug = section_slug(&format!("equation-{label}"));
         self.allocate_definition("equation", slug)
     }
 
@@ -703,7 +702,7 @@ mod tests {
             let mut allocator = AnchorIdAllocator::new();
 
             // When / Then
-            assert_eq!(allocator.allocate_equation(&TargetName::new(label)), id);
+            assert_eq!(allocator.allocate_equation(label), id);
         }
     }
 
