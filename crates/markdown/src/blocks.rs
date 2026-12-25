@@ -15,6 +15,7 @@ mod lheading;
 mod line_comment;
 mod line_marks;
 mod list;
+mod math_block;
 mod paragraph;
 mod quoted_lines;
 mod reference;

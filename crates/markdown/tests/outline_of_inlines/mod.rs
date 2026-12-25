@@ -28,7 +28,10 @@ fn outline(inlines: &[Inline]) -> String {
         InlineKind::Escaped(character) => character.to_string(),
         InlineKind::Entity(text) => text.clone(),
         InlineKind::Code(code) => format!("{{code {}}}", code.content),
-        InlineKind::Role(_) | InlineKind::FootnoteReference(_) | InlineKind::Strikethrough(_) => {
+        InlineKind::Math(_)
+        | InlineKind::Role(_)
+        | InlineKind::FootnoteReference(_)
+        | InlineKind::Strikethrough(_) => {
             panic!("only `CommonMark` is read: {inline:?}")
         }
         InlineKind::Emphasis(content) => format!("{{em {}}}", outline(content)),

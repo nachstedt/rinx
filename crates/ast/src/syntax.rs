@@ -23,8 +23,8 @@ pub enum BlockKind {
     /// A comment: `.. text` with its indented continuation, or `% text` and
     /// `+++` in Markdown.
     Comment,
-    /// A literal block introduced by `::`, a doctest block, or fenced or
-    /// indented code in Markdown.
+    /// A literal block introduced by `::`, a doctest block, or in Markdown
+    /// fenced or indented code, or math between `$$`.
     LiteralBlock,
     /// A grid or simple table, or one in Markdown.
     Table,

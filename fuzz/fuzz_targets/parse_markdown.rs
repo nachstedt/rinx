@@ -16,9 +16,10 @@ use rinx_parser::{ParseCtx, ParserConfig, load_parser_config};
 /// A configuration with every extension rinx has.
 static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
     let extensions = "[myst]\nenable_checkboxes = true\nstrikethrough_single_tilde = true\n\
+                      dmath_double_inline = true\n\
                       title_to_header = true\n\
                       enable_extensions = [\"alert\", \"colon_fence\", \"deflist\", \
-                      \"strikethrough\", \"tasklist\"]\n";
+                      \"dollarmath\", \"strikethrough\", \"tasklist\"]\n";
     load_parser_config(extensions).expect("a valid configuration")
 });
 

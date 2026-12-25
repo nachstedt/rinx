@@ -612,7 +612,7 @@ fn test_every_page_and_search_file_names_the_sites_language() {
 const PAGE_WITH_HTML: &str = "\
 ---
 myst:
-  enable_extensions: [deflist, strikethrough, tasklist]
+  enable_extensions: [deflist, dollarmath, strikethrough, tasklist]
 ---
 # An orchard & its trees
 
@@ -629,7 +629,7 @@ Apples <kbd data-pagefind-ignore>K</kbd> ripen.
 
 After a stray end tag.
 
-- [x] water ~~often~~ daily
+- [x] water ~~often~~ daily, $x^2$ litres
 
 quince
 : a fruit
@@ -669,6 +669,10 @@ fn test_a_markdown_page_is_searched_by_its_titles_and_its_text() {
     assert_eq!(read.matches("</body>").count(), 1, "{read}");
     assert!(read.contains("After a stray end tag."), "{read}");
     assert!(read.contains("water <s>often</s> daily"), "{read}");
+    assert!(
+        read.contains("<mi>x</mi>") && !read.contains("x^2"),
+        "{read}"
+    );
     assert!(
         read.contains("a fruit") && read.contains("a script"),
         "{read}"

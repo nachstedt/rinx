@@ -3,7 +3,7 @@
 
 use std::time::{Duration, Instant};
 
-use rinx_markdown::{BlockKind, Feature, LinkDefinitions, Options, parse, parse_inline};
+use rinx_markdown::{BlockKind, Feature, LinkDefinitions, Options, Syntax, parse, parse_inline};
 
 /// The longer text is this many times as long as the shorter one.
 const FACTOR: u32 = 8;
@@ -42,9 +42,25 @@ fn read_blocks(text: &str) {
 }
 
 /// Reads the markup within the paragraph `text` is, with definitions of
-/// `a` and `^\]`.
+/// `a` and `^\]`. Math may be anywhere, or not next to spaces and digits.
 fn read_inlines(text: &str) {
-    let options = Options::myst(20);
+    let all = Syntax::from_iter(Feature::ALL);
+    read_inlines_with(text, all);
+    if text.contains('$') {
+        let strict = all
+            .without(Feature::MathSpaces)
+            .without(Feature::MathDigits);
+        read_inlines_with(text, strict);
+        read_inlines_with(text, all.without(Feature::DoubleInlineMath));
+    }
+}
+
+/// The same with `syntax`.
+fn read_inlines_with(text: &str, syntax: Syntax) {
+    let options = Options {
+        nesting_left: 20,
+        syntax,
+    };
     let mut definitions = LinkDefinitions::default();
     for definition in parse("[a]: /u\n[^\\]]: /u", &options).definitions {
         definitions.enter(definition);
@@ -72,6 +88,24 @@ fn find_all_positions(text: &str) {
         let found = positions.at(offset).map(|position| position.column);
         assert_eq!(found, Some(column));
     }
+}
+
+/// Asserts that the blocks of `start` and `repeated` again and again are read in
+/// a time in proportion to the length of the text.
+fn assert_blocks_grow_with_length(name: &str, start: &str, repeated: &str) {
+    // Given
+    let length = 2000 / repeated.len();
+    let texts =
+        [length, length * FACTOR as usize].map(|times| start.to_string() + &repeated.repeat(times));
+
+    // When
+    let [short, long] = shortest_times(&texts, LIMIT, read_blocks);
+
+    // Then — 64 times as long if every line cost the lines after it
+    assert!(
+        long < short * LIMIT,
+        "{name}: {short:?}, and {long:?} for {FACTOR} times the text"
+    );
 }
 
 #[test]
@@ -169,18 +203,26 @@ fn test_time_grows_with_the_length_of_the_text() {
     ];
 
     for (name, start, repeated) in cases {
-        let length = 2000 / repeated.len();
-        let texts = [length, length * FACTOR as usize]
-            .map(|times| start.to_string() + &repeated.repeat(times));
+        assert_blocks_grow_with_length(name, start, repeated);
+    }
+}
 
-        // When
-        let [short, long] = shortest_times(&texts, LIMIT, read_blocks);
+#[test]
+fn test_time_to_read_blocks_of_math_grows_with_the_length_of_the_text() {
+    // Given — what is repeated, and what stands once before it
+    let cases = [
+        ("math", "", "$$\na$$\n"),
+        ("math with a label", "", "$$ a $$ (b)\n"),
+        ("open math", "", "$$ a\n\n"),
+        ("open math in list items", "", "- $$\n"),
+        ("math that ends outside of its item", "", "- $$\na$$\n"),
+        ("quotes that end early in math", "", "> $$\nb\n"),
+        ("math that is none for what follows it", "", "$$a$$ b\n"),
+        ("open labels of math", "$$ a $$ (", "("),
+    ];
 
-        // Then — 64 times as long if every line cost the lines after it
-        assert!(
-            long < short * LIMIT,
-            "{name}: {short:?}, and {long:?} for {FACTOR} times the text"
-        );
+    for (name, start, repeated) in cases {
+        assert_blocks_grow_with_length(name, start, repeated);
     }
 }
 
@@ -304,6 +346,21 @@ fn test_time_to_read_repeated_markup_grows_with_its_length() {
         "a~~~",
         "*~~",
         "~~a*b",
+        "$",
+        "$ ",
+        "$a$",
+        "$$",
+        "$$a",
+        "$a$$",
+        "$$a$ ",
+        "$1",
+        "\\$",
+        "$\\",
+        "$a\\$",
+        "[$",
+        "$](",
+        "*$",
+        "`$",
     ];
     for piece in repeated {
         assert_inlines_grow_with_length(piece, |length| piece.repeat(length / piece.len()));

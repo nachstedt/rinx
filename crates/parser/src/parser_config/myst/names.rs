@@ -7,13 +7,19 @@ use rinx_markdown::{Feature, Syntax};
 use super::refused::{EXTENSIONS, RULES, refusal};
 use super::setting::{Setting, SettingValue};
 
-/// The extensions rinx has, whose names are those of the features.
-const EXTENSIONS_READ: [Feature; 5] = [
-    Feature::Alert,
-    Feature::ColonFence,
-    Feature::DefinitionList,
-    Feature::Strikethrough,
-    Feature::TaskList,
+/// The extensions rinx has, and what each reads.
+const EXTENSIONS_READ: [(&str, Syntax); 6] = [
+    ("alert", Syntax::NONE.with(Feature::Alert)),
+    ("colon_fence", Syntax::NONE.with(Feature::ColonFence)),
+    ("deflist", Syntax::NONE.with(Feature::DefinitionList)),
+    (
+        "dollarmath",
+        Syntax::NONE
+            .with(Feature::MathBlock)
+            .with(Feature::InlineMath),
+    ),
+    ("strikethrough", Syntax::NONE.with(Feature::Strikethrough)),
+    ("tasklist", Syntax::NONE.with(Feature::TaskList)),
 ];
 
 /// The syntax that the extensions named in `setting` add, or `None` when it
@@ -30,7 +36,8 @@ pub(super) fn read_extensions<P: Copy>(
     };
     Some(named(items, report, |name| {
         let mut read = EXTENSIONS_READ.into_iter();
-        read.find(|it| it.name() == name).ok_or_else(|| {
+        let found = read.find(|(known, _)| *known == name);
+        found.map(|(_, syntax)| syntax).ok_or_else(|| {
             refusal(EXTENSIONS, name)
                 .unwrap_or_else(|| "is no extension of MyST-Parser".to_string())
         })
@@ -134,7 +141,8 @@ mod tests {
         let (alert, unknown) = reported(|mut report| read_extensions(&wrong, &mut report));
 
         // Then
-        assert_eq!(read, Some(Syntax::from_iter(EXTENSIONS_READ)));
+        let every = EXTENSIONS_READ.map(|(_, syntax)| syntax);
+        assert_eq!(read, Some(Syntax::from_iter(every)));
         assert_eq!(refused.len(), names.len() - EXTENSIONS_READ.len());
         assert!(refused.iter().all(|it| !it.contains("is no extension")));
         assert_eq!(alert, Some(Syntax::NONE.with(Feature::Alert)));

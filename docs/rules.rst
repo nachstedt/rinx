@@ -243,7 +243,8 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
    ``image``, ``lheading``, ``link``, ``list``, ``myst_block_break``,
    ``myst_line_comment``, ``myst_role``, ``myst_target``, ``newline``,
    ``reference``, ``table``. ``["code"]``, for example, lets text be indented by
-   four spaces or more. ``colon_fence``, ``deflist`` and ``strikethrough`` turn an
+   four spaces or more. ``colon_fence``, ``deflist``, ``strikethrough``,
+   ``math_block`` and ``math_inline``, the two halves of ``dollarmath``, turn an
    extension below off for one page.
 ``enable_extensions``
    Syntax that is not read by default, as a list of these names:
@@ -261,6 +262,11 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
       A line followed by one starting with ``:`` or ``~`` and a space is a term
       with its definition. A term may have several. A definition goes on in the
       lines indented as far as its text.
+   ``dollarmath``
+      LaTeX between dollar signs is a formula: ``$x^2$`` in a sentence, and
+      ``$$x^2$$`` on lines of its own, where ``$$ (name)`` at the end numbers it
+      for ``{eq}`name``` and ``[](#name)``. A ``\$`` is a dollar sign. In
+      ``$5 and $10`` the ``5 and`` would be a formula, but for the settings below.
    ``strikethrough``
       Text between ``~~`` is struck out.
    ``tasklist``
@@ -268,6 +274,14 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
 ``colon_fence_exact_match``
    Set to ``true``, a fence of colons ends only at a line with as many colons as
    it began with. By default a longer one ends it too.
+``dmath_allow_labels``, ``dmath_allow_space``, ``dmath_allow_digits``
+   What ``dollarmath`` reads as formulas, all ``true`` by default. Set to
+   ``false``, ``$$x$$ (name)`` names nothing, ``$ x $`` with a space inside a dollar
+   sign is text, and so is ``1$x$2`` with a digit outside one. The last two
+   leave amounts of money alone.
+``dmath_double_inline``
+   Set to ``true``, ``$$x$$`` within a sentence is a formula too, drawn as large as
+   one on lines of its own. The default is ``false``.
 ``strikethrough_single_tilde``
    Set to ``true``, ``strikethrough`` takes one ``~`` for ``~~`` as well, and
    three or more are text.

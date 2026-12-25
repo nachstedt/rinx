@@ -112,11 +112,23 @@ pub enum Feature {
     /// That one may have one `~` on either side too, and three or more in a
     /// row are text.
     SingleTilde,
+    /// `$$x$$` as a block.
+    MathBlock,
+    /// `$x$`.
+    InlineMath,
+    /// That a block of math may have a label: `$$x$$ (label)`.
+    MathLabels,
+    /// That whitespace may stand next to a `$` within math: `$ x $`.
+    MathSpaces,
+    /// That a digit may stand next to a `$` outside of math: `1$x$2`.
+    MathDigits,
+    /// `$$x$$` within a text.
+    DoubleInlineMath,
 }
 
 impl Feature {
     /// Every feature.
-    pub const ALL: [Self; 33] = [
+    pub const ALL: [Self; 39] = [
         Self::IndentedCode,
         Self::Fence,
         Self::BlockQuote,
@@ -150,6 +162,12 @@ impl Feature {
         Self::TaskList,
         Self::Strikethrough,
         Self::SingleTilde,
+        Self::MathBlock,
+        Self::InlineMath,
+        Self::MathLabels,
+        Self::MathSpaces,
+        Self::MathDigits,
+        Self::DoubleInlineMath,
     ];
 
     /// The one with this [`name`](Self::name).
@@ -170,7 +188,14 @@ impl Feature {
     const fn is_rule(self) -> bool {
         !matches!(
             self,
-            Self::ExactColonFence | Self::Alert | Self::TaskList | Self::SingleTilde
+            Self::ExactColonFence
+                | Self::Alert
+                | Self::TaskList
+                | Self::SingleTilde
+                | Self::MathLabels
+                | Self::MathSpaces
+                | Self::MathDigits
+                | Self::DoubleInlineMath
         )
     }
 
@@ -212,6 +237,12 @@ impl Feature {
             Self::TaskList => "tasklist",
             Self::Strikethrough => "strikethrough",
             Self::SingleTilde => "strikethrough_single_tilde",
+            Self::MathBlock => "math_block",
+            Self::InlineMath => "math_inline",
+            Self::MathLabels => "dmath_allow_labels",
+            Self::MathSpaces => "dmath_allow_space",
+            Self::MathDigits => "dmath_allow_digits",
+            Self::DoubleInlineMath => "dmath_double_inline",
         }
     }
 
@@ -301,6 +332,12 @@ impl FromIterator<Feature> for Syntax {
     }
 }
 
+impl FromIterator<Self> for Syntax {
+    fn from_iter<I: IntoIterator<Item = Self>>(syntaxes: I) -> Self {
+        syntaxes.into_iter().fold(Self::NONE, Self::with_all)
+    }
+}
+
 impl Default for Syntax {
     fn default() -> Self {
         Self::COMMONMARK
@@ -355,6 +392,19 @@ mod tests {
     }
 
     #[test]
+    fn test_from_iter_joins_syntaxes() {
+        // Given
+        let one = Syntax::NONE.with(Feature::Table);
+        let two = Syntax::NONE.with(Feature::MathBlock).with(Feature::List);
+
+        // When
+        let joined = Syntax::from_iter([one, two]);
+
+        // Then
+        assert_eq!(joined, one.with_all(two));
+    }
+
+    #[test]
     fn test_each_feature_has_a_bit_and_a_name_of_its_own() {
         for feature in Feature::ALL {
             // Given
@@ -380,6 +430,10 @@ mod tests {
             Feature::ExactColonFence,
             Feature::TaskList,
             Feature::SingleTilde,
+            Feature::MathLabels,
+            Feature::MathSpaces,
+            Feature::MathDigits,
+            Feature::DoubleInlineMath,
         ];
         for other in others {
             assert_eq!(rule(other.name()), None, "{other:?}");

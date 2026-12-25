@@ -41,6 +41,7 @@ pub(crate) const EQ_SPEC: RoleSpec = RoleSpec {
 pub(crate) fn handle_math_role(text: &MarkedText<'_>) -> InlineNode {
     InlineNode::Math {
         latex: text.marked().to_string(),
+        display: false,
         span: None,
     }
 }
@@ -73,6 +74,7 @@ mod tests {
             result,
             InlineNode::Math {
                 latex: r"a^2 + b^2 = c^2".to_string(),
+                display: false,
                 span: None,
             }
         );
@@ -89,6 +91,7 @@ mod tests {
             result,
             InlineNode::Math {
                 latex: r"a <b>".to_string(),
+                display: false,
                 span: None,
             }
         );
@@ -104,6 +107,7 @@ mod tests {
             result,
             InlineNode::Math {
                 latex: r" x ".to_string(),
+                display: false,
                 span: None,
             }
         );

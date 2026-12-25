@@ -198,3 +198,65 @@ content
             <inline classes="s2">
                 "other code"
 .
+
+[dollarmath] --myst-enable-extensions=dollarmath
+.
+$foo$
+
+a $foo
+bar$ b
+
+$$foo$$
+
+$$
+a = 1
+$$
+
+$$
+b = 2
+$$ (label)
+.
+<document source="<string>">
+    <paragraph>
+        <math>
+            foo
+    <paragraph>
+        a
+        <math>
+            foo
+            bar
+         b
+    <math_block nowrap="False" number="True" xml:space="preserve">
+        foo
+    <math_block nowrap="False" number="True" xml:space="preserve">
+        a = 1
+    <math_block ids="label" names="label" nowrap="False" number="True" xml:space="preserve">
+        b = 2
+.
+
+[dollarmath-blank-lines] --myst-enable-extensions=dollarmath
+.
+$$
+
+a = 1
+
+$$
+
+$$
+   \begin{eqnarray}
+      y    & = & ax^2 + bx + c \\
+
+      f(x) & = & x^2 + 2xy + y^2
+   \end{eqnarray}
+$$ (label)
+.
+<document source="<string>">
+    <math_block nowrap="False" number="True" xml:space="preserve">
+        a = 1
+    <math_block ids="label" names="label" nowrap="False" number="True" xml:space="preserve">
+           \begin{eqnarray}
+              y    & = & ax^2 + bx + c \\
+
+              f(x) & = & x^2 + 2xy + y^2
+           \end{eqnarray}
+.

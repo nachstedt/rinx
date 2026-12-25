@@ -66,13 +66,7 @@ pub(crate) fn render_inline(
         rinx_ast::InlineNode::Strong(content) => render_container(html, "strong", content, ctx),
         rinx_ast::InlineNode::Strikethrough(content) => render_container(html, "s", content, ctx),
         rinx_ast::InlineNode::Literal(text) => render_plain_element(html, "code", text),
-        rinx_ast::InlineNode::Program(text) => {
-            let _ = write!(
-                html,
-                "<strong class=\"program\">{}</strong>",
-                html_escape::encode_text(text)
-            );
-        }
+        rinx_ast::InlineNode::Program(text) => render_program(html, text),
         rinx_ast::InlineNode::Script {
             position,
             text,
@@ -85,8 +79,12 @@ pub(crate) fn render_inline(
         }
         // Self-contained despite carrying a span: rendering an equation needs
         // the math backend, not the index.
-        rinx_ast::InlineNode::Math { latex, span } => {
-            render_inline_math(html, latex, *span, ctx.math, ctx.math_errors);
+        rinx_ast::InlineNode::Math {
+            latex,
+            display,
+            span,
+        } => {
+            render_inline_math(html, latex, *display, *span, ctx.math, ctx.math_errors);
         }
         // Self-contained like `:math:`: highlighting needs the backend, not
         // the index.
@@ -199,6 +197,12 @@ fn render_container(
 /// Renders `text` as the element `tag`, which has no attributes.
 fn render_plain_element(html: &mut String, tag: &str, text: &str) {
     let _ = write!(html, "<{tag}>{}</{tag}>", html_escape::encode_text(text));
+}
+
+/// Renders the name of a program, as `:program:` gives it.
+fn render_program(html: &mut String, name: &str) {
+    let name = html_escape::encode_text(name);
+    let _ = write!(html, "<strong class=\"program\">{name}</strong>");
 }
 
 /// Renders the roles linking a numbered document in a registry outside the
@@ -638,6 +642,18 @@ mod tests {
                 assert_eq!(page_target(&written, ctx), shown);
             }
         });
+    }
+
+    #[test]
+    fn test_render_program_escapes_the_name() {
+        // Given
+        let mut html = String::new();
+
+        // When
+        render_program(&mut html, "a&b");
+
+        // Then
+        assert_eq!(html, "<strong class=\"program\">a&amp;b</strong>");
     }
 
     #[test]

@@ -17,36 +17,7 @@ use math_core::MathDisplay;
 use rinx_ast::{Span, TargetName};
 
 use crate::RenderCtx;
-use crate::math::MathError;
-
-/// Joins the parts of a math body into the single LaTeX string the backend is
-/// given, following `sphinx.ext.mathjax`'s `html_visit_displaymath`.
-///
-/// Two rules, both about alignment. A part containing `\\` holds several
-/// aligned lines, so it is wrapped in an alignment environment; and when there
-/// is more than one part, the whole body is wrapped in one so the separate
-/// equations line up with each other, joined by `\\`.
-///
-/// Sphinx uses `\begin{split}` for the first of those. `split` is not a
-/// environment the `MathML` backend implements, so `aligned` — which produces the
-/// same alignment and is implemented — is used for both. This is the one
-/// deliberate divergence from Sphinx's LaTeX assembly.
-fn assemble_latex(parts: &[String]) -> String {
-    let aligned = |part: &String| {
-        if part.contains("\\\\") {
-            format!("\\begin{{aligned}}{part}\\end{{aligned}}")
-        } else {
-            part.clone()
-        }
-    };
-
-    if parts.len() > 1 {
-        let joined = parts.iter().map(aligned).collect::<Vec<_>>().join("\\\\");
-        format!("\\begin{{aligned}}{joined}\\end{{aligned}}")
-    } else {
-        parts.first().map(aligned).unwrap_or_default()
-    }
-}
+use crate::math::{MathError, assemble_latex};
 
 /// Renders the `<span class="eqno">` an equation's number lives in, with the
 /// permalink to `href` beside it.
@@ -134,69 +105,6 @@ pub(super) fn render_math(
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn test_assemble_latex_leaves_a_single_plain_equation_alone() {
-        // Given one equation with no alignment marks
-        let parts = vec!["a = b".to_string()];
-
-        // When
-        let latex = assemble_latex(&parts);
-
-        // Then nothing is wrapped around it
-        assert_eq!(latex, "a = b");
-    }
-
-    #[test]
-    fn test_assemble_latex_wraps_a_single_part_containing_a_row_break() {
-        // Given one equation holding two aligned lines
-        let parts = vec![r"a &= b \\ c &= d".to_string()];
-
-        // When
-        let latex = assemble_latex(&parts);
-
-        // Then it gains an alignment environment
-        assert_eq!(latex, r"\begin{aligned}a &= b \\ c &= d\end{aligned}");
-    }
-
-    #[test]
-    fn test_assemble_latex_joins_several_parts_into_one_alignment() {
-        // Given two separate equations
-        let parts = vec!["a = b".to_string(), "c = d".to_string()];
-
-        // When
-        let latex = assemble_latex(&parts);
-
-        // Then they are aligned with each other, separated by a row break
-        assert_eq!(latex, r"\begin{aligned}a = b\\c = d\end{aligned}");
-    }
-
-    #[test]
-    fn test_assemble_latex_wraps_each_multiline_part_and_the_whole_body() {
-        // Given two equations, one of which is itself multi-line
-        let parts = vec![r"a &= b \\ a &= c".to_string(), "d = e".to_string()];
-
-        // When
-        let latex = assemble_latex(&parts);
-
-        // Then the inner part keeps its own alignment inside the outer one
-        assert_eq!(
-            latex,
-            r"\begin{aligned}\begin{aligned}a &= b \\ a &= c\end{aligned}\\d = e\end{aligned}"
-        );
-    }
-
-    #[test]
-    fn test_assemble_latex_returns_nothing_for_an_empty_body() {
-        // Given no equations at all
-        let parts: Vec<String> = Vec::new();
-
-        // When
-        let latex = assemble_latex(&parts);
-
-        // Then
-        assert_eq!(latex, "");
-    }
 
     #[test]
     fn test_render_equation_number_writes_the_number_and_permalink() {

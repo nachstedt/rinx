@@ -119,6 +119,15 @@ impl<'a> Source<'a> {
                     self.check_slice(closing);
                 }
             }
+            BlockKind::Math(math) => {
+                assert!(self.from(block.start()).starts_with("$$"));
+                assert_eq!(math.content.lines().len(), block.lines.len());
+                self.check_text(&math.content);
+                if let Some(label) = math.label {
+                    assert_eq!(label.line, block.lines.end - 1);
+                    self.check_between("(", label, ")");
+                }
+            }
             BlockKind::BlockQuote(blocks) => {
                 assert_eq!(first, Some('>'));
                 self.check_blocks(blocks);
