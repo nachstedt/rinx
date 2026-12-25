@@ -490,14 +490,22 @@ fn build_entity(
     };
 
     let id = import_id(key, need, import, diagnostics)?;
-    report_id_pattern(entity_type, &id, span, diagnostics);
+    report_id_pattern(entity_type, &id, span, diagnostics, ctx);
 
     let mut attributes = BTreeMap::new();
-    let relations = collect_fields(entity_type, key, need, import, &mut attributes, diagnostics);
-    apply_tags(entity_type, key, import, &mut attributes, diagnostics);
+    let relations = collect_fields(
+        entity_type,
+        key,
+        need,
+        import,
+        &mut attributes,
+        diagnostics,
+        ctx,
+    );
+    apply_tags(entity_type, key, import, &mut attributes, diagnostics, ctx);
     apply_defaults(entity_type, &mut attributes);
-    report_missing_attributes(entity_type, &attributes, span, diagnostics);
-    report_relation_cardinality(entity_type, &relations, span, diagnostics);
+    report_missing_attributes(entity_type, &attributes, span, diagnostics, ctx);
+    report_relation_cardinality(entity_type, &relations, span, diagnostics, ctx);
 
     let sections = import_sections(need, entity_type, &id, section_levels, diagnostics, ctx);
 
@@ -562,6 +570,7 @@ fn collect_fields(
     import: &Import<'_>,
     attributes: &mut BTreeMap<String, AttributeValue>,
     diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
 ) -> BTreeMap<String, Vec<EntityId>> {
     let span = import.span;
     let mut relations: BTreeMap<String, Vec<EntityId>> = BTreeMap::new();
@@ -594,10 +603,10 @@ fn collect_fields(
             diagnostics.push(Diagnostic::at(
                 DiagnosticCode::NeedImportUnknownField,
                 format!(
-                    "{DIRECTIVE}: {} has a field {name:?} that `.. {}::` does not \
+                    "{DIRECTIVE}: {} has a field {name:?} that `{}` does not \
                      declare; it accepts {}",
                     need_label(import, key),
-                    entity_type.name,
+                    ctx.directive(&entity_type.name),
                     describe_options(entity_type)
                 ),
                 span,
@@ -675,6 +684,7 @@ fn apply_tags(
     import: &Import<'_>,
     attributes: &mut BTreeMap<String, AttributeValue>,
     diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
 ) {
     let (tags, span) = (&import.options.tags, import.span);
     if tags.is_empty() {
@@ -687,9 +697,9 @@ fn apply_tags(
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::NeedImportNoTagsAttribute,
             format!(
-                "{DIRECTIVE}: :tags: was written, but `.. {}::` ({}) declares no list \
+                "{DIRECTIVE}: :tags: was written, but `{}` ({}) declares no list \
                  attribute `tags` to add them to",
-                entity_type.name,
+                ctx.directive(&entity_type.name),
                 need_label(import, key)
             ),
             span,

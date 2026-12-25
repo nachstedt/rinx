@@ -6,6 +6,7 @@
 //! thing over text read from a file.
 
 use crate::context::ParseCtx;
+use crate::directives::body::DirectiveContent;
 use crate::directives::option_value::OptionValueType;
 use crate::directives::options::OptionLine;
 use crate::directives::spec::OptionValue;
@@ -41,17 +42,21 @@ impl OptionValueType for Dedent {
     }
 }
 
-/// Applies `:dedent:` to the already-unindented body.
+/// Applies `:dedent:` to the already-unindented `content`.
 ///
-/// With no option the body is returned with its shared indent stripped, which
-/// is what every literal block does. `Columns(n)` removes exactly `n` columns,
+/// With no option it is what every literal block shows. `Columns(n)` removes exactly `n` columns,
 /// leaving a shorter line untouched rather than erroring — docutils' own
 /// behaviour, and the only choice that keeps a blank line blank.
-pub(in crate::directives) fn apply_dedent(body: &[&str], dedent: Option<Dedent>) -> String {
+pub(in crate::directives) fn apply_dedent(
+    content: &DirectiveContent<'_>,
+    dedent: Option<Dedent>,
+) -> String {
+    let lines: Vec<&str> = content.lines.iter().map(String::as_str).collect();
     match dedent {
-        None | Some(Dedent::Full) => strip_common_indent(body),
+        None => content.literal_text(),
+        Some(Dedent::Full) => strip_common_indent(&lines),
         Some(Dedent::Columns(columns)) => {
-            trim_blank_edges(&strip_columns(body, columns)).join("\n")
+            trim_blank_edges(&strip_columns(&lines, columns)).join("\n")
         }
     }
 }
@@ -80,17 +85,16 @@ fn strip_columns<'t>(lines: &[&'t str], columns: usize) -> Vec<&'t str> {
         .collect()
 }
 
-/// The lines without the blank ones at either edge.
+/// `lines` without the blank ones at either edge.
 fn trim_blank_edges<'a, 't>(lines: &'a [&'t str]) -> &'a [&'t str] {
-    let start = lines.iter().position(|line| !line.trim().is_empty());
-    let Some(start) = start else {
-        return &[];
-    };
-    let end = lines
-        .iter()
-        .rposition(|line| !line.trim().is_empty())
-        .unwrap_or(start);
-    &lines[start..=end]
+    let is_written = |line: &&str| !line.trim().is_empty();
+    match (
+        lines.iter().position(is_written),
+        lines.iter().rposition(is_written),
+    ) {
+        (Some(first), Some(last)) => &lines[first..=last],
+        _ => &[],
+    }
 }
 
 #[cfg(test)]
@@ -98,6 +102,21 @@ mod tests {
     use super::super::test_support::{codes, parse};
     use super::*;
     use rinx_ast::DiagnosticCode;
+
+    /// `body` as the content of a directive.
+    fn content_of(body: &[&str]) -> DirectiveContent<'static> {
+        DirectiveContent {
+            lines: body.iter().map(ToString::to_string).collect(),
+            ctx: ParseCtx::default(),
+        }
+    }
+
+    #[test]
+    fn test_trim_blank_edges_keeps_blank_lines_between() {
+        // Given / When / Then
+        assert_eq!(trim_blank_edges(&["", "a", " ", "b", ""]), ["a", " ", "b"]);
+        assert!(trim_blank_edges(&["", " "]).is_empty());
+    }
 
     #[test]
     fn test_parse_code_block_dedents_by_an_explicit_column_count() {
@@ -134,7 +153,7 @@ mod tests {
         let body = ["    x = 1", "  y = 2"];
 
         // When
-        let content = apply_dedent(&body, Some(Dedent::Columns(4)));
+        let content = apply_dedent(&content_of(&body), Some(Dedent::Columns(4)));
 
         // Then — it loses its indent, and no content is cut off with it
         assert_eq!(content, "x = 1\ny = 2");
@@ -146,7 +165,7 @@ mod tests {
         let body = ["    x = 1", "", "    y = 2"];
 
         // When
-        let content = apply_dedent(&body, Some(Dedent::Columns(4)));
+        let content = apply_dedent(&content_of(&body), Some(Dedent::Columns(4)));
 
         // Then
         assert_eq!(content, "x = 1\n\ny = 2");
@@ -173,7 +192,7 @@ mod tests {
         let body = ["   ", "   "];
 
         // When
-        let content = apply_dedent(&body, Some(Dedent::Columns(2)));
+        let content = apply_dedent(&content_of(&body), Some(Dedent::Columns(2)));
 
         // Then
         assert_eq!(content, "");

@@ -12,7 +12,7 @@ use rinx_ast::Directive;
 directive_options! {
     /// The options `.. seealso::` takes: Sphinx's three, none drawn here.
     enum SeeAlsoOption {
-        _ => (["collapsible"], Flag, "Draws the callout folded.", "a `.. seealso::` is always drawn unfolded");
+        _ => (["collapsible"], Flag, "Draws the callout folded.", "a `seealso` is always drawn unfolded");
         Callout(CalloutOption),
     }
 }

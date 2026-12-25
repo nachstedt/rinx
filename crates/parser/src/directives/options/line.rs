@@ -24,6 +24,8 @@ pub(in crate::directives) struct OptionLine {
     /// stands beside the name, which may be nothing, then each line the value
     /// runs on over, with its indentation.
     pub value_lines: Vec<ValueLine>,
+    /// The line the option ends on, and the column behind its last character.
+    pub end: (usize, usize),
 }
 
 /// One line of an option's value, and where it stands.
@@ -34,6 +36,50 @@ pub(in crate::directives) struct ValueLine {
     pub line_index: usize,
     /// The column of that line `text` starts at.
     pub column: usize,
+    /// Where `text` goes on elsewhere than behind its last character, in
+    /// order: only YAML has such lines, whose lines it folds into one and
+    /// whose escapes are longer than what they stand for.
+    pub jumps: Vec<ValueJump>,
+}
+
+/// A place in a [`ValueLine`] whose text is written elsewhere from there on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(in crate::directives) struct ValueJump {
+    /// The byte of the text the new part starts at.
+    pub offset: usize,
+    /// The line it is written on.
+    pub line_index: usize,
+    /// The column of that line it starts at.
+    pub column: usize,
+}
+
+impl ValueLine {
+    /// The parts of the line without the blanks around it, each written in one
+    /// piece: where it starts, and its text.
+    pub(in crate::directives) fn trimmed_parts(&self) -> impl Iterator<Item = (ValueJump, &str)> {
+        let kept_from = self.text.len() - self.text.trim_start().len();
+        let kept_to = self.text.trim_end().len();
+        let first = ValueJump {
+            offset: 0,
+            line_index: self.line_index,
+            column: self.column,
+        };
+        let starts = std::iter::once(first).chain(self.jumps.iter().copied());
+        let ends = self.jumps.iter().map(|jump| jump.offset);
+        starts
+            .zip(ends.chain(std::iter::once(self.text.len())))
+            .filter_map(move |(start, end)| {
+                let from = start.offset.max(kept_from);
+                let text = self.text.get(from..end.min(kept_to))?;
+                let skipped = self.text[start.offset..from].chars().count();
+                let start = ValueJump {
+                    offset: from,
+                    column: start.column + skipped,
+                    ..start
+                };
+                (!text.is_empty()).then_some((start, text))
+            })
+    }
 }
 
 impl OptionLine {
@@ -41,23 +87,21 @@ impl OptionLine {
     /// of a block.
     pub(in crate::directives) fn move_down(&mut self, lines: usize) {
         self.line_index += lines;
+        self.end.0 += lines;
         for line in &mut self.value_lines {
             line.line_index += lines;
+            for jump in &mut line.jumps {
+                jump.line_index += lines;
+            }
         }
     }
 
     /// The option as a whole, down to the last line of its value, for a
     /// diagnostic about it.
     pub(in crate::directives) fn span(&self, ctx: &ParseCtx<'_>) -> Option<Span> {
-        let (last_line, end) = self
-            .value_lines
-            .last()
-            .filter(|line| !line.text.is_empty())
-            .map_or((self.line_index, self.name_columns.end), |line| {
-                (line.line_index, line.column + line.text.chars().count())
-            });
+        let (last_line, end) = self.end;
         Some(
-            ctx.position(self.line_index, 0)?
+            ctx.position(self.line_index, self.name_columns.start)?
                 .to(ctx.position(last_line, end)?),
         )
     }
@@ -73,17 +117,17 @@ impl OptionLine {
     }
 
     /// Where the value starts, as a line and a column of it, when all of it
-    /// stands on one line: only then does an offset into the value name a
+    /// stands there in one piece: only then does an offset into the value name a
     /// column.
     pub(in crate::directives) fn value_start(&self) -> Option<(usize, usize)> {
         match self.value_lines.as_slice() {
-            [only] => Some((only.line_index, only.column)),
+            [only] if only.jumps.is_empty() => Some((only.line_index, only.column)),
             _ => None,
         }
     }
 
     /// Exactly the characters of the value — `None` for an empty one, one
-    /// continued onto the lines below, or one read from no source line.
+    /// written in several pieces, or one read from no source line.
     pub(in crate::directives) fn value_span(&self, ctx: &ParseCtx<'_>) -> Option<Span> {
         let (line_index, start) = self.value_start().filter(|_| !self.value.is_empty())?;
         let end = start + self.value.chars().count();
@@ -182,7 +226,9 @@ mod tests {
                 text: "x".to_string(),
                 line_index: 1,
                 column: 2,
+                jumps: Vec::new(),
             }],
+            end: (1, 3),
         };
         let ctx = ParseCtx::with_domain(Domain::Py);
         let span = |line, start, end| {
@@ -199,6 +245,28 @@ mod tests {
             option.span(&ctx).map(|span| (span.start, span.end)),
             Some((rinx_ast::Position::new(1, 1), rinx_ast::Position::new(2, 4)))
         );
+    }
+
+    #[test]
+    fn test_trimmed_parts_leave_out_the_blanks_around_the_line() {
+        // Given " ab c ", its second word written on the line below
+        let at = |offset, line_index, column| ValueJump {
+            offset,
+            line_index,
+            column,
+        };
+        let line = ValueLine {
+            text: " ab c ".to_string(),
+            line_index: 0,
+            column: 4,
+            jumps: vec![at(4, 1, 2), at(5, 1, 9)],
+        };
+
+        // When
+        let parts: Vec<_> = line.trimmed_parts().collect();
+
+        // Then
+        assert_eq!(parts, [(at(1, 0, 5), "ab "), (at(4, 1, 2), "c")]);
     }
 
     #[test]

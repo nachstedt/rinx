@@ -4,11 +4,13 @@
 //! `crate::indent::strip_common_indent` instead, which preserves the relative
 //! indentation the flattening does not.
 
-use crate::blocks::parse_blocks;
+use crate::blocks::{parse_blocks, parse_embedded_rst};
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
+use crate::embedded_text::EmbeddedText;
+use crate::indent::strip_common_indent;
 use crate::section_levels::SectionLevels;
-use rinx_ast::Node;
+use rinx_ast::{Node, SourceFormat};
 
 /// A directive's content, unindented, with the context positioned on its
 /// first line.
@@ -30,6 +32,56 @@ impl DirectiveContent<'_> {
         let lines: Vec<&str> = self.lines.iter().map(String::as_str).collect();
         parse_blocks(&lines, section_levels, diagnostics, &self.ctx)
     }
+
+    /// [`Self::parse`] for content whose sections stay inside it, such as a
+    /// domain object's.
+    ///
+    /// Titles in reStructuredText know their level by the adornments of the
+    /// whole document. A Markdown heading in the content starts one level below
+    /// the section around the directive, however many `#` it has, and none of
+    /// them is open below the directive.
+    pub(in crate::directives) fn parse_with_own_sections(
+        &self,
+        section_levels: &mut SectionLevels,
+        diagnostics: &mut Diagnostics,
+    ) -> Vec<Node> {
+        match self.ctx.format() {
+            SourceFormat::Rst => self.parse(section_levels, diagnostics),
+            SourceFormat::Markdown => {
+                self.parse(&mut section_levels.inside_open_section(), diagnostics)
+            }
+        }
+    }
+
+    /// Parses the content as reStructuredText, whatever format the directive is
+    /// written in: for one showing how that is written.
+    pub(in crate::directives) fn parse_as_rst(
+        &self,
+        section_levels: &mut SectionLevels,
+        diagnostics: &mut Diagnostics,
+    ) -> Vec<Node> {
+        match self.ctx.format() {
+            SourceFormat::Rst => self.parse(section_levels, diagnostics),
+            SourceFormat::Markdown => {
+                let written = EmbeddedText::new(&self.ctx, 0, Vec::new());
+                let text = self.lines.join("\n");
+                parse_embedded_rst(&text, &written, section_levels, diagnostics, &self.ctx)
+            }
+        }
+    }
+
+    /// The content as the text of a literal block.
+    ///
+    /// In reStructuredText the indentation all of it has in common belongs to
+    /// the directive. A fence has its own lines, so any indentation there is
+    /// the text's.
+    pub(in crate::directives) fn literal_text(&self) -> String {
+        let lines: Vec<&str> = self.lines.iter().map(String::as_str).collect();
+        match self.ctx.format() {
+            SourceFormat::Rst => strip_common_indent(&lines),
+            SourceFormat::Markdown => lines.join("\n"),
+        }
+    }
 }
 
 /// Flattens a directive body back to plain text, one line per source line
@@ -48,6 +100,71 @@ pub(super) fn join_body_lines(body_lines: &[&str]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// `lines` as the content of a directive in a document at `path`.
+    fn content(path: &'static str, lines: &[&str]) -> DirectiveContent<'static> {
+        DirectiveContent {
+            lines: lines.iter().map(ToString::to_string).collect(),
+            ctx: ParseCtx::default().for_document(path),
+        }
+    }
+
+    #[test]
+    fn test_literal_text_keeps_the_indentation_a_fence_has() {
+        // Given
+        let lines = ["  a", "", "    b"];
+
+        // When / Then
+        assert_eq!(content("a.rst", &lines).literal_text(), "a\n\n  b");
+        assert_eq!(content("a.md", &lines).literal_text(), "  a\n\n    b");
+    }
+
+    #[test]
+    fn test_parse_with_own_sections_closes_the_sections_of_the_content() {
+        // Given a page at its second level
+        let mut levels = SectionLevels::default();
+        levels.of_markdown(1);
+        levels.of_markdown(2);
+        let mut diagnostics = Diagnostics::default();
+
+        // When
+        let nodes =
+            content("a.md", &["### a"]).parse_with_own_sections(&mut levels, &mut diagnostics);
+
+        // Then
+        assert!(
+            matches!(nodes[0], Node::Heading { level: 3, .. }),
+            "{nodes:?}"
+        );
+        assert!(diagnostics.is_empty());
+        assert_eq!(
+            levels.of_markdown(3).level,
+            3,
+            "none of them is open any more"
+        );
+    }
+
+    #[test]
+    fn test_parse_as_rst_reads_it_in_either_format() {
+        for path in ["a.rst", "a.md"] {
+            // Given
+            let content = content(path, &["``a``"]);
+
+            // When
+            let nodes =
+                content.parse_as_rst(&mut SectionLevels::default(), &mut Diagnostics::default());
+
+            // Then
+            let Node::Paragraph { content, .. } = &nodes[0] else {
+                panic!("a paragraph: {nodes:?}");
+            };
+            assert_eq!(
+                content[..],
+                [rinx_ast::InlineNode::Literal("a".to_string())],
+                "{path}"
+            );
+        }
+    }
 
     #[test]
     fn test_join_body_lines_with_empty_input() {

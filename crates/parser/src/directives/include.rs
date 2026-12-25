@@ -21,9 +21,11 @@
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
 use crate::directives::option_value::{Classes, NonEmptyMultilineText};
 use crate::directives::spec::{Arguments, DirectiveSpec};
+use std::borrow::Cow;
+
 use rinx_ast::{
     CodeBlock, CodeBlockSource, CodeLanguage, DiagnosticCode, Directive, IncludeSite, Named, Node,
-    Span, TargetName,
+    SourceFormat, Span, TargetName,
 };
 
 use crate::blocks::parse_blocks;
@@ -38,7 +40,7 @@ use crate::include_stack::{IncludedPart, find_include_cycle};
 use crate::section_levels::SectionLevels;
 
 use super::code_block::{Clip, ClippedText, LineNumbering, check_encoding};
-use crate::tab_expansion::{TabWidth, expand_tabs};
+use crate::tab_expansion::{TabExpansion, TabWidth, expand_tabs};
 use crate::vertical_whitespace::vertical_whitespace_as_spaces;
 
 /// The directive name, used throughout this module's diagnostics.
@@ -175,8 +177,13 @@ pub(in crate::directives) fn parse_include(
         .tab_width
         .map_or(TabWidth::DEFAULT, TabWidth::from_option);
     // The tabs' places are kept, so a position inside the fragment is still
-    // told in the file's own characters.
-    let expansion = expand_tabs(selected, width).moved_to(lines_above, characters_before);
+    // told in the file's own characters. A tab in Markdown stays one.
+    let expansion = if shown || ctx.format() == SourceFormat::Rst {
+        expand_tabs(selected, width)
+    } else {
+        TabExpansion::unchanged(selected)
+    };
+    let expansion = expansion.moved_to(lines_above, characters_before);
     if shown {
         let block = as_code_block(&options, &expansion.text, span);
         return vec![Node::directive(block)];
@@ -214,7 +221,10 @@ pub(in crate::directives) fn parse_include(
         .included(file_id, &part.file, &stack)
         .nested(lines_above, 0);
     let included_ctx = file_ctx.with_tab_columns(&expansion.columns);
-    let text = vertical_whitespace_as_spaces(&expansion.text);
+    let text = match included_ctx.format() {
+        SourceFormat::Rst => vertical_whitespace_as_spaces(&expansion.text),
+        SourceFormat::Markdown => Cow::Borrowed(expansion.text.as_ref()),
+    };
     let lines: Vec<&str> = text.lines().collect();
     parse_blocks(&lines, section_levels, diagnostics, &included_ctx)
 }

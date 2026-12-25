@@ -1,7 +1,6 @@
 //! The blocks of a text, one after the other.
 
 use std::collections::BTreeSet;
-use std::rc::Rc;
 
 use rinx_ast::{
     BlockKind as SyntaxBlockKind, Diagnostic, DiagnosticCode, Enumerator, EnumeratorFormat,
@@ -106,7 +105,7 @@ pub(super) struct Lowering<'t, 'd> {
     pub(super) lines: SourceLines<'t>,
     /// The definitions known once the text's own were entered, which all of
     /// its links are read against.
-    definitions: Rc<LinkDefinitions>,
+    definitions: LinkDefinitions,
     /// Where the destinations stand that were reported with the text's
     /// definitions. The paragraph such a line belongs to may hold one again.
     reported_destinations: BTreeSet<ZeroBasedPosition>,

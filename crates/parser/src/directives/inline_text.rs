@@ -93,21 +93,30 @@ pub(in crate::directives) fn parse_option_text(
     option: &OptionLine,
     ctx: &ParseCtx<'_>,
 ) -> Option<Vec<InlineNode>> {
-    let lines = option.value_lines.iter().map(|line| {
-        let ValueLine {
-            text,
-            line_index,
-            column,
-        } = line;
-        (
-            *line_index,
-            PlacedText {
-                text,
-                column: *column,
-            },
-        )
-    });
-    parse_inline_lines(lines, ctx)
+    let (text, map) = joined_value(&option.value_lines)?;
+    Some(parse_inline_text_mapped(
+        &text,
+        ctx.default_domain,
+        &map,
+        ctx,
+    ))
+}
+
+/// `lines` of an option's value joined as [`joined_lines`] joins those of an
+/// argument, whose lines are never written in several pieces.
+fn joined_value(lines: &[ValueLine]) -> Option<(String, SourceMap)> {
+    let mut text = String::new();
+    let mut map = SourceMap::none();
+    for line in lines.iter().filter(|line| !line.text.trim().is_empty()) {
+        if !text.is_empty() {
+            text.push('\n');
+        }
+        for (start, part) in line.trimmed_parts() {
+            map.push(text.len(), part, start.line_index, start.column);
+            text.push_str(part);
+        }
+    }
+    (!text.is_empty()).then_some((text, map))
 }
 
 #[cfg(test)]

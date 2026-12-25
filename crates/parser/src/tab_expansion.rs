@@ -51,7 +51,15 @@ pub(crate) struct TabExpansion<'t> {
     pub(crate) columns: TabColumns,
 }
 
-impl TabExpansion<'_> {
+impl<'t> TabExpansion<'t> {
+    /// `text` with its tabs as they are.
+    pub(crate) fn unchanged(text: &'t str) -> Self {
+        Self {
+            text: Cow::Borrowed(text),
+            columns: TabColumns::default(),
+        }
+    }
+
     /// The same expansion, telling places in the file the text was taken from,
     /// where `lines_above` lines stand above it and `characters_before`
     /// characters before it on its first line.
@@ -161,13 +169,10 @@ impl TabColumns {
 /// Replaces each tab with enough spaces to reach the next multiple of `width`,
 /// as Python's `str.expandtabs` does, recording where each tab stood.
 pub(crate) fn expand_tabs(text: &str, width: TabWidth) -> TabExpansion<'_> {
-    let mut columns = TabColumns::default();
     if !text.contains('\t') {
-        return TabExpansion {
-            text: Cow::Borrowed(text),
-            columns,
-        };
+        return TabExpansion::unchanged(text);
     }
+    let mut columns = TabColumns::default();
     let mut out = String::with_capacity(text.len());
     for (line, content) in (1..).zip(text.lines()) {
         let mut column = 0;
@@ -200,6 +205,16 @@ pub(crate) fn expand_tabs(text: &str, width: TabWidth) -> TabExpansion<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_unchanged_keeps_tabs_and_columns() {
+        // Given / When
+        let expansion = TabExpansion::unchanged("a\tb");
+
+        // Then
+        assert_eq!(expansion.text, "a\tb");
+        assert_eq!(expansion.columns, TabColumns::default());
+    }
 
     #[test]
     fn test_expand_tabs_pads_to_the_next_tab_stop() {

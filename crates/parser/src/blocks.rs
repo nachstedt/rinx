@@ -63,9 +63,9 @@ mod text_end_pipeline_tests;
 mod title_in_paragraph_tests;
 
 pub(crate) use block_marker::opens_marked_block;
-pub(crate) use comment::{is_empty_comment, opens_comment};
+pub(crate) use comment::{is_empty_comment, opens_comment, starts_with_empty_comment};
 pub use dispatch::{Parsed, PrefixParse, parse, parse_prefix};
-pub(crate) use dispatch::{parse_blocks, refuse_deep_source, written_extent};
+pub(crate) use dispatch::{parse_blocks, parse_embedded_rst, refuse_deep_source, written_extent};
 #[cfg(test)]
 pub(crate) use dispatch::{
     parse_document, parse_placed, parse_source_map, placed_heading, unplaced, unplaced_node,

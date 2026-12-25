@@ -9,6 +9,7 @@ pub(crate) mod diagnostics;
 pub(crate) mod directives;
 pub(crate) mod document_head;
 pub(crate) mod document_roles;
+mod embedded_text;
 pub(crate) mod entity_schema;
 pub(crate) mod expansion_budget;
 pub(crate) mod explicit_title;

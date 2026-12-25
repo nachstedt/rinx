@@ -26,6 +26,7 @@ use rinx_entity::{EntitySchema, EntityType};
 use crate::default_role::DefaultRole;
 use crate::document_head::DocumentHead;
 use crate::document_roles::DocumentRoles;
+use crate::embedded_text::EmbeddedText;
 use crate::include_stack::IncludedPart;
 use crate::line_shifts::LineShifts;
 use crate::myst::MarkdownState;
@@ -322,6 +323,10 @@ pub struct ParseCtx<'a> {
     /// by the parsed text's own lines, and added to a column before its tabs
     /// are undone.
     line_shifts: Option<&'a LineShifts>,
+    /// Where the text being parsed is written, when it is embedded in a text
+    /// of another format — see [`Self::embedded`]. Consulted last, instead of
+    /// [`Self::template_map`], which is then the business of the text around.
+    embedded_text: Option<&'a EmbeddedText<'a>>,
     /// Whether a section title may stand here — see [`SectionTitles`].
     ///
     /// Not changed by [`Self::nested`], which only re-bases positions: the
@@ -393,6 +398,7 @@ impl<'a> ParseCtx<'a> {
             template_map: None,
             tab_columns: None,
             line_shifts: None,
+            embedded_text: None,
             section_titles: SectionTitles::Allowed,
             nesting: 0,
             writable_suppressions: true,
@@ -414,6 +420,15 @@ impl<'a> ParseCtx<'a> {
     #[must_use]
     pub(crate) const fn format(&self) -> SourceFormat {
         self.format
+    }
+
+    /// The directive `name` for a message to name it by, spelled as the
+    /// format of the lines being parsed writes it. The one place a construct
+    /// is spelled for a reader: an author of Markdown is not told about a
+    /// `.. note::` they never wrote.
+    #[must_use]
+    pub(crate) fn directive(&self, name: &str) -> String {
+        self.format.directive(name)
     }
 
     /// The same context, reading and filling in the document's `state` of
@@ -919,6 +934,28 @@ impl<'a> ParseCtx<'a> {
             template_map: None,
             tab_columns: None,
             line_shifts: None,
+            embedded_text: None,
+            ..*self
+        }
+    }
+
+    /// The context for parsing `text`, written in `format` inside this one's,
+    /// as a document of its own: positions start again at its line 1 column 1,
+    /// `columns` says where its tabs stood, and `text` where its lines do.
+    #[must_use]
+    pub(crate) fn embedded<'b>(
+        &'b self,
+        format: SourceFormat,
+        columns: &'b TabColumns,
+        text: &'b EmbeddedText<'b>,
+    ) -> ParseCtx<'b> {
+        ParseCtx {
+            format,
+            origin: Some(Origin::START),
+            template_map: None,
+            tab_columns: Some(columns),
+            line_shifts: None,
+            embedded_text: Some(text),
             ..*self
         }
     }
@@ -971,6 +1008,7 @@ impl<'a> ParseCtx<'a> {
             // the including file's tabs stood elsewhere.
             tab_columns: None,
             line_shifts: None,
+            embedded_text: None,
             // A fragment's titles are allowed exactly where the `.. include::`
             // stands allows them: the splice is transparent.
             section_titles: self.section_titles,
@@ -1040,6 +1078,9 @@ impl<'a> ParseCtx<'a> {
         let column = self
             .tab_columns
             .map_or(column, |columns| columns.file_column(line, column));
+        if let Some(text) = self.embedded_text {
+            return text.position(Position::new(line, column));
+        }
         let Some(map) = self.template_map else {
             return Some(SourcePoint {
                 position: Position::new(line, column),
@@ -1125,6 +1166,18 @@ mod tests {
         // Then
         let rst = SourceFormat::Rst;
         assert_eq!(formats, [rst, SourceFormat::Markdown, rst, rst]);
+    }
+
+    #[test]
+    fn test_directive_is_spelled_as_the_document_writes_it() {
+        // Given
+        let ctx = ParseCtx::default();
+
+        // When
+        let names = ["a.rst", "a.md"].map(|path| ctx.for_document(path).directive("note"));
+
+        // Then
+        assert_eq!(names, [".. note::", "{note}"]);
     }
 
     #[test]
