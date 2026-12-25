@@ -1,5 +1,8 @@
 //! Text taken out of a document that still knows where it was written.
 
+use std::borrow::Cow;
+use std::ops::Range;
+
 use crate::characters::ASCII_TRIM;
 
 /// A place in the text given to [`crate::parse`].
@@ -118,7 +121,10 @@ impl<'a> Text<'a> {
 
     /// The text as one string: the lines, a `\n` between each two of them.
     #[must_use]
-    pub fn joined(&self) -> String {
+    pub fn joined(&self) -> Cow<'a, str> {
+        if let [TextLine { padding: 0, slice }] = self.lines[..] {
+            return Cow::Borrowed(slice.text);
+        }
         let mut joined = String::new();
         for (index, line) in self.lines.iter().enumerate() {
             if index > 0 {
@@ -127,12 +133,12 @@ impl<'a> Text<'a> {
             joined.extend(std::iter::repeat_n(' ', line.padding));
             joined.push_str(line.slice.text);
         }
-        joined
+        Cow::Owned(joined)
     }
 
     /// Where each byte of [`joined`](Self::joined) was written.
     #[must_use]
-    pub fn positions(&self) -> TextPositions<'_> {
+    pub fn positions(&self) -> TextPositions<'a> {
         TextPositions::new(&self.lines)
     }
 }
@@ -146,8 +152,8 @@ const KNOWN_EVERY: usize = 64;
 /// Making it takes time in proportion to the text, and each lookup next to
 /// none, in any order and however long a line is.
 #[derive(Debug, Clone)]
-pub struct TextPositions<'t> {
-    lines: Vec<LinePositions<'t>>,
+pub struct TextPositions<'a> {
+    lines: Vec<LinePositions<'a>>,
     /// For each line in turn, how many characters stand before each
     /// [`KNOWN_EVERY`]th byte of its slice, the first included.
     characters: Vec<usize>,
@@ -155,23 +161,23 @@ pub struct TextPositions<'t> {
 
 /// One line in [`TextPositions`].
 #[derive(Debug, Clone)]
-struct LinePositions<'t> {
+struct LinePositions<'a> {
     /// Where the line starts in [`Text::joined`].
     offset: usize,
     /// Where its numbers in [`TextPositions::characters`] start.
     characters: usize,
-    line: &'t TextLine<'t>,
+    line: TextLine<'a>,
 }
 
-impl<'t> TextPositions<'t> {
+impl<'a> TextPositions<'a> {
     /// The positions of a text made of `lines`.
-    fn new(lines: &'t [TextLine<'t>]) -> Self {
+    fn new(lines: &[TextLine<'a>]) -> Self {
         let mut positions = Self {
             lines: Vec::with_capacity(lines.len()),
             characters: Vec::new(),
         };
         let mut offset = 0;
-        for line in lines {
+        for &line in lines {
             positions.lines.push(LinePositions {
                 offset,
                 characters: positions.characters.len(),
@@ -212,6 +218,33 @@ impl<'t> TextPositions<'t> {
             line: slice.line,
             column,
         })
+    }
+
+    /// The pieces of the source that the bytes `range` of [`Text::joined`]
+    /// were written as, one for each line. Line endings and the spaces left of
+    /// a tab are no part of any.
+    pub(crate) fn slices(&self, range: Range<usize>) -> impl Iterator<Item = Slice<'a>> {
+        let first = self
+            .lines
+            .partition_point(|line| line.offset <= range.start);
+        self.lines[first.saturating_sub(1)..]
+            .iter()
+            .take_while({
+                let end = range.end;
+                move |line| line.offset < end
+            })
+            .filter_map(move |found| {
+                let slice = found.line.slice;
+                let text_offset = found.offset + found.line.padding;
+                let start = range.start.max(text_offset);
+                let end = range.end.min(text_offset + slice.text.len());
+                (start < end).then_some((start, start - text_offset..end - text_offset, slice))
+            })
+            .filter_map(|(offset, within, slice)| {
+                let ZeroBasedPosition { line, column } = self.at(offset)?;
+                let text = &slice.text[within];
+                Some(Slice { line, column, text })
+            })
     }
 }
 
@@ -353,6 +386,28 @@ mod tests {
 
         // When / Then
         assert_eq!(text.positions().at(0), None);
+    }
+
+    #[test]
+    fn test_slices_are_the_pieces_of_each_line() {
+        // Given
+        let text = Text::new(vec![
+            padded(2, slice(5, 1, "äöx")),
+            slice(6, 0, "").into(),
+            slice(7, 4, "bcd").into(),
+        ]);
+        assert_eq!(text.joined(), "  äöx\n\nbcd");
+        let positions = text.positions();
+
+        // When
+        let pieces = |range| positions.slices(range).collect::<Vec<_>>();
+
+        // Then
+        assert_eq!(pieces(4..7), [slice(5, 2, "öx")]);
+        assert_eq!(pieces(0..11), [slice(5, 1, "äöx"), slice(7, 4, "bc")]);
+        assert_eq!(pieces(7..9), []);
+        assert_eq!(pieces(4..4), []);
+        assert_eq!(Text::default().positions().slices(0..1).count(), 0);
     }
 
     #[test]

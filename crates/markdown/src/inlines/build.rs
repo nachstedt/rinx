@@ -1,0 +1,487 @@
+//! Making the tree of the tokens.
+//!
+//! It is built with a stack of its own rather than by recursion, so that text
+//! nested any number of times is safe, and nests in the tree only as deep as
+//! allowed.
+
+use std::ops::Range;
+
+use super::backticks;
+use super::emphasis::{Role, Strength};
+use super::link::{Target, Written};
+use super::state::{LinkKind, Token, TokenKind};
+use crate::definitions::LinkTitle;
+use crate::inline_tree::{
+    Autolink, Code, Inline, InlineKind, Inlines, Link, LinkDestination, LinkTarget,
+};
+use crate::text::{TextPositions, ZeroBasedPosition, ZeroBasedSpan};
+
+/// The tree of `tokens`, which were read from `source`. `roles` are those of
+/// the characters in their delimiters, and `positions` says where `source` is
+/// written. `refused` are the destinations that no link may lead to.
+///
+/// Emphasis and links nest at most `nesting_left` deep. An image is not one of
+/// them, as its description is shown as plain text: one always stays, but what
+/// is in a description has no effect that could be lost, so it may nest just as
+/// deep and goes unreported.
+pub(super) fn build<'a>(
+    source: &str,
+    tokens: Vec<Token>,
+    roles: &[Role],
+    positions: &TextPositions<'a>,
+    refused: Vec<Range<usize>>,
+    nesting_left: usize,
+) -> Inlines<'a> {
+    let mut builder = Builder {
+        source,
+        positions,
+        nesting_left,
+        nodes: Vec::new(),
+        text: 0..0,
+        open: Vec::new(),
+        depth: 0,
+        images: 0,
+        too_deep: None,
+    };
+    let mut roles = roles.iter().copied();
+    for token in tokens {
+        builder.add(token, &mut roles);
+    }
+    builder.flush_text();
+    let too_deep = builder.too_deep.take();
+    let refused = refused.into_iter();
+    Inlines {
+        too_deep: too_deep.and_then(|range| builder.span(range)),
+        refused_destinations: refused.filter_map(|range| builder.span(range)).collect(),
+        nodes: builder.nodes,
+    }
+}
+
+/// An emphasis, link or image whose end is still to come.
+struct Container<'a> {
+    /// The byte it starts at.
+    start: usize,
+    /// `None` when it nests too deeply, so that its content goes into what is
+    /// around it.
+    kept: Option<Kept<'a>>,
+}
+
+/// A container that becomes a node.
+struct Kept<'a> {
+    kind: ContainerKind,
+    /// The nodes before it.
+    before: Vec<Inline<'a>>,
+}
+
+enum ContainerKind {
+    Emphasis(Strength),
+    Link {
+        kind: LinkKind,
+        /// The byte its text starts at.
+        content: usize,
+        target: Box<Target>,
+    },
+}
+
+impl ContainerKind {
+    const fn is_image(&self) -> bool {
+        matches!(
+            self,
+            Self::Link {
+                kind: LinkKind::Image,
+                ..
+            }
+        )
+    }
+}
+
+/// The tree made so far.
+struct Builder<'t, 'a> {
+    source: &'t str,
+    positions: &'t TextPositions<'a>,
+    nesting_left: usize,
+    /// The nodes in the innermost container that is kept.
+    nodes: Vec<Inline<'a>>,
+    /// The bytes of text not made a node yet.
+    text: Range<usize>,
+    /// The open containers, the innermost last.
+    open: Vec<Container<'a>>,
+    /// How many of them are kept.
+    depth: usize,
+    /// How many of those are images.
+    images: usize,
+    /// The first container that is not kept although it would have an effect.
+    too_deep: Option<Range<usize>>,
+}
+
+impl<'a> Builder<'_, 'a> {
+    /// Adds `token`. `roles` are those of the delimiters from there on.
+    fn add(&mut self, token: Token, roles: &mut impl Iterator<Item = Role>) {
+        let Token { range, kind } = token;
+        let written = &self.source[range.clone()];
+        let kind = match kind {
+            TokenKind::Text | TokenKind::Bracket => return self.add_text(range),
+            TokenKind::Delimiters => {
+                for (at, role) in range.zip(roles) {
+                    self.add_delimiter(at, role);
+                }
+                return;
+            }
+            TokenKind::Open(kind, target) => {
+                let content = range.end;
+                let kind = ContainerKind::Link {
+                    kind,
+                    content,
+                    target,
+                };
+                return self.open(range.start, kind);
+            }
+            TokenKind::Close => return self.close(range),
+            TokenKind::Escaped(character) => InlineKind::Escaped(character),
+            TokenKind::Entity(characters) => InlineKind::Entity(characters),
+            TokenKind::Code(marker) => InlineKind::Code(Code {
+                marker,
+                content: backticks::content(written, marker),
+            }),
+            TokenKind::Autolink(kind) => InlineKind::Autolink(Autolink {
+                kind,
+                address: written[1..written.len() - 1].to_string(),
+            }),
+            TokenKind::Html => InlineKind::Html(written.to_string()),
+            TokenKind::SoftBreak => InlineKind::SoftBreak,
+            TokenKind::HardBreak => InlineKind::HardBreak,
+        };
+        self.push(range, kind);
+    }
+
+    /// Adds the character at byte `at`, which is a `*` or `_`.
+    fn add_delimiter(&mut self, at: usize, role: Role) {
+        match role {
+            Role::Text => self.add_text(at..at + 1),
+            Role::Open(strength) => self.open(at, ContainerKind::Emphasis(strength)),
+            Role::Close(strength) => self.close(at..at + strength.width()),
+            Role::Second => {}
+        }
+    }
+
+    /// Adds the bytes `range` as text, to the text right before them if there
+    /// is any (`fragments_join`).
+    fn add_text(&mut self, range: Range<usize>) {
+        if self.text.end != range.start {
+            self.flush_text();
+            self.text.start = range.start;
+        }
+        self.text.end = range.end;
+    }
+
+    /// Makes nodes of the text added last, one for each piece of the source.
+    fn flush_text(&mut self) {
+        let text = std::mem::replace(&mut self.text, 0..0);
+        for slice in self.positions.slices(text) {
+            let start = slice.start();
+            let end = ZeroBasedPosition {
+                column: start.column + slice.text.chars().count(),
+                ..start
+            };
+            self.nodes.push(Inline {
+                span: ZeroBasedSpan { start, end },
+                kind: InlineKind::Text(slice.text),
+            });
+        }
+    }
+
+    /// Adds a node for the bytes `range`.
+    fn push(&mut self, range: Range<usize>, kind: InlineKind<'a>) {
+        self.flush_text();
+        if let Some(span) = self.span(range) {
+            self.nodes.push(Inline { span, kind });
+        }
+    }
+
+    /// Starts a container at byte `start`.
+    fn open(&mut self, start: usize, kind: ContainerKind) {
+        self.flush_text();
+        let is_image = kind.is_image();
+        // One level more for an image, whose content then has none.
+        let allowed = self.nesting_left.saturating_add(usize::from(is_image));
+        let kept = if self.depth < allowed {
+            self.depth += 1;
+            self.images += usize::from(is_image);
+            let before = std::mem::take(&mut self.nodes);
+            Some(Kept { kind, before })
+        } else {
+            None
+        };
+        self.open.push(Container { start, kept });
+    }
+
+    /// Ends the innermost container with the bytes `end`.
+    fn close(&mut self, end: Range<usize>) {
+        self.flush_text();
+        let Some(Container { start, kept }) = self.open.pop() else {
+            return;
+        };
+        let range = start..end.end;
+        let Some(Kept { kind, before }) = kept else {
+            // The outermost of those too deep closes last, and starts first.
+            let is_first = |found: &Range<usize>| found.start < range.start;
+            if self.images == 0 && !self.too_deep.as_ref().is_some_and(is_first) {
+                self.too_deep = Some(range);
+            }
+            return;
+        };
+        self.depth -= 1;
+        self.images -= usize::from(kind.is_image());
+        let content = std::mem::replace(&mut self.nodes, before);
+        let kind = match kind {
+            ContainerKind::Emphasis(Strength::Emphasis) => InlineKind::Emphasis(content),
+            ContainerKind::Emphasis(Strength::Strong) => InlineKind::Strong(content),
+            ContainerKind::Link {
+                kind,
+                content: content_start,
+                target,
+            } => {
+                let content_span = self.span(content_start..end.start);
+                let target = self.target(*target);
+                let (Some(content_span), Some(target)) = (content_span, target) else {
+                    return;
+                };
+                let link = Box::new(Link {
+                    content,
+                    content_span,
+                    target,
+                });
+                match kind {
+                    LinkKind::Link => InlineKind::Link(link),
+                    LinkKind::Image => InlineKind::Image(link),
+                }
+            }
+        };
+        self.push(range, kind);
+    }
+
+    /// `target` with the places of its parts.
+    fn target(&self, target: Target) -> Option<LinkTarget> {
+        let place = |Written { text, range }| Some((text, self.span(range)?));
+        Some(match target {
+            Target::Inline { destination, title } => LinkTarget::Inline {
+                destination: destination
+                    .and_then(place)
+                    .map(|(text, span)| LinkDestination { text, span }),
+                title: title
+                    .and_then(place)
+                    .map(|(text, span)| LinkTitle { text, span }),
+            },
+            Target::Reference {
+                definition,
+                form,
+                label,
+            } => LinkTarget::Reference {
+                definition,
+                form,
+                label_span: self.span(label)?,
+            },
+        })
+    }
+
+    /// Where the bytes `range` are written. `None` only for a text without
+    /// lines, which has no nodes.
+    fn span(&self, range: Range<usize>) -> Option<ZeroBasedSpan> {
+        Some(ZeroBasedSpan {
+            start: self.positions.at(range.start)?,
+            end: self.positions.at(range.end)?,
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::Options;
+    use crate::inline_tree::ReferenceForm;
+    use crate::inlines::parse_inline;
+    use crate::inlines::test_support::{abc, outline, text};
+
+    /// The characters from `start` up to `end`, each a line and a column.
+    fn span(start: (usize, usize), end: (usize, usize)) -> ZeroBasedSpan {
+        let position = |(line, column)| ZeroBasedPosition { line, column };
+        ZeroBasedSpan {
+            start: position(start),
+            end: position(end),
+        }
+    }
+
+    /// The outline of `source` with `nesting_left`, and the columns of what is
+    /// too deep.
+    fn limited(source: &str, nesting_left: usize) -> (String, Option<(usize, usize)>) {
+        let definitions = abc();
+        let inlines = parse_inline(&text(source), &definitions, &Options { nesting_left });
+        let columns = |span: ZeroBasedSpan| (span.start.column, span.end.column);
+        (outline(&inlines), inlines.too_deep.map(columns))
+    }
+
+    #[test]
+    fn test_build_gives_each_node_its_place() {
+        // Given
+        let source = "é[ *x*](</u>\n't') \\\n `y\nz`";
+        let definitions = abc();
+
+        // When
+        let inlines = parse_inline(&text(source), &definitions, &Options { nesting_left: 2 });
+
+        // Then
+        let spans: Vec<_> = inlines.nodes.iter().map(|node| node.span).collect();
+        let expected = [
+            span((0, 0), (0, 1)),
+            span((0, 1), (1, 4)),
+            span((1, 4), (1, 5)),
+            span((1, 5), (2, 1)),
+            span((2, 1), (3, 2)),
+        ];
+        assert_eq!(spans, expected);
+        let InlineKind::Link(link) = &inlines.nodes[1].kind else {
+            panic!("a link: {inlines:?}");
+        };
+        assert_eq!(link.content_span, span((0, 2), (0, 6)));
+        assert_eq!(link.content[1].span, span((0, 3), (0, 6)));
+        let LinkTarget::Inline { destination, title } = &link.target else {
+            panic!("an inline link: {link:?}");
+        };
+        let destination = destination.as_ref().map(|found| found.span);
+        assert_eq!(destination, Some(span((0, 8), (0, 12))));
+        let title = title.as_ref().map(|found| found.span);
+        assert_eq!(title, Some(span((1, 0), (1, 3))));
+    }
+
+    #[test]
+    fn test_target_places_the_label_of_a_reference() {
+        // Given
+        let definitions = abc();
+        for (source, form, label) in [
+            ("[x][a]", ReferenceForm::Full, (4, 5)),
+            ("[a][]", ReferenceForm::Collapsed, (1, 2)),
+            ("![a]", ReferenceForm::Shortcut, (2, 3)),
+        ] {
+            // When
+            let inlines = parse_inline(&text(source), &definitions, &Options { nesting_left: 1 });
+
+            // Then
+            let (InlineKind::Link(link) | InlineKind::Image(link)) = &inlines.nodes[0].kind else {
+                panic!("a link: {inlines:?}");
+            };
+            let LinkTarget::Reference {
+                form: found,
+                label_span,
+                ..
+            } = link.target
+            else {
+                panic!("a reference: {link:?}");
+            };
+            assert_eq!(
+                (found, label_span),
+                (form, span((0, label.0), (0, label.1)))
+            );
+        }
+    }
+
+    #[test]
+    fn test_add_text_joins_what_stands_together() {
+        // Given
+        let definitions = abc();
+
+        // When
+        let inlines = parse_inline(
+            &text("a*b [c]] _\nd"),
+            &definitions,
+            &Options { nesting_left: 1 },
+        );
+
+        // Then
+        let kinds: Vec<_> = inlines.nodes.iter().map(|node| &node.kind).collect();
+        assert_eq!(kinds[0], &InlineKind::Text("a*b "));
+        assert_eq!(kinds[2], &InlineKind::Text("] _"));
+        assert_eq!(kinds.len(), 5);
+    }
+
+    #[test]
+    fn test_open_keeps_containers_up_to_the_limit() {
+        // Given / When / Then
+        assert_eq!(
+            limited("*a **b** c*", 2),
+            ("{em a {strong b} c}".to_string(), None)
+        );
+        assert_eq!(
+            limited("*a **b** c*", 1),
+            ("{em a b c}".to_string(), Some((3, 8)))
+        );
+        assert_eq!(
+            limited("*a **b** c*", 0),
+            ("a b c".to_string(), Some((0, 11)))
+        );
+        assert_eq!(limited("[a](u) *b*", 0), ("a b".to_string(), Some((0, 6))));
+    }
+
+    #[test]
+    fn test_open_keeps_an_image_at_the_limit_but_nothing_in_it() {
+        // Given / When / Then
+        assert_eq!(limited("![*a*](u)", 0), ("{image a|u}".to_string(), None));
+        assert_eq!(limited("![*a*](u)", 1), ("{image a|u}".to_string(), None));
+        assert_eq!(
+            limited("![![a](v)](u)", 0),
+            ("{image a|u}".to_string(), None)
+        );
+        assert_eq!(
+            limited("**![a](u) *b* **", 1),
+            ("**{image a|u} {em b} **".to_string(), None)
+        );
+        assert_eq!(
+            limited("*![a](u) **b***", 1),
+            ("{em {image a|u} b}".to_string(), Some((9, 14)))
+        );
+    }
+
+    #[test]
+    fn test_open_allows_any_limit() {
+        // Given / When / Then
+        assert_eq!(
+            limited("![*a*](u)", usize::MAX),
+            ("{image {em a}|u}".to_string(), None)
+        );
+    }
+
+    #[test]
+    fn test_build_places_refused_destinations() {
+        // Given
+        let source = "é[x](\n<file:a>) <javascript:b>";
+        let options = Options { nesting_left: 1 };
+
+        // When
+        let inlines = parse_inline(&text(source), &abc(), &options);
+
+        // Then
+        let expected = [span((1, 0), (1, 8)), span((1, 10), (1, 24))];
+        assert_eq!(inlines.refused_destinations, expected);
+        assert!(
+            inlines
+                .nodes
+                .iter()
+                .all(|node| { matches!(node.kind, InlineKind::Text(_) | InlineKind::SoftBreak) })
+        );
+    }
+
+    #[test]
+    fn test_build_survives_any_depth() {
+        // Given
+        let depth = 100_000;
+        let emphasis = "*a ".repeat(depth) + &"b*".repeat(depth);
+        let images = "![".repeat(depth) + &"](u)".repeat(depth);
+
+        for source in [emphasis, images] {
+            // When
+            let (outline, _) = limited(&source, 20);
+
+            // Then
+            assert!(outline.matches('{').count() <= 21);
+        }
+    }
+}

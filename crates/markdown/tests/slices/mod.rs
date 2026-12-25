@@ -1,16 +1,30 @@
 //! Checks that every piece of a tree is the text of the source at the place
 //! it says.
 
+mod inlines;
+
 use rinx_markdown::{
-    Block, BlockKind, Document, Slice, Text, TextLine, ZeroBasedPosition, ZeroBasedSpan,
+    Block, BlockKind, Document, LinkDefinitions, Slice, Text, TextLine, ZeroBasedPosition,
+    ZeroBasedSpan,
 };
 
 /// Panics unless all of `document`, which was read from `source`, stands where
-/// it says.
+/// it says, and so does the markup within its text.
 pub fn assert_stands_in(source: &str, document: &Document) {
-    let source = Source(source.split('\n').collect());
+    let mut definitions = LinkDefinitions::default();
+    for found in &document.definitions {
+        definitions.enter(found.clone());
+    }
+    let source = Source {
+        lines: source.split('\n').collect(),
+        definitions,
+    };
     for block in &document.blocks {
         source.check_block(block);
+    }
+    for &refused in &document.refused_destinations {
+        source.check_span(refused, "", &(0..source.lines.len()));
+        assert!(refused.start < refused.end, "{refused:?}");
     }
     for found in &document.definitions {
         source.check_span(found.label_span, "", &found.lines);
@@ -23,13 +37,18 @@ pub fn assert_stands_in(source: &str, document: &Document) {
     }
 }
 
-/// The lines of the source.
-struct Source<'a>(Vec<&'a str>);
+/// What the pieces of a document are held against.
+struct Source<'a> {
+    /// The lines of the source.
+    lines: Vec<&'a str>,
+    /// The link definitions of the document.
+    definitions: LinkDefinitions,
+}
 
 impl<'a> Source<'a> {
     /// The rest of the line at `position`.
     fn from(&self, position: ZeroBasedPosition) -> &'a str {
-        let line = self.0[position.line];
+        let line = self.lines[position.line];
         let columns = line.chars().count();
         assert!(position.column <= columns, "{position:?} is past {line:?}");
         let mut characters = line.chars();
@@ -45,7 +64,7 @@ impl<'a> Source<'a> {
         assert!(span.start <= span.end, "{span:?}");
         assert!(lines.contains(&span.start.line) && lines.contains(&span.end.line));
         let (_, end) = (self.from(span.start), self.from(span.end));
-        let line = self.0[span.end.line];
+        let line = self.lines[span.end.line];
         let before = line[..line.len() - end.len()].chars().next_back();
         assert!(last.is_empty() || before.is_some_and(|it| last.contains(it)));
     }
@@ -55,11 +74,13 @@ impl<'a> Source<'a> {
         let first = self.from(block.start()).chars().next();
         assert!(first.is_some_and(|it| !" \t".contains(it)), "{block:?}");
         match &block.kind {
-            BlockKind::Paragraph(text)
-            | BlockKind::Heading { text, .. }
-            | BlockKind::IndentedCode(text)
-            | BlockKind::Html(text)
-            | BlockKind::TooDeep(text) => self.check_text(text),
+            BlockKind::Paragraph(text) | BlockKind::Heading { text, .. } => {
+                self.check_text(text);
+                self.check_inlines(text);
+            }
+            BlockKind::IndentedCode(text) | BlockKind::Html(text) | BlockKind::TooDeep(text) => {
+                self.check_text(text);
+            }
             BlockKind::ThematicBreak => {}
             BlockKind::Fence(fence) => {
                 assert_eq!(block.start(), fence.marker.start());

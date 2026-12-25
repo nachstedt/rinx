@@ -1,0 +1,95 @@
+//! What the tests of the inline rules share.
+
+use super::parse_inline;
+use super::state::{State, Token};
+use super::tokenize::tokenize;
+use crate::definitions::LinkDefinitions;
+use crate::inline_tree::{Inline, InlineKind, Inlines, Link, LinkTarget};
+use crate::text::{Text, TextLine};
+use crate::{Options, Slice, parse};
+
+/// The definitions in `text`.
+pub(super) fn definitions(text: &str) -> LinkDefinitions {
+    let mut definitions = LinkDefinitions::default();
+    for definition in parse(text, &Options { nesting_left: 0 }).definitions {
+        definitions.enter(definition);
+    }
+    definitions
+}
+
+/// The definitions of `/a` to `/c` as `a` to `c`.
+pub(super) fn abc() -> LinkDefinitions {
+    definitions("[a]: /a\n[b]: /b 'B'\n[c]: /c")
+}
+
+/// `text`, taken as the lines of a paragraph.
+pub(super) fn text(text: &str) -> Text<'_> {
+    let line = |(line, text)| {
+        TextLine::from(Slice {
+            line,
+            column: 0,
+            text,
+        })
+    };
+    Text::new(text.split('\n').enumerate().map(line).collect())
+}
+
+/// What `source` holds with the definitions of [`abc`], in the form of
+/// [`outline`].
+pub(super) fn read(source: &str) -> String {
+    let options = Options { nesting_left: 20 };
+    outline(&parse_inline(&text(source), &abc(), &options))
+}
+
+/// The text of each token of `source` that `is_wanted`.
+pub(super) fn tokens(source: &str, is_wanted: impl Fn(&Token) -> bool) -> Vec<&str> {
+    let definitions = abc();
+    let mut state = State::new(source, &definitions);
+    tokenize(&mut state);
+    let found = state.tokens.iter().filter(|token| is_wanted(token));
+    found.map(|token| &source[token.range.clone()]).collect()
+}
+
+/// `inlines` in a short form: text as it is, everything else in braces.
+pub(super) fn outline(inlines: &Inlines) -> String {
+    nodes(&inlines.nodes)
+}
+
+fn nodes(inlines: &[Inline]) -> String {
+    inlines.iter().map(node).collect()
+}
+
+fn node(inline: &Inline) -> String {
+    match &inline.kind {
+        InlineKind::Text(text) => (*text).to_string(),
+        InlineKind::Escaped(character) => format!("{{\\{character}}}"),
+        InlineKind::Entity(text) => format!("{{&{text}}}"),
+        InlineKind::Code(code) => format!("{{code {}}}", code.content),
+        InlineKind::Emphasis(content) => format!("{{em {}}}", nodes(content)),
+        InlineKind::Strong(content) => format!("{{strong {}}}", nodes(content)),
+        InlineKind::Link(found) => format!("{{link {}}}", link(found)),
+        InlineKind::Image(found) => format!("{{image {}}}", link(found)),
+        InlineKind::Autolink(found) => format!("{{auto {}}}", found.destination()),
+        InlineKind::Html(html) => format!("{{html {html}}}"),
+        InlineKind::SoftBreak => "{soft}".to_string(),
+        InlineKind::HardBreak => "{hard}".to_string(),
+    }
+}
+
+/// The content, destination and title of `link`, and how it names its
+/// definition.
+fn link(link: &Link) -> String {
+    let title = link
+        .target
+        .title()
+        .map_or(String::new(), |title| format!(" '{}'", title.text));
+    let form = match link.target {
+        LinkTarget::Inline { .. } => String::new(),
+        LinkTarget::Reference { form, .. } => format!(" {form:?}"),
+    };
+    format!(
+        "{}|{}{title}{form}",
+        nodes(&link.content),
+        link.target.destination()
+    )
+}

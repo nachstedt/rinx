@@ -10,12 +10,15 @@ use crate::tree::{Block, BlockKind, Document};
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Options {
     /// How many quotes and list items may stand inside each other. What nests
-    /// deeper is kept unread as [`BlockKind::TooDeep`]. 0 allows none.
+    /// deeper is kept unread as [`BlockKind::TooDeep`]. 0 allows none. For
+    /// [`parse_inline`](crate::parse_inline), how many emphases and links may;
+    /// see [`Inlines::too_deep`](crate::Inlines::too_deep).
     ///
     /// Reading and everything done with the tree recurses this deep, so the
     /// caller, who may be reading the content of a block itself, decides. For
     /// that reason there is no default: a caller that forgot about the blocks
-    /// around the text would allow too many.
+    /// around the text would allow too many. Nor is there an upper limit: with
+    /// hundreds of thousands, a text that nests as deep overflows the stack.
     pub nesting_left: usize,
 }
 
@@ -29,6 +32,7 @@ pub fn parse<'a>(text: &'a str, options: &Options) -> Document<'a> {
     Document {
         blocks: content.blocks,
         definitions: state.definitions,
+        refused_destinations: state.refused_destinations,
     }
 }
 
@@ -248,7 +252,7 @@ mod tests {
             panic!("text too deep: {content:?}");
         };
         assert_eq!(
-            (lines.clone(), text.joined().as_str()),
+            (lines.clone(), text.joined().as_ref()),
             (0..3, "a\n > b\nc")
         );
         assert!(matches!(blocks[1].kind, BlockKind::Paragraph(_)));
@@ -266,7 +270,7 @@ mod tests {
         let BlockKind::List(list) = &blocks[0].kind else {
             panic!("a list: {blocks:?}");
         };
-        let texts: Vec<String> = list
+        let texts: Vec<_> = list
             .items
             .iter()
             .map(|item| match &item.blocks[..] {

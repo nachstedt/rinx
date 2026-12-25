@@ -1,5 +1,6 @@
 //! Any text through the Markdown grammar: it must never panic, and each piece
-//! of the tree must be the source's text at the place it says.
+//! of the tree, the markup within a text included, must be the source's text at
+//! the place it says.
 
 #![no_main]
 

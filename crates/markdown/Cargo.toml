@@ -15,11 +15,14 @@ exclude = ["tests/", "proptest-regressions/"]
 [dependencies]
 html-escape = "0.3.0"
 regex = "1.10"
+unicode-general-category = "1.1"
 
 [dev-dependencies]
 # Without the default `fork`/`timeout` features, which spawn a process per case
 # and are not needed for tests that cannot hang.
 proptest = { version = "1", default-features = false, features = ["std"] }
+# To compare with only: the grammar is a port of another parser (ADR-054).
+pulldown-cmark = { version = "0.13.6", default-features = false }
 serde_json = "1"
 
 [lints]
