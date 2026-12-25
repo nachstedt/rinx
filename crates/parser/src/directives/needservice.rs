@@ -56,14 +56,10 @@ pub(super) fn parse_needservice(
     invocation: &DirectiveInvocation<'_, '_>,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
-    let directive_span = invocation.span;
     malformed_directive(
-        "needservice",
-        &invocation.arguments.join(" "),
-        invocation.source_body,
+        invocation,
         DiagnosticCode::NeedServiceUnsupported,
         NEEDSERVICE_UNSUPPORTED_MESSAGE.to_string(),
-        directive_span,
         diagnostics,
     )
 }
@@ -83,7 +79,7 @@ mod tests {
 
         // When
         let ctx = crate::context::ParseCtx::with_domain(rinx_ast::Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "needservice",
             &SPEC,
             "github-issues",
@@ -100,6 +96,7 @@ mod tests {
                 name: "needservice".to_string(),
                 argument: "github-issues".to_string(),
                 body: ":query: repo:useblocks/sphinx-needs\n:max_amount: 5".to_string(),
+                source: ".. needservice:: github-issues\n   :query: repo:useblocks/sphinx-needs\n   :max_amount: 5".to_string(),
                 message: NEEDSERVICE_UNSUPPORTED_MESSAGE.to_string(),
             }
         );
@@ -112,7 +109,7 @@ mod tests {
 
         // When
         let ctx = crate::context::ParseCtx::with_domain(rinx_ast::Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "needservice",
             &SPEC,
             "github-issues",

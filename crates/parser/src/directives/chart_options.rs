@@ -87,11 +87,7 @@ pub(in crate::directives) fn read_figure_option(
 ) -> Option<FigureOption> {
     let directive = owner.directive;
     let refuse = |code, message: String, diagnostics: &mut Diagnostics| {
-        diagnostics.push(Diagnostic::at(
-            code,
-            message,
-            ctx.line_span(line.line_index, &line.raw),
-        ));
+        diagnostics.push(Diagnostic::at(code, message, line.span(ctx)));
         None
     };
     match option {
@@ -179,7 +175,7 @@ pub(in crate::directives) fn read_color(
             diagnostics.push(Diagnostic::at(
                 owner.codes.invalid_color,
                 format!("{}: :{}: {problem}", owner.directive, line.name),
-                ctx.line_span(line.line_index, &line.raw),
+                line.span(ctx),
             ));
             None
         }
@@ -201,7 +197,7 @@ pub(in crate::directives) fn report_unusable_scale(
         .iter()
         .rev()
         .find(|line| line.name == "scale")
-        .and_then(|line| ctx.line_span(line.line_index, &line.raw));
+        .and_then(|line| line.span(ctx));
     diagnostics.push(Diagnostic::at(
         owner.codes.unusable_scale,
         format!(

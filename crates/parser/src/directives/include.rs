@@ -106,7 +106,6 @@ pub(in crate::directives) fn parse_include(
     diagnostics: &mut Diagnostics,
 ) -> Vec<Node> {
     let argument = invocation.argument(0);
-    let body_lines = invocation.source_body;
     // A splice: its titles are allowed where the directive stands.
     let content = invocation.spliced_content();
     let ctx = &content.ctx;
@@ -119,9 +118,7 @@ pub(in crate::directives) fn parse_include(
     if path.is_empty() {
         // The reader has reported the missing argument.
         return vec![Node::directive(malformed_node(
-            DIRECTIVE,
-            argument,
-            body_lines,
+            invocation,
             format!("{DIRECTIVE}: needs the path of a file to include"),
         ))];
     }
@@ -129,21 +126,19 @@ pub(in crate::directives) fn parse_include(
     let options = parse_options(&invocation.options, diagnostics, &invocation.ctx);
 
     if !check_encoding(options.encoding.as_deref(), DIRECTIVE, diagnostics, span) {
-        return vec![contributed_nothing(argument, body_lines)];
+        return vec![contributed_nothing(invocation)];
     }
     // Nothing in a file that is only shown is parsed, so it neither nests nor
     // repeats, and a file may show itself.
     let shown = options.literal || options.code.is_some();
     if !shown && ctx.include_stack().len() >= MAX_DEPTH {
         return vec![malformed(
-            argument,
-            body_lines,
+            invocation,
             DiagnosticCode::IncludeDepthExceeded,
             format!(
                 "{DIRECTIVE}: includes nested more than {MAX_DEPTH} deep; \
                  '{path}' was not read"
             ),
-            span,
             diagnostics,
         )];
     }
@@ -152,11 +147,9 @@ pub(in crate::directives) fn parse_include(
         Ok(file) => file,
         Err(message) => {
             return vec![malformed(
-                argument,
-                body_lines,
+                invocation,
                 DiagnosticCode::IncludeFileUnreadable,
                 format!("{DIRECTIVE}: {message}"),
-                span,
                 diagnostics,
             )];
         }
@@ -171,7 +164,7 @@ pub(in crate::directives) fn parse_include(
         characters_before,
     }) = options.clip.apply(&file.text, DIRECTIVE, diagnostics, span)
     else {
-        return vec![contributed_nothing(argument, body_lines)];
+        return vec![contributed_nothing(invocation)];
     };
     // docutils keeps the tabs of a file shown under a negative width; one it
     // parses has them expanded whatever the width.
@@ -196,11 +189,9 @@ pub(in crate::directives) fn parse_include(
     if let Some((code, problem)) = refuse_repetition(&part, path, selected.len(), ctx, diagnostics)
     {
         return vec![malformed(
-            argument,
-            body_lines,
+            invocation,
             code,
             format!("{DIRECTIVE}: {problem}"),
-            span,
             diagnostics,
         )];
     }
@@ -347,33 +338,24 @@ fn parse_options(
 /// The degraded node for an include that produced nothing, reporting `code`
 /// and `message` as the reason.
 fn malformed(
-    argument: &str,
-    body_lines: &[&str],
+    invocation: &DirectiveInvocation<'_, '_>,
     code: DiagnosticCode,
     message: String,
-    span: Option<Span>,
     diagnostics: &mut Diagnostics,
 ) -> Node {
-    Node::directive(malformed_directive(
-        DIRECTIVE,
-        argument,
-        body_lines,
-        code,
-        message,
-        span,
-        diagnostics,
-    ))
+    Node::directive(malformed_directive(invocation, code, message, diagnostics))
 }
 
 /// The degraded node for an include whose reason a shared checker
 /// (`check_encoding`, [`Clip::apply`]) has already reported — see
 /// [`malformed_node`]'s own doc comment for why this second spelling exists.
-fn contributed_nothing(argument: &str, body_lines: &[&str]) -> Node {
+fn contributed_nothing(invocation: &DirectiveInvocation<'_, '_>) -> Node {
     Node::directive(malformed_node(
-        DIRECTIVE,
-        argument,
-        body_lines,
-        format!("{DIRECTIVE}: '{}' contributed no content", argument.trim()),
+        invocation,
+        format!(
+            "{DIRECTIVE}: '{}' contributed no content",
+            invocation.argument(0).trim()
+        ),
     ))
 }
 

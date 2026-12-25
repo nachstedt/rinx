@@ -85,8 +85,10 @@ What the crate offers, so that the lowering can rely on it:
 the index space it has today: line 0 is the text after `{name}`, line *i* the
 *i*-th line below the opening fence. The name is looked up as RST's is: a
 domain object, an entity type, the registry, a scope directive, an entity
-section, else unknown. `directives/dispatch.rs` and `reader.rs` are therefore
-split into reading an RST block and interpreting an invocation; a second
+section, else unknown. Reading an RST block (`directives/rst_block/`) is
+therefore apart from what every syntax shares: `resolve_directive` says what a
+name means and by which spec its block is split, `invoke_directive` holds the
+split block to that spec, and `interpret_directive` makes the nodes. A second
 reader splits a fence as MyST-Parser's `parse_directive_text` and `options.py`
 do:
 
@@ -96,9 +98,8 @@ do:
 - Options are either the lines starting with `:` directly below, or a block
   between `---` lines. Values follow the small YAML subset of `options.py`,
   multi-line values and comments included.
-- The reader records where each option's name and value stand. Today their
-  positions are computed from the RST spelling `:name:`, which is wrong for
-  `name: value`.
+- The reader records where each option's name and value stand (`OptionLine`).
+  Computing it from the RST spelling `:name:` would be wrong for `name: value`.
 - For a directive without arguments, text on the opening line is the start of
   the content. One blank line above the content is dropped.
 - Shape errors and unknown options have the codes ADR-043 gave them.
@@ -115,8 +116,10 @@ typography and the final `unescape_node` therefore treat both alike. Where
 MyST-Parser does not, section 12 says so.
 
 **Quoting.** An error block shows a fence where a fence was written.
-`Directive::Unknown` and `Directive::Malformed` therefore keep the source
-beside the name, argument and body they have today.
+`Directive::Unknown` and `Directive::Malformed` therefore keep the source as
+written beside the name, argument and body, without the indentation of the
+place it stands in. Moving a directive up or down does not change its quote;
+tabs are expanded by column, so another indentation can.
 `InlineNode::RefusedRole` already does.
 
 **What each construct becomes:**

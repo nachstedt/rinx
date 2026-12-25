@@ -1,13 +1,12 @@
-//! `.. |name| replace::`/`unicode::`/`image::` — substitution definitions:
-//! [`marker`] splits one into its name and the directive it embeds,
-//! [`definition`] reads that directive, [`unicode`] being one kind of it.
+//! Substitution definitions — `.. |name| replace::`/`unicode::`/`image::` in
+//! reStructuredText, read there by `super::rst_block`: [`definition`] makes the
+//! substitution of the embedded directive's invocation, [`unicode`] being one
+//! kind of it.
 
 mod definition;
-mod marker;
 #[cfg(test)]
-mod test_support;
+pub(super) mod test_support;
 mod unicode;
 
-pub(super) use definition::{SUBSTITUTION_IMAGE_SPEC, try_parse_substitution_definition};
-pub(crate) use marker::normalized_substitution_name;
-pub(super) use marker::opens_substitution_definition;
+pub(crate) use definition::normalized_substitution_name;
+pub(super) use definition::{EmbeddableDirective, SUBSTITUTION_IMAGE_SPEC, interpret_definition};

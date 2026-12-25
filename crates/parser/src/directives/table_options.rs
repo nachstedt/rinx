@@ -1,15 +1,13 @@
 //! The presentation options shared by every option-bearing table directive —
 //! `.. list-table::`, `.. csv-table::` and `.. table::` alike.
 //!
-//! All three open with a run of `:name: value` lines before their real body.
-//! [`super::options::scan_option_lines`] turns that run into name/value pairs
-//! without judging them, and [`TableOption`] is the group of the five
-//! presentation options all three share (`widths`, `width`, `align`, `class`,
-//! `name`), read by [`read_table_option`] — each directive's own option enum
-//! takes the group beside its own options (`.. list-table::`/`.. csv-table::`
-//! add `header-rows`/`stub-columns`, see `data_table::options`), keyed by
-//! directive name rather than `TableSource` so `.. table::` — which produces
-//! no `Directive::DataTable` at all — can use it too.
+//! [`TableOption`] is the group of the five presentation options all three
+//! share (`widths`, `width`, `align`, `class`, `name`), read by
+//! [`read_table_option`] — each directive's own option enum takes the group
+//! beside its own options (`.. list-table::`/`.. csv-table::` add
+//! `header-rows`/`stub-columns`, see `data_table::options`), keyed by directive
+//! name rather than `TableSource` so `.. table::` — which produces no
+//! `Directive::DataTable` at all — can use it too.
 //!
 //! This lives as a flat sibling of `data_table` rather than inside it
 //! precisely because it is no longer a data-table concept: `.. table::`
@@ -110,7 +108,7 @@ mod tests {
 
     use super::*;
 
-    use crate::directives::options::scan_option_lines;
+    use crate::directives::rst_block::scan_option_lines;
     use rinx_ast::Domain;
 
     fn lines(raw: &[&str]) -> Vec<String> {

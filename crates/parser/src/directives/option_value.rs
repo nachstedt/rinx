@@ -69,7 +69,7 @@ pub(in crate::directives) fn report_missing_value(
             "{directive}: :{}: needs a value, so the option was ignored",
             line.name
         ),
-        ctx.line_span(line.line_index, &line.raw),
+        line.span(ctx),
     ));
 }
 
@@ -86,7 +86,7 @@ pub(in crate::directives) fn report_invalid_option(
     diagnostics.push(Diagnostic::at(
         code,
         format!("{directive}: :{}: {problem}", line.name),
-        ctx.line_span(line.line_index, &line.raw),
+        line.span(ctx),
     ));
 }
 
@@ -275,14 +275,13 @@ impl OptionValueType for Boolean {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(in crate::directives) struct Located<T> {
     pub(in crate::directives) value: T,
-    line_index: usize,
-    raw: String,
+    span: Option<Span>,
 }
 
 impl<T> Located<T> {
     /// The span of the line the value was written on.
-    pub(in crate::directives) fn span(&self, ctx: &ParseCtx<'_>) -> Option<Span> {
-        ctx.line_span(self.line_index, &self.raw)
+    pub(in crate::directives) const fn span(&self) -> Option<Span> {
+        self.span
     }
 }
 
@@ -292,8 +291,7 @@ impl<T: OptionValueType> OptionValueType for Located<T> {
     fn read(line: &OptionLine, ctx: &ParseCtx<'_>) -> Result<Self, String> {
         Ok(Self {
             value: T::read(line, ctx)?,
-            line_index: line.line_index,
-            raw: line.raw.clone(),
+            span: line.span(ctx),
         })
     }
 }
@@ -448,13 +446,7 @@ mod tests {
 
     /// An option line `:option: value`, on the block's first line.
     fn written(value: &str) -> OptionLine {
-        OptionLine {
-            name: "option".to_string(),
-            value: value.to_string(),
-            raw: format!(":option: {value}"),
-            line_index: 0,
-            value_lines: vec![value.to_string()],
-        }
+        crate::directives::rst_block::option_line("option", value)
     }
 
     /// What `value` reads as, as a `T`.
@@ -574,17 +566,15 @@ mod tests {
     fn test_a_located_value_keeps_the_line_it_was_written_on() {
         // Given
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let line = OptionLine {
-            line_index: 2,
-            ..written("5")
-        };
+        let mut line = written("5");
+        line.move_down(2);
 
         // When
         let located = Located::<Percentage>::read(&line, &ctx).expect("reads");
 
         // Then
         assert_eq!(located.value, Percentage(5));
-        assert_eq!(located.span(&ctx).map(|span| span.start.line), Some(3));
+        assert_eq!(located.span().map(|span| span.start.line), Some(3));
     }
 
     #[test]

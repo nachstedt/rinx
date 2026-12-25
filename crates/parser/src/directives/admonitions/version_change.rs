@@ -1,9 +1,9 @@
 //! `.. versionadded::`, `.. versionchanged::` and `.. deprecated::`.
 
 use crate::diagnostics::Diagnostics;
-use crate::directives::body::MarkerText;
 use crate::directives::inline_text::parse_inline_lines;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
+use crate::directives::placed_text::PlacedText;
 use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
 use crate::headings::Adornment;
 use rinx_ast::{Directive, Node, VersionChangeKind};
@@ -75,7 +75,7 @@ fn parse_explanation(invocation: &DirectiveInvocation<'_, '_>) -> Option<Node> {
     let ctx = &invocation.ctx;
     let mut lines = Vec::new();
     for index in invocation.argument_lines.clone() {
-        let line = MarkerText {
+        let line = PlacedText {
             text: invocation.lines[index].trim_end(),
             column: 0,
         };
@@ -88,7 +88,7 @@ fn parse_explanation(invocation: &DirectiveInvocation<'_, '_>) -> Option<Node> {
             lines.push((index, written));
         }
     }
-    let &(first, MarkerText { column, .. }) = lines.first()?;
+    let &(first, PlacedText { column, .. }) = lines.first()?;
     let last = invocation.argument_lines.end - 1;
     let width = invocation.lines[last].trim_end().chars().count();
     let extent = ctx

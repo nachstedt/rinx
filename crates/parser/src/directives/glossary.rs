@@ -324,7 +324,7 @@ mod tests {
 
         // When parsing the glossary directive body
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "glossary",
             &SPEC,
             "",
@@ -447,7 +447,7 @@ mod tests {
 
         // When parsing the glossary directive body
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "glossary",
             &SPEC,
             "",
@@ -474,7 +474,7 @@ mod tests {
 
         // When parsing the glossary directive body
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "glossary",
             &SPEC,
             "",
@@ -504,7 +504,7 @@ mod tests {
 
         // When parsing the glossary directive body
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "glossary",
             &SPEC,
             "",

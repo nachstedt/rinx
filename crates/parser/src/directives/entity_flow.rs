@@ -127,7 +127,6 @@ pub(super) fn parse_entity_flow(
     let directive = source.as_str();
     let directive_span = invocation.span;
     let ctx = &invocation.ctx;
-    let unindented_lines = &invocation.lines;
     let option_lines = &invocation.options;
 
     let mut flow = EntityFlow {
@@ -135,7 +134,7 @@ pub(super) fn parse_entity_flow(
         ..EntityFlow::new(source)
     };
 
-    read_options(&mut flow, option_lines, unindented_lines, diagnostics, ctx);
+    read_options(&mut flow, option_lines, diagnostics, ctx);
     if flow.has_unusable_scale() {
         report_unusable_scale(option_lines, directive, diagnostics, ctx);
     }
@@ -147,7 +146,6 @@ pub(super) fn parse_entity_flow(
 fn read_options(
     flow: &mut EntityFlow,
     option_lines: &[OptionLine],
-    unindented_lines: &[String],
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) {
@@ -157,8 +155,7 @@ fn read_options(
     {
         match option {
             EntityFlowOption::Filter => {
-                let source_line = unindented_lines.get(line.line_index).map(String::as_str);
-                flow.filter = read_filter(line, source_line, directive, diagnostics, ctx);
+                flow.filter = read_filter(line, directive, diagnostics, ctx);
             }
             EntityFlowOption::Relations => {
                 flow.relations = read_relations(line, directive, diagnostics, ctx);
@@ -189,12 +186,11 @@ fn read_options(
 /// — and would then be reported a second time, as `entity-flow.empty-result`.
 fn read_filter(
     line: &OptionLine,
-    source_line: Option<&str>,
     directive: &str,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<Expr> {
-    read_filter_option(line, source_line, directive, FILTER_CODES, diagnostics, ctx)
+    read_filter_option(line, directive, FILTER_CODES, diagnostics, ctx)
 }
 
 /// The codes a flowchart reports its filter's failures under.
@@ -234,7 +230,7 @@ fn read_relations(
                     line.name,
                     declared_relations(ctx)
                 ),
-                ctx.line_span(line.line_index, &line.raw),
+                line.span(ctx),
             ));
         }
     }
@@ -283,7 +279,7 @@ fn report_unusable_scale(
         .iter()
         .rev()
         .find(|line| line.name == "scale")
-        .and_then(|line| ctx.line_span(line.line_index, &line.raw));
+        .and_then(|line| line.span(ctx));
     diagnostics.push(Diagnostic::at(
         DiagnosticCode::EntityFlowUnusableScale,
         format!(
