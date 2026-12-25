@@ -24,7 +24,7 @@ use std::ops::Range;
 
 /// The marker standing in for an escaping backslash. Chosen to match docutils,
 /// which uses NUL for the same purpose.
-pub(super) const MARKER: char = '\u{0}';
+pub(crate) const MARKER: char = '\u{0}';
 
 /// RST source whose backslash escapes have been replaced by [`MARKER`].
 ///

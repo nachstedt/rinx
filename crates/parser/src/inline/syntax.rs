@@ -11,9 +11,10 @@ use std::ops::Range;
 use rinx_ast::{InlineNode, TokenKind, TokenModifier, TokenModifiers};
 
 use super::backquotes::backquotes;
+use super::escapes::EscapedText;
 use super::source_map::SourceMap;
 use crate::context::ParseCtx;
-use crate::explicit_title::role_target_range;
+use crate::explicit_title::{link_target_bytes, target_bytes};
 
 /// Records the names in `matched`, which the scan read into `node` at byte
 /// `offset` of the text `map` positions.
@@ -64,14 +65,12 @@ fn inline_tokens(matched: &str, node: &InlineNode) -> Vec<(TokenKind, Range<usiz
     }
     if leads_somewhere(node) {
         let content = &matched[open + 1..close];
-        let chars = role_target_range(content);
-        let byte = |char_index: usize| {
-            content
-                .char_indices()
-                .nth(char_index)
-                .map_or(content.len(), |(at, _)| at)
+        let target = if matched[close + 1..].starts_with('_') {
+            link_target_bytes(content)
+        } else {
+            target_bytes(EscapedText::new(content).as_str())
         };
-        let target = open + 1 + byte(chars.start)..open + 1 + byte(chars.end);
+        let target = open + 1 + target.start..open + 1 + target.end;
         if !target.is_empty() {
             tokens.push((TokenKind::Reference, target));
         }
@@ -155,6 +154,18 @@ mod tests {
         assert_eq!(
             found,
             vec![(TokenKind::Role, 1, 6), (TokenKind::Reference, 18, 23)]
+        );
+    }
+
+    #[test]
+    fn test_an_escaped_bracket_is_part_of_the_reference() {
+        // Given / When
+        let found = tokens(r":meth:`error_\<n\>`");
+
+        // Then
+        assert_eq!(
+            found,
+            [(TokenKind::Role, 1, 7), (TokenKind::Reference, 8, 19)]
         );
     }
 

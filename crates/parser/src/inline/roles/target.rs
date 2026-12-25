@@ -1,6 +1,6 @@
 use crate::ParserConfig;
 use crate::explicit_title::split_explicit_title;
-use crate::inline::escapes::MarkedText;
+use crate::inline::escapes::{MarkedText, unescape};
 use rinx_ast::{Domain, InlineNode, ObjectType, TargetSearchOrder};
 
 /// The name/display/link-behavior of a domain-object role target, after
@@ -115,8 +115,9 @@ fn parse_target_titled_with(
         };
     }
 
-    let (explicit_title, target_raw) = match split_explicit_title(raw) {
-        Some((title, target)) => (Some(title), target),
+    // An escaped `<` starts no target, so this looks at the markers.
+    let (explicit_title, target_raw) = match split_explicit_title(text.marked()) {
+        Some((title, target)) => (Some(unescape(&title)), unescape(&target)),
         None => (None, raw.to_string()),
     };
 

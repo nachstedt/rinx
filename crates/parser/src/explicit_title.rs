@@ -1,20 +1,18 @@
-//! Sphinx's `Display text <target>` syntax, which several unrelated
-//! constructs share.
+//! Sphinx's `Display text <target>` syntax of a role, which several unrelated
+//! roles share: `:ref:`, `:term:`, the domain-object roles and more.
 //!
-//! It started as a role-only concern — `:ref:`, `:term:` and the
-//! domain-object roles all accept it — and lived in `inline/dispatch.rs`
-//! accordingly. `.. toctree::` accepts the same form on its entry lines
-//! (`Getting started <intro>`), and that parser sits under `directives/`, so
-//! the helper is now reached from two sibling trees and belongs flat at the
-//! crate root rather than inside either one.
+//! An entry of a `.. toctree::` and a hyperlink are written alike, but split by
+//! rules of their own, as in Sphinx and docutils: see `split_entry_title` in
+//! `directives/toctree.rs` and [`link_target_bytes`].
 
 use std::ops::Range;
 
-/// Splits content on the optional explicit-title syntax
-/// (`Display text <target>`). Returns `None` when there is no explicit title.
-///
-/// The opening angle bracket is found from the *right*, so a target that
-/// itself contains one still splits at the correct place.
+use crate::inline::{EscapedText, MARKER, is_escaped_at};
+
+/// Splits `content`, the text of a role with a marker for each escaping
+/// backslash, on the optional explicit-title syntax (`Display text <target>`).
+/// Returns `None` when there is no explicit title. The halves keep their
+/// markers.
 pub(crate) fn split_explicit_title(content: &str) -> Option<(String, String)> {
     let (open, close) = angle_brackets(content)?;
     let display = content[..open].trim().to_string();
@@ -23,28 +21,61 @@ pub(crate) fn split_explicit_title(content: &str) -> Option<(String, String)> {
 }
 
 /// The byte offsets of the explicit title's `<` and its `>`, when `content`
-/// has one: the last `<`, and the first `>` after it.
+/// has one, by the rule of Sphinx's `ReferenceRole.explicit_title_re`,
+/// `^(.+?)\s*(?<!\x00)<(.*?)>$`: the first `<` that is not escaped and has a
+/// title before it, and the `>` that ends the content.
+///
+/// A title is more than blanks here. Sphinx takes a blank one, which gives a
+/// link nobody can see.
 fn angle_brackets(content: &str) -> Option<(usize, usize)> {
-    let open = content.rfind('<')?;
-    let close = open + content[open..].find('>')?;
+    let close = content.strip_suffix('>')?.len();
+    let is_blank = |character: char| character.is_whitespace() || character == MARKER;
+    let title = content.find(|character| !is_blank(character))?;
+    let open = content[..close]
+        .match_indices('<')
+        .map(|(open, _)| open)
+        .find(|&open| open > title && !is_escaped_at(content, open))?;
     Some((open, close))
 }
 
 /// Where a role's target stands in its `content` — what its backquotes hold
-/// — as a range of character indices: inside the angle brackets of an
-/// explicit title, else the whole content, without the blanks around it.
+/// in reStructuredText, backslashes included — as a range of character
+/// indices: inside the angle brackets of an explicit title, else the whole
+/// content, without the blanks around it.
 ///
 /// The same split every role reads its target with, so an editor rewriting a
 /// target rewrites what the parser read.
 #[must_use]
 pub fn role_target_range(content: &str) -> Range<usize> {
-    let (start, end) =
-        angle_brackets(content).map_or((0, content.len()), |(open, close)| (open + 1, close));
+    let target = target_bytes(EscapedText::new(content).as_str());
+    let chars = |bytes: usize| content[..bytes].chars().count();
+    chars(target.start)..chars(target.end)
+}
+
+/// [`role_target_range`] counted in bytes, of a `content` with a marker for
+/// each escaping backslash. A marker is as long as the backslash.
+pub(crate) fn target_bytes(content: &str) -> Range<usize> {
+    trimmed_between(content, angle_brackets(content))
+}
+
+/// Where the address stands in the `content` of a hyperlink,
+/// `` `text <address>`_ ``: inside its angle brackets, else the whole content.
+/// docutils' `embedded_link` allows no `<` in the address and needs no text.
+pub(crate) fn link_target_bytes(content: &str) -> Range<usize> {
+    let brackets = content.rfind('<').and_then(|open| {
+        let length = content[open..].find('>')?;
+        Some((open, open + length))
+    });
+    trimmed_between(content, brackets)
+}
+
+/// The bytes of `content` between `brackets`, or all of them without any, less
+/// the blanks around.
+fn trimmed_between(content: &str, brackets: Option<(usize, usize)>) -> Range<usize> {
+    let (start, end) = brackets.map_or((0, content.len()), |(open, close)| (open + 1, close));
     let target = &content[start..end];
     let start = start + (target.len() - target.trim_start().len());
-    let end = start + target.trim().len();
-    let chars = |bytes: usize| content[..bytes].chars().count();
-    chars(start)..chars(end)
+    start..start + target.trim().len()
 }
 
 /// Splits content on the optional explicit-title syntax, returning
@@ -52,9 +83,7 @@ pub fn role_target_range(content: &str) -> Range<usize> {
 /// title.
 ///
 /// This is the form a role wants, where an absent title simply means the
-/// target is also the link text. A caller that needs to *know* whether a title
-/// was written (as `.. toctree::` does, to tell an authored title from a
-/// looked-up one) wants [`split_explicit_title`] instead.
+/// target is also the link text.
 pub(crate) fn split_display_and_target(content: &str) -> (String, String) {
     split_explicit_title(content).unwrap_or_else(|| (content.to_string(), content.to_string()))
 }
@@ -110,6 +139,32 @@ mod tests {
             Some(target_of(content)),
             split_explicit_title(content).map(|(_, target)| target)
         );
+    }
+
+    #[test]
+    fn test_role_target_range_passes_over_an_escaped_bracket() {
+        // Given / When / Then — an escaped backslash escapes nothing
+        assert_eq!(target_of(r"é\<a>"), r"é\<a>");
+        assert_eq!(target_of(r"é\\<a>"), "a");
+        assert_eq!(target_of(r"é\<a> <b>"), "b");
+    }
+
+    #[test]
+    fn test_link_target_bytes_is_inside_the_last_brackets() {
+        // Given
+        let target = |content: &'static str| &content[link_target_bytes(content)];
+
+        // When / Then
+        assert_eq!(target("a < b <https://c.org>"), "https://c.org");
+        assert_eq!(target("< https://c.org >"), "https://c.org");
+        assert_eq!(target(" a name "), "a name");
+    }
+
+    #[test]
+    fn test_trimmed_between_leaves_out_the_blanks() {
+        // Given / When / Then
+        assert_eq!(trimmed_between(" a ", None), 1..2);
+        assert_eq!(trimmed_between("a < b >", Some((2, 6))), 4..5);
     }
 
     #[test]
@@ -194,30 +249,41 @@ mod tests {
     }
 
     #[test]
-    fn test_split_explicit_title_splits_at_the_last_opening_bracket() {
-        // Given — a display text that itself contains an angle bracket.
-        let content = "Vec<T> deref <std/vec>";
+    fn test_split_explicit_title_splits_as_sphinx_does() {
+        // Given — what `ReferenceRole` makes of each
+        let cases = [
+            ("a <b> <c>", Some(("a", "b> <c"))),
+            ("f <a.<locals>.b>", Some(("f", "a.<locals>.b"))),
+            ("a <b>>", Some(("a", "b>"))),
+            ("a<b>", Some(("a", "b"))),
+            ("a <>", Some(("a", ""))),
+            ("<b> <c>", Some(("<b>", "c"))),
+            ("a\n<b>", Some(("a", "b"))),
+            ("<b>", None),
+            ("a <b> c", None),
+            ("a <b> ", None),
+            ("a > b", None),
+            // Escaped, the brackets are the text's own.
+            ("a\u{0}<b\u{0}>", None),
+            ("V\u{0}<T> x <b>", Some(("V\u{0}<T> x", "b"))),
+        ];
 
-        // When
-        let split = split_explicit_title(content);
+        for (content, expected) in cases {
+            // When
+            let split = split_explicit_title(content);
 
-        // Then
-        assert_eq!(
-            split,
-            Some(("Vec<T> deref".to_string(), "std/vec".to_string()))
-        );
+            // Then
+            let expected = expected.map(|(title, target)| (title.to_string(), target.to_string()));
+            assert_eq!(split, expected, "{content:?}");
+        }
     }
 
     #[test]
-    fn test_split_explicit_title_yields_an_empty_display_when_none_was_written() {
-        // Given — the anonymous form, which several roles accept.
-        let content = "<intro>";
-
-        // When
-        let split = split_explicit_title(content);
-
-        // Then
-        assert_eq!(split, Some((String::new(), "intro".to_string())));
+    fn test_split_explicit_title_takes_no_blank_title() {
+        // Given / When / Then
+        for content in [" <b>", "\u{0} <b>"] {
+            assert_eq!(split_explicit_title(content), None, "{content:?}");
+        }
     }
 
     #[test]

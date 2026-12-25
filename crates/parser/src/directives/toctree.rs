@@ -8,7 +8,6 @@ use rinx_ast::{
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::explicit_title::split_explicit_title;
 
 use super::option_value::{DepthLimit, OptionValueType};
 use super::options::{DirectiveOptions, OptionLine, classify_options, directive_options};
@@ -104,17 +103,26 @@ impl OptionValueType for Numbering {
     }
 }
 
+/// Splits an entry `Title <target>`, by the rule Sphinx has for entries, which
+/// is not that of a role (`explicit_title_re` in `sphinx/util/nodes.py`,
+/// `^(.+?)\s*(?<!\x00)<([^<]*?)>$`): the last `<` with a title before it, and
+/// the `>` that ends the line. `None` without a title.
+fn split_entry_title(line: &str) -> Option<(&str, &str)> {
+    let (title, target) = line.trim().strip_suffix('>')?.rsplit_once('<')?;
+    let title = title.trim();
+    (!title.is_empty()).then(|| (title, target.trim()))
+}
+
 /// Classifies one entry line into the kind of thing it names.
 ///
 /// `glob` comes from the directive's own `:glob:` option, which is why this
 /// runs only after the options are parsed: without it, `api/*` is an ordinary
 /// (if oddly named) document path, exactly as Sphinx treats it.
 fn parse_entry(line: &str, glob: bool, span: Option<rinx_ast::Span>) -> TocEntry {
-    let (title, target) = match split_explicit_title(line) {
-        Some((display, target)) if !display.is_empty() => (Some(display), target),
-        Some((_, target)) => (None, target),
-        None => (None, line.to_string()),
-    };
+    let (title, target) = split_entry_title(line).map_or((None, line), |(title, target)| {
+        (Some(title.to_string()), target)
+    });
+    let target = target.to_string();
 
     if target == "self" {
         return TocEntry::SelfRef { title, span };
@@ -269,6 +277,18 @@ mod tests {
 
         // Then
         assert_eq!(toctree.entries.len(), 2);
+    }
+
+    #[test]
+    fn test_split_entry_title_splits_at_the_last_opening_bracket() {
+        // Given / When / Then
+        assert_eq!(
+            split_entry_title("Vec<T>  < std/vec >"),
+            Some(("Vec<T>", "std/vec"))
+        );
+        for line in ["intro", "<intro>", "a <b> c", "a <b"] {
+            assert_eq!(split_entry_title(line), None, "{line}");
+        }
     }
 
     #[test]

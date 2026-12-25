@@ -779,3 +779,19 @@ fn test_rename_answers_where_prepare_rename_does_and_rewrites_the_name_it_showed
     }
     assert!(offered > 0);
 }
+
+#[test]
+fn test_rename_counts_no_column_for_a_byte_order_mark() {
+    // Given — a use on the first line of a closed file, behind the mark
+    let guide = ("guide.rst", "\u{feff}See :ref:`install`.\n");
+    let text = ".. _install:\n\nA\n=\n";
+    let (workspace, mut state) = server_over("rename_byte_order_mark", &[guide], text);
+
+    // When
+    let edit = rename_at(&mut state, workspace.uri("notes.rst"), 0, 5, "setup");
+
+    // Then — where the editor, which shows no mark, has the name
+    let edits = edits_by_file(edit.expect("a rename").expect("an edit"));
+    let range = Range::new(Position::new(0, 10), Position::new(0, 17));
+    assert_eq!(edits["guide.rst"][0].range, range);
+}

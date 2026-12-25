@@ -219,7 +219,7 @@ impl ParseFileLoader for WorkspaceFiles<'_> {
         let id = location.to_string_lossy().into_owned();
         // Lines are counted as the editor counts them, so a position inside
         // the file lands on the line the editor shows.
-        let text = rinx_parser::universal_newlines(&text).into_owned();
+        let text = rinx_parser::source_text(&text).into_owned();
         reads.texts.insert(location, text.clone());
         Ok(LoadedFile { id, text })
     }
