@@ -12,6 +12,12 @@ Text with ä and 😀 before {ref}`a role` and [a link](page.md), then
 | One | Two |
 | --- | --- |
 | a   | b   | c |
+| {pep}`x` | {nonesuch}``b `\| c`` |
+
+- % noqa: nonesuch, interpreted.unknown-role
+
+  A silenced {nonesuch}`role`, and {numref}`a <title
+  without a number>`
 
 ```{note}
 :no-such-option: 1

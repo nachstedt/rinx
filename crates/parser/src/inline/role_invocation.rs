@@ -5,7 +5,7 @@
 //! [`super::dispatch::handle_role`] does the rest. Nothing here or in
 //! [`super::roles`] looks at a role's markup again.
 
-use rinx_ast::{Domain, InventorySelector};
+use rinx_ast::{Domain, InventorySelector, SourceFormat};
 use rinx_entity::EntitySchema;
 
 use super::escapes::MarkedText;
@@ -56,10 +56,7 @@ impl ResolvedRole {
 /// document, so a custom role can never take over an entity role, a name
 /// `.. role::` refuses.
 pub(super) fn resolve_role(name: &str, default_domain: Domain, ctx: &ParseCtx<'_>) -> ResolvedRole {
-    // RST can write no other name, and a schema may declare one, which a
-    // default role must not find. MyST allows more names (`a__b`), so its
-    // front end must not be held to this.
-    let may_be_declared = is_simple_reference_name(name);
+    let may_be_declared = is_role_name(name, ctx.format());
     if may_be_declared && let Some(entity_role) = capitalized_entity_role(name, ctx.schema) {
         return ResolvedRole::Entity(entity_role);
     }
@@ -78,6 +75,19 @@ pub(super) fn resolve_role(name: &str, default_domain: Domain, ctx: &ParseCtx<'_
         ResolvedRole::Ignored
     } else {
         ResolvedRole::Unknown
+    }
+}
+
+/// Whether a document of `format` can write the role `name`, which a schema may
+/// declare though none can. A default role must not find such a one.
+fn is_role_name(name: &str, format: SourceFormat) -> bool {
+    match format {
+        SourceFormat::Rst => is_simple_reference_name(name),
+        // `a__b` too, and all of it is ASCII.
+        SourceFormat::Markdown => {
+            let is_in_name = |byte: u8| byte.is_ascii_alphanumeric() || b"_-+:".contains(&byte);
+            !name.is_empty() && name.bytes().all(is_in_name)
+        }
     }
 }
 
@@ -221,6 +231,25 @@ mod tests {
         assert_eq!(
             resolve_role("a b", Domain::Py, &py().with_schema(&schema)),
             ResolvedRole::Unknown
+        );
+    }
+
+    #[test]
+    fn test_is_role_name_is_what_the_format_can_write() {
+        // Given
+        let names = ["a-b", "a+c:d", "a__b", "-a", "a.b", "é", "a b", ""];
+
+        // When
+        let written = |format| names.map(|name| is_role_name(name, format));
+
+        // Then
+        assert_eq!(
+            written(SourceFormat::Rst),
+            [true, true, false, false, true, true, false, false]
+        );
+        assert_eq!(
+            written(SourceFormat::Markdown),
+            [true, true, true, true, false, false, false, false]
         );
     }
 

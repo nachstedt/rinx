@@ -534,9 +534,11 @@ impl<'a> ParseCtx<'a> {
     }
 
     /// Records a block a `.. noqa:` written before it would cover, when this
-    /// parse records a source map and a comment can be written here.
+    /// parse records a source map and a comment can be written here. None of
+    /// Markdown is, whose comments are written otherwise.
     pub(crate) fn record_suppression_site(&self, site: SuppressionSite) {
-        if let (Some(syntax), true) = (self.syntax, self.writable_suppressions) {
+        let is_writable = self.writable_suppressions && self.format == SourceFormat::Rst;
+        if let (Some(syntax), true) = (self.syntax, is_writable) {
             syntax.suppression_site(site);
         }
     }

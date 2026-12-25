@@ -46,6 +46,23 @@ fn test_time_grows_with_the_length_of_the_text() {
     let cases = [
         ("refused links on one line", "", "[a](b) "),
         ("refused roles on several lines", "", "{a}`b`\n"),
+        ("roles on one line", "", "{ref}`é <a#>` "),
+        ("roles on several lines", "", "{math}`b\nc`\n"),
+        ("roles in cells", "|a|\n|-|\n", "|{sub}`b\\|c`|\n"),
+        ("roles without an end", "", "{a}` {a}``b "),
+        ("index entries", "", "{index}`a <pair: b; c>` "),
+        ("the start of a target in one role", "{ref}`", "<a"),
+        (
+            "suppressions in one comment",
+            "",
+            "% noqa: link.broken-ref\n",
+        ),
+        ("suppressed blocks", "", "% noqa\n\na\n\n"),
+        (
+            "suppressed definitions",
+            "",
+            "% noqa\n\n[a#]: https://b.org\n\n",
+        ),
         ("refused destinations", "", "[a](javascript:b) "),
         (
             "refused destinations of definitions",

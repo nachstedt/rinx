@@ -409,7 +409,7 @@ mod tests {
 
         // Then
         assert!(error.to_string().contains("default_role"), "{error}");
-        assert!(error.to_string().contains("':nope:'"), "{error}");
+        assert!(error.to_string().contains("'nope'"), "{error}");
     }
 
     #[test]
