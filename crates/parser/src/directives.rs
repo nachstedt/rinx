@@ -109,7 +109,8 @@ mod uml;
 pub use dispatch::directive_spelling;
 pub use entity_spec::EntitySpec;
 pub(super) use fence_block::{
-    FenceMarker, parse_fence_blocks, parse_fence_directive, read_fence_marker,
+    FenceMarker, parse_fence_blocks, parse_fence_directive, read_bare_fence_marker,
+    read_fence_marker,
 };
 // An RST comment is the same `.. ` explicit-markup construct as a directive,
 // and its body ends by exactly the same rule.

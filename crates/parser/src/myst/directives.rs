@@ -1,7 +1,7 @@
 //! Directives, and reStructuredText embedded as one.
 
 use rinx_ast::{BlockKind as SyntaxBlockKind, Node, Span, TokenKind, TokenModifiers};
-use rinx_markdown::{Block, Fence, FenceCharacter};
+use rinx_markdown::{Attribute, Block, Fence, FenceCharacter};
 
 use super::blocks::Lowering;
 use crate::blocks::parse_embedded_rst;
@@ -18,11 +18,13 @@ const EVAL_RST: &str = "eval-rst";
 
 impl Lowering<'_, '_> {
     /// The nodes of the directive `fence`, which is `block`, names in `marker`.
+    /// The `attributes` above it are options of it.
     pub(super) fn directive(
         &mut self,
         block: &Block,
         fence: &Fence,
         marker: FenceMarker<'_>,
+        attributes: &[&Attribute],
         ctx: &ParseCtx<'_>,
     ) -> Vec<Node> {
         let extent = self.lines.extent(block.start(), block.lines.end, ctx);
@@ -32,13 +34,14 @@ impl Lowering<'_, '_> {
             TokenModifiers::NONE,
             marker_span(fence, marker, ctx),
         );
-        if marker.name == EVAL_RST && fence.character != FenceCharacter::Colon {
+        if marker.name == EVAL_RST && marker.is_braced && fence.character != FenceCharacter::Colon {
             return self.embedded_rst(fence, ctx);
         }
         let opening = self.lines.rest_of_line(block.start(), ctx);
         parse_fence_directive(
             fence,
             marker,
+            attributes,
             opening,
             self.section_levels,
             self.diagnostics,
@@ -62,11 +65,11 @@ impl Lowering<'_, '_> {
     }
 }
 
-/// Where the name `marker` with its braces stands: what an editor colours, as
+/// Where the name `marker` stands, with its braces if it has some: what an editor colours, as
 /// it does the marker of a reStructuredText directive.
 fn marker_span(fence: &Fence, marker: FenceMarker<'_>, ctx: &ParseCtx<'_>) -> Option<Span> {
     let line = fence.info.line;
-    let end = marker.column + marker.name.chars().count() + "{}".len();
+    let end = marker.column + marker.width();
     Some(
         ctx.position(line, marker.column)?
             .to(ctx.position(line, end)?),

@@ -50,6 +50,10 @@ const DIFFERENT_SETTINGS: &[(&str, &str)] = &[
         "[url_schemes_list] --myst-url-schemes=ab",
         "`http:c` then names a path, which the index looks for and reports",
     ),
+    (
+        "[fence_as_directive] --myst-fence-as-directive=unknown,admonition --myst-enable-extensions=attrs_block",
+        "the unknown directive is shown as written, and the admonition is the same",
+    ),
 ];
 
 /// Those of `docutil_directives.md`.
@@ -743,7 +747,7 @@ fn configuration_of(title: &str) -> ParserConfig {
         let name = name.replace('-', "_");
         let names = value.split(',').collect::<Vec<_>>();
         match name.as_str() {
-            "enable_extensions" => format!(
+            "enable_extensions" | "fence_as_directive" => format!(
                 "{name} = {names:?}
 "
             ),

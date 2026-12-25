@@ -1,7 +1,7 @@
 //! Interpreting the directive a fence writes.
 
 use rinx_ast::{Node, Span};
-use rinx_markdown::Fence;
+use rinx_markdown::{Attribute, Fence};
 
 use super::marker::FenceMarker;
 use super::reader::{FenceBlock, content_lines};
@@ -14,12 +14,13 @@ use crate::section_levels::SectionLevels;
 
 /// The nodes of the directive `fence` writes, `marker` being what stands behind
 /// its opening and `opening` that line. Each directive among them is placed at
-/// the opening line.
+/// the opening line. The `attributes` above the fence are options of it.
 ///
 /// `ctx` is the context the lines and columns of `fence` count in.
 pub(crate) fn parse_fence_directive(
     fence: &Fence<'_>,
     marker: FenceMarker<'_>,
+    attributes: &[&Attribute],
     opening: Option<Span>,
     section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
@@ -28,7 +29,13 @@ pub(crate) fn parse_fence_directive(
     // A `---` in a directive opens no front matter, wherever it stands.
     let ctx = &ctx.with_document_head(None);
     let directive = resolve_directive(marker.name, ctx);
-    let block = directive.with_spec(|spec| FenceBlock::split(fence, marker, opening, spec));
+    let block = directive.with_spec(|spec| {
+        let mut block = FenceBlock::split(fence, marker, opening, spec);
+        if let Some(spec) = spec {
+            block.add_attributes(attributes, spec);
+        }
+        block
+    });
     let shifts = block.shifts(ctx);
     let ctx = &ctx.with_line_shifts(&shifts);
     let invocation =
@@ -95,6 +102,7 @@ mod tests {
         let nodes = parse_fence_directive(
             fence,
             marker,
+            &[],
             opening,
             &mut SectionLevels::default(),
             &mut diagnostics,
