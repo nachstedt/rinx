@@ -91,7 +91,7 @@ fn test_empty_front_matter_is_only_reported() {
 }
 
 #[test]
-fn test_keys_without_a_meaning_yet_are_shown() {
+fn test_keys_that_set_up_the_parser_are_no_metadata() {
     // Given
     let source = "---\norphan: true\nmyst:\n  enable_extensions: [dollarmath]\n\
                   # more\nsubstitutions: {a: b}\nmystnb: {x: y}\n---\na\n";
@@ -100,17 +100,11 @@ fn test_keys_without_a_meaning_yet_are_shown() {
     assert_eq!(
         reported(source),
         [
-            ("markdown.unsupported", 3, 1),
+            ("front-matter.invalid-setting", 4, 23),
             ("markdown.unsupported", 6, 1)
         ]
     );
-    assert_eq!(
-        quoted(source),
-        [
-            "myst:\n  enable_extensions: [dollarmath]\n# more",
-            "substitutions: {a: b}"
-        ]
-    );
+    assert_eq!(quoted(source), ["substitutions: {a: b}"]);
     assert_eq!(metadata(source), fields(&[("orphan", "True")]));
 }
 
@@ -124,7 +118,7 @@ fn test_what_shares_a_line_is_quoted_once() {
     assert_eq!(
         reported(source),
         [
-            ("markdown.unsupported", 2, 2),
+            ("front-matter.invalid-setting", 2, 8),
             ("markdown.unsupported", 2, 11),
             ("front-matter.dropped", 2, 25)
         ]
@@ -242,4 +236,44 @@ fn test_front_matter_of_an_included_file_is_left_out() {
     assert!(document.metadata.is_empty());
     assert_eq!(document.nodes.len(), 2, "{:?}", document.nodes);
     assert_eq!(document.diagnostics, []);
+}
+
+#[test]
+fn test_settings_apply_to_the_page_in_every_text_of_it() {
+    // Given — a rule of the blocks, and one of the markup, in a directive's
+    // argument and content as well
+    let settings = "myst:\n  disable_syntax: [heading, emphasis]\n";
+    let page = "# *a*\n\n```{note}\n# *b*\n```\n\n```{table} *c*\n| *d* |\n| - |\n```\n";
+
+    // When
+    let nodes = format!("{:?}", markdown(&format!("---\n{settings}---\n{page}")));
+
+    // Then
+    assert!(!nodes.contains("Heading") && !nodes.contains("Emphasis"));
+    for text in ["# *a*", "# *b*", "*c*", "*d*"] {
+        assert!(
+            nodes.contains(&format!("Text({text:?})")),
+            "{text}: {nodes}"
+        );
+    }
+}
+
+#[test]
+fn test_a_page_that_reads_no_front_matter_shows_it() {
+    // Given
+    let source = "---\nmyst: {disable_syntax: [front_matter]}\ntitle: a\n---\n";
+
+    // When / Then
+    assert_eq!(metadata(source), []);
+    assert_eq!(
+        reported(source),
+        [
+            ("transition.at-document-start", 1, 1),
+            ("heading.level-skipped", 2, 1)
+        ]
+    );
+    assert!(matches!(
+        &markdown(source)[..],
+        [Node::Transition { .. }, Node::Heading { .. }]
+    ));
 }

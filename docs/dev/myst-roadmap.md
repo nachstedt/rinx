@@ -216,7 +216,7 @@ The lowering and what follows it:
 - Front matter as document metadata (`orphan`, …), and the YAML reader:
   `front_matter::read_yaml` keeps the type and the place of each value, for the
   overrides of step 14 and the substitutions of step 16. Until then the keys
-  `myst`, `substitutions` and `html_meta` are `markdown.unsupported`
+  `substitutions` and `html_meta` are `markdown.unsupported`
 
 ### 12. Links and targets ✅ (PR #774 to #779)
 

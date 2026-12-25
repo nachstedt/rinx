@@ -8,12 +8,13 @@ use rinx_ast::{
     InlineNode, Node, TokenKind, TokenModifier, TokenModifiers,
 };
 use rinx_markdown::{
-    Block, BlockKind, Delimiter, Document, Extension, Fence, Inlines, LinkDefinitions, List,
-    ListItem, ListKind, Options, Syntax, Text, ZeroBasedPosition,
+    Block, BlockKind, Delimiter, Document, Feature, Fence, Inlines, LinkDefinitions, List,
+    ListItem, ListKind, Options, Text, ZeroBasedPosition,
 };
 
 use super::inlines::{lower_markup, read_markup};
 use super::links::refused_destination;
+use super::page_head::{PageHead, read_page_head};
 use super::places::{SourceLines, span};
 use super::state::MarkdownState;
 use super::targets::target;
@@ -23,6 +24,7 @@ use crate::context::{ParseCtx, SectionTitles};
 use crate::diagnostics::Diagnostics;
 use crate::directives::{FenceMarker, read_fence_marker};
 use crate::document_head::DocumentHead;
+use crate::front_matter::{YamlError, YamlNode};
 use crate::inline::shown_nodes;
 use crate::section_levels::SectionLevels;
 
@@ -43,11 +45,24 @@ pub(crate) fn parse_markdown_blocks(
     let mut text = lines.join("\n");
     text.push('\n');
     let text = rinx_markdown::normalize(&text);
+    let options = block_options(ctx);
+    let mut document = rinx_markdown::parse(&text, &options);
+    let PageHead {
+        yaml,
+        config,
+        faults,
+    } = read_page_head(&document.blocks, ctx);
+    let page_ctx = config.as_ref().map(|config| ctx.with_page_myst(config));
+    let ctx = page_ctx.as_ref().unwrap_or(ctx);
+    let own_options = block_options(ctx);
+    if own_options != options {
+        document = rinx_markdown::parse(&text, &own_options);
+    }
     let Document {
         blocks,
         definitions,
         refused_destinations,
-    } = rinx_markdown::parse(&text, &block_options(ctx));
+    } = document;
 
     for destination in &refused_destinations {
         diagnostics.push(refused_destination(span(*destination, ctx)));
@@ -75,10 +90,14 @@ pub(crate) fn parse_markdown_blocks(
         definitions: state.definitions(),
         definition_lines,
         reported_destinations: refused_destinations.iter().map(|at| at.start).collect(),
+        front_matter: yaml,
         state,
         section_levels,
         diagnostics,
     };
+    for fault in faults {
+        lowering.report(fault, ctx);
+    }
     lowering.blocks(&blocks, lines.len(), ctx)
 }
 
@@ -114,12 +133,13 @@ fn directive_of<'b, 't>(block: &'b Block<'t>) -> Option<(&'b Fence<'t>, FenceMar
 /// How the text of `ctx` is read.
 fn block_options(ctx: &ParseCtx<'_>) -> Options {
     let at_head = ctx.document_head().is_some_and(DocumentHead::is_open);
+    let syntax = ctx.myst_config().syntax();
     Options {
         nesting_left: ctx.nesting_left(),
         syntax: if at_head {
-            Syntax::MYST
+            syntax
         } else {
-            Syntax::MYST.without(Extension::FrontMatter)
+            syntax.without(Feature::FrontMatter)
         },
     }
 }
@@ -139,6 +159,8 @@ pub(super) struct Lowering<'t, 'd> {
     /// Where the destinations stand that were reported with the text's
     /// definitions. The paragraph such a line belongs to may hold one again.
     reported_destinations: BTreeSet<ZeroBasedPosition>,
+    /// What the front matter says, until it is lowered.
+    pub(super) front_matter: Option<Result<YamlNode, YamlError>>,
     pub(super) state: &'t MarkdownState,
     pub(super) section_levels: &'d mut SectionLevels,
     pub(super) diagnostics: &'d mut Diagnostics,
@@ -172,7 +194,7 @@ impl Lowering<'_, '_> {
             } else if let BlockKind::FrontMatter(front_matter) = &block.kind
                 && let Some(head) = ctx.document_head()
             {
-                nodes.extend(self.front_matter(block, front_matter, head, ctx));
+                nodes.extend(self.read_front_matter(block, front_matter, head, ctx));
             } else {
                 nodes.push(self.placed_block(block, ctx));
             }
@@ -273,13 +295,13 @@ impl Lowering<'_, '_> {
 
     /// The markup of `text`, neither set in smart typography nor reported yet.
     pub(super) fn scanned(&mut self, text: &Text, ctx: &ParseCtx<'_>) -> Vec<InlineNode> {
-        let markup = self.markup(text);
+        let markup = self.markup(text, ctx);
         self.lowered(text, markup, ctx)
     }
 
     /// The markup of `text` as the grammar reads it.
-    pub(super) fn markup<'a>(&self, text: &Text<'a>) -> Inlines<'a> {
-        read_markup(text, &self.definitions)
+    pub(super) fn markup<'a>(&self, text: &Text<'a>, ctx: &ParseCtx<'_>) -> Inlines<'a> {
+        read_markup(text, &self.definitions, ctx)
     }
 
     /// What `markup`, that of `text`, becomes: see [`Self::scanned`].
@@ -415,7 +437,7 @@ mod tests {
         let head = DocumentHead::default();
         let base = ParseCtx::default();
         let at_head = base.with_document_head(Some(&head));
-        let reads = |ctx: &ParseCtx<'_>| block_options(ctx).syntax.has(Extension::FrontMatter);
+        let reads = |ctx: &ParseCtx<'_>| block_options(ctx).syntax.has(Feature::FrontMatter);
 
         // When
         let before = [reads(&at_head), reads(&at_head.without_section_titles())];

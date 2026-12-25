@@ -1,0 +1,205 @@
+//! The settings that are lists of names.
+
+use std::collections::BTreeSet;
+
+use rinx_markdown::{Feature, Syntax};
+
+use super::refused::{EXTENSIONS, RULES, refusal};
+use super::setting::{Setting, SettingValue};
+
+/// Reads the names of extensions in `setting`, and hands `report` what is wrong
+/// and where.
+pub(super) fn read_extensions<P: Copy>(setting: &Setting<P>, report: &mut impl FnMut(P, String)) {
+    // MyST-Parser takes anything it can go through, and so the keys of a
+    // mapping.
+    let (SettingValue::List(items) | SettingValue::Names(items)) = &setting.value else {
+        report(setting.place, TAKES_NAMES.to_string());
+        return;
+    };
+    let _names: Vec<()> = named(items, report, |name| {
+        Err(refusal(EXTENSIONS, name)
+            .unwrap_or_else(|| "is no extension of MyST-Parser".to_string()))
+    });
+}
+
+/// The syntax that the rules named in `setting` read, or `None` when it is no
+/// list. What is wrong goes to `report`.
+pub(super) fn read_rules<P: Copy>(
+    setting: &Setting<P>,
+    report: &mut impl FnMut(P, String),
+) -> Option<Syntax> {
+    let items = listed(setting, report)?;
+    Some(named(items, report, |name| {
+        Feature::from_rule_name(name).ok_or_else(|| {
+            refusal(RULES, name).unwrap_or_else(|| "is no rule of MyST-Parser".to_string())
+        })
+    }))
+}
+
+/// The languages named in `setting`, or `None` when it is no list. What is
+/// wrong goes to `report`.
+pub(super) fn read_languages<P: Copy>(
+    setting: &Setting<P>,
+    report: &mut impl FnMut(P, String),
+) -> Option<BTreeSet<String>> {
+    let items = listed(setting, report)?;
+    Some(named(items, report, |name| Ok(name.to_string())))
+}
+
+const TAKES_NAMES: &str = "takes a list of names";
+
+/// The items of `setting`, which has to be a list.
+fn listed<'s, P: Copy>(
+    setting: &'s Setting<P>,
+    report: &mut impl FnMut(P, String),
+) -> Option<&'s [Setting<P>]> {
+    if let SettingValue::List(items) = &setting.value {
+        return Some(items);
+    }
+    report(setting.place, TAKES_NAMES.to_string());
+    None
+}
+
+/// What `find` finds by the names in `items`. What it says is wrong with one
+/// goes to `report`, as does an item that is no name.
+fn named<T, C: FromIterator<T>, P: Copy>(
+    items: &[Setting<P>],
+    report: &mut impl FnMut(P, String),
+    find: impl Fn(&str) -> Result<T, String>,
+) -> C {
+    let mut read = |item: &Setting<P>| {
+        let found = match item.text() {
+            Some(name) => find(name).map_err(|reason| format!("names `{name}`, which {reason}")),
+            None => Err(TAKES_NAMES.to_string()),
+        };
+        found.map_err(|message| report(item.place, message)).ok()
+    };
+    items.iter().filter_map(&mut read).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The list of `names`, the first at 1, the second at 2 and so on.
+    fn list(names: &[&str]) -> Vec<Setting<usize>> {
+        let items = names.iter().zip(1..);
+        items
+            .map(|(name, place)| Setting {
+                value: SettingValue::Text((*name).to_string()),
+                place,
+            })
+            .collect()
+    }
+
+    /// `value`, at 0.
+    const fn setting(value: SettingValue<usize>) -> Setting<usize> {
+        Setting { value, place: 0 }
+    }
+
+    /// What `read` reports, each with its place.
+    fn reported<T>(read: impl FnOnce(&mut dyn FnMut(usize, String)) -> T) -> (T, Vec<String>) {
+        let mut found = Vec::new();
+        let result = read(&mut |place, message| found.push(format!("{place} {message}")));
+        (result, found)
+    }
+
+    #[test]
+    fn test_every_extension_of_myst_parser_is_known() {
+        // Given — the names `check_extensions` has in 5.2.1
+        let names = "alert amsmath attrs_image attrs_inline attrs_block colon_fence deflist \
+            dollarmath fieldlist gfm_autolink html_admonition html_image linkify replacements \
+            section_ref smartquotes strikethrough substitution tasklist";
+        let names: Vec<&str> = names.split_whitespace().collect();
+
+        // When
+        let all = setting(SettingValue::List(list(&names)));
+        let ((), known) = reported(|mut report| read_extensions(&all, &mut report));
+        let wrong = setting(SettingValue::Names(list(&["a"])));
+        let ((), unknown) = reported(|mut report| read_extensions(&wrong, &mut report));
+
+        // Then
+        assert!(known.iter().all(|it| !it.contains("is no extension")));
+        assert_eq!(
+            unknown,
+            ["1 names `a`, which is no extension of MyST-Parser"]
+        );
+    }
+
+    #[test]
+    fn test_every_rule_of_myst_parser_is_known() {
+        // Given — those `create_md_parser` gives with every extension there is
+        let names = "amsmath attr autolink backticks balance_pairs block blockquote code \
+            colon_fence deflist emphasis entity escape fence fieldlist footnote_def footnote_ref \
+            fragments_join front_matter gfm_autolink_email gfm_autolink_protocol \
+            gfm_autolink_www heading hr html_block html_inline image inline lheading link \
+            linkify list math_block math_inline myst_block_break myst_line_comment myst_role \
+            myst_target newline normalize paragraph reference replacements section_ref \
+            smartquotes span strikethrough substitution_block substitution_inline table text \
+            text_join wordcount";
+
+        for name in names.split_whitespace() {
+            // When
+            let rules = setting(SettingValue::List(list(&[name])));
+            let (syntax, faults) = reported(|mut report| read_rules(&rules, &mut report));
+
+            // Then
+            assert_eq!(faults.is_empty(), syntax != Some(Syntax::NONE), "{name}");
+            assert!(!faults.concat().contains("is no rule"), "{name}");
+        }
+    }
+
+    #[test]
+    fn test_read_rules_leaves_out_what_is_wrong() {
+        // Given
+        let mut items = list(&["table", "tables", "text"]);
+        items.push(Setting {
+            value: SettingValue::Flag(true),
+            place: 4,
+        });
+        let rules = setting(SettingValue::List(items));
+
+        // When
+        let (syntax, faults) = reported(|mut report| read_rules(&rules, &mut report));
+
+        // Then
+        assert_eq!(syntax, Some(Syntax::NONE.with(Feature::Table)));
+        assert_eq!(
+            faults,
+            [
+                "2 names `tables`, which is no rule of MyST-Parser",
+                "3 names `text`, which is not supported by rinx: it reads no syntax by itself",
+                "4 takes a list of names",
+            ]
+        );
+    }
+
+    #[test]
+    fn test_read_languages_takes_any_name_in_a_list() {
+        // Given
+        let names = setting(SettingValue::List(list(&["python", "C++"])));
+        let mapping = setting(SettingValue::Names(list(&["python"])));
+
+        // When
+        let (languages, faults) = reported(|mut report| read_languages(&names, &mut report));
+        let (none, refused) = reported(|mut report| read_languages(&mapping, &mut report));
+
+        // Then
+        let expected = ["C++", "python"].map(str::to_string);
+        assert_eq!(languages, Some(BTreeSet::from(expected)));
+        assert_eq!((faults.len(), none), (0, None));
+        assert_eq!(refused, ["0 takes a list of names"]);
+    }
+
+    #[test]
+    fn test_read_extensions_takes_no_single_name() {
+        // Given
+        let name = setting(SettingValue::Text("deflist".to_string()));
+
+        // When
+        let ((), faults) = reported(|mut report| read_extensions(&name, &mut report));
+
+        // Then
+        assert_eq!(faults, ["0 takes a list of names"]);
+    }
+}

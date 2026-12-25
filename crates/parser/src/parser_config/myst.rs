@@ -4,14 +4,30 @@
 //! `conf.py`. One rinx does not have is refused by name, since leaving it out
 //! would change what a page says without a word
 //! (`docs/decisions/054-myst-markdown.md`, section 10).
+//!
+//! A page may set most of them again, under `myst:` in its front matter. Both
+//! are read by [`read_settings`], from a [`Setting`] that knows its place.
 
-use toml::{Table, Value};
+mod names;
+mod refused;
+mod setting;
+mod settings;
+
+pub(crate) use setting::{Setting, SettingValue};
+pub(crate) use settings::{Scope, read_settings};
+
+use std::collections::BTreeSet;
+
+use rinx_markdown::Syntax;
+use toml::Table;
 
 use crate::SlugPreset;
 
 /// How the Markdown documents of a library are read.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MystConfig {
+    /// `disable_syntax`: what is not read, by the names of markdown-it's rules.
+    pub disabled_syntax: Syntax,
     /// `heading_anchors`: which headings get a slug.
     pub heading_anchors: AnchorDepth,
     /// `heading_slug_func`: how it is made.
@@ -22,15 +38,32 @@ pub struct MystConfig {
     /// `all_links_external`: whether every link leads to its address as written,
     /// whatever that names in the project.
     pub all_links_external: bool,
+    /// `number_code_blocks`: the languages, as written behind a fence, whose
+    /// code has numbered lines.
+    pub number_code_blocks: BTreeSet<String>,
+    /// `title_to_header`: whether the `title` in front matter is also the
+    /// page's first heading.
+    pub title_to_header: bool,
+}
+
+impl MystConfig {
+    /// What the grammar reads.
+    #[must_use]
+    pub const fn syntax(&self) -> Syntax {
+        Syntax::MYST.without_all(self.disabled_syntax)
+    }
 }
 
 impl Default for MystConfig {
     fn default() -> Self {
         Self {
+            disabled_syntax: Syntax::NONE,
             heading_anchors: AnchorDepth::default(),
             heading_slug_func: SlugPreset::default(),
             heading_anchors_html_ids: true,
             all_links_external: false,
+            number_code_blocks: BTreeSet::new(),
+            title_to_header: false,
         }
     }
 }
@@ -57,80 +90,6 @@ impl AnchorDepth {
     }
 }
 
-/// Why a setting MyST-Parser has cannot be set.
-#[derive(Debug, Clone, Copy)]
-enum Refusal {
-    /// The step of `docs/dev/myst-roadmap.md` that brings it.
-    Step(u8),
-    /// It never will be, for this reason.
-    Never(&'static str),
-}
-
-/// What needs Sphinx's own part of MyST-Parser gone.
-const WITHOUT_SPHINX: &str = "MyST-Parser reads it only where Sphinx does not run";
-
-/// MyST-Parser's other settings, in the order of its documentation.
-const REFUSED: &[(&str, Refusal)] = &[
-    (
-        "commonmark_only",
-        Refusal::Never("a page could use nothing of rinx without directives and roles"),
-    ),
-    (
-        "gfm_only",
-        Refusal::Never("a page could use nothing of rinx without directives and roles"),
-    ),
-    ("enable_extensions", Refusal::Step(14)),
-    ("disable_syntax", Refusal::Step(14)),
-    ("links_external_new_tab", Refusal::Step(17)),
-    ("url_schemes", Refusal::Step(17)),
-    (
-        "ref_domains",
-        Refusal::Never(
-            "a link that could mean several things is reported with the roles that tell them apart",
-        ),
-    ),
-    ("fence_as_directive", Refusal::Step(17)),
-    ("number_code_blocks", Refusal::Step(14)),
-    ("title_to_header", Refusal::Step(14)),
-    (
-        "html_meta",
-        Refusal::Never("rinx writes no `<meta>` elements of a page's own"),
-    ),
-    (
-        "footnote_sort",
-        Refusal::Never("rinx does not support footnotes"),
-    ),
-    (
-        "footnote_transition",
-        Refusal::Never("rinx does not support footnotes"),
-    ),
-    ("words_per_minute", Refusal::Never("rinx counts no words")),
-    ("substitutions", Refusal::Step(16)),
-    ("sub_delimiters", Refusal::Step(16)),
-    ("linkify_fuzzy_links", Refusal::Step(16)),
-    ("dmath_allow_labels", Refusal::Step(15)),
-    ("dmath_allow_space", Refusal::Step(15)),
-    ("dmath_allow_digits", Refusal::Step(15)),
-    ("dmath_double_inline", Refusal::Step(15)),
-    (
-        "update_mathjax",
-        Refusal::Never("rinx writes MathML and needs no MathJax"),
-    ),
-    (
-        "mathjax_classes",
-        Refusal::Never("rinx writes MathML and needs no MathJax"),
-    ),
-    ("enable_checkboxes", Refusal::Step(14)),
-    ("strikethrough_single_tilde", Refusal::Step(14)),
-    ("colon_fence_exact_match", Refusal::Step(14)),
-    (
-        "suppress_warnings",
-        Refusal::Never("a comment `% noqa: code` above a block suppresses its diagnostics"),
-    ),
-    ("highlight_code_blocks", Refusal::Never(WITHOUT_SPHINX)),
-    ("inventories", Refusal::Never(WITHOUT_SPHINX)),
-];
-
 /// Reads the `[myst]` table `table`.
 ///
 /// # Errors
@@ -139,70 +98,20 @@ const REFUSED: &[(&str, Refusal)] = &[
 /// one rinx does not, or a value of the wrong kind.
 pub(super) fn read_myst_config(table: &Table) -> Result<MystConfig, Vec<String>> {
     let mut config = MystConfig::default();
-    let mut errors = Vec::new();
-    for (key, value) in table {
-        if let Err(error) = read_setting(key, value, &mut config) {
-            errors.push(format!("`myst.{key}` {error}"));
-        }
-    }
-    if errors.is_empty() {
+    let settings = table.iter();
+    let settings = settings.map(|(key, value)| (key.as_str(), (), Setting::from(value)));
+    let faults = read_settings(settings, Scope::Library, &mut config);
+    if faults.is_empty() {
         Ok(config)
     } else {
-        Err(errors)
+        Err(faults.into_iter().map(|fault| fault.message).collect())
     }
-}
-
-/// Sets what `key` names in `config` to `value`, or says what is wrong with it.
-fn read_setting(key: &str, value: &Value, config: &mut MystConfig) -> Result<(), String> {
-    match key {
-        "heading_anchors" => config.heading_anchors = read_depth(value)?,
-        "heading_slug_func" => config.heading_slug_func = read_preset(value)?,
-        "heading_anchors_html_ids" => config.heading_anchors_html_ids = read_flag(value)?,
-        "all_links_external" => config.all_links_external = read_flag(value)?,
-        _ => return Err(refusal(key)),
-    }
-    Ok(())
-}
-
-/// What a file is told that sets `key`, which is none of rinx's.
-fn refusal(key: &str) -> String {
-    let known = REFUSED.iter().find(|(name, _)| *name == key);
-    match known {
-        Some((_, Refusal::Step(step))) => {
-            format!("is not supported by rinx yet (step {step} of docs/dev/myst-roadmap.md)")
-        }
-        Some((_, Refusal::Never(reason))) => format!("is not supported by rinx: {reason}"),
-        None => "is no setting of MyST-Parser".to_string(),
-    }
-}
-
-fn read_flag(value: &Value) -> Result<bool, String> {
-    let flag = value.as_bool();
-    flag.ok_or_else(|| "takes `true` or `false`".to_string())
-}
-
-fn read_depth(value: &Value) -> Result<AnchorDepth, String> {
-    let levels = value.as_integer().and_then(|level| level.try_into().ok());
-    let depth = levels.and_then(AnchorDepth::new);
-    depth.ok_or_else(|| format!("takes a number from 0 to {}", AnchorDepth::MAX))
-}
-
-fn read_preset(value: &Value) -> Result<SlugPreset, String> {
-    if let Some(preset) = value.as_str().and_then(SlugPreset::from_name) {
-        return Ok(preset);
-    }
-    let names = SlugPreset::ALL.map(|preset| format!("\"{}\"", preset.name()));
-    let is_import = value.as_str().is_some_and(|name| name.contains('.'));
-    let reason = if is_import {
-        ", since rinx runs no Python"
-    } else {
-        ""
-    };
-    Err(format!("takes one of {}{reason}", names.join(", ")))
 }
 
 #[cfg(test)]
 mod tests {
+    use rinx_markdown::Feature;
+
     use super::*;
 
     /// What the `[myst]` table `text` holds.
@@ -226,18 +135,37 @@ mod tests {
     fn test_every_setting_is_read() {
         // Given
         let text = "heading_anchors = 2\nheading_slug_func = \"gitlab\"\n\
-                    heading_anchors_html_ids = false\nall_links_external = true\n";
+                    heading_anchors_html_ids = false\nall_links_external = true\n\
+                    disable_syntax = [\"table\"]\nnumber_code_blocks = [\"python\"]\n\
+                    title_to_header = true\nenable_extensions = []\n";
 
         // When / Then
         assert_eq!(
             read(text),
             Ok(MystConfig {
+                disabled_syntax: Syntax::NONE.with(Feature::Table),
                 heading_anchors: AnchorDepth(2),
                 heading_slug_func: SlugPreset::Gitlab,
                 heading_anchors_html_ids: false,
                 all_links_external: true,
+                number_code_blocks: BTreeSet::from(["python".to_string()]),
+                title_to_header: true,
             })
         );
+    }
+
+    #[test]
+    fn test_syntax_lacks_what_is_disabled() {
+        // Given
+        let config = read("disable_syntax = [\"table\", \"emphasis\"]").expect("valid");
+
+        // When
+        let syntax = config.syntax();
+
+        // Then
+        assert_eq!(MystConfig::default().syntax(), Syntax::MYST);
+        let expected = Syntax::MYST.without(Feature::Table);
+        assert_eq!(syntax, expected.without(Feature::Emphasis));
     }
 
     #[test]

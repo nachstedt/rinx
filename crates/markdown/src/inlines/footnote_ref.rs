@@ -6,7 +6,7 @@
 use std::ops::Range;
 
 use super::state::State;
-use crate::options::Extension;
+use crate::options::Feature;
 
 /// The first character that a label cannot go on with, for each place in the
 /// text that was asked about last.
@@ -31,7 +31,7 @@ impl NextStop {
 /// stands in.
 pub(super) fn label_end(state: &mut State, at: usize) -> Option<usize> {
     let label = at + "[^".len();
-    if !state.syntax.has(Extension::Footnote) || state.byte(at + 1) != Some(b'^') {
+    if !state.syntax.has(Feature::FootnoteReference) || state.byte(at + 1) != Some(b'^') {
         return None;
     }
     let end = state.next_stop.find(state.source, label);

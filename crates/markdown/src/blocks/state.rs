@@ -6,7 +6,7 @@ use super::quoted_lines::{Layers, Surroundings};
 use super::rule::{Interrupted, Rule};
 use crate::characters::{is_space, tab_width};
 use crate::definitions::LinkDefinition;
-use crate::options::Options;
+use crate::options::{Feature, Options};
 use crate::text::{Slice, Text, TextLine, ZeroBasedSpan};
 
 /// The state of reading one text.
@@ -30,6 +30,8 @@ pub(super) struct State<'a> {
     pub(super) list_indent: Option<usize>,
     /// How many quotes, list items and footnotes may still nest here.
     pub(super) nesting_left: usize,
+    /// Whether indentation makes code (`_code_enabled`).
+    reads_code: bool,
     /// The rules of the syntax being read, in the order they are tried.
     pub(super) rules: Vec<Rule>,
     /// The link definitions read so far.
@@ -64,6 +66,7 @@ impl<'a> State<'a> {
             block_indent: 0,
             list_indent: None,
             nesting_left: options.nesting_left,
+            reads_code: options.syntax.has(Feature::IndentedCode),
             rules: Rule::all_in(options.syntax),
             definitions: Vec::new(),
             refused_destinations: Vec::new(),
@@ -93,15 +96,26 @@ impl<'a> State<'a> {
         self.marks(line).indent < Some(self.block_indent)
     }
 
-    /// Whether `line` is indented so far that it is code, or goes on with a
-    /// paragraph.
+    /// Whether `line` is indented so far that it is code, if there is any
+    /// (`is_code_block`).
     pub(super) fn is_code(&self, line: usize) -> bool {
+        self.reads_code && self.is_far_indented(line)
+    }
+
+    /// Whether `line` is indented as far as code is.
+    fn is_far_indented(&self, line: usize) -> bool {
         self.marks(line).indent >= Some(self.block_indent + 4)
     }
 
     /// Whether `line` goes on with the paragraph above it, whatever is
-    /// written on it.
+    /// written on it. That does not depend on whether there is code.
     pub(super) fn is_lazy(&self, line: usize) -> bool {
+        self.is_far_indented(line) || self.marks(line).indent.is_none()
+    }
+
+    /// Whether `line` goes on with the link definition above it, whatever is
+    /// written on it.
+    pub(super) fn continues_definition(&self, line: usize) -> bool {
         self.is_code(line) || self.marks(line).indent.is_none()
     }
 
@@ -215,6 +229,7 @@ pub(super) fn trailing_run(text: &str, byte: u8) -> (usize, usize) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::Syntax;
     use crate::blocks::test_support::{slice, state};
 
     #[test]
@@ -259,6 +274,22 @@ mod tests {
         assert_eq!(outdented, [true, false, false, true]);
         assert_eq!(code, [false, false, true, false]);
         assert_eq!(lazy, [false, false, true, true]);
+    }
+
+    #[test]
+    fn test_indentation_makes_no_code_that_is_not_read() {
+        // Given
+        let options = Options {
+            nesting_left: 1,
+            syntax: Syntax::MYST.without(Feature::IndentedCode),
+        };
+
+        // When
+        let state = State::new("a\n    b", &options);
+
+        // Then
+        assert!(!state.is_code(1) && state.is_lazy(1));
+        assert!(!state.continues_definition(1));
     }
 
     #[test]

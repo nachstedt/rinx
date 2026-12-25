@@ -37,14 +37,22 @@ pub(crate) fn read_markdown_text(
     let raw_text = rinx_markdown::normalize(raw_text);
     let text = Text::of(&raw_text);
     let definitions = state.definitions();
-    let markup = read_markup(&text, &definitions);
+    let markup = read_markup(&text, &definitions, ctx);
     lower_markup(&text, markup, Some(map), &BTreeSet::new(), state, ctx)
 }
 
 /// The markup of `text` as the grammar reads it, whose links are looked up in
-/// `definitions`.
-pub(super) fn read_markup<'a>(text: &Text<'a>, definitions: &LinkDefinitions) -> Inlines<'a> {
-    rinx_markdown::parse_inline(text, definitions, &Options::myst(MAX_INLINE_NESTING))
+/// `definitions`, with the syntax of `ctx`.
+pub(super) fn read_markup<'a>(
+    text: &Text<'a>,
+    definitions: &LinkDefinitions,
+    ctx: &ParseCtx<'_>,
+) -> Inlines<'a> {
+    let options = Options {
+        nesting_left: MAX_INLINE_NESTING,
+        syntax: ctx.myst_config().syntax(),
+    };
+    rinx_markdown::parse_inline(text, definitions, &options)
 }
 
 /// What `markup`, that of `text`, becomes. It has no smart typography yet.

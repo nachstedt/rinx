@@ -583,7 +583,7 @@ markdown.unsupported
 ~~~~~~~~~~~~~~~~~~~~
 
 Markdown markup this build knows but does not implement yet: the front matter
-keys ``myst``, ``substitutions`` and ``html_meta``. It is shown as written.
+keys ``substitutions`` and ``html_meta``. It is shown as written.
 
 front-matter
 ------------
@@ -609,6 +609,15 @@ A part of a Markdown document's front matter that is left out and shown as
 written: a value that is too large, holds itself or has a date as the name of a
 value in it, the text beside the dashes above the front matter, or front matter
 in a list item.
+
+front-matter.invalid-setting
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A setting under ``myst:`` in the front matter of a Markdown document that has
+no effect: a name that is none of MyST-Parser's or that this build does not
+support, one only a whole library can set, or a value it does not take.
+Everything else that is set applies, but nothing in the front matter of an
+included file.
 
 footnote
 --------

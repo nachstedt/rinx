@@ -58,7 +58,11 @@ pub(in crate::directives) fn parse_highlight(
     // default rather than dropping the directive keeps the document
     // renderable, which is the parser's job; the diagnostic is what tells the
     // author.
-    let language = ResolvedLanguage::parse(invocation.argument(0)).unwrap_or_default();
+    let written = invocation.argument(0);
+    let language = ResolvedLanguage::parse(written).unwrap_or_default();
+    if let (Some(markdown), false) = (ctx.markdown_state(), written.is_empty()) {
+        markdown.highlight(written);
+    }
     let mut linenothreshold = None;
     let mut force = false;
 

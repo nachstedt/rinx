@@ -226,7 +226,44 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
    Set to ``true``, every link leads to its address as written, whatever that
    names in the project. The default is ``false``.
 
+``title_to_header``
+   Set to ``true``, the ``title`` in the front matter of a page is also its first
+   heading. It may hold markup. The default is ``false``.
+``number_code_blocks``
+   The languages whose code has numbered lines, as written behind a code fence:
+   ``["python", "c"]``. A fence without a language counts as one of the last
+   ``{highlight}`` above it, and as ``"default"`` where there is none, also in a
+   site that sets ``highlight_language``.
+``disable_syntax``
+   Syntax that is read as text, by the names of the rules of `markdown-it-py
+   <https://markdown-it-py.readthedocs.io/>`__:
+   ``autolink``, ``backticks``, ``blockquote``, ``code``, ``emphasis``,
+   ``entity``, ``escape``, ``fence``, ``footnote_def``, ``footnote_ref``,
+   ``front_matter``, ``heading``, ``hr``, ``html_block``, ``html_inline``,
+   ``image``, ``lheading``, ``link``, ``list``, ``myst_block_break``,
+   ``myst_line_comment``, ``myst_role``, ``myst_target``, ``newline``,
+   ``reference``, ``table``. ``["code"]``, for example, lets text be indented by
+   four spaces or more.
+
 Any other setting of MyST-Parser fails the build, which says why.
+
+A page may set these itself, under ``myst`` in its front matter, but for
+``heading_slug_func``:
+
+.. code-block:: markdown
+
+   ---
+   title: My page
+   myst:
+     title_to_header: true
+     disable_syntax: [html_block]
+   ---
+
+What it sets replaces what the library says, a list as a whole, for the page and
+the Markdown it includes. A setting under ``myst`` in an included file has no
+effect, and neither has one of the page for Markdown that is included in
+reStructuredText. The former is reported as ``front-matter.invalid-setting``, as
+is what is wrong in those of a page, whose other settings apply.
 
 The language server reads the same file beside a Sphinx project's ``conf.py``
 (see :ref:`vscode`).

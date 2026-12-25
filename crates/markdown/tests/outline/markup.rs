@@ -1,8 +1,8 @@
 //! The markup within a text in one line.
 
 use rinx_markdown::{
-    Inline, InlineKind, Link, LinkDefinitions, Options, Text, normalize_link, normalize_link_text,
-    parse_inline,
+    Feature, Inline, InlineKind, Link, LinkDefinitions, Options, Syntax, Text, normalize_link,
+    normalize_link_text, parse_inline,
 };
 
 use super::quoted;
@@ -11,53 +11,77 @@ use super::quoted;
 pub struct Markup {
     /// The link definitions of the document.
     pub definitions: LinkDefinitions,
+    pub syntax: Syntax,
 }
 
 impl Markup {
     /// The markup within `text`.
     pub fn outline(&self, text: &Text) -> String {
-        let inlines = parse_inline(text, &self.definitions, &Options::myst(1000));
-        assert_eq!(inlines.too_deep, None);
-        outline(&inlines.nodes)
-    }
-}
-
-/// `inlines`, a space between each two of them. Pieces of text that stand
-/// together are one, as in markdown-it.
-fn outline(inlines: &[Inline]) -> String {
-    let mut pieces = Vec::new();
-    let mut text = String::new();
-    for inline in inlines {
-        let piece = match &inline.kind {
-            InlineKind::Text(found) => {
-                text.push_str(found);
-                continue;
-            }
-            InlineKind::Escaped(character) => format!("escaped {}", quoted(&character.to_string())),
-            InlineKind::Entity(characters) => format!("entity {}", quoted(characters)),
-            InlineKind::Code(code) => {
-                format!("{} {}", "`".repeat(code.marker), quoted(&code.content))
-            }
-            InlineKind::Emphasis(content) => container("em", content),
-            InlineKind::Strong(content) => container("strong", content),
-            InlineKind::Link(link) => container_of_link("link", link),
-            InlineKind::Image(link) => container_of_link("image", link),
-            InlineKind::Autolink(found) => {
-                let destination = quoted(&normalize_link(&found.destination()));
-                let address = quoted(&normalize_link_text(&found.address));
-                format!("autolink {destination} {address}")
-            }
-            InlineKind::Role(role) => format!("role {} {}", role.name, quoted(&role.content)),
-            InlineKind::FootnoteReference(label) => format!("footnote {}", quoted(label)),
-            InlineKind::Html(html) => format!("html {}", quoted(html)),
-            InlineKind::SoftBreak => "soft".to_string(),
-            InlineKind::HardBreak => "hard".to_string(),
+        let options = Options {
+            nesting_left: 1000,
+            syntax: self.syntax,
         };
-        flush(&mut text, &mut pieces);
-        pieces.push(piece);
+        let inlines = parse_inline(text, &self.definitions, &options);
+        assert_eq!(inlines.too_deep, None);
+        self.outline_of(&inlines.nodes)
     }
-    flush(&mut text, &mut pieces);
-    pieces.join(" ")
+
+    /// `inlines`, a space between each two of them. Pieces of text that stand
+    /// together are one, as in markdown-it.
+    fn outline_of(&self, inlines: &[Inline]) -> String {
+        let mut pieces = Vec::new();
+        let mut text = String::new();
+        for inline in inlines {
+            let piece = match &inline.kind {
+                InlineKind::Text(found) => {
+                    text.push_str(found);
+                    continue;
+                }
+                InlineKind::Escaped(character) => {
+                    format!("escaped {}", quoted(&character.to_string()))
+                }
+                InlineKind::Entity(characters) => format!("entity {}", quoted(characters)),
+                InlineKind::Code(code) => {
+                    format!("{} {}", "`".repeat(code.marker), quoted(&code.content))
+                }
+                InlineKind::Emphasis(content) => self.container("em", content),
+                InlineKind::Strong(content) => self.container("strong", content),
+                InlineKind::Link(link) => self.container_of_link("link", link),
+                InlineKind::Image(link) => self.container_of_link("image", link),
+                InlineKind::Autolink(found) => {
+                    let destination = quoted(&normalize_link(&found.destination()));
+                    let address = quoted(&normalize_link_text(&found.address));
+                    format!("autolink {destination} {address}")
+                }
+                InlineKind::Role(role) => format!("role {} {}", role.name, quoted(&role.content)),
+                InlineKind::FootnoteReference(label) => format!("footnote {}", quoted(label)),
+                InlineKind::Html(html) => format!("html {}", quoted(html)),
+                InlineKind::SoftBreak if !self.syntax.has(Feature::LineEnding) => {
+                    text.push('\n');
+                    continue;
+                }
+                InlineKind::SoftBreak => "soft".to_string(),
+                InlineKind::HardBreak => "hard".to_string(),
+            };
+            flush(&mut text, &mut pieces);
+            pieces.push(piece);
+        }
+        flush(&mut text, &mut pieces);
+        pieces.join(" ")
+    }
+
+    fn container(&self, name: &str, content: &[Inline]) -> String {
+        format!("{name}( {} )", self.outline_of(content))
+    }
+
+    fn container_of_link(&self, name: &str, link: &Link) -> String {
+        let destination = quoted(&normalize_link(link.target.destination()));
+        let title = link.target.title().map_or("", |title| &title.text);
+        self.container(
+            &format!("{name} {destination} {}", quoted(title)),
+            &link.content,
+        )
+    }
 }
 
 /// Moves `text`, unless it is empty, to the end of `pieces`.
@@ -66,17 +90,4 @@ fn flush(text: &mut String, pieces: &mut Vec<String>) {
         pieces.push(quoted(text));
         text.clear();
     }
-}
-
-fn container(name: &str, content: &[Inline]) -> String {
-    format!("{name}( {} )", outline(content))
-}
-
-fn container_of_link(name: &str, link: &Link) -> String {
-    let destination = quoted(&normalize_link(link.target.destination()));
-    let title = link.target.title().map_or("", |title| &title.text);
-    container(
-        &format!("{name} {destination} {}", quoted(title)),
-        &link.content,
-    )
 }

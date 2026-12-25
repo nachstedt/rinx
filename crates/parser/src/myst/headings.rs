@@ -22,7 +22,7 @@ impl Lowering<'_, '_> {
         text: &Text,
         ctx: &ParseCtx<'_>,
     ) -> Node {
-        let markup = self.markup(text);
+        let markup = self.markup(text, ctx);
         let offset = ctx.markdown_inclusion().heading_offset;
         let signs = signs.number().saturating_add(offset);
         let slug = self.slug(signs, &markup, ctx);
@@ -58,7 +58,7 @@ impl Lowering<'_, '_> {
     /// The slug of the heading of level `signs` whose text is `markup`, unless
     /// it has none.
     fn slug(&self, signs: u8, markup: &Inlines, ctx: &ParseCtx<'_>) -> Option<HeadingSlug> {
-        let config = &ctx.parser_config().myst;
+        let config = ctx.myst_config();
         if !config.heading_anchors.covers(signs) {
             return None;
         }

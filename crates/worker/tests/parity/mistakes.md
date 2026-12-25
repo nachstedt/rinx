@@ -2,6 +2,8 @@
 title: Mistakes
 myst:
   enable_extensions: [dollarmath]
+  title_to_header: "ä"
+  heading_slug_func: gitlab
 own: &own [*own]
 abstract: |
   An abstract with ä before {nonesuch}`a role`
