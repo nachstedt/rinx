@@ -414,6 +414,7 @@ mod tests {
             vec![
                 Node::paragraph(vec![InlineNode::Strong(vec![inline("a.png", 1)])]),
                 Node::Heading {
+                    slug: None,
                     level: 1,
                     name: None,
                     text: vec![inline("a.png", 3), inline("https://e.example/b.png", 3)],

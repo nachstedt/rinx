@@ -5,11 +5,13 @@ use std::fmt::Write as _;
 
 use rinx_ast::{Named, Rubric, RubricLevel};
 
+use super::target_anchor::render_slug_anchor;
 use crate::RenderCtx;
 use crate::inline::render_inlines;
 
 /// Renders a `.. rubric::`.
 pub(super) fn render_rubric(html: &mut String, rubric: &Rubric, ctx: &mut RenderCtx<'_>) {
+    render_slug_anchor(html, rubric.slug.as_ref(), ctx);
     let tag = rubric
         .heading_level
         .map_or_else(|| "p".to_string(), heading_tag);
@@ -57,6 +59,7 @@ mod tests {
             classes: Vec::new(),
             name: None,
             implicit_name: None,
+            slug: None,
             span: None,
         }
     }

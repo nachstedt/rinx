@@ -454,6 +454,7 @@ mod tests {
     /// A heading titled `title`, its line `span` recorded in `source_map`.
     fn heading(source_map: &mut SourceMap, level: u8, title: &str, span: Option<Span>) -> Node {
         Node::Heading {
+            slug: None,
             name: None,
             level,
             text: vec![InlineNode::Text(title.to_string())],
@@ -500,6 +501,7 @@ mod tests {
         // Given
         let mut source_map = SourceMap::default();
         let mut titled = |text: Vec<InlineNode>, line| Node::Heading {
+            slug: None,
             name: None,
             level: 1,
             text,

@@ -18,7 +18,7 @@ use unicode_general_category::{GeneralCategory, get_general_category};
 /// take combining marks (`café` written with U+0301, Devanagari vowel signs),
 /// and `\w` takes connector punctuation (`‿`), all of which end a docutils
 /// name.
-pub(super) fn is_name_char(c: char) -> bool {
+pub(crate) fn is_name_char(c: char) -> bool {
     use GeneralCategory::{
         DecimalNumber, LetterNumber, LowercaseLetter, ModifierLetter, OtherLetter, OtherNumber,
         TitlecaseLetter, UppercaseLetter,

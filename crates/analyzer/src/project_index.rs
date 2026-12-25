@@ -483,6 +483,7 @@ mod tests {
             path.to_string(),
             vec![
                 Node::Heading {
+                    slug: None,
                     name: None,
                     level: 1,
                     text: vec![InlineNode::Text(path.to_string())],
