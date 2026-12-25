@@ -522,7 +522,7 @@ mod tests {
                             library(
                                 "//:index",
                                 &["index.rst"],
-                                &serde_json::json!({"allowed_docs": ["index"]}),
+                                &serde_json::json!({"allowed_docs": ["index.rst"]}),
                             ),
                             library("//:guide", &["guide.rst"], &serde_json::json!({})),
                         ],

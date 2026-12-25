@@ -7,10 +7,10 @@
 //! the navigation node's own `title` field, so the same document could be
 //! labelled differently in the two places on one page.
 
-use rinx_ast::SectionId;
+use rinx_ast::{SectionId, SourceFormat};
 use rinx_index::ProjectIndex;
 
-/// The `.html` href for `docname`, relative to the document being rendered,
+/// The `.html` href for `doc_path`, relative to the document being rendered,
 /// with `anchor` appended when one is given.
 ///
 /// `from_doc` is the site-relative logical path of the page being rendered
@@ -20,21 +20,11 @@ use rinx_index::ProjectIndex;
 /// being entity-escaped into unreadability.
 #[must_use]
 pub(crate) fn document_href(
-    docname: &str,
+    doc_path: &str,
     anchor: Option<&SectionId>,
     from_doc: &str,
 ) -> minijinja::Value {
-    let from_dir = std::path::Path::new(from_doc)
-        .parent()
-        .unwrap_or_else(|| std::path::Path::new(""));
-
-    let without_ext = docname.strip_suffix(".rst").unwrap_or(docname);
-    let target = format!("{without_ext}.html");
-    let relative = pathdiff::diff_paths(std::path::Path::new(&target), from_dir).map_or_else(
-        || target.clone(),
-        |p| p.to_string_lossy().replace('\\', "/"),
-    );
-
+    let relative = rinx_index::relative_doc_href(doc_path, from_doc).replace('\\', "/");
     let href = match anchor {
         Some(anchor) => format!("{relative}#{}", anchor.as_str()),
         None => relative,
@@ -42,15 +32,15 @@ pub(crate) fn document_href(
     minijinja::Value::from_safe_string(href)
 }
 
-/// The text a navigation entry for `docname` shows.
+/// The text a navigation entry for `doc_path` shows.
 ///
 /// Precedence, highest first: the title the author wrote on the toctree entry
 /// itself (`Getting started <intro>`); the document's own `H1`; and finally
-/// the docname, so an untitled document is still identifiable rather than
+/// its docname, so an untitled document is still identifiable rather than
 /// blank.
 #[must_use]
 pub(crate) fn document_title(
-    docname: &str,
+    doc_path: &str,
     explicit: Option<&str>,
     index: &ProjectIndex,
 ) -> String {
@@ -59,9 +49,9 @@ pub(crate) fn document_title(
     }
     index
         .document_titles
-        .get(docname)
+        .get(doc_path)
         .cloned()
-        .unwrap_or_else(|| docname.strip_suffix(".rst").unwrap_or(docname).to_string())
+        .unwrap_or_else(|| SourceFormat::docname(doc_path).to_string())
 }
 
 #[cfg(test)]
@@ -75,6 +65,15 @@ mod tests {
 
         // Then
         assert_eq!(href.to_string(), "guide/setup.html");
+    }
+
+    #[test]
+    fn test_document_href_leads_to_the_page_of_a_markdown_document() {
+        // Given / When
+        let href = document_href("guide/setup.md", None, "guide/intro");
+
+        // Then
+        assert_eq!(href.to_string(), "setup.html");
     }
 
     #[test]
@@ -143,10 +142,12 @@ mod tests {
         // Given
         let index = ProjectIndex::default();
 
-        // When
-        let title = document_title("guide/setup.rst", None, &index);
+        for doc_path in ["guide/setup.rst", "guide/setup.md"] {
+            // When
+            let title = document_title(doc_path, None, &index);
 
-        // Then — identifiable rather than blank.
-        assert_eq!(title, "guide/setup");
+            // Then — identifiable rather than blank.
+            assert_eq!(title, "guide/setup");
+        }
     }
 }

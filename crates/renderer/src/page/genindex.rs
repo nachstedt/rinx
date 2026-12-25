@@ -173,13 +173,12 @@ fn group_by_heading(groups: &BTreeMap<String, PrimaryGroup>) -> Vec<Section<'_>>
     sections
 }
 
-/// Converts a `doc_path` (`.rst`) + `anchor` into the href genindex.html — at
+/// Converts a `doc_path` + `anchor` into the href genindex.html — at
 /// the site root — uses to link there. No relative-path computation is
 /// needed beyond the extension swap, since genindex.html always lives at the
 /// site root, so every document's path relative to the root *is* its href.
 fn location_href(doc_path: &str, anchor: &str) -> String {
-    let html_path = doc_path.strip_suffix(".rst").unwrap_or(doc_path);
-    format!("{html_path}.html#{anchor}")
+    format!("{}#{anchor}", rinx_index::page_path(doc_path))
 }
 
 /// Renders one comma-separated run of location links. Link text is the
@@ -614,8 +613,9 @@ mod tests {
     }
 
     #[test]
-    fn test_location_href_swaps_rst_extension_for_html() {
+    fn test_location_href_swaps_the_source_extension_for_html() {
         // Given / When / Then
+        assert_eq!(location_href("usage.md", "id-0"), "usage.html#id-0");
         assert_eq!(
             location_href("api.rst", "py:function:foo"),
             "api.html#py:function:foo"

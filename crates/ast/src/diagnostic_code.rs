@@ -631,6 +631,13 @@ diagnostic_codes! {
     /// silently shows the whole file where one function was meant.
     LiteralIncludePyObjectUnsupported => "literalinclude.pyobject-unsupported",
 
+    // --- Documents -----------------------------------------------------------
+    /// Two documents with one name in different formats, `guide.rst` beside
+    /// `guide.md`: both would be written to `guide.html`, and nothing says
+    /// which of them a link to `guide` means. This fails the build, so
+    /// `.. noqa:` cannot silence it; rename one of the files.
+    DocumentDuplicateName => "document.duplicate-name",
+
     // --- `.. toctree::` ----------------------------------------------------
     /// A `:maxdepth:` whose value is not a positive integer. Sphinx would
     /// treat the directive as having no depth limit at all, which silently

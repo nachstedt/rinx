@@ -270,8 +270,8 @@ impl ProjectIndex {
         )
     }
 
-    /// The document at `doc_path` (a `.rst` source path), borrowed from the
-    /// index, or `None` when this site has no such document.
+    /// The document at `doc_path`, its path with its suffix, borrowed from
+    /// the index, or `None` when this site has no such document.
     #[must_use]
     pub fn find_document(&self, doc_path: &str) -> Option<&str> {
         self.documents

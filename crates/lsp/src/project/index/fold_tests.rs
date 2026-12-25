@@ -47,6 +47,58 @@ fn test_record_scanned_keeps_a_more_recent_analysis() {
 }
 
 #[test]
+fn test_index_failures_blame_both_documents_of_one_name() {
+    // Given
+    let mut folder = folder();
+    for doc_path in ["index.rst", "a.rst", "a.md"] {
+        folder.record(doc_path.to_string(), written(doc_path, ":orphan:\n"));
+    }
+
+    // When
+    let blamed: Vec<&str> = ["a.md", "a.rst", "index.rst"]
+        .into_iter()
+        .filter(|doc_path| {
+            folder
+                .index_failures(doc_path)
+                .iter()
+                .any(|failure| failure.code == rinx_ast::DiagnosticCode::DocumentDuplicateName)
+        })
+        .collect();
+
+    // Then — and none of them is a warning as well
+    assert_eq!(blamed, ["a.md", "a.rst"]);
+    assert!(index_codes(&mut folder, "a.rst").is_empty());
+}
+
+#[test]
+fn test_by_document_joins_what_is_about_one_document() {
+    // Given
+    let about = |source_path: &str, message: &str| DocumentDiagnostics {
+        source_path: source_path.to_string(),
+        diagnostics: vec![Diagnostic::at(
+            rinx_ast::DiagnosticCode::DocumentDuplicateName,
+            message,
+            None,
+        )],
+    };
+
+    // When
+    let found = by_document(vec![
+        about("a", "one"),
+        about("b", "two"),
+        about("a", "three"),
+    ]);
+
+    // Then
+    let messages: Vec<&str> = found["a"]
+        .iter()
+        .map(|diagnostic| diagnostic.message.as_str())
+        .collect();
+    assert_eq!(messages, ["one", "three"]);
+    assert_eq!(found["b"].len(), 1);
+}
+
+#[test]
 fn test_generation_changes_only_when_a_document_changes() {
     // Given
     let mut folder = folder();

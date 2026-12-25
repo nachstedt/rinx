@@ -36,7 +36,7 @@ def check(condition, message):
         print(f"ERROR: {message}")
         sys.exit(1)
 
-check(manifest["version"] == 1, f"version is {manifest['version']}, not 1")
+check(manifest["version"] == 2, f"version is {manifest['version']}, not 2")
 check(manifest["site"]["label"] == "//docs:site", f"site is {manifest['site']['label']}")
 check(libraries["//docs/features/text/default_role:configured_docs"]["default_role"] == "any",
       "configured_docs' default_role is not 'any'")
@@ -61,6 +61,8 @@ check(manifest["site"]["entity_schema"] == {"source": "docs/entities/entities.to
       "the site's schema is not recorded")
 check(manifest["site"]["search"] is True, "the site's search is not recorded")
 check([inv["name"] for inv in manifest["inventories"]] == ["python"], "the inventories are not recorded")
+check(all(name.endswith(".rst") for library in manifest["libraries"] for name in library["allowed_docs"]),
+      "a declared document is named without its suffix")
 check(list(libraries) == sorted(libraries), "the libraries are not sorted by label")
 
 def files(value):

@@ -35,17 +35,17 @@ use std::path::{Path, PathBuf};
 
 use rayon::prelude::*;
 use rinx_analyzer::{
-    DocumentAnalysis, RequiredDeclarations, build_project_index_from_analyses,
+    DocumentAnalysis, DocumentDiagnostics, RequiredDeclarations, build_project_index_from_analyses,
     required_declarations,
 };
-use rinx_ast::{Diagnostic, Document, Position, SourceMap};
+use rinx_ast::{Diagnostic, Document, Position, SourceMap, find_named_document};
 use rinx_index::{DefinitionKey, ExternalInventory, NameRange, ProjectIndex};
 use rinx_renderer::config::SiteConfig;
 
 use super::constructs::{ConstructTally, DocumentConstructs};
 use super::discover::DiscoveredProject;
 use super::inventories::{Fetched, ProjectInventories};
-use super::model::{DEFAULT_ROOT_DOC, ProjectModel, ProjectSource, RST_SUFFIX};
+use super::model::{DEFAULT_ROOT_DOC, ProjectModel, ProjectSource};
 use super::references::{DocumentUses, Resolution, UseSite, UseTarget, resolve_uses};
 use super::strictness::Strictness;
 use super::symbols::{DocumentSymbols, SymbolCandidate};
@@ -195,6 +195,7 @@ impl Definitions<'_> {
 struct Fold {
     index: ProjectIndex,
     diagnostics: BTreeMap<String, Vec<Diagnostic>>,
+    failures: BTreeMap<String, Vec<Diagnostic>>,
 }
 
 /// A project the server indexes.
@@ -519,7 +520,9 @@ impl Project {
     #[must_use]
     pub fn root_doc(&self) -> &str {
         let configured = self.model.settings.root_doc.as_str();
-        let has = |name: &str| self.documents.contains_key(&format!("{name}{RST_SUFFIX}"));
+        let has = |name: &str| {
+            find_named_document(name, |path| self.documents.get_key_value(path)).is_some()
+        };
         if matches!(self.model.source, ProjectSource::SphinxConf { .. })
             && configured == DEFAULT_ROOT_DOC
             && !has(DEFAULT_ROOT_DOC)
@@ -652,6 +655,15 @@ impl Project {
             .map_or(&[], Vec::as_slice)
     }
 
+    /// What about the document `doc_path` fails the build's `index` action,
+    /// whatever a `.. noqa:` says.
+    pub fn index_failures(&mut self, doc_path: &str) -> &[Diagnostic] {
+        self.fold()
+            .failures
+            .get(doc_path)
+            .map_or(&[], Vec::as_slice)
+    }
+
     /// The fold of the project's documents, folding them first if a document
     /// changed since the last.
     fn fold(&mut self) -> &Fold {
@@ -694,15 +706,24 @@ fn fold_documents<'f>(
         // Whole rather than pruned to what the documents name, as the
         // build's index is: the next edit may name anything.
         index.external_inventories = std::mem::take(external);
-        let mut diagnostics: BTreeMap<String, Vec<Diagnostic>> = BTreeMap::new();
-        for reported in build.diagnostics {
-            diagnostics
-                .entry(reported.source_path)
-                .or_default()
-                .extend(reported.diagnostics);
+        Fold {
+            index,
+            diagnostics: by_document(build.diagnostics),
+            failures: by_document(build.failures),
         }
-        Fold { index, diagnostics }
     })
+}
+
+/// `reported`, collected by the document each finding is about.
+fn by_document(reported: Vec<DocumentDiagnostics>) -> BTreeMap<String, Vec<Diagnostic>> {
+    let mut found: BTreeMap<String, Vec<Diagnostic>> = BTreeMap::new();
+    for reported in reported {
+        found
+            .entry(reported.source_path)
+            .or_default()
+            .extend(reported.diagnostics);
+    }
+    found
 }
 
 #[cfg(test)]

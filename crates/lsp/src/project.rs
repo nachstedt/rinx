@@ -57,8 +57,8 @@ pub use discover::{
 pub use extension_profile::ExtensionProfiles;
 pub use index::{DefinitionLocation, Definitions, IndexedDocument, Project};
 pub use inventories::Fetched;
+pub(crate) use model::DEFAULT_ROOT_DOC;
 pub use model::ProjectSettings;
-pub(crate) use model::{DEFAULT_ROOT_DOC, RST_SUFFIX};
 #[cfg(test)]
 pub use model::{LibraryModel, Listing};
 pub use model::{

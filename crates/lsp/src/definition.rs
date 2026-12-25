@@ -18,7 +18,7 @@ use rinx_renderer::{Destination, ReferenceTarget};
 use crate::position::{PositionEncoding, to_lsp_range};
 
 /// Where `target` was written: the location `site` gives for its definition,
-/// given the defining document's `.rst` path, else the start of that
+/// given the defining document's path, else the start of that
 /// document's file, whose URI `file_link` gives.
 ///
 /// `None` for a target that is no document of this site: another site's page

@@ -20,33 +20,16 @@ use rinx_ast::{
 use crate::resolve::{UnmatchedKind, expand_toctree};
 
 /// The documents a library's toctrees may name: its own and its direct
-/// dependencies', each as a `.rst` path from the source root.
-///
-/// Bazel passes the names without their extension (`rules/library.bzl`'s
-/// `local_doc_names`); entry resolution works in `.rst` paths throughout, so
-/// the extension is given once, here, rather than at every comparison.
+/// dependencies', each by its path from the source root.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct DeclaredDocuments(BTreeSet<String>);
 
 impl DeclaredDocuments {
-    /// The declared documents named `names`, with or without `.rst`.
+    /// The declared documents at `paths`, as `rules/library.bzl` passes them:
+    /// with their suffixes, which say what format each is in.
     #[must_use]
-    pub fn from_names<'a>(names: impl IntoIterator<Item = &'a str>) -> Self {
-        Self(
-            names
-                .into_iter()
-                .map(|name| {
-                    if std::path::Path::new(name)
-                        .extension()
-                        .is_some_and(|ext| ext.eq_ignore_ascii_case("rst"))
-                    {
-                        name.to_string()
-                    } else {
-                        format!("{name}.rst")
-                    }
-                })
-                .collect(),
-        )
+    pub fn at_paths<'a>(paths: impl IntoIterator<Item = &'a str>) -> Self {
+        Self(paths.into_iter().map(str::to_string).collect())
     }
 }
 
@@ -144,22 +127,35 @@ mod tests {
     }
 
     #[test]
-    fn test_from_names_gives_an_extensionless_name_its_rst_suffix() {
+    fn test_at_paths_keeps_each_path() {
         // Given / When
-        let declared = DeclaredDocuments::from_names(["docs/a", "docs/b.rst"]);
+        let declared = DeclaredDocuments::at_paths(["docs/a.rst", "docs/b.md"]);
 
         // Then
         assert_eq!(
             declared.0,
-            BTreeSet::from(["docs/a.rst".to_string(), "docs/b.rst".to_string()])
+            BTreeSet::from(["docs/a.rst".to_string(), "docs/b.md".to_string()])
         );
+    }
+
+    #[test]
+    fn test_accepts_an_entry_naming_a_declared_markdown_document() {
+        // Given
+        let doc = index_with(toctree_of(&["team_a/index"]));
+        let declared = DeclaredDocuments::at_paths(["docs/team_a/index.md"]);
+
+        // When
+        let found = undeclared_toctree_entries(&doc, &declared);
+
+        // Then
+        assert!(found.is_empty(), "{found:?}");
     }
 
     #[test]
     fn test_accepts_an_entry_naming_a_declared_document() {
         // Given
         let doc = index_with(toctree_of(&["team_a/index"]));
-        let declared = DeclaredDocuments::from_names(["docs/team_a/index"]);
+        let declared = DeclaredDocuments::at_paths(["docs/team_a/index.rst"]);
 
         // When
         let found = undeclared_toctree_entries(&doc, &declared);
@@ -216,7 +212,7 @@ mod tests {
         assert_eq!(
             found[0].subject,
             Some(DiagnosticSubject::UndeclaredToctreeEntry(
-                UndeclaredEntry::Document("docs/team_a/index.rst".to_string())
+                UndeclaredEntry::Document("docs/team_a/index".to_string())
             ))
         );
     }
@@ -242,7 +238,7 @@ mod tests {
     fn test_accepts_an_entry_written_with_its_rst_suffix() {
         // Given
         let doc = index_with(toctree_of(&["team_a/index.rst"]));
-        let declared = DeclaredDocuments::from_names(["docs/team_a/index"]);
+        let declared = DeclaredDocuments::at_paths(["docs/team_a/index.rst"]);
 
         // When
         let found = undeclared_toctree_entries(&doc, &declared);
@@ -267,7 +263,7 @@ mod tests {
     fn test_accepts_a_glob_matching_a_declared_document() {
         // Given
         let doc = index_with(globbing_toctree("team_a/*"));
-        let declared = DeclaredDocuments::from_names(["docs/team_a/index"]);
+        let declared = DeclaredDocuments::at_paths(["docs/team_a/index.rst"]);
 
         // When
         let found = undeclared_toctree_entries(&doc, &declared);
@@ -282,7 +278,7 @@ mod tests {
         // This is the case that would go unchecked if globs were expanded
         // against the whole project instead of against the declared deps.
         let doc = index_with(globbing_toctree("team_b/*"));
-        let declared = DeclaredDocuments::from_names(["docs/team_a/index"]);
+        let declared = DeclaredDocuments::at_paths(["docs/team_a/index.rst"]);
 
         // When
         let found = undeclared_toctree_entries(&doc, &declared);

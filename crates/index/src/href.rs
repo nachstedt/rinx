@@ -13,6 +13,15 @@
 //! a reader somewhere else. Both callers already depend on this crate, and
 //! [`ProjectIndex`](crate::ProjectIndex) is what either one resolves against.
 
+use rinx_ast::SourceFormat;
+
+/// The page the document at `doc_path` is written to, from the site's root:
+/// `guide/math.html` for `guide/math.rst`, and for `guide/math.md`.
+#[must_use]
+pub fn page_path(doc_path: &str) -> String {
+    format!("{}.html", SourceFormat::docname(doc_path))
+}
+
 /// The relative href from `doc_path`'s directory to `target_doc`'s rendered
 /// HTML page.
 ///
@@ -27,7 +36,7 @@ pub fn relative_doc_href(target_doc: &str, doc_path: &str) -> String {
     let current_dir = std::path::Path::new(doc_path)
         .parent()
         .unwrap_or_else(|| std::path::Path::new(""));
-    let target_html_path = std::path::Path::new(target_doc).with_extension("html");
+    let target_html_path = std::path::PathBuf::from(page_path(target_doc));
     let relative_path =
         pathdiff::diff_paths(&target_html_path, current_dir).unwrap_or(target_html_path);
     relative_path.display().to_string()
@@ -61,6 +70,14 @@ pub fn relocated_uri(uri: &str, written_in: &str, doc_path: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_page_path_gives_every_format_its_page() {
+        // When / Then
+        assert_eq!(page_path("guide/math.rst"), "guide/math.html");
+        assert_eq!(page_path("guide/math.md"), "guide/math.html");
+        assert_eq!(page_path("whatsnew/3.12.rst"), "whatsnew/3.12.html");
+    }
 
     #[test]
     fn test_relocated_uri_leads_back_to_where_it_was_written() {

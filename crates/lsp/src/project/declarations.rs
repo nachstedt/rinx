@@ -74,7 +74,7 @@ mod tests {
     /// diagrams `enabled` or not.
     fn declaring(documents: &[&str], images: &[&str], enabled: bool) -> BuildDeclarations {
         BuildDeclarations {
-            toctree_documents: DeclaredDocuments::from_names(documents.iter().copied()),
+            toctree_documents: DeclaredDocuments::at_paths(documents.iter().copied()),
             diagrams: enabled,
             bundled: Arc::new(BundledFiles {
                 images: images.iter().map(PathBuf::from).collect(),

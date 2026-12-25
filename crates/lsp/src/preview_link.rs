@@ -12,6 +12,7 @@
 //! the domain indices) has no source, and is followed nowhere.
 
 use lsp_types::{TextDocumentIdentifier, Uri};
+use rinx_ast::SourceFormat;
 use serde::{Deserialize, Serialize};
 
 /// The request asking where a link of the preview leads.
@@ -51,9 +52,12 @@ pub struct PreviewLinkResult {
 /// Where in the site an `href` leads, before anything says it exists.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum PageHref {
-    /// The page of the document named `doc_path` (`<docname>.rst`).
+    /// The page `href` is written on, which needs no looking up: its
+    /// docname may be another document's too.
+    SamePage { fragment: Option<String> },
+    /// The page of another document, called `docname`, whichever its format.
     Document {
-        doc_path: String,
+        docname: String,
         fragment: Option<String>,
     },
     /// A `:download:` file, at its path under the source root.
@@ -77,10 +81,7 @@ pub fn resolve_page_href(doc_path: &str, href: &str) -> Option<PageHref> {
         .filter(|fragment| !fragment.is_empty())
         .map(str::to_string);
     if address.is_empty() {
-        return Some(PageHref::Document {
-            doc_path: doc_path.to_string(),
-            fragment,
-        });
+        return Some(PageHref::SamePage { fragment });
     }
     let path = join_normalized(doc_path, address)?;
     if let Some(source_relative) = path.strip_prefix("_downloads/") {
@@ -89,8 +90,11 @@ pub fn resolve_page_href(doc_path: &str, href: &str) -> Option<PageHref> {
         });
     }
     let docname = path.strip_suffix(".html")?;
+    if docname == SourceFormat::docname(doc_path) {
+        return Some(PageHref::SamePage { fragment });
+    }
     Some(PageHref::Document {
-        doc_path: format!("{docname}.rst"),
+        docname: docname.to_string(),
         fragment,
     })
 }
@@ -133,9 +137,15 @@ fn join_normalized(doc_path: &str, relative: &str) -> Option<String> {
 mod tests {
     use super::*;
 
-    fn document(doc_path: &str, fragment: Option<&str>) -> PageHref {
+    fn document(docname: &str, fragment: Option<&str>) -> PageHref {
         PageHref::Document {
-            doc_path: doc_path.to_string(),
+            docname: docname.to_string(),
+            fragment: fragment.map(str::to_string),
+        }
+    }
+
+    fn same_page(fragment: Option<&str>) -> PageHref {
+        PageHref::SamePage {
             fragment: fragment.map(str::to_string),
         }
     }
@@ -146,7 +156,7 @@ mod tests {
         let resolved = resolve_page_href("guide/intro.rst", "setup.html");
 
         // Then
-        assert_eq!(resolved, Some(document("guide/setup.rst", None)));
+        assert_eq!(resolved, Some(document("guide/setup", None)));
     }
 
     #[test]
@@ -155,7 +165,7 @@ mod tests {
         let resolved = resolve_page_href("index.rst", "library/os.html");
 
         // Then
-        assert_eq!(resolved, Some(document("library/os.rst", None)));
+        assert_eq!(resolved, Some(document("library/os", None)));
     }
 
     #[test]
@@ -164,7 +174,7 @@ mod tests {
         let resolved = resolve_page_href("library/os.rst", "../index.html");
 
         // Then
-        assert_eq!(resolved, Some(document("index.rst", None)));
+        assert_eq!(resolved, Some(document("index", None)));
     }
 
     #[test]
@@ -191,10 +201,7 @@ mod tests {
         let resolved = resolve_page_href("index.rst", "library/os.html#os.getcwd");
 
         // Then
-        assert_eq!(
-            resolved,
-            Some(document("library/os.rst", Some("os.getcwd")))
-        );
+        assert_eq!(resolved, Some(document("library/os", Some("os.getcwd"))));
     }
 
     #[test]
@@ -203,7 +210,7 @@ mod tests {
         let resolved = resolve_page_href("index.rst", "setup.html?x=1#top");
 
         // Then
-        assert_eq!(resolved, Some(document("setup.rst", Some("top"))));
+        assert_eq!(resolved, Some(document("setup", Some("top"))));
     }
 
     #[test]
@@ -212,7 +219,7 @@ mod tests {
         let resolved = resolve_page_href("guide/intro.rst", "#usage");
 
         // Then
-        assert_eq!(resolved, Some(document("guide/intro.rst", Some("usage"))));
+        assert_eq!(resolved, Some(same_page(Some("usage"))));
     }
 
     #[test]
@@ -221,7 +228,18 @@ mod tests {
         let resolved = resolve_page_href("guide/intro.rst", "");
 
         // Then
-        assert_eq!(resolved, Some(document("guide/intro.rst", None)));
+        assert_eq!(resolved, Some(same_page(None)));
+    }
+
+    #[test]
+    fn test_resolve_page_href_reads_the_documents_own_page_as_itself() {
+        for doc_path in ["guide/intro.rst", "guide/intro.md"] {
+            // When
+            let resolved = resolve_page_href(doc_path, "intro.html#usage");
+
+            // Then
+            assert_eq!(resolved, Some(same_page(Some("usage"))), "{doc_path}");
+        }
     }
 
     #[test]
@@ -230,7 +248,7 @@ mod tests {
         let resolved = resolve_page_href("index.rst", "whatsnew/3.12.html");
 
         // Then
-        assert_eq!(resolved, Some(document("whatsnew/3.12.rst", None)));
+        assert_eq!(resolved, Some(document("whatsnew/3.12", None)));
     }
 
     #[test]
@@ -239,7 +257,7 @@ mod tests {
         let resolved = resolve_page_href("library/os.rst", "../genindex.html");
 
         // Then
-        assert_eq!(resolved, Some(document("genindex.rst", None)));
+        assert_eq!(resolved, Some(document("genindex", None)));
     }
 
     #[test]

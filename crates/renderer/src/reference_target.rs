@@ -39,7 +39,7 @@ pub struct ReferenceTarget {
 /// Where a [`ReferenceTarget`] is.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Destination {
-    /// A document of this site, by its `.rst` path, and the anchor on its
+    /// A document of this site, by its path, and the anchor on its
     /// page — `None` for the page itself.
     Document {
         doc_path: String,

@@ -281,7 +281,7 @@ fn version_of(path: &std::path::Path) -> u128 {
 /// `page.html` as its template, with the manifests granted.
 fn bazel_site(name: &str, template: Option<&str>) -> (Workspace, ServerState) {
     let manifest = serde_json::json!({
-        "version": 1,
+        "version": 2,
         "site": {
             "label": "//:site",
             "config": {"source": "rinx.toml"},
