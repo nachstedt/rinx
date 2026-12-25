@@ -63,10 +63,13 @@ macro_rules! child_walker {
                         visit($child::Nodes(& $($m)? item.nodes));
                     }
                 }
-                Node::DefinitionList { items } => {
+                Node::DefinitionList { items, .. } => {
                     for item in items {
                         visit($child::Inline(& $($m)? item.term));
                         visit($child::Nodes(& $($m)? item.definition));
+                        for definition in & $($m)? item.further_definitions {
+                            visit($child::Nodes(definition));
+                        }
                     }
                 }
                 Node::OptionList { items } => {
@@ -357,13 +360,16 @@ mod tests {
     fn test_for_each_child_interleaves_each_definition_term_with_its_definition() {
         // Given
         let node = Node::DefinitionList {
+            classes: Vec::new(),
             items: vec![
                 DefinitionListItem {
+                    further_definitions: Vec::new(),
                     term: text("first"),
                     definition: vec![Node::Transition { block: None }],
                     block: None,
                 },
                 DefinitionListItem {
+                    further_definitions: Vec::new(),
                     term: text("second"),
                     definition: vec![],
                     block: None,

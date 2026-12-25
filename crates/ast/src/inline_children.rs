@@ -26,6 +26,7 @@ macro_rules! children_accessor {
                 match self {
                     Self::Emphasis(content)
                     | Self::Strong(content)
+                    | Self::Strikethrough(content)
                     | Self::Hyperlink { text: content, .. } => Some(content),
                     Self::MarkdownLink(link) => Some(& $($m)? link.text),
                     Self::Text(_)
@@ -171,6 +172,7 @@ mod tests {
         match node {
             InlineNode::Emphasis(_) => "em".to_string(),
             InlineNode::Strong(_) => "strong".to_string(),
+            InlineNode::Strikethrough(_) => "struck".to_string(),
             InlineNode::Hyperlink { .. } => "link".to_string(),
             other => inline_plain_text(std::slice::from_ref(other)),
         }

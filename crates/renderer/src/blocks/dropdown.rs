@@ -441,6 +441,7 @@ mod tests {
             body: vec![Node::BulletList {
                 bullet: '*',
                 items: vec![rinx_ast::ListItem {
+                    checkbox: None,
                     nodes: vec![Node::paragraph(vec![InlineNode::Text("Item".to_string())])],
                     block: None,
                 }],

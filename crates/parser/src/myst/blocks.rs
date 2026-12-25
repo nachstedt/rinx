@@ -4,12 +4,12 @@ use std::collections::BTreeSet;
 use std::ops::Range;
 
 use rinx_ast::{
-    BlockKind as SyntaxBlockKind, Diagnostic, DiagnosticCode, Enumerator, EnumeratorFormat,
-    InlineNode, Node, TokenKind, TokenModifier, TokenModifiers,
+    BlockKind as SyntaxBlockKind, Diagnostic, DiagnosticCode, InlineNode, Node, TokenKind,
+    TokenModifier, TokenModifiers,
 };
 use rinx_markdown::{
-    Block, BlockKind, Delimiter, Document, Feature, Fence, FenceCharacter, Inlines,
-    LinkDefinitions, List, ListItem, ListKind, Options, Text, ZeroBasedPosition,
+    Block, BlockKind, Document, Feature, Fence, FenceCharacter, Inlines, LinkDefinitions, Options,
+    Text, ZeroBasedPosition,
 };
 
 use super::inlines::{lower_markup, read_markup};
@@ -267,6 +267,7 @@ impl Lowering<'_, '_> {
                 block: None,
             },
             BlockKind::List(list) => self.list(list, ctx),
+            BlockKind::DefinitionList(list) => self.definition_list(list, ctx),
             BlockKind::Html(text) => Node::RawHtml {
                 html: text.joined().into_owned(),
                 block: None,
@@ -331,36 +332,6 @@ impl Lowering<'_, '_> {
         shown_nodes(self.scanned(text, ctx), ctx)
     }
 
-    /// A list. A tight one looks like a loose one, as with Sphinx, whose page
-    /// has a `<p>` in each item of either.
-    fn list(&mut self, list: &List, ctx: &ParseCtx<'_>) -> Node {
-        let items = list
-            .items
-            .iter()
-            .map(|item| self.list_item(item, ctx))
-            .collect();
-        match list.kind {
-            ListKind::Bullet(bullet) => Node::BulletList {
-                bullet: bullet.as_char(),
-                items,
-            },
-            ListKind::Ordered { start, delimiter } => Node::EnumeratedList {
-                start: numbered_from(start, delimiter),
-                items,
-            },
-        }
-    }
-
-    /// One item of a list.
-    fn list_item(&mut self, item: &ListItem, ctx: &ParseCtx<'_>) -> rinx_ast::ListItem {
-        let nodes = self.contained(&item.blocks, item.lines.end, ctx);
-        let extent = self.lines.extent(item.marker.start(), item.lines.end, ctx);
-        rinx_ast::ListItem {
-            nodes,
-            block: ctx.record_block_lines(extent),
-        }
-    }
-
     /// Reports a transition where docutils allows none, `before` being the
     /// node above it.
     ///
@@ -394,15 +365,6 @@ impl Lowering<'_, '_> {
         let source = text.joined().trim_end().to_string();
         Node::directive(refuse_deep_source(source, first_line, self.diagnostics))
     }
-}
-
-/// The enumerator of a list counting from `start`.
-fn numbered_from(start: u32, delimiter: Delimiter) -> Enumerator {
-    let format = match delimiter {
-        Delimiter::Period => EnumeratorFormat::Period,
-        Delimiter::Parenthesis => EnumeratorFormat::RightParen,
-    };
-    Enumerator::arabic(format, start)
 }
 
 #[cfg(test)]
@@ -456,16 +418,6 @@ mod tests {
         assert_eq!(before, [true, false]);
         assert!(!reads(&at_head));
         assert_eq!(block_options(&base).nesting_left, base.nesting_left());
-    }
-
-    #[test]
-    fn test_numbered_from_keeps_the_delimiter() {
-        // Given / When
-        let markers = [Delimiter::Period, Delimiter::Parenthesis]
-            .map(|delimiter| numbered_from(7, delimiter).to_string());
-
-        // Then
-        assert_eq!(markers, ["7.", "7)"]);
     }
 
     #[test]

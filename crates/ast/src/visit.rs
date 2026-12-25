@@ -38,6 +38,7 @@ use crate::node::Node;
 /// let nodes = vec![Node::BulletList {
 ///     bullet: '-',
 ///     items: vec![ListItem {
+///         checkbox: None,
 ///         nodes: vec![Node::Comment],
 ///         block: None,
 ///     }],
@@ -152,6 +153,7 @@ mod tests {
         let nodes = vec![Node::BulletList {
             bullet: '-',
             items: vec![ListItem {
+                checkbox: None,
                 nodes: vec![Node::Transition { block: None }],
                 block: None,
             }],
@@ -222,10 +224,12 @@ mod tests {
             bullet: '*',
             items: vec![
                 ListItem {
+                    checkbox: None,
                     nodes: vec![diagram("item-one")],
                     block: None,
                 },
                 ListItem {
+                    checkbox: None,
                     nodes: vec![diagram("item-two")],
                     block: None,
                 },
@@ -243,7 +247,9 @@ mod tests {
     fn test_walk_nodes_descends_into_definition_list_definitions() {
         // Given
         let nodes = vec![Node::DefinitionList {
+            classes: Vec::new(),
             items: vec![DefinitionListItem {
+                further_definitions: Vec::new(),
                 term: vec![InlineNode::Text("term".to_string())],
                 definition: vec![diagram("nested-in-definition")],
                 block: None,
@@ -398,6 +404,7 @@ mod tests {
             body: vec![Node::BulletList {
                 bullet: '-',
                 items: vec![ListItem {
+                    checkbox: None,
                     nodes: vec![Node::directive(Directive::Admonition {
                         kind: AdmonitionKind::Warning,
                         title: None,

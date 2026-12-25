@@ -48,6 +48,8 @@ pub enum InlineKind<'a> {
     Emphasis(Vec<Inline<'a>>),
     /// `**text**` or `__text__`, whose markers are two characters each.
     Strong(Vec<Inline<'a>>),
+    /// `~~text~~`, or `~text~` where that is allowed.
+    Strikethrough(Vec<Inline<'a>>),
     /// `[text](destination)` or `[text][label]`.
     Link(Box<Link<'a>>),
     /// `![description](destination)` or `![description][label]`.

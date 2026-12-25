@@ -152,6 +152,15 @@ fn fence_of(character: char, opening: &str, text: &str) -> String {
 const MARKDOWN_CONSTRUCTS: &[(&str, Nest)] = &[
     ("Markdown bullet list", |text| beside("- ", text)),
     ("Markdown enumerated list", |text| beside("1. ", text)),
+    ("Markdown task list", |text| {
+        beside("- ", &format!("[ ] a\n\n{text}"))
+    }),
+    ("Markdown definition list", |text| {
+        format!("term\n{}", beside(": ", text))
+    }),
+    ("Markdown further definition", |text| {
+        format!("term\n: a\n{}", beside(": ", text))
+    }),
     ("Markdown quote", |text| {
         let lines = text.lines().map(|line| format!("> {line}\n"));
         lines.collect()
@@ -256,7 +265,8 @@ struct Built {
 /// extension of Markdown that nests.
 fn parse(path: &str, text: &str) -> Parsed {
     let schema = schema();
-    let extensions = "[myst]\nenable_extensions = [\"alert\", \"colon_fence\"]\n";
+    let extensions = "[myst]\nenable_extensions = [\"alert\", \"colon_fence\", \"deflist\", \
+                      \"strikethrough\", \"tasklist\"]\n";
     let config = rinx_parser::load_parser_config(extensions).expect("a valid configuration");
     let ctx = ParseCtx::with_domain(Domain::Py)
         .with_schema(&schema)

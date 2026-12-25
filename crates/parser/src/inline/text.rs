@@ -319,6 +319,7 @@ pub(super) fn unescape_node(mut node: InlineNode) -> InlineNode {
         // alias (see `link_destination`), so only the text is left.
         InlineNode::Emphasis(content)
         | InlineNode::Strong(content)
+        | InlineNode::Strikethrough(content)
         | InlineNode::Hyperlink { text: content, .. } => {
             *content = std::mem::take(content)
                 .into_iter()

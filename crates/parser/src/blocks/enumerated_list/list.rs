@@ -88,6 +88,7 @@ pub(crate) fn try_parse_enumerated_list(
             None => IndentedBlock::after_marker(lines, i, candidate.item_indent, None),
         };
         items.push(ListItem {
+            checkbox: None,
             nodes: body.parse(section_levels, diagnostics, ctx),
             block: ctx.record_block_lines(written_extent(lines, i, body.end - i, ctx)),
         });

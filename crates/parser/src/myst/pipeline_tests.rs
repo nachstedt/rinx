@@ -10,7 +10,11 @@ fn paragraph(content: &str) -> Node {
 }
 
 fn item(nodes: Vec<Node>) -> ListItem {
-    ListItem { nodes, block: None }
+    ListItem {
+        checkbox: None,
+        nodes,
+        block: None,
+    }
 }
 
 fn quote(content: Vec<Node>) -> Node {

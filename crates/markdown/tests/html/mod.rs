@@ -6,9 +6,9 @@
 mod plain_text;
 
 use rinx_markdown::{
-    Alert, Alignment, Block, BlockKind, Document, FenceCharacter, Inline, InlineKind, Link,
-    LinkDefinitions, List, ListKind, Options, Table, TableRow, Text, normalize, normalize_link,
-    normalize_link_text, parse, parse_inline,
+    Alert, Alignment, Block, BlockKind, DefinitionList, Document, FenceCharacter, Inline,
+    InlineKind, Link, LinkDefinitions, List, ListKind, Options, Table, TableRow, Text, normalize,
+    normalize_link, normalize_link_text, parse, parse_inline,
 };
 
 /// The HTML of `source`, read with `options`.
@@ -27,6 +27,7 @@ pub fn html(source: &str, options: Options) -> String {
         definitions: &definitions,
         options,
         html: String::new(),
+        checkbox: None,
     };
     writer.blocks(&blocks, false);
     writer.html
@@ -36,6 +37,8 @@ struct Writer<'d> {
     definitions: &'d LinkDefinitions,
     options: Options,
     html: String,
+    /// The box to check off before the next text, and whether it is.
+    checkbox: Option<bool>,
 }
 
 impl Writer<'_> {
@@ -83,6 +86,7 @@ impl Writer<'_> {
                 }
                 BlockKind::Alert(found) => self.alert(found),
                 BlockKind::List(list) => self.list(list),
+                BlockKind::DefinitionList(list) => self.definitions(list),
                 BlockKind::Html(text) => self.write(&[&text.joined(), "\n"]),
                 BlockKind::FrontMatter(_) => {}
                 BlockKind::Table(table) => self.table(table),
@@ -122,7 +126,10 @@ impl Writer<'_> {
             ListKind::Ordered { start: 1, .. } => ("<ol>\n".to_string(), "</ol>\n"),
             ListKind::Ordered { start, .. } => (format!("<ol start=\"{start}\">\n"), "</ol>\n"),
         };
-        self.write(&[&start]);
+        let has_tasks = list.items.iter().any(|item| item.task.is_some());
+        let class = " class=\"contains-task-list\"";
+        let start = start.trim_end_matches(">\n");
+        self.write(&[start, if has_tasks { class } else { "" }, ">\n"]);
         for item in &list.items {
             let starts_with_text = matches!(
                 item.blocks.first(),
@@ -132,11 +139,38 @@ impl Writer<'_> {
                 }) if list.tight
             );
             let is_bare = starts_with_text || item.blocks.is_empty();
-            self.write(&["<li>", if is_bare { "" } else { "\n" }]);
+            let class = item.task.map(|_| " class=\"task-list-item\"");
+            self.write(&["<li", class.unwrap_or_default(), ">"]);
+            self.write(&[if is_bare { "" } else { "\n" }]);
+            // It stands in the paragraph the item starts with.
+            self.checkbox = item.task.map(|task| task.is_done);
             self.blocks(&item.blocks, list.tight);
             self.write(&["</li>\n"]);
         }
         self.write(&[end]);
+    }
+
+    fn definitions(&mut self, list: &DefinitionList) {
+        self.write(&["<dl>\n"]);
+        for item in &list.items {
+            self.write(&["<dt>"]);
+            self.text(&item.term);
+            self.write(&["</dt>\n"]);
+            for definition in &item.definitions {
+                let starts_with_text = matches!(
+                    definition.blocks.first(),
+                    Some(Block {
+                        kind: BlockKind::Paragraph(_),
+                        ..
+                    }) if list.tight
+                );
+                let is_bare = starts_with_text || definition.blocks.is_empty();
+                self.write(&["<dd>", if is_bare { "" } else { "\n" }]);
+                self.blocks(&definition.blocks, list.tight);
+                self.write(&["</dd>\n"]);
+            }
+        }
+        self.write(&["</dl>\n"]);
     }
 
     fn table(&mut self, table: &Table) {
@@ -181,6 +215,12 @@ impl Writer<'_> {
     }
 
     fn text(&mut self, text: &Text) {
+        if let Some(is_done) = self.checkbox.take() {
+            self.write(&[
+                "<input class=\"task-list-item-checkbox\" disabled=\"\" type=\"checkbox\"",
+            ]);
+            self.write(&[if is_done { " checked=\"\"" } else { "" }, " /> "]);
+        }
         let inlines = parse_inline(text, self.definitions, &self.options);
         self.inlines(&inlines.nodes);
     }
@@ -203,6 +243,7 @@ impl Writer<'_> {
                 }
                 InlineKind::Emphasis(content) => self.element("em", content),
                 InlineKind::Strong(content) => self.element("strong", content),
+                InlineKind::Strikethrough(content) => self.element("s", content),
                 InlineKind::Link(link) => {
                     self.write(&["<a href=\"", &destination(link), "\"", &title(link), ">"]);
                     self.inlines(&link.content);

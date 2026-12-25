@@ -101,13 +101,26 @@ const UNKNOWN: &[&str] = &[
 
 /// A configuration with the extensions of the files for them.
 static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
-    let text = "[myst]\nenable_extensions = [\"alert\", \"colon_fence\"]\n";
+    let text = "[myst]\nenable_extensions = [\"alert\", \"colon_fence\", \"deflist\", \
+                \"strikethrough\", \"tasklist\"]\nstrikethrough_single_tilde = true\n";
     load_parser_config(text).expect("a valid configuration")
 });
 
 /// The attributes of docutils' nodes that are compared, where not empty. Not the
 /// `level` of a rubric, which Sphinx does not show.
-const ATTRIBUTES: [&str; 6] = ["refuri", "reftitle", "uri", "alt", "title", "start"];
+const ATTRIBUTES: [&str; 8] = [
+    "refuri", "reftitle", "uri", "alt", "title", "start", "checked", "disabled",
+];
+
+/// The nodes whose classes are compared.
+const WITH_CLASSES: [&str; 6] = [
+    "literal_block",
+    "entry",
+    "container",
+    "bullet_list",
+    "list_item",
+    "definition_list",
+];
 
 /// The title, text and nodes of each case in `file`.
 fn cases(file: &str) -> Vec<(&str, &str, &str)> {
@@ -141,6 +154,11 @@ fn docutils_outline(tree: &str) -> Vec<String> {
             lines.push(content.trim_end().to_string());
             continue;
         };
+        // rinx draws on a page alone what is only drawn there.
+        if content.contains("type=\"WARNING\"") {
+            skipped_at = Some(depth);
+            continue;
+        }
         if name == "field_list" {
             skipped_at = Some(depth);
             lines.extend(docutils_fields(tree));
@@ -156,12 +174,12 @@ fn docutils_outline(tree: &str) -> Vec<String> {
         for key in ATTRIBUTES {
             push_attribute(&mut shown, key, attribute(content, key));
         }
-        if matches!(name, "literal_block" | "entry" | "container") {
+        if WITH_CLASSES.contains(&name) {
             push_attribute(&mut shown, "classes", attribute(content, "classes"));
         }
         // Sphinx's code blocks have an attribute for what is a class in docutils.
         match attribute(content, "language") {
-            Some("default") => shown.push_str(" classes=\"code\""),
+            Some("default" | "none") => shown.push_str(" classes=\"code\""),
             Some(language) => {
                 let _ = write!(shown, " classes=\"code {language}\"");
             }
@@ -210,6 +228,13 @@ fn attribute<'a>(tag: &'a str, key: &str) -> Option<&'a str> {
     value.split('"').next()
 }
 
+/// The strings of the list `value`, in one.
+fn strings(value: &Value) -> String {
+    let strings = value.as_array().into_iter().flatten();
+    let strings: Vec<_> = strings.filter_map(Value::as_str).collect();
+    strings.join(" ")
+}
+
 /// Adds the attribute `key` to the tag `shown`, unless it is empty.
 fn push_attribute(shown: &mut String, key: &str, value: Option<&str>) {
     if let Some(value) = value.filter(|value| !value.is_empty()) {
@@ -256,8 +281,31 @@ impl Outline {
                 self.inlines(&fields["content"]);
             }
             "BulletList" => {
-                self.open("bullet_list", &[]);
+                let items = fields["items"].as_array();
+                let holds_tasks = items.is_some_and(|items| {
+                    let mut items = items.iter();
+                    items.any(|item| item["checkbox"].is_object())
+                });
+                let class = holds_tasks.then_some("contains-task-list");
+                self.open("bullet_list", &[("classes", class)]);
                 self.items(&fields["items"]);
+            }
+            "DefinitionList" => {
+                let classes = strings(&fields["classes"]);
+                self.open("definition_list", &[("classes", Some(&classes))]);
+                for item in fields["items"].as_array().into_iter().flatten() {
+                    self.open("definition_list_item", &[]);
+                    self.open("term", &[]);
+                    self.inlines(&item["term"]);
+                    let further = item["further_definitions"].as_array();
+                    for definition in [&item["definition"]]
+                        .into_iter()
+                        .chain(further.into_iter().flatten())
+                    {
+                        self.open("definition", &[]);
+                        self.blocks(definition);
+                    }
+                }
             }
             "EnumeratedList" => {
                 let start = fields["start"]["ordinal"].to_string();
@@ -284,8 +332,19 @@ impl Outline {
 
     fn items(&mut self, items: &Value) {
         for item in items.as_array().into_iter().flatten() {
-            self.open("list_item", &[]);
+            let checkbox = &item["checkbox"];
+            let class = checkbox.is_object().then_some("task-list-item");
+            self.open("list_item", &[("classes", class)]);
+            let start = self.lines.len();
             self.blocks(&item["nodes"]);
+            if checkbox.is_object() {
+                let checked = checkbox["is_checked"] == true;
+                let checked = if checked { " checked=\"checked\"" } else { "" };
+                let input = format!("<input{checked} disabled=\"disabled\">");
+                // In the paragraph that starts it.
+                let at = start + 1;
+                self.lines.splice(at..at, ["<raw>".to_string(), input]);
+            }
         }
     }
 
@@ -413,7 +472,7 @@ impl Outline {
 
     fn glossary(&mut self, entries: &Value) {
         self.open("glossary", &[]);
-        self.open("definition_list", &[]);
+        self.open("definition_list", &[("classes", Some("glossary"))]);
         for entry in entries.as_array().into_iter().flatten() {
             self.open("definition_list_item", &[]);
             for term in entry["terms"].as_array().into_iter().flatten() {
@@ -439,6 +498,11 @@ impl Outline {
                 "Literal" => {
                     self.open("literal", &[]);
                     self.text(text);
+                }
+                "Strikethrough" => {
+                    self.lines.extend(["<raw>", "<s>"].map(String::from));
+                    self.inlines(fields);
+                    self.lines.extend(["<raw>", "</s>"].map(String::from));
                 }
                 "Emphasis" | "Strong" => {
                     self.open(&kind.to_lowercase(), &[]);
@@ -565,6 +629,7 @@ fn test_the_nodes_of_the_syntax_are_those_of_myst_parser() {
 fn test_the_nodes_of_the_extensions_are_those_of_myst_parser() {
     // Given / When / Then
     assert_same_nodes_with(&EXTENDED, include_str!("myst/containers.md"), &[]);
+    assert_same_nodes_with(&EXTENDED, include_str!("myst/definition_lists.md"), &[]);
     assert_same_nodes_with(
         &EXTENDED,
         include_str!("myst/syntax_extensions.md"),

@@ -5,7 +5,7 @@ use rinx_markdown::{Feature, Syntax};
 use super::names::{read_extensions, read_languages, read_rules};
 use super::refused::{SETTINGS, refusal};
 use super::setting::{Setting, SettingValue};
-use super::{AnchorDepth, MystConfig};
+use super::{AnchorDepth, Checkboxes, MystConfig};
 use crate::SlugPreset;
 
 /// What is wrong in a file with settings.
@@ -93,6 +93,10 @@ fn set_value<P>(
         "colon_fence_exact_match" => {
             read_flag(setting).map(|on| turn(&mut config.variants, Feature::ExactColonFence, on))
         }
+        "strikethrough_single_tilde" => {
+            read_flag(setting).map(|on| turn(&mut config.variants, Feature::SingleTilde, on))
+        }
+        "enable_checkboxes" => set(&mut config.checkboxes, read_checkboxes(setting)),
         "title_to_header" => set(&mut config.title_to_header, read_flag(setting)),
         _ => return None,
     })
@@ -115,6 +119,16 @@ fn unknown_key(key: &str) -> String {
 fn read_flag<P>(setting: &Setting<P>) -> Result<bool, String> {
     let flag = setting.flag();
     flag.ok_or_else(|| "takes `true` or `false`".to_string())
+}
+
+fn read_checkboxes<P>(setting: &Setting<P>) -> Result<Checkboxes, String> {
+    read_flag(setting).map(|on| {
+        if on {
+            Checkboxes::Enabled
+        } else {
+            Checkboxes::Shown
+        }
+    })
 }
 
 fn read_depth<P>(setting: &Setting<P>) -> Result<AnchorDepth, String> {

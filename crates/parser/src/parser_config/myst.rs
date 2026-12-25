@@ -28,7 +28,8 @@ use crate::SlugPreset;
 pub struct MystConfig {
     /// `enable_extensions`: what is read besides what always is.
     pub extensions: Syntax,
-    /// `colon_fence_exact_match`: what changes how an extension reads.
+    /// `colon_fence_exact_match` and `strikethrough_single_tilde`: what changes
+    /// how an extension reads.
     pub variants: Syntax,
     /// `disable_syntax`: what is not read, by the names of markdown-it's rules.
     pub disabled_syntax: Syntax,
@@ -48,6 +49,18 @@ pub struct MystConfig {
     /// `title_to_header`: whether the `title` in front matter is also the
     /// page's first heading.
     pub title_to_header: bool,
+    /// `enable_checkboxes`: whether the box of a task can be checked off.
+    pub checkboxes: Checkboxes,
+}
+
+/// What a reader can do with the boxes of a task list.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Checkboxes {
+    /// See them.
+    #[default]
+    Shown,
+    /// Check them off, which nothing remembers.
+    Enabled,
 }
 
 impl MystConfig {
@@ -73,6 +86,7 @@ impl Default for MystConfig {
             all_links_external: false,
             number_code_blocks: BTreeSet::new(),
             title_to_header: false,
+            checkboxes: Checkboxes::default(),
         }
     }
 }
@@ -147,14 +161,17 @@ mod tests {
                     heading_anchors_html_ids = false\nall_links_external = true\n\
                     disable_syntax = [\"table\"]\nnumber_code_blocks = [\"python\"]\n\
                     title_to_header = true\nenable_extensions = [\"alert\"]\n\
-                    colon_fence_exact_match = true\n";
+                    colon_fence_exact_match = true\nenable_checkboxes = true\n\
+                    strikethrough_single_tilde = true\n";
 
         // When / Then
         assert_eq!(
             read(text),
             Ok(MystConfig {
                 extensions: Syntax::NONE.with(Feature::Alert),
-                variants: Syntax::NONE.with(Feature::ExactColonFence),
+                variants: Syntax::NONE
+                    .with(Feature::ExactColonFence)
+                    .with(Feature::SingleTilde),
                 disabled_syntax: Syntax::NONE.with(Feature::Table),
                 heading_anchors: AnchorDepth(2),
                 heading_slug_func: SlugPreset::Gitlab,
@@ -162,6 +179,7 @@ mod tests {
                 all_links_external: true,
                 number_code_blocks: BTreeSet::from(["python".to_string()]),
                 title_to_header: true,
+                checkboxes: Checkboxes::Enabled,
             })
         );
     }

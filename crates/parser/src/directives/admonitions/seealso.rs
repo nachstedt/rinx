@@ -185,7 +185,7 @@ mod tests {
         let body = only_seealso(input);
 
         // Then the body is a single DefinitionList with three term/definition items
-        let [Node::DefinitionList { items }] = &body[..] else {
+        let [Node::DefinitionList { items, .. }] = &body[..] else {
             panic!("Expected DefinitionList, got {body:?}");
         };
         assert_eq!(items.len(), 3);

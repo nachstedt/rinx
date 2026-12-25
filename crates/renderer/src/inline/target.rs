@@ -84,6 +84,7 @@ pub(crate) fn reference_target(
         InlineNode::Text(_)
         | InlineNode::Emphasis(_)
         | InlineNode::Strong(_)
+        | InlineNode::Strikethrough(_)
         | InlineNode::Literal(_)
         | InlineNode::Program(_)
         | InlineNode::Script { .. }

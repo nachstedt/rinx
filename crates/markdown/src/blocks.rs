@@ -4,6 +4,7 @@
 mod block_break;
 mod blockquote;
 mod code;
+mod deflist;
 mod fence;
 mod footnote_def;
 mod front_matter;
@@ -21,6 +22,7 @@ mod rule;
 mod state;
 mod table;
 mod target;
+mod task;
 #[cfg(test)]
 mod test_support;
 mod tokenize;

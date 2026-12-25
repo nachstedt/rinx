@@ -143,6 +143,8 @@ pub enum InlineNode {
     Emphasis(#[serde(with = "container_content")] Vec<InlineNode>),
     /// Strongly emphasized content, as [`Self::Emphasis`].
     Strong(#[serde(with = "container_content")] Vec<InlineNode>),
+    /// Struck content, which only Markdown writes (`~~content~~`).
+    Strikethrough(#[serde(with = "container_content")] Vec<InlineNode>),
     Literal(String),
     Program(String),
     /// Text set below or above the line, from `:sub:`/`:subscript:`,
@@ -679,6 +681,7 @@ pub fn inline_plain_text(nodes: &[InlineNode]) -> String {
                 // tag and its end tag it does, too.
                 InlineNode::Emphasis(_)
                 | InlineNode::Strong(_)
+                | InlineNode::Strikethrough(_)
                 | InlineNode::Hyperlink { .. } => "",
                 InlineNode::MarkdownLink(link) if !link.text.is_empty() => "",
                 // The title it shows is not known here.

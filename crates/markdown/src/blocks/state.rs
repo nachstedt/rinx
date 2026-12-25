@@ -28,6 +28,8 @@ pub(super) struct State<'a> {
     pub(super) block_indent: usize,
     /// The indentation outside the innermost list item (`listIndent`).
     pub(super) list_indent: Option<usize>,
+    /// Whether a definition of a term stands around what is read (`ddIndent`).
+    pub(super) in_definition: bool,
     /// How many quotes, list items and footnotes may still nest here.
     pub(super) nesting_left: usize,
     /// What is read.
@@ -65,6 +67,7 @@ impl<'a> State<'a> {
             layers,
             block_indent: 0,
             list_indent: None,
+            in_definition: false,
             nesting_left: options.nesting_left,
             syntax: options.syntax,
             rules: Rule::all_in(options.syntax),
@@ -147,6 +150,7 @@ impl<'a> State<'a> {
         Surroundings {
             block_indent: self.block_indent,
             list_indent: self.list_indent,
+            in_definition: self.in_definition,
             end,
         }
     }
@@ -328,6 +332,7 @@ mod tests {
             Surroundings {
                 block_indent: 4,
                 list_indent: Some(2),
+                in_definition: false,
                 end: 7
             }
         );

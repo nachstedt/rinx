@@ -103,11 +103,20 @@ pub enum Feature {
     ExactColonFence,
     /// `> [!NOTE]`.
     Alert,
+    /// A term with `: definition` below.
+    DefinitionList,
+    /// `- [ ] item`.
+    TaskList,
+    /// `~~text~~`.
+    Strikethrough,
+    /// That one may have one `~` on either side too, and three or more in a
+    /// row are text.
+    SingleTilde,
 }
 
 impl Feature {
     /// Every feature.
-    pub const ALL: [Self; 29] = [
+    pub const ALL: [Self; 33] = [
         Self::IndentedCode,
         Self::Fence,
         Self::BlockQuote,
@@ -137,6 +146,10 @@ impl Feature {
         Self::ColonFence,
         Self::ExactColonFence,
         Self::Alert,
+        Self::DefinitionList,
+        Self::TaskList,
+        Self::Strikethrough,
+        Self::SingleTilde,
     ];
 
     /// The one with this [`name`](Self::name).
@@ -155,7 +168,10 @@ impl Feature {
     /// Whether a rule of markdown-it reads it, and not just reads otherwise
     /// with it.
     const fn is_rule(self) -> bool {
-        !matches!(self, Self::ExactColonFence | Self::Alert)
+        !matches!(
+            self,
+            Self::ExactColonFence | Self::Alert | Self::TaskList | Self::SingleTilde
+        )
     }
 
     /// The name of the rule of markdown-it that reads it, or MyST-Parser's for
@@ -192,6 +208,10 @@ impl Feature {
             Self::ColonFence => "colon_fence",
             Self::ExactColonFence => "colon_fence_exact_match",
             Self::Alert => "alert",
+            Self::DefinitionList => "deflist",
+            Self::TaskList => "tasklist",
+            Self::Strikethrough => "strikethrough",
+            Self::SingleTilde => "strikethrough_single_tilde",
         }
     }
 
@@ -355,7 +375,12 @@ mod tests {
         // When / Then
         assert_eq!(rule("blockquote"), Some(Feature::BlockQuote));
         assert_eq!(rule("colon_fence"), Some(Feature::ColonFence));
-        let others = [Feature::Alert, Feature::ExactColonFence];
+        let others = [
+            Feature::Alert,
+            Feature::ExactColonFence,
+            Feature::TaskList,
+            Feature::SingleTilde,
+        ];
         for other in others {
             assert_eq!(rule(other.name()), None, "{other:?}");
             assert_eq!(Feature::from_name(other.name()), Some(other));

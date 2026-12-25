@@ -198,6 +198,7 @@ mod tests {
     fn test_of_leads_the_last_target_of_a_container_to_what_follows_it() {
         // Given
         let item = |name| ListItem {
+            checkbox: None,
             nodes: vec![paragraph(), label(name)],
             block: None,
         };

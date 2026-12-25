@@ -6,7 +6,7 @@
 //! [`block_quote`], [`data_table`], [`table_directive`] (`.. table::`, sharing
 //! [`table_shell`]'s presentation-shell helpers with `data_table`),
 //! [`doctest`], [`glossary`], [`image`], [`figure`], [`line_block`],
-//! [`option_list`], [`tables`], [`directive_error`]
+//! [`lists`], [`option_list`], [`tables`], [`directive_error`]
 //! (the two nodes a directive that could not become content degrades to),
 //! [`target_anchor`] (whether a label needs an `<a id>` of its own),
 //! [`contents`] (the
@@ -49,6 +49,7 @@ mod glossary;
 mod grid;
 mod image;
 mod line_block;
+mod lists;
 mod math;
 mod option_list;
 mod page_sections;
