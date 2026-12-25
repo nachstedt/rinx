@@ -1,7 +1,7 @@
 --- # a note beside the dashes
 title: Mistakes
 myst:
-  enable_extensions: [substitution, amsmath, dollarmath, html_image, alert, colon_fence, colon_fences, deflist, tasklist, strikethrough]
+  enable_extensions: [substitution, amsmath, dollarmath, fieldlist, alert, colon_fence, colon_fences, deflist, tasklist, strikethrough]
   strikethrough_single_tilde: 1
   title_to_header: "ä"
   substitutions: {own: "ä {{ own }} [](nonesuch.md)", 1: a}

@@ -56,7 +56,7 @@ impl ParseFileLoader for Files {
 /// takes too long there are more: a load passes, a slow parser stays slow.
 fn shortest_times(texts: &[String; 2]) -> [Duration; 2] {
     let config = "[myst]\nheading_anchors = 7\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \
-                  \"deflist\", \"dollarmath\", \"gfm_autolink\", \"linkify\", \
+                  \"deflist\", \"dollarmath\", \"gfm_autolink\", \"html_admonition\", \"html_image\", \"linkify\", \
                   \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
                   \"tasklist\"]\n\
                   [myst.substitutions]\na = \"b *c*\"\ne = \"{{ a }} {{ f }}\"\n\
@@ -185,6 +185,37 @@ fn test_time_grows_with_the_length_of_the_text() {
     for (name, before, repeated) in cases {
         assert_linear(name, |count| {
             format!("{before}{}", numbered(repeated, count / repeated.len()))
+        });
+    }
+}
+
+#[test]
+fn test_time_grows_with_the_length_of_html() {
+    // Given — what is repeated, `d#` numbered, and what stands once before it
+    let cases = [
+        ("images in HTML", "", "<img src=a.png b=c id=d#>\n"),
+        ("open tags of images", "", "<img "),
+        ("an open value of a tag", "<img src=\"", "a=\"b "),
+        ("open comments in HTML", "<img>", "<!-- "),
+        ("open elements", "", "<div class=admonition>\n"),
+        ("open raw text", "<div class=admonition>", "<script>"),
+        ("ends of nothing", "<div class=admonition><b>", "</i></b>"),
+        ("admonitions in HTML", "", "<div class=admonition>a</div>\n"),
+        (
+            "paragraphs in HTML",
+            "<div class=admonition>",
+            "<p>a<p class=title>",
+        ),
+        (
+            "a title of many lines",
+            "<div class=admonition><p class=title>",
+            "*a*\n",
+        ),
+    ];
+
+    for (name, start, repeated) in cases {
+        assert_linear(name, |count| {
+            format!("{start}{}", numbered(repeated, count / repeated.len()))
         });
     }
 }

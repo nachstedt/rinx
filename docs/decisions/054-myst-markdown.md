@@ -441,6 +441,12 @@ Raw HTML is not checked or cleaned, as in MyST-Parser: the authors of a site
 are trusted. It is left out of titles, labels and other plain text, where a
 `<br>` is a space, as a hard line break is.
 
+`html_image` and `html_admonition` make an image and an admonition of the HTML for
+them, the same nodes as `![]()` and `{admonition}`, so that the `images` attribute is
+checked. The HTML is read by a tokenizer that knows quotes, comments and elements
+like `<script>`, in one pass. It converts a piece of HTML only if that holds nothing
+else.
+
 An `<a>` in raw HTML is the author's own, so it is written even inside a link.
 Only the link rinx adds itself gives way: a heading that holds an `<a>` gets no
 link back to the `.. contents::`.
@@ -871,6 +877,17 @@ the MiniJinja that renders templates, and the parser does the rest
 65. Attributes above the caption of a `{figure}`: the id is that of the figure, and a
     class is reported, where docutils drops both. A `(label)=` above it or the table of
     `{table}` does the same.
+66. An `<img>` or `<div class="admonition">` is converted only as a whole element. One
+    whose end is missing stays HTML: the end usually stands below a blank line, with
+    Markdown between them. MyST-Parser ends the box at the blank line, and
+    leaves a `</div>` over that closes something else of the page.
+67. An `<img>` without `src` is reported and stays HTML, where MyST-Parser puts an
+    error in its place. So does, without a report, one whose address no image of
+    Markdown may have (`javascript:`).
+68. Attributes of these two that have no effect are reported, and `title` and `id`
+    count, which MyST-Parser leaves out. An empty title is "Note", as no title is.
+69. What an admonition in HTML holds is written otherwise than it is read, so all
+    reports about it point at its opening tag.
 
 ## Alternatives considered
 

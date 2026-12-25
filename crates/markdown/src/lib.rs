@@ -33,6 +33,7 @@ mod blocks;
 mod characters;
 mod definitions;
 mod html_syntax;
+mod html_tokens;
 mod inline_tree;
 mod inlines;
 mod link_syntax;
@@ -48,6 +49,7 @@ mod url;
 pub use attributes::{Attribute, AttributeName};
 pub use blocks::parse;
 pub use definitions::{LinkDefinition, LinkDefinitions, LinkLabel, LinkTitle};
+pub use html_tokens::{HtmlAttribute, HtmlTag, HtmlToken, html_tokens};
 pub use inline_tree::{
     Autolink, AutolinkKind, Code, Inline, InlineKind, InlineMath, Inlines, Link, LinkDestination,
     LinkTarget, ReferenceForm, Role, SpanOfText,

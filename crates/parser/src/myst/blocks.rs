@@ -313,10 +313,7 @@ impl Lowering<'_, '_> {
             },
             BlockKind::List(list) => self.list(list, ctx),
             BlockKind::DefinitionList(list) => self.definition_list(list, ctx),
-            BlockKind::Html(text) => Node::RawHtml {
-                html: text.joined().into_owned(),
-                block: None,
-            },
+            BlockKind::Html(text) => return self.html_block(text, ctx),
             BlockKind::Table(table) => self.table(block, table, ctx),
             BlockKind::Comment(_) | BlockKind::BlockBreak(_) => {
                 let extent = self.lines.extent(block.start(), block.lines.end, ctx);

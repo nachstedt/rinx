@@ -1,6 +1,6 @@
 ---
 myst:
-  enable_extensions: [attrs_block, attrs_inline, colon_fence, deflist]
+  enable_extensions: [attrs_block, attrs_inline, colon_fence, deflist, html_admonition, html_image]
 ---
 
 # Safety signs
@@ -87,3 +87,23 @@ A fence of colons without a directive.
 These names work as well: [](#on-blocks), [the first rule](#rule-one), [the
 steps](#steps), [the motto](#motto), [the colours](#sign-colours), [the
 code](#stop-code), [the box](#box) and [](#entry).
+
+## In HTML
+
+Pages from elsewhere often hold images and admonitions as HTML. These are read as if
+they were Markdown, so the build checks the image: <img src="snippets/machines.svg"
+alt="machines" class="small" height="2em">
+
+<img src="snippets/machines.svg" alt="The machines" width="50%" name="html-image">
+
+<div class="admonition tip" name="html-tip">
+<p class="title">Signs *and* sounds</p>
+<p>Not everybody **sees** a sign.</p>
+<p>Ring a bell as well.</p>
+</div>
+
+<div class="admonition dropdown">
+Without a title it is a note, and `dropdown` folds it.
+</div>
+
+See [](#html-tip) and [the image](#html-image).

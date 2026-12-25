@@ -13,6 +13,7 @@ mod admonition;
 mod seealso;
 mod version_change;
 
+pub(crate) use admonition::folded_by_class;
 pub(super) use admonition::{
     ADMONITION_SPEC, GENERIC_ADMONITION_SPEC, interpret_admonition, interpret_generic_admonition,
 };
