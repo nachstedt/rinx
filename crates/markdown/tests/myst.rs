@@ -2,9 +2,11 @@
 //! of it. `tests/myst/README.md` says where the files come from.
 
 mod html;
+mod merged;
 mod outline;
 mod slices;
 
+use regex::{Captures, Regex};
 use rinx_markdown::{Feature, Options, Syntax, normalize, parse};
 
 /// The cases in `file`: the title, text and expectation of each.
@@ -44,6 +46,10 @@ fn syntax_of(title: &str) -> Syntax {
     changes.fold(myst, |syntax, change| {
         let name = change.get(1..).unwrap_or_default();
         match (Feature::from_name(name), change.as_bytes().first()) {
+            _ if change == "+attrs_inline" => {
+                syntax.with(Feature::Span).with(Feature::InlineAttributes)
+            }
+            _ if change == "-attr" => syntax.without_all(Feature::of_rule("attr").expect("a rule")),
             (Some(feature), Some(b'+')) => syntax.with(feature),
             (Some(feature), Some(b'-')) => syntax.without(feature),
             _ if change == "+dollarmath" => {
@@ -99,6 +105,22 @@ const DIFFERENT: [(&str, &str); 2] = [
     ),
 ];
 
+/// `html` with the attributes of each tag in one order: the plugins write them as
+/// they come.
+fn with_sorted_attributes(html: &str) -> String {
+    let tag = Regex::new("(<[a-z0-9]+)((?: [a-z]+=\"[^\"]*\"){2,})").expect("a pattern");
+    let attribute = Regex::new(" [a-z]+=\"[^\"]*\"").expect("a pattern");
+    let sorted = |found: &Captures| {
+        let mut attributes: Vec<_> = attribute
+            .find_iter(&found[2])
+            .map(|it| it.as_str())
+            .collect();
+        attributes.sort_unstable();
+        format!("{}{}", &found[1], attributes.concat())
+    };
+    tag.replace_all(html, sorted).into_owned()
+}
+
 #[test]
 fn test_the_html_is_that_of_the_plugins() {
     // Given
@@ -145,6 +167,14 @@ fn test_the_html_is_that_of_the_plugins() {
             &[Feature::SubstitutionBlock, Feature::SubstitutionInline],
         ),
         (include_str!("myst/disable_code_block.md"), &[]),
+        (
+            include_str!("myst/attrs.md"),
+            &[
+                Feature::Span,
+                Feature::InlineAttributes,
+                Feature::BlockAttributes,
+            ],
+        ),
     ];
     let cases = files.iter().flat_map(|(file, features)| {
         let cases = cases(file).into_iter();
@@ -161,12 +191,13 @@ fn test_the_html_is_that_of_the_plugins() {
         let html = html::html(&source, options);
 
         // Then
-        let html = html.replace(" />", ">");
+        let html = with_sorted_attributes(&html.replace(" />", ">"));
         let expected = expected.replace(" />", ">").replace("\" >", "\">");
+        let expected = with_sorted_attributes(&expected);
         let is_same = html.trim_end() == expected.trim_end();
         let is_known = DIFFERENT.iter().any(|(known, _)| *known == title);
         assert_eq!(is_same, !is_known, "{title}\n{html}\n{expected}");
         compared += 1;
     }
-    assert_eq!(compared, 392);
+    assert_eq!(compared, 466);
 }

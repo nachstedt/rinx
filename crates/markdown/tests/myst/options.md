@@ -1530,3 +1530,272 @@ fence ":::{b} c" 1-4 "$${{d}}$$ $e{{$ f }}"
 paragraph 4-5 "\"{{ g }}\" '{{\"h\"}}' {{(c)}}... https://example.org/{{i}} https://example.org{{j}} [https://a.org/{{k}}](/u)"
 = "“" substitution "g" "” ‘" substitution "\"h\"" "’ " substitution "(c)" "… " autolink "https://example.org/%7B%7Bi%7D" "https://example.org/{{i}" "} " autolink "https://example.org" "https://example.org" substitution "j" " " link "/u" ""( "https://a.org/" substitution "k" )
 .
+
+Attributes behind other markup (+attrs_inline)
+.
+`a`{#i .b c="d e"}f [g](/h){.i .j} ![k](/l){width=1}{.m
+.n} <http://o>{#p}
+.
+paragraph 0-2 "`a`{#i .b c=\"d e\"}f [g](/h){.i .j} ![k](/l){width=1}{.m\n.n} <http://o>{#p}"
+= ` "a" {"c":"d e","class":"b","id":"i"} "f " link "/h" "" {"class":"i j"}( "g" ) " " image "/l" "" {"class":"m n","width":"1"}( "k" ) " " autolink "http://o" "http://o" {"id":"p"}
+.
+
+A span is what has attributes and is no link (+attrs_inline)
+.
+[a *b*]{.c} [d]{.e} [f]{} [g [h]{.i} j]{#k} [l] {.m} [n]{o}
+
+[d]: /d
+.
+paragraph 0-1 "[a *b*]{.c} [d]{.e} [f]{} [g [h]{.i} j]{#k} [l] {.m} [n]{o}"
+= span {"class":"c"}( "a " em( "b" ) ) " " link "/d" "" {"class":"e"}( "d" ) " " span( "f" ) " " span {"id":"k"}( "g " span {"class":"i"}( "h" ) " j" ) " [l] {.m} [n]{o}"
+definition 2-3 "D" "/d" ""
+.
+
+A span is no link's text but an image's (+attrs_inline)
+.
+[a [b]{.c}](/d) ![a [b]{.c}](/d) [`e`{.f}](/g)
+.
+paragraph 0-1 "[a [b]{.c}](/d) ![a [b]{.c}](/d) [`e`{.f}](/g)"
+= "[a " span {"class":"c"}( "b" ) "](/d) " image "/d" ""( "a " span {"class":"c"}( "b" ) ) " " link "/g" ""( ` "e" {"class":"f"} )
+.
+
+Attributes stand directly behind what may have some (+attrs_inline +strikethrough +dollarmath +substitution)
+.
+a{.b} *c*{.d} ~~e~~{.f} $g${.h} {{ i }}{.j} {k}`l`{.m} [^n]{.o} <p>{.q} \`r`{.s}
+.
+paragraph 0-1 "a{.b} *c*{.d} ~~e~~{.f} $g${.h} {{ i }}{.j} {k}`l`{.m} [^n]{.o} <p>{.q} \\`r`{.s}"
+= "a{.b} " em( "c" ) "{.d} " s( "e" ) "{.f} " $ "g" "{.h} " substitution "i" "{.j} " role k "l" "{.m} " footnote "n" "{.o} " html "<p>" "{.q} " escaped "`" "r`{.s}"
+.
+
+Comments in attributes (+attrs_inline)
+.
+`a`{.b % c } % .d} `e`{.f % g}
+
+`h`{.i % j}
+.
+paragraph 0-1 "`a`{.b % c } % .d} `e`{.f % g}"
+= ` "a" {"class":"b d"} " " ` "e" {"class":"f"}
+paragraph 2-3 "`h`{.i % j}"
+= ` "h" {"class":"i"}
+.
+
+What is no attribute (+attrs_inline)
+.
+`a`{.b,c} `d`{e=f.g} `h`{i="j{k"} `l`{=m} `n`{o='p'} `q`{r
+.
+paragraph 0-1 "`a`{.b,c} `d`{e=f.g} `h`{i=\"j{k\"} `l`{=m} `n`{o='p'} `q`{r"
+= ` "a" "{.b,c} " ` "d" "{e=f.g} " ` "h" "{i=\"j{k\"} " ` "l" "{=m} " ` "n" "{o='p'} " ` "q" "{r"
+.
+
+Behind addresses without brackets (+attrs_inline +gfm_autolink)
+.
+me@example.org{.a} www.example.org {.b}
+.
+paragraph 0-1 "me@example.org{.a} www.example.org {.b}"
+= autolink "mailto:me@example.org" "me@example.org" {"class":"a"} " " autolink "http://www.example.org" "www.example.org" " {.b}"
+.
+
+In curly quotes (+attrs_inline +smartquotes)
+.
+"[a "b"]{.c} 'd'"
+.
+paragraph 0-1 "\"[a \"b\"]{.c} 'd'\""
+= "“" span {"class":"c"}( "a “b”" ) " ‘d’”"
+.
+
+Of images alone (+attrs_image)
+.
+![a](/b){.c}{.d} [e](/f){.g} `h`{.i} [j]{.k}
+.
+paragraph 0-1 "![a](/b){.c}{.d} [e](/f){.g} `h`{.i} [j]{.k}"
+= image "/b" "" {"class":"c d"}( "a" ) " " link "/f" ""( "e" ) "{.g} " ` "h" "{.i} [j]{.k}"
+.
+
+Not without their rule (+attrs_inline -attr)
+.
+`a`{.b} [c]{.d}{.e}
+.
+paragraph 0-1 "`a`{.b} [c]{.d}{.e}"
+= ` "a" "{.b} " span {"class":"d"}( "c" ) "{.e}"
+.
+
+Nor spans without theirs (+attrs_inline -span)
+.
+`a`{.b} [c]{.d}
+.
+paragraph 0-1 "`a`{.b} [c]{.d}"
+= ` "a" {"class":"b"} " [c]{.d}"
+.
+
+Attributes above blocks (+attrs_block)
+.
+{#a .b}
+{.c d=e}
+f
+
+{.g}
+
+- {.h}
+  i
+
+{.j}
+> k
+
+{.l}
+# m
+
+{.n}
+```o
+p
+```
+
+{.q}
+r | s
+--|--
+
+{.t}
+1. u
+.
+paragraph 2-3 "f" {"class":"b c","d":"e","id":"a"}
+= "f"
+list - 6-9 {"class":"g"}
+ item - 6-9
+  text 7-8 "i" {"class":"h"}
+  = "i"
+quote 10-11 {"class":"j"}
+ paragraph 10-11 "k"
+ = "k"
+heading1 13-14 "m" {"class":"l"}
+= "m"
+fence "```o" 16-19 "p" {"class":"n"}
+table 21-23 {"class":"q"}
+ row 21-22
+  cell 21-22 "r"
+  = "r"
+  cell 21-22 "s"
+  = "s"
+list 1. 25-26 {"class":"t"}
+ item 1. 25-26
+  text 25-26 "u"
+  = "u"
+.
+
+They do not end a paragraph (+attrs_block)
+.
+a
+{.b}
+
+{.c}
+d
+{.e}
+.
+paragraph 0-2 "a\n{.b}"
+= "a" soft "{.b}"
+paragraph 4-6 "d\n{.e}" {"class":"c"}
+= "d" soft "{.e}"
+.
+
+They are about nothing at the end (+attrs_block)
+.
+> a
+>
+> {.b}
+
+c
+
+{.d}
+.
+quote 0-3
+ paragraph 0-1 "a"
+ = "a"
+paragraph 4-5 "c"
+= "c"
+.
+
+They pass over link definitions (+attrs_block)
+.
+{.a}
+[b]: /c
+
+d
+.
+paragraph 3-4 "d" {"class":"a"}
+= "d"
+definition 1-2 "B" "/c" ""
+.
+
+Attributes above other blocks (+attrs_block +deflist +dollarmath +alert +colon_fence)
+.
+{.a}
+***
+
+{.b}
+% c
+
+{.d}
+(e)=
+{.f}
++++
+{.g}
+h
+: i
+
+{.j}
+$$k$$
+
+{.l}
+> [!NOTE]
+> m
+
+{.n}
+:::{o}
+:::
+
+{.p}
+<div>
+.
+hr 1-2 {"class":"a"}
+comment 4-5 " c" {"class":"b"}
+target "e" 7-8 {"class":"d"}
+break "" 9-10 {"class":"f"}
+definitions 11-14 {"class":"g"}
+ term 11 "h"
+ = "h"
+ definition -14
+  text 12-13 "i"
+  = "i"
+math 15-16 "k" {"class":"j"}
+alert note 18-20 {"class":"l"}
+ paragraph 19-20 "m"
+ = "m"
+fence ":::{o}" 22-24 "" {"class":"n"}
+html 26-27 "<div>" {"class":"p"}
+.
+
+What is no line of attributes (+attrs_block)
+.
+{.a
+
+{a}
+
+    {.b}
+
+b {.c}
+.
+paragraph 0-1 "{.a"
+= "{.a"
+paragraph 2-3 "{a}"
+= "{a}"
+code 4-5 "{.b}"
+paragraph 6-7 "b {.c}"
+= "b {.c}"
+.
+
+Without their rule (+attrs_block -attr)
+.
+{.a}
+b
+.
+paragraph 0-2 "{.a}\nb"
+= "{.a}" soft "b"
+.

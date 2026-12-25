@@ -1,8 +1,8 @@
 //! The same for the markup within a text.
 
 use rinx_markdown::{
-    Feature, Inline, InlineKind, Link, LinkTarget, Options, ReferenceForm, Text, ZeroBasedPosition,
-    ZeroBasedSpan, parse_inline,
+    Attribute, AttributeName, Feature, Inline, InlineKind, Link, LinkTarget, Options,
+    ReferenceForm, Text, ZeroBasedPosition, ZeroBasedSpan, parse_inline,
 };
 
 use super::Source;
@@ -88,7 +88,7 @@ impl Source<'_> {
             InlineKind::Entity(_) => self.check_ends(span, "&", ";"),
             InlineKind::Code(code) => {
                 let marker = "`".repeat(code.marker);
-                self.check_ends(span, &marker, &marker);
+                self.check_attributed(span, &marker, &marker, &code.attributes);
             }
             InlineKind::Substitution(_) => self.check_ends(span, "{{", "}}"),
             InlineKind::Math(math) => {
@@ -113,10 +113,20 @@ impl Source<'_> {
             InlineKind::Image(link) => self.check_link(span, "![", link, false),
             InlineKind::Autolink(found) => {
                 if self.from(span.start).starts_with('<') {
-                    self.check_ends(span, &format!("<{}>", found.address), ">");
+                    let written = format!("<{}>", found.address);
+                    self.check_attributed(span, &written, ">", &found.attributes);
                 } else {
-                    self.check_ends(span, &found.address, &found.address);
+                    let address = &found.address;
+                    self.check_attributed(span, address, address, &found.attributes);
                 }
+            }
+            InlineKind::Span(found) => {
+                self.check_ends(span, "[", "}");
+                self.check_attributes(&found.attributes);
+                let start = after(span.start, 1);
+                let end = found.content.last().map_or(start, |last| last.span.end);
+                assert!(!is_whole || self.from(end).starts_with("]{"));
+                self.check_content(ZeroBasedSpan { start, end }, &found.content, is_whole);
             }
             InlineKind::Role(role) => {
                 let marker = "`".repeat(role.marker);
@@ -206,7 +216,7 @@ impl Source<'_> {
         let target = self.from(link.content_span.end);
         match &link.target {
             LinkTarget::Inline { destination, title } => {
-                self.check_ends(span, open, ")");
+                self.check_attributed(span, open, ")", &link.attributes);
                 assert!(target.starts_with("]("), "{link:?}");
                 let mut at = after(link.content_span.end, 2);
                 if let Some(destination) = destination {
@@ -226,7 +236,7 @@ impl Source<'_> {
                 form,
                 label_span,
             } => {
-                self.check_ends(span, open, "]");
+                self.check_attributed(span, open, "]", &link.attributes);
                 assert_eq!(
                     self.definitions.get(&definition.label).as_ref(),
                     Some(definition)
@@ -240,6 +250,40 @@ impl Source<'_> {
                 assert!(self.is_next(start, label_span.start));
                 assert!(self.from(label_span.end).starts_with(']'), "{link:?}");
             }
+        }
+    }
+
+    /// Checks the ends of `span`, which are those of `attributes` if there are any.
+    fn check_attributed(
+        &self,
+        span: ZeroBasedSpan,
+        start: &str,
+        end: &str,
+        attributes: &[Attribute],
+    ) {
+        self.check_ends(span, start, "");
+        // Braces with nothing in them give no attribute.
+        assert!(
+            self.ends_with(span, end) || self.ends_with(span, "}"),
+            "{span:?}"
+        );
+        self.check_attributes(attributes);
+    }
+
+    /// Checks that each of `attributes` stands where it says.
+    pub(super) fn check_attributes(&self, attributes: &[Attribute]) {
+        for found in attributes {
+            let (sign, key) = match &found.name {
+                AttributeName::Id => ("#", "id"),
+                AttributeName::Class => (".", "class"),
+                AttributeName::Key(key) => ("", key.as_str()),
+            };
+            let has_sign = !sign.is_empty() && self.first(found.span) == sign;
+            self.check_ends(found.span, if has_sign { sign } else { key }, "");
+            let mut lines = found.value.split('\n');
+            let first = lines.next().unwrap_or_default();
+            let last = lines.next_back().unwrap_or(first).trim_start();
+            self.check_ends(found.value_span, first, last);
         }
     }
 
@@ -259,13 +303,18 @@ impl Source<'_> {
             written.starts_with(start) || written.replace("\\|", "|").starts_with(start),
             "{start} at {span:?}"
         );
+        assert!(
+            self.ends_with(span, end),
+            "{end} before the end of {span:?}"
+        );
+    }
+
+    /// Whether `end` stands before the end of `span`, as in [`check_ends`](Self::check_ends).
+    fn ends_with(&self, span: ZeroBasedSpan, end: &str) -> bool {
         let rest = self.from(span.end);
         let line = self.lines[span.end.line];
         let before = &line[..line.len() - rest.len()];
-        assert!(
-            before.ends_with(end) || before.replace("\\|", "|").ends_with(end),
-            "{end} before the end of {span:?}"
-        );
+        before.ends_with(end) || before.replace("\\|", "|").ends_with(end)
     }
 }
 

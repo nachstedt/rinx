@@ -16,6 +16,7 @@
 //! `smartquotes` then goes over the tree, as a quote may have its other half
 //! behind any markup.
 
+mod attributes;
 mod autolink;
 mod backticks;
 mod balance_pairs;

@@ -28,6 +28,7 @@
 //! here are called [`ZeroBasedPosition`] and [`ZeroBasedSpan`]. Text a block
 //! holds is a [`Text`]: slices of the source, each knowing where it stands.
 
+mod attributes;
 mod blocks;
 mod characters;
 mod definitions;
@@ -44,11 +45,12 @@ mod tree;
 mod unescape;
 mod url;
 
+pub use attributes::{Attribute, AttributeName};
 pub use blocks::parse;
 pub use definitions::{LinkDefinition, LinkDefinitions, LinkLabel, LinkTitle};
 pub use inline_tree::{
     Autolink, AutolinkKind, Code, Inline, InlineKind, InlineMath, Inlines, Link, LinkDestination,
-    LinkTarget, ReferenceForm, Role,
+    LinkTarget, ReferenceForm, Role, SpanOfText,
 };
 pub use inlines::parse_inline;
 pub use normalize::normalize;

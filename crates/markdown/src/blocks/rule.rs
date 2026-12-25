@@ -2,9 +2,9 @@
 
 use super::state::State;
 use super::{
-    amsmath, block_break, blockquote, code, deflist, fence, footnote_def, front_matter, heading,
-    hr, html_block, lheading, line_comment, list, math_block, paragraph, reference, substitution,
-    table, target,
+    amsmath, attributes, block_break, blockquote, code, deflist, fence, footnote_def, front_matter,
+    heading, hr, html_block, lheading, line_comment, list, math_block, paragraph, reference,
+    substitution, table, target,
 };
 use crate::options::{Feature, Syntax};
 use crate::tree::{BlockKind, FenceCharacter};
@@ -20,6 +20,7 @@ pub(super) enum Rule {
     Substitution,
     MathBlock,
     ColonFence,
+    Attributes,
     Fence,
     LineComment,
     AmsMath,
@@ -69,13 +70,14 @@ impl<'a> From<Option<BlockKind<'a>>> for Read<'a> {
 
 impl Rule {
     /// The rules, in the order they are tried.
-    const ALL: [Self; 21] = [
+    const ALL: [Self; 22] = [
         Self::FrontMatter,
         Self::Table,
         Self::Code,
         Self::Substitution,
         Self::MathBlock,
         Self::ColonFence,
+        Self::Attributes,
         Self::Fence,
         Self::LineComment,
         Self::AmsMath,
@@ -108,6 +110,7 @@ impl Rule {
             Self::Substitution => Feature::SubstitutionBlock,
             Self::MathBlock => Feature::MathBlock,
             Self::ColonFence => Feature::ColonFence,
+            Self::Attributes => Feature::BlockAttributes,
             Self::Fence => Feature::Fence,
             Self::LineComment => Feature::LineComment,
             Self::AmsMath => Feature::AmsMath,
@@ -150,6 +153,7 @@ impl Rule {
             | Self::Code
             | Self::Substitution
             | Self::MathBlock
+            | Self::Attributes
             | Self::Reference
             | Self::Lheading
             | Self::Paragraph => false,
@@ -164,6 +168,7 @@ impl Rule {
             Self::FrontMatter => first == b'-',
             Self::MathBlock => first == b'$',
             Self::ColonFence => first == b':',
+            Self::Attributes => first == b'{',
             Self::Fence => matches!(first, b'`' | b'~'),
             Self::LineComment => first == b'%',
             Self::AmsMath => first == b'\\',
@@ -209,6 +214,7 @@ impl Rule {
             | Self::Code
             | Self::Substitution
             | Self::MathBlock
+            | Self::Attributes
             | Self::Reference
             | Self::Lheading
             | Self::Paragraph => false,
@@ -225,6 +231,7 @@ impl Rule {
             Self::Substitution => substitution::read(state, start).into(),
             Self::MathBlock => math_block::read(state, start, end).into(),
             Self::ColonFence => fence::read(state, start, end, &[Colon]).into(),
+            Self::Attributes => attributes::read(state, start).into(),
             Self::Fence => fence::read(state, start, end, &[Backtick, Tilde]).into(),
             Self::LineComment => line_comment::read(state, start, end).into(),
             Self::AmsMath => amsmath::read(state, start, end).into(),
@@ -358,6 +365,7 @@ mod tests {
             "__",
             "++",
             "{a}}",
+            ".a}",
             "a)=",
             "(a)=",
             " a",
