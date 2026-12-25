@@ -97,15 +97,13 @@ if grep -q 'no-search' "$SITE/$PAGE"; then
     echo "ERROR: the field :no-search: is shown on the page."
     exit 1
 fi
-if [ "$(grep -c . "bazel-bin/docs/site.search/$PAGE")" != 3 ]; then
-    echo "ERROR: Pagefind reads text of a page with :no-search:."
-    exit 1
-fi
 if grep -q "\"$PAGE\"" "$SITE/search_symbols.js"; then
     echo "ERROR: a page with :no-search: and no objects is in search_symbols.js."
     exit 1
 fi
-# One index, in German, of every page but the one left out.
+# One index, in German, of every page but the one left out. Not the page
+# Pagefind reads, docs/site.search/$PAGE: Bazel leaves an intermediate file out
+# of bazel-bin when the actions reading it come from the disk cache.
 if ! grep -q '"languages":{"de-de":{[^}]*"page_count":'"$((PAGES - 1))}}" \
     "$SITE/_search/pagefind-entry.json"; then
     echo "ERROR: the index is not a German one of $((PAGES - 1)) pages:"
