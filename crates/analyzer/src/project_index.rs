@@ -242,6 +242,7 @@ mod tests {
                 target: rinx_ast::MarkdownTarget::Path(rinx_ast::FragmentedPath::new(path)),
                 title: None,
                 span: None,
+                classes: Vec::new(),
             }))
         };
         let text = vec![link("a.md"), link("b.txt"), link("c.txt")];

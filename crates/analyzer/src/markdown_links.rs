@@ -112,6 +112,7 @@ mod tests {
                     target,
                     title: None,
                     span: None,
+                    classes: Vec::new(),
                 }))
             })
             .collect();

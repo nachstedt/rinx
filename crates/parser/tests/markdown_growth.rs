@@ -55,7 +55,7 @@ impl ParseFileLoader for Files {
 /// the texts in turn, so that a load on the machine meets both. While the second
 /// takes too long there are more: a load passes, a slow parser stays slow.
 fn shortest_times(texts: &[String; 2]) -> [Duration; 2] {
-    let config = "[myst]\nheading_anchors = 7\nenable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \
+    let config = "[myst]\nheading_anchors = 7\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_inline\", \"colon_fence\", \
                   \"deflist\", \"dollarmath\", \"gfm_autolink\", \"linkify\", \
                   \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
                   \"tasklist\"]\n\
@@ -127,6 +127,10 @@ fn test_time_grows_with_the_length_of_the_text() {
         ("escapes", "", "\\*"),
         ("quotation marks", "", "\"a\" "),
         ("open quotation marks", "", "'a \""),
+        ("attributes", "", "`a`{#a# .b c=d l=e} [f *g*]{h=i}\n"),
+        ("open attributes", "", "`a`{b=\"c "),
+        ("spans in one another", "", "["),
+        ("attributes of nothing", "", "{.a} "),
         ("dashes and periods", "", "a--b... "),
         ("addresses", "", "a.de www.b.de/( http://c "),
         ("addresses in a link", "[", "a@b.de *www.b.de["),
@@ -181,6 +185,25 @@ fn test_time_grows_with_the_length_of_the_text() {
     for (name, before, repeated) in cases {
         assert_linear(name, |count| {
             format!("{before}{}", numbered(repeated, count / repeated.len()))
+        });
+    }
+}
+
+#[test]
+fn test_time_grows_with_the_number_of_attributes_of_one_element() {
+    // Given — what has them, and what is repeated, `a#` numbered
+    let cases = [
+        ("a class", "`a`", ".b "),
+        ("different classes", "[a]", ".a# "),
+        ("ids", "[a]", "#a# "),
+        ("sizes", "![a](b.png)", "w=x w=1 "),
+        ("what is none", "[a](https://b.org)", "a#=c "),
+    ];
+
+    for (name, element, repeated) in cases {
+        assert_linear(name, |count| {
+            let attributes = numbered(repeated, count / repeated.len());
+            format!("{element}{{{attributes}}}\n")
         });
     }
 }

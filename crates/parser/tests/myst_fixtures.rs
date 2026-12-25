@@ -40,6 +40,12 @@ const DIFFERENT_EXTENSIONS: &[(&str, &str)] = &[(
     "docutils alone colours code in the nodes, Sphinx on the page as rinx does",
 )];
 
+/// Those of `settings.md`.
+const DIFFERENT_SETTINGS: &[(&str, &str)] = &[(
+    "[attrs_image] --myst-enable-extensions=attrs_image",
+    "it is what the documentation says to be superseded, not each page",
+)];
+
 /// Those of `docutil_directives.md`.
 const DIFFERENT_DOCUTILS_DIRECTIVES: &[(&str, &str)] = &[
     (
@@ -101,7 +107,7 @@ const UNKNOWN: &[&str] = &[
 
 /// A configuration with the extensions of the files for them.
 static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
-    let text = "[myst]\nenable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \"deflist\", \"dollarmath\", \
+    let text = "[myst]\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_inline\", \"colon_fence\", \"deflist\", \"dollarmath\", \
                 \"gfm_autolink\", \"linkify\", \
                 \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
                 \"tasklist\"]\nstrikethrough_single_tilde = true\n";
@@ -110,12 +116,17 @@ static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
 
 /// The attributes of docutils' nodes that are compared, where not empty. Not the
 /// `level` of a rubric, which Sphinx does not show.
-const ATTRIBUTES: [&str; 8] = [
-    "refuri", "reftitle", "uri", "alt", "title", "start", "checked", "disabled",
+const ATTRIBUTES: [&str; 13] = [
+    "refuri", "reftitle", "uri", "alt", "title", "start", "checked", "disabled", "width", "height",
+    "align", "target", "rel",
 ];
 
 /// The nodes whose classes are compared.
-const WITH_CLASSES: [&str; 6] = [
+const WITH_CLASSES: [&str; 10] = [
+    "inline",
+    "literal",
+    "reference",
+    "image",
     "literal_block",
     "entry",
     "container",
@@ -141,7 +152,10 @@ fn cases(file: &str) -> Vec<(&str, &str, &str)> {
 fn docutils_outline(tree: &str) -> Vec<String> {
     let mut lines = Vec::new();
     let mut skipped_at = None;
-    for line in tree.lines().skip(1).filter(|line| !line.trim().is_empty()) {
+    // Behind the nodes some files have what docutils reports.
+    let nodes = tree.lines().skip(1);
+    let nodes = nodes.filter(|line| !line.trim().is_empty() && !line.starts_with("<string>:"));
+    for line in nodes {
         let content = line.trim_start();
         let depth = line.len() - content.len();
         if skipped_at.is_some_and(|skipped| depth > skipped) {
@@ -184,7 +198,8 @@ fn docutils_outline(tree: &str) -> Vec<String> {
             push_attribute(&mut shown, "classes", attribute(content, "classes"));
         }
         // Sphinx's code blocks have an attribute for what is a class in docutils.
-        match attribute(content, "language") {
+        let language = attribute(content, "language").filter(|_| name == "literal_block");
+        match language {
             Some("default" | "none") => shown.push_str(" classes=\"code\""),
             Some(language) => {
                 let _ = write!(shown, " classes=\"code {language}\"");
@@ -406,12 +421,12 @@ impl Outline {
             "VersionChange" => {
                 self.open("versionmodified", &[]);
                 self.open("paragraph", &[]);
-                self.open("inline", &[]);
-                let label = match fields["kind"].as_str() {
-                    Some("added") => "Added in",
-                    Some("changed") => "Changed in",
-                    _ => "Deprecated since",
+                let (label, class) = match fields["kind"].as_str() {
+                    Some("added") => ("Added in", "versionmodified added"),
+                    Some("changed") => ("Changed in", "versionmodified changed"),
+                    _ => ("Deprecated since", "versionmodified deprecated"),
                 };
+                self.open("inline", &[("classes", Some(class))]);
                 let version = fields["version"].as_str().unwrap_or_default();
                 self.lines.push(format!("{label} version {version}."));
                 self.blocks(&fields["body"]);
@@ -473,10 +488,21 @@ impl Outline {
 
     fn image(&mut self, image: &Value) {
         let (_, uri) = variant(&image["uri"]);
+        let align = image["align"].as_str().map(str::to_lowercase);
+        let size = |key: &str| match variant(&image[key]) {
+            ("Length", length) => length.as_str(),
+            ("Percentage", percentage) => percentage.as_str(),
+            (text, _) => Some(text),
+        };
+        let classes = strings(&image["classes"]);
         let attributes = [
             ("uri", uri.as_str()),
             ("alt", image["alt"].as_str()),
             ("title", image["title"].as_str()),
+            ("width", size("width")),
+            ("height", size("height")),
+            ("align", align.as_deref()),
+            ("classes", Some(&classes)),
         ];
         self.open("image", &attributes);
     }
@@ -520,11 +546,15 @@ impl Outline {
                     self.inlines(fields);
                 }
                 "Hyperlink" => {
-                    let target = &fields["target"]["Uri"];
-                    let address = &fields["target"]["Autolink"]["uri"];
+                    let (_, target) = variant(&fields["target"]);
+                    let own = &target["attributes"];
+                    let classes = strings(&own["classes"]);
                     let attributes = [
-                        ("refuri", target["uri"].as_str().or(address.as_str())),
+                        ("refuri", target["uri"].as_str()),
                         ("reftitle", target["title"].as_str()),
+                        ("target", own["target"].as_str()),
+                        ("rel", own["rel"].as_str()),
+                        ("classes", Some(classes.as_str())),
                     ];
                     let embedded = &fields["target"]["Embedded"]["destination"]["Uri"];
                     if embedded.is_string() {
@@ -539,7 +569,12 @@ impl Outline {
                 }
                 // What it leads to is looked up when the page is rendered.
                 "MarkdownLink" => {
-                    self.open("reference", &[("reftitle", fields["title"].as_str())]);
+                    let classes = strings(&fields["classes"]);
+                    let title = fields["title"].as_str();
+                    self.open(
+                        "reference",
+                        &[("reftitle", title), ("classes", Some(&classes))],
+                    );
                     self.inlines(&fields["text"]);
                 }
                 "InlineImage" => self.image(fields),
@@ -547,8 +582,16 @@ impl Outline {
                     self.open("math", &[]);
                     self.text(fields["latex"].as_str().unwrap_or_default());
                 }
+                "Span" => {
+                    let classes = strings(&fields["classes"]);
+                    self.open("inline", &[("classes", Some(&classes))]);
+                    self.inlines(&fields["content"]);
+                }
+                // An id, which docutils has on the node behind it.
+                "InternalTarget" if fields["text"] == "" => {}
                 "Code" => {
-                    self.open("literal", &[]);
+                    let classes = format!("{} code", strings(&fields["classes"]));
+                    self.open("literal", &[("classes", Some(classes.trim()))]);
                     self.text(fields["text"].as_str().unwrap_or_default());
                 }
                 "Script" => {
@@ -653,6 +696,60 @@ fn test_the_nodes_of_the_extensions_are_those_of_myst_parser() {
         include_str!("myst/syntax_extensions.md"),
         DIFFERENT_EXTENSIONS,
     );
+}
+
+/// The configuration that the title of a case in `settings.md` asks for, as
+/// the options of MyST-Parser's own command have it.
+fn configuration_of(title: &str) -> ParserConfig {
+    let options = title.split(" --myst-").skip(1);
+    let settings = options.map(|option| {
+        let (name, value) = option.split_once('=').expect("a value");
+        let name = name.replace('-', "_");
+        let names = value.split(',').collect::<Vec<_>>();
+        match name.as_str() {
+            "enable_extensions" => format!(
+                "{name} = {names:?}
+"
+            ),
+            _ => format!(
+                "{name} = {}
+",
+                value.trim_matches('"')
+            ),
+        }
+    });
+    let text = format!(
+        "[myst]
+{}",
+        settings.collect::<String>()
+    );
+    load_parser_config(&text).expect("a valid configuration")
+}
+
+#[test]
+fn test_the_nodes_with_a_setting_are_those_of_myst_parser() {
+    // Given
+    let file = include_str!("myst/settings.md");
+
+    for (title, text, tree) in cases(file) {
+        let case = format!(
+            "{title}
+.
+{text}
+.
+{tree}
+.
+"
+        );
+        let different: Vec<_> = DIFFERENT_SETTINGS
+            .iter()
+            .copied()
+            .filter(|(listed, _)| *listed == title)
+            .collect();
+
+        // When / Then
+        assert_same_nodes_with(&configuration_of(title), &case, &different);
+    }
 }
 
 #[test]

@@ -1,13 +1,13 @@
 //! What Markdown can write and reStructuredText cannot, from the `.ast` to the
 //! page: raw HTML, hard line breaks, links that name nothing, titles of links
-//! and images, aligned cells, blocks in a `<div>`, struck text,
+//! and images, aligned cells, blocks in a `<div>`, struck text, classes,
 //! tasks and terms with several definitions. The documents are made by hand.
 
 use rinx_analyzer::{IndexSettings, build_project_index_reporting};
 use rinx_ast::{
     AdvisoryTitle, AssetUri, Checkbox, Contents, DefinitionListItem, Directive, Document,
-    HyperlinkTarget, ImageOptions, InlineNode, LinkAddress, ListItem, Node, TableAlign, TableCell,
-    TableRow, TargetName, explicit_targets,
+    HyperlinkTarget, ImageOptions, InlineNode, LinkAddress, LinkAttributes, ListItem, Node,
+    TableAlign, TableCell, TableRow, TargetName, explicit_targets,
 };
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
@@ -27,6 +27,7 @@ fn link(text: Vec<InlineNode>, uri: &str, title: Option<&str>) -> InlineNode {
         target: HyperlinkTarget::Uri {
             uri: LinkAddress::new(uri).expect("an address"),
             title: title.and_then(AdvisoryTitle::new),
+            attributes: None,
         },
         span: None,
     }
@@ -268,6 +269,42 @@ fn test_struck_text_is_text_everywhere_but_on_the_page() {
     // Then
     assert!(html.contains("The <s>old<br />\nway</s></h1>"), "{html}");
     assert_eq!(index.document_title("page.md"), Some("The old way"));
+}
+
+#[test]
+fn test_classes_and_attributes_are_on_the_page_and_in_no_other_text() {
+    // Given
+    let span = InlineNode::Span {
+        content: vec![text("a "), InlineNode::Emphasis(vec![text("b")])],
+        classes: vec!["c".to_string(), "\"d\"".to_string()],
+    };
+    let link = InlineNode::Hyperlink {
+        text: vec![text("e")],
+        target: HyperlinkTarget::Uri {
+            uri: LinkAddress::new("/f").expect("an address"),
+            title: None,
+            attributes: LinkAttributes {
+                classes: vec!["g".to_string()],
+                target: Some("_blank".to_string()),
+                rel: Some("noopener".to_string()),
+            }
+            .boxed(),
+        },
+        span: None,
+    };
+
+    // When
+    let document = read_back(vec![heading(1, vec![span, text(" "), link])]);
+    let index = index_of(&document);
+    let html = rinx_renderer::render(&document, &index, "page.md").html;
+
+    // Then
+    assert_eq!(
+        html,
+        "<h1 id=\"a-b-e\"><span class=\"c &quot;d&quot;\">a <em>b</em></span> \
+         <a class=\"g\" href=\"/f\" target=\"_blank\" rel=\"noopener\">e</a></h1>\n"
+    );
+    assert_eq!(index.document_title("page.md"), Some("a b e"));
 }
 
 #[test]
