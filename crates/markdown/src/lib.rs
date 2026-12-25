@@ -17,19 +17,23 @@
 //! # Positions
 //!
 //! Lines and columns count from 0, and columns are characters of the line as
-//! written, a tab being one. Those of `rinx_ast` count from 1, so the type
-//! here is called [`ZeroBasedPosition`]. Text a block holds is a [`Text`]:
-//! slices of the source, each knowing where it stands.
+//! written, a tab being one. Those of `rinx_ast` count from 1, so the types
+//! here are called [`ZeroBasedPosition`] and [`ZeroBasedSpan`]. Text a block
+//! holds is a [`Text`]: slices of the source, each knowing where it stands.
 
 mod blocks;
 mod characters;
+mod definitions;
+mod link_syntax;
 mod normalize;
 mod text;
 mod tree;
+mod unescape;
 
 pub use blocks::{Options, parse};
+pub use definitions::{LinkDefinition, LinkDefinitions, LinkLabel, LinkTitle};
 pub use normalize::normalize;
-pub use text::{Slice, Text, TextLine, TextPositions, ZeroBasedPosition};
+pub use text::{Slice, Text, TextLine, TextPositions, ZeroBasedPosition, ZeroBasedSpan};
 pub use tree::{
     Block, BlockKind, Bullet, Delimiter, Document, Fence, FenceCharacter, HeadingLevel, List,
     ListItem, ListKind,

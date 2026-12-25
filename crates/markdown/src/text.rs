@@ -14,6 +14,15 @@ pub struct ZeroBasedPosition {
     pub column: usize,
 }
 
+/// The characters from `start` up to but not including `end`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ZeroBasedSpan {
+    /// The first character.
+    pub start: ZeroBasedPosition,
+    /// The place after the last one.
+    pub end: ZeroBasedPosition,
+}
+
 /// A piece of one line of the source.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Slice<'a> {

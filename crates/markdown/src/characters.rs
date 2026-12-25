@@ -9,6 +9,30 @@ pub(crate) const fn is_space(byte: u8) -> bool {
     matches!(byte, b' ' | b'\t')
 }
 
+/// Whether `character` is whitespace in a link label, where Unicode spaces
+/// count too.
+pub(crate) const fn is_label_space(character: char) -> bool {
+    matches!(
+        character,
+        '\t'..='\r'
+            | ' '
+            | '\u{a0}'
+            | '\u{1680}'
+            | '\u{2000}'..='\u{200a}'
+            | '\u{2028}'
+            | '\u{2029}'
+            | '\u{202f}'
+            | '\u{205f}'
+            | '\u{3000}'
+    )
+}
+
+/// Whether Python's `str.strip` removes `character`, as it does around a link
+/// destination.
+pub(crate) fn is_stripped_by_python(character: char) -> bool {
+    character.is_whitespace() || matches!(character, '\u{1c}'..='\u{1f}')
+}
+
 /// How many columns a tab takes at `column`: up to the next multiple of 4.
 pub(crate) const fn tab_width(column: usize) -> usize {
     4 - column % 4
@@ -25,6 +49,28 @@ mod tests {
 
         // Then
         assert_eq!(spaces, [b'\t', b' ']);
+    }
+
+    #[test]
+    fn test_is_label_space_leaves_out_separators_that_are_text() {
+        // Given
+        let spaces = ['\n', '\u{b}', '\u{a0}', '\u{2003}', '\u{3000}'];
+        let text = ['a', '\u{1c}', '\u{85}', '\u{200b}', '\u{feff}'];
+
+        // When / Then
+        assert!(spaces.into_iter().all(is_label_space));
+        assert!(!text.into_iter().any(is_label_space));
+    }
+
+    #[test]
+    fn test_is_stripped_by_python_includes_the_ascii_separators() {
+        // Given
+        let stripped = [' ', '\u{1c}', '\u{1f}', '\u{85}', '\u{a0}'];
+        let kept = ['a', '\u{1b}', '\u{200b}', '\u{feff}'];
+
+        // When / Then
+        assert!(stripped.into_iter().all(is_stripped_by_python));
+        assert!(!kept.into_iter().any(is_stripped_by_python));
     }
 
     #[test]
