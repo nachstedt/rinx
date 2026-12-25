@@ -76,7 +76,7 @@ impl DocumentRoles {
 
     /// Makes the default again what [`Self::default_role`] said it was, for a
     /// text whose own default role ends with it.
-    pub(crate) fn restore_default(&self, before: Option<DefaultRole>) {
+    fn restore_default(&self, before: Option<DefaultRole>) {
         *self.default.borrow_mut() = before;
     }
 
@@ -101,6 +101,20 @@ impl DocumentRoles {
             default_role: self.default_role(),
         }
     }
+}
+
+/// Has `read` read a text whose default role ends with it, as docutils has one
+/// for each document: `roles` have that from before again afterwards.
+pub(crate) fn with_own_default_role<T>(
+    roles: Option<&DocumentRoles>,
+    read: impl FnOnce() -> T,
+) -> T {
+    let default_role = roles.and_then(DocumentRoles::default_role);
+    let result = read();
+    if let Some(roles) = roles {
+        roles.restore_default(default_role);
+    }
+    result
 }
 
 impl CustomRole {
@@ -247,6 +261,25 @@ mod tests {
         // Then
         assert_eq!(roles.default_role(), None);
         assert_eq!(roles.lookup("py"), Some(python()));
+    }
+
+    #[test]
+    fn test_with_own_default_role_starts_with_the_one_around_and_restores_it() {
+        // Given
+        let roles = DocumentRoles::default();
+        let read = || {
+            let before = roles.default_role();
+            roles.set_default(DefaultRole::TITLE_REFERENCE);
+            before
+        };
+
+        // When
+        let before = with_own_default_role(Some(&roles), read);
+        let without_a_table = with_own_default_role(None, || 1);
+
+        // Then
+        assert_eq!((before, without_a_table), (None, 1));
+        assert_eq!(roles.default_role(), None);
     }
 
     #[test]

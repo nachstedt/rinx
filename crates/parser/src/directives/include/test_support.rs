@@ -2,42 +2,104 @@
 
 use std::collections::HashMap;
 
-use rinx_ast::{CodeBlock, DiagnosticCode, Directive, Domain, InlineNode, Node};
+use rinx_ast::{
+    CodeBlock, DiagnosticCode, Directive, Domain, InlineNode, Node, inline_nodes, inline_plain_text,
+};
 
 use crate::context::{LoadedFile, ParseCtx, ParseFileLoader};
 
-/// An in-memory stand-in for the worker's filesystem loader.
-///
-/// Resolution is deliberately trivial — the written path *is* the id — so
-/// these tests exercise this module's logic rather than the loader's path
-/// arithmetic, which `parse_files.rs` covers on its own.
-pub(super) struct FakeFiles(HashMap<String, String>);
+/// An in-memory stand-in for the worker's filesystem loader. A path resolves
+/// from the file it is written in, and `document` is the one being parsed.
+pub(super) struct FakeFiles {
+    files: HashMap<String, String>,
+    document: String,
+}
 
 impl FakeFiles {
     pub(super) fn with(files: &[(&str, &str)]) -> Self {
-        Self(
-            files
+        Self::of_document("guide.rst", files)
+    }
+
+    pub(super) fn of_document(document: &str, files: &[(&str, &str)]) -> Self {
+        Self {
+            files: files
                 .iter()
                 .map(|(path, text)| ((*path).to_string(), (*text).to_string()))
                 .collect(),
-        )
+            document: document.to_string(),
+        }
     }
 }
 
 impl ParseFileLoader for FakeFiles {
-    fn load(&self, path: &str, _relative_to: Option<&str>) -> Result<LoadedFile, String> {
-        self.0
-            .get(path)
+    fn load(&self, path: &str, relative_to: Option<&str>) -> Result<LoadedFile, String> {
+        let written_in = relative_to.unwrap_or(&self.document);
+        let id = rinx_ast::resolve_from_document(path, written_in);
+        let id = id.to_string_lossy().into_owned();
+        self.files
+            .get(&id)
             .map(|text| LoadedFile {
-                id: path.to_string(),
+                id,
                 text: text.clone(),
             })
             .ok_or_else(|| format!("cannot read '{path}': no such file"))
     }
 
     fn document_id(&self) -> Option<String> {
-        Some("guide.rst".to_string())
+        Some(self.document.clone())
     }
+}
+
+/// Parses `text` as the document at `path`, whose suffix says its format.
+pub(super) fn parse_at(path: &str, files: &[(&str, &str)], text: &str) -> crate::Parsed {
+    let loader = FakeFiles::of_document(path, files);
+    crate::parse(path, text, &ParseCtx::new(Domain::Py, &loader))
+}
+
+/// The document [`parse_at`] makes of a page `guide.md`.
+pub(super) fn parse_markdown(files: &[(&str, &str)], text: &str) -> rinx_ast::Document {
+    parse_at("guide.md", files, text).document
+}
+
+/// The level and the text of every heading of `document`.
+pub(super) fn headings(document: &rinx_ast::Document) -> Vec<(u8, String)> {
+    document
+        .nodes
+        .iter()
+        .filter_map(|node| match node {
+            Node::Heading { level, text, .. } => Some((*level, inline_plain_text(text))),
+            _ => None,
+        })
+        .collect()
+}
+
+/// Every inline node of the paragraphs of `document`.
+pub(super) fn inlines(document: &rinx_ast::Document) -> Vec<&InlineNode> {
+    document
+        .nodes
+        .iter()
+        .filter_map(|node| match node {
+            Node::Paragraph { content, .. } => Some(inline_nodes(content)),
+            _ => None,
+        })
+        .flatten()
+        .collect()
+}
+
+/// Where each diagnostic of `document` is reported: its code, the file, empty
+/// for the document itself, and the line and column.
+pub(super) fn places(document: &rinx_ast::Document) -> Vec<(DiagnosticCode, &str, u32, u32)> {
+    document
+        .diagnostics
+        .iter()
+        .map(|diagnostic| {
+            let span = diagnostic.span.expect("a place");
+            let file = span
+                .file
+                .map_or("", |file| document.source_files[file.index()].as_str());
+            (diagnostic.code, file, span.start.line, span.start.column)
+        })
+        .collect()
 }
 
 /// Parses a whole document through the public entry point, so the

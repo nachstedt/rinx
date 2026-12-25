@@ -9,12 +9,15 @@ We look after the machines.
 
    maintenance
 
-When something is slow
-----------------------
+.. include:: snippets/when_slow.rst
 
-#. Look at the dashboard.
-#. Look at what was changed last.
-#. Undo that.
+.. A file in the other format needs its parser named.
+
+.. include:: snippets/contact.md
+   :parser: myst
+
+Not the network
+---------------
 
 It is never the network. If the :ref:`login <login-flow>` fails, ask
 :ref:`Team A <team-a-index>`.

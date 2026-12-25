@@ -17,6 +17,9 @@ pub(crate) struct SectionLevels {
     /// The number of `#` of each Markdown heading whose section is open, the
     /// outermost first. It grows from one to the next.
     open_signs: Vec<u8>,
+    /// The level of the last title that may stand where it does, which is the
+    /// section open now; that around all of these before the first.
+    open: usize,
     /// The level of the section around all of these, 0 for a document's own.
     around: usize,
     /// The number of `#` of that section's heading, 0 without one.
@@ -33,15 +36,33 @@ pub(crate) struct MarkdownLevel {
 }
 
 impl SectionLevels {
-    /// The levels of a text inside the Markdown section that is open now, whose
+    /// The levels of a text inside the section that is open now, whose
     /// first title lies one below that: its titles neither know those read here
     /// nor become known to them.
     pub(crate) fn inside_open_section(&self) -> Self {
         Self {
-            around: self.around + self.open_signs.len(),
             around_signs: self.parent_signs(),
+            ..self.of_other_document()
+        }
+    }
+
+    /// [`Self::inside_open_section`] for a text that is a document of its own,
+    /// so that its Markdown headings are expected to start with a single `#`.
+    pub(crate) fn of_other_document(&self) -> Self {
+        Self {
+            open: self.open,
+            around: self.open,
             ..Self::default()
         }
+    }
+
+    /// Reads a text with `read` whose sections end with it, so that the one open
+    /// before is open again. The adornments in it stay known.
+    pub(crate) fn within_open_section<T>(&mut self, read: impl FnOnce(&mut Self) -> T) -> T {
+        let open = self.open;
+        let result = read(self);
+        self.open = open;
+        result
     }
 
     /// The level of a title drawn with `adornment`, which is the next deeper
@@ -54,9 +75,15 @@ impl SectionLevels {
         let known = self.adornments.iter().position(|&seen| seen == adornment);
         if known.is_none() && titles == SectionTitles::Allowed {
             self.adornments.push(adornment);
-            return as_level(self.around + self.adornments.len());
         }
-        as_level(self.around + known.unwrap_or(self.adornments.len()) + 1)
+        let depth = known.unwrap_or_else(|| {
+            self.adornments.len() - usize::from(titles == SectionTitles::Allowed)
+        });
+        let level = self.around + depth + 1;
+        if titles == SectionTitles::Allowed {
+            self.open = level;
+        }
+        as_level(level)
     }
 
     /// The level of a Markdown heading of `signs` times `#`, whose section ends
@@ -70,8 +97,9 @@ impl SectionLevels {
         }
         let parent_signs = self.parent_signs();
         self.open_signs.push(signs);
+        self.open = self.around + self.open_signs.len();
         MarkdownLevel {
-            level: as_level(self.around + self.open_signs.len()),
+            level: as_level(self.open),
             parent_signs,
         }
     }
@@ -158,6 +186,47 @@ mod tests {
         assert_eq!((adorned, unknown, first.level, deepest), (3, 4, 3, 4));
         assert_eq!(first.parent_signs, 2, "that of the page's section");
         assert_eq!(levels.of_markdown(2).level, 2);
+    }
+
+    #[test]
+    fn test_of_other_document_counts_from_the_last_title_of_either_format() {
+        // Given
+        let mut rst = SectionLevels::default();
+        rst.of_adorned(underlined('='), SectionTitles::Allowed);
+        rst.of_adorned(underlined('-'), SectionTitles::Allowed);
+        rst.of_adorned(underlined('~'), SectionTitles::Forbidden);
+        let mut markdown = SectionLevels::default();
+        markdown.of_markdown(2);
+        markdown.of_markdown(3);
+
+        for levels in [rst, markdown] {
+            // When
+            let mut other = levels.of_other_document();
+            let first = other.of_markdown(1);
+            let nested = other.of_other_document().of_markdown(1).level;
+
+            // Then
+            assert_eq!((first.level, first.parent_signs, nested), (3, 0, 4));
+        }
+    }
+
+    #[test]
+    fn test_within_open_section_opens_the_section_again_but_keeps_the_styles() {
+        // Given
+        let mut levels = SectionLevels::default();
+        levels.of_adorned(underlined('='), SectionTitles::Allowed);
+
+        // When
+        let inner = levels.within_open_section(|levels| {
+            levels.of_adorned(underlined('-'), SectionTitles::Allowed)
+        });
+
+        // Then
+        assert_eq!((inner, levels.open), (2, 1));
+        assert_eq!(
+            levels.of_adorned(underlined('-'), SectionTitles::Allowed),
+            2
+        );
     }
 
     #[test]

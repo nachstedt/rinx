@@ -108,6 +108,15 @@ a
 .. include:: a.py
    :code: python
 
+.. include:: a.txt
+   :parser: rst
+
+.. include:: a.txt
+   :parser: myst
+
+.. include:: a.txt
+   :parser: xml
+
 .. include:: missing.txt
 %%%
 ```{include} a.txt
@@ -119,6 +128,18 @@ a
 
 ```{include} a.py
 :code: python
+```
+
+```{include} a.txt
+:parser: rst
+```
+
+```{include} a.txt
+:parser: myst
+```
+
+```{include} a.txt
+:parser: xml
 ```
 
 ```{include} missing.txt

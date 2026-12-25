@@ -13,7 +13,8 @@ use crate::inline::titling_nodes;
 use crate::section_levels::MarkdownLevel;
 
 impl Lowering<'_, '_> {
-    /// The heading at `block`, which is a rubric in a quote or list item.
+    /// The heading at `block`, which is a rubric in a quote or list item. In an
+    /// included file it counts as many more `#` as `:heading-offset:` says.
     pub(super) fn heading(
         &mut self,
         block: &Block,
@@ -22,7 +23,8 @@ impl Lowering<'_, '_> {
         ctx: &ParseCtx<'_>,
     ) -> Node {
         let markup = self.markup(text);
-        let signs = signs.number();
+        let offset = ctx.markdown_inclusion().heading_offset;
+        let signs = signs.number().saturating_add(offset);
         let slug = self.slug(signs, &markup, ctx);
         let title = on_one_line(self.lowered(text, markup, ctx));
         if ctx.section_titles() == SectionTitles::Forbidden {

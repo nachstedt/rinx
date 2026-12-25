@@ -36,6 +36,16 @@ fn test_option_items_offer_a_name_for_a_block_picture_but_not_for_a_substitution
 }
 
 #[test]
+fn test_option_items_leave_out_the_options_of_markdown() {
+    // When
+    let labels = labels(&option_context("include", "a.rst", None));
+
+    // Then
+    assert!(labels.iter().any(|label| label == "parser"));
+    assert!(!labels.iter().any(|label| label == "heading-offset"));
+}
+
+#[test]
 fn test_option_items_leave_out_an_option_already_written_by_any_spelling() {
     // Given
     let mut context = option_context("py:function", "f()", None);

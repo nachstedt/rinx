@@ -55,6 +55,9 @@ pub(in crate::directives) enum OptionRead<O> {
 ///   filter, which needs the schema and its column); `Value` says what
 ///   completion offers.
 ///
+/// Either ends with `in Markdown` when the option exists in that format only;
+/// [`classify_options`] reports it as unknown in any other.
+///
 /// An unsupported row, `_ => (["spelling"], Value, "doc", "advice")` with the
 /// advice optional, has no variant, so no parser reads it:
 /// [`classify_options`] reports it, with its advice, and completion still
@@ -77,6 +80,12 @@ macro_rules! directive_options {
     };
     (@value [$ty:ty] [$($code:ident)?]) => {
         <$ty as $crate::directives::option_value::OptionValueType>::VALUE
+    };
+    (@format) => {
+        None
+    };
+    (@format $format:ident) => {
+        Some(rinx_ast::SourceFormat::$format)
     };
     (@code) => {
         rinx_ast::DiagnosticCode::DirectiveInvalidOptionValue
@@ -107,7 +116,7 @@ macro_rules! directive_options {
         $(#[doc = $doc:literal])*
         $vis:vis enum $name:ident {
             $( $(#[doc = $variant_doc:literal])*
-               $variant:ident $(($ty:ty))? => ([$spelling:literal $(, $alias:literal)*], $( $second:ident $(($choices:expr))? , )? $help:literal) $(,)? )*
+               $variant:ident $(($ty:ty))? => ([$spelling:literal $(, $alias:literal)*], $( $second:ident $(($choices:expr))? , )? $help:literal $(, in $format:ident)?) $(,)? )*
             $( _ => ([$u_spelling:literal $(, $u_alias:literal)*], $u_value:ident $(($u_choices:expr))?, $u_help:literal $(, $u_advice:expr)?) $(,)? )*
             $( ; $( $group:ident($group_type:ty) ),+ $(,)? )?
         }
@@ -127,6 +136,7 @@ macro_rules! directive_options {
                     value: directive_options!(@value [$($ty)?] [$($second $(($choices))?)?]),
                     doc: $help,
                     support: $crate::directives::spec::OptionSupport::Supported,
+                    only_in: directive_options!(@format $($format)?),
                 }, )*
                 $( $crate::directives::spec::OptionSpec {
                     name: $u_spelling,
@@ -136,6 +146,7 @@ macro_rules! directive_options {
                     support: $crate::directives::spec::OptionSupport::Unsupported {
                         advice: directive_options!(@advice $($u_advice)?),
                     },
+                    only_in: None,
                 }, )*
             ];
             const OPTIONS: $crate::directives::spec::OptionSet<'static> =

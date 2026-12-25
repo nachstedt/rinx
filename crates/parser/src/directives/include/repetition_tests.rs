@@ -10,7 +10,8 @@ use crate::include_stack::IncludedPart;
 use super::interpret::MAX_DEPTH;
 use super::interpret::refuse_repetition;
 use super::test_support::{
-    FakeFiles, code_block_content, code_block_content_at, codes, paragraphs, parse_document,
+    FakeFiles, code_block_content, code_block_content_at, codes, paragraphs, parse_at,
+    parse_document,
 };
 
 #[test]
@@ -152,6 +153,77 @@ fn test_a_cycle_message_names_the_whole_chain() {
     // Then — the offending edit may be in either link, so both are named
     let message = &document.diagnostics[0].message;
     assert!(message.contains("a.rst -> b.rst -> a.rst"), "{message}");
+}
+
+#[test]
+fn test_a_cycle_through_files_of_both_formats_is_reported() {
+    // Given two files including each other, each read in its own format
+    let files = [
+        (
+            "a.md",
+            "A\n\n```{include} b.rst\n:parser: rst\n```\n\n\
+             ```{eval-rst}\n.. include:: b.rst\n```\n",
+        ),
+        ("b.rst", "B\n\n.. include:: a.md\n   :parser: myst\n"),
+    ];
+
+    for (page, text) in [
+        ("guide.rst", ".. include:: a.md\n   :parser: myst\n"),
+        ("guide.md", "```{include} a.md\n```\n"),
+    ] {
+        // When
+        let document = parse_at(page, &files, text).document;
+
+        // Then — once for each way from one to the other
+        assert_eq!(codes(&document), [DiagnosticCode::IncludeCycle; 2]);
+        assert_eq!(paragraphs(&document.nodes), ["A", "B", "B"]);
+        let message = &document.diagnostics[0].message;
+        assert!(message.contains("a.md -> b.rst -> a.md"), "{message}");
+    }
+}
+
+#[test]
+fn test_a_page_included_by_a_file_of_the_other_format_is_a_cycle() {
+    // Given
+    let text = "A\n\n```{include} b.rst\n:parser: rst\n```\n";
+    let files = [
+        ("guide.md", text),
+        ("b.rst", "B\n\n.. include:: guide.md\n   :parser: myst\n"),
+    ];
+
+    // When
+    let document = parse_at("guide.md", &files, text).document;
+
+    // Then
+    assert_eq!(codes(&document), [DiagnosticCode::IncludeCycle]);
+    assert_eq!(paragraphs(&document.nodes), ["A", "B"]);
+}
+
+#[test]
+fn test_files_of_alternating_formats_stop_at_the_depth_limit() {
+    // Given a chain one file longer than allowed
+    let files: Vec<(String, String)> = (0..=MAX_DEPTH)
+        .map(|index| {
+            let next = index + 1;
+            if index % 2 == 0 {
+                let text = format!("```{{include}} f{next}.rst\n:parser: rst\n```\n");
+                (format!("f{index}.md"), text)
+            } else {
+                let text = format!(".. include:: f{next}.md\n   :parser: myst\n");
+                (format!("f{index}.rst"), text)
+            }
+        })
+        .collect();
+    let files: Vec<(&str, &str)> = files
+        .iter()
+        .map(|(name, text)| (name.as_str(), text.as_str()))
+        .collect();
+
+    // When
+    let document = parse_at("guide.md", &files, "```{include} f0.md\n```\n").document;
+
+    // Then
+    assert_eq!(codes(&document), [DiagnosticCode::IncludeDepthExceeded]);
 }
 
 #[test]

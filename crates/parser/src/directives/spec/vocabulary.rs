@@ -17,7 +17,7 @@
 //! that enum, so an option cannot be read without being listed here, nor
 //! listed without being read.
 
-use rinx_ast::find_spelling;
+use rinx_ast::{SourceFormat, find_spelling};
 
 /// One directive this build implements.
 ///
@@ -124,12 +124,20 @@ pub struct OptionSpec<'a> {
     pub doc: &'a str,
     /// Whether this build implements it.
     pub support: OptionSupport<'a>,
+    /// The one format the option exists in, or `None` when it exists in all.
+    pub only_in: Option<SourceFormat>,
 }
 
 impl<'a> OptionSpec<'a> {
     /// Every spelling it is written as, the canonical one first.
     pub fn names(&self) -> impl Iterator<Item = &'a str> + use<'a> {
         std::iter::once(self.name).chain(self.aliases.iter().copied())
+    }
+
+    /// Whether a directive written in `format` takes it.
+    #[must_use]
+    pub fn is_taken_in(&self, format: SourceFormat) -> bool {
+        self.only_in.is_none_or(|only| only == format)
     }
 
     /// Whether it is written as `spelling`.
@@ -291,6 +299,31 @@ mod tests {
 
         // When / Then
         assert!(!OptionValue::EntityIds(single).is_list());
+    }
+
+    #[test]
+    fn test_is_taken_in_asks_the_one_format_if_there_is_one() {
+        // Given
+        let option = |only_in| OptionSpec {
+            name: "a",
+            aliases: &[],
+            value: OptionValue::Flag,
+            doc: "",
+            support: OptionSupport::Supported,
+            only_in,
+        };
+        let cases = [
+            (None, [true, true]),
+            (Some(SourceFormat::Markdown), [false, true]),
+        ];
+
+        for (only_in, expected) in cases {
+            // When
+            let taken = SourceFormat::ALL.map(|format| option(only_in).is_taken_in(format));
+
+            // Then
+            assert_eq!(taken, expected);
+        }
     }
 
     #[test]

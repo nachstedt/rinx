@@ -6,7 +6,7 @@ use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::try_parse_directive;
 use crate::document_head::DocumentHead;
-use crate::document_roles::{DocumentRoles, RolesInForce};
+use crate::document_roles::{DocumentRoles, RolesInForce, with_own_default_role};
 use crate::embedded_text::EmbeddedText;
 use crate::headings::try_parse_heading;
 use crate::indent::strip_common_indent;
@@ -345,12 +345,9 @@ pub(crate) fn parse_embedded_rst(
     let input = vertical_whitespace_as_spaces(&expansion.text);
     let lines: Vec<&str> = input.lines().collect();
     let mut section_levels = section_levels.inside_open_section();
-    let default_role = ctx.document_roles().and_then(DocumentRoles::default_role);
-    let nodes = parse_blocks(&lines, &mut section_levels, diagnostics, &ctx);
-    if let Some(roles) = ctx.document_roles() {
-        roles.restore_default(default_role);
-    }
-    nodes
+    with_own_default_role(ctx.document_roles(), || {
+        parse_blocks(&lines, &mut section_levels, diagnostics, &ctx)
+    })
 }
 
 /// The blocks of `input`, a Markdown document.

@@ -48,6 +48,7 @@ rinx_library(
         "shared/press.py",
         "shared/press_before.py",
         "shared/picking_rules.rst",
+        "shared/storing.md",
     ],
     visibility = ["//docs:__pkg__"],
     # The libraries whose documents the toctrees of these pages name.

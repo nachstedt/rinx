@@ -91,3 +91,24 @@ widths: 30 70
 ```
 
 > It is never the network.
+
+## Text from other files
+
+A page can include a file. The paths in this one start at the folder it is in,
+which the two options say:
+
+```{include} snippets/machines.md
+:relative-images:
+:relative-docs: ..
+```
+
+The next one is written in reStructuredText, so it needs `:parser:`. The heading
+of the last is moved two levels down, below that of this section.
+
+```{include} snippets/when_slow.rst
+:parser: rst
+```
+
+```{include} snippets/contact.md
+:heading-offset: 2
+```

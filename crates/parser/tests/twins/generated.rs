@@ -88,6 +88,12 @@ fn value_of(option: &OptionSpec<'_>, is_right: bool) -> String {
     .to_string()
 }
 
+/// The options of `spec` that both formats have.
+fn shared_options<'a>(spec: &DirectiveSpec<'a>) -> impl Iterator<Item = &'a OptionSpec<'a>> {
+    spec.option_specs()
+        .filter(|option| option.only_in.is_none())
+}
+
 /// What `spec` can be written with, under `name`, right and wrong.
 fn variants(name: &str, spec: &DirectiveSpec<'_>) -> Vec<Written> {
     let bare = Written {
@@ -96,7 +102,7 @@ fn variants(name: &str, spec: &DirectiveSpec<'_>) -> Vec<Written> {
     };
     let options = |is_right| {
         let of = |option: &OptionSpec<'_>| (option.name.to_string(), value_of(option, is_right));
-        spec.option_specs().map(of).collect::<Vec<_>>()
+        shared_options(spec).map(of).collect::<Vec<_>>()
     };
     let named = |name: &str, value: &str| (name.to_string(), value.to_string());
     let mut variants = vec![
@@ -140,7 +146,7 @@ fn variants(name: &str, spec: &DirectiveSpec<'_>) -> Vec<Written> {
             ..bare.clone()
         });
     }
-    for option in spec.option_specs() {
+    for option in shared_options(spec) {
         for spelling in option.names() {
             let given = named(spelling, &value_of(option, true));
             variants.push(Written {
