@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entities — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="index.html">Entities</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Entities"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="writing.html">Writing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="schema.html">Declaring entity types</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="updates.html">Updating entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="appearance.html">How entities look</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html">Tables and filters</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="charts.html">Charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="flowcharts.html">Flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="sequence_diagrams.html">Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="architecture.html">Architecture diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="sphinx_needs.html">Migrating from sphinx-needs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="importing.html">Importing a needs.json</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="../features/search/left_out.html">&larr; The cider of last year</a>
+        <a class="next" href="writing.html">Writing entities &rarr;</a>
+      </nav>
+      
+      <h1 id="entities">Entities</h1>
+<p>An entity is something your project keeps track of: a requirement, a test, a
+risk, a component. You decide what kinds there are. Each kind becomes a
+directive of its own, and rinx connects, lists, counts and draws what you write
+with it.</p>
+<p>You declare a kind in a file, the <em>schema</em>:</p>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>req<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Requirement<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">argument</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">fields</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>string<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>status<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Status<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>enum<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">values</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>open<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>in_progress<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>closed<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span></pre></div>
+</div>
+<p>and then write it like any other directive:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> req<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> The press has an emergency stop</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>id<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> REQ_STOP</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>status<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> in_progress</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   A red button, within reach of whoever fills the basket.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Do not press apples without <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>req<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>REQ_STOP<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="entity entity-req" id="entity-REQ_STOP"><p class="entity-header"><span class="entity-type">Requirement</span><span class="entity-title">The press has an emergency stop</span><span class="entity-id">REQ_STOP</span></p><div class="entity-content"><p>A red button, within reach of whoever fills the basket.</p>
+</div><details class="entity-more"><summary class="entity-more-toggle">Details</summary><table class="entity-attributes"><tbody><tr><th>Status</th><td>in_progress</td></tr></tbody></table></details></div><p>Do not press apples without <a class="reference internal" href="index.html#entity-REQ_STOP"><span class="xref entity entity-req">The press has an emergency stop</span></a>.</p>
+</div>
+</div>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> entity-table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>filter<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> &quot;stop&quot; in title</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>columns<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> id, title, status</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="entity-table">
+<thead>
+<tr>
+<th class="head">ID</th>
+<th class="head">Title</th>
+<th class="head">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="reference internal" href="writing.html#entity-REQ_LID">REQ_LID</a></td>
+<td><a class="reference internal" href="writing.html#entity-REQ_LID">The press stops when its lid is opened</a></td>
+<td>in_progress</td>
+</tr>
+<tr>
+<td><a class="reference internal" href="index.html#entity-REQ_STOP">REQ_STOP</a></td>
+<td><a class="reference internal" href="index.html#entity-REQ_STOP">The press has an emergency stop</a></td>
+<td>in_progress</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>If you know sphinx-needs, you know most of this. Its directives work here
+under their own names, too: see <a class="reference internal" href="sphinx_needs.html"><span class="doc">Migrating from sphinx-needs</span></a>.</p>
+<p class="rubric">The basics</p>
+<dl>
+<dt><a class="reference internal" href="writing.html"><span class="doc">Writing entities</span></a></dt>
+<dd><p>Write entities, give them ids, connect them and link to them.</p>
+</dd>
+<dt><a class="reference internal" href="schema.html"><span class="doc">Declaring entity types</span></a></dt>
+<dd><p>Declare the kinds of entity your project has.</p>
+</dd>
+<dt><a class="reference internal" href="updates.html"><span class="doc">Updating entities</span></a></dt>
+<dd><p>Change entities from another document.</p>
+</dd>
+<dt><a class="reference internal" href="appearance.html"><span class="doc">How entities look</span></a></dt>
+<dd><p>Change how entities look.</p>
+</dd>
+</dl>
+<p class="rubric">Asking questions</p>
+<dl>
+<dt><a class="reference internal" href="tables.html"><span class="doc">Tables and filters</span></a></dt>
+<dd><p>List the entities that a filter selects.</p>
+</dd>
+<dt><a class="reference internal" href="charts.html"><span class="doc">Charts</span></a></dt>
+<dd><p>Count them, in pie charts and bar charts.</p>
+</dd>
+<dt><a class="reference internal" href="flowcharts.html"><span class="doc">Flowcharts</span></a></dt>
+<dd><p>Draw them and the connections between them.</p>
+</dd>
+<dt><a class="reference internal" href="sequence_diagrams.html"><span class="doc">Sequence diagrams</span></a></dt>
+<dd><p>Draw the messages that components send each other.</p>
+</dd>
+<dt><a class="reference internal" href="architecture.html"><span class="doc">Architecture diagrams</span></a></dt>
+<dd><p>Draw your own diagrams from what the entities say.</p>
+</dd>
+</dl>
+<p class="rubric">Coming from sphinx-needs</p>
+<dl>
+<dt><a class="reference internal" href="sphinx_needs.html"><span class="doc">Migrating from sphinx-needs</span></a></dt>
+<dd><p>What works, what is called differently, and what is missing.</p>
+</dd>
+<dt><a class="reference internal" href="importing.html"><span class="doc">Importing a needs.json</span></a></dt>
+<dd><p>Read the <code>needs.json</code> of another project.</p>
+</dd>
+</dl>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="../features/search/left_out.html">&larr; The cider of last year</a>
+        <a class="next" href="writing.html">Writing entities &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
