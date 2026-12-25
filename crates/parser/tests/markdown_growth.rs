@@ -8,12 +8,17 @@ use std::time::{Duration, Instant};
 use rinx_ast::Domain;
 use rinx_parser::{LoadedFile, ParseCtx, ParseFileLoader, load_parser_config, parse};
 
-/// The longer text is this many times as long as the shorter one.
-const FACTOR: u32 = 8;
+/// How long the shorter text is: read in a fraction of the time that a busy
+/// machine gives a thread at once, so the shortest time is that of the work alone.
+const SHORT: usize = 750;
 
-/// The longer text may take this many times as long as the shorter one: far
-/// from `FACTOR` and from its square.
-const LIMIT: u32 = FACTOR * 3;
+/// The longer text is this many times as long as the shorter one.
+const FACTOR: u32 = 64;
+
+/// The longer text may take this many times as long as the shorter one: five
+/// times what the length alone explains, since a load interrupts it, and far from
+/// the square of `FACTOR`.
+const LIMIT: u32 = FACTOR * 5;
 
 /// The files the texts include, in a folder of their own.
 const FILES: &[(&str, &str)] = &[
@@ -52,8 +57,9 @@ impl ParseFileLoader for Files {
 }
 
 /// The shortest time parsing each of `texts` took in a few rounds, which take
-/// the texts in turn, so that a load on the machine meets both. While the second
-/// takes too long there are more: a load passes, a slow parser stays slow.
+/// the texts in turn, so that a load on the machine meets both. The first is short
+/// enough to be read many times in each. While the second takes too long there are
+/// more rounds: a load passes, a slow parser stays slow.
 fn shortest_times(texts: &[String; 2]) -> [Duration; 2] {
     let config = "[myst]\nheading_anchors = 7\nlinks_external_new_tab = true\nfence_as_directive = [\"tip\"]\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \
                   \"deflist\", \"dollarmath\", \"gfm_autolink\", \"html_admonition\", \"html_image\", \"linkify\", \
@@ -67,14 +73,16 @@ fn shortest_times(texts: &[String; 2]) -> [Duration; 2] {
     let ctx = ParseCtx::new(Domain::Py, &Files).with_parser_config(&config);
     let mut shortest = [Duration::MAX; 2];
     for round in 0..50 {
-        if round >= 5 && shortest[1] < shortest[0] * LIMIT {
+        if round >= 2 && shortest[1] < shortest[0] * LIMIT {
             break;
         }
-        for (text, shortest) in texts.iter().zip(&mut shortest) {
-            let start = Instant::now();
-            let document = parse("a.md", text, &ctx).document;
-            *shortest = start.elapsed().min(*shortest);
-            assert!(!document.nodes.is_empty() || !document.diagnostics.is_empty());
+        for ((text, times), shortest) in texts.iter().zip([20, 1]).zip(&mut shortest) {
+            for _ in 0..times {
+                let start = Instant::now();
+                let document = parse("a.md", text, &ctx).document;
+                *shortest = start.elapsed().min(*shortest);
+                assert!(!document.nodes.is_empty() || !document.diagnostics.is_empty());
+            }
         }
     }
     shortest
@@ -466,7 +474,7 @@ fn test_time_grows_with_the_length_of_front_matter() {
 /// it.
 fn assert_linear(name: &str, text: impl Fn(usize) -> String) {
     // Given
-    let texts = [1500, 1500 * FACTOR as usize].map(text);
+    let texts = [SHORT, SHORT * FACTOR as usize].map(text);
 
     // When
     let [short, long] = shortest_times(&texts);
