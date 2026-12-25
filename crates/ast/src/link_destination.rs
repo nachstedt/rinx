@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::{AdvisoryTitle, TargetName};
+use crate::{AdvisoryTitle, LinkAddress, TargetName};
 
 /// Where a hyperlink, or a hyperlink target, leads.
 ///
@@ -37,8 +37,7 @@ pub enum HyperlinkTarget {
     /// else can refer to it, so its text names nothing. Two links may share a
     /// text, as in "[here](a) and [here](b)".
     Uri {
-        /// Used as written, as [`LinkDestination::Uri`] is.
-        uri: String,
+        uri: LinkAddress,
         /// Shown when the pointer rests on the link.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         title: Option<AdvisoryTitle>,
@@ -47,10 +46,7 @@ pub enum HyperlinkTarget {
     /// it is shown as written, without smart typography. It may differ from
     /// `uri`, which is percent-encoded and has the `mailto:` of an e-mail
     /// address.
-    Autolink {
-        /// Used as written, as [`LinkDestination::Uri`] is.
-        uri: String,
-    },
+    Autolink { uri: LinkAddress },
 }
 
 impl HyperlinkTarget {
@@ -72,20 +68,21 @@ mod tests {
     #[test]
     fn test_hyperlink_target_round_trips_through_json() {
         // Given
+        let address = |uri| LinkAddress::new(uri).expect("an address");
         let targets = [
             HyperlinkTarget::Reference(TargetName::new("Python")),
             HyperlinkTarget::embedded(LinkDestination::Uri("#usage".to_string())),
             HyperlinkTarget::embedded(LinkDestination::Name(TargetName::new("Python"))),
             HyperlinkTarget::Uri {
-                uri: "a.html".to_string(),
+                uri: address("a.html"),
                 title: None,
             },
             HyperlinkTarget::Uri {
-                uri: "a.html".to_string(),
+                uri: address("a.html"),
                 title: AdvisoryTitle::new("A \"b\""),
             },
             HyperlinkTarget::Autolink {
-                uri: "mailto:a@b.org".to_string(),
+                uri: address("mailto:a@b.org"),
             },
         ];
 

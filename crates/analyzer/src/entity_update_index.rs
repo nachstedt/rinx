@@ -353,7 +353,7 @@ Last.
     fn test_settle_leaves_a_link_that_names_nothing_as_written() {
         // Given
         let written = HyperlinkTarget::Uri {
-            uri: "ext".to_string(),
+            uri: rinx_ast::LinkAddress::new("ext").expect("an address"),
             title: rinx_ast::AdvisoryTitle::new("Title"),
         };
         let mut nodes = vec![Node::paragraph(vec![InlineNode::Hyperlink {

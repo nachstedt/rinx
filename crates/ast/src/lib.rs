@@ -88,6 +88,7 @@ mod inventory_filter;
 mod inventory_selector;
 mod label_rotation;
 mod line_block;
+mod link_address;
 mod link_destination;
 mod list_item;
 mod markdown_link;
@@ -122,6 +123,7 @@ mod syntax;
 mod table;
 mod target_name;
 mod target_search_order;
+mod target_titles;
 mod term_name;
 mod toctree;
 mod uml;
@@ -200,6 +202,7 @@ pub use inventory_filter::{InventoryFilter, InventoryMatcher};
 pub use inventory_selector::InventorySelector;
 pub use label_rotation::{InvalidLabelRotation, LabelRotation};
 pub use line_block::LineBlockItem;
+pub use link_address::{LinkAddress, RefusedAddress};
 pub use link_destination::{HyperlinkTarget, LinkDestination};
 pub use list_item::ListItem;
 pub use markdown_link::{FragmentedPath, MarkdownLink, MarkdownTarget};
@@ -244,6 +247,7 @@ pub use syntax::{
 pub use table::{TableAlign, TableCell, TableRow, TableSource, TableWidths};
 pub use target_name::TargetName;
 pub use target_search_order::TargetSearchOrder;
+pub use target_titles::for_each_target_title;
 pub use term_name::TermName;
 pub use toctree::{
     NumberedDepth, TocEntry, Toctree, ToctreeFlag, ToctreeOptions, collect_toctrees,

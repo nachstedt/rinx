@@ -21,8 +21,8 @@ pub(super) fn hyperlink_attributes(
 ) -> Option<String> {
     let (href, title) = match target {
         HyperlinkTarget::Uri { uri, title } => (uri.as_str(), title.as_ref()),
-        HyperlinkTarget::Autolink { uri }
-        | HyperlinkTarget::Embedded {
+        HyperlinkTarget::Autolink { uri } => (uri.as_str(), None),
+        HyperlinkTarget::Embedded {
             destination: LinkDestination::Uri(uri),
             ..
         } => (uri.as_str(), None),
@@ -80,7 +80,7 @@ pub(crate) fn named_reference_target(
 mod tests {
     use super::*;
     use crate::link::{LinkState, LinkWriter};
-    use rinx_ast::{AdvisoryTitle, Document, Node, TargetName};
+    use rinx_ast::{AdvisoryTitle, Document, LinkAddress, Node, TargetName};
     use rinx_index::ProjectIndex;
 
     /// Renders a reference to `target` shown as `display`, written in a
@@ -146,7 +146,7 @@ mod tests {
             ),
         ] {
             let target = HyperlinkTarget::Uri {
-                uri: "/a?b&c".to_string(),
+                uri: LinkAddress::new("/a?b&c").expect("an address"),
                 title: title.and_then(AdvisoryTitle::new),
             };
 
@@ -163,7 +163,7 @@ mod tests {
     fn test_hyperlink_attributes_of_an_address() {
         // Given
         let target = HyperlinkTarget::Autolink {
-            uri: "mailto:a@b.org".to_string(),
+            uri: LinkAddress::new("mailto:a@b.org").expect("an address"),
         };
 
         // When

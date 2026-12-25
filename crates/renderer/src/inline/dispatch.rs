@@ -344,7 +344,7 @@ fn page_target(target: &HyperlinkTarget, ctx: &RenderCtx<'_>) -> HyperlinkTarget
             HyperlinkTarget::embedded(page_destination(destination, ctx))
         }
         HyperlinkTarget::Uri { uri, title } => HyperlinkTarget::Uri {
-            uri: ctx.page_uri(uri).into_owned(),
+            uri: ctx.page_address(uri),
             title: title.clone(),
         },
     }
@@ -606,7 +606,7 @@ fn render_domain_object(html: &mut String, inline: &rinx_ast::InlineNode, ctx: &
 
 #[cfg(test)]
 mod tests {
-    use rinx_ast::{AdvisoryTitle, TargetName};
+    use rinx_ast::{AdvisoryTitle, LinkAddress, TargetName};
 
     use super::*;
     use crate::blocks::render_test_support::with_ctx;
@@ -616,13 +616,13 @@ mod tests {
     fn test_page_target_leads_a_relative_uri_from_the_page_it_is_shown_on() {
         // Given
         let uri = |uri: &str| HyperlinkTarget::Uri {
-            uri: uri.to_string(),
+            uri: LinkAddress::new(uri).expect("an address"),
             title: AdvisoryTitle::new("A"),
         };
         let embedded = |uri: &str| HyperlinkTarget::embedded(LinkDestination::Uri(uri.to_string()));
         let name = HyperlinkTarget::Reference(TargetName::new("a.html"));
         let address = HyperlinkTarget::Autolink {
-            uri: "mailto:a@b.org".to_string(),
+            uri: LinkAddress::new("mailto:a@b.org").expect("an address"),
         };
 
         with_ctx(|ctx| {

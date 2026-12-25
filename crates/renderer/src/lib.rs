@@ -71,7 +71,7 @@ use copied_content::CopiedContent;
 use highlight::Highlighter;
 use math::MathRenderer;
 use resolution::{DomainObjectResolver, OptionResolver};
-use rinx_ast::{Document, ResolvedLanguage, Rubric, TargetName, TermName};
+use rinx_ast::{Document, LinkAddress, ResolvedLanguage, Rubric, TargetName, TermName};
 use rinx_index::{AnonymousLinks, DocumentHyperlinkTargets, ProjectIndex};
 use rinx_scope::DocumentScopes;
 
@@ -368,6 +368,11 @@ impl<'a> RenderCtx<'a> {
         } else {
             Cow::Borrowed(uri)
         }
+    }
+
+    /// [`Self::page_uri`] of what Markdown writes.
+    pub(crate) fn page_address(&self, address: &LinkAddress) -> LinkAddress {
+        address.moved(|uri| self.page_uri(uri).into_owned())
     }
 
     /// Whether the content being rendered is copied from another document.

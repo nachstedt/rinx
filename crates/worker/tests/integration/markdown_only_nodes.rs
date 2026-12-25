@@ -5,7 +5,7 @@
 use rinx_analyzer::{IndexSettings, build_project_index_reporting};
 use rinx_ast::{
     AdvisoryTitle, AssetUri, Contents, Directive, Document, HyperlinkTarget, ImageOptions,
-    InlineNode, Node, TableAlign, TableCell, TableRow, explicit_targets,
+    InlineNode, LinkAddress, Node, TableAlign, TableCell, TableRow, explicit_targets,
 };
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
@@ -23,7 +23,7 @@ fn link(text: Vec<InlineNode>, uri: &str, title: Option<&str>) -> InlineNode {
     InlineNode::Hyperlink {
         text,
         target: HyperlinkTarget::Uri {
-            uri: uri.to_string(),
+            uri: LinkAddress::new(uri).expect("an address"),
             title: title.and_then(AdvisoryTitle::new),
         },
         span: None,
