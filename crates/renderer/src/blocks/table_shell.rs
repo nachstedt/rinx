@@ -174,7 +174,7 @@ mod tests {
         // When
         let title = [
             InlineNode::Text("Fruit & ".to_string()),
-            InlineNode::Emphasis("more".to_string()),
+            InlineNode::Emphasis(vec![InlineNode::Text("more".to_string())]),
         ];
         with_ctx(|ctx| render_table_caption(&mut html, Some(&title), Some("Table 2"), ctx));
 

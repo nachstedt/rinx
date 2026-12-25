@@ -29,6 +29,9 @@
 //! serves six spellings: `:sub:`/`:subscript:`, `:sup:`/`:superscript:` and
 //! the roles derived from them with `.. role::`.
 //!
+//! Every `<a>` is written through [`crate::link`], which leaves it out inside
+//! another link.
+//!
 //! [`target`] asks the same role modules where a reference leads without
 //! writing it — the answer [`crate::ReferenceResolver`] gives.
 //!

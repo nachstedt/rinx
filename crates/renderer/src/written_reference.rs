@@ -14,7 +14,7 @@
 use rinx_ast::{
     AnchorIdAllocator, Child, Directive, Document, HyperlinkTarget, InlineNode, LinkDestination,
     Node, NonEmptyVector, SourceMap, Span, TargetName, TocEntry, WrittenDestinations,
-    explicit_targets, for_each_child, walk_nodes,
+    explicit_targets, for_each_child, inline_nodes, walk_nodes,
 };
 use rinx_entity::EntitySchema;
 use rinx_index::{AnonymousLinks, ProjectIndex};
@@ -122,7 +122,7 @@ pub fn written_uses(doc: &Document, source_map: &SourceMap) -> Vec<WrittenUse> {
         }
         for_each_child(node, &mut |child| {
             if let Child::Inline(inlines) = child {
-                uses.extend(inlines.iter().filter_map(|inline| match inline {
+                uses.extend(inline_nodes(inlines).filter_map(|inline| match inline {
                     InlineNode::Hyperlink {
                         target:
                             HyperlinkTarget::Reference(name)

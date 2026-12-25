@@ -1,12 +1,11 @@
 //! Glossary term (`:term:`) reference rendering.
 
-use std::fmt::Write as _;
-
 use super::RefText;
 use rinx_ast::{InventorySelector, TermName};
 use rinx_index::{DefinitionKey, ProjectIndex, TermLocation, TermLookup};
 
 use super::external_link::write_external_link;
+use crate::link::LinkWriter;
 use crate::resolution::{ExternalHit, TERM_ENTRY_TYPE, resolve_external, unresolved_kind};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 
@@ -15,7 +14,7 @@ use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 /// if no glossary of this site defines it — through the other sites'
 /// inventories, and only then falls back to a broken link.
 pub(super) fn render_inline_term_reference(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     reference: RefText<'_>,
     inventory: &InventorySelector,
     index: &ProjectIndex,
@@ -27,25 +26,24 @@ pub(super) fn render_inline_term_reference(
         target: term,
         span,
     } = reference;
-    let display_escaped = html_escape::encode_text(display);
+    let inner = format!(
+        "<span class=\"xref std std-term\">{}</span>",
+        html_escape::encode_text(display)
+    );
     match resolve_term(index, term, inventory) {
         TermResolution::Local(_, location) => {
             let href = term_href(location, doc_path);
             let href_attr = html_escape::encode_double_quoted_attribute(&href);
-            let _ = write!(
-                html,
-                "<a class=\"reference internal\" href=\"{href_attr}\"><span class=\"xref std std-term\">{display_escaped}</span></a>"
+            html.write_link(
+                format_args!("class=\"reference internal\" href=\"{href_attr}\""),
+                inner,
             );
         }
         TermResolution::External(hit) => {
-            let inner = format!("<span class=\"xref std std-term\">{display_escaped}</span>");
             write_external_link(html, &hit, doc_path, &inner);
         }
         TermResolution::Unresolved(kind) => {
-            let _ = write!(
-                html,
-                "<a href=\"#\" class=\"broken-link\"><span class=\"xref std std-term\">{display_escaped}</span></a>"
-            );
+            html.write_link(format_args!("href=\"#\" class=\"broken-link\""), inner);
             broken_links.push(BrokenLink {
                 kind,
                 target: term.to_string(),
@@ -153,6 +151,7 @@ pub(super) fn term_href(location: &TermLocation, doc_path: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::link::LinkState;
 
     #[test]
     fn test_render_inline_term_reference_links_a_term_another_site_defines() {
@@ -163,7 +162,7 @@ mod tests {
 
         // When
         render_inline_term_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             RefText {
                 display: "bytecode",
                 target: "bytecode",
@@ -198,7 +197,7 @@ mod tests {
 
         // When
         render_inline_term_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             RefText {
                 display: "widget",
                 target: "widget",
@@ -226,7 +225,7 @@ mod tests {
 
         // When
         render_inline_term_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             RefText {
                 display: "unknown term",
                 target: "unknown",
@@ -265,7 +264,7 @@ mod tests {
 
         // When
         render_inline_term_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             RefText {
                 display: "API",
                 target: "api",
@@ -295,7 +294,7 @@ mod tests {
 
         // When
         render_inline_term_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             RefText {
                 display: "the env",
                 target: "environment",

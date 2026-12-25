@@ -5,12 +5,11 @@
 //! Nothing here consults the project index: the link leaves the site by
 //! construction, so it cannot be broken while rendering.
 
-use std::fmt::Write as _;
-
 use rinx_ast::{Registry, RegistryTarget};
 
 use super::index_reference::write_index_target;
 use crate::config::{PepBaseUrl, RfcBaseUrl};
+use crate::link::LinkWriter;
 
 /// Sphinx's fixed address of the CVE record lookup, below which a `:cve:`
 /// target's `CVE-…` page sits.
@@ -68,7 +67,7 @@ pub(super) fn registry_base_url<'a>(
 /// around a `<strong>` showing the explicit title, else the target's
 /// [`RegistryTarget::display_text`].
 pub(super) fn render_inline_registry_reference(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     reference: RegistryRef<'_>,
     base_url: &str,
 ) {
@@ -80,18 +79,20 @@ pub(super) fn render_inline_registry_reference(
     let href = format!("{base_url}{}", target.page_path());
     let text = title.map_or_else(|| target.display_text(), str::to_string);
     write_index_target(html, index_id);
-    let _ = write!(
-        html,
-        "<a class=\"{} reference external\" href=\"{}\"><strong>{}</strong></a>",
-        target.registry().role_name(),
-        html_escape::encode_double_quoted_attribute(&href),
-        html_escape::encode_text(&text),
+    html.write_link(
+        format_args!(
+            "class=\"{} reference external\" href=\"{}\"",
+            target.registry().role_name(),
+            html_escape::encode_double_quoted_attribute(&href)
+        ),
+        format_args!("<strong>{}</strong>", html_escape::encode_text(&text)),
     );
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::link::LinkState;
 
     fn render(registry: Registry, title: Option<&str>, target: &str) -> String {
         render_below(
@@ -113,7 +114,7 @@ mod tests {
         let target = RegistryTarget::parse(registry, target).unwrap();
         let mut html = String::new();
         render_inline_registry_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             RegistryRef::new(title, &target, Some("index-0")),
             registry_base_url(registry, pep, rfc),
         );

@@ -217,7 +217,7 @@ mod tests {
 
     fn embedded(text: &str, destination: LinkDestination) -> Node {
         Node::paragraph(vec![InlineNode::Hyperlink {
-            text: text.to_string(),
+            text: vec![InlineNode::Text(text.to_string())],
             target: HyperlinkTarget::embedded(destination),
             span: None,
         }])

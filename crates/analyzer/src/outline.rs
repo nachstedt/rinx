@@ -499,7 +499,7 @@ mod tests {
                 level: 2,
                 text: vec![
                     InlineNode::Text("The ".to_string()),
-                    InlineNode::Emphasis("fast".to_string()),
+                    InlineNode::Emphasis(vec![InlineNode::Text("fast".to_string())]),
                     InlineNode::Text(" path".to_string()),
                 ],
                 block: None,

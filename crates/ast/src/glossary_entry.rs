@@ -93,7 +93,7 @@ mod tests {
         // Given — a term shown as something else than it is called
         let named = GlossaryTerm {
             text: vec![
-                InlineNode::Emphasis("Ü".to_string()),
+                InlineNode::Emphasis(vec![InlineNode::Text("Ü".to_string())]),
                 InlineNode::Text(" – x".to_string()),
             ],
             ..GlossaryTerm::unplaced("É -- B… “it's”")

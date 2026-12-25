@@ -24,6 +24,7 @@ mod empty_listing_error;
 mod highlight;
 mod image_error;
 mod inline;
+mod link;
 mod math;
 mod nav;
 mod numbering;
@@ -145,6 +146,8 @@ pub(crate) struct RenderCtx<'a> {
     /// Set while rendering a copy of content shown where it is not written, or
     /// content the page does not show.
     pub copied: Option<CopiedContent<'a>>,
+    /// Whether a link is open around what is being rendered.
+    pub links: link::LinkState,
     pub broken_links: &'a mut Vec<BrokenLink>,
     pub object_type_mismatches: &'a mut Vec<ObjectTypeMismatch>,
     pub math_errors: &'a mut Vec<MathError>,
@@ -471,6 +474,7 @@ pub fn render_with_page_assets(
         hyperlink_targets: &hyperlink_targets,
         original_doc_path: &doc.path,
         copied: None,
+        links: link::LinkState::Outside,
         broken_links: &mut broken_links,
         object_type_mismatches: &mut object_type_mismatches,
         math_errors: &mut math_errors,
@@ -1179,7 +1183,7 @@ Para.
             "test.rst".to_string(),
             vec![
                 Node::paragraph(vec![rinx_ast::InlineNode::Hyperlink {
-                    text: "Python".to_string(),
+                    text: vec![rinx_ast::InlineNode::Text("Python".to_string())],
                     target: rinx_ast::HyperlinkTarget::Reference(TargetName::new("Python")),
                     span: None,
                 }]),
@@ -1208,7 +1212,7 @@ Para.
                 path.to_string(),
                 vec![
                     Node::paragraph(vec![rinx_ast::InlineNode::Hyperlink {
-                        text: "guide".to_string(),
+                        text: vec![rinx_ast::InlineNode::Text("guide".to_string())],
                         target: rinx_ast::HyperlinkTarget::Reference(TargetName::new(
                             "Python Packaging User Guide",
                         )),
@@ -1240,7 +1244,7 @@ Para.
         let doc = Document::new(
             "test.rst".to_string(),
             vec![Node::paragraph(vec![rinx_ast::InlineNode::Hyperlink {
-                text: "Google".to_string(),
+                text: vec![rinx_ast::InlineNode::Text("Google".to_string())],
                 target: rinx_ast::HyperlinkTarget::embedded(rinx_ast::LinkDestination::Uri(
                     "https://google.com".to_string(),
                 )),

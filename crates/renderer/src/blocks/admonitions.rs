@@ -195,7 +195,7 @@ mod tests {
         let kind = rinx_ast::AdmonitionKind::Warning;
         let title = Some(vec![
             InlineNode::Text("Custom & ".to_string()),
-            InlineNode::Strong("bold".to_string()),
+            InlineNode::Strong(vec![InlineNode::Text("bold".to_string())]),
         ]);
         let collapsible = Some(true);
         let body = vec![];

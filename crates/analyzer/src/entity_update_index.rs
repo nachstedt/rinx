@@ -11,7 +11,7 @@
 use rinx_ast::{
     Child, ChildMut, Directive, Document, DocumentAnchors, EnumerableElement, HyperlinkTarget,
     ImageOptions, ImageTarget, InlineNode, LinkDestination, Node, enumerable_elements,
-    for_each_child, for_each_child_mut, walk_nodes,
+    for_each_child, for_each_child_mut, for_each_inline_node_mut, inline_nodes, walk_nodes,
 };
 use rinx_index::{AnonymousLinks, DocumentHyperlinkTargets, EntityUpdateRecord, ProjectIndex};
 use rinx_scope::DocumentScopes;
@@ -85,8 +85,7 @@ fn collect_anonymous_destinations(
         for_each_child(node, &mut |child| match child {
             Child::Nodes(children) => collect_anonymous_destinations(children, links, destinations),
             Child::Inline(inlines) => destinations.extend(
-                inlines
-                    .iter()
+                inline_nodes(inlines)
                     .filter(|inline| matches!(inline, InlineNode::AnonymousReference { .. }))
                     .map(|reference| links.destination_of(reference).cloned()),
             ),
@@ -122,15 +121,13 @@ impl BodyLinks<'_> {
             for_each_child_mut(node, &mut |child| match child {
                 ChildMut::Nodes(children) => self.settle(children),
                 ChildMut::Inline(inlines) => {
-                    for inline in inlines {
-                        self.settle_inline(inline);
-                    }
+                    for_each_inline_node_mut(inlines, &mut |inline| self.settle_inline(inline));
                 }
             });
         }
     }
 
-    /// [`Self::settle`] for one inline node.
+    /// [`Self::settle`] for one inline node, without the content it holds.
     fn settle_inline(&mut self, inline: &mut InlineNode) {
         match inline {
             InlineNode::Hyperlink { target, .. } => {
@@ -194,7 +191,7 @@ mod tests {
     fn settled_links(nodes: &[Node]) -> Vec<(String, String)> {
         let mut found = Vec::new();
         rinx_ast::for_each_inline_list(nodes, &mut |inlines| {
-            for inline in inlines {
+            for inline in inline_nodes(inlines) {
                 if let InlineNode::Hyperlink {
                     target:
                         HyperlinkTarget::Embedded {
@@ -398,5 +395,37 @@ Last.
         });
         let uri = Some(ImageTarget::Uri("https://ext.example".to_string()));
         assert_eq!(targets, [uri.clone(), uri.clone(), uri]);
+    }
+
+    #[test]
+    fn test_settle_reaches_references_inside_nested_markup() {
+        // Given
+        let source = "\
+.. _ext: https://ext.example
+
+.. entity-update:: REQ_001
+
+   ext_ and `second`__.
+
+__ https://second.example
+";
+        let mut doc =
+            rinx_parser::parse("page.rst", source, &rinx_parser::ParseCtx::default()).document;
+        rinx_ast::for_each_inline_list_mut(&mut doc.nodes, &mut |inlines| {
+            let content = std::mem::take(inlines);
+            *inlines = vec![InlineNode::Strong(vec![InlineNode::Emphasis(content)])];
+        });
+
+        // When
+        let records = crate::analyze(&doc).entity_updates;
+
+        // Then
+        assert_eq!(
+            settled_links(&records[0].update.body),
+            [
+                pair("ext", "https://ext.example"),
+                pair("second", "https://second.example"),
+            ]
+        );
     }
 }

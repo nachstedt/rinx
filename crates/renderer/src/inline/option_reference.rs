@@ -1,12 +1,11 @@
 //! `:option:` cross-reference rendering.
 
-use std::fmt::Write as _;
-
 use super::RefText;
 use rinx_ast::{InventorySelector, ObjectType, StdObjectType};
 
 use super::domain_object_reference::{domain_object_href, domain_object_reference_target};
 use super::external_link::write_external_link;
+use crate::link::LinkWriter;
 use crate::resolution::{OptionResolution, OptionResolver, unresolved_kind};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 
@@ -18,7 +17,7 @@ use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 /// page — the same split [`super::domain_object_reference::render_inline_domain_object_reference`]
 /// makes for `:func:`/`:py:func:`/etc.
 pub(super) fn render_inline_option_reference(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     reference: RefText<'_>,
     inventory: &InventorySelector,
     resolver: &OptionResolver<'_>,
@@ -47,16 +46,16 @@ pub(super) fn render_inline_option_reference(
                 doc_path,
             );
             let href_attr = html_escape::encode_double_quoted_attribute(&href);
-            let _ = write!(
-                html,
-                "<a class=\"reference internal\" href=\"{href_attr}\">{literal}</a>"
+            html.write_link(
+                format_args!("class=\"reference internal\" href=\"{href_attr}\""),
+                literal,
             );
         }
         OptionResolution::External(hit) => {
             write_external_link(html, &hit, doc_path, &literal);
         }
         OptionResolution::Contested { documents } => {
-            let _ = write!(html, "<a href=\"#\" class=\"broken-link\">{literal}</a>");
+            html.write_link(format_args!("href=\"#\" class=\"broken-link\""), literal);
             broken_links.push(BrokenLink {
                 kind: BrokenLinkKind::AmbiguousTarget { documents },
                 target: target.to_string(),
@@ -64,7 +63,7 @@ pub(super) fn render_inline_option_reference(
             });
         }
         OptionResolution::NotFound => {
-            let _ = write!(html, "<a href=\"#\" class=\"broken-link\">{literal}</a>");
+            html.write_link(format_args!("href=\"#\" class=\"broken-link\""), literal);
             broken_links.push(BrokenLink {
                 kind: unresolved_kind(
                     inventory,

@@ -12,6 +12,7 @@ use std::fmt::Write as _;
 use rinx_ast::AssetUri;
 
 use crate::asset_href::{AssetDir, relative_asset_href};
+use crate::link::LinkWriter;
 
 /// A `:download:` as the author wrote it.
 #[derive(Debug, Clone, Copy)]
@@ -35,7 +36,7 @@ pub(super) struct DownloadRef<'a> {
 /// an external URL is linked as written and marked `external`, and never
 /// copied. The `!` form is the literal alone.
 pub(super) fn render_inline_download_reference(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     reference: DownloadRef<'_>,
     doc_path: &str,
 ) {
@@ -47,7 +48,7 @@ pub(super) fn render_inline_download_reference(
     } = reference;
     let text = title.unwrap_or_else(|| target.as_written());
     if !link {
-        write_download_literal(html, text);
+        html.push_str(&download_literal(text));
         return;
     }
     let (locality, href) = match target {
@@ -61,20 +62,20 @@ pub(super) fn render_inline_download_reference(
             )
         }
     };
-    let _ = write!(
-        html,
-        "<a class=\"reference download {locality}\" download=\"\" href=\"{}\">",
-        html_escape::encode_double_quoted_attribute(&href)
+    html.write_link(
+        format_args!(
+            "class=\"reference download {locality}\" download=\"\" href=\"{}\"",
+            html_escape::encode_double_quoted_attribute(&href)
+        ),
+        download_literal(text),
     );
-    write_download_literal(html, text);
-    html.push_str("</a>");
 }
 
-/// Writes `text` as Sphinx's `xref download` literal, each run of
+/// `text` as Sphinx's `xref download` literal, each run of
 /// non-whitespace in its own `<span class="pre">` as docutils' HTML writer
 /// protects literal text, so a long path can still break between words.
-fn write_download_literal(html: &mut String, text: &str) {
-    html.push_str("<code class=\"xref download docutils literal notranslate\">");
+fn download_literal(text: &str) -> String {
+    let mut html = "<code class=\"xref download docutils literal notranslate\">".to_string();
     let mut rest = text;
     while !rest.is_empty() {
         let word_end = rest.find(char::is_whitespace).unwrap_or(rest.len());
@@ -98,17 +99,19 @@ fn write_download_literal(html: &mut String, text: &str) {
         rest = &after[space_end..];
     }
     html.push_str("</code>");
+    html
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::link::LinkState;
 
     fn render(title: Option<&str>, target: &str, link: bool, doc_path: &str) -> String {
         let target = AssetUri::new(target);
         let mut html = String::new();
         render_inline_download_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             DownloadRef {
                 title,
                 target: &target,
@@ -209,12 +212,9 @@ mod tests {
     }
 
     #[test]
-    fn test_write_download_literal_keeps_a_run_of_spaces_wide() {
-        // Given
-        let mut html = String::new();
-
+    fn test_download_literal_keeps_a_run_of_spaces_wide() {
         // When
-        write_download_literal(&mut html, "a   b");
+        let html = download_literal("a   b");
 
         // Then
         assert_eq!(
