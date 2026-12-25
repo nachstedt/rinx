@@ -49,10 +49,7 @@ pub(super) fn render_inline_math(
 /// Renders an `:eq:` role: a link to a labeled `.. math::`, showing that
 /// equation's number as the link text.
 ///
-/// Unresolvable for two distinct reasons, both handled the same way — the
-/// label names no equation at all, or names one that exists but was never
-/// numbered (unlabeled equations aren't in the index, and a `:nowrap:` one is
-/// deliberately left out). Either way the author asked for a number that
+/// For a label that names no equation the author asked for a number that
 /// doesn't exist, so `(?)` stands in and a [`BrokenLink`] is reported.
 pub(super) fn render_equation_reference(
     html: &mut LinkWriter<'_>,

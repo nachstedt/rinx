@@ -562,6 +562,9 @@ incompatible ways.
   `#equation-0`, `#equation-1`, …, and so is one whose label has no ASCII letter
   or digit (`公式`, was `#equation-公式`). The permalink of an equation in a
   copied `.. entity-update::` justification leads to the original.
+- An equation with `:label:` and `:nowrap:` counts and has its anchor, as in
+  Sphinx, so that `:eq:` links to it. It shows its number, and an environment such
+  as `align` in a labelled equation no longer writes one of its own beside it.
 - Renaming with the cursor on a use of an alias (``:ref:`docs` `` with
   `.. _docs: install_`) is refused, saying why, rather than renaming the label
   the alias leads to. Rename Symbol now also works on a `:name:`, `:id:` or

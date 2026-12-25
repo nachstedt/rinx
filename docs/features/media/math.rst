@@ -102,7 +102,8 @@ An equation with several lines gets the environment ``aligned`` around it.
       x - y &= 2
       \end{align}
 
-``align`` numbers its lines itself, starting at 1 in each directive.
+Without a ``:label:``, ``align`` numbers its lines itself, starting at 1 in each
+directive. With one, the equation has a single number, the one ``:eq:`` shows.
 
 Differences from Sphinx
 -----------------------
@@ -111,6 +112,8 @@ Differences from Sphinx
   with their content, the reader's computer needs a font for math.
 - Several lines are wrapped in ``aligned``, not in ``split``. They look the
   same.
+- An equation with ``:label:`` and ``:nowrap:`` shows its number. In Sphinx only
+  ``:eq:`` does.
 - ``math_number_all`` and ``math_numfig`` are not supported.
 - ``:math:numref:`` is not supported. ``:eq:`` does the same.
 - Two labels that differ only in punctuation, such as ``a_b`` and ``a b``, get
