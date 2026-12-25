@@ -10,8 +10,8 @@
 //! Where one deviates, a comment says why. `LICENSE-markdown-it` has the
 //! notices.
 //!
-//! [`Options`] say whether `CommonMark` alone is read or `MyST` as well, whose
-//! [`Extension`]s can be turned on one by one.
+//! [`Options`] say whether `CommonMark` alone is read or `MyST` as well, and each
+//! [`Feature`] of either can be turned on and off by itself.
 //!
 //! # Guarantees
 //!
@@ -51,7 +51,7 @@ pub use inline_tree::{
 };
 pub use inlines::parse_inline;
 pub use normalize::normalize;
-pub use options::{Extension, Options, Syntax};
+pub use options::{Feature, Options, Syntax};
 pub use text::{Slice, Text, TextLine, TextPositions, ZeroBasedPosition, ZeroBasedSpan};
 pub use tree::{
     Alignment, Block, BlockKind, Bullet, Delimiter, Document, Fence, FenceCharacter, Footnote,

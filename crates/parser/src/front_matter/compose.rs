@@ -459,12 +459,15 @@ fn too_deep(at: ZeroBasedPosition) -> YamlError {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::front_matter::field_text;
+    use crate::expansion_budget::ExpansionBudget;
+    use crate::front_matter::Measured;
 
     /// `yaml` as JSON, or its problem with the line and column, from 0.
     fn read(yaml: &str) -> String {
         match read_yaml(yaml) {
-            Ok(node) => field_text(&node.value).unwrap_or_else(|_| "no text".to_string()),
+            Ok(node) => Measured::new(&node.value, &mut ExpansionBudget::default())
+                .and_then(|value| value.text().ok())
+                .unwrap_or_else(|| "no text".to_string()),
             Err(YamlError { message, at }) => format!("{}:{} {message}", at.line, at.column),
         }
     }

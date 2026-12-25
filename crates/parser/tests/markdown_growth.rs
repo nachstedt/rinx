@@ -268,6 +268,25 @@ fn test_time_grows_with_the_length_of_front_matter() {
         ),
     ];
 
+    // What holds a list, all of whose uses stand for more than fits a field.
+    let holders = [
+        ("a field of aliases", "b: "),
+        (
+            "a title of aliases",
+            "myst: {title_to_header: true}\ntitle: ",
+        ),
+        ("settings of aliases", "myst: "),
+        ("languages of aliases", "myst:\n  number_code_blocks: "),
+        ("a slug function of aliases", "myst:\n  heading_slug_func: "),
+    ];
+    for (name, holder) in holders {
+        assert_linear(name, |count| {
+            let list = "b, ".repeat(count / 6);
+            let aliases = "*a, ".repeat(count / 8);
+            format!("---\na: &a [{list}]\n{holder}[{aliases}]\n---\n\nx\n")
+        });
+    }
+
     for (name, before, behind_name, repeated, behind) in long_names {
         assert_linear(name, |count| {
             let long = "K".repeat(count / 2);

@@ -16,6 +16,7 @@
 mod myst;
 
 pub use myst::{AnchorDepth, MystConfig};
+pub(crate) use myst::{Scope, Setting, SettingValue, read_settings};
 
 use std::collections::BTreeSet;
 use std::fmt;

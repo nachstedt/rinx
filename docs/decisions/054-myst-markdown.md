@@ -74,10 +74,11 @@ What the crate offers, so that the lowering can rely on it:
 - `parse` reads blocks, `parse_inline` a single run of text. Both take the
   enabled syntax and the nesting left, `parse_inline` also the link definitions
   known by then.
-- `Options` name the syntax as a set of `Extension`s. `Options::commonmark` has
-  none, so the CommonMark suite runs against the grammar alone, and
-  `Options::myst` has what MyST-Parser always reads. An optional syntax becomes
-  another `Extension`. Those of `myst` only add rules: MyST-Parser changes none
+- `Options` name the syntax as a set of `Feature`s, one for each rule that
+  `disable_syntax` can turn off, those of CommonMark included. `Options::commonmark`
+  has only the latter, as the specification and markdown-it's tests want, and
+  `Options::myst` has what MyST-Parser reads by default. An optional syntax
+  becomes another `Feature`. Those of `myst` only add rules: MyST-Parser changes none
   of CommonMark's, and leaves HTML on. Front matter is one of them, so that it
   can be turned off for the content of a directive, which may start with `---`.
 - Tables, front matter, comments, targets, block breaks, roles and footnotes are
@@ -716,6 +717,16 @@ refused field is reported and left out rather than failing.
     front matter is, and so is the front matter of a Markdown file in an RST
     page. docutils shows it, or takes it for the page's when nothing stands
     above.
+34. Of a list under `myst:` with a wrong name in it, the right ones apply.
+    MyST-Parser reports the name and ignores the list. In the `rinx_parser.toml`
+    a wrong name in `disable_syntax` is an error; MyST-Parser says nothing.
+35. The settings under `myst:` in an included file have no effect, which is
+    reported once for the file. MyST-Parser reads them in a file included with
+    `:parser: myst` from reStructuredText, and passes over them in one included
+    from Markdown without a word.
+36. `number_code_blocks` takes a fence without a language for `default` where no
+    `{highlight}` stands above it. Sphinx takes the project's
+    `highlight_language`, which is in the `rinx.toml` that no parser sees.
 
 ## Alternatives considered
 

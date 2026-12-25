@@ -5,7 +5,7 @@ use super::{
     block_break, blockquote, code, fence, footnote_def, front_matter, heading, hr, html_block,
     lheading, line_comment, list, paragraph, reference, table, target,
 };
-use crate::options::{Extension, Syntax};
+use crate::options::{Feature, Syntax};
 use crate::tree::BlockKind;
 
 /// A block rule, by markdown-it's name for it.
@@ -82,30 +82,30 @@ impl Rule {
 
     /// The rules that read `syntax`, in the order they are tried.
     pub(super) fn all_in(syntax: Syntax) -> Vec<Self> {
-        let is_read = |rule: &Self| rule.extension().is_none_or(|it| syntax.has(it));
+        let is_read = |rule: &Self| rule.feature().is_none_or(|it| syntax.has(it));
         Self::ALL.into_iter().filter(is_read).collect()
     }
 
-    /// The extension the rule belongs to, unless it is one of `CommonMark`.
-    const fn extension(self) -> Option<Extension> {
-        match self {
-            Self::FrontMatter => Some(Extension::FrontMatter),
-            Self::Table => Some(Extension::Table),
-            Self::LineComment => Some(Extension::LineComment),
-            Self::BlockBreak => Some(Extension::BlockBreak),
-            Self::Target => Some(Extension::Target),
-            Self::FootnoteDef => Some(Extension::Footnote),
-            Self::Code
-            | Self::Fence
-            | Self::Blockquote
-            | Self::Hr
-            | Self::List
-            | Self::Reference
-            | Self::HtmlBlock
-            | Self::Heading
-            | Self::Lheading
-            | Self::Paragraph => None,
-        }
+    /// What the rule reads, which nothing turns off for a paragraph.
+    const fn feature(self) -> Option<Feature> {
+        Some(match self {
+            Self::FrontMatter => Feature::FrontMatter,
+            Self::Table => Feature::Table,
+            Self::Code => Feature::IndentedCode,
+            Self::Fence => Feature::Fence,
+            Self::LineComment => Feature::LineComment,
+            Self::Blockquote => Feature::BlockQuote,
+            Self::BlockBreak => Feature::BlockBreak,
+            Self::Target => Feature::Target,
+            Self::Hr => Feature::ThematicBreak,
+            Self::List => Feature::List,
+            Self::FootnoteDef => Feature::Footnote,
+            Self::Reference => Feature::LinkDefinition,
+            Self::HtmlBlock => Feature::HtmlBlock,
+            Self::Heading => Feature::Heading,
+            Self::Lheading => Feature::UnderlinedHeading,
+            Self::Paragraph => return None,
+        })
     }
 
     /// Whether a block of this rule may end `interrupted` without a blank
@@ -247,16 +247,13 @@ mod tests {
     #[test]
     fn test_all_in_a_syntax_leaves_out_what_it_lacks() {
         // Given
-        let front_matter = Syntax::MYST.without(Extension::FrontMatter);
+        let without_front_matter = Syntax::MYST.without(Feature::FrontMatter);
 
-        // When
-        let commonmark = Rule::all_in(Syntax::COMMONMARK);
-
-        // Then
-        assert_eq!(commonmark.len(), 10);
-        assert!(commonmark.iter().all(|rule| rule.extension().is_none()));
+        // When / Then
+        assert_eq!(Rule::all_in(Syntax::NONE), [Rule::Paragraph]);
+        assert_eq!(Rule::all_in(Syntax::COMMONMARK).len(), 10);
         assert_eq!(Rule::all_in(Syntax::MYST), Rule::ALL);
-        assert_eq!(Rule::all_in(front_matter), Rule::ALL[1..]);
+        assert_eq!(Rule::all_in(without_front_matter), Rule::ALL[1..]);
     }
 
     #[test]

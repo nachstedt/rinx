@@ -15,6 +15,7 @@ mod front_matter;
 mod headings;
 mod inlines;
 mod links;
+mod page_head;
 mod places;
 mod refused;
 mod roles;
@@ -22,6 +23,7 @@ mod slugs;
 mod state;
 mod tables;
 mod targets;
+mod title_heading;
 mod transitions;
 
 #[cfg(test)]

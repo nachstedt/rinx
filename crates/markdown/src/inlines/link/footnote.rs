@@ -25,7 +25,7 @@ pub(super) fn read_footnote(state: &mut State, bracket: Bracket) {
     if let Some(outer) = state.openers.last_mut() {
         outer.bracket.holds_brackets = true;
         // No link may stand around a footnote either.
-        outer.bracket.holds_link = true;
+        outer.bracket.bars_link = true;
     }
 }
 
@@ -215,7 +215,7 @@ mod tests {
         assert_eq!(opener.bracket.footnote_end, Some(5));
         assert_eq!((state.openers.len(), state.footnote_opener), (1, None));
         read_footnote(&mut state, opener.bracket);
-        assert!(state.openers[0].bracket.holds_link);
+        assert!(state.openers[0].bracket.bars_link);
         assert_eq!(state.at, 6);
     }
 }
