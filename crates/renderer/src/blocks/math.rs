@@ -33,21 +33,21 @@ fn render_equation_number(html: &mut String, number: usize, href: &str) {
 
 /// Renders a `.. math::` directive.
 ///
-/// `:nowrap:` short-circuits both of the shell's extras, exactly as Sphinx
-/// does: the body is handed to the backend untouched, and no number is emitted
-/// even when the directive carries a label — under `:nowrap:` the author owns
-/// the LaTeX environment, so numbering is theirs to write.
+/// `:nowrap:` hands the body to the backend untouched: the author owns the
+/// LaTeX environment. A labelled one is numbered as any other. Sphinx counts it
+/// and links to it by its number too, but does not show the number on the page.
 ///
-/// One that has a number without a label, as `\begin{align}` in Markdown, has
-/// it from the ids of the page, and the environment writes none.
+/// An equation that has a number without a label, as `\begin{align}` in
+/// Markdown, has it from the ids of the page. Beside a number that rinx writes,
+/// an environment in the LaTeX writes none.
 pub(super) fn render_math(html: &mut String, directive: &Directive, ctx: &mut RenderCtx<'_>) {
     let Directive::Math {
         parts,
         label,
         nowrap,
-        is_numbered,
         classes,
         span,
+        ..
     } = directive
     else {
         return;
@@ -58,11 +58,10 @@ pub(super) fn render_math(html: &mut String, directive: &Directive, ctx: &mut Re
         assemble_latex(parts)
     };
 
-    // A labelled equation is numbered only if the analyzer gave it one, which it does
-    // for a labeled, non-`:nowrap:` block. Reading the number back out of the
-    // index rather than recomputing it here keeps one source of truth: the
-    // same lookup an `:eq:` in another document performs.
-    let label = label.as_ref().map(Named::value).filter(|_| !nowrap);
+    // Reading the number back out of the index rather than recomputing it here
+    // keeps one source of truth: the same lookup an `:eq:` in another document
+    // performs.
+    let label = label.as_ref().map(Named::value);
     let location = label
         .and_then(|name| ctx.index.equations.get(name))
         .filter(|location| location.doc_path == ctx.original_doc_path);
@@ -99,7 +98,7 @@ pub(super) fn render_math(html: &mut String, directive: &Directive, ctx: &mut Re
         ctx.leave_unsearched(&html[from..]);
     }
 
-    let mathml = if *is_numbered {
+    let mathml = if numbered.is_some() {
         ctx.math.to_html_without_numbers(&latex)
     } else {
         ctx.math.to_html(&latex, MathDisplay::Block)
@@ -291,27 +290,48 @@ mod render_tests {
     }
 
     #[test]
-    fn test_render_math_leaves_a_nowrap_body_unnumbered_even_when_labeled() {
-        // Given a labeled `:nowrap:` equation — which the analyzer never
-        // numbers, so the index has no entry for it
-        let output = render_with(
-            &ProjectIndex::default(),
-            math_node(
-                Some("raw"),
-                true,
-                vec![],
-                [r"\begin{align}a &= b\end{align}"].as_ref(),
-            ),
-        );
+    fn test_render_math_numbers_a_labelled_nowrap_body_once() {
+        // Given an environment that would number itself
+        let latex = r"\begin{align}a &= b\end{align}";
+        let index = index_with("raw", "math.rst", 3);
 
-        // Then neither a number nor an anchor is emitted, matching Sphinx
-        assert!(!output.html.contains("eqno"), "{}", output.html);
-        assert!(
-            !output.html.contains("id=\"equation-raw\""),
-            "{}",
-            output.html
-        );
+        // When
+        let output = render_with(&index, math_node(Some("raw"), true, vec![], &[latex]));
+
+        // Then
+        let start = "<div class=\"math notranslate nohighlight\" id=\"equation-raw\">\n\
+                     <span class=\"eqno\">(3)<a class=\"headerlink\" href=\"#equation-raw\"";
+        assert!(output.html.starts_with(start), "{}", output.html);
+        assert!(!output.html.contains("(1)"), "{}", output.html);
         assert!(output.math_errors.is_empty(), "{:?}", output.math_errors);
+    }
+
+    #[test]
+    fn test_an_environment_within_a_labelled_equation_writes_no_number() {
+        // Given
+        let latex = r"\begin{equation}q\end{equation}";
+        let index = index_with("inner", "math.rst", 2);
+
+        // When
+        let output = render_with(&index, math_node(Some("inner"), false, vec![], &[latex]));
+
+        // Then
+        assert!(output.html.contains("(2)"), "{}", output.html);
+        assert!(!output.html.contains("(1)"), "{}", output.html);
+    }
+
+    #[test]
+    fn test_an_unlabelled_environment_numbers_itself() {
+        // Given
+        let latex = r"\begin{align}a &= b\end{align}";
+        let index = ProjectIndex::default();
+
+        // When
+        let output = render_with(&index, math_node(None, true, vec![], &[latex]));
+
+        // Then
+        assert!(!output.html.contains("eqno"), "{}", output.html);
+        assert!(output.html.contains("(1)"), "{}", output.html);
     }
 
     #[test]

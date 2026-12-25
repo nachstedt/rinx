@@ -64,8 +64,7 @@ pub struct DocumentAnchors {
     slugs: BTreeSet<String>,
     /// The id of every glossary term.
     terms: BTreeMap<TermName, String>,
-    /// Every labelled equation but a `:nowrap:` one, which has neither number
-    /// nor id.
+    /// Every labelled equation.
     equations: BTreeMap<TargetName, NumberedEquation>,
     /// Every equation with a number and no label, keyed by the address of its
     /// directive.
@@ -182,14 +181,11 @@ impl DocumentAnchors {
         self.terms.get(name).map(String::as_str)
     }
 
-    /// The equation labelled `label`, or `None` for a label no numbered
-    /// equation of this document has. For a label given to two it is the
+    /// The equation labelled `label`, or `None` for a label no equation of this document has. For a label given to two it is the
     /// first, and each of them counts.
     ///
     /// An unlabelled equation does not count, so that `(1)` and `(2)` stay
-    /// adjacent to the reader, unless it has a number all the same. A
-    /// `:nowrap:` equation does not either: the author has taken over the
-    /// LaTeX environment, so any numbering is theirs to write.
+    /// adjacent to the reader, unless it has a number all the same.
     #[must_use]
     pub fn equation(&self, label: &TargetName) -> Option<&NumberedEquation> {
         self.equations.get(label)
@@ -249,9 +245,7 @@ impl DocumentAnchors {
                     }
                 }
                 Directive::Math {
-                    label: Some(label),
-                    nowrap: false,
-                    ..
+                    label: Some(label), ..
                 } => {
                     let label = label.value();
                     let number = numbers.next().unwrap_or_default();
