@@ -69,3 +69,17 @@
 " and "
 " or "
 "not "
+
+# LaTeX that nests, which the build hands to a recursive reader.
+":math:`"
+".. math:: "
+"{{{{{{{{"
+"}}}}}}}}"
+"\\frac{\\frac{\\frac{"
+"\\hat\\hat\\hat\\hat"
+"x^{x^{x^{x^{"
+"\\left(\\left(\\left("
+"\\begin{matrix}\\begin{matrix}"
+"\\displaystyle x\\displaystyle x"
+"(((((((("
+"\\def\\a{\\hat\\a}\\a"
