@@ -401,9 +401,10 @@ New, each added by the step that first needs it:
 | `InlineNode::MarkdownLink` | a destination only the index can resolve (section 9) |
 | `Node::SectionEnd` | the end of an embedded text (section 6) |
 | `slug` on `Node::Heading` and `Rubric` | `heading_anchors` |
-| `checked` on `ListItem` | `tasklist` |
+| `checkbox` on `ListItem` | `tasklist` |
+| `further_definitions` on `DefinitionListItem`, `classes` on `Node::DefinitionList` | `deflist` |
 | `InlineNode::Strikethrough` | `strikethrough` |
-| `Node::Container`, `InlineNode::Span` | `:::name` without braces, `[x]{.class}` |
+| `Directive::Container`, `InlineNode::Span` | `:::name` without braces, `[x]{.class}` |
 | `source` on `Directive::Unknown` and `Malformed` | the block as written (section 2) |
 | `classes` on the nodes named below | `attrs_block`, `attrs_inline` |
 
@@ -729,6 +730,10 @@ refused field is reported and left out rather than failing.
     `highlight_language`, which is in the `rinx.toml` that no parser sees.
 37. A fence of colons that names no directive may start with `---`, as the
     content of a directive may (22).
+38. Struck text is drawn without a warning. MyST-Parser says at each that only
+    HTML shows it, which is all rinx writes, and the warning gets into the id of
+    a heading and the navigation. Quotes at its start are set as in emphasis; for
+    Sphinx it is raw HTML (12).
 
 ## Alternatives considered
 

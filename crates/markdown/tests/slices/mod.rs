@@ -134,8 +134,27 @@ impl<'a> Source<'a> {
                 for item in &list.items {
                     assert_eq!(item.lines.start, item.marker.line);
                     self.check_slice(item.marker);
+                    if let Some(task) = item.task {
+                        self.check_slice(task.marker);
+                        assert!(["[ ]", "[x]", "[X]"].contains(&task.marker.text));
+                        assert_eq!(task.is_done, task.marker.text != "[ ]");
+                    }
                     self.check_blocks(&item.blocks);
                 }
+            }
+            BlockKind::DefinitionList(list) => {
+                for item in &list.items {
+                    self.check_text(&item.term);
+                    self.check_inlines(&item.term);
+                    for definition in &item.definitions {
+                        assert_eq!(definition.lines.start, definition.marker.line);
+                        self.check_slice(definition.marker);
+                        assert!([":", "~"].contains(&definition.marker.text));
+                        self.check_blocks(&definition.blocks);
+                    }
+                }
+                let first = list.items[0].term.lines()[0].slice.start();
+                assert_eq!(block.start(), first);
             }
         }
     }

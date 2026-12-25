@@ -105,6 +105,7 @@ fn test_analyze_registers_genindex_entry_for_index_directive_nested_in_bullet_li
         vec![Node::BulletList {
             bullet: '-',
             items: vec![rinx_ast::ListItem {
+                checkbox: None,
                 nodes: vec![Node::directive(Directive::Index {
                     entries: vec![rinx_ast::IndexEntry::Term {
                         primary: "execution".to_string(),

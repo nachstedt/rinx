@@ -54,7 +54,8 @@ pub use normalize::normalize;
 pub use options::{Feature, Options, Syntax};
 pub use text::{Slice, Text, TextLine, TextPositions, ZeroBasedPosition, ZeroBasedSpan};
 pub use tree::{
-    Alert, AlertKind, Alignment, Block, BlockKind, Bullet, Delimiter, Document, Fence,
-    FenceCharacter, Footnote, FrontMatter, HeadingLevel, List, ListItem, ListKind, Table, TableRow,
+    Alert, AlertKind, Alignment, Block, BlockKind, Bullet, DefinedTerm, Definition, DefinitionList,
+    Delimiter, Document, Fence, FenceCharacter, Footnote, FrontMatter, HeadingLevel, List,
+    ListItem, ListKind, Table, TableRow, Task,
 };
 pub use url::{normalize_link, normalize_link_text};

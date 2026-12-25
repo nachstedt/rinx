@@ -13,7 +13,7 @@ fn shapes(nodes: &[Node]) -> Vec<String> {
     nodes
         .iter()
         .map(|node| match node {
-            Node::DefinitionList { items } => format!("terms:{}", items.len()),
+            Node::DefinitionList { items, .. } => format!("terms:{}", items.len()),
             Node::Paragraph { .. } => "paragraph".to_string(),
             Node::Heading { .. } => "heading".to_string(),
             Node::BulletList { .. } => "bullets".to_string(),

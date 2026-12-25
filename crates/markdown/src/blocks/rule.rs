@@ -2,8 +2,8 @@
 
 use super::state::State;
 use super::{
-    block_break, blockquote, code, fence, footnote_def, front_matter, heading, hr, html_block,
-    lheading, line_comment, list, paragraph, reference, table, target,
+    block_break, blockquote, code, deflist, fence, footnote_def, front_matter, heading, hr,
+    html_block, lheading, line_comment, list, paragraph, reference, table, target,
 };
 use crate::options::{Feature, Syntax};
 use crate::tree::{BlockKind, FenceCharacter};
@@ -29,6 +29,7 @@ pub(super) enum Rule {
     HtmlBlock,
     Heading,
     Lheading,
+    Deflist,
     Paragraph,
 }
 
@@ -64,7 +65,7 @@ impl<'a> From<Option<BlockKind<'a>>> for Read<'a> {
 
 impl Rule {
     /// The rules, in the order they are tried.
-    const ALL: [Self; 17] = [
+    const ALL: [Self; 18] = [
         Self::FrontMatter,
         Self::Table,
         Self::Code,
@@ -81,6 +82,7 @@ impl Rule {
         Self::HtmlBlock,
         Self::Heading,
         Self::Lheading,
+        Self::Deflist,
         Self::Paragraph,
     ];
 
@@ -109,6 +111,7 @@ impl Rule {
             Self::HtmlBlock => Feature::HtmlBlock,
             Self::Heading => Feature::Heading,
             Self::Lheading => Feature::UnderlinedHeading,
+            Self::Deflist => Feature::DefinitionList,
             Self::Paragraph => return None,
         })
     }
@@ -125,7 +128,7 @@ impl Rule {
             | Self::LineComment
             | Self::BlockBreak
             | Self::Target => true,
-            Self::List | Self::HtmlBlock | Self::Heading => {
+            Self::List | Self::HtmlBlock | Self::Heading | Self::Deflist => {
                 !matches!(interrupted, Interrupted::List)
             }
             Self::Table | Self::FootnoteDef => {
@@ -157,7 +160,7 @@ impl Rule {
             Self::HtmlBlock => first == b'<',
             Self::Heading => first == b'#',
             // What makes these is the line below, or the indentation.
-            Self::Table | Self::Code | Self::Lheading | Self::Paragraph => true,
+            Self::Table | Self::Code | Self::Lheading | Self::Deflist | Self::Paragraph => true,
         }
     }
 
@@ -177,6 +180,7 @@ impl Rule {
             Self::FootnoteDef => footnote_def::starts(state, line),
             Self::HtmlBlock => html_block::ends_paragraph(state, line),
             Self::Heading => heading::starts(state, line),
+            Self::Deflist => deflist::starts(state, line),
             Self::FrontMatter | Self::Code | Self::Reference | Self::Lheading | Self::Paragraph => {
                 false
             }
@@ -204,6 +208,7 @@ impl Rule {
             Self::HtmlBlock => html_block::read(state, start, end).into(),
             Self::Heading => heading::read(state, start).into(),
             Self::Lheading => lheading::read(state, start, end).into(),
+            Self::Deflist => deflist::read(state, start, end).into(),
             Self::Paragraph => Read::Block(paragraph::read(state, start)),
         }
     }
@@ -242,7 +247,11 @@ mod tests {
             Rule::Target,
             Rule::Hr,
         ];
-        let blocks = [&any[..], &[Rule::List, Rule::HtmlBlock, Rule::Heading]].concat();
+        let blocks = [
+            &any[..],
+            &[Rule::List, Rule::HtmlBlock, Rule::Heading, Rule::Deflist],
+        ]
+        .concat();
         assert_eq!(ending(Interrupted::List), any);
         assert_eq!(ending(Interrupted::Blockquote), blocks);
         assert_eq!(ending(Interrupted::Table), blocks);
@@ -327,6 +336,7 @@ mod tests {
             "\n=",
             "\n-",
             "\n-|-",
+            "\n: a",
             "--\n---",
             "- --\n  ---",
         ];

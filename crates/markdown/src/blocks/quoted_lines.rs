@@ -51,6 +51,8 @@ pub(super) struct Surroundings {
     pub(super) block_indent: usize,
     /// The one of the list around that.
     pub(super) list_indent: Option<usize>,
+    /// Whether a definition stands around it.
+    pub(super) in_definition: bool,
     /// The line the quote ends before at the latest.
     pub(super) end: usize,
 }
@@ -237,6 +239,7 @@ mod tests {
     const ANYWHERE: Surroundings = Surroundings {
         block_indent: 0,
         list_indent: None,
+        in_definition: false,
         end: 4,
     };
 

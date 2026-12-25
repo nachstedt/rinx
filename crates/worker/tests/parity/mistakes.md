@@ -1,7 +1,8 @@
 --- # a note beside the dashes
 title: Mistakes
 myst:
-  enable_extensions: [dollarmath, alert, colon_fence, colon_fences]
+  enable_extensions: [dollarmath, alert, colon_fence, colon_fences, deflist, tasklist, strikethrough]
+  strikethrough_single_tilde: 1
   title_to_header: "ä"
   heading_slug_func: gitlab
 own: &own [*own]
@@ -100,3 +101,11 @@ a
 :::{eval-rst}
 :nonesuch:`b`
 :::
+
+A term with ä and {nonesuch}`a role`
+: A definition with [a link](nonesuch.md), ~~struck {ref}`as ä and this`~~ and
+
+  ```{nonesuch}
+  ```
+: - [ ] a task with	a tab before {doc}`nonesuch`
+  - [x] {nonesuch}`a role`

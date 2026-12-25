@@ -8,7 +8,13 @@ use super::refused::{EXTENSIONS, RULES, refusal};
 use super::setting::{Setting, SettingValue};
 
 /// The extensions rinx has, whose names are those of the features.
-const EXTENSIONS_READ: [Feature; 2] = [Feature::Alert, Feature::ColonFence];
+const EXTENSIONS_READ: [Feature; 5] = [
+    Feature::Alert,
+    Feature::ColonFence,
+    Feature::DefinitionList,
+    Feature::Strikethrough,
+    Feature::TaskList,
+];
 
 /// The syntax that the extensions named in `setting` add, or `None` when it
 /// holds no names. What is wrong goes to `report`, with its place.

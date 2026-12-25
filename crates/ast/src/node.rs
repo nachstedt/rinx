@@ -102,6 +102,9 @@ pub enum Node {
     },
     DefinitionList {
         items: Vec<DefinitionListItem>,
+        /// The classes of its element, which only a Markdown list has.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        classes: Vec<String>,
     },
     /// An option list (`-h, --help  Show this help.`), documenting a
     /// program's command-line options. See [`OptionListItem`] for the

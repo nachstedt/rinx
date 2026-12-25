@@ -251,3 +251,13 @@
 "&#9;"
 "data:image/png;"
 "(<"
+# The optional syntax.
+":::"
+"::::{"
+"> [!NOTE]\x0a"
+": "
+"\x0a: "
+"[ ] "
+"[x] "
+"~~"
+"~"

@@ -51,8 +51,8 @@ pub use inline::{
 };
 pub use myst::SlugPreset;
 pub use parser_config::{
-    AnchorDepth, IgnoredRoleFault, IgnoredRoles, InvalidIgnoredRole, MystConfig, ParserConfig,
-    load_parser_config,
+    AnchorDepth, Checkboxes, IgnoredRoleFault, IgnoredRoles, InvalidIgnoredRole, MystConfig,
+    ParserConfig, load_parser_config,
 };
 pub use source_text::{source_text, without_byte_order_mark};
 pub use templating::rendered_source;

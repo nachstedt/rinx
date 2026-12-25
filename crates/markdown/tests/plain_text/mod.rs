@@ -11,7 +11,9 @@ pub fn of(inlines: &[Inline]) -> String {
         InlineKind::Code(code) => code.content.clone(),
         InlineKind::Role(role) => role.content.clone(),
         InlineKind::FootnoteReference(label) => format!("[^{label}]"),
-        InlineKind::Emphasis(content) | InlineKind::Strong(content) => of(content),
+        InlineKind::Emphasis(content)
+        | InlineKind::Strong(content)
+        | InlineKind::Strikethrough(content) => of(content),
         InlineKind::Link(link) | InlineKind::Image(link) => of(&link.content),
         InlineKind::Autolink(autolink) => normalize_link_text(&autolink.address),
         InlineKind::SoftBreak | InlineKind::HardBreak => "\n".to_string(),

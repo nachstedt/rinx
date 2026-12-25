@@ -301,8 +301,10 @@ mod tests {
             "test.rst".to_string(),
             vec![Node::directive(Directive::SeeAlso {
                 body: vec![Node::DefinitionList {
+                    classes: Vec::new(),
                     items: vec![
                         rinx_ast::DefinitionListItem {
+                            further_definitions: Vec::new(),
                             term: vec![
                                 InlineNode::Text("Module ".to_string()),
                                 InlineNode::DomainObjectReference {
@@ -323,6 +325,7 @@ mod tests {
                             block: None,
                         },
                         rinx_ast::DefinitionListItem {
+                            further_definitions: Vec::new(),
                             term: vec![InlineNode::Reference {
                                 display: None,
                                 target: "curses-howto".to_string(),

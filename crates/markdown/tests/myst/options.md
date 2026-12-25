@@ -488,3 +488,463 @@ paragraph 0-2 "> [!NOTE]\n> a"
 = "> [!NOTE]" soft "> a"
 .
 
+Definition lists in and around other blocks (+deflist)
+.
+Term *a*
+: b
+  lazy
+c
+
+T1
+T2
+: d
+
+: e
+
+  f
+
+> q
+> : r
+
+- i
+  : j
+  : k
+
+    l
+
+# h
+: m
+
+| a |
+|---|
+: n
+
+[k]: /k
+: o
+.
+definitions 0-5
+ term 0 "Term *a*"
+ = "Term " em( "a" )
+ definition -5
+  text 1-4 "b\nlazy\nc"
+  = "b" soft "lazy" soft "c"
+paragraph 5-8 "T1\nT2\n: d"
+= "T1" soft "T2" soft ": d"
+paragraph 9-10 ": e"
+= ": e"
+paragraph 11-12 "f"
+= "f"
+quote 13-15
+ definitions 13-15
+  term 13 "q"
+  = "q"
+  definition -15
+   text 14-15 "r"
+   = "r"
+list - 16-22
+ item - 16-22
+  definitions 16-22
+   term 16 "i"
+   = "i"
+   definition -18
+    paragraph 17-18 "j"
+    = "j"
+   definition -22
+    paragraph 18-19 "k"
+    = "k"
+    paragraph 20-21 "l"
+    = "l"
+heading1 22-23 "h"
+= "h"
+paragraph 23-24 ": m"
+= ": m"
+table 25-28
+ row 25-26
+  cell 25-26 "a"
+  = "a"
+ row 27-28
+  cell 27-28 ": n"
+  = ": n"
+paragraph 30-31 ": o"
+= ": o"
+definition 29-30 "K" "/k" ""
+.
+
+What starts no definition (+deflist)
+.
+:a
+b
+
+a
+:b
+
+a
+:
+
+a
+
+b
+
+
+: c
+
+a
+    : code
+
+: first
+.
+paragraph 0-2 ":a\nb"
+= ":a" soft "b"
+paragraph 3-5 "a\n:b"
+= "a" soft ":b"
+paragraph 6-8 "a\n:"
+= "a" soft ":"
+paragraph 9-10 "a"
+= "a"
+paragraph 11-12 "b"
+= "b"
+paragraph 14-15 ": c"
+= ": c"
+definitions 16-20
+ term 16 "a"
+ = "a"
+ definition -19
+  paragraph 17-18 "code"
+  = "code"
+ definition -20
+  paragraph 19-20 "first"
+  = "first"
+.
+
+Definitions with other blocks in them (+deflist)
+.
+a
+: - b
+  - c
+~ ```
+  d
+  ```
+:     e
+
+      f
+: > g
+h
+
+: [r]: /r
+: a
+  : nested
+.
+definitions 0-15
+ term 0 "a"
+ = "a"
+ definition -3
+  list - 1-3
+   item - 1-2
+    text 1-2 "b"
+    = "b"
+   item - 2-3
+    text 2-3 "c"
+    = "c"
+ definition -6
+  fence "```" 3-6 "d"
+ definition -9
+  code 6-9 "e\n\nf"
+ definition -12
+  quote 9-11
+   paragraph 9-11 "g\nh"
+   = "g" soft "h"
+ definition -13
+ definition -15
+  definitions 13-15
+   term 13 "a"
+   = "a"
+   definition -15
+    text 14-15 "nested"
+    = "nested"
+definition 12-13 "R" "/r" ""
+.
+
+A definition list ends other blocks (+deflist)
+.
+a
+: b
+# c
+
+a
+: b
+- c
+
+a
+: b
+***
+
+a
+: b
+(t)=
+c
+.
+definitions 0-2
+ term 0 "a"
+ = "a"
+ definition -2
+  text 1-2 "b"
+  = "b"
+heading1 2-3 "c"
+= "c"
+definitions 4-6
+ term 4 "a"
+ = "a"
+ definition -6
+  text 5-6 "b"
+  = "b"
+list - 6-8
+ item - 6-8
+  text 6-7 "c"
+  = "c"
+definitions 8-10
+ term 8 "a"
+ = "a"
+ definition -10
+  text 9-10 "b"
+  = "b"
+hr 10-11
+definitions 12-14
+ term 12 "a"
+ = "a"
+ definition -14
+  text 13-14 "b"
+  = "b"
+target "t" 14-15
+paragraph 15-16 "c"
+= "c"
+.
+
+Definitions without the rule (-code)
+.
+a
+: b
+
+~ c
+.
+paragraph 0-2 "a\n: b"
+= "a" soft ": b"
+paragraph 3-4 "~ c"
+= "~ c"
+.
+
+Task lists (+tasklist)
+.
+- [ ] a
+- [x] *b*
+- [X] c
+- [ ]
+- [] d
+- [ ]e
+- [-] f
+-   [ ] g
+
+  h
+- # [ ] i
+- > [ ] j
+
+1. [ ] k
+2. l
+
+[ ] m
+
+* [x] n
+  - [ ] o
+
+- [ ](/u) p
+- [ ][r] q
+- [x]	tab
+
+[r]: /r
+[x]: /x
+.
+list - 0-9
+ item - [ ] 0-1
+  text 0-1 "a"
+  = "a"
+ item - [x] 1-2
+  text 1-2 "*b*"
+  = em( "b" )
+ item - [x] 2-3
+  text 2-3 "c"
+  = "c"
+ item - 3-4
+  text 3-4 "[ ]"
+  = "[ ]"
+ item - 4-5
+  text 4-5 "[] d"
+  = "[] d"
+ item - 5-6
+  text 5-6 "[ ]e"
+  = "[ ]e"
+ item - 6-7
+  text 6-7 "[-] f"
+  = "[-] f"
+ item - [ ] 7-9
+  text 7-8 "g"
+  = "g"
+paragraph 9-10 "h"
+= "h"
+list - 10-13
+ item - 10-11
+  heading1 10-11 "[ ] i"
+  = "[ ] i"
+ item - 11-13
+  quote 11-12
+   paragraph 11-12 "[ ] j"
+   = "[ ] j"
+list 1. 13-16
+ item 1. [ ] 13-14
+  text 13-14 "k"
+  = "k"
+ item 2. 14-16
+  text 14-15 "l"
+  = "l"
+paragraph 16-17 "[ ] m"
+= "[ ] m"
+list * 18-21
+ item * [x] 18-21
+  text 18-19 "n"
+  = "n"
+  list - 19-21
+   item - [ ] 19-21
+    text 19-20 "o"
+    = "o"
+list - 21-25
+ item - 21-22
+  text 21-22 "[ ](/u) p"
+  = link "/u" ""( " " ) " p"
+ item - 22-23
+  text 22-23 "[ ][r] q"
+  = link "/r" ""( " " ) " q"
+ item - [x] 23-25
+  text 23-24 "tab"
+  = "tab"
+definition 25-26 "R" "/r" ""
+definition 26-27 "X" "/x" ""
+.
+
+Task lists without the extension (+deflist)
+.
+- [ ] a
+- [x] b
+
+[x]: /x
+.
+list - 0-3
+ item - 0-1
+  text 0-1 "[ ] a"
+  = "[ ] a"
+ item - 1-3
+  text 1-2 "[x] b"
+  = link "/x" ""( "x" ) " b"
+definition 3-4 "X" "/x" ""
+.
+
+Struck text and other markup (+strikethrough)
+.
+~~a **b~~ c**, ~~`d~~`~~, a~~b~~c, ~one~, ~~~three~~~, ~~~~four~~~~
+{r}`~~a~~`, ~~{r}`a`~~, ~~[a~~](u)~~, [^~~n~~] ~~<b>~~</b>~~
+~~~x
+
+~~a
+b~~
+.
+paragraph 0-2 "~~a **b~~ c**, ~~`d~~`~~, a~~b~~c, ~one~, ~~~three~~~, ~~~~four~~~~\n{r}`~~a~~`, ~~{r}`a`~~, ~~[a~~](u)~~, [^~~n~~] ~~<b>~~</b>~~"
+= s( "a **b" ) " c**, " s( ` "d~~" ) ", a" s( "b" ) "c, ~one~, ~" s( "three" ) "~, " s( s( "four" ) ) soft role r "~~a~~" ", " s( role r "a" ) ", " s( link "u" ""( "a~~" ) ) ", " footnote "~~n~~" " " s( html "<b>" ) html "</b>" "~~"
+fence "~~~x" 2-6 "\n~~a\nb~~"
+.
+
+Struck text by one character (+strikethrough +strikethrough_single_tilde)
+.
+~a~ ~~b~~ ~c~~ ~~d~ ~~~e~~~ ~a ~~b~~ c~ ~~a ~b~ c~~ a~b~c \~d~ ~*e~*
+.
+paragraph 0-1 "~a~ ~~b~~ ~c~~ ~~d~ ~~~e~~~ ~a ~~b~~ c~ ~~a ~b~ c~~ a~b~c \\~d~ ~*e~*"
+= s( "a" ) " " s( "b" ) " ~c~~ ~~d~ ~~~e~~~ " s( "a " s( "b" ) " c" ) " " s( "a " s( "b" ) " c" ) " a" s( "b" ) "c " escaped "~" "d~ " s( "*e" ) "*"
+.
+
+One character without struck text (+strikethrough_single_tilde)
+.
+~a~ ~~b~~
+.
+paragraph 0-1 "~a~ ~~b~~"
+= "~a~ ~~b~~"
+.
+
+What stands behind the box of a task (+tasklist)
+.
+- [x] # heading
+- [x] > quote
+- [x] - child
+- [x] ---
+- [x]   foo
+- [x] 	 foo
+- [x] 　foo
+- [x]　foo
+- [x] 
+  foo
+
+* [x] 
+foo
+
+1. [x] 
+
+2. b
+
+- [x] heading
+  ---
+- [ ] a
+  : b
+.
+list - 0-11
+ item - [x] 0-1
+  text 0-1 "# heading"
+  = "# heading"
+ item - [x] 1-2
+  text 1-2 "> quote"
+  = "> quote"
+ item - [x] 2-3
+  text 2-3 "- child"
+  = "- child"
+ item - [x] 3-4
+  text 3-4 "---"
+  = "---"
+ item - [x] 4-5
+  text 4-5 "foo"
+  = "foo"
+ item - [x] 5-6
+  text 5-6 "foo"
+  = "foo"
+ item - [x] 6-7
+  text 6-7 "　foo"
+  = "　foo"
+ item - 7-8
+  text 7-8 "[x]　foo"
+  = "[x]　foo"
+ item - [x] 8-11
+  text 8-10 "foo"
+  = "foo"
+list * 11-14
+ item * [x] 11-14
+  text 11-13 "foo"
+  = "foo"
+list 1. 14-18
+ item 1. [x] 14-16
+  paragraph 14-15 ""
+  =
+ item 2. 16-18
+  paragraph 16-17 "b"
+  = "b"
+list - 18-22
+ item - 18-20
+  heading2 18-20 "[x] heading"
+  = "[x] heading"
+ item - [ ] 20-22
+  text 20-22 "a\n: b"
+  = "a" soft ": b"
+.
+

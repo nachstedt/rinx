@@ -16,6 +16,7 @@ mod front_matter;
 mod headings;
 mod inlines;
 mod links;
+mod lists;
 mod page_head;
 mod places;
 mod refused;

@@ -83,6 +83,7 @@ pub(super) fn try_parse_definition_list(
         );
         let definition = IndentedBlock::starting_at(lines, i + 1, term_indent);
         items.push(DefinitionListItem {
+            further_definitions: Vec::new(),
             term,
             definition: definition.parse(section_levels, diagnostics, ctx),
             // From the term's line, as an editor reads the entry.
@@ -102,7 +103,11 @@ pub(super) fn try_parse_definition_list(
         };
         report_missing_blank_line(code, construct, lines, i, diagnostics, ctx);
     }
-    Some((i - start_i, Node::DefinitionList { items }))
+    let list = Node::DefinitionList {
+        items,
+        classes: Vec::new(),
+    };
+    Some((i - start_i, list))
 }
 
 #[cfg(test)]
@@ -121,7 +126,7 @@ mod tests {
 
         // Then it produces a DefinitionList with one item
         assert_eq!(doc.nodes.len(), 1);
-        if let Node::DefinitionList { items } = &doc.nodes[0] {
+        if let Node::DefinitionList { items, .. } = &doc.nodes[0] {
             assert_eq!(items.len(), 1);
             assert_eq!(items[0].term, vec![InlineNode::Text("Term".to_string())]);
             assert_eq!(items[0].definition.len(), 1);
@@ -148,7 +153,7 @@ mod tests {
 
         // Then both items are captured in one DefinitionList
         assert_eq!(doc.nodes.len(), 1);
-        if let Node::DefinitionList { items } = &doc.nodes[0] {
+        if let Node::DefinitionList { items, .. } = &doc.nodes[0] {
             assert_eq!(items.len(), 2);
             assert_eq!(items[0].term, vec![InlineNode::Text("Term1".to_string())]);
             assert_eq!(items[1].term, vec![InlineNode::Text("Term2".to_string())]);
@@ -168,7 +173,7 @@ mod tests {
 
         // Then the domain-object/ref roles in the term are resolved as inline nodes
         assert_eq!(doc.nodes.len(), 1);
-        if let Node::DefinitionList { items } = &doc.nodes[0] {
+        if let Node::DefinitionList { items, .. } = &doc.nodes[0] {
             assert_eq!(items.len(), 2);
             assert!(matches!(
                 items[0].term[1],
@@ -212,7 +217,7 @@ mod tests {
         let doc = parse_document("test.rst", input);
 
         // Then the single item's definition holds both paragraphs
-        if let Node::DefinitionList { items } = &doc.nodes[0] {
+        if let Node::DefinitionList { items, .. } = &doc.nodes[0] {
             assert_eq!(items.len(), 1);
             assert_eq!(items[0].definition.len(), 2);
             assert!(matches!(items[0].definition[0], Node::Paragraph { .. }));
@@ -233,7 +238,7 @@ mod tests {
         // Then the list ends after its one item and the trailing text is a
         // separate Paragraph node
         assert_eq!(doc.nodes.len(), 2);
-        if let Node::DefinitionList { items } = &doc.nodes[0] {
+        if let Node::DefinitionList { items, .. } = &doc.nodes[0] {
             assert_eq!(items.len(), 1);
         } else {
             panic!("Expected DefinitionList, got {:?}", doc.nodes[0]);

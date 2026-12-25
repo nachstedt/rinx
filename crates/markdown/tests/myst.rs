@@ -65,36 +65,44 @@ fn test_the_blocks_and_markup_are_those_of_myst_parser() {
 #[test]
 fn test_the_html_is_that_of_the_plugins() {
     // Given
+    let struck = Feature::Strikethrough;
     let files = [
-        (include_str!("myst/tables.md"), None),
-        (include_str!("myst/myst_block.md"), None),
-        (include_str!("myst/myst_role.md"), None),
-        (include_str!("myst/alerts.md"), Some(Feature::Alert)),
+        (include_str!("myst/tables.md"), &[][..]),
+        (include_str!("myst/myst_block.md"), &[]),
+        (include_str!("myst/myst_role.md"), &[]),
+        (include_str!("myst/alerts.md"), &[Feature::Alert]),
+        (include_str!("myst/colon_fence.md"), &[Feature::ColonFence]),
+        (include_str!("myst/deflist.md"), &[Feature::DefinitionList]),
+        (include_str!("myst/tasklists.md"), &[Feature::TaskList]),
+        (include_str!("myst/strikethrough.md"), &[struck]),
         (
-            include_str!("myst/colon_fence.md"),
-            Some(Feature::ColonFence),
+            include_str!("myst/strikethrough_single_tilde.md"),
+            &[struck, Feature::SingleTilde],
         ),
-        (include_str!("myst/disable_code_block.md"), None),
+        (include_str!("myst/disable_code_block.md"), &[]),
     ];
-    let cases = files.iter().flat_map(|(file, feature)| {
+    let cases = files.iter().flat_map(|(file, features)| {
         let cases = cases(file).into_iter();
-        cases.map(move |case| (feature, case))
+        cases.map(move |case| (features, case))
     });
     let mut compared = 0;
 
-    for (feature, (title, source, expected)) in cases {
+    for (features, (title, source, expected)) in cases {
         // When
         let options = Options {
             nesting_left: 1000,
-            syntax: feature.iter().copied().fold(syntax_of(title), Syntax::with),
+            syntax: features
+                .iter()
+                .copied()
+                .fold(syntax_of(title), Syntax::with),
         };
         let html = html::html(&source, options);
 
         // Then
         let html = html.replace(" />", ">");
-        let expected = expected.replace("\" >", "\">");
+        let expected = expected.replace(" />", ">").replace("\" >", "\">");
         assert_eq!(html.trim_end(), expected.trim_end(), "{title}");
         compared += 1;
     }
-    assert_eq!(compared, 128);
+    assert_eq!(compared, 194);
 }
