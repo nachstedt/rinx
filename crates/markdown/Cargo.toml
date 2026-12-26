@@ -9,14 +9,18 @@ repository.workspace = true
 homepage.workspace = true
 authors.workspace = true
 keywords.workspace = true
+# The CommonMark specification's examples in tests/ are CC-BY-SA.
+exclude = ["tests/", "proptest-regressions/"]
 
 [dependencies]
+html-escape = "0.3.0"
 regex = "1.10"
 
 [dev-dependencies]
 # Without the default `fork`/`timeout` features, which spawn a process per case
 # and are not needed for tests that cannot hang.
 proptest = { version = "1", default-features = false, features = ["std"] }
+serde_json = "1"
 
 [lints]
 workspace = true

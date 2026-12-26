@@ -1,0 +1,1958 @@
+=== 1
+code 0-1 "foo\tbaz\t\tbim"
+=== 2
+code 0-1 "foo\tbaz\t\tbim"
+=== 3
+code 0-2 "a\ta\nὐ\ta"
+=== 4
+list - 0-3
+ item - 0-3
+  paragraph 0-1 "foo"
+  paragraph 2-3 "bar"
+=== 5
+list - 0-3
+ item - 0-3
+  paragraph 0-1 "foo"
+  code 2-3 "  bar"
+=== 6
+quote 0-1
+ code 0-1 "  foo"
+=== 7
+list - 0-1
+ item - 0-1
+  code 0-1 "  foo"
+=== 8
+code 0-2 "foo\nbar"
+=== 9
+list - 0-3
+ item - 0-3
+  text 0-1 "foo"
+  list - 1-3
+   item - 1-3
+    text 1-2 "bar"
+    list - 2-3
+     item - 2-3
+      text 2-3 "baz"
+=== 10
+heading1 0-1 "Foo"
+=== 11
+hr 0-1
+=== 12
+paragraph 0-1 "\\!\\\"\\#\\$\\%\\&\\'\\(\\)\\*\\+\\,\\-\\.\\/\\:\\;\\<\\=\\>\\?\\@\\[\\\\\\]\\^\\_\\`\\{\\|\\}\\~"
+=== 13
+paragraph 0-1 "\\\t\\A\\a\\ \\3\\φ\\«"
+=== 14
+paragraph 0-9 "\\*not emphasized*\n\\<br/> not a tag\n\\[not a link](/foo)\n\\`not code`\n1\\. not a list\n\\* not a list\n\\# not a heading\n\\[foo]: /url \"not a reference\"\n\\&ouml; not a character entity"
+=== 15
+paragraph 0-1 "\\\\*emphasis*"
+=== 16
+paragraph 0-2 "foo\\\nbar"
+=== 17
+paragraph 0-1 "`` \\[\\` ``"
+=== 18
+code 0-1 "\\[\\]"
+=== 19
+fence "~~~" 0-3 "\\[\\]"
+=== 20
+paragraph 0-1 "<https://example.com?find=\\*>"
+=== 21
+html 0-1 "<a href=\"/bar\\/)\">"
+=== 22
+paragraph 0-1 "[foo](/bar\\* \"ti\\*tle\")"
+=== 23
+paragraph 0-1 "[foo]"
+definition 2-3 "FOO" "/bar*" "ti*tle"
+=== 24
+fence "``` foo\\+bar" 0-3 "foo"
+=== 25
+paragraph 0-3 "&nbsp; &amp; &copy; &AElig; &Dcaron;\n&frac34; &HilbertSpace; &DifferentialD;\n&ClockwiseContourIntegral; &ngE;"
+=== 26
+paragraph 0-1 "&#35; &#1234; &#992; &#0;"
+=== 27
+paragraph 0-1 "&#X22; &#XD06; &#xcab;"
+=== 28
+paragraph 0-4 "&nbsp &x; &#; &#x;\n&#87654321;\n&#abcdef0;\n&ThisIsNotDefined; &hi?;"
+=== 29
+paragraph 0-1 "&copy"
+=== 30
+paragraph 0-1 "&MadeUpEntity;"
+=== 31
+html 0-1 "<a href=\"&ouml;&ouml;.html\">"
+=== 32
+paragraph 0-1 "[foo](/f&ouml;&ouml; \"f&ouml;&ouml;\")"
+=== 33
+paragraph 0-1 "[foo]"
+definition 2-3 "FOO" "/föö" "föö"
+=== 34
+fence "``` f&ouml;&ouml;" 0-3 "foo"
+=== 35
+paragraph 0-1 "`f&ouml;&ouml;`"
+=== 36
+code 0-1 "f&ouml;f&ouml;"
+=== 37
+paragraph 0-2 "&#42;foo&#42;\n*foo*"
+=== 38
+paragraph 0-1 "&#42; foo"
+list * 2-3
+ item * 2-3
+  text 2-3 "foo"
+=== 39
+paragraph 0-1 "foo&#10;&#10;bar"
+=== 40
+paragraph 0-1 "&#9;foo"
+=== 41
+paragraph 0-1 "[a](url &quot;tit&quot;)"
+=== 42
+list - 0-2
+ item - 0-1
+  text 0-1 "`one"
+ item - 1-2
+  text 1-2 "two`"
+=== 43
+hr 0-1
+hr 1-2
+hr 2-3
+=== 44
+paragraph 0-1 "+++"
+=== 45
+paragraph 0-1 "==="
+=== 46
+paragraph 0-3 "--\n**\n__"
+=== 47
+hr 0-1
+hr 1-2
+hr 2-3
+=== 48
+code 0-1 "***"
+=== 49
+paragraph 0-2 "Foo\n    ***"
+=== 50
+hr 0-1
+=== 51
+hr 0-1
+=== 52
+hr 0-1
+=== 53
+hr 0-1
+=== 54
+hr 0-1
+=== 55
+paragraph 0-1 "_ _ _ _ a"
+paragraph 2-3 "a------"
+paragraph 4-5 "---a---"
+=== 56
+paragraph 0-1 "*-*"
+=== 57
+list - 0-1
+ item - 0-1
+  text 0-1 "foo"
+hr 1-2
+list - 2-3
+ item - 2-3
+  text 2-3 "bar"
+=== 58
+paragraph 0-1 "Foo"
+hr 1-2
+paragraph 2-3 "bar"
+=== 59
+heading2 0-2 "Foo"
+paragraph 2-3 "bar"
+=== 60
+list * 0-1
+ item * 0-1
+  text 0-1 "Foo"
+hr 1-2
+list * 2-3
+ item * 2-3
+  text 2-3 "Bar"
+=== 61
+list - 0-2
+ item - 0-1
+  text 0-1 "Foo"
+ item - 1-2
+  hr 1-2
+=== 62
+heading1 0-1 "foo"
+heading2 1-2 "foo"
+heading3 2-3 "foo"
+heading4 3-4 "foo"
+heading5 4-5 "foo"
+heading6 5-6 "foo"
+=== 63
+paragraph 0-1 "####### foo"
+=== 64
+paragraph 0-1 "#5 bolt"
+paragraph 2-3 "#hashtag"
+=== 65
+paragraph 0-1 "\\## foo"
+=== 66
+heading1 0-1 "foo *bar* \\*baz\\*"
+=== 67
+heading1 0-1 "foo"
+=== 68
+heading3 0-1 "foo"
+heading2 1-2 "foo"
+heading1 2-3 "foo"
+=== 69
+code 0-1 "# foo"
+=== 70
+paragraph 0-2 "foo\n    # bar"
+=== 71
+heading2 0-1 "foo"
+heading3 1-2 "bar"
+=== 72
+heading1 0-1 "foo"
+heading5 1-2 "foo"
+=== 73
+heading3 0-1 "foo"
+=== 74
+heading3 0-1 "foo ### b"
+=== 75
+heading1 0-1 "foo#"
+=== 76
+heading3 0-1 "foo \\###"
+heading2 1-2 "foo #\\##"
+heading1 2-3 "foo \\#"
+=== 77
+hr 0-1
+heading2 1-2 "foo"
+hr 2-3
+=== 78
+paragraph 0-1 "Foo bar"
+heading1 1-2 "baz"
+paragraph 2-3 "Bar foo"
+=== 79
+heading2 0-1 ""
+heading1 1-2 ""
+heading3 2-3 ""
+=== 80
+heading1 0-2 "Foo *bar*"
+heading2 3-5 "Foo *bar*"
+=== 81
+heading1 0-3 "Foo *bar\nbaz*"
+=== 82
+heading1 0-3 "Foo *bar\nbaz*"
+=== 83
+heading2 0-2 "Foo"
+heading1 3-5 "Foo"
+=== 84
+heading2 0-2 "Foo"
+heading2 3-5 "Foo"
+heading1 6-8 "Foo"
+=== 85
+code 0-4 "Foo\n---\n\nFoo"
+hr 4-5
+=== 86
+heading2 0-2 "Foo"
+=== 87
+paragraph 0-2 "Foo\n    ---"
+=== 88
+paragraph 0-2 "Foo\n= ="
+paragraph 3-4 "Foo"
+hr 4-5
+=== 89
+heading2 0-2 "Foo"
+=== 90
+heading2 0-2 "Foo\\"
+=== 91
+heading2 0-2 "`Foo"
+paragraph 2-3 "`"
+heading2 4-6 "<a title=\"a lot"
+paragraph 6-7 "of dashes\"/>"
+=== 92
+quote 0-1
+ paragraph 0-1 "Foo"
+hr 1-2
+=== 93
+quote 0-3
+ paragraph 0-3 "foo\nbar\n==="
+=== 94
+list - 0-1
+ item - 0-1
+  text 0-1 "Foo"
+hr 1-2
+=== 95
+heading2 0-3 "Foo\nBar"
+=== 96
+hr 0-1
+heading2 1-3 "Foo"
+heading2 3-5 "Bar"
+paragraph 5-6 "Baz"
+=== 97
+paragraph 1-2 "===="
+=== 98
+hr 0-1
+hr 1-2
+=== 99
+list - 0-1
+ item - 0-1
+  text 0-1 "foo"
+hr 1-2
+=== 100
+code 0-1 "foo"
+hr 1-2
+=== 101
+quote 0-1
+ paragraph 0-1 "foo"
+hr 1-2
+=== 102
+heading2 0-2 "\\> foo"
+=== 103
+paragraph 0-1 "Foo"
+heading2 2-4 "bar"
+paragraph 4-5 "baz"
+=== 104
+paragraph 0-2 "Foo\nbar"
+hr 3-4
+paragraph 5-6 "baz"
+=== 105
+paragraph 0-2 "Foo\nbar"
+hr 2-3
+paragraph 3-4 "baz"
+=== 106
+paragraph 0-4 "Foo\nbar\n\\---\nbaz"
+=== 107
+code 0-2 "a simple\n  indented code block"
+=== 108
+list - 0-3
+ item - 0-3
+  paragraph 0-1 "foo"
+  paragraph 2-3 "bar"
+=== 109
+list 1. 0-3
+ item 1. 0-3
+  paragraph 0-1 "foo"
+  list - 2-3
+   item - 2-3
+    text 2-3 "bar"
+=== 110
+code 0-4 "<a/>\n*hi*\n\n- one"
+=== 111
+code 0-7 "chunk1\n\nchunk2\n\n\n\nchunk3"
+=== 112
+code 0-3 "chunk1\n  \n  chunk2"
+=== 113
+paragraph 0-2 "Foo\n    bar"
+=== 114
+code 0-1 "foo"
+paragraph 1-2 "bar"
+=== 115
+heading1 0-1 "Heading"
+code 1-2 "foo"
+heading2 2-4 "Heading"
+code 4-5 "foo"
+hr 5-6
+=== 116
+code 0-2 "    foo\nbar"
+=== 117
+code 2-3 "foo"
+=== 118
+code 0-1 "foo  "
+=== 119
+fence "```" 0-4 "<\n >"
+=== 120
+fence "~~~" 0-4 "<\n >"
+=== 121
+paragraph 0-3 "``\nfoo\n``"
+=== 122
+fence "```" 0-4 "aaa\n~~~"
+=== 123
+fence "~~~" 0-4 "aaa\n```"
+=== 124
+fence "````" 0-4 "aaa\n```"
+=== 125
+fence "~~~~" 0-4 "aaa\n~~~"
+=== 126
+fence "```" 0-1 ""
+=== 127
+fence "`````" 0-4 "\n```\naaa"
+=== 128
+quote 0-2
+ fence "```" 0-2 "aaa"
+paragraph 3-4 "bbb"
+=== 129
+fence "```" 0-4 "\n  "
+=== 130
+fence "```" 0-2 ""
+=== 131
+fence "```" 0-4 "aaa\naaa"
+=== 132
+fence "```" 0-5 "aaa\naaa\naaa"
+=== 133
+fence "```" 0-5 "aaa\n aaa\naaa"
+=== 134
+code 0-3 "```\naaa\n```"
+=== 135
+fence "```" 0-3 "aaa"
+=== 136
+fence "```" 0-3 "aaa"
+=== 137
+fence "```" 0-3 "aaa\n    ```"
+=== 138
+paragraph 0-2 "``` ```\naaa"
+=== 139
+fence "~~~~~~" 0-3 "aaa\n~~~ ~~"
+=== 140
+paragraph 0-1 "foo"
+fence "```" 1-4 "bar"
+paragraph 4-5 "baz"
+=== 141
+heading2 0-2 "foo"
+fence "~~~" 2-5 "bar"
+heading1 5-6 "baz"
+=== 142
+fence "```ruby" 0-5 "def foo(x)\n  return 3\nend"
+=== 143
+fence "~~~~    ruby startline=3 $%@#$" 0-5 "def foo(x)\n  return 3\nend"
+=== 144
+fence "````;" 0-2 ""
+=== 145
+paragraph 0-2 "``` aa ```\nfoo"
+=== 146
+fence "~~~ aa ``` ~~~" 0-3 "foo"
+=== 147
+fence "```" 0-3 "``` aaa"
+=== 148
+html 0-3 "<table><tr><td>\n<pre>\n**Hello**,"
+paragraph 4-6 "_world_.\n</pre>"
+html 6-7 "</td></tr></table>"
+=== 149
+html 0-7 "<table>\n  <tr>\n    <td>\n           hi\n    </td>\n  </tr>\n</table>"
+paragraph 8-9 "okay."
+=== 150
+html 0-3 " <div>\n  *hello*\n         <foo><a>"
+=== 151
+html 0-2 "</div>\n*foo*"
+=== 152
+html 0-1 "<DIV CLASS=\"foo\">"
+paragraph 2-3 "*Markdown*"
+html 4-5 "</DIV>"
+=== 153
+html 0-3 "<div id=\"foo\"\n  class=\"bar\">\n</div>"
+=== 154
+html 0-3 "<div id=\"foo\" class=\"bar\n  baz\">\n</div>"
+=== 155
+html 0-2 "<div>\n*foo*"
+paragraph 3-4 "*bar*"
+=== 156
+html 0-2 "<div id=\"foo\"\n*hi*"
+=== 157
+html 0-2 "<div class\nfoo"
+=== 158
+html 0-2 "<div *???-&&&-<---\n*foo*"
+=== 159
+html 0-1 "<div><a href=\"bar\">*foo*</a></div>"
+=== 160
+html 0-3 "<table><tr><td>\nfoo\n</td></tr></table>"
+=== 161
+html 0-4 "<div></div>\n``` c\nint x = 33;\n```"
+=== 162
+html 0-3 "<a href=\"foo\">\n*bar*\n</a>"
+=== 163
+html 0-3 "<Warning>\n*bar*\n</Warning>"
+=== 164
+html 0-3 "<i class=\"foo\">\n*bar*\n</i>"
+=== 165
+html 0-2 "</ins>\n*bar*"
+=== 166
+html 0-3 "<del>\n*foo*\n</del>"
+=== 167
+html 0-1 "<del>"
+paragraph 2-3 "*foo*"
+html 4-5 "</del>"
+=== 168
+paragraph 0-1 "<del>*foo*</del>"
+=== 169
+html 0-6 "<pre language=\"haskell\"><code>\nimport Text.HTML.TagSoup\n\nmain :: IO ()\nmain = print $ parseTags tags\n</code></pre>"
+paragraph 6-7 "okay"
+=== 170
+html 0-5 "<script type=\"text/javascript\">\n// JavaScript example\n\ndocument.getElementById(\"demo\").innerHTML = \"Hello JavaScript!\";\n</script>"
+paragraph 5-6 "okay"
+=== 171
+html 0-7 "<textarea>\n\n*foo*\n\n_bar_\n\n</textarea>"
+=== 172
+html 0-6 "<style\n  type=\"text/css\">\nh1 {color:red;}\n\np {color:blue;}\n</style>"
+paragraph 6-7 "okay"
+=== 173
+html 0-4 "<style\n  type=\"text/css\">\n\nfoo"
+=== 174
+quote 0-2
+ html 0-2 "<div>\nfoo"
+paragraph 3-4 "bar"
+=== 175
+list - 0-2
+ item - 0-1
+  html 0-1 "<div>"
+ item - 1-2
+  text 1-2 "foo"
+=== 176
+html 0-1 "<style>p{color:red;}</style>"
+paragraph 1-2 "*foo*"
+=== 177
+html 0-1 "<!-- foo -->*bar*"
+paragraph 1-2 "*baz*"
+=== 178
+html 0-3 "<script>\nfoo\n</script>1. *bar*"
+=== 179
+html 0-4 "<!-- Foo\n\nbar\n   baz -->"
+paragraph 4-5 "okay"
+=== 180
+html 0-5 "<?php\n\n  echo '>';\n\n?>"
+paragraph 5-6 "okay"
+=== 181
+html 0-1 "<!DOCTYPE html>"
+=== 182
+html 0-12 "<![CDATA[\nfunction matchwo(a,b)\n{\n  if (a < b && a < 0) then {\n    return 1;\n\n  } else {\n\n    return 0;\n  }\n}\n]]>"
+paragraph 12-13 "okay"
+=== 183
+html 0-1 "  <!-- foo -->"
+code 2-3 "<!-- foo -->"
+=== 184
+html 0-1 "  <div>"
+code 2-3 "<div>"
+=== 185
+paragraph 0-1 "Foo"
+html 1-4 "<div>\nbar\n</div>"
+=== 186
+html 0-4 "<div>\nbar\n</div>\n*foo*"
+=== 187
+paragraph 0-3 "Foo\n<a href=\"bar\">\nbaz"
+=== 188
+html 0-1 "<div>"
+paragraph 2-3 "*Emphasized* text."
+html 4-5 "</div>"
+=== 189
+html 0-3 "<div>\n*Emphasized* text.\n</div>"
+=== 190
+html 0-1 "<table>"
+html 2-3 "<tr>"
+html 4-7 "<td>\nHi\n</td>"
+html 8-9 "</tr>"
+html 10-11 "</table>"
+=== 191
+html 0-1 "<table>"
+html 2-3 "  <tr>"
+code 4-7 "<td>\n  Hi\n</td>"
+html 8-9 "  </tr>"
+html 10-11 "</table>"
+=== 192
+paragraph 2-3 "[foo]"
+definition 0-1 "FOO" "/url" "title"
+=== 193
+paragraph 4-5 "[foo]"
+definition 0-3 "FOO" "/url" "the title"
+=== 194
+paragraph 2-3 "[Foo*bar\\]]"
+definition 0-1 "FOO*BAR\\]" "my_(url)" "title (with parens)"
+=== 195
+paragraph 4-5 "[Foo bar]"
+definition 0-3 "FOO BAR" "my url" "title"
+=== 196
+paragraph 6-7 "[foo]"
+definition 0-5 "FOO" "/url" "\ntitle\nline1\nline2\n"
+=== 197
+paragraph 0-1 "[foo]: /url 'title"
+paragraph 2-3 "with blank line'"
+paragraph 4-5 "[foo]"
+=== 198
+paragraph 3-4 "[foo]"
+definition 0-2 "FOO" "/url" ""
+=== 199
+paragraph 0-1 "[foo]:"
+paragraph 2-3 "[foo]"
+=== 200
+paragraph 2-3 "[foo]"
+definition 0-1 "FOO" "" ""
+=== 201
+paragraph 0-1 "[foo]: <bar>(baz)"
+paragraph 2-3 "[foo]"
+=== 202
+paragraph 2-3 "[foo]"
+definition 0-1 "FOO" "/url\\bar*baz" "foo\"bar\\baz"
+=== 203
+paragraph 0-1 "[foo]"
+definition 2-3 "FOO" "url" ""
+=== 204
+paragraph 0-1 "[foo]"
+definition 2-3 "FOO" "first" ""
+definition 3-4 "FOO" "second" ""
+=== 205
+paragraph 2-3 "[Foo]"
+definition 0-1 "FOO" "/url" ""
+=== 206
+paragraph 2-3 "[αγω]"
+definition 0-1 "ΑΓΩ" "/φου" ""
+=== 207
+definition 0-1 "FOO" "/url" ""
+=== 208
+paragraph 3-4 "bar"
+definition 0-3 "FOO" "/url" ""
+=== 209
+paragraph 0-1 "[foo]: /url \"title\" ok"
+=== 210
+paragraph 1-2 "\"title\" ok"
+definition 0-1 "FOO" "/url" ""
+=== 211
+code 0-1 "[foo]: /url \"title\""
+paragraph 2-3 "[foo]"
+=== 212
+fence "```" 0-3 "[foo]: /url"
+paragraph 4-5 "[foo]"
+=== 213
+paragraph 0-2 "Foo\n[bar]: /baz"
+paragraph 3-4 "[bar]"
+=== 214
+heading1 0-1 "[Foo]"
+quote 2-3
+ paragraph 2-3 "bar"
+definition 1-2 "FOO" "/url" ""
+=== 215
+heading1 1-3 "bar"
+paragraph 3-4 "[foo]"
+definition 0-1 "FOO" "/url" ""
+=== 216
+paragraph 1-3 "===\n[foo]"
+definition 0-1 "FOO" "/url" ""
+=== 217
+paragraph 5-8 "[foo],\n[bar],\n[baz]"
+definition 0-1 "FOO" "/foo-url" "foo"
+definition 1-3 "BAR" "/bar-url" "bar"
+definition 3-4 "BAZ" "/baz-url" ""
+=== 218
+paragraph 0-1 "[foo]"
+quote 2-3
+definition 2-3 "FOO" "/url" ""
+=== 219
+paragraph 0-1 "aaa"
+paragraph 2-3 "bbb"
+=== 220
+paragraph 0-2 "aaa\nbbb"
+paragraph 3-5 "ccc\nddd"
+=== 221
+paragraph 0-1 "aaa"
+paragraph 3-4 "bbb"
+=== 222
+paragraph 0-2 "aaa\n bbb"
+=== 223
+paragraph 0-3 "aaa\n             bbb\n                                       ccc"
+=== 224
+paragraph 0-2 "aaa\nbbb"
+=== 225
+code 0-1 "aaa"
+paragraph 1-2 "bbb"
+=== 226
+paragraph 0-2 "aaa     \nbbb"
+=== 227
+paragraph 2-3 "aaa"
+heading1 5-6 "aaa"
+=== 228
+quote 0-3
+ heading1 0-1 "Foo"
+ paragraph 1-3 "bar\nbaz"
+=== 229
+quote 0-3
+ heading1 0-1 "Foo"
+ paragraph 1-3 "bar\nbaz"
+=== 230
+quote 0-3
+ heading1 0-1 "Foo"
+ paragraph 1-3 "bar\nbaz"
+=== 231
+code 0-3 "> # Foo\n> bar\n> baz"
+=== 232
+quote 0-3
+ heading1 0-1 "Foo"
+ paragraph 1-3 "bar\nbaz"
+=== 233
+quote 0-3
+ paragraph 0-3 "bar\nbaz\nfoo"
+=== 234
+quote 0-1
+ paragraph 0-1 "foo"
+hr 1-2
+=== 235
+quote 0-1
+ list - 0-1
+  item - 0-1
+   text 0-1 "foo"
+list - 1-2
+ item - 1-2
+  text 1-2 "bar"
+=== 236
+quote 0-1
+ code 0-1 "foo"
+code 1-2 "bar"
+=== 237
+quote 0-1
+ fence "```" 0-1 ""
+paragraph 1-2 "foo"
+fence "```" 2-3 ""
+=== 238
+quote 0-2
+ paragraph 0-2 "foo\n    - bar"
+=== 239
+quote 0-1
+=== 240
+quote 0-3
+=== 241
+quote 0-3
+ paragraph 1-2 "foo"
+=== 242
+quote 0-1
+ paragraph 0-1 "foo"
+quote 2-3
+ paragraph 2-3 "bar"
+=== 243
+quote 0-2
+ paragraph 0-2 "foo\nbar"
+=== 244
+quote 0-3
+ paragraph 0-1 "foo"
+ paragraph 2-3 "bar"
+=== 245
+paragraph 0-1 "foo"
+quote 1-2
+ paragraph 1-2 "bar"
+=== 246
+quote 0-1
+ paragraph 0-1 "aaa"
+hr 1-2
+quote 2-3
+ paragraph 2-3 "bbb"
+=== 247
+quote 0-2
+ paragraph 0-2 "bar\nbaz"
+=== 248
+quote 0-1
+ paragraph 0-1 "bar"
+paragraph 2-3 "baz"
+=== 249
+quote 0-2
+ paragraph 0-1 "bar"
+paragraph 2-3 "baz"
+=== 250
+quote 0-2
+ quote 0-2
+  quote 0-2
+   paragraph 0-2 "foo\nbar"
+=== 251
+quote 0-3
+ quote 0-3
+  quote 0-3
+   paragraph 0-3 "foo\nbar\nbaz"
+=== 252
+quote 0-1
+ code 0-1 "code"
+quote 2-3
+ paragraph 2-3 "not code"
+=== 253
+paragraph 0-2 "A paragraph\nwith two lines."
+code 3-4 "indented code"
+quote 5-6
+ paragraph 5-6 "A block quote."
+=== 254
+list 1. 0-6
+ item 1. 0-6
+  paragraph 0-2 "A paragraph\nwith two lines."
+  code 3-4 "indented code"
+  quote 5-6
+   paragraph 5-6 "A block quote."
+=== 255
+list - 0-2
+ item - 0-2
+  text 0-1 "one"
+paragraph 2-3 "two"
+=== 256
+list - 0-3
+ item - 0-3
+  paragraph 0-1 "one"
+  paragraph 2-3 "two"
+=== 257
+list - 0-2
+ item - 0-2
+  text 0-1 "one"
+code 2-3 " two"
+=== 258
+list - 0-3
+ item - 0-3
+  paragraph 0-1 "one"
+  paragraph 2-3 "two"
+=== 259
+quote 0-3
+ quote 0-3
+  list 1. 0-3
+   item 1. 0-3
+    paragraph 0-1 "one"
+    paragraph 2-3 "two"
+=== 260
+quote 0-3
+ quote 0-3
+  list - 0-2
+   item - 0-2
+    text 0-1 "one"
+  paragraph 2-3 "two"
+=== 261
+paragraph 0-1 "-one"
+paragraph 2-3 "2.two"
+=== 262
+list - 0-4
+ item - 0-4
+  paragraph 0-1 "foo"
+  paragraph 3-4 "bar"
+=== 263
+list 1. 0-9
+ item 1. 0-9
+  paragraph 0-1 "foo"
+  fence "```" 2-5 "bar"
+  paragraph 6-7 "baz"
+  quote 8-9
+   paragraph 8-9 "bam"
+=== 264
+list - 0-6
+ item - 0-6
+  paragraph 0-1 "Foo"
+  code 2-6 "bar\n\n\nbaz"
+=== 265
+list 123456789. 0-1
+ item 123456789. 0-1
+  text 0-1 "ok"
+=== 266
+paragraph 0-1 "1234567890. not ok"
+=== 267
+list 0. 0-1
+ item 0. 0-1
+  text 0-1 "ok"
+=== 268
+list 3. 0-1
+ item 003. 0-1
+  text 0-1 "ok"
+=== 269
+paragraph 0-1 "-1. not ok"
+=== 270
+list - 0-3
+ item - 0-3
+  paragraph 0-1 "foo"
+  code 2-3 "bar"
+=== 271
+list 10. 0-3
+ item 10. 0-3
+  paragraph 0-1 "foo"
+  code 2-3 "bar"
+=== 272
+code 0-1 "indented code"
+paragraph 2-3 "paragraph"
+code 4-5 "more code"
+=== 273
+list 1. 0-5
+ item 1. 0-5
+  code 0-1 "indented code"
+  paragraph 2-3 "paragraph"
+  code 4-5 "more code"
+=== 274
+list 1. 0-5
+ item 1. 0-5
+  code 0-1 " indented code"
+  paragraph 2-3 "paragraph"
+  code 4-5 "more code"
+=== 275
+paragraph 0-1 "foo"
+paragraph 2-3 "bar"
+=== 276
+list - 0-2
+ item - 0-2
+  text 0-1 "foo"
+paragraph 2-3 "bar"
+=== 277
+list - 0-3
+ item - 0-3
+  paragraph 0-1 "foo"
+  paragraph 2-3 "bar"
+=== 278
+list - 0-8
+ item - 0-2
+  text 1-2 "foo"
+ item - 2-6
+  fence "```" 3-6 "bar"
+ item - 6-8
+  code 7-8 "baz"
+=== 279
+list - 0-2
+ item - 0-2
+  text 1-2 "foo"
+=== 280
+list - 0-2
+ item - 0-2
+paragraph 2-3 "foo"
+=== 281
+list - 0-3
+ item - 0-1
+  text 0-1 "foo"
+ item - 1-2
+ item - 2-3
+  text 2-3 "bar"
+=== 282
+list - 0-3
+ item - 0-1
+  text 0-1 "foo"
+ item - 1-2
+ item - 2-3
+  text 2-3 "bar"
+=== 283
+list 1. 0-3
+ item 1. 0-1
+  text 0-1 "foo"
+ item 2. 1-2
+ item 3. 2-3
+  text 2-3 "bar"
+=== 284
+list * 0-1
+ item * 0-1
+=== 285
+paragraph 0-2 "foo\n*"
+paragraph 3-5 "foo\n1."
+=== 286
+list 1. 0-6
+ item 1. 0-6
+  paragraph 0-2 "A paragraph\nwith two lines."
+  code 3-4 "indented code"
+  quote 5-6
+   paragraph 5-6 "A block quote."
+=== 287
+list 1. 0-6
+ item 1. 0-6
+  paragraph 0-2 "A paragraph\nwith two lines."
+  code 3-4 "indented code"
+  quote 5-6
+   paragraph 5-6 "A block quote."
+=== 288
+list 1. 0-6
+ item 1. 0-6
+  paragraph 0-2 "A paragraph\nwith two lines."
+  code 3-4 "indented code"
+  quote 5-6
+   paragraph 5-6 "A block quote."
+=== 289
+code 0-6 "1.  A paragraph\n    with two lines.\n\n        indented code\n\n    > A block quote."
+=== 290
+list 1. 0-6
+ item 1. 0-6
+  paragraph 0-2 "A paragraph\nwith two lines."
+  code 3-4 "indented code"
+  quote 5-6
+   paragraph 5-6 "A block quote."
+=== 291
+list 1. 0-2
+ item 1. 0-2
+  text 0-2 "A paragraph\nwith two lines."
+=== 292
+quote 0-2
+ list 1. 0-2
+  item 1. 0-2
+   quote 0-2
+    paragraph 0-2 "Blockquote\ncontinued here."
+=== 293
+quote 0-2
+ list 1. 0-2
+  item 1. 0-2
+   quote 0-2
+    paragraph 0-2 "Blockquote\ncontinued here."
+=== 294
+list - 0-4
+ item - 0-4
+  text 0-1 "foo"
+  list - 1-4
+   item - 1-4
+    text 1-2 "bar"
+    list - 2-4
+     item - 2-4
+      text 2-3 "baz"
+      list - 3-4
+       item - 3-4
+        text 3-4 "boo"
+=== 295
+list - 0-4
+ item - 0-1
+  text 0-1 "foo"
+ item - 1-2
+  text 1-2 "bar"
+ item - 2-3
+  text 2-3 "baz"
+ item - 3-4
+  text 3-4 "boo"
+=== 296
+list 10) 0-2
+ item 10) 0-2
+  text 0-1 "foo"
+  list - 1-2
+   item - 1-2
+    text 1-2 "bar"
+=== 297
+list 10) 0-1
+ item 10) 0-1
+  text 0-1 "foo"
+list - 1-2
+ item - 1-2
+  text 1-2 "bar"
+=== 298
+list - 0-1
+ item - 0-1
+  list - 0-1
+   item - 0-1
+    text 0-1 "foo"
+=== 299
+list 1. 0-1
+ item 1. 0-1
+  list - 0-1
+   item - 0-1
+    list 2. 0-1
+     item 2. 0-1
+      text 0-1 "foo"
+=== 300
+list - 0-4
+ item - 0-1
+  heading1 0-1 "Foo"
+ item - 1-4
+  heading2 1-3 "Bar"
+  text 3-4 "baz"
+=== 301
+list - 0-2
+ item - 0-1
+  text 0-1 "foo"
+ item - 1-2
+  text 1-2 "bar"
+list + 2-3
+ item + 2-3
+  text 2-3 "baz"
+=== 302
+list 1. 0-2
+ item 1. 0-1
+  text 0-1 "foo"
+ item 2. 1-2
+  text 1-2 "bar"
+list 3) 2-3
+ item 3) 2-3
+  text 2-3 "baz"
+=== 303
+paragraph 0-1 "Foo"
+list - 1-3
+ item - 1-2
+  text 1-2 "bar"
+ item - 2-3
+  text 2-3 "baz"
+=== 304
+paragraph 0-2 "The number of windows in my house is\n14.  The number of doors is 6."
+=== 305
+paragraph 0-1 "The number of windows in my house is"
+list 1. 1-2
+ item 1. 1-2
+  text 1-2 "The number of doors is 6."
+=== 306
+list - 0-6
+ item - 0-2
+  paragraph 0-1 "foo"
+ item - 2-5
+  paragraph 2-3 "bar"
+ item - 5-6
+  paragraph 5-6 "baz"
+=== 307
+list - 0-6
+ item - 0-6
+  text 0-1 "foo"
+  list - 1-6
+   item - 1-6
+    text 1-2 "bar"
+    list - 2-6
+     item - 2-6
+      paragraph 2-3 "baz"
+      paragraph 5-6 "bim"
+=== 308
+list - 0-3
+ item - 0-1
+  text 0-1 "foo"
+ item - 1-3
+  text 1-2 "bar"
+html 3-4 "<!-- -->"
+list - 5-7
+ item - 5-6
+  text 5-6 "baz"
+ item - 6-7
+  text 6-7 "bim"
+=== 309
+list - 0-6
+ item - 0-4
+  paragraph 0-1 "foo"
+  paragraph 2-3 "notcode"
+ item - 4-6
+  paragraph 4-5 "foo"
+html 6-7 "<!-- -->"
+code 8-9 "code"
+=== 310
+list - 0-7
+ item - 0-1
+  text 0-1 "a"
+ item - 1-2
+  text 1-2 "b"
+ item - 2-3
+  text 2-3 "c"
+ item - 3-4
+  text 3-4 "d"
+ item - 4-5
+  text 4-5 "e"
+ item - 5-6
+  text 5-6 "f"
+ item - 6-7
+  text 6-7 "g"
+=== 311
+list 1. 0-5
+ item 1. 0-2
+  paragraph 0-1 "a"
+ item 2. 2-4
+  paragraph 2-3 "b"
+ item 3. 4-5
+  paragraph 4-5 "c"
+=== 312
+list - 0-5
+ item - 0-1
+  text 0-1 "a"
+ item - 1-2
+  text 1-2 "b"
+ item - 2-3
+  text 2-3 "c"
+ item - 3-5
+  text 3-5 "d\n- e"
+=== 313
+list 1. 0-4
+ item 1. 0-2
+  paragraph 0-1 "a"
+ item 2. 2-4
+  paragraph 2-3 "b"
+code 4-5 "3. c"
+=== 314
+list - 0-4
+ item - 0-1
+  paragraph 0-1 "a"
+ item - 1-3
+  paragraph 1-2 "b"
+ item - 3-4
+  paragraph 3-4 "c"
+=== 315
+list * 0-4
+ item * 0-1
+  paragraph 0-1 "a"
+ item * 1-3
+ item * 3-4
+  paragraph 3-4 "c"
+=== 316
+list - 0-5
+ item - 0-1
+  paragraph 0-1 "a"
+ item - 1-4
+  paragraph 1-2 "b"
+  paragraph 3-4 "c"
+ item - 4-5
+  paragraph 4-5 "d"
+=== 317
+list - 0-5
+ item - 0-1
+  paragraph 0-1 "a"
+ item - 1-4
+  paragraph 1-2 "b"
+ item - 4-5
+  paragraph 4-5 "d"
+definition 3-4 "REF" "/url" ""
+=== 318
+list - 0-7
+ item - 0-1
+  text 0-1 "a"
+ item - 1-6
+  fence "```" 1-6 "b\n\n"
+ item - 6-7
+  text 6-7 "c"
+=== 319
+list - 0-5
+ item - 0-4
+  text 0-1 "a"
+  list - 1-4
+   item - 1-4
+    paragraph 1-2 "b"
+    paragraph 3-4 "c"
+ item - 4-5
+  text 4-5 "d"
+=== 320
+list * 0-4
+ item * 0-3
+  text 0-1 "a"
+  quote 1-3
+   paragraph 1-2 "b"
+ item * 3-4
+  text 3-4 "c"
+=== 321
+list - 0-6
+ item - 0-5
+  text 0-1 "a"
+  quote 1-2
+   paragraph 1-2 "b"
+  fence "```" 2-5 "c"
+ item - 5-6
+  text 5-6 "d"
+=== 322
+list - 0-1
+ item - 0-1
+  text 0-1 "a"
+=== 323
+list - 0-2
+ item - 0-2
+  text 0-1 "a"
+  list - 1-2
+   item - 1-2
+    text 1-2 "b"
+=== 324
+list 1. 0-5
+ item 1. 0-5
+  fence "```" 0-3 "foo"
+  paragraph 4-5 "bar"
+=== 325
+list * 0-4
+ item * 0-4
+  paragraph 0-1 "foo"
+  list * 1-3
+   item * 1-3
+    text 1-2 "bar"
+  paragraph 3-4 "baz"
+=== 326
+list - 0-7
+ item - 0-4
+  paragraph 0-1 "a"
+  list - 1-4
+   item - 1-2
+    text 1-2 "b"
+   item - 2-4
+    text 2-3 "c"
+ item - 4-7
+  paragraph 4-5 "d"
+  list - 5-7
+   item - 5-6
+    text 5-6 "e"
+   item - 6-7
+    text 6-7 "f"
+=== 327
+paragraph 0-1 "`hi`lo`"
+=== 328
+paragraph 0-1 "`foo`"
+=== 329
+paragraph 0-1 "`` foo ` bar ``"
+=== 330
+paragraph 0-1 "` `` `"
+=== 331
+paragraph 0-1 "`  ``  `"
+=== 332
+paragraph 0-1 "` a`"
+=== 333
+paragraph 0-1 "` b `"
+=== 334
+paragraph 0-2 "` `\n`  `"
+=== 335
+paragraph 0-5 "``\nfoo\nbar  \nbaz\n``"
+=== 336
+paragraph 0-3 "``\nfoo \n``"
+=== 337
+paragraph 0-2 "`foo   bar \nbaz`"
+=== 338
+paragraph 0-1 "`foo\\`bar`"
+=== 339
+paragraph 0-1 "``foo`bar``"
+=== 340
+paragraph 0-1 "` foo `` bar `"
+=== 341
+paragraph 0-1 "*foo`*`"
+=== 342
+paragraph 0-1 "[not a `link](/foo`)"
+=== 343
+paragraph 0-1 "`<a href=\"`\">`"
+=== 344
+paragraph 0-1 "<a href=\"`\">`"
+=== 345
+paragraph 0-1 "`<https://foo.bar.`baz>`"
+=== 346
+paragraph 0-1 "<https://foo.bar.`baz>`"
+=== 347
+paragraph 0-1 "```foo``"
+=== 348
+paragraph 0-1 "`foo"
+=== 349
+paragraph 0-1 "`foo``bar``"
+=== 350
+paragraph 0-1 "*foo bar*"
+=== 351
+paragraph 0-1 "a * foo bar*"
+=== 352
+paragraph 0-1 "a*\"foo\"*"
+=== 353
+paragraph 0-1 "* a *"
+=== 354
+paragraph 0-1 "*$*alpha."
+paragraph 2-3 "*£*bravo."
+paragraph 4-5 "*€*charlie."
+=== 355
+paragraph 0-1 "foo*bar*"
+=== 356
+paragraph 0-1 "5*6*78"
+=== 357
+paragraph 0-1 "_foo bar_"
+=== 358
+paragraph 0-1 "_ foo bar_"
+=== 359
+paragraph 0-1 "a_\"foo\"_"
+=== 360
+paragraph 0-1 "foo_bar_"
+=== 361
+paragraph 0-1 "5_6_78"
+=== 362
+paragraph 0-1 "пристаням_стремятся_"
+=== 363
+paragraph 0-1 "aa_\"bb\"_cc"
+=== 364
+paragraph 0-1 "foo-_(bar)_"
+=== 365
+paragraph 0-1 "_foo*"
+=== 366
+paragraph 0-1 "*foo bar *"
+=== 367
+paragraph 0-2 "*foo bar\n*"
+=== 368
+paragraph 0-1 "*(*foo)"
+=== 369
+paragraph 0-1 "*(*foo*)*"
+=== 370
+paragraph 0-1 "*foo*bar"
+=== 371
+paragraph 0-1 "_foo bar _"
+=== 372
+paragraph 0-1 "_(_foo)"
+=== 373
+paragraph 0-1 "_(_foo_)_"
+=== 374
+paragraph 0-1 "_foo_bar"
+=== 375
+paragraph 0-1 "_пристаням_стремятся"
+=== 376
+paragraph 0-1 "_foo_bar_baz_"
+=== 377
+paragraph 0-1 "_(bar)_."
+=== 378
+paragraph 0-1 "**foo bar**"
+=== 379
+paragraph 0-1 "** foo bar**"
+=== 380
+paragraph 0-1 "a**\"foo\"**"
+=== 381
+paragraph 0-1 "foo**bar**"
+=== 382
+paragraph 0-1 "__foo bar__"
+=== 383
+paragraph 0-1 "__ foo bar__"
+=== 384
+paragraph 0-2 "__\nfoo bar__"
+=== 385
+paragraph 0-1 "a__\"foo\"__"
+=== 386
+paragraph 0-1 "foo__bar__"
+=== 387
+paragraph 0-1 "5__6__78"
+=== 388
+paragraph 0-1 "пристаням__стремятся__"
+=== 389
+paragraph 0-1 "__foo, __bar__, baz__"
+=== 390
+paragraph 0-1 "foo-__(bar)__"
+=== 391
+paragraph 0-1 "**foo bar **"
+=== 392
+paragraph 0-1 "**(**foo)"
+=== 393
+paragraph 0-1 "*(**foo**)*"
+=== 394
+paragraph 0-2 "**Gomphocarpus (*Gomphocarpus physocarpus*, syn.\n*Asclepias physocarpa*)**"
+=== 395
+paragraph 0-1 "**foo \"*bar*\" foo**"
+=== 396
+paragraph 0-1 "**foo**bar"
+=== 397
+paragraph 0-1 "__foo bar __"
+=== 398
+paragraph 0-1 "__(__foo)"
+=== 399
+paragraph 0-1 "_(__foo__)_"
+=== 400
+paragraph 0-1 "__foo__bar"
+=== 401
+paragraph 0-1 "__пристаням__стремятся"
+=== 402
+paragraph 0-1 "__foo__bar__baz__"
+=== 403
+paragraph 0-1 "__(bar)__."
+=== 404
+paragraph 0-1 "*foo [bar](/url)*"
+=== 405
+paragraph 0-2 "*foo\nbar*"
+=== 406
+paragraph 0-1 "_foo __bar__ baz_"
+=== 407
+paragraph 0-1 "_foo _bar_ baz_"
+=== 408
+paragraph 0-1 "__foo_ bar_"
+=== 409
+paragraph 0-1 "*foo *bar**"
+=== 410
+paragraph 0-1 "*foo **bar** baz*"
+=== 411
+paragraph 0-1 "*foo**bar**baz*"
+=== 412
+paragraph 0-1 "*foo**bar*"
+=== 413
+paragraph 0-1 "***foo** bar*"
+=== 414
+paragraph 0-1 "*foo **bar***"
+=== 415
+paragraph 0-1 "*foo**bar***"
+=== 416
+paragraph 0-1 "foo***bar***baz"
+=== 417
+paragraph 0-1 "foo******bar*********baz"
+=== 418
+paragraph 0-1 "*foo **bar *baz* bim** bop*"
+=== 419
+paragraph 0-1 "*foo [*bar*](/url)*"
+=== 420
+paragraph 0-1 "** is not an empty emphasis"
+=== 421
+paragraph 0-1 "**** is not an empty strong emphasis"
+=== 422
+paragraph 0-1 "**foo [bar](/url)**"
+=== 423
+paragraph 0-2 "**foo\nbar**"
+=== 424
+paragraph 0-1 "__foo _bar_ baz__"
+=== 425
+paragraph 0-1 "__foo __bar__ baz__"
+=== 426
+paragraph 0-1 "____foo__ bar__"
+=== 427
+paragraph 0-1 "**foo **bar****"
+=== 428
+paragraph 0-1 "**foo *bar* baz**"
+=== 429
+paragraph 0-1 "**foo*bar*baz**"
+=== 430
+paragraph 0-1 "***foo* bar**"
+=== 431
+paragraph 0-1 "**foo *bar***"
+=== 432
+paragraph 0-2 "**foo *bar **baz**\nbim* bop**"
+=== 433
+paragraph 0-1 "**foo [*bar*](/url)**"
+=== 434
+paragraph 0-1 "__ is not an empty emphasis"
+=== 435
+paragraph 0-1 "____ is not an empty strong emphasis"
+=== 436
+paragraph 0-1 "foo ***"
+=== 437
+paragraph 0-1 "foo *\\**"
+=== 438
+paragraph 0-1 "foo *_*"
+=== 439
+paragraph 0-1 "foo *****"
+=== 440
+paragraph 0-1 "foo **\\***"
+=== 441
+paragraph 0-1 "foo **_**"
+=== 442
+paragraph 0-1 "**foo*"
+=== 443
+paragraph 0-1 "*foo**"
+=== 444
+paragraph 0-1 "***foo**"
+=== 445
+paragraph 0-1 "****foo*"
+=== 446
+paragraph 0-1 "**foo***"
+=== 447
+paragraph 0-1 "*foo****"
+=== 448
+paragraph 0-1 "foo ___"
+=== 449
+paragraph 0-1 "foo _\\__"
+=== 450
+paragraph 0-1 "foo _*_"
+=== 451
+paragraph 0-1 "foo _____"
+=== 452
+paragraph 0-1 "foo __\\___"
+=== 453
+paragraph 0-1 "foo __*__"
+=== 454
+paragraph 0-1 "__foo_"
+=== 455
+paragraph 0-1 "_foo__"
+=== 456
+paragraph 0-1 "___foo__"
+=== 457
+paragraph 0-1 "____foo_"
+=== 458
+paragraph 0-1 "__foo___"
+=== 459
+paragraph 0-1 "_foo____"
+=== 460
+paragraph 0-1 "**foo**"
+=== 461
+paragraph 0-1 "*_foo_*"
+=== 462
+paragraph 0-1 "__foo__"
+=== 463
+paragraph 0-1 "_*foo*_"
+=== 464
+paragraph 0-1 "****foo****"
+=== 465
+paragraph 0-1 "____foo____"
+=== 466
+paragraph 0-1 "******foo******"
+=== 467
+paragraph 0-1 "***foo***"
+=== 468
+paragraph 0-1 "_____foo_____"
+=== 469
+paragraph 0-1 "*foo _bar* baz_"
+=== 470
+paragraph 0-1 "*foo __bar *baz bim__ bam*"
+=== 471
+paragraph 0-1 "**foo **bar baz**"
+=== 472
+paragraph 0-1 "*foo *bar baz*"
+=== 473
+paragraph 0-1 "*[bar*](/url)"
+=== 474
+paragraph 0-1 "_foo [bar_](/url)"
+=== 475
+paragraph 0-1 "*<img src=\"foo\" title=\"*\"/>"
+=== 476
+paragraph 0-1 "**<a href=\"**\">"
+=== 477
+paragraph 0-1 "__<a href=\"__\">"
+=== 478
+paragraph 0-1 "*a `*`*"
+=== 479
+paragraph 0-1 "_a `_`_"
+=== 480
+paragraph 0-1 "**a<https://foo.bar/?q=**>"
+=== 481
+paragraph 0-1 "__a<https://foo.bar/?q=__>"
+=== 482
+paragraph 0-1 "[link](/uri \"title\")"
+=== 483
+paragraph 0-1 "[link](/uri)"
+=== 484
+paragraph 0-1 "[](./target.md)"
+=== 485
+paragraph 0-1 "[link]()"
+=== 486
+paragraph 0-1 "[link](<>)"
+=== 487
+paragraph 0-1 "[]()"
+=== 488
+paragraph 0-1 "[link](/my uri)"
+=== 489
+paragraph 0-1 "[link](</my uri>)"
+=== 490
+paragraph 0-2 "[link](foo\nbar)"
+=== 491
+paragraph 0-2 "[link](<foo\nbar>)"
+=== 492
+paragraph 0-1 "[a](<b)c>)"
+=== 493
+paragraph 0-1 "[link](<foo\\>)"
+=== 494
+paragraph 0-3 "[a](<b)c\n[a](<b)c>\n[a](<b>c)"
+=== 495
+paragraph 0-1 "[link](\\(foo\\))"
+=== 496
+paragraph 0-1 "[link](foo(and(bar)))"
+=== 497
+paragraph 0-1 "[link](foo(and(bar))"
+=== 498
+paragraph 0-1 "[link](foo\\(and\\(bar\\))"
+=== 499
+paragraph 0-1 "[link](<foo(and(bar)>)"
+=== 500
+paragraph 0-1 "[link](foo\\)\\:)"
+=== 501
+paragraph 0-1 "[link](#fragment)"
+paragraph 2-3 "[link](https://example.com#fragment)"
+paragraph 4-5 "[link](https://example.com?foo=3#frag)"
+=== 502
+paragraph 0-1 "[link](foo\\bar)"
+=== 503
+paragraph 0-1 "[link](foo%20b&auml;)"
+=== 504
+paragraph 0-1 "[link](\"title\")"
+=== 505
+paragraph 0-3 "[link](/url \"title\")\n[link](/url 'title')\n[link](/url (title))"
+=== 506
+paragraph 0-1 "[link](/url \"title \\\"&quot;\")"
+=== 507
+paragraph 0-1 "[link](/url \"title\")"
+=== 508
+paragraph 0-1 "[link](/url \"title \"and\" title\")"
+=== 509
+paragraph 0-1 "[link](/url 'title \"and\" title')"
+=== 510
+paragraph 0-2 "[link](   /uri\n  \"title\"  )"
+=== 511
+paragraph 0-1 "[link] (/uri)"
+=== 512
+paragraph 0-1 "[link [foo [bar]]](/uri)"
+=== 513
+paragraph 0-1 "[link] bar](/uri)"
+=== 514
+paragraph 0-1 "[link [bar](/uri)"
+=== 515
+paragraph 0-1 "[link \\[bar](/uri)"
+=== 516
+paragraph 0-1 "[link *foo **bar** `#`*](/uri)"
+=== 517
+paragraph 0-1 "[![moon](moon.jpg)](/uri)"
+=== 518
+paragraph 0-1 "[foo [bar](/uri)](/uri)"
+=== 519
+paragraph 0-1 "[foo *[bar [baz](/uri)](/uri)*](/uri)"
+=== 520
+paragraph 0-1 "![[[foo](uri1)](uri2)](uri3)"
+=== 521
+paragraph 0-1 "*[foo*](/uri)"
+=== 522
+paragraph 0-1 "[foo *bar](baz*)"
+=== 523
+paragraph 0-1 "*foo [bar* baz]"
+=== 524
+paragraph 0-1 "[foo <bar attr=\"](baz)\">"
+=== 525
+paragraph 0-1 "[foo`](/uri)`"
+=== 526
+paragraph 0-1 "[foo<https://example.com/?search=](uri)>"
+=== 527
+paragraph 0-1 "[foo][bar]"
+definition 2-3 "BAR" "/url" "title"
+=== 528
+paragraph 0-1 "[link [foo [bar]]][ref]"
+definition 2-3 "REF" "/uri" ""
+=== 529
+paragraph 0-1 "[link \\[bar][ref]"
+definition 2-3 "REF" "/uri" ""
+=== 530
+paragraph 0-1 "[link *foo **bar** `#`*][ref]"
+definition 2-3 "REF" "/uri" ""
+=== 531
+paragraph 0-1 "[![moon](moon.jpg)][ref]"
+definition 2-3 "REF" "/uri" ""
+=== 532
+paragraph 0-1 "[foo [bar](/uri)][ref]"
+definition 2-3 "REF" "/uri" ""
+=== 533
+paragraph 0-1 "[foo *bar [baz][ref]*][ref]"
+definition 2-3 "REF" "/uri" ""
+=== 534
+paragraph 0-1 "*[foo*][ref]"
+definition 2-3 "REF" "/uri" ""
+=== 535
+paragraph 0-1 "[foo *bar][ref]*"
+definition 2-3 "REF" "/uri" ""
+=== 536
+paragraph 0-1 "[foo <bar attr=\"][ref]\">"
+definition 2-3 "REF" "/uri" ""
+=== 537
+paragraph 0-1 "[foo`][ref]`"
+definition 2-3 "REF" "/uri" ""
+=== 538
+paragraph 0-1 "[foo<https://example.com/?search=][ref]>"
+definition 2-3 "REF" "/uri" ""
+=== 539
+paragraph 0-1 "[foo][BaR]"
+definition 2-3 "BAR" "/url" "title"
+=== 540
+paragraph 0-1 "[ẞ]"
+definition 2-3 "SS" "/url" ""
+=== 541
+paragraph 3-4 "[Baz][Foo bar]"
+definition 0-2 "FOO BAR" "/url" ""
+=== 542
+paragraph 0-1 "[foo] [bar]"
+definition 2-3 "BAR" "/url" "title"
+=== 543
+paragraph 0-2 "[foo]\n[bar]"
+definition 3-4 "BAR" "/url" "title"
+=== 544
+paragraph 4-5 "[bar][foo]"
+definition 0-1 "FOO" "/url1" ""
+definition 2-3 "FOO" "/url2" ""
+=== 545
+paragraph 0-1 "[bar][foo\\!]"
+definition 2-3 "FOO!" "/url" ""
+=== 546
+paragraph 0-1 "[foo][ref[]"
+paragraph 2-3 "[ref[]: /uri"
+=== 547
+paragraph 0-1 "[foo][ref[bar]]"
+paragraph 2-3 "[ref[bar]]: /uri"
+=== 548
+paragraph 0-1 "[[[foo]]]"
+paragraph 2-3 "[[[foo]]]: /url"
+=== 549
+paragraph 0-1 "[foo][ref\\[]"
+definition 2-3 "REF\\[" "/uri" ""
+=== 550
+paragraph 2-3 "[bar\\\\]"
+definition 0-1 "BAR\\\\" "/uri" ""
+=== 551
+paragraph 0-1 "[]"
+paragraph 2-3 "[]: /uri"
+=== 552
+paragraph 0-2 "[\n ]"
+paragraph 3-5 "[\n ]: /uri"
+=== 553
+paragraph 0-1 "[foo][]"
+definition 2-3 "FOO" "/url" "title"
+=== 554
+paragraph 0-1 "[*foo* bar][]"
+definition 2-3 "*FOO* BAR" "/url" "title"
+=== 555
+paragraph 0-1 "[Foo][]"
+definition 2-3 "FOO" "/url" "title"
+=== 556
+paragraph 0-2 "[foo] \n[]"
+definition 3-4 "FOO" "/url" "title"
+=== 557
+paragraph 0-1 "[foo]"
+definition 2-3 "FOO" "/url" "title"
+=== 558
+paragraph 0-1 "[*foo* bar]"
+definition 2-3 "*FOO* BAR" "/url" "title"
+=== 559
+paragraph 0-1 "[[*foo* bar]]"
+definition 2-3 "*FOO* BAR" "/url" "title"
+=== 560
+paragraph 0-1 "[[bar [foo]"
+definition 2-3 "FOO" "/url" ""
+=== 561
+paragraph 0-1 "[Foo]"
+definition 2-3 "FOO" "/url" "title"
+=== 562
+paragraph 0-1 "[foo] bar"
+definition 2-3 "FOO" "/url" ""
+=== 563
+paragraph 0-1 "\\[foo]"
+definition 2-3 "FOO" "/url" "title"
+=== 564
+paragraph 2-3 "*[foo*]"
+definition 0-1 "FOO*" "/url" ""
+=== 565
+paragraph 0-1 "[foo][bar]"
+definition 2-3 "FOO" "/url1" ""
+definition 3-4 "BAR" "/url2" ""
+=== 566
+paragraph 0-1 "[foo][]"
+definition 2-3 "FOO" "/url1" ""
+=== 567
+paragraph 0-1 "[foo]()"
+definition 2-3 "FOO" "/url1" ""
+=== 568
+paragraph 0-1 "[foo](not a link)"
+definition 2-3 "FOO" "/url1" ""
+=== 569
+paragraph 0-1 "[foo][bar][baz]"
+definition 2-3 "BAZ" "/url" ""
+=== 570
+paragraph 0-1 "[foo][bar][baz]"
+definition 2-3 "BAZ" "/url1" ""
+definition 3-4 "BAR" "/url2" ""
+=== 571
+paragraph 0-1 "[foo][bar][baz]"
+definition 2-3 "BAZ" "/url1" ""
+definition 3-4 "FOO" "/url2" ""
+=== 572
+paragraph 0-1 "![foo](/url \"title\")"
+=== 573
+paragraph 0-1 "![foo *bar*]"
+definition 2-3 "FOO *BAR*" "train.jpg" "train & tracks"
+=== 574
+paragraph 0-1 "![foo ![bar](/url)](/url2)"
+=== 575
+paragraph 0-1 "![foo [bar](/url)](/url2)"
+=== 576
+paragraph 0-1 "![foo *bar*][]"
+definition 2-3 "FOO *BAR*" "train.jpg" "train & tracks"
+=== 577
+paragraph 0-1 "![foo *bar*][foobar]"
+definition 2-3 "FOOBAR" "train.jpg" "train & tracks"
+=== 578
+paragraph 0-1 "![foo](train.jpg)"
+=== 579
+paragraph 0-1 "My ![foo bar](/path/to/train.jpg  \"title\"   )"
+=== 580
+paragraph 0-1 "![foo](<url>)"
+=== 581
+paragraph 0-1 "![](/url)"
+=== 582
+paragraph 0-1 "![foo][bar]"
+definition 2-3 "BAR" "/url" ""
+=== 583
+paragraph 0-1 "![foo][bar]"
+definition 2-3 "BAR" "/url" ""
+=== 584
+paragraph 0-1 "![foo][]"
+definition 2-3 "FOO" "/url" "title"
+=== 585
+paragraph 0-1 "![*foo* bar][]"
+definition 2-3 "*FOO* BAR" "/url" "title"
+=== 586
+paragraph 0-1 "![Foo][]"
+definition 2-3 "FOO" "/url" "title"
+=== 587
+paragraph 0-2 "![foo] \n[]"
+definition 3-4 "FOO" "/url" "title"
+=== 588
+paragraph 0-1 "![foo]"
+definition 2-3 "FOO" "/url" "title"
+=== 589
+paragraph 0-1 "![*foo* bar]"
+definition 2-3 "*FOO* BAR" "/url" "title"
+=== 590
+paragraph 0-1 "![[foo]]"
+paragraph 2-3 "[[foo]]: /url \"title\""
+=== 591
+paragraph 0-1 "![Foo]"
+definition 2-3 "FOO" "/url" "title"
+=== 592
+paragraph 0-1 "!\\[foo]"
+definition 2-3 "FOO" "/url" "title"
+=== 593
+paragraph 0-1 "\\![foo]"
+definition 2-3 "FOO" "/url" "title"
+=== 594
+paragraph 0-1 "<http://foo.bar.baz>"
+=== 595
+paragraph 0-1 "<https://foo.bar.baz/test?q=hello&id=22&boolean>"
+=== 596
+paragraph 0-1 "<irc://foo.bar:2233/baz>"
+=== 597
+paragraph 0-1 "<MAILTO:FOO@BAR.BAZ>"
+=== 598
+paragraph 0-1 "<a+b+c:d>"
+=== 599
+paragraph 0-1 "<made-up-scheme://foo,bar>"
+=== 600
+paragraph 0-1 "<https://../>"
+=== 601
+paragraph 0-1 "<localhost:5001/foo>"
+=== 602
+paragraph 0-1 "<https://foo.bar/baz bim>"
+=== 603
+paragraph 0-1 "<https://example.com/\\[\\>"
+=== 604
+paragraph 0-1 "<foo@bar.example.com>"
+=== 605
+paragraph 0-1 "<foo+special@Bar.baz-bar0.com>"
+=== 606
+paragraph 0-1 "<foo\\+@bar.example.com>"
+=== 607
+paragraph 0-1 "<>"
+=== 608
+paragraph 0-1 "< https://foo.bar >"
+=== 609
+paragraph 0-1 "<m:abc>"
+=== 610
+paragraph 0-1 "<foo.bar.baz>"
+=== 611
+paragraph 0-1 "https://example.com"
+=== 612
+paragraph 0-1 "foo@bar.example.com"
+=== 613
+paragraph 0-1 "<a><bab><c2c>"
+=== 614
+paragraph 0-1 "<a/><b2/>"
+=== 615
+paragraph 0-2 "<a  /><b2\ndata=\"foo\" >"
+=== 616
+paragraph 0-2 "<a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 />"
+=== 617
+paragraph 0-1 "Foo <responsive-image src=\"foo.jpg\" />"
+=== 618
+paragraph 0-1 "<33> <__>"
+=== 619
+paragraph 0-1 "<a h*#ref=\"hi\">"
+=== 620
+paragraph 0-1 "<a href=\"hi'> <a href=hi'>"
+=== 621
+paragraph 0-4 "< a><\nfoo><bar/ >\n<foo bar=baz\nbim!bop />"
+=== 622
+paragraph 0-1 "<a href='bar'title=title>"
+=== 623
+paragraph 0-1 "</a></foo >"
+=== 624
+paragraph 0-1 "</a href=\"foo\">"
+=== 625
+paragraph 0-2 "foo <!-- this is a --\ncomment - with hyphens -->"
+=== 626
+paragraph 0-1 "foo <!--> foo -->"
+paragraph 2-3 "foo <!---> foo -->"
+=== 627
+paragraph 0-1 "foo <?php echo $a; ?>"
+=== 628
+paragraph 0-1 "foo <!ELEMENT br EMPTY>"
+=== 629
+paragraph 0-1 "foo <![CDATA[>&<]]>"
+=== 630
+paragraph 0-1 "foo <a href=\"&ouml;\">"
+=== 631
+paragraph 0-1 "foo <a href=\"\\*\">"
+=== 632
+paragraph 0-1 "<a href=\"\\\"\">"
+=== 633
+paragraph 0-2 "foo  \nbaz"
+=== 634
+paragraph 0-2 "foo\\\nbaz"
+=== 635
+paragraph 0-2 "foo       \nbaz"
+=== 636
+paragraph 0-2 "foo  \n     bar"
+=== 637
+paragraph 0-2 "foo\\\n     bar"
+=== 638
+paragraph 0-2 "*foo  \nbar*"
+=== 639
+paragraph 0-2 "*foo\\\nbar*"
+=== 640
+paragraph 0-2 "`code  \nspan`"
+=== 641
+paragraph 0-2 "`code\\\nspan`"
+=== 642
+paragraph 0-2 "<a href=\"foo  \nbar\">"
+=== 643
+paragraph 0-2 "<a href=\"foo\\\nbar\">"
+=== 644
+paragraph 0-1 "foo\\"
+=== 645
+paragraph 0-1 "foo"
+=== 646
+heading3 0-1 "foo\\"
+=== 647
+heading3 0-1 "foo"
+=== 648
+paragraph 0-2 "foo\nbaz"
+=== 649
+paragraph 0-2 "foo \n baz"
+=== 650
+paragraph 0-1 "hello $.;'there"
+=== 651
+paragraph 0-1 "Foo χρῆν"
+=== 652
+paragraph 0-1 "Multiple     spaces"

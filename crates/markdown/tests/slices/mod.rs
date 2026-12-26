@@ -1,7 +1,9 @@
 //! Checks that every piece of a tree is the text of the source at the place
 //! it says.
 
-use rinx_markdown::{Block, BlockKind, Document, Slice, Text, TextLine, ZeroBasedPosition};
+use rinx_markdown::{
+    Block, BlockKind, Document, Slice, Text, TextLine, ZeroBasedPosition, ZeroBasedSpan,
+};
 
 /// Panics unless all of `document`, which was read from `source`, stands where
 /// it says.
@@ -9,6 +11,15 @@ pub fn assert_stands_in(source: &str, document: &Document) {
     let source = Source(source.split('\n').collect());
     for block in &document.blocks {
         source.check_block(block);
+    }
+    for found in &document.definitions {
+        source.check_span(found.label_span, "", &found.lines);
+        source.check_span(found.destination_span, "", &found.lines);
+        if let Some(title) = &found.title {
+            let quote = source.from(title.span.start).chars().next();
+            assert!(matches!(quote, Some('"' | '\'' | '(')), "{found:?}");
+            source.check_span(title.span, "\"')", &found.lines);
+        }
     }
 }
 
@@ -26,6 +37,17 @@ impl<'a> Source<'a> {
             characters.next();
         }
         characters.as_str()
+    }
+
+    /// Checks that `span` lies on `lines` in the right order, and ends after
+    /// one of the characters `last`, if there are any.
+    fn check_span(&self, span: ZeroBasedSpan, last: &str, lines: &std::ops::Range<usize>) {
+        assert!(span.start <= span.end, "{span:?}");
+        assert!(lines.contains(&span.start.line) && lines.contains(&span.end.line));
+        let (_, end) = (self.from(span.start), self.from(span.end));
+        let line = self.0[span.end.line];
+        let before = line[..line.len() - end.len()].chars().next_back();
+        assert!(last.is_empty() || before.is_some_and(|it| last.contains(it)));
     }
 
     fn check_block(&self, block: &Block) {

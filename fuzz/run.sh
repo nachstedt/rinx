@@ -36,7 +36,7 @@ case "$target" in
     ;;
   # The Markdown this repository has as seeds.
   markdown)
-    exec cargo fuzz run --target "$host" markdown "corpus/markdown" ../docs -- \
+    exec cargo fuzz run --target "$host" markdown "corpus/markdown" ../docs ../crates/markdown/tests/spec -- \
       -dict=dictionaries/markdown.dict -max_len=4096 -max_total_time="$seconds"
     ;;
   *)

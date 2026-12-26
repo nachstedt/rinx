@@ -72,14 +72,17 @@ its original. The ported code is MIT; `THIRD_PARTY.md` carries the notices.
 What the crate offers, so that the lowering can rely on it:
 
 - `parse` reads blocks, `parse_inline` a single run of text. Both take the
-  enabled syntax, the link definitions already known and the nesting left.
+  enabled syntax and the nesting left, `parse_inline` also the link definitions
+  known by then.
 - A block carries its line range and the column it starts at. The text of a
   leaf block, a fence's content included, is a list of lines, each with its
   line number and the number of characters stripped in front of it. Where the
   indentation taken off a line ends within a tab, the line also says how many
   spaces are left of the tab.
-- Link definitions are returned beside the blocks: labels normalized, the first
-  of a label wins, the others are listed so they can be reported.
+- Link definitions are returned beside the blocks, all of them in the order
+  written, since the blocks do not depend on them. `LinkDefinitions` is the
+  table the document's are entered in: labels are normalized, the first of a
+  label counts, and the others are given back so they can be reported.
 - The time to read a text grows with its length, whatever it holds.
   markdown-it needs quadratic time for quotes that end early (a fence in a
   quote, then a line without `>`, over and over), as each looks for its end

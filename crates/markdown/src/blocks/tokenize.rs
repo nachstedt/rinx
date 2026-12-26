@@ -1,7 +1,7 @@
 //! Reading the blocks of a text or of a container in it (markdown-it's
 //! `ParserBlock`).
 
-use super::rule::Rule;
+use super::rule::{Read, Rule};
 use super::state::State;
 use crate::text::Text;
 use crate::tree::{Block, BlockKind, Document};
@@ -28,6 +28,7 @@ pub fn parse<'a>(text: &'a str, options: &Options) -> Document<'a> {
     let content = read_blocks(&mut state, 0, end);
     Document {
         blocks: content.blocks,
+        definitions: state.definitions,
     }
 }
 
@@ -86,17 +87,21 @@ fn read_blocks<'a>(state: &mut State<'a>, start: usize, end: usize) -> Content<'
     content
 }
 
-/// Reads the block that starts on `line`.
+/// Reads what starts on `line`: a block, or a link definition, which is none.
 fn read_block<'a>(state: &mut State<'a>, line: usize, end: usize) -> Option<Block<'a>> {
     let column = state.column(line, state.marks(line).content);
-    let kind = Rule::ALL
+    let read = Rule::ALL
         .iter()
-        .find_map(|rule| rule.read(state, line, end))?;
-    Some(Block {
-        lines: line..state.line,
-        column,
-        kind,
-    })
+        .map(|rule| rule.read(state, line, end))
+        .find(|read| !matches!(read, Read::Nothing));
+    match read {
+        Some(Read::Block(kind)) => Some(Block {
+            lines: line..state.line,
+            column,
+            kind,
+        }),
+        _ => None,
+    }
 }
 
 /// Takes the content of a container that nests too deeply as one block.
@@ -144,12 +149,21 @@ mod tests {
     }
 
     #[test]
-    fn test_parse_gives_the_blocks() {
-        // Given / When
-        let blocks = blocks("a\n\n> b\n\nc\n", 1);
+    fn test_parse_gives_the_blocks_and_the_definitions() {
+        // Given
+        let text = "a\n\n> [b]: /c\n\n[b]: /d\n";
+
+        // When
+        let document = parse(text, &Options { nesting_left: 1 });
 
         // Then
-        assert_eq!(blocks.len(), 3);
+        assert_eq!(document.blocks.len(), 2);
+        let destinations: Vec<&str> = document
+            .definitions
+            .iter()
+            .map(|definition| definition.destination.as_str())
+            .collect();
+        assert_eq!(destinations, ["/c", "/d"], "both of one label");
     }
 
     #[test]

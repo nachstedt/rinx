@@ -11,6 +11,7 @@ mod line_marks;
 mod list;
 mod paragraph;
 mod quoted_lines;
+mod reference;
 mod rule;
 mod state;
 #[cfg(test)]

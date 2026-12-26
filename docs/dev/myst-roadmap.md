@@ -30,9 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1, #2, #3, #4, #5.
-- **In progress: #6, the blocks of `rinx_markdown`.** Link definitions and the
-  comparison with the CommonMark examples are missing.
+- **Done:** #1, #2, #3, #4, #5, #6.
+- **Next: #7, the inlines of `rinx_markdown`.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -93,7 +92,7 @@ Steps 2 to 5 leave the HTML of both sites byte-identical.
 Each step fuzzes for 10 minutes and tests that long pathological inputs parse
 in linear time.
 
-### 6. Blocks 🔶 (this pull request and the next)
+### 6. Blocks ✅ (this pull request and the one before)
 
 - The crate, its `BUILD.bazel` and publishing metadata
 - All CommonMark block rules, with positions through nested quotes and lists,

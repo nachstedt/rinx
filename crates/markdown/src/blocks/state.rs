@@ -5,6 +5,7 @@ use super::line_marks::LineMarks;
 use super::quoted_lines::{Layers, Surroundings};
 use super::rule::{Interrupted, Rule};
 use crate::characters::{is_space, tab_width};
+use crate::definitions::LinkDefinition;
 use crate::text::{Slice, Text, TextLine};
 
 /// The state of reading one text.
@@ -28,6 +29,8 @@ pub(super) struct State<'a> {
     pub(super) list_indent: Option<usize>,
     /// How many quotes and list items may still nest here.
     pub(super) nesting_left: usize,
+    /// The link definitions read so far.
+    pub(super) definitions: Vec<LinkDefinition>,
 }
 
 impl<'a> State<'a> {
@@ -57,6 +60,7 @@ impl<'a> State<'a> {
             block_indent: 0,
             list_indent: None,
             nesting_left,
+            definitions: Vec::new(),
         }
     }
 

@@ -18,7 +18,7 @@ pub(super) const fn slice(line: usize, column: usize, text: &str) -> Slice<'_> {
     Slice { line, column, text }
 }
 
-/// The blocks of `text`, one per line, each indented below
+/// The blocks and definitions of `text`, one per line, each indented below
 /// the block around it, with the lines it covers and its text.
 pub(super) fn outline(text: &str) -> Vec<String> {
     let options = Options {
@@ -27,6 +27,13 @@ pub(super) fn outline(text: &str) -> Vec<String> {
     let document = parse(text, &options);
     let mut outline = Vec::new();
     add_blocks(&document.blocks, 0, &mut outline);
+    for found in &document.definitions {
+        let (label, lines) = (found.label.as_str(), &found.lines);
+        outline.push(format!(
+            "definition {label} {}-{} {:?}",
+            lines.start, lines.end, found.destination
+        ));
+    }
     outline
 }
 

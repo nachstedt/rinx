@@ -119,12 +119,23 @@ are data derived from the site's own pages.
 
 ## markdown-it and markdown-it-py
 
-`crates/markdown` is a Rust port of the block rules and character classes of
-[markdown-it-py](https://github.com/executablebooks/markdown-it-py) 4.4 (MIT,
-Copyright (c) 2020 ExecutableBookProject), itself a port of
+`crates/markdown` is a Rust port of the block rules, link helpers and character
+tables of [markdown-it-py](https://github.com/executablebooks/markdown-it-py)
+4.4 (MIT, Copyright (c) 2020 ExecutableBookProject), itself a port of
 [markdown-it](https://github.com/markdown-it/markdown-it) (MIT, Copyright (c)
 2014 Vitaly Puzrin, Alex Kocharin). Both notices are in
 `crates/markdown/LICENSE-markdown-it`, which the published crate contains.
+
+## CommonMark specification examples
+
+`crates/markdown/tests/spec/` holds the examples of the
+[CommonMark specification](https://spec.commonmark.org/0.31.2/) 0.31.2 by
+John MacFarlane, licensed under
+[CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+`commonmark-0.31.2.json` is unchanged. `blocks.txt` is a modified version, the
+examples' text taken apart into the blocks markdown-it-py reads, and is under
+CC-BY-SA 4.0 as well. Both are test data only: no binary contains them, and the
+published crate leaves them out.
 
 ## Everything else
 

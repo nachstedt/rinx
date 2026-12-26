@@ -1129,8 +1129,10 @@ dependencies = [
 name = "rinx_markdown"
 version = "0.2.1"
 dependencies = [
+ "html-escape",
  "proptest",
  "regex",
+ "serde_json",
 ]
 
 [[package]]
