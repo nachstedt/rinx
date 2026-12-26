@@ -47,7 +47,7 @@ pub(super) fn write_chart_figure(html: &mut String, figure: &ChartFigure<'_>, sv
 
     let _ = write!(html, "  <div class=\"{class}-figure\"");
     if let Some(width) = &figure.width {
-        let style = format!("width: {width}");
+        let style = format!("width: {}", width.css());
         let style = html_escape::encode_double_quoted_attribute(&style);
         let _ = write!(html, " style=\"{style}\"");
     }

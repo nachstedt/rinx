@@ -197,6 +197,14 @@ impl Length {
         self.unit
     }
 
+    /// This length as CSS has it, where a bare number is no length: docutils
+    /// writes one in an attribute, which counts in pixels.
+    #[must_use]
+    pub fn css(&self) -> String {
+        let unit = self.unit.unwrap_or(LengthUnit::Px);
+        format!("{}{unit}", self.value)
+    }
+
     /// This length multiplied by `percent`, keeping the unit.
     ///
     /// This is how `:scale:` is applied: docutils scales whatever `:width:`
@@ -310,6 +318,15 @@ impl LengthOrPercentage {
         }
     }
 
+    /// This measurement as CSS has it: see [`Length::css`].
+    #[must_use]
+    pub fn css(&self) -> String {
+        match self {
+            Self::Length(length) => length.css(),
+            Self::Percentage(percentage) => percentage.to_string(),
+        }
+    }
+
     /// This measurement multiplied by `percent`, keeping its form.
     #[must_use]
     pub fn scaled(&self, percent: u32) -> Self {
@@ -407,6 +424,16 @@ mod tests {
         // Then
         assert_eq!(length.value(), "200");
         assert_eq!(length.unit(), None);
+    }
+
+    #[test]
+    fn test_css_has_pixels_for_a_bare_number() {
+        // Given
+        let css = |raw| LengthOrPercentage::new(raw).expect("should parse").css();
+
+        // When / Then
+        assert_eq!(["20", "1.5em", "50%"].map(css), ["20px", "1.5em", "50%"]);
+        assert_eq!(Length::new("0").expect("should parse").css(), "0px");
     }
 
     #[test]
