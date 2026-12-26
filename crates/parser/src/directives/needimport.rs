@@ -63,7 +63,7 @@ use rinx_filter::{Expr, FieldName, FieldValue, FilterSubject};
 use crate::blocks::parse_blocks;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 
 use super::entity_fields::{
     apply_defaults, collect_relation_targets, describe_options, report_id_pattern,
@@ -129,7 +129,7 @@ pub(in crate::directives) fn interpret_needimport(
     input: &DirectiveInvocation<'_, '_>,
     state: &mut ParseState<'_>,
 ) -> Vec<rinx_ast::Node> {
-    parse_needimport(input, state.adornment_order, state.diagnostics)
+    parse_needimport(input, state.section_levels, state.diagnostics)
 }
 
 /// Parses a `.. needimport::`, returning the entities its file contributed.
@@ -140,7 +140,7 @@ pub(in crate::directives) fn interpret_needimport(
 /// failed build.
 pub(in crate::directives) fn parse_needimport(
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Vec<Node> {
     let directive_span = invocation.span;
@@ -200,7 +200,7 @@ pub(in crate::directives) fn parse_needimport(
     selected
         .iter()
         .filter_map(|(key, need)| {
-            build_entity(key, need, &import, adornment_order, diagnostics, ctx)
+            build_entity(key, need, &import, section_levels, diagnostics, ctx)
         })
         .map(|entity| Node::directive(Directive::Entity(Box::new(entity))))
         .collect()
@@ -459,7 +459,7 @@ fn build_entity(
     key: &str,
     need: &RawNeed,
     import: &Import<'_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<EntityBody> {
@@ -499,7 +499,7 @@ fn build_entity(
     report_missing_attributes(entity_type, &attributes, span, diagnostics);
     report_relation_cardinality(entity_type, &relations, span, diagnostics);
 
-    let sections = import_sections(need, entity_type, &id, adornment_order, diagnostics, ctx);
+    let sections = import_sections(need, entity_type, &id, section_levels, diagnostics, ctx);
 
     Some(EntityBody {
         relation_spans: BTreeMap::new(),
@@ -760,7 +760,7 @@ fn import_sections(
     need: &RawNeed,
     entity_type: &EntityType,
     id: &EntityId,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Vec<EntitySection> {
@@ -778,7 +778,7 @@ fn import_sections(
         .inside_entity(entity_type)
         .inside_entity_id(id);
     let lines: Vec<&str> = content.lines().collect();
-    let nodes = parse_blocks(&lines, adornment_order, diagnostics, &body_ctx);
+    let nodes = parse_blocks(&lines, section_levels, diagnostics, &body_ctx);
     if nodes.is_empty() {
         return Vec::new();
     }

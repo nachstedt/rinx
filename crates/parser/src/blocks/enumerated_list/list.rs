@@ -5,7 +5,7 @@ use crate::blocks::indented_block::{IndentedBlock, report_missing_blank_line};
 use crate::blocks::written_extent;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Enumerator, EnumeratorFormat, EnumeratorSequence, ListItem, Node,
 };
@@ -48,7 +48,7 @@ impl ListState {
 pub(crate) fn try_parse_enumerated_list(
     lines: &[&str],
     start_i: usize,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Node)> {
@@ -88,7 +88,7 @@ pub(crate) fn try_parse_enumerated_list(
             None => IndentedBlock::after_marker(lines, i, candidate.item_indent, None),
         };
         items.push(ListItem {
-            nodes: body.parse(adornment_order, diagnostics, ctx),
+            nodes: body.parse(section_levels, diagnostics, ctx),
             block: ctx.record_block_lines(written_extent(lines, i, body.end - i, ctx)),
         });
         i = body.end;

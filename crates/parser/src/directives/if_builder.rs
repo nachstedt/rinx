@@ -35,7 +35,7 @@ use rinx_ast::{Diagnostic, DiagnosticCode, Node};
 
 use crate::diagnostics::Diagnostics;
 use crate::directives::error_node::malformed_node;
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 
 /// The directive name, used throughout this module's diagnostics.
 const DIRECTIVE: &str = "if-builder";
@@ -98,7 +98,7 @@ pub(in crate::directives) fn interpret_if_builder(
     input: &DirectiveInvocation<'_, '_>,
     state: &mut ParseState<'_>,
 ) -> Vec<rinx_ast::Node> {
-    parse_if_builder(input, state.adornment_order, state.diagnostics)
+    parse_if_builder(input, state.section_levels, state.diagnostics)
 }
 
 /// Parses a `.. if-builder::`, returning the nodes its body contributed.
@@ -109,7 +109,7 @@ pub(in crate::directives) fn interpret_if_builder(
 /// losing the block without trace.
 pub(in crate::directives) fn parse_if_builder(
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Vec<Node> {
     let argument = invocation.argument(0);
@@ -147,12 +147,12 @@ pub(in crate::directives) fn parse_if_builder(
         return Vec::new();
     }
 
-    // `adornment_order` is threaded rather than reset, exactly as an
+    // `section_levels` is threaded rather than reset, exactly as an
     // `.. include::` threads it: a heading in here takes its level from the
     // document's own adornment sequence, which is what makes the splice
     // transparent. This is the local spelling of upstream's
     // `nested_parse_with_titles`.
-    content.parse(adornment_order, diagnostics)
+    content.parse(section_levels, diagnostics)
 }
 
 /// Whether `builder` names the builder this program is.

@@ -4,7 +4,7 @@
 use crate::column_line::ColumnLine;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::{Diagnostic, DiagnosticCode, Node, TableCell, TableRow};
 
 use super::cell_area::CellArea;
@@ -99,7 +99,7 @@ fn cell_area(grid: &[ColumnLine], cell: CellBorders, start_i: usize) -> CellArea
 pub(crate) fn try_parse_grid_table(
     lines: &[&str],
     start_i: usize,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Node)> {
@@ -157,7 +157,7 @@ pub(crate) fn try_parse_grid_table(
                     rowspan: traced.rowspan(cell),
                     align: None,
                     content: cell_area(&grid, cell, start_i).parse(
-                        adornment_order,
+                        section_levels,
                         diagnostics,
                         ctx,
                     ),

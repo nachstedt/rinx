@@ -3,19 +3,20 @@ use crate::blocks::field_marker::split_field_marker;
 use crate::blocks::{opens_marked_block, written_extent};
 use crate::context::{ParseCtx, SectionTitles};
 use crate::diagnostics::Diagnostics;
+use crate::section_levels::SectionLevels;
 use crate::width::column_width;
 use rinx_ast::{BlockKind, Diagnostic, DiagnosticCode, Node};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum AdornmentStyle {
+pub(crate) enum AdornmentStyle {
     Underline,
     Overline,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) struct Adornment {
-    pub(super) character: char,
-    pub(super) style: AdornmentStyle,
+pub(crate) struct Adornment {
+    pub(crate) character: char,
+    pub(crate) style: AdornmentStyle,
 }
 
 /// Checks whether `line` is a valid section adornment: a non-empty run of a
@@ -328,29 +329,6 @@ fn overline_mismatch_message(overline: &str, underline: &str) -> String {
     )
 }
 
-/// The level of `adornment`, registering it as the next level when it is new
-/// and `titles` allows a title here.
-///
-/// A title where none may stand still gets a level to render with, but must
-/// not claim one for the document: its style would otherwise shift every
-/// later top-level heading a level deeper.
-fn heading_level(
-    adornment: Adornment,
-    adornment_order: &mut Vec<Adornment>,
-    titles: SectionTitles,
-) -> usize {
-    if let Some(pos) = adornment_order.iter().position(|&a| a == adornment) {
-        return pos + 1;
-    }
-    match titles {
-        SectionTitles::Allowed => {
-            adornment_order.push(adornment);
-            adornment_order.len()
-        }
-        SectionTitles::Forbidden => adornment_order.len() + 1,
-    }
-}
-
 /// Parses the section title at `i`, if one starts there.
 ///
 /// An overline that starts no title is reported here even though the result
@@ -360,7 +338,7 @@ fn heading_level(
 pub(super) fn try_parse_heading(
     lines: &[&str],
     i: usize,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Node)> {
@@ -404,14 +382,7 @@ pub(super) fn try_parse_heading(
         ));
     }
 
-    // No document has 255 adornment styles; saturating keeps that a
-    // non-question rather than a cast that could wrap.
-    let level = u8::try_from(heading_level(
-        adornment,
-        adornment_order,
-        ctx.section_titles(),
-    ))
-    .unwrap_or(u8::MAX);
+    let level = section_levels.of_adorned(adornment, ctx.section_titles());
 
     ctx.record_block(
         BlockKind::Heading { level },

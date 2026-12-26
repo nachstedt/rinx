@@ -35,12 +35,12 @@ fn dispatch_all(name: &str, argument: &str, body: &[&str]) -> (Vec<Node>, Diagno
     let lines: Vec<&str> = std::iter::once(marker.as_str())
         .chain(body.iter().copied())
         .collect();
-    let mut adornment_order = Vec::new();
+    let mut section_levels = SectionLevels::default();
     let mut diagnostics = Diagnostics::default();
     let (_, nodes) = try_parse_directive(
         &lines,
         0,
-        &mut adornment_order,
+        &mut section_levels,
         &mut diagnostics,
         &ParseCtx::with_domain(Domain::Py),
     )

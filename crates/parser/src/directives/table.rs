@@ -16,7 +16,7 @@ use crate::directives::options::{DirectiveOptions, classify_options};
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use crate::directives::table_options::{CommonTableOptions, TableOption, read_table_option};
 use crate::directives::table_widths::widths_for_columns;
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::{DiagnosticCode, Directive, Node};
 
 /// The directive name, used throughout this module's diagnostics.
@@ -40,7 +40,7 @@ pub(in crate::directives) fn interpret_table(
 ) -> Vec<rinx_ast::Node> {
     single(parse_table_directive(
         input,
-        state.adornment_order,
+        state.section_levels,
         state.diagnostics,
     ))
 }
@@ -48,7 +48,7 @@ pub(in crate::directives) fn interpret_table(
 /// Parses a `.. table::` directive, its argument the table's title.
 pub(in crate::directives) fn parse_table_directive(
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     let ctx = &invocation.ctx;
@@ -65,7 +65,7 @@ pub(in crate::directives) fn parse_table_directive(
     // no position of their own), a wrapped table's cells are full nested
     // parses whose diagnostics must point at the right source line, which the
     // content's own context does.
-    let body_nodes = invocation.content().parse(adornment_order, diagnostics);
+    let body_nodes = invocation.content().parse(section_levels, diagnostics);
 
     let node_count = body_nodes.len();
     let [
@@ -165,7 +165,7 @@ mod tests {
     }
 
     fn parse_with(argument: &str, body_lines: &[&str]) -> (Directive, Diagnostics) {
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
         let ctx = ParseCtx::with_domain(Domain::Py);
         let written = crate::directives::rst_block::written_after_blank(body_lines);
@@ -177,7 +177,7 @@ mod tests {
             &mut diagnostics,
             &ctx,
         );
-        let directive = parse_table_directive(&invocation, &mut adornment_order, &mut diagnostics);
+        let directive = parse_table_directive(&invocation, &mut section_levels, &mut diagnostics);
         (directive, diagnostics)
     }
 

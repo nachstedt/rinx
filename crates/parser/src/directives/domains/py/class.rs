@@ -4,7 +4,7 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::{DirectiveOptions, directive_options};
 use crate::directives::spec::{Arguments, DirectiveSpec};
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::{DescriptionFlags, DomainObjectBody, NonEmptyVector};
 
 /// Parses a `.. py:class::` body: its option block, then its content. Any
@@ -15,11 +15,11 @@ use rinx_ast::{DescriptionFlags, DomainObjectBody, NonEmptyVector};
 pub(crate) fn parse_py_class(
     signatures: NonEmptyVector<String>,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> DomainObjectBody {
     let parsed =
-        parse_object_body::<ClassOptions>("py:class", invocation, adornment_order, diagnostics);
+        parse_object_body::<ClassOptions>("py:class", invocation, section_levels, diagnostics);
     DomainObjectBody::PyClass {
         flags: parsed.flags,
         module: parsed.options.module,
@@ -35,11 +35,11 @@ pub(crate) fn parse_py_class(
 pub(crate) fn parse_py_exception(
     signatures: NonEmptyVector<String>,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> DomainObjectBody {
     let parsed =
-        parse_object_body::<ClassOptions>("py:exception", invocation, adornment_order, diagnostics);
+        parse_object_body::<ClassOptions>("py:exception", invocation, section_levels, diagnostics);
     DomainObjectBody::PyException {
         flags: parsed.flags,
         module: parsed.options.module,

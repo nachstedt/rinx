@@ -357,29 +357,6 @@ fn test_is_long_adornment_needs_four_characters() {
 }
 
 #[test]
-fn test_heading_level_registers_a_new_style_only_where_titles_are_allowed() {
-    // Given
-    let top = Adornment {
-        character: '=',
-        style: AdornmentStyle::Underline,
-    };
-    let other = Adornment {
-        character: '-',
-        style: AdornmentStyle::Underline,
-    };
-    let mut order = vec![top];
-
-    // When
-    let forbidden = heading_level(other, &mut order, SectionTitles::Forbidden);
-    let known = heading_level(top, &mut order, SectionTitles::Forbidden);
-    let allowed = heading_level(other, &mut order, SectionTitles::Allowed);
-
-    // Then
-    assert_eq!((forbidden, known, allowed), (2, 1, 2));
-    assert_eq!(order, vec![top, other]);
-}
-
-#[test]
 fn test_overline_mismatch_message_counts_characters() {
     // Given / When
     let message = overline_mismatch_message("=====  ", "~~~");

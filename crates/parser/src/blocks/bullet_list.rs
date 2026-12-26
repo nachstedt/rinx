@@ -1,8 +1,8 @@
 use crate::blocks::written_extent;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
 use crate::indent::{indent_width, strip_indent};
+use crate::section_levels::SectionLevels;
 use rinx_ast::{Diagnostic, DiagnosticCode, Node};
 
 use super::indented_block::{IndentedBlock, report_missing_blank_line};
@@ -27,7 +27,7 @@ pub(super) fn detect_bullet_item(line: &str) -> Option<(char, usize, Option<usiz
 pub(super) fn try_parse_bullet_list(
     lines: &[&str],
     start_i: usize,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Node)> {
@@ -76,7 +76,7 @@ pub(super) fn try_parse_bullet_list(
                 None => IndentedBlock::after_marker(lines, i, item_indent, None),
             };
             items.push(rinx_ast::ListItem {
-                nodes: body.parse(adornment_order, diagnostics, ctx),
+                nodes: body.parse(section_levels, diagnostics, ctx),
                 block: ctx.record_block_lines(written_extent(lines, i, body.end - i, ctx)),
             });
             i = body.end;

@@ -2,7 +2,7 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::{DirectiveOptions, classify_options, directive_options};
 use crate::directives::spec::{Arguments, DirectiveSpec};
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::{DomainObjectBody, ModuleFlag, ModuleOptions};
 
 /// Parses a `.. py:module::` body: reads its options (a `:synopsis:` wrapped
@@ -11,7 +11,7 @@ use rinx_ast::{DomainObjectBody, ModuleFlag, ModuleOptions};
 pub(crate) fn parse_py_module(
     name: String,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> DomainObjectBody {
     let mut options = ModuleOptions::default();
@@ -26,7 +26,7 @@ pub(crate) fn parse_py_module(
 
     let body = invocation
         .content_with_enclosing_titles()
-        .parse(adornment_order, diagnostics);
+        .parse(section_levels, diagnostics);
 
     DomainObjectBody::PyModule {
         name,

@@ -6,7 +6,7 @@ use crate::blocks::parse_blocks;
 use crate::column_line::ColumnLine;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::Node;
 
 use super::geometry::{NormalizedCell, normalize_cell_lines};
@@ -39,7 +39,7 @@ impl CellArea<'_> {
     /// Parses the cell's text.
     pub(in crate::blocks) fn parse(
         &self,
-        adornment_order: &mut Vec<Adornment>,
+        section_levels: &mut SectionLevels,
         diagnostics: &mut Diagnostics,
         ctx: &ParseCtx<'_>,
     ) -> Vec<Node> {
@@ -61,7 +61,7 @@ impl CellArea<'_> {
             )
             .without_section_titles()
             .in_table_cell();
-        parse_blocks(&content, adornment_order, diagnostics, &nested)
+        parse_blocks(&content, section_levels, diagnostics, &nested)
     }
 }
 
@@ -146,7 +146,7 @@ mod tests {
 
         // When
         area.parse(
-            &mut Vec::new(),
+            &mut SectionLevels::default(),
             &mut diagnostics,
             &ParseCtx::with_domain(Domain::Py),
         );

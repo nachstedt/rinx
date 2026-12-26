@@ -7,8 +7,8 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::dispatch::{interpret_directive, record_where_written, resolve_directive};
 use crate::directives::invocation::{DirectiveSource, ParseState};
 use crate::directives::placed_text::PlacedText;
-use crate::headings::Adornment;
 use crate::indent::indent_width;
+use crate::section_levels::SectionLevels;
 
 use super::body::collect_directive_body;
 use super::marker::read_directive_marker;
@@ -22,11 +22,11 @@ use super::substitution_definition::try_parse_substitution_definition;
 pub(crate) fn try_parse_directive(
     lines: &[&str],
     i: usize,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Vec<Node>)> {
-    let (consumed, mut nodes) = read_directive(lines, i, adornment_order, diagnostics, ctx)?;
+    let (consumed, mut nodes) = read_directive(lines, i, section_levels, diagnostics, ctx)?;
     record_where_written(&mut nodes, ctx.line_span(i, lines[i].trim_end()), ctx);
     Some((consumed, nodes))
 }
@@ -36,7 +36,7 @@ pub(crate) fn try_parse_directive(
 fn read_directive(
     lines: &[&str],
     i: usize,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Vec<Node>)> {
@@ -65,7 +65,7 @@ fn read_directive(
     let invocation = directive
         .with_spec(|spec| read_directive_block(&directive.name, spec, &block, diagnostics, ctx));
     let mut state = ParseState {
-        adornment_order,
+        section_levels,
         diagnostics,
     };
     let nodes = interpret_directive(&directive, &invocation, &mut state);

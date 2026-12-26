@@ -11,8 +11,8 @@ use std::ops::Range;
 use crate::context::{ParseCtx, SectionTitles};
 use crate::diagnostics::Diagnostics;
 use crate::document_head::DocumentHead;
-use crate::headings::Adornment;
 use crate::indent::{indent_width, strip_indent};
+use crate::section_levels::SectionLevels;
 use rinx_ast::{Directive, Node, Span};
 
 use super::body::DirectiveContent;
@@ -170,7 +170,7 @@ impl<'c> DirectiveInvocation<'_, 'c> {
 /// The document-wide state every directive's parse may add to.
 pub(in crate::directives) struct ParseState<'s> {
     /// The section adornments seen so far, in order.
-    pub(in crate::directives) adornment_order: &'s mut Vec<Adornment>,
+    pub(in crate::directives) section_levels: &'s mut SectionLevels,
     /// The diagnostics found so far.
     pub(in crate::directives) diagnostics: &'s mut Diagnostics,
 }

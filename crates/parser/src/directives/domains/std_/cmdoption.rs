@@ -3,7 +3,7 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::DirectiveOptions;
 use crate::directives::spec::{Arguments, DirectiveSpec};
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::{Diagnostic, DiagnosticCode, DomainObjectBody, NonEmptyVector, Span};
 
 /// Parses a `.. option::`/`.. cmdoption::` body. Real Sphinx's `Cmdoption`
@@ -24,7 +24,7 @@ use rinx_ast::{Diagnostic, DiagnosticCode, DomainObjectBody, NonEmptyVector, Spa
 pub(crate) fn parse_cmdoption(
     signatures: NonEmptyVector<String>,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     span: Option<Span>,
 ) -> DomainObjectBody {
@@ -42,7 +42,7 @@ pub(crate) fn parse_cmdoption(
         }
     }
 
-    let parsed = parse_object_body::<()>("option", invocation, adornment_order, diagnostics);
+    let parsed = parse_object_body::<()>("option", invocation, section_levels, diagnostics);
     DomainObjectBody::StdCmdoption {
         signatures,
         flags: parsed.flags,

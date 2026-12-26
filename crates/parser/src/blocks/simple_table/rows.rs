@@ -3,7 +3,7 @@ use crate::blocks::table::CellArea;
 use crate::column_line::ColumnLine;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::{Diagnostic, DiagnosticCode, Span, TableCell, TableRow};
 
 /// The immutable table geometry plus the mutable parse state that recursive
@@ -19,7 +19,7 @@ pub(super) struct SimpleTableCtx<'a> {
     /// The indent stripped off every line to build `grid`, so a grid column
     /// index can be turned back into a source column.
     pub(super) indent: usize,
-    pub(super) adornment_order: &'a mut Vec<Adornment>,
+    pub(super) section_levels: &'a mut SectionLevels,
     pub(super) diagnostics: &'a mut Diagnostics,
     pub(super) parse_ctx: &'a ParseCtx<'a>,
 }
@@ -189,7 +189,7 @@ fn build_row(
             left: column.start,
             right: (index != last_index).then_some(column.end),
         };
-        let content = cell.parse(ctx.adornment_order, ctx.diagnostics, &unindented);
+        let content = cell.parse(ctx.section_levels, ctx.diagnostics, &unindented);
         cells.push(TableCell {
             colspan,
             rowspan: 1,
@@ -261,7 +261,7 @@ mod tests {
     ) -> (T, Diagnostics) {
         let grid: Vec<ColumnLine> = rows.iter().map(|row| ColumnLine::new(row)).collect();
         let columns = parse_column_spans(rows[0]);
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
         let result = {
             let mut ctx = SimpleTableCtx {
@@ -269,7 +269,7 @@ mod tests {
                 columns: &columns,
                 start_i: 0,
                 indent: 0,
-                adornment_order: &mut adornment_order,
+                section_levels: &mut section_levels,
                 diagnostics: &mut diagnostics,
                 parse_ctx: &ParseCtx::with_domain(Domain::Py),
             };

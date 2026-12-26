@@ -18,7 +18,7 @@ use crate::directives::option_value::MultilineText;
 use crate::directives::options::{DirectiveOptions, classify_options, directive_options};
 use crate::directives::table_options::TableOption;
 use crate::directives::table_widths::widths_for_columns;
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 
 /// The directive name, used throughout this module's diagnostics.
 const DIRECTIVE: &str = "csv-table";
@@ -92,7 +92,7 @@ pub(in crate::directives) fn interpret_csv_table(
 ) -> Vec<rinx_ast::Node> {
     single(parse_csv_table(
         input,
-        state.adornment_order,
+        state.section_levels,
         state.diagnostics,
     ))
 }
@@ -101,7 +101,7 @@ pub(in crate::directives) fn interpret_csv_table(
 /// either inline in the directive body or in the file named by `:file:`.
 pub(in crate::directives) fn parse_csv_table(
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     let ctx = &invocation.ctx;
@@ -184,7 +184,7 @@ pub(in crate::directives) fn parse_csv_table(
             header_option_rows: header_rows,
         },
         rows,
-        adornment_order,
+        section_levels,
         diagnostics,
         ctx,
         table_span,
@@ -357,7 +357,7 @@ struct CsvTableSpec {
 fn build_csv_table(
     spec: CsvTableSpec,
     field_rows: Vec<Vec<String>>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
     span: Option<Span>,
@@ -406,7 +406,7 @@ fn build_csv_table(
                     colspan: 1,
                     rowspan: 1,
                     align: None,
-                    content: parse_cell_content(&field, adornment_order, diagnostics, ctx),
+                    content: parse_cell_content(&field, section_levels, diagnostics, ctx),
                 })
                 .collect(),
         })
@@ -437,12 +437,12 @@ fn build_csv_table(
 /// against a line that does not contain it.
 fn parse_cell_content(
     field: &str,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Vec<Node> {
     let lines: Vec<&str> = field.lines().collect();
-    parse_blocks(&lines, adornment_order, diagnostics, &ctx.synthetic())
+    parse_blocks(&lines, section_levels, diagnostics, &ctx.synthetic())
 }
 
 /// The degraded node for a `.. csv-table::` whose data would not become a
@@ -516,7 +516,7 @@ mod tests {
     }
 
     fn parse_with(body_lines: &[&str], ctx: &ParseCtx<'_>) -> (Directive, Diagnostics) {
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
         let written = crate::directives::rst_block::written_after_blank(body_lines);
         let invocation = crate::directives::rst_block::test_invocation(
@@ -527,7 +527,7 @@ mod tests {
             &mut diagnostics,
             ctx,
         );
-        let directive = parse_csv_table(&invocation, &mut adornment_order, &mut diagnostics);
+        let directive = parse_csv_table(&invocation, &mut section_levels, &mut diagnostics);
         (directive, diagnostics)
     }
 
@@ -595,7 +595,7 @@ mod tests {
     fn test_parse_csv_table_with_title() {
         // Given
         let body_lines = vec!["   Apple, Red"];
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
 
         // When
@@ -609,7 +609,7 @@ mod tests {
             &mut diagnostics,
             &ctx,
         );
-        let directive = parse_csv_table(&invocation, &mut adornment_order, &mut diagnostics);
+        let directive = parse_csv_table(&invocation, &mut section_levels, &mut diagnostics);
 
         // Then
         let Directive::DataTable { title, .. } = directive else {

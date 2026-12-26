@@ -6,7 +6,7 @@ use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::directive_options;
 use rinx_ast::{DomainObjectBody, NonEmptyVector};
 
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 
 use super::super::object_type::DirectiveObjectType;
 use super::attribute::parse_py_attribute;
@@ -26,24 +26,24 @@ pub(crate) fn parse_py_domain_object(
     object_type: DirectiveObjectType,
     signatures: NonEmptyVector<String>,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> DomainObjectBody {
     match object_type {
         DirectiveObjectType::PyFunction => {
-            parse_py_function(signatures, invocation, adornment_order, diagnostics, false)
+            parse_py_function(signatures, invocation, section_levels, diagnostics, false)
         }
         DirectiveObjectType::PyDecorator => {
-            parse_py_function(signatures, invocation, adornment_order, diagnostics, true)
+            parse_py_function(signatures, invocation, section_levels, diagnostics, true)
         }
         DirectiveObjectType::PyModule => parse_py_module(
             signatures.first().clone(),
             invocation,
-            adornment_order,
+            section_levels,
             diagnostics,
         ),
         DirectiveObjectType::PyData => {
-            parse_py_data(signatures, invocation, adornment_order, diagnostics)
+            parse_py_data(signatures, invocation, section_levels, diagnostics)
         }
         DirectiveObjectType::PyMethod
         | DirectiveObjectType::PyClassmethod
@@ -51,18 +51,18 @@ pub(crate) fn parse_py_domain_object(
         | DirectiveObjectType::PyDecoratorMethod => parse_py_method(
             signatures,
             invocation,
-            adornment_order,
+            section_levels,
             diagnostics,
             ForcedMethodFlags::for_directive(object_type),
         ),
         DirectiveObjectType::PyClass => {
-            parse_py_class(signatures, invocation, adornment_order, diagnostics)
+            parse_py_class(signatures, invocation, section_levels, diagnostics)
         }
         DirectiveObjectType::PyException => {
-            parse_py_exception(signatures, invocation, adornment_order, diagnostics)
+            parse_py_exception(signatures, invocation, section_levels, diagnostics)
         }
         DirectiveObjectType::PyAttribute => {
-            parse_py_attribute(signatures, invocation, adornment_order, diagnostics)
+            parse_py_attribute(signatures, invocation, section_levels, diagnostics)
         }
         DirectiveObjectType::CFunction
         | DirectiveObjectType::CMacro

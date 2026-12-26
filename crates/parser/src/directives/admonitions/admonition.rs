@@ -6,7 +6,7 @@ use crate::directives::inline_text::parse_title_argument;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
 use crate::directives::options::{DirectiveOptions, classify_options, directive_options};
 use crate::directives::spec::{Arguments, DirectiveSpec};
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::{AdmonitionKind, Directive, InlineNode};
 
 /// The title a generic `.. admonition::` shows: its argument, or a
@@ -82,7 +82,7 @@ pub(in crate::directives) fn interpret_admonition(
         kind,
         None,
         input,
-        state.adornment_order,
+        state.section_levels,
         state.diagnostics,
     ))
 }
@@ -97,7 +97,7 @@ pub(in crate::directives) fn interpret_generic_admonition(
         rinx_ast::AdmonitionKind::Admonition,
         Some(generic_title(input)),
         input,
-        state.adornment_order,
+        state.section_levels,
         state.diagnostics,
     ))
 }
@@ -108,7 +108,7 @@ pub(super) fn parse_admonition(
     kind: AdmonitionKind,
     title: Option<Vec<InlineNode>>,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     // `:collapsible:` alone or `:collapsible: closed` starts closed.
@@ -130,7 +130,7 @@ pub(super) fn parse_admonition(
         kind,
         title,
         collapsible,
-        body: invocation.content().parse(adornment_order, diagnostics),
+        body: invocation.content().parse(section_levels, diagnostics),
     }
 }
 
@@ -158,7 +158,13 @@ mod tests {
             &mut diagnostics,
             &ctx,
         );
-        parse_admonition(kind, title, &invocation, &mut Vec::new(), &mut diagnostics)
+        parse_admonition(
+            kind,
+            title,
+            &invocation,
+            &mut SectionLevels::default(),
+            &mut diagnostics,
+        )
     }
 
     fn only_admonition(input: &str) -> (Option<Vec<InlineNode>>, Option<bool>, Vec<Node>) {
@@ -399,7 +405,7 @@ mod tests {
     fn test_interpret_admonition_refuses_a_name_no_admonition_kind_spells() {
         // Given — `seealso` is a directive of its own, no admonition kind
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
         let input = crate::directives::rst_block::test_invocation(
             "seealso",
@@ -414,7 +420,7 @@ mod tests {
         let nodes = interpret_admonition(
             &input,
             &mut ParseState {
-                adornment_order: &mut adornment_order,
+                section_levels: &mut section_levels,
                 diagnostics: &mut diagnostics,
             },
         );

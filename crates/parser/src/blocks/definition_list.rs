@@ -1,9 +1,9 @@
 use crate::blocks::written_extent;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
 use crate::indent::indent_width;
 use crate::inline::{SourceMap, parse_inline_text_mapped};
+use crate::section_levels::SectionLevels;
 use rinx_ast::{DefinitionListItem, DiagnosticCode, Node};
 
 use super::block_marker::{ends_definition_list, is_never_a_term};
@@ -44,7 +44,7 @@ pub(super) fn detect_definition_term(lines: &[&str], i: usize) -> Option<usize> 
 pub(super) fn try_parse_definition_list(
     lines: &[&str],
     start_i: usize,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Node)> {
@@ -84,7 +84,7 @@ pub(super) fn try_parse_definition_list(
         let definition = IndentedBlock::starting_at(lines, i + 1, term_indent);
         items.push(DefinitionListItem {
             term,
-            definition: definition.parse(adornment_order, diagnostics, ctx),
+            definition: definition.parse(section_levels, diagnostics, ctx),
             // From the term's line, as an editor reads the entry.
             block: ctx.record_block_lines(written_extent(lines, i, definition.end - i, ctx)),
         });

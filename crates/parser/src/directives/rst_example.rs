@@ -16,7 +16,7 @@ use rinx_ast::{
 };
 
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 
 use super::code_block::{Dedent, apply_dedent, resolve_emphasize_lines};
 use super::inline_text::{parse_option_text, parse_title_argument};
@@ -75,7 +75,7 @@ pub(in crate::directives) fn interpret_rst_example(
     single(parse_rst_example(
         source,
         input,
-        state.adornment_order,
+        state.section_levels,
         state.diagnostics,
     ))
 }
@@ -84,7 +84,7 @@ pub(in crate::directives) fn interpret_rst_example(
 fn parse_rst_example(
     source: RstExampleSource,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     let ctx = &invocation.ctx;
@@ -141,7 +141,7 @@ fn parse_rst_example(
         output_prefix,
         classes,
         name,
-        body: content.parse(adornment_order, diagnostics),
+        body: content.parse(section_levels, diagnostics),
         span: invocation.span,
     }))
 }

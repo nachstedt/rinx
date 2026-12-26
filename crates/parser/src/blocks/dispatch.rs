@@ -7,9 +7,10 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::try_parse_directive;
 use crate::document_head::DocumentHead;
 use crate::document_roles::{DocumentRoles, RolesInForce};
-use crate::headings::{Adornment, try_parse_heading};
+use crate::headings::try_parse_heading;
 use crate::indent::strip_common_indent;
 use crate::nesting::MAX_NESTING;
+use crate::section_levels::SectionLevels;
 use crate::syntax_recorder::SyntaxRecorder;
 use crate::tab_expansion::{TabWidth, expand_tabs};
 use crate::vertical_whitespace::vertical_whitespace_as_spaces;
@@ -214,7 +215,7 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
     let head = DocumentHead::default();
     let whole_ctx = whole_ctx.with_document_head(Some(&head));
 
-    let mut adornment_order: Vec<Adornment> = Vec::new();
+    let mut section_levels: SectionLevels = SectionLevels::default();
 
     let mut nodes = Vec::new();
     // Fields the document opens with are read ahead of the prolog, which
@@ -228,7 +229,7 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
     if let Some((consumed, shown)) = try_parse_metadata(
         &all_lines,
         first,
-        &mut adornment_order,
+        &mut section_levels,
         &mut diagnostics,
         &whole_ctx,
     ) {
@@ -239,24 +240,24 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
     let ctx = &whole_ctx.nested(start, 0);
 
     // `rst_prolog` and `rst_epilog`, each a segment of its own around the
-    // document's lines, sharing its adornment order and role table — see
+    // document's lines, sharing its section levels and role table — see
     // `splice`.
     nodes.extend(parse_spliced(
         ctx.prolog(),
-        &mut adornment_order,
+        &mut section_levels,
         &mut diagnostics,
         ctx,
     ));
     nodes.extend(parse_blocks(
         &all_lines[start..],
-        &mut adornment_order,
+        &mut section_levels,
         &mut diagnostics,
         ctx,
     ));
     if epilog == Epilog::Appended {
         nodes.extend(parse_spliced(
             ctx.epilog(),
-            &mut adornment_order,
+            &mut section_levels,
             &mut diagnostics,
             ctx,
         ));
@@ -311,7 +312,7 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
 /// quoted instead.
 pub(crate) fn parse_blocks(
     lines: &[&str],
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Vec<Node> {
@@ -352,10 +353,8 @@ pub(crate) fn parse_blocks(
         }
 
         let (consumed, mut new_nodes) =
-            try_parse_metadata(lines, i, adornment_order, diagnostics, ctx)
-                .or_else(|| {
-                    try_parse_construct(lines, i, &nodes, adornment_order, diagnostics, ctx)
-                })
+            try_parse_metadata(lines, i, section_levels, diagnostics, ctx)
+                .or_else(|| try_parse_construct(lines, i, &nodes, section_levels, diagnostics, ctx))
                 .unwrap_or_else(|| parse_paragraph(lines, i, diagnostics, ctx));
         if let Some(head) = ctx.document_head() {
             head.pass(&new_nodes);
@@ -404,7 +403,7 @@ fn refuse_deep_blocks(
 fn try_parse_metadata(
     lines: &[&str],
     i: usize,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Vec<Node>)> {
@@ -429,7 +428,7 @@ fn try_parse_metadata(
     for field in metadata.displayed {
         shown.extend(parse_blocks(
             &lines[field.clone()],
-            adornment_order,
+            section_levels,
             diagnostics,
             &ctx.nested(field.start, 0),
         ));
@@ -451,7 +450,7 @@ fn try_parse_construct(
     lines: &[&str],
     i: usize,
     nodes: &[Node],
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Vec<Node>)> {
@@ -461,10 +460,10 @@ fn try_parse_construct(
     // docutils' own precedence: an indented directive, list or table nests
     // inside a block quote rather than being matched in place. Every other
     // branch here only ever sees a zero-indent line as a result.
-    if let Some(found) = try_parse_block_quote(lines, i, adornment_order, diagnostics, ctx) {
+    if let Some(found) = try_parse_block_quote(lines, i, section_levels, diagnostics, ctx) {
         return Some(found);
     }
-    if let Some(found) = try_parse_directive(lines, i, adornment_order, diagnostics, ctx) {
+    if let Some(found) = try_parse_directive(lines, i, section_levels, diagnostics, ctx) {
         return Some(found);
     }
     if let Some(found) = try_parse_target(lines, i, diagnostics, ctx) {
@@ -473,7 +472,7 @@ fn try_parse_construct(
     if let Some(found) = try_parse_transition(lines, i, nodes, diagnostics, ctx) {
         return Some(single(found));
     }
-    if let Some(found) = try_parse_heading(lines, i, adornment_order, diagnostics, ctx) {
+    if let Some(found) = try_parse_heading(lines, i, section_levels, diagnostics, ctx) {
         return Some(single(found));
     }
     // docutils' own relative order: `line_block` is tried immediately before
@@ -483,25 +482,25 @@ fn try_parse_construct(
     if let Some(found) = try_parse_line_block(lines, i, diagnostics, ctx) {
         return Some(single(found));
     }
-    if let Some(found) = try_parse_grid_table(lines, i, adornment_order, diagnostics, ctx) {
+    if let Some(found) = try_parse_grid_table(lines, i, section_levels, diagnostics, ctx) {
         return Some(single(found));
     }
-    if let Some(found) = try_parse_simple_table(lines, i, adornment_order, diagnostics, ctx) {
+    if let Some(found) = try_parse_simple_table(lines, i, section_levels, diagnostics, ctx) {
         return Some(single(found));
     }
-    if let Some(found) = try_parse_bullet_list(lines, i, adornment_order, diagnostics, ctx) {
+    if let Some(found) = try_parse_bullet_list(lines, i, section_levels, diagnostics, ctx) {
         return Some(single(found));
     }
     // Before the definition list, which starts at any text above a
     // more-indented line: what an enumerator opens is only known to be text
     // once no enumerated list has been read from it, as in docutils.
-    if let Some(found) = try_parse_enumerated_list(lines, i, adornment_order, diagnostics, ctx) {
+    if let Some(found) = try_parse_enumerated_list(lines, i, section_levels, diagnostics, ctx) {
         return Some(single(found));
     }
-    if let Some(found) = try_parse_option_list(lines, i, adornment_order, diagnostics, ctx) {
+    if let Some(found) = try_parse_option_list(lines, i, section_levels, diagnostics, ctx) {
         return Some(single(found));
     }
-    if let Some(found) = try_parse_definition_list(lines, i, adornment_order, diagnostics, ctx) {
+    if let Some(found) = try_parse_definition_list(lines, i, section_levels, diagnostics, ctx) {
         return Some(single(found));
     }
     try_parse_doctest_block(lines, i).map(single)
@@ -622,11 +621,11 @@ mod tests {
 
     #[test]
     fn test_parse_blocks_empty_input() {
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
         let nodes = parse_blocks(
             &[],
-            &mut adornment_order,
+            &mut section_levels,
             &mut diagnostics,
             &ParseCtx::default(),
         );
@@ -635,12 +634,12 @@ mod tests {
 
     #[test]
     fn test_parse_blocks_simple_paragraph() {
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
         let lines = vec!["Hello world"];
         let nodes = parse_blocks(
             &lines,
-            &mut adornment_order,
+            &mut section_levels,
             &mut diagnostics,
             &ParseCtx::default(),
         );
@@ -657,14 +656,14 @@ mod tests {
     }
 
     #[test]
-    fn test_parse_blocks_maintains_adornment_order() {
-        let mut adornment_order = Vec::new();
+    fn test_parse_blocks_maintains_section_levels() {
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
 
         let lines1 = vec!["Title 1", "======="];
         let nodes1 = parse_blocks(
             &lines1,
-            &mut adornment_order,
+            &mut section_levels,
             &mut diagnostics,
             &ParseCtx::default(),
         );
@@ -673,25 +672,26 @@ mod tests {
         let lines2 = vec!["Title 2", "-------"];
         let nodes2 = parse_blocks(
             &lines2,
-            &mut adornment_order,
+            &mut section_levels,
             &mut diagnostics,
             &ParseCtx::default(),
         );
         assert_eq!(nodes2.len(), 1);
 
-        assert_eq!(adornment_order.len(), 2);
+        assert!(matches!(nodes1[0], Node::Heading { level: 1, .. }));
+        assert!(matches!(nodes2[0], Node::Heading { level: 2, .. }));
     }
 
     #[test]
     fn test_parse_blocks_collects_diagnostics() {
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
 
         // This will trigger a diagnostic because of the unknown option
         let lines = vec![".. toctree::", "   :unknown_option: value"];
         let nodes = parse_blocks(
             &lines,
-            &mut adornment_order,
+            &mut section_levels,
             &mut diagnostics,
             &ParseCtx::default(),
         );

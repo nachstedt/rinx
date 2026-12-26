@@ -19,6 +19,7 @@ pub(crate) mod line_endings;
 pub(crate) mod line_shifts;
 pub(crate) mod nesting;
 mod parser_config;
+pub(crate) mod section_levels;
 pub(crate) mod syntax_recorder;
 pub(crate) mod tab_expansion;
 pub(crate) mod templating;

@@ -26,7 +26,7 @@ use rinx_ast::{
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 
 use super::error_node::malformed_node;
 use super::filter_option::read_update_argument;
@@ -97,7 +97,7 @@ pub(in crate::directives) fn interpret_entity_update(
     single(parse_entity_update(
         source,
         input,
-        state.adornment_order,
+        state.section_levels,
         state.diagnostics,
     ))
 }
@@ -107,7 +107,7 @@ pub(in crate::directives) fn interpret_entity_update(
 pub(super) fn parse_entity_update(
     source: EntityUpdateSource,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     let directive = source.as_str();
@@ -140,7 +140,7 @@ pub(super) fn parse_entity_update(
     }
     update.span = directive_span;
 
-    update.body = invocation.content().parse(adornment_order, diagnostics);
+    update.body = invocation.content().parse(section_levels, diagnostics);
 
     Directive::EntityUpdate(Box::new(update))
 }

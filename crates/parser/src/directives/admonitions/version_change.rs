@@ -5,7 +5,7 @@ use crate::directives::inline_text::parse_inline_lines;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
 use crate::directives::placed_text::PlacedText;
 use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::{Directive, Node, VersionChangeKind};
 
 /// This directive's entry in the table of directives this build implements.
@@ -35,7 +35,7 @@ pub(in crate::directives) fn interpret_version_change(
     single(parse_version_change(
         kind,
         input,
-        state.adornment_order,
+        state.section_levels,
         state.diagnostics,
     ))
 }
@@ -48,7 +48,7 @@ pub(in crate::directives) fn interpret_version_change(
 pub(super) fn parse_version_change(
     kind: VersionChangeKind,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     // A missing version is the reader's to report.
@@ -57,7 +57,7 @@ pub(super) fn parse_version_change(
         version => version.to_string(),
     };
     let mut body = Vec::from_iter(parse_explanation(invocation));
-    body.extend(invocation.content().parse(adornment_order, diagnostics));
+    body.extend(invocation.content().parse(section_levels, diagnostics));
     Directive::VersionChange {
         kind,
         version,

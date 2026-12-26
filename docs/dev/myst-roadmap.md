@@ -134,11 +134,11 @@ written and reported, never dropped.
 
 ### 9. Plain Markdown pages, end to end 🔶
 
-Three pull requests:
+Five pull requests:
 
-- **#741, first:** a heading that holds a link gets no link back to the
+- **#741, first (PR #750):** a heading that holds a link gets no link back to the
   `.. contents::`, as in docutils, instead of an `<a>` in an `<a>`
-- **The page model, second:** what the AST and the phases after the parser lack
+- **The page model, second (PR #751):** what the AST and the phases after the parser lack
   for Markdown. No document can write it yet
   - `RawHtml` (block and inline), `LineBreak`, `ImageOptions::title` and
     `TableCell::align`
@@ -148,13 +148,16 @@ Three pull requests:
   - `for_each_image` sees `InlineImage`, so that `![a](x.png)` is checked,
     bundled and embedded
   - A broken reference inside a link keeps the `broken-link` class
-- **The lowering:** the rest of this step, which makes `.md` files accepted
+- **Section levels, third:** `SectionLevels`, one type for the levels of the
+  titles in either format. It knows RST's adornments so far
+- **The lowering, fourth**, in the parser alone
+- **`.md` files accepted, fifth**
 
-The lowering:
+The lowering and what follows it:
 
 - `ParseCtx` carries the format; `parse_blocks` and `scan_inline_text` dispatch
   on it
-- One type for heading levels in both formats
+- `SectionLevels` knows Markdown's open headings too
 - One function converts the grammar's `ZeroBasedPosition` to the position of
   `rinx_ast`, which counts from 1
 - Headings, lists, code, quotes, tables, links to URLs, images

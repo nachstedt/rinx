@@ -21,7 +21,7 @@ use rinx_ast::{
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 
 use super::inline_text::parse_title_argument;
 use super::option_value::{Classes, Margin};
@@ -47,7 +47,7 @@ pub(in crate::directives) fn interpret_dropdown(
 ) -> Vec<rinx_ast::Node> {
     single(parse_dropdown(
         input,
-        state.adornment_order,
+        state.section_levels,
         state.diagnostics,
     ))
 }
@@ -55,7 +55,7 @@ pub(in crate::directives) fn interpret_dropdown(
 /// Parses a `.. dropdown::` into a [`Directive::Dropdown`].
 pub(super) fn parse_dropdown(
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     let ctx = &invocation.ctx;
@@ -66,7 +66,7 @@ pub(super) fn parse_dropdown(
     };
     read_options(&mut dropdown, &invocation.options, diagnostics, ctx);
 
-    dropdown.body = invocation.content().parse(adornment_order, diagnostics);
+    dropdown.body = invocation.content().parse(section_levels, diagnostics);
 
     Directive::Dropdown(Box::new(dropdown))
 }

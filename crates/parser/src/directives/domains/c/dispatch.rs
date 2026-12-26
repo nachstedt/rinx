@@ -8,7 +8,7 @@ use rinx_ast::{
     NonEmptyVector, Span,
 };
 
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 
 use super::super::body::{DescriptionOption, ObjectOptions, parse_object_body};
 use super::super::object_type::DirectiveObjectType;
@@ -48,7 +48,7 @@ pub(crate) fn parse_c_domain_object(
     object_type: DirectiveObjectType,
     signatures: &NonEmptyVector<String>,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     signature_span: Option<Span>,
 ) -> DomainObjectBody {
@@ -58,7 +58,7 @@ pub(crate) fn parse_c_domain_object(
             let parsed = parse_object_body::<CObjectOptions>(
                 "c:function",
                 invocation,
-                adornment_order,
+                section_levels,
                 diagnostics,
             );
             DomainObjectBody::CFunction {
@@ -71,7 +71,7 @@ pub(crate) fn parse_c_domain_object(
             let parsed = parse_object_body::<CObjectOptions>(
                 "c:macro",
                 invocation,
-                adornment_order,
+                section_levels,
                 diagnostics,
             );
             DomainObjectBody::CMacro {
@@ -81,16 +81,16 @@ pub(crate) fn parse_c_domain_object(
             }
         }
         DirectiveObjectType::CStruct => {
-            parse_c_struct(signatures, invocation, adornment_order, diagnostics)
+            parse_c_struct(signatures, invocation, section_levels, diagnostics)
         }
         DirectiveObjectType::CUnion => {
-            parse_c_union(signatures, invocation, adornment_order, diagnostics)
+            parse_c_union(signatures, invocation, section_levels, diagnostics)
         }
         DirectiveObjectType::CMember => {
-            parse_c_member(signatures, invocation, adornment_order, diagnostics)
+            parse_c_member(signatures, invocation, section_levels, diagnostics)
         }
         DirectiveObjectType::CType => {
-            parse_c_type(signatures, invocation, adornment_order, diagnostics)
+            parse_c_type(signatures, invocation, section_levels, diagnostics)
         }
         DirectiveObjectType::PyFunction
         | DirectiveObjectType::PyDecorator

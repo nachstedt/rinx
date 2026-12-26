@@ -5,8 +5,8 @@ use crate::blocks::table::report_no_blank_line_after_table;
 use crate::column_line::ColumnLine;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
 use crate::indent::{indent_width, strip_indent};
+use crate::section_levels::SectionLevels;
 use rinx_ast::{DiagnosticCode, Node, TableRow};
 
 use super::borders::{is_simple_table_top, parse_column_spans};
@@ -26,7 +26,7 @@ use super::rows::{SimpleTableCtx, build_rows};
 pub(crate) fn try_parse_simple_table(
     lines: &[&str],
     start_i: usize,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Node)> {
@@ -52,7 +52,7 @@ pub(crate) fn try_parse_simple_table(
         columns: &columns,
         indent,
         start_i,
-        adornment_order,
+        section_levels,
         diagnostics,
         parse_ctx: ctx,
     };

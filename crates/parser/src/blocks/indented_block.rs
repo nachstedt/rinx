@@ -9,8 +9,8 @@
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
 use crate::indent::{common_indent, indent_width, strip_indent};
+use crate::section_levels::SectionLevels;
 use rinx_ast::{Diagnostic, DiagnosticCode, Node, Span};
 
 use super::parse_blocks;
@@ -119,16 +119,11 @@ impl<'a> IndentedBlock<'a> {
     /// the slice it was read from.
     pub(super) fn parse(
         &self,
-        adornment_order: &mut Vec<Adornment>,
+        section_levels: &mut SectionLevels,
         diagnostics: &mut Diagnostics,
         ctx: &ParseCtx<'_>,
     ) -> Vec<Node> {
-        parse_blocks(
-            &self.lines,
-            adornment_order,
-            diagnostics,
-            &self.context(ctx),
-        )
+        parse_blocks(&self.lines, section_levels, diagnostics, &self.context(ctx))
     }
 }
 
@@ -338,7 +333,7 @@ mod tests {
 
         // When
         let nodes = block.parse(
-            &mut Vec::new(),
+            &mut SectionLevels::default(),
             &mut Diagnostics::default(),
             &ParseCtx::default(),
         );

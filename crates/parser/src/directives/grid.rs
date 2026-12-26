@@ -30,7 +30,7 @@ use rinx_ast::{
 use crate::blocks::parse_blocks;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 
 use super::option_value::Classes;
 use super::options::{DirectiveOptions, OptionLine, classify_options, directive_options};
@@ -52,7 +52,7 @@ pub(in crate::directives) const GRID_SPEC: DirectiveSpec = DirectiveSpec {
 /// Parses a `.. grid::` into a [`Directive::Grid`].
 pub(super) fn parse_grid(
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     let ctx = &invocation.ctx;
@@ -69,7 +69,7 @@ pub(super) fn parse_grid(
     let content = invocation.content();
     let lines: Vec<&str> = content.lines.iter().map(String::as_str).collect();
     let body_ctx = content.ctx.inside_grid_row();
-    grid.body = parse_blocks(&lines, adornment_order, diagnostics, &body_ctx);
+    grid.body = parse_blocks(&lines, section_levels, diagnostics, &body_ctx);
     report_unexpected_children(&grid.body, directive_span, diagnostics);
 
     Directive::Grid(Box::new(grid))
@@ -91,7 +91,7 @@ pub(in crate::directives) fn interpret_grid(
     input: &DirectiveInvocation<'_, '_>,
     state: &mut ParseState<'_>,
 ) -> Vec<rinx_ast::Node> {
-    single(parse_grid(input, state.adornment_order, state.diagnostics))
+    single(parse_grid(input, state.section_levels, state.diagnostics))
 }
 
 /// Interprets `.. grid-item::`, written inside a grid or not: outside one its
@@ -102,7 +102,7 @@ pub(in crate::directives) fn interpret_grid_item(
 ) -> Vec<rinx_ast::Node> {
     single(parse_grid_item(
         input,
-        state.adornment_order,
+        state.section_levels,
         state.diagnostics,
     ))
 }
@@ -110,7 +110,7 @@ pub(in crate::directives) fn interpret_grid_item(
 /// Parses a `.. grid-item::` into a [`Directive::GridItem`].
 pub(super) fn parse_grid_item(
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     let ctx = &invocation.ctx;
@@ -132,7 +132,7 @@ pub(super) fn parse_grid_item(
     let content = invocation.content();
     let lines: Vec<&str> = content.lines.iter().map(String::as_str).collect();
     let body_ctx = content.ctx.outside_grid_row();
-    item.body = parse_blocks(&lines, adornment_order, diagnostics, &body_ctx);
+    item.body = parse_blocks(&lines, section_levels, diagnostics, &body_ctx);
 
     Directive::GridItem(Box::new(item))
 }
