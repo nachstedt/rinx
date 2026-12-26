@@ -230,20 +230,7 @@ fn translate(error: &minijinja::Error, templates: &[Template]) -> TemplateError 
             located = Some(cause);
         }
     }
-    let message = cause.detail().unwrap_or("").to_string();
-    let message = if message.is_empty() {
-        cause.kind().to_string()
-    } else {
-        message
-    };
-    let kind = match cause.kind() {
-        ErrorKind::SyntaxError => TemplateErrorKind::Syntax(message),
-        ErrorKind::UndefinedError => TemplateErrorKind::Undefined(message),
-        ErrorKind::OutOfFuel => {
-            TemplateErrorKind::Render("it takes too much work or memory".to_string())
-        }
-        _ => TemplateErrorKind::Render(message),
-    };
+    let kind = kind_of(cause);
     let position = located.unwrap_or(cause);
     TemplateError {
         kind,
@@ -253,6 +240,22 @@ fn translate(error: &minijinja::Error, templates: &[Template]) -> TemplateError 
             .and_then(|name| templates.iter().find(|template| template.name == name))
             .map(|template| template.id.clone()),
         line: position.line(),
+    }
+}
+
+/// What `error` says is wrong.
+pub(crate) fn kind_of(error: &minijinja::Error) -> TemplateErrorKind {
+    let message = match error.detail() {
+        None | Some("") => error.kind().to_string(),
+        Some(message) => message.to_string(),
+    };
+    match error.kind() {
+        ErrorKind::SyntaxError => TemplateErrorKind::Syntax(message),
+        ErrorKind::UndefinedError => TemplateErrorKind::Undefined(message),
+        ErrorKind::OutOfFuel => {
+            TemplateErrorKind::Render("it takes too much work or memory".to_string())
+        }
+        _ => TemplateErrorKind::Render(message),
     }
 }
 

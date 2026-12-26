@@ -8,6 +8,7 @@
 #   ./run.sh markdown 60
 #   ./run.sh parse_markdown 60
 #   ./run.sh parse_includes 60
+#   ./run.sh expression 60
 #
 # New inputs collect in corpus/<target>; a crashing one lands in
 # artifacts/<target>/, and `cargo fuzz run <target> <file>` replays it.
@@ -47,6 +48,13 @@ case "$target" in
   parse_includes)
     exec cargo fuzz run --target "$host" parse_includes "corpus/parse_includes" seeds/parse_includes -- \
       -dict=dictionaries/includes.dict -max_len=4096 -max_total_time="$seconds"
+    ;;
+  # What an expression of a substitution asks for may be large. It has to be
+  # refused soon, long before libFuzzer's own limits of 20 minutes and 2 GB.
+  expression)
+    exec cargo fuzz run --target "$host" expression "corpus/expression" -- \
+      -dict=dictionaries/expression.dict -max_len=1100 -timeout=10 -rss_limit_mb=1024 \
+      -max_total_time="$seconds"
     ;;
   *)
     echo "unknown fuzz target '$target'" >&2

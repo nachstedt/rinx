@@ -9,7 +9,7 @@ use minijinja::value::{DynObject, Kwargs, StringInput, ValueKind};
 use minijinja::{Environment, Error, ErrorKind, State, Value, filters};
 
 /// How many bytes of text one unit of fuel is worth to `MiniJinja`.
-const BYTES_PER_FUEL: usize = 64;
+pub(crate) const BYTES_PER_FUEL: u64 = 64;
 
 /// How deep the lists and mappings of a value that is written out may nest.
 const MAX_VALUE_DEPTH: usize = 100;
@@ -68,7 +68,7 @@ fn charge_nested(state: &State, value: &Value, depth_left: usize) -> Result<(), 
         return Err(Error::new(ErrorKind::InvalidOperation, message));
     };
     let bytes = value.as_str().map_or(0, str::len);
-    state.consume_fuel(1 + (bytes / BYTES_PER_FUEL) as u64)?;
+    state.consume_fuel(1 + bytes as u64 / BYTES_PER_FUEL)?;
     match value.kind() {
         ValueKind::Map => {
             let pairs = value.as_object().and_then(DynObject::try_iter_pairs);

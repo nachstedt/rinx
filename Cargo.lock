@@ -656,6 +656,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "minijinja-contrib"
+version = "3.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "64b62a39daf92d02b89f7888ab57f08d15d22dab862e5c95353253f91e9344f0"
+dependencies = [
+ "minijinja",
+]
+
+[[package]]
 name = "miniz_oxide"
 version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1220,6 +1229,7 @@ name = "rinx_template"
 version = "0.2.1"
 dependencies = [
  "minijinja",
+ "minijinja-contrib",
 ]
 
 [[package]]

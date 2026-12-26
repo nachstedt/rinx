@@ -20,7 +20,7 @@ cargo clippy --workspace --tests  # must be warning-free before finishing any ch
 cargo fmt
 cargo run -p rinx -- diagnostic_codes_rst > docs/diagnostics.rst  # after adding a DiagnosticCode or editing its doc comment; a test compares
 cargo llvm-cov --workspace        # CI enforces coverage floors for the workspace and rinx_lsp
-fuzz/run.sh parse 60              # fuzz a target (also lsp_session, pyconf, markdown, parse_markdown, parse_includes); fuzz/ is its own nightly crate
+fuzz/run.sh parse 60              # fuzz a target (also lsp_session, pyconf, markdown, parse_markdown, parse_includes, expression); fuzz/ is its own nightly crate
 
 bazel build //:rinx
 bazel build //examples:site       # the example multi-team site end-to-end
