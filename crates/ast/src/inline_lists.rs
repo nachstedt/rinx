@@ -88,6 +88,7 @@ macro_rules! inline_list_walker {
                     | Node::DoctestBlock { .. }
                     | Node::RawHtml { .. }
                     | Node::Comment
+                    | Node::SectionEnd { .. }
                     | Node::Transition { .. } => {}
                 }
             }

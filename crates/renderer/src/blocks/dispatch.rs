@@ -25,6 +25,7 @@ use super::image::render_image_directive;
 use super::line_block::render_line_block;
 use super::math::render_math;
 use super::option_list::render_option_list;
+use super::page_sections::PageSections;
 use super::source_line::{LineExtent, mark_source_lines};
 use super::table_directive::{TableDirectiveParams, render_table_directive};
 use super::target_anchor::{
@@ -171,21 +172,19 @@ pub(crate) fn render_nodes_with_paragraph_class(
         .iter()
         .position(|node| matches!(node, Node::Heading { .. }))
         .unwrap_or(usize::MAX);
+    let mut sections = PageSections::default();
     for (index, node) in nodes.iter().enumerate() {
         let from = html.len();
+        if at_top_level {
+            sections.pass(nodes, index, from, ctx);
+        }
         match node {
             Node::Heading {
                 level, text, slug, ..
             } => {
-                let id = at_top_level
-                    .then(|| ctx.anchors.sections().get(&index))
-                    .flatten()
-                    .cloned();
+                let id = ctx.current_section.clone().filter(|_| at_top_level);
                 render_slug_anchor(html, slug.as_ref(), ctx);
                 render_heading(html, *level, text, id.as_ref(), index == title_index, ctx);
-                if at_top_level {
-                    ctx.current_section = id;
-                }
             }
             Node::Paragraph {
                 content: inlines, ..
@@ -205,7 +204,10 @@ pub(crate) fn render_nodes_with_paragraph_class(
                 render_anonymous_target_anchor(html, node, ctx);
             }
             // External targets and comments produce no HTML output.
-            Node::Target { .. } | Node::AnonymousTarget { .. } | Node::Comment => {}
+            Node::Target { .. }
+            | Node::AnonymousTarget { .. }
+            | Node::Comment
+            | Node::SectionEnd { .. } => {}
             Node::Transition { .. } => {
                 let _ = writeln!(html, "<hr />");
             }

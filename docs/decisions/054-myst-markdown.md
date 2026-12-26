@@ -366,6 +366,15 @@ are open, and the level of the section being read.
   lies one below the section around the object. When the object ends, the open
   sections are again those from before it.
 
+Behind an `{eval-rst}` or a file read with a parser of its own, the page goes
+on in the section around it. The headings of a document are a flat list, from
+which a later phase could not tell that. If the text leaves a section open, the
+parser therefore writes a `Node::SectionEnd` behind it, with the level to go
+back to. Nothing else has one, so the `.ast` of an RST document without
+`:parser:` is as before. Whatever asks what a section holds (the outline, the
+numbering, the renderer, the search and the editor's outline and folding) walks
+the headings with `rinx_ast::OpenSections`, which reads the node.
+
 Where a section may not stand, in a list or most directives, a Markdown
 heading is a rubric, without a report, as in MyST-Parser. Its `heading_level`
 stays `None`, as MyST-Parser writes `<p class="rubric">`. It has an id made of
@@ -389,6 +398,7 @@ New, each added by the step that first needs it:
 | `title` on `ImageOptions` | `![a](b "title")` |
 | `align` on `TableCell` | `:--:` columns |
 | `InlineNode::MarkdownLink` | a destination only the index can resolve (section 9) |
+| `Node::SectionEnd` | the end of an embedded text (section 6) |
 | `slug` on `Node::Heading` and `Rubric` | `heading_anchors` |
 | `checked` on `ListItem` | `tasklist` |
 | `InlineNode::Strikethrough` | `strikethrough` |

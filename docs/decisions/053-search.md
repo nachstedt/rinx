@@ -336,6 +336,11 @@ bytes of an embedded image. And since Pagefind joins the text of neighbouring
 inline elements, it puts a space between the type, title and id in an entity's
 header, which only the stylesheet sets apart.
 
+Pagefind takes a section to end at the next heading. Where a page goes on behind
+an embedded text (ADR-054, section 6), the file therefore repeats the heading
+around it, empty and with its title in `data-pagefind-title`: what follows is
+found in the right section, and no word counts twice.
+
 Raw HTML, which only Markdown can hold (ADR-054), says nothing to Pagefind: a
 single `data-pagefind-body` would take every page without one out of the index.
 In this file, and never on the page, the names of such attributes are therefore

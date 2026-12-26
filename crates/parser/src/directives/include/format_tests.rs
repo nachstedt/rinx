@@ -251,7 +251,11 @@ fn test_a_label_of_an_included_file_is_the_documents_own() {
     for document in [in_rst, in_markdown] {
         assert!(matches!(
             &document.nodes[..],
-            [Node::Target { .. }, Node::Heading { .. }]
+            [
+                Node::Target { .. },
+                Node::Heading { .. },
+                Node::SectionEnd { level: 0, .. }
+            ]
         ));
     }
 }

@@ -50,6 +50,7 @@ mod image;
 mod line_block;
 mod math;
 mod option_list;
+mod page_sections;
 #[cfg(test)]
 pub(crate) mod render_test_support;
 mod rst_example;

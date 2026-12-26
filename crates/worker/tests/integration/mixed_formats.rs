@@ -31,7 +31,7 @@ const FILES: &[(&str, &str)] = &[
     ("site.toml", "project = \"P\"\n"),
     (
         "page.html",
-        "{% if prev %}<a rel=prev href=\"{{ prev.href }}\">{% endif %}{% if next %}<a rel=next href=\"{{ next.href }}\">{% endif %}<nav>{% for group in nav_groups %}{{ group.caption }}{% endfor %}</nav>{{ body }}",
+        "{% if prev %}<a rel=prev href=\"{{ prev.href }}\">{% endif %}{% if next %}<a rel=next href=\"{{ next.href }}\">{% endif %}<nav>{% for group in nav_groups %}{{ group.caption }}{% for entry in group.entries recursive %}{% if entry.is_current %}<b>{{ entry.title }}</b>{% endif %}{{ loop(entry.children) }}{% endfor %}{% endfor %}</nav>{{ body }}",
     ),
 ];
 
@@ -233,8 +233,20 @@ fn pages(name: &str, suffix: impl Fn(usize) -> &'static str) -> Vec<String> {
         .iter()
         .map(|(path, text)| (path.as_str(), text.as_str()))
         .collect();
-    let folder = Folder::new(name, &borrowed);
-    let paths: Vec<&str> = borrowed.iter().map(|(path, _)| *path).collect();
+    let (html, said) = build(name, &borrowed, &[]);
+    assert_eq!(said, "");
+    html
+}
+
+/// Every page of `documents`, which may include `fragments`, and what the phases
+/// say about them.
+fn build(
+    name: &str,
+    documents: &[(&str, &str)],
+    fragments: &[(&str, &str)],
+) -> (Vec<String>, String) {
+    let folder = Folder::new(name, &[documents, fragments].concat());
+    let paths: Vec<&str> = documents.iter().map(|(path, _)| *path).collect();
     let allowed = paths.join(" ");
     let mut said = String::new();
     for path in &paths {
@@ -246,7 +258,8 @@ fn pages(name: &str, suffix: impl Fn(usize) -> &'static str) -> Vec<String> {
     let asts = paths.iter().map(|path| format!("{path}.ast"));
     let asts = asts.collect::<Vec<_>>().join(" ");
     said += &folder.rinx(&format!("index --inputs {asts} --output p.index"));
-    let html = names.iter().zip(&paths).map(|(name, path)| {
+    let html = paths.iter().map(|path| {
+        let (name, _) = path.rsplit_once('.').expect("a suffix");
         said += &folder.rinx(&format!(
             "render --input {path}.ast --index p.index --doc-path {name} --output {name}.html \
              --config site.toml --template page.html"
@@ -254,8 +267,86 @@ fn pages(name: &str, suffix: impl Fn(usize) -> &'static str) -> Vec<String> {
         folder.read(&format!("{name}.html"))
     });
     let html = html.collect();
-    assert_eq!(said, "");
-    html
+    (html, said)
+}
+
+/// The texts of the links in `html`, one after another.
+fn links(html: &str) -> Vec<String> {
+    let after_tag = |link: &str| link.split_once('>').map(|(_, rest)| rest.to_string());
+    html.split("<a ")
+        .skip(1)
+        .filter_map(after_tag)
+        .filter_map(|link| link.split_once("</a>").map(|(text, _)| text.to_string()))
+        .map(|text| {
+            text.replace("<span class=\"section-number\">", "")
+                .replace("</span>", "")
+        })
+        .collect()
+}
+
+#[test]
+fn test_a_page_goes_on_in_its_own_section_behind_an_embedded_text() {
+    // Given — what Sphinx lists for it is what is expected below
+    let documents = |options: &str| {
+        [
+            (
+                "index.rst",
+                format!("Home\n====\n\n.. toctree::\n{options}\n   lib/index\n   usage\n"),
+            ),
+            (
+                "lib/index.rst",
+                "Library\n=======\n\n.. include:: README.md\n   :parser: myst_parser.sphinx_\n\n\
+                 Pages of the library:\n\n.. toctree::\n\n   apples\n   pears\n"
+                    .to_string(),
+            ),
+            ("lib/apples.rst", "Apples\n======\n".to_string()),
+            ("lib/pears.rst", "Pears\n=====\n".to_string()),
+            (
+                "usage.md",
+                "# Usage\n\n```{eval-rst}\nEmbedded\n========\n```\n\n```{toctree}\nmore\n```\n"
+                    .to_string(),
+            ),
+            ("more.md", "# More\n".to_string()),
+        ]
+    };
+    let readme = [(
+        "lib/README.md",
+        "# The library\n\n## Install\n\n## License\n",
+    )];
+    let build = |name: &str, options: &str| {
+        let documents = documents(options);
+        let documents = documents
+            .each_ref()
+            .map(|(path, text)| (*path, text.as_str()));
+        let (pages, said) = build(name, &documents, &readme);
+        assert_eq!(said, "");
+        pages
+    };
+
+    // When
+    let numbered = build("numbered", "   :maxdepth: 2\n   :numbered:\n");
+    let unlimited = build("unlimited", "");
+
+    // Then
+    assert_eq!(
+        links(&numbered[0]),
+        [
+            "1. Library",
+            "1.1. The library",
+            "1.2. Apples",
+            "1.3. Pears",
+            "2. Usage",
+            "2.1. Embedded",
+            "2.2. More",
+        ]
+    );
+    let library = "<li><a href=\"lib/index.html#the-library\">The library</a>\n<ul>\n  \
+                   <li><a href=\"lib/index.html#install\">Install</a></li>\n  \
+                   <li><a href=\"lib/index.html#license\">License</a></li>\n</ul>\n  </li>\n  \
+                   <li><a href=\"lib/apples.html\">Apples</a></li>";
+    assert!(unlimited[0].contains(library), "{}", unlimited[0]);
+    // The sidebar shows the reader the page they are on.
+    assert!(numbered[2].contains("<b>Apples</b>"), "{}", numbered[2]);
 }
 
 #[test]

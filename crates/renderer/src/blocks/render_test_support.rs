@@ -48,7 +48,7 @@ pub(crate) fn with_ctx_for<R>(
 
 /// As [`with_ctx_for`], for a test rendering `nodes`: a domain object or a
 /// reference among them is looked up in the scopes computed over them.
-fn with_ctx_over<R>(
+pub(super) fn with_ctx_over<R>(
     nodes: &[Node],
     index: &ProjectIndex,
     doc_path: &str,
@@ -120,6 +120,7 @@ fn with_ctx_over<R>(
         target_ids: &mut std::collections::BTreeSet::new(),
         anchor_ids: &mut std::collections::BTreeSet::new(),
         unsearched: &mut std::collections::BTreeSet::new(),
+        search_headings: Vec::new(),
         marked_pieces: 0,
         scopes: std::rc::Rc::new(rinx_scope::DocumentScopes::of(nodes)),
         places: &crate::resolution::LinkPlaces::new(index, None),

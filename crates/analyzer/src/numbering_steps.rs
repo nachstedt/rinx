@@ -14,8 +14,8 @@
 use std::collections::BTreeMap;
 
 use rinx_ast::{
-    Document, DocumentAnchors, Node, SectionId, TargetName, collect_toctrees, enumerable_elements,
-    preceding_labels,
+    Document, DocumentAnchors, Node, OpenSections, SectionId, TargetName, collect_toctrees,
+    enumerable_elements, preceding_labels,
 };
 use rinx_index::{NumberingStep, NumrefSubject, NumrefTarget};
 
@@ -84,26 +84,21 @@ pub(super) fn collect_numbering(doc: &Document, anchors: &DocumentAnchors) -> Do
 
 /// For each top-level node, the sections it is inside, outermost first.
 ///
-/// Nesting follows heading levels exactly as the outline's does: a heading
-/// closes every open section at its own level or deeper. A heading is inside
-/// its own section — it opens it.
+/// A heading is inside its own section — it opens it.
 fn enclosing_sections(nodes: &[Node], anchors: &DocumentAnchors) -> Vec<Vec<SectionId>> {
     let ids = anchors.sections();
-    let mut open: Vec<(u8, SectionId)> = Vec::new();
+    let mut open = OpenSections::default();
     nodes
         .iter()
         .enumerate()
         .map(|(index, node)| {
-            if let (Node::Heading { level, .. }, Some(id)) = (node, ids.get(&index)) {
-                while open
-                    .last()
-                    .is_some_and(|(open_level, _)| open_level >= level)
-                {
-                    open.pop();
-                }
-                open.push((*level, id.clone()));
+            if let Some(kept) = node.sections_kept_open() {
+                open.close_deeper_than(kept, |_, _| {});
             }
-            open.iter().map(|(_, id)| id.clone()).collect()
+            if let (Node::Heading { level, .. }, Some(id)) = (node, ids.get(&index)) {
+                open.open(*level, id.clone());
+            }
+            open.iter().cloned().collect()
         })
         .collect()
 }
@@ -290,5 +285,26 @@ mod tests {
         assert_eq!(sections[2], vec![id("A"), id("B")]);
         assert_eq!(sections[3], vec![id("A"), id("C")]);
         assert_eq!(sections[4], vec![id("D")]);
+    }
+
+    #[test]
+    fn test_enclosing_sections_go_back_behind_an_embedded_text() {
+        // Given
+        let nodes = vec![
+            heading(1, "A"),
+            heading(2, "Embedded"),
+            Node::SectionEnd {
+                level: 1,
+                block: None,
+            },
+            figure("In A"),
+        ];
+
+        // When
+        let sections = enclosing_sections(&nodes, &DocumentAnchors::of(&nodes));
+
+        // Then
+        assert_eq!(sections[1], [id("A"), id("Embedded")]);
+        assert_eq!(sections[3], [id("A")]);
     }
 }

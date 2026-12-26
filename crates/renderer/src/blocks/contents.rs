@@ -439,6 +439,41 @@ mod tests {
     }
 
     #[test]
+    fn test_render_contents_local_behind_an_embedded_text_lists_the_section_around_it() {
+        // Given
+        let nodes = vec![
+            heading(1, "Around"),
+            heading(2, "Embedded"),
+            heading(3, "Deeper"),
+            Node::SectionEnd {
+                level: 1,
+                block: None,
+            },
+            contents_without_backlinks(ContentsOptions {
+                local: true,
+                ..ContentsOptions::default()
+            }),
+            heading(1, "Other"),
+        ];
+        let embedded = section("Embedded", vec![section("Deeper", vec![])]);
+        let outline = DocumentOutline {
+            title_section: None,
+            sections: vec![section("Around", vec![embedded]), section("Other", vec![])],
+        };
+
+        // When
+        let html = render_document(nodes, outline);
+
+        // Then
+        let links = |title: &str| html.contains(&format!("href=\"#{title}\""));
+        assert_eq!(
+            ["embedded", "deeper", "around", "other"].map(links),
+            [true, true, false, false],
+            "{html}"
+        );
+    }
+
+    #[test]
     fn test_render_contents_local_inside_a_box_lists_the_subsections_of_the_section_around_it() {
         // Given
         let boxed = Node::directive(Directive::SeeAlso {

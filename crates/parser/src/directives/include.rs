@@ -24,6 +24,8 @@ mod options;
 mod parser_name;
 
 #[cfg(test)]
+mod embedded_section_tests;
+#[cfg(test)]
 mod format_tests;
 #[cfg(test)]
 mod markdown_option_tests;

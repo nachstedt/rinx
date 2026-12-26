@@ -56,6 +56,12 @@ impl SectionLevels {
         }
     }
 
+    /// The level of the section that goes on behind a text read with `inside`,
+    /// which these were around; `None` when no deeper one is open at its end.
+    pub(crate) fn open_again_after(&self, inside: &Self) -> Option<u8> {
+        (inside.open > self.open).then(|| as_level(self.open))
+    }
+
     /// Reads a text with `read` whose sections end with it, so that the one open
     /// before is open again. The adornments in it stay known.
     pub(crate) fn within_open_section<T>(&mut self, read: impl FnOnce(&mut Self) -> T) -> T {
@@ -186,6 +192,26 @@ mod tests {
         assert_eq!((adorned, unknown, first.level, deepest), (3, 4, 3, 4));
         assert_eq!(first.parent_signs, 2, "that of the page's section");
         assert_eq!(levels.of_markdown(2).level, 2);
+    }
+
+    #[test]
+    fn test_open_again_after_is_the_section_a_text_left_one_open_in() {
+        // Given a page at its second level
+        let mut levels = SectionLevels::default();
+        levels.of_markdown(1);
+        levels.of_markdown(2);
+
+        // When
+        let mut inside = levels.of_other_document();
+        let before = levels.open_again_after(&inside);
+        inside.of_markdown(1);
+        inside.of_markdown(2);
+
+        // Then
+        assert_eq!(before, None, "no heading in it yet");
+        assert_eq!(levels.open_again_after(&inside), Some(2));
+        let top = SectionLevels::default();
+        assert_eq!(top.open_again_after(&inside), Some(0));
     }
 
     #[test]

@@ -101,6 +101,7 @@ macro_rules! child_walker {
                 | Node::DoctestBlock { .. }
                 | Node::RawHtml { .. }
                 | Node::Comment
+                | Node::SectionEnd { .. }
                 | Node::Transition { .. } => {}
             }
         }

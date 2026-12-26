@@ -252,6 +252,42 @@ mod tests {
     }
 
     #[test]
+    fn test_the_text_behind_an_embedded_one_is_found_in_the_section_around_it() {
+        // Given a page with raw HTML too, and one with no section around
+        let page = r#"{"path":"a.md","nodes":[
+            {"Heading":{"level":1,"text":[{"Text":"A \"b\""}]}},
+            {"RawHtml":{"html":"<i data-pagefind-ignore>"}},
+            {"Heading":{"level":2,"text":[{"Text":"Embedded"}]}},
+            {"SectionEnd":{"level":1}},
+            {"Paragraph":{"content":[{"Text":"After."}]}}]}"#;
+        let without = r#"{"path":"a.md","nodes":[
+            {"Heading":{"level":1,"text":[{"Text":"Embedded"}]}},
+            {"SectionEnd":{"level":0}},
+            {"Paragraph":{"content":[{"Text":"After."}]}}]}"#;
+
+        // When / Then
+        for (json, expected) in [
+            (
+                page,
+                "<h1 id=\"a-b\" data-pagefind-title=\"A &quot;b&quot;\"></h1>",
+            ),
+            (
+                without,
+                "<h1 id=\"\" data-pagefind-title=\"Embedded\"></h1>",
+            ),
+        ] {
+            let html = search_document(json, &searched_index());
+            let shown = format!("Embedded</h2>\n{expected}\n<p>After.</p>");
+            assert!(
+                html.replace("</h1>\n<h1", "</h2>\n<h1").contains(&shown),
+                "{html}"
+            );
+            let page = crate::render(&document(json), &searched_index(), "a.md").html;
+            assert!(!page.contains("data-pagefind-title"), "{page}");
+        }
+    }
+
+    #[test]
     fn test_section_numbers_change_nothing() {
         // Given
         let mut numbers = rinx_index::DocumentNumbers::default();

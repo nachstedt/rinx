@@ -12,7 +12,9 @@
 //! section inside a directive body, so a heading nested in one is ordinary
 //! content — it is neither given an id nor listed in an outline.
 
-use rinx_ast::{DocumentAnchors, Node, SectionId, collect_toctrees, inline_plain_text};
+use rinx_ast::{
+    DocumentAnchors, Node, OpenSections, SectionId, collect_toctrees, inline_plain_text,
+};
 use rinx_index::{DocumentOutline, LinkedHeading, OutlineSection};
 
 /// Builds the outline of `nodes`, a document's top-level node list.
@@ -39,31 +41,26 @@ pub(super) fn build_document_outline(
 ) -> DocumentAnalysis {
     let ids = anchors.sections();
 
-    // Each entry is one open ancestor: the heading's level plus the section
-    // being accumulated for it. A heading closes every open ancestor at its
-    // own level or deeper.
-    let mut stack: Vec<(u8, OutlineSection)> = Vec::new();
+    // For each open section, what is accumulated of it.
+    let mut open: OpenSections<OutlineSection> = OpenSections::default();
     let mut roots: Vec<OutlineSection> = Vec::new();
     let mut toctree_sections: Vec<Option<SectionId>> = Vec::new();
 
     for (index, node) in nodes.iter().enumerate() {
-        if let Node::Heading { level, text, .. } = node {
-            let Some(id) = ids.get(&index) else {
-                continue;
-            };
-
-            while stack.last().is_some_and(|(open, _)| *open >= *level) {
-                close_innermost(&mut stack, &mut roots);
-            }
-
-            stack.push((
+        if let Some(kept) = node.sections_kept_open() {
+            open.close_deeper_than(kept, |section, parent| {
+                attach(section, parent, &mut roots);
+            });
+        }
+        if let (Node::Heading { level, text, .. }, Some(id)) = (node, ids.get(&index)) {
+            open.open(
                 *level,
                 OutlineSection {
                     title: inline_plain_text(text),
                     id: id.clone(),
                     children: Vec::new(),
                 },
-            ));
+            );
             continue;
         }
 
@@ -73,14 +70,12 @@ pub(super) fn build_document_outline(
         // enclosing section here is what lets the renderer reproduce that
         // without a second traversal. One inside a box belongs to the section
         // the box is in.
-        let enclosing = stack.last().map(|(_, section)| section.id.clone());
+        let enclosing = open.innermost().map(|section| section.id.clone());
         let toctrees = collect_toctrees(std::slice::from_ref(node));
         toctree_sections.extend(toctrees.iter().map(|_| enclosing.clone()));
     }
 
-    while !stack.is_empty() {
-        close_innermost(&mut stack, &mut roots);
-    }
+    open.close_deeper_than(0, |section, parent| attach(section, parent, &mut roots));
 
     let sections = unwrap_single_title(roots);
     // A toctree written under the lone title heading is written under the
@@ -169,14 +164,14 @@ fn lone_title_id(
     }
 }
 
-/// Pops the innermost open section and attaches it to its parent, or to the
-/// root list when it has none.
-fn close_innermost(stack: &mut Vec<(u8, OutlineSection)>, roots: &mut Vec<OutlineSection>) {
-    let Some((_, finished)) = stack.pop() else {
-        return;
-    };
-    match stack.last_mut() {
-        Some((_, parent)) => parent.children.push(finished),
+/// Adds the `finished` section to its `parent`, or to `roots` when it has none.
+fn attach(
+    finished: OutlineSection,
+    parent: Option<&mut OutlineSection>,
+    roots: &mut Vec<OutlineSection>,
+) {
+    match parent {
+        Some(parent) => parent.children.push(finished),
         None => roots.push(finished),
     }
 }
@@ -485,6 +480,56 @@ mod tests {
             let title = outline.title_section.as_ref().map(SectionId::as_str);
             assert_eq!(title, expected);
         }
+    }
+
+    /// The end of an embedded text in a section of `level`.
+    fn section_end(level: u8) -> Node {
+        Node::SectionEnd { level, block: None }
+    }
+
+    #[test]
+    fn test_a_toctree_behind_an_embedded_text_is_in_the_section_around_it() {
+        // Given
+        let nodes = vec![
+            heading(1, "Page"),
+            heading(2, "Around"),
+            heading(3, "Embedded"),
+            heading(4, "Deeper"),
+            section_end(2),
+            toctree_node(),
+            heading(3, "Below"),
+            section_end(1),
+            toctree_node(),
+        ];
+
+        // When
+        let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
+
+        // Then
+        assert_eq!(
+            shape(&analysis.outline.sections),
+            "Around(Embedded(Deeper),Below)"
+        );
+        let around = Some(SectionId::from_title("Around"));
+        assert_eq!(analysis.toctree_sections, [around, None]);
+    }
+
+    #[test]
+    fn test_a_toctree_behind_an_embedded_text_may_be_in_no_section() {
+        // Given
+        let nodes = vec![
+            heading(1, "Embedded"),
+            section_end(0),
+            toctree_node(),
+            heading(1, "Page"),
+        ];
+
+        // When
+        let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
+
+        // Then
+        assert_eq!(shape(&analysis.outline.sections), "Embedded,Page");
+        assert_eq!(analysis.toctree_sections, [None]);
     }
 
     #[test]
