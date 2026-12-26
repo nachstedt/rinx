@@ -39,8 +39,11 @@ Options
 
    * - Option
      - Effect
-   * - ``label``, ``name``
-     - Numbers the equation, and lets you refer to it.
+   * - ``label``
+     - Numbers the equation, and lets you refer to it with ``eq``.
+   * - ``name``
+     - Lets you refer to the equation with ``ref`` and a text of your own. Without
+       a ``label``, it is the label too.
    * - ``nowrap``, ``no-wrap``
      - You write the environment around the equation yourself.
    * - ``class``

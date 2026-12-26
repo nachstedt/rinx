@@ -21,6 +21,9 @@ pub struct EquationLocation {
     pub number: usize,
     /// The `id` of the equation on its document's page.
     pub anchor: String,
+    /// Whether its label is its `:name:` too, so that the target of `:ref:` by that
+    /// name is this equation and no second thing.
+    pub is_labelled_by_name: bool,
 }
 
 impl EquationLocation {
@@ -30,6 +33,7 @@ impl EquationLocation {
             doc_path: doc_path.into(),
             number,
             anchor: anchor.into(),
+            is_labelled_by_name: false,
         }
     }
 }

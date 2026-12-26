@@ -329,6 +329,7 @@ fn test_analyze_with_sites_records_an_equations_label() {
         vec![Node::directive(Directive::Math {
             parts: vec!["e = mc^2".to_string()],
             label: Some(TargetName::new("energy").into()),
+            name: None,
             nowrap: false,
             is_numbered: false,
             classes: vec![],

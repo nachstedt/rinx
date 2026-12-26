@@ -2722,6 +2722,12 @@ math {
 mtd { padding: 0.5ex 0.4em; }
 mfrac { padding-inline: 1px; }
 
+div.math > span[id] {
+  /* The empty anchor of a named equation: a link to it scrolls to the top of
+     the block, not to its middle. */
+  align-self: flex-start;
+}
+
 div.math .eqno {
   /* The number sits at the right margin, as in a printed paper. */
   order: 2;

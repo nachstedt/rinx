@@ -19,6 +19,7 @@ use lsp_types::{
 use rayon::prelude::*;
 use rinx_analyzer::DocumentAnalysis;
 use rinx_ast::{Position, Span, TargetName};
+use rinx_entity::EntitySchema;
 use rinx_index::{NameRange, ProjectIndex};
 use rinx_parser::PrefixParse;
 
@@ -27,7 +28,9 @@ use super::state::{ServerState, file_text};
 use crate::diagnostics::{parse_prefix, parse_source};
 use crate::documents::DocumentStore;
 use crate::position::to_lsp_range;
-use crate::project::{DefinitionLocation, IndexedDocument, LinkChange, Project, UseForm, UseSite};
+use crate::project::{
+    DefinitionLocation, IndexedDocument, LinkChange, Project, UseForm, UseSite, UseTarget,
+};
 use crate::rename::{
     NamePlace, RenameRefusal, Renamed, definition_name_place, reads_as_before, use_name_place,
     with_new_name,
@@ -47,7 +50,8 @@ pub enum EditShape {
 
 /// Every place a rename would rewrite, found and checked.
 struct RenamePlan {
-    renamed: Renamed,
+    /// Every definition its name makes, the one the cursor is on first.
+    names: Vec<Renamed>,
     /// The file that defines it.
     definition: PathBuf,
     project: ProjectId,
@@ -127,35 +131,29 @@ impl ServerState {
         let Some(plan) = self.rename_plan(uri, position)? else {
             return Ok(None);
         };
-        let (new_name, new) = plan.renamed.check_new_name(new_name)?;
+        let new_name = new_name.trim();
+        let renames = plan
+            .names
+            .iter()
+            .map(|old| Ok((old, old.check_new_name(new_name)?.1)))
+            .collect::<Result<Vec<_>, _>>()?;
         let Some(project) = self.projects.get_mut(&plan.project) else {
             return Ok(None);
         };
         let schema = std::sync::Arc::clone(&project.model().settings.parse.schema);
         let source_root = project.model().source_root.clone();
         let index = project.project_index();
-        check_free(index, &plan.renamed, &new, &new_name)?;
-        if let (Renamed::Entity(old), Renamed::Entity(new)) = (&plan.renamed, &new)
-            && let Some(entity_type) = index
-                .entities
-                .get(old)
-                .and_then(|record| schema.entity_type(&record.type_name))
-        {
-            entity_type
-                .id
-                .check_pattern(new)
-                .map_err(|mismatch| RenameRefusal::IdPattern {
-                    id: mismatch.id,
-                    pattern: mismatch.pattern,
-                })?;
+        for (old, new) in &renames {
+            check_free(index, old, new, new_name)?;
+            check_id_pattern(index, &schema, old, new)?;
         }
         if !plan
             .places
             .iter()
-            .all(|placed| placed.place.can_hold(&new_name))
+            .all(|placed| placed.place.can_hold(new_name))
         {
             return Err(RenameRefusal::InvalidName {
-                name: new_name,
+                name: new_name.to_string(),
                 reason: "a link of Markdown that leads to it cannot write this name",
             });
         }
@@ -164,7 +162,7 @@ impl ServerState {
             places.entry(&placed.path).or_default().push(&placed.place);
         }
         let mut edits: BTreeMap<PathBuf, Vec<TextEdit>> = BTreeMap::new();
-        let mut renamed_texts = BTreeMap::new();
+        let mut new_texts = BTreeMap::new();
         for (path, places) in places {
             let Some(text) = file_text(&self.documents, path) else {
                 return Err(RenameRefusal::Unreadable {
@@ -187,33 +185,37 @@ impl ServerState {
                     open,
                 ))
             };
-            let renamed_text = with_new_name(&text, &places, &new_name);
+            let renamed_text = with_new_name(&text, &places, new_name);
             if let (Some(before), Some(after)) = (parsed(&text), parsed(&renamed_text))
-                && !is_read_back(&before, &after, defines.then_some((&plan.renamed, &new)))
+                && !is_read_back(&before, &after, if defines { &renames } else { &[] })
             {
                 return Err(RenameRefusal::Unwritable {
                     path: path.to_path_buf(),
-                    name: new_name,
+                    name: new_name.to_string(),
                 });
             }
             let file_edits = places.iter().map(|place| {
                 let span = Span::new(place.start, place.end);
                 TextEdit::new(
                     to_lsp_range(span, &text, self.encoding),
-                    place.replacement(&new_name),
+                    place.replacement(new_name),
                 )
             });
             edits.insert(path.to_path_buf(), file_edits.collect());
-            renamed_texts.insert(path.to_path_buf(), renamed_text);
+            new_texts.insert(path.to_path_buf(), renamed_text);
         }
-        let changed = documents_with(project, &self.documents, renamed_texts);
-        let change = LinkChange {
-            old: &plan.renamed.key(),
-            new: &new.key(),
-        };
-        if let Some(link) = project.link_changed_by(changed, change) {
+        let changed = documents_with(project, &self.documents, new_texts);
+        let keys: Vec<_> = renames
+            .iter()
+            .map(|(old, new)| (old.key(), new.key()))
+            .collect();
+        let renamed_keys: Vec<_> = keys
+            .iter()
+            .map(|(old, new)| LinkChange { old, new })
+            .collect();
+        if let Some(link) = project.link_changed_by(changed, &renamed_keys) {
             return Err(RenameRefusal::ChangesLink {
-                name: new_name,
+                name: new_name.to_string(),
                 link,
             });
         }
@@ -266,14 +268,7 @@ impl ServerState {
                 name: renamed.name().to_string(),
             })?;
         let Some(name) = site.name else {
-            return Err(match &renamed {
-                Renamed::Entity(id) => RenameRefusal::UnwrittenId {
-                    id: id.as_str().to_string(),
-                },
-                Renamed::Label(_) | Renamed::Equation(_) => RenameRefusal::UnknownSite {
-                    name: renamed.name().to_string(),
-                },
-            });
+            return Err(refusal_without_name(&renamed));
         };
         let mut texts: HashMap<PathBuf, Option<String>> = HashMap::new();
         let mut text_of = |path: &PathBuf| {
@@ -294,18 +289,22 @@ impl ServerState {
             .is_on_definition(&site, name)
             .then(|| defined.place.clone());
         let mut places = vec![defined];
-        for use_site in project.uses_of(target) {
+        let named = uses_by_name(project, target, renamed);
+        let uses = named
+            .iter()
+            .flat_map(|(name, uses)| uses.iter().map(move |use_site| (name, use_site)));
+        for (renamed, use_site) in uses {
             let Some(path) = use_site.path.clone() else {
                 return Err(RenameRefusal::InPrologOrEpilog {
                     name: renamed.name().to_string(),
                 });
             };
             let on_use = cursor.is_in(&path, use_site.start, use_site.end);
-            let (path, start, end) = holder_of_name(&use_site, path);
+            let (path, start, end) = holder_of_name(use_site, path);
             let text = text_of(&path)?;
-            let place = place_in_use(&renamed, &use_site.form, &text, (start, end));
+            let place = place_in_use(renamed, &use_site.form, &text, (start, end));
             let written = place.as_ref().map(|place| place.written.as_str());
-            if goes_through_an_alias(&use_site.form, written, &renamed, &aliases) {
+            if goes_through_an_alias(&use_site.form, written, renamed, &aliases) {
                 if on_use {
                     return Err(RenameRefusal::ThroughAlias {
                         name: renamed.name().to_string(),
@@ -313,12 +312,12 @@ impl ServerState {
                 }
                 continue;
             }
-            let used = checked(&renamed, path, place, (start, end))?;
+            let rewritten = checked(renamed, path, place, (start, end))?;
             // A use may stand within the definition, as in its title.
             if on_use {
-                under_cursor = Some(shown_in_use(&use_site, &used.place));
+                under_cursor = Some(shown_in_use(use_site, &rewritten.place));
             }
-            places.push(used);
+            places.push(rewritten);
         }
         let Some(under_cursor) = under_cursor else {
             return Ok(None);
@@ -328,7 +327,7 @@ impl ServerState {
         places.sort_by_key(|placed| (placed.path.clone(), placed.place.start));
         places.dedup_by(|a, b| a.path == b.path && a.place == b.place);
         Ok(Some(RenamePlan {
-            renamed,
+            names: named.into_iter().map(|(name, _)| name).collect(),
             definition: site.path,
             project: project_id,
             places,
@@ -378,6 +377,35 @@ impl ServerState {
             ..WorkspaceEdit::default()
         }
     }
+}
+
+/// Why `renamed`, whose name's characters the parser did not place, is not
+/// renamed.
+fn refusal_without_name(renamed: &Renamed) -> RenameRefusal {
+    match renamed {
+        Renamed::Entity(id) => RenameRefusal::UnwrittenId {
+            id: id.as_str().to_string(),
+        },
+        Renamed::Label(_) | Renamed::Equation(_) => RenameRefusal::UnknownSite {
+            name: renamed.name().to_string(),
+        },
+    }
+}
+
+/// The uses in `project` of `target`, which is called `renamed`, and of what else
+/// its name defines, by what the name is there.
+fn uses_by_name(
+    project: &mut Project,
+    target: &UseTarget,
+    renamed: Renamed,
+) -> Vec<(Renamed, Vec<UseSite>)> {
+    let mut named = vec![(renamed, project.uses_of(target))];
+    if let Some(other) = project.also_named(target)
+        && let Ok(renamed) = Renamed::of(other.definition.as_ref())
+    {
+        named.push((renamed, project.uses_of(&other)));
+    }
+    named
 }
 
 /// The documents of `project` that `texts`, the new texts of some files, change,
@@ -514,19 +542,21 @@ fn goes_through_an_alias(
 
 /// Whether `after`, the parse of a file with the new name in it, has the markup
 /// of `before` and, for the file defining the old name, defines the new one
-/// instead: `definition` holds the two. A fragment that only its includer
-/// reads as it is meant defines neither.
+/// instead: `definitions` holds the two of each definition. A fragment that only
+/// its includer reads as it is meant defines neither.
 fn is_read_back(
     before: &PrefixParse,
     after: &PrefixParse,
-    definition: Option<(&Renamed, &Renamed)>,
+    definitions: &[(&Renamed, Renamed)],
 ) -> bool {
     let defines = |parsed: &PrefixParse, name: &Renamed| {
         let analysis = DocumentAnalysis::of(&parsed.document, Some(&parsed.source_map));
         analysis.definition_sites().get(&name.key()).is_some()
     };
     reads_as_before(&before.source_map.syntax, &after.source_map.syntax)
-        && definition.is_none_or(|(old, new)| !defines(before, old) || defines(after, new))
+        && definitions
+            .iter()
+            .all(|(old, new)| !defines(before, old) || defines(after, new))
 }
 
 /// Whether two documents define `renamed`, which therefore leads nowhere.
@@ -577,6 +607,29 @@ fn check_free(
         return Err(RenameRefusal::Taken {
             name: new_name.to_string(),
         });
+    }
+    Ok(())
+}
+
+/// Refuses `new` for the entity `old` when its type in `schema` asks for other
+/// ids. Nothing else has a pattern to follow.
+fn check_id_pattern(
+    index: &ProjectIndex,
+    schema: &EntitySchema,
+    old: &Renamed,
+    new: &Renamed,
+) -> Result<(), RenameRefusal> {
+    if let (Renamed::Entity(old), Renamed::Entity(new)) = (old, new)
+        && let Some(record) = index.entities.get(old)
+        && let Some(entity_type) = schema.entity_type(&record.type_name)
+    {
+        entity_type
+            .id
+            .check_pattern(new)
+            .map_err(|mismatch| RenameRefusal::IdPattern {
+                id: mismatch.id,
+                pattern: mismatch.pattern,
+            })?;
     }
     Ok(())
 }

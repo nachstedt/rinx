@@ -15,6 +15,8 @@
 //!
 //! - a label as `:ref:` does, including one that sits above no heading — where
 //!   Sphinx's `:any:` finds nothing, since its `:ref:` needs a title to show;
+//!   the `:name:` of an equation is that equation alone, where Sphinx reports
+//!   two targets for a reference with a title;
 //! - an option with the ambient `.. program::`, through
 //!   [`OptionResolver::resolve_local`];
 //! - a glossary term as written, else in any case, as `:term:` does — Sphinx 9's
@@ -198,10 +200,14 @@ impl<'a> AnyResolver<'_, 'a> {
         let name = TargetName::new(target);
         let mut hits = Vec::new();
         if let Some(label_doc) = self.index.targets.get(&name) {
-            hits.push(AnyHit::Label {
-                name: name.clone(),
-                doc_path: label_doc,
-            });
+            // The `:name:` of an equation is its label too: one thing, found as
+            // the equation below and shown by its number.
+            if self.index.named_equation(&name).is_none() {
+                hits.push(AnyHit::Label {
+                    name: name.clone(),
+                    doc_path: label_doc,
+                });
+            }
         } else if let Some(page) = self.index.special_page(&name) {
             // One label table in Sphinx, so a document's label shadows the
             // predefined one rather than competing with it.
@@ -476,6 +482,32 @@ mod tests {
             panic!("expected a local hit, got {resolution:?}");
         };
         assert!(matches!(&hits[..], [AnyHit::Equation { .. }]));
+    }
+
+    #[test]
+    fn test_resolve_finds_a_named_equation_as_one_thing() {
+        // Given — an equation whose `:name:` is a label and an equation's
+        let name = TargetName::new("euler");
+        let mut index = ProjectIndex::default();
+        index.targets.insert(name.clone(), "math.rst".to_string());
+        let mut location = EquationLocation::new("math.rst", 1, "equation-euler");
+        location.is_labelled_by_name = true;
+        index.equations.insert(name.clone(), location);
+
+        // When / Then
+        let AnyResolution::Local(hits) = resolve(&index, "euler") else {
+            panic!("expected a local hit");
+        };
+        assert!(matches!(&hits[..], [AnyHit::Equation { .. }]), "{hits:?}");
+
+        // Given — a label of its own that has the name of the equation's
+        index.equations.get_mut(&name).unwrap().is_labelled_by_name = false;
+
+        // When / Then
+        let AnyResolution::Local(hits) = resolve(&index, "euler") else {
+            panic!("expected local hits");
+        };
+        assert_eq!(hits.len(), 2);
     }
 
     #[test]

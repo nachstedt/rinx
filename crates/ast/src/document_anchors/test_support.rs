@@ -29,7 +29,21 @@ pub(super) fn equation(name: &str, nowrap: bool) -> Node {
     Node::directive(Directive::Math {
         parts: Vec::new(),
         label: Some(TargetName::new(name).into()),
+        name: None,
         nowrap,
+        is_numbered: false,
+        classes: Vec::new(),
+        span: None,
+    })
+}
+
+/// An equation with a `:name:` and, if `label` is one, a `:label:`.
+pub(super) fn named_equation(name: &str, label: Option<&str>) -> Node {
+    Node::directive(Directive::Math {
+        parts: Vec::new(),
+        label: label.map(|label| TargetName::new(label).into()),
+        name: Some(TargetName::new(name).into()),
+        nowrap: false,
         is_numbered: false,
         classes: Vec::new(),
         span: None,
@@ -41,6 +55,7 @@ pub(super) fn unlabelled_equation(is_numbered: bool) -> Node {
     Node::directive(Directive::Math {
         parts: Vec::new(),
         label: None,
+        name: None,
         nowrap: true,
         is_numbered,
         classes: Vec::new(),

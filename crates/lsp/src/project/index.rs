@@ -150,6 +150,23 @@ impl Definitions<'_> {
         })
     }
 
+    /// What else the name of `key`, which the document `doc_path` defines, is
+    /// written for: the `:name:` of an equation without a `:label:` is one name
+    /// that makes it a label and an equation. `None` for every other name.
+    #[must_use]
+    pub fn also_named(&self, doc_path: &str, key: &DefinitionKey) -> Option<DefinitionKey> {
+        let other = match key {
+            DefinitionKey::Label(name) => DefinitionKey::Equation(name.clone()),
+            DefinitionKey::Equation(name) => DefinitionKey::Label(name.clone()),
+            _ => return None,
+        };
+        let sites = self.documents.get(doc_path)?.analysis.definition_sites();
+        let (site, other_site) = (sites.get(key)?, sites.get(&other)?);
+        let is_one_name =
+            site.name.is_some() && site.name == other_site.name && site.file == other_site.file;
+        is_one_name.then_some(other)
+    }
+
     /// The definition the document `doc_path` wrote at `position` in its own
     /// text, by its latest analysis — a label's line, a heading, a term, an
     /// object's or an entity's marker, an equation's label below its math. An entity, which is a label too, is
@@ -603,6 +620,16 @@ impl Project {
             source_root: &self.model.source_root,
         };
         (&fold.index, definitions)
+    }
+
+    /// What else the name of `target` defines ([`Definitions::also_named`]).
+    #[must_use]
+    pub fn also_named(&self, target: &UseTarget) -> Option<UseTarget> {
+        let key = target.definition.as_ref()?;
+        Some(UseTarget {
+            doc_path: target.doc_path.clone(),
+            definition: Some(self.definitions().also_named(&target.doc_path, key)?),
+        })
     }
 
     /// Where the project's documents use `target`, by their latest analyses,

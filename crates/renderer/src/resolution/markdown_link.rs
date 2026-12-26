@@ -92,21 +92,35 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
         }
     }
 
-    /// The label `name` of the document at `doc_path`.
+    /// What the label `name` of the document at `doc_path` is shown as: the
+    /// `:name:` of an equation by its number, as `:any:` does.
     fn label(&self, doc_path: &str, name: &str) -> Option<LinkedThing<'a>> {
         let name = TargetName::new(name);
         if let Some(contested) = self.places.contested_label(doc_path, &name) {
             return Some(LinkedThing::Place(contested));
         }
+        let label = self.label_hit(doc_path, &name)?;
+        let equation = self.index().named_equation(&name);
+        Some(LinkedThing::Named(match equation {
+            Some(location) => AnyHit::Equation {
+                label: name,
+                location,
+            },
+            None => label,
+        }))
+    }
+
+    /// The label `name`, when the index gives it to the document at `doc_path`.
+    fn label_hit(&self, doc_path: &str, name: &TargetName) -> Option<AnyHit<'a>> {
         let (_, defined_in) = self
             .index()
             .targets
-            .get_key_value(&name)
+            .get_key_value(name)
             .filter(|(_, defined_in)| *defined_in == doc_path)?;
-        Some(LinkedThing::Named(AnyHit::Label {
-            name,
+        Some(AnyHit::Label {
+            name: name.clone(),
             doc_path: defined_in,
-        }))
+        })
     }
 
     /// The label that `target` reached `place` by, when that was its id: what a
@@ -127,11 +141,7 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
             return None;
         }
         let name = self.places.label_with_id(&place.doc_path, written)?;
-        self.label(&place.doc_path, name.as_str())
-            .and_then(|found| match found {
-                LinkedThing::Named(hit) => Some(hit),
-                _ => None,
-            })
+        self.label_hit(&place.doc_path, name)
     }
 
     /// The document that `path` names and the place in it, if there is such a

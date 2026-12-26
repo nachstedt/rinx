@@ -126,6 +126,53 @@ fn test_a_link_to_an_equation_shows_the_text_of_its_own() {
 }
 
 #[test]
+fn test_the_name_of_an_equation_is_a_target_of_ref_and_eq_in_either_format() {
+    // Given — a `:name:` alone, and one beside a `:label:`
+    let markdown = "```{math}\n:name: one\n\nx\n```\n\n```{math}\n:label: two\n:name: the two\n\ny\n```\n\n\
+                    {ref}`T <one>` {ref}`T <the two>` {eq}`one` {eq}`two` {any}`one` [](#one)\n";
+    let rst = ".. math:: x\n   :name: one\n\n.. math:: y\n   :label: two\n   :name: the two\n\n\
+               :ref:`T <one>` :ref:`T <the two>` :eq:`one` :eq:`two` :any:`one`\n";
+
+    for (path, source) in [("a.md", markdown), ("a.rst", rst)] {
+        // When
+        let (pages, found) = site(&[(path, source)]);
+
+        // Then — the element has the name's id, and the equation's within it
+        assert_eq!(found, Vec::<String>::new(), "{path}");
+        for (id, label) in [("one", "one"), ("the-two", "two")] {
+            let start = format!(
+                "<div class=\"math notranslate nohighlight\" id=\"{id}\">\n\
+                 <span id=\"equation-{label}\"></span><span class=\"eqno\">"
+            );
+            assert!(pages[0].contains(&start), "{}", pages[0]);
+            let link = format!("<a href=\"a.html#{id}\">T</a>");
+            assert!(pages[0].contains(&link), "{}", pages[0]);
+        }
+        let texts: Vec<&str> = links(&pages[0]).into_iter().map(|(_, text)| text).collect();
+        let expected = ["(1)", "(2)", "(1)", "(1)"];
+        assert_eq!(texts, expected[..texts.len()], "{path}");
+        assert_eq!(texts.len(), if path == "a.md" { 4 } else { 3 });
+    }
+}
+
+#[test]
+fn test_an_equation_whose_name_and_label_are_alike_is_one_thing() {
+    // Given
+    let markdown = "```{math}\n:label: same\n:name: same\n\nz\n```\n\n{any}`same` [](#same)\n";
+    let rst = ".. math:: z\n   :label: same\n   :name: same\n\n:any:`same`\n";
+
+    for (path, source, shown) in [("a.md", markdown, 2), ("a.rst", rst, 1)] {
+        // When
+        let (pages, found) = site(&[(path, source)]);
+
+        // Then
+        assert_eq!(found, Vec::<String>::new(), "{path}");
+        let texts: Vec<&str> = links(&pages[0]).into_iter().map(|(_, text)| text).collect();
+        assert_eq!(texts, vec!["(1)"; shown], "{path}");
+    }
+}
+
+#[test]
 fn test_a_label_given_twice_is_reported_in_either_format() {
     // Given
     let markdown = "> $$x$$ (a)\n\n$$\ny\n$$ (A)\n\n% noqa: math.duplicate-label\n$$z$$ (a)\n";

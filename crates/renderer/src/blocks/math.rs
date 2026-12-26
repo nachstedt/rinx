@@ -43,7 +43,7 @@ fn render_equation_number(html: &mut String, number: usize, href: &str) {
 pub(super) fn render_math(html: &mut String, directive: &Directive, ctx: &mut RenderCtx<'_>) {
     let Directive::Math {
         parts,
-        label,
+        name,
         nowrap,
         classes,
         span,
@@ -61,7 +61,7 @@ pub(super) fn render_math(html: &mut String, directive: &Directive, ctx: &mut Re
     // Reading the number back out of the index rather than recomputing it here
     // keeps one source of truth: the same lookup an `:eq:` in another document
     // performs.
-    let label = label.as_ref().map(Named::value);
+    let label = directive.equation_label().map(Named::value);
     let location = label
         .and_then(|name| ctx.index.equations.get(name))
         .filter(|location| location.doc_path == ctx.original_doc_path);
@@ -84,11 +84,18 @@ pub(super) fn render_math(html: &mut String, directive: &Directive, ctx: &mut Re
     }
 
     let _ = write!(html, "<div class=\"{class_names}\"");
-    if let Some(id) = id {
+    // The `:name:` is the element's id, and the equation's stands within it, as
+    // in Sphinx. An equation without a `:name:` carries its own.
+    let name_id = ctx.claim_target_id(name.as_ref().map(Named::value));
+    if let Some(id) = name_id.or(id) {
         let id_attr = html_escape::encode_double_quoted_attribute(id);
         let _ = write!(html, " id=\"{id_attr}\"");
     }
     let _ = writeln!(html, ">");
+    if let Some(id) = id.filter(|_| name_id.is_some()) {
+        let id_attr = html_escape::encode_double_quoted_attribute(id);
+        let _ = write!(html, "<span id=\"{id_attr}\"></span>");
+    }
 
     if let Some((number, anchor)) = numbered {
         // A copy on another page carries no id, so it links the original.
@@ -149,6 +156,7 @@ mod render_tests {
         Node::directive(Directive::Math {
             parts: parts.iter().map(|p| (*p).to_string()).collect(),
             label: label.map(|text| TargetName::new(text).into()),
+            name: None,
             nowrap,
             is_numbered: false,
             classes,

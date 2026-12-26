@@ -1,7 +1,9 @@
 //! Tests for the ids of terms, equations and entities, which all others give way
 //! to.
 
-use super::test_support::{equation, heading, label, section_ids, target_id, unlabelled_equation};
+use super::test_support::{
+    equation, heading, label, named_equation, section_ids, target_id, unlabelled_equation,
+};
 use super::*;
 use crate::admonition_kind::AdmonitionKind;
 use crate::entity::{EntityBody, EntityId};
@@ -57,6 +59,28 @@ fn test_a_section_gives_way_to_a_definition_of_a_predictable_id() {
             "index-1-1"
         ]
     );
+}
+
+#[test]
+fn test_the_name_of_an_equation_is_its_label_unless_it_has_one() {
+    // Given
+    let nodes = [
+        named_equation("pi", None),
+        named_equation("euler", Some("e")),
+        named_equation("same", Some("same")),
+    ];
+
+    // When
+    let anchors = DocumentAnchors::of(&nodes);
+
+    // Then
+    let equation = |name: &str| anchors.equation(&TargetName::new(name));
+    let found = |name| equation(name).map(|it| (it.id.as_str(), it.is_labelled_by_name));
+    assert_eq!(found("pi"), Some(("equation-pi", true)));
+    assert_eq!(found("e"), Some(("equation-e", false)));
+    assert_eq!(found("same"), Some(("equation-same", true)));
+    assert_eq!(found("euler"), None);
+    assert_eq!(anchors.target(&TargetName::new("euler")), "euler");
 }
 
 #[test]

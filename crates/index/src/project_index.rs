@@ -266,6 +266,15 @@ impl ProjectIndex {
             .insert(object_type, doc_path.into());
     }
 
+    /// The equation that has `name` as its `:name:` and as its label, so that a
+    /// target and an equation of that name are one thing.
+    #[must_use]
+    pub fn named_equation(&self, name: &TargetName) -> Option<&EquationLocation> {
+        self.equations
+            .get(name)
+            .filter(|equation| equation.is_labelled_by_name)
+    }
+
     /// The fragment a link to the internal target `name` uses: the anchor
     /// recorded for it, or else the normalized name itself, which is the `id`
     /// of every label whose name is spelled like one already.
@@ -495,6 +504,23 @@ mod tests {
             .domain_objects
             .get(&ObjectName::new(name))?
             .get(&object_type)
+    }
+
+    #[test]
+    fn test_named_equation_is_one_labelled_by_its_name() {
+        // Given
+        let mut index = ProjectIndex::default();
+        let location = EquationLocation::new("math.rst", 1, "equation-a");
+        let named = EquationLocation {
+            is_labelled_by_name: true,
+            ..location.clone()
+        };
+        index.equations.insert(TargetName::new("a"), location);
+        index.equations.insert(TargetName::new("b"), named.clone());
+
+        // When / Then
+        assert_eq!(index.named_equation(&TargetName::new("a")), None);
+        assert_eq!(index.named_equation(&TargetName::new("b")), Some(&named));
     }
 
     #[test]
