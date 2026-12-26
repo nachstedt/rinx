@@ -3,7 +3,7 @@
 Source and result
 =================
 
-``.. rst-example::`` shows reStructuredText twice: as it is written, and as
+``.. rst-example::`` shows markup twice: as it is written, and as
 what it renders to. You write it once, so the two always agree. The examples in
 this documentation are made with it.
 
@@ -53,6 +53,20 @@ The caption of the source follows the name of the directive:
 
    See :ref:`the list of fruits <example-fruits>`.
 
+Markdown
+--------
+
+``.. myst-example::`` does the same for a piece of Markdown:
+
+.. rst-example::
+
+   .. myst-example::
+
+      Water the trees **before** noon, see [the options](#rst-example-page).
+
+Either directive works in a page of either format, and reads its content in the
+format it is named after.
+
 Emphasis
 --------
 
@@ -80,8 +94,9 @@ Differences from the Sphinx extensions
 The directive comes from sphinx-immaterial. sphinx-toolbox has the same one as
 ``.. rest-example::``, and that name works too.
 
-- Either name takes the options of both extensions, except ``:tab-width:``.
-- ``.. myst-example::`` is not supported.
+- Each name takes the options of both extensions, except ``:tab-width:``.
+- The name says which format the content is in. sphinx-immaterial reads it in
+  that of the page.
 - Neither are the other directives and roles of the two extensions.
 
 See also

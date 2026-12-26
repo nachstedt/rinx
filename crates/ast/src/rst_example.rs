@@ -1,8 +1,8 @@
-//! The `.. rst-example::` node: reStructuredText shown as its source and as
-//! what it renders to.
+//! The `.. rst-example::` node: markup shown as its source and as what it
+//! renders to.
 //!
-//! The directive is sphinx-immaterial's; `.. rest-example::` is
-//! sphinx-toolbox's name for the same construct. See
+//! The directive is sphinx-immaterial's, as is `.. myst-example::` for
+//! Markdown; `.. rest-example::` is sphinx-toolbox's name for the first. See
 //! `docs/decisions/052-rst-example.md`.
 
 use std::str::FromStr;
@@ -13,22 +13,36 @@ use crate::code_block::CodeBlock;
 use crate::inline_node::InlineNode;
 use crate::named::Named;
 use crate::node::Node;
+use crate::source_format::SourceFormat;
 use crate::span::Span;
 use crate::target_name::TargetName;
 
 /// Which directive wrote an [`RstExample`].
 ///
-/// Drives one class of the rendered container and nothing else: both names
-/// take the same argument and options.
+/// Says which markup the content is in, and drives one class of the rendered
+/// container. All names take the same argument and options.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum RstExampleSource {
     /// `.. rst-example::` — sphinx-immaterial's name.
     RstExample,
     /// `.. rest-example::` — sphinx-toolbox's name.
     RestExample,
+    /// `.. myst-example::` — sphinx-immaterial's name for one in Markdown.
+    MystExample,
 }
 
-/// A directive name that is neither spelling of an example.
+impl RstExampleSource {
+    /// The markup the content is written in, whatever that of the document is.
+    #[must_use]
+    pub const fn format(self) -> SourceFormat {
+        match self {
+            Self::RstExample | Self::RestExample => SourceFormat::Rst,
+            Self::MystExample => SourceFormat::Markdown,
+        }
+    }
+}
+
+/// A directive name that is no spelling of an example.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct UnknownRstExampleSource;
 
@@ -39,12 +53,13 @@ impl FromStr for RstExampleSource {
         match name {
             "rst-example" => Ok(Self::RstExample),
             "rest-example" => Ok(Self::RestExample),
+            "myst-example" => Ok(Self::MystExample),
             _ => Err(UnknownRstExampleSource),
         }
     }
 }
 
-/// One piece of reStructuredText, shown as written and as rendered.
+/// One piece of markup, shown as written and as rendered.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct RstExample {
     /// Which directive wrote it.
@@ -100,6 +115,19 @@ mod tests {
             body: vec![Node::paragraph(text("Body."))],
             span: None,
         })))
+    }
+
+    #[test]
+    fn test_only_myst_example_holds_markdown() {
+        // Given
+        let names = ["rst-example", "rest-example", "myst-example"];
+
+        // When
+        let formats = names.map(|name| name.parse().map(RstExampleSource::format));
+
+        // Then
+        let rst = Ok(SourceFormat::Rst);
+        assert_eq!(formats, [rst, rst, Ok(SourceFormat::Markdown)]);
     }
 
     #[test]

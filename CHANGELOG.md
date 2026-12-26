@@ -64,7 +64,7 @@ incompatible ways.
   of any admonition but `.. seealso::`.
 - `.. rst-example::`, sphinx-immaterial's directive showing a piece of
   reStructuredText as its source and as what it renders to, also under
-  sphinx-toolbox's name `.. rest-example::`.
+  sphinx-toolbox's name `.. rest-example::`, and `.. myst-example::` for Markdown.
 - `list.bullet-no-blank-line`, `list.option-no-blank-line`,
   `list.definition-no-blank-line` and `list.field-no-blank-line` warn when a
   bullet, option, definition or field list ends without a blank line, as
