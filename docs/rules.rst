@@ -371,8 +371,8 @@ does not write it; the VS Code extension asks for it with
        platform needs ``False``. With that, nothing of the search is written,
        linked or downloaded.
 
-       A document ``search.rst`` in the workspace's root, or one in a directory
-       ``_search`` there, would be written to the same place, and fails the
+       A document ``search.rst`` or ``search.md`` in the workspace's root, or one
+       in a directory ``_search`` there, would be written to the same place, and fails the
        build. Rename it, or turn the search off.
    * - ``strict_links``
      - If ``True``, a broken cross-reference fails the build instead of only
@@ -412,8 +412,8 @@ freely.
    * - ``version``
      - The version shown in the sidebar.
    * - ``root_doc``
-     - The document every other one hangs off, without ``.rst``. Defaults to
-       ``index``.
+     - The document every other one hangs off, without ``.rst`` or ``.md``.
+       Defaults to ``index``.
    * - ``language``
      - The language the pages are written in, as a code such as ``de``,
        ``pt-BR`` or, in Sphinx's spelling, ``pt_BR``. Browsers, screen readers

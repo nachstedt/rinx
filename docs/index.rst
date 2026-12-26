@@ -6,14 +6,37 @@ rinx
 
 **rinx** turns reStructuredText and :ref:`Markdown <features-markdown>` into a
 website, as `Sphinx <https://www.sphinx-doc.org/>`__ does, and is built for
-`Bazel <https://bazel.build/>`__. You write the upper half, your readers see the lower
-one:
+`Bazel <https://bazel.build/>`__. You write the upper half, in the format you like, and
+your readers see the lower one:
 
-.. rst-example::
+.. markup-example::
 
-   .. tip:: Pick your apples before the :ref:`wasps <problems-demo>` do.
+   .. rst-example::
 
-   .. list-table::
+      .. tip:: Pick your apples before the :ref:`wasps <problems-demo>` do.
+
+      .. list-table::
+         :header-rows: 1
+
+         * - Variety
+           - Good for
+         * - Bramley
+           - Pies
+         * - Discovery
+           - Eating under the tree
+
+      .. _problems-demo:
+
+      A tree of height :math:`h` needs a ladder of
+      :math:`\sqrt{h^2 + 1}` metres.
+
+   .. myst-example::
+
+      ```{tip}
+      Pick your apples before the {ref}`wasps <problems-demo>` do.
+      ```
+
+      ```{list-table}
       :header-rows: 1
 
       * - Variety
@@ -22,11 +45,11 @@ one:
         - Pies
       * - Discovery
         - Eating under the tree
+      ```
 
-   .. _problems-demo:
-
-   A tree of height :math:`h` needs a ladder of
-   :math:`\sqrt{h^2 + 1}` metres.
+      (problems-demo)=
+      A tree of height {math}`h` needs a ladder of
+      {math}`\sqrt{h^2 + 1}` metres.
 
 This site is built by rinx, too.
 

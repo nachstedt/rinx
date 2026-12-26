@@ -6,9 +6,10 @@ myst:
 (markdown-directives)=
 # Directives and roles
 
-Every directive and role that rinx has works in Markdown, with the same options. Only the
-way to write it is another. Many pages about the [features](../index.rst) show both.
-For the others, this table turns reStructuredText into Markdown:
+Every directive and role that rinx has works in Markdown, with the same options, except
+`default-role`, which has no effect. Only the way to write them is another. Most examples on
+the pages about the [features](../index.rst) show both. This table turns reStructuredText
+into Markdown:
 
 ```{list-table}
 :header-rows: 1

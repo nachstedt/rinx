@@ -52,7 +52,7 @@ Running the tests
 
    rinx_library(
        name = "docs",
-       srcs = glob(["*.rst"]),
+       srcs = glob(["*.md", "*.rst"]),
    )
 
    rinx_doctest_tests(

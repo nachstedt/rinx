@@ -119,7 +119,7 @@ Inline markup
    * - :ref:`Links to pages <doc-role>` (``:doc:``)
      - ✅ ℹ️
      - - A leading ``/`` stands for the root of the workspace.
-       - The path may end in ``.rst``.
+       - The path may end in ``.rst`` or ``.md``.
    * - :doc:`features/media/downloads` (``:download:``)
      - ✅ ℹ️
      - - The file must be declared in ``downloads``.

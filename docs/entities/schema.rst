@@ -11,7 +11,7 @@ The kinds of entity a project has are declared in a TOML file, usually called
    [[entity_type]]
    name = "risk"
 
-Now ``.. risk::`` is a directive, with a text and an ``:id:``. What else it has
+Now ``risk`` is a directive, with a text and an ``id`` option. What else it has
 is up to you:
 
 .. list-table::
@@ -20,22 +20,22 @@ is up to you:
 
    * - Declaration
      - What it is
-     - In ``.. req::``
+     - In ``req``
    * - An **attribute**
      - A value: a word, a number, one of several choices, or a list. You can
        filter by it.
-     - ``:status:``
+     - ``status``
    * - A **section**
      - A text with everything a page can hold: paragraphs, notes, code. You
        cannot filter by it.
-     - ``.. verification-criteria::``
+     - ``verification-criteria``
    * - A **relation**
      - A connection to other entities. You can filter by it, in both
        directions.
-     - ``:links:``
+     - ``links``
    * - A **role**
      - A way to link to entities from the text.
-     - ``:req:``
+     - ``req``
 
 **Bazel setup:** name the schema on every library that uses it, and on the
 site:
@@ -44,7 +44,7 @@ site:
 
    rinx_library(
        name = "docs",
-       srcs = glob(["*.rst"]),
+       srcs = glob(["*.rst", "*.md"]),
        entity_schema = "entities.toml",
    )
 
@@ -80,7 +80,7 @@ The type
    * - ``label``
      - What readers see. The name, unless you set it.
    * - ``argument``
-     - What the text after ``::`` means.
+     - What the argument of the directive means: the text behind its name.
    * - ``id``
      - How entities get their ids.
    * - ``template``
@@ -89,9 +89,8 @@ The type
 The argument
 ~~~~~~~~~~~~
 
-``fields`` names the attributes that the text after ``::`` fills. Declare each
-of them as an attribute as well. Without ``argument``, the directive takes no
-such text.
+``fields`` names the attributes that the argument fills. Declare each of them as an
+attribute as well. Without ``argument``, the directive takes none.
 
 ``{ fields = ["title"] }``
    The whole text is the title.
@@ -106,8 +105,8 @@ links to it. It is an ordinary attribute in every other way.
 The id
 ~~~~~~
 
-An ``:id:`` that you write is used as it is. For an entity without one, ``id``
-says what to do:
+An id that you write is used as it is. For an entity without one, ``id`` in the
+schema says what to do:
 
 .. list-table::
    :header-rows: 1
@@ -121,7 +120,7 @@ says what to do:
    * - ``prefix``
      - Put this in front of an id that is built or made up.
    * - ``required``
-     - Do not make up ids: ``:id:`` is mandatory.
+     - Do not make up ids: the ``id`` option is mandatory.
    * - ``pattern``
      - What every id should look like. One that does not gets a warning and is
        used all the same, so the links to it keep working.
@@ -266,7 +265,7 @@ Two relations may share a name, or a back-link. Only two things have to fit:
 Roles
 -----
 
-``:entity:`` and ``:ref:`` reach every entity. Declare a role to say in the text
+The roles ``entity`` and ``ref`` reach every entity. Declare a role to say in the text
 what kind of entity you mean, and to be warned when it is another kind:
 
 .. code-block:: toml

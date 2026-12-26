@@ -109,7 +109,7 @@ set_aside
 # The flowchart in docs/entities/flowcharts.rst draws this requirement's
 # title, and that document does not mention this one at all — the picture is
 # derived from the project index, which is exactly what has to be caught here.
-sed -i 's/^   .. req:: The press stops when its lid is opened$/   .. req:: The press halts when its lid is opened/' "$ENTITY_DOC"
+sed -i 's/^\( *\.\. req::\) The press stops when its lid is opened$/\1 The press halts when its lid is opened/' "$ENTITY_DOC"
 
 if plantuml_ran; then
     echo "SUCCESS: PlantUML re-ran after the entity graph a flowchart draws changed."

@@ -22,6 +22,10 @@ fn found_in(page: &str, text: &str) -> Vec<DiagnosticCode> {
 /// `codes` without the one about the two sources of an example. A rename changes
 /// a name in the reStructuredText of a `.. markup-example::` and not in its
 /// Markdown, and the parser then rightly says that they differ (ADR-055).
+///
+/// These pages are read without their entity types, too. An entity with a directive
+/// in it is then an unknown directive, which quotes its source, so it differs from
+/// the start.
 fn without_differing_examples(codes: Vec<DiagnosticCode>) -> Vec<DiagnosticCode> {
     let differ = DiagnosticCode::MarkupExampleResultsDiffer;
     codes.into_iter().filter(|code| *code != differ).collect()
@@ -79,6 +83,7 @@ fn ask_everything(
             let after = edited(text, edits_of(edit, &uri));
             assert_ne!(after, text);
             let left = without_differing_examples(found_in(page, &after));
+            let found = without_differing_examples(found.clone());
             assert_eq!(left, found, "{}: {at:?}", file.display());
         }
         let actions: Vec<CodeAction> = state.code_actions(&uri, *range, None);
