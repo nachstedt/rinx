@@ -150,6 +150,7 @@ mod tests {
                     target: target.clone(),
                     title: None,
                     span: None,
+                    classes: Vec::new(),
                 }))
             })
             .collect();

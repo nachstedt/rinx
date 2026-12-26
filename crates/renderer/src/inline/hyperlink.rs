@@ -2,7 +2,7 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::{HyperlinkTarget, LinkDestination, NonEmptyVector, Span, TargetName};
+use rinx_ast::{AdvisoryTitle, HyperlinkTarget, LinkDestination, NonEmptyVector, Span, TargetName};
 use rinx_index::{DocumentHyperlinkTargets, ProjectIndex};
 
 use super::reference::label_reference_target;
@@ -19,13 +19,21 @@ pub(super) fn hyperlink_attributes(
     document_targets: &DocumentHyperlinkTargets,
     broken_links: &mut Vec<BrokenLink>,
 ) -> Option<String> {
-    let (href, title) = match target {
-        HyperlinkTarget::Uri { uri, title } => (uri.as_str(), title.as_ref()),
-        HyperlinkTarget::Autolink { uri } => (uri.as_str(), None),
+    let (href, title, written) = match target {
+        HyperlinkTarget::Uri {
+            uri,
+            title,
+            attributes,
+        }
+        | HyperlinkTarget::Autolink {
+            uri,
+            title,
+            attributes,
+        } => (uri.as_str(), title.as_ref(), attributes.as_deref()),
         HyperlinkTarget::Embedded {
             destination: LinkDestination::Uri(uri),
             ..
-        } => (uri.as_str(), None),
+        } => (uri.as_str(), None, None),
         HyperlinkTarget::Reference(name)
         | HyperlinkTarget::Embedded {
             destination: LinkDestination::Name(name),
@@ -39,16 +47,35 @@ pub(super) fn hyperlink_attributes(
                 });
                 return None;
             };
-            (href, None)
+            (href, None, None)
         }
     };
-    let href = html_escape::encode_double_quoted_attribute(href);
-    let mut attributes = format!("href=\"{href}\"");
-    if let Some(title) = title {
-        let title = html_escape::encode_double_quoted_attribute(title.as_str());
-        let _ = write!(attributes, " title=\"{title}\"");
+    let written = written.cloned().unwrap_or_default();
+    let mut attributes = String::new();
+    if !written.classes.is_empty() {
+        push_attribute(&mut attributes, "class", &written.classes.join(" "));
+    }
+    push_attribute(&mut attributes, "href", href);
+    let others = [
+        ("title", title.map(AdvisoryTitle::as_str)),
+        ("target", written.target.as_deref()),
+        ("rel", written.rel.as_deref()),
+    ];
+    for (name, value) in others {
+        if let Some(value) = value {
+            push_attribute(&mut attributes, name, value);
+        }
     }
     Some(attributes)
+}
+
+/// Adds the attribute `name` with `value`, which is escaped, to `attributes`.
+fn push_attribute(attributes: &mut String, name: &str, value: &str) {
+    if !attributes.is_empty() {
+        attributes.push(' ');
+    }
+    let value = html_escape::encode_double_quoted_attribute(value);
+    let _ = write!(attributes, "{name}=\"{value}\"");
 }
 
 /// Where a named reference passing through `chain` in the page at
@@ -136,6 +163,45 @@ mod tests {
     }
 
     #[test]
+    fn test_hyperlink_attributes_are_those_written_and_escaped() {
+        // Given
+        let own = rinx_ast::LinkAttributes {
+            classes: vec!["a".to_string(), "\"b\"".to_string()],
+            target: Some("_blank".to_string()),
+            rel: Some("\" onclick=\"x".to_string()),
+        };
+        let uri = LinkAddress::new("/u").expect("an address");
+        let target = HyperlinkTarget::Autolink {
+            uri,
+            title: AdvisoryTitle::new("T"),
+            attributes: own.boxed(),
+        };
+
+        // When
+        let (html, _) = render("t", &target, Vec::new(), &ProjectIndex::default());
+
+        // Then
+        assert_eq!(
+            html,
+            "<a class=\"a &quot;b&quot;\" href=\"/u\" title=\"T\" target=\"_blank\" \
+             rel=\"&quot; onclick=&quot;x\">t</a>"
+        );
+    }
+
+    #[test]
+    fn test_push_attribute_separates_and_escapes() {
+        // Given
+        let mut attributes = String::new();
+
+        // When
+        push_attribute(&mut attributes, "a", "1");
+        push_attribute(&mut attributes, "b", "\"&");
+
+        // Then
+        assert_eq!(attributes, "a=\"1\" b=\"&quot;&amp;\"");
+    }
+
+    #[test]
     fn test_hyperlink_attributes_of_a_link_that_names_nothing() {
         // Given
         for (title, expected) in [
@@ -148,6 +214,7 @@ mod tests {
             let target = HyperlinkTarget::Uri {
                 uri: LinkAddress::new("/a?b&c").expect("an address"),
                 title: title.and_then(AdvisoryTitle::new),
+                attributes: None,
             };
 
             // When
@@ -162,9 +229,8 @@ mod tests {
     #[test]
     fn test_hyperlink_attributes_of_an_address() {
         // Given
-        let target = HyperlinkTarget::Autolink {
-            uri: LinkAddress::new("mailto:a@b.org").expect("an address"),
-        };
+        let target =
+            HyperlinkTarget::autolink(LinkAddress::new("mailto:a@b.org").expect("an address"));
 
         // When
         let (html, broken) = render("a@b.org", &target, Vec::new(), &ProjectIndex::default());

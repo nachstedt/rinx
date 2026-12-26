@@ -320,6 +320,7 @@ pub(super) fn unescape_node(mut node: InlineNode) -> InlineNode {
         InlineNode::Emphasis(content)
         | InlineNode::Strong(content)
         | InlineNode::Strikethrough(content)
+        | InlineNode::Span { content, .. }
         | InlineNode::Hyperlink { text: content, .. } => {
             *content = std::mem::take(content)
                 .into_iter()

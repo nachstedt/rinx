@@ -407,6 +407,7 @@ New, each added by the step that first needs it:
 | `display` on `InlineNode::Math` | `$$x$$` within a text, `dmath_double_inline` |
 | `InlineNode::Strikethrough` | `strikethrough` |
 | `Directive::Container`, `InlineNode::Span` | `:::name` without braces, `[x]{.class}` |
+| `attributes` on `HyperlinkTarget::Uri` and `Autolink`: classes, `target` and `rel` | `[a](https://b.org){target=_blank}` |
 | `source` on `Directive::Unknown` and `Malformed` | the block as written (section 2) |
 | `classes` on the nodes named below | `attrs_block`, `attrs_inline` |
 
@@ -415,17 +416,23 @@ where it can:
 
 - `#id` is a `Node::Target` before the block. Before an inline it is an
   `InternalTarget` without text. Either can be linked to, as in MyST-Parser.
-- `.class` goes into one shared `classes` field, written on the element itself.
-  MyST-Parser puts classes on paragraphs, headings, quotes, lists and their
-  items, tables, code blocks, math, links, literals and images, so these nodes
-  have the field. It is not specific to Markdown: `.. class::`, which rinx
-  lacks, can fill it later.
+- `.class` goes into a `classes` field, written on the element itself, and left
+  out of the `.ast` when empty. An inline literal with a class is an
+  `InlineNode::Code`, which has the field for `.. role:: name(code)`.
 - A key that an option of the node expresses sets that option: `language` on a
   literal, `lineno-start` and `emphasize-lines` on a code block, `width`,
   `height` and `align` on an image, `start` and `style` on a list,
   `attribution` on a quote.
-- Anything else is reported, and so are attributes on a directive's fence,
-  which MyST-Parser ignores.
+- Anything else is reported as `attribute.unused`, and a value that the option does
+  not take as `attribute.invalid-value`. MyST-Parser leaves out most of it without a
+  word.
+
+Attributes cannot make a page do more than its links and images do. Only what an
+element asks for by name reaches the page, so an `onclick=` or `style=` never does,
+nor does an `href=` or `src=` replace the address that was judged. Every value is
+escaped. An author who wants a handler writes HTML, which stands in the page as it
+is anyway: this is no protection from the author, but keeps a page free of what
+nobody expects of such a short notation, as when its text comes from elsewhere.
 
 Raw HTML is not checked or cleaned, as in MyST-Parser: the authors of a site
 are trusted. It is left out of titles, labels and other plain text, where a
@@ -602,7 +609,7 @@ The number is the roadmap step that adds the field.
 | `amsmath`, `dollarmath` | 15 |
 | `gfm_autolink`, `linkify`, `replacements`, `smartquotes`, `substitution` | 16 |
 | `attrs_block`, `attrs_inline`, `html_admonition`, `html_image` | 17 |
-| `attrs_image` | refused: deprecated in favour of `attrs_inline` |
+| `attrs_image` | 17, for images alone. MyST-Parser says to use `attrs_inline` instead |
 | `fieldlist` | refused: rinx reads no field lists outside a document's head (#709) |
 | `section_ref` | refused: not implemented (`§1.2` as a link to a section of the page) |
 
@@ -843,6 +850,11 @@ the MiniJinja that renders templates, and the parser does the rest
     paragraph. The plugin takes the attributes and drops the rest.
 58. The text of a link is read with its attributes. markdown-it looks for the end
     of the text without them, so the `]` in `` [`a`{b="]"}](/u) `` ends it there.
+59. Attributes an element does not take, and those replaced by a later one, are
+    reported. MyST-Parser does so for the values of `width`, `height`, `align` and
+    `emphasize-lines` alone.
+60. The id of a link to an address can be linked to. Sphinx does not find it.
+61. The `title` of an image's attributes is shown, as that of the image is.
 
 ## Alternatives considered
 

@@ -11,6 +11,7 @@ We look after the machines.
    handover
    spare_parts
    notice_board
+   safety_signs
 
 Something breaks all the time, as :eq:`parts-left` says.
 

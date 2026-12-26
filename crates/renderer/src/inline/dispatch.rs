@@ -65,6 +65,7 @@ pub(crate) fn render_inline(
         rinx_ast::InlineNode::Emphasis(content) => render_container(html, "em", content, ctx),
         rinx_ast::InlineNode::Strong(content) => render_container(html, "strong", content, ctx),
         rinx_ast::InlineNode::Strikethrough(content) => render_container(html, "s", content, ctx),
+        rinx_ast::InlineNode::Span { content, classes } => render_span(html, content, classes, ctx),
         rinx_ast::InlineNode::Literal(text) => render_plain_element(html, "code", text),
         rinx_ast::InlineNode::Program(text) => render_program(html, text),
         rinx_ast::InlineNode::Script {
@@ -192,6 +193,20 @@ fn render_container(
     let _ = write!(html, "<{tag}>");
     render_inlines(html, content, ctx);
     let _ = write!(html, "</{tag}>");
+}
+
+/// Renders `content` inside a `<span>` with `classes`.
+fn render_span(
+    html: &mut String,
+    content: &[rinx_ast::InlineNode],
+    classes: &[String],
+    ctx: &mut RenderCtx<'_>,
+) {
+    let classes = classes.join(" ");
+    let classes = html_escape::encode_double_quoted_attribute(&classes);
+    let _ = write!(html, "<span class=\"{classes}\">");
+    render_inlines(html, content, ctx);
+    html.push_str("</span>");
 }
 
 /// Renders `text` as the element `tag`, which has no attributes.
@@ -344,9 +359,14 @@ fn page_target(target: &HyperlinkTarget, ctx: &RenderCtx<'_>) -> HyperlinkTarget
         HyperlinkTarget::Embedded { destination, .. } => {
             HyperlinkTarget::embedded(page_destination(destination, ctx))
         }
-        HyperlinkTarget::Uri { uri, title } => HyperlinkTarget::Uri {
+        HyperlinkTarget::Uri {
+            uri,
+            title,
+            attributes,
+        } => HyperlinkTarget::Uri {
             uri: ctx.page_address(uri),
             title: title.clone(),
+            attributes: attributes.clone(),
         },
     }
 }
@@ -437,6 +457,7 @@ fn render_cross_reference(
         | rinx_ast::InlineNode::Emphasis(_)
         | rinx_ast::InlineNode::Strong(_)
         | rinx_ast::InlineNode::Strikethrough(_)
+        | rinx_ast::InlineNode::Span { .. }
         | rinx_ast::InlineNode::Literal(_)
         | rinx_ast::InlineNode::Math { .. }
         | rinx_ast::InlineNode::Code { .. }
@@ -620,12 +641,12 @@ mod tests {
         let uri = |uri: &str| HyperlinkTarget::Uri {
             uri: LinkAddress::new(uri).expect("an address"),
             title: AdvisoryTitle::new("A"),
+            attributes: None,
         };
         let embedded = |uri: &str| HyperlinkTarget::embedded(LinkDestination::Uri(uri.to_string()));
         let name = HyperlinkTarget::Reference(TargetName::new("a.html"));
-        let address = HyperlinkTarget::Autolink {
-            uri: LinkAddress::new("mailto:a@b.org").expect("an address"),
-        };
+        let address =
+            HyperlinkTarget::autolink(LinkAddress::new("mailto:a@b.org").expect("an address"));
 
         with_ctx(|ctx| {
             assert_eq!(page_target(&uri("a.html"), ctx), uri("a.html"));

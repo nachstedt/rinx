@@ -209,6 +209,7 @@ mod tests {
                 target: rinx_ast::MarkdownTarget::Path(rinx_ast::FragmentedPath::new(path)),
                 title: None,
                 span: None,
+                classes: Vec::new(),
             };
             let text = vec![InlineNode::MarkdownLink(Box::new(link))];
             let doc = Document::new("a.md".to_string(), vec![Node::paragraph(text)]);

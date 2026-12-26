@@ -11,6 +11,7 @@ fn markdown_link(target: MarkdownTarget, line: u32) -> InlineNode {
         target,
         title: None,
         span: Some(span_on(line)),
+        classes: Vec::new(),
     }))
 }
 

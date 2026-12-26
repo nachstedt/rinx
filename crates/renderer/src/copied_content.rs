@@ -308,6 +308,7 @@ mod tests {
             target: HyperlinkTarget::Uri {
                 uri: rinx_ast::LinkAddress::new("a.html").expect("an address"),
                 title: AdvisoryTitle::new("A"),
+                attributes: None,
             },
             span: None,
         }]);

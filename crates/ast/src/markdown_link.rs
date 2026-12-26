@@ -26,6 +26,9 @@ pub struct MarkdownLink {
     /// What a browser shows above the link.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub title: Option<AdvisoryTitle>,
+    /// The classes of the `<a>`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub classes: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub span: Option<Span>,
 }
@@ -149,6 +152,7 @@ mod tests {
             target: MarkdownTarget::Path(FragmentedPath::new("a.md")),
             title: None,
             span: None,
+            classes: Vec::new(),
         };
 
         // When

@@ -5,14 +5,16 @@
 
 use rinx_ast::{
     AdvisoryTitle, AssetUri, Diagnostic, DiagnosticCode, FragmentedPath, HyperlinkTarget,
-    ImageOptions, InlineNode, InventoryFilter, LinkAddress, MarkdownLink, MarkdownTarget,
-    RoleRefusal, Span, TokenKind, TokenModifiers, inline_nodes, inline_plain_text,
+    ImageAlign, ImageOptions, InlineNode, InventoryFilter, Length, LengthOrPercentage, LinkAddress,
+    LinkAttributes, MarkdownLink, MarkdownTarget, RoleRefusal, Span, TokenKind, TokenModifiers,
+    inline_nodes, inline_plain_text,
 };
 use rinx_markdown::{
     Autolink, Link, LinkTarget, ZeroBasedSpan, normalize_link, normalize_link_text,
 };
 
-use super::inlines::InlineText;
+use super::attributes::Attributes;
+use super::inlines::{InlineText, Lowered};
 use crate::blocks::refusal_diagnostic;
 
 /// The schemes of the addresses that `[text](address)` leads to as written:
@@ -104,40 +106,66 @@ pub(super) fn refused_destination(span: Option<Span>) -> Diagnostic {
 impl InlineText<'_> {
     /// The `link` written at `written`: a hyperlink when it leads to an
     /// address outside of the project.
-    pub(super) fn link(&self, link: &Link, written: ZeroBasedSpan) -> InlineNode {
+    pub(super) fn link(&self, link: &Link, written: ZeroBasedSpan) -> Lowered<'static> {
         if !self.can_afford(&link.target) {
-            return self.refused(written, RoleRefusal::LinkTotalExceeded);
+            return Lowered::Node(self.refused(written, RoleRefusal::LinkTotalExceeded));
         }
         self.record_destination(&link.target);
-        let text = self.nodes(&link.content);
-        let title = advisory_title(&link.target);
-        match self.destination(link.target.destination(), false) {
-            Destination::Project(target) => self.markdown_link(target, text, title, written),
-            Destination::Address(uri) => InlineNode::Hyperlink {
-                text,
-                target: HyperlinkTarget::Uri { uri, title },
-                span: self.span(written),
-            },
-        }
+        self.attributed(&link.attributes, |mut attributes| {
+            let text = self.nodes(&link.content);
+            let title = title(&mut attributes, || advisory_title(&link.target));
+            let destination = self.destination(link.target.destination(), false, &attributes);
+            Lowered::Node(match destination {
+                Destination::Project(target) => {
+                    self.markdown_link(target, text, title, attributes, written)
+                }
+                Destination::Address(uri) => InlineNode::Hyperlink {
+                    text,
+                    target: HyperlinkTarget::Uri {
+                        uri,
+                        title,
+                        attributes: address_attributes(attributes),
+                    },
+                    span: self.span(written),
+                },
+            })
+        })
     }
 
     /// The `autolink` written at `written`. One that leads into the project has
     /// no text of its own, so it shows the title of what it reaches.
-    pub(super) fn autolink(&self, autolink: &Autolink, written: ZeroBasedSpan) -> InlineNode {
-        match self.destination(&autolink.destination(), true) {
-            Destination::Project(target) => self.markdown_link(target, Vec::new(), None, written),
-            Destination::Address(uri) => InlineNode::Hyperlink {
-                text: vec![InlineNode::Text(autolink.text().into_owned())],
-                target: HyperlinkTarget::Autolink { uri },
-                span: self.span(written),
-            },
-        }
+    pub(super) fn autolink(&self, autolink: &Autolink, written: ZeroBasedSpan) -> Lowered<'static> {
+        self.attributed(&autolink.attributes, |mut attributes| {
+            let title = title(&mut attributes, || None);
+            let destination = self.destination(&autolink.destination(), true, &attributes);
+            Lowered::Node(match destination {
+                Destination::Project(target) => {
+                    self.markdown_link(target, Vec::new(), title, attributes, written)
+                }
+                Destination::Address(uri) => InlineNode::Hyperlink {
+                    text: vec![InlineNode::Text(autolink.text().into_owned())],
+                    target: HyperlinkTarget::Autolink {
+                        uri,
+                        title,
+                        attributes: address_attributes(attributes),
+                    },
+                    span: self.span(written),
+                },
+            })
+        })
     }
 
     /// Where `destination` leads: to its [`project_target`], unless the library
-    /// says that every link leads to its address as written.
-    fn destination(&self, destination: &str, is_autolink: bool) -> Destination {
-        let is_external = self.ctx.myst_config().all_links_external;
+    /// says that every link leads to its address as written, or the class
+    /// `external` among `attributes` does of this one.
+    fn destination(
+        &self,
+        destination: &str,
+        is_autolink: bool,
+        attributes: &Attributes<'_>,
+    ) -> Destination {
+        let is_external = self.ctx.myst_config().all_links_external
+            || attributes.classes.iter().any(|class| class == "external");
         let target = (!is_external).then(|| project_target(destination, is_autolink));
         target
             .flatten()
@@ -151,12 +179,16 @@ impl InlineText<'_> {
         target: MarkdownTarget,
         text: Vec<InlineNode>,
         title: Option<AdvisoryTitle>,
+        mut attributes: Attributes<'_>,
         written: ZeroBasedSpan,
     ) -> InlineNode {
+        let classes = std::mem::take(&mut attributes.classes);
+        attributes.finish("a link into the project");
         InlineNode::MarkdownLink(Box::new(MarkdownLink {
             text,
             target,
             title,
+            classes,
             span: self.span(written),
         }))
     }
@@ -166,21 +198,32 @@ impl InlineText<'_> {
     /// The path of a file is not percent-encoded, as it names a file of the
     /// project and the page encodes it. MyST-Parser encodes it here, and Sphinx
     /// does not find `my image.png`.
-    pub(super) fn image(&self, link: &Link, written: ZeroBasedSpan) -> InlineNode {
+    pub(super) fn image(&self, link: &Link, written: ZeroBasedSpan) -> Lowered<'static> {
         let destination = link.target.destination();
         if destination.trim().is_empty() {
-            return self.refused(written, RoleRefusal::ImageWithoutAddress);
+            return Lowered::Node(self.refused(written, RoleRefusal::ImageWithoutAddress));
         }
         if !self.can_afford(&link.target) {
-            return self.refused(written, RoleRefusal::LinkTotalExceeded);
+            return Lowered::Node(self.refused(written, RoleRefusal::LinkTotalExceeded));
         }
         self.record_destination(&link.target);
-        InlineNode::InlineImage(Box::new(ImageOptions {
-            alt: Some(self.description(link)),
-            title: advisory_title(&link.target),
-            span: self.span(written),
-            ..ImageOptions::new(self.image_uri(destination))
-        }))
+        self.attributed(&link.attributes, |mut attributes| {
+            let options = ImageOptions {
+                alt: Some(self.description(link)),
+                title: title(&mut attributes, || advisory_title(&link.target)),
+                width: attributes.read(&["width", "w"], WIDTH, |width| {
+                    LengthOrPercentage::new(width).ok()
+                }),
+                height: attributes
+                    .read(&["height", "h"], HEIGHT, |height| Length::new(height).ok()),
+                align: attributes.read(&["align", "a"], ALIGN, ImageAlign::parse),
+                classes: std::mem::take(&mut attributes.classes),
+                span: self.span(written),
+                ..ImageOptions::new(self.image_uri(destination))
+            };
+            attributes.finish("an image");
+            Lowered::Node(InlineNode::InlineImage(Box::new(options)))
+        })
     }
 
     /// The text of an image's description, on one line, as an attribute has no
@@ -254,6 +297,36 @@ fn image_uri(destination: &str) -> AssetUri {
     }
 }
 
+/// What the size of an image may be.
+const WIDTH: &str = "a length, such as `10em`, or a percentage";
+const HEIGHT: &str = "a length, such as `10em`";
+const ALIGN: &str = "`left`, `center` or `right`";
+
+/// What is shown when the pointer rests on an element: the `title` among its
+/// `attributes`, or else what `written` gives.
+fn title(
+    attributes: &mut Attributes<'_>,
+    written: impl FnOnce() -> Option<AdvisoryTitle>,
+) -> Option<AdvisoryTitle> {
+    attributes
+        .take(&["title"])
+        .map_or_else(written, |title| AdvisoryTitle::new(title.value.as_str()))
+}
+
+/// What `attributes` say of a link to an address.
+fn address_attributes(mut attributes: Attributes<'_>) -> Option<Box<LinkAttributes>> {
+    let mut value = |name| Some(attributes.take(&[name])?.value.clone());
+    let (target, rel) = (value("target"), value("rel"));
+    let classes = std::mem::take(&mut attributes.classes);
+    attributes.finish("a link");
+    let own = LinkAttributes {
+        classes,
+        target,
+        rel,
+    };
+    own.boxed()
+}
+
 /// The title `target` is given.
 fn advisory_title(target: &LinkTarget) -> Option<AdvisoryTitle> {
     target
@@ -275,6 +348,7 @@ mod tests {
             target: HyperlinkTarget::Uri {
                 uri: LinkAddress::new(uri).expect("an address"),
                 title: title.and_then(AdvisoryTitle::new),
+                attributes: None,
             },
             span: None,
         }
@@ -295,6 +369,7 @@ mod tests {
             target,
             title: None,
             span: None,
+            classes: Vec::new(),
         }))
     }
 
@@ -451,6 +526,7 @@ mod tests {
             target: path("c.md#d"),
             title: AdvisoryTitle::new("e"),
             span: None,
+            classes: Vec::new(),
         }));
 
         // When / Then
@@ -487,7 +563,7 @@ mod tests {
             .iter()
             .filter_map(|node| match node {
                 InlineNode::Hyperlink {
-                    target: HyperlinkTarget::Uri { uri, .. } | HyperlinkTarget::Autolink { uri },
+                    target: HyperlinkTarget::Uri { uri, .. } | HyperlinkTarget::Autolink { uri, .. },
                     ..
                 } => Some(uri.as_str()),
                 _ => None,
@@ -502,9 +578,7 @@ mod tests {
         // Given
         let autolink = |shown: &str, uri: &str| InlineNode::Hyperlink {
             text: vec![text(shown)],
-            target: HyperlinkTarget::Autolink {
-                uri: LinkAddress::new(uri).expect("an address"),
-            },
+            target: HyperlinkTarget::autolink(LinkAddress::new(uri).expect("an address")),
             span: None,
         };
 

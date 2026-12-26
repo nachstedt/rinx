@@ -35,6 +35,8 @@ incompatible ways.
   (`\begin{align}` without a fence), `replacements` (`(c)`, `+-`, `...`),
   `smartquotes`, and `linkify` (with `linkify_fuzzy_links`) and `gfm_autolink`,
   which link `https://example.org` and `example.org` without angle brackets.
+  With `attrs_inline`, `[text]{#name .class}` and `![](a.png){width="50%"}` give texts,
+  code, links and images a name, classes and options.
   With `substitution`, `{{ name }}` stands for a value of `substitutions`, in the
   `[myst]` table or in the front matter, or for a Jinja expression using some.
 - `:parser:` of `.. include::` and `{include}`, so that a page can include a file

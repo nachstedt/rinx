@@ -21,7 +21,7 @@ use rinx_renderer::{EmbeddedAssets, EntityTemplates};
 use super::ast_round_trip::{corpus, parse_from_disk, repository_root};
 
 /// How many kinds of [`InlineNode`] there are, the last [`kind`] and one.
-const KINDS: usize = 34;
+const KINDS: usize = 35;
 
 /// A number for each kind of inline node. A kind added later does not compile
 /// here: number it, raise [`KINDS`] and write it in [`SAMPLES`].
@@ -61,6 +61,7 @@ const fn kind(node: &InlineNode) -> usize {
         InlineNode::LineBreak => 31,
         InlineNode::MarkdownLink(_) => 32,
         InlineNode::Strikethrough(_) => 33,
+        InlineNode::Span { .. } => 34,
     }
 }
 
@@ -187,10 +188,9 @@ fn schema() -> EntitySchema {
 fn linked(content: Vec<InlineNode>) -> Vec<InlineNode> {
     vec![InlineNode::Hyperlink {
         text: vec![InlineNode::Strong(content)],
-        target: HyperlinkTarget::Uri {
-            uri: rinx_ast::LinkAddress::new("https://outer.example").expect("an address"),
-            title: None,
-        },
+        target: HyperlinkTarget::uri(
+            rinx_ast::LinkAddress::new("https://outer.example").expect("an address"),
+        ),
         span: None,
     }]
 }
@@ -202,6 +202,7 @@ fn linked_to_the_page(content: Vec<InlineNode>) -> Vec<InlineNode> {
         target: MarkdownTarget::Document(FragmentedPath::new("page.rst")),
         title: None,
         span: None,
+        classes: Vec::new(),
     }))]
 }
 
@@ -304,7 +305,7 @@ fn test_every_kind_of_inline_node_in_a_link_leaves_the_one_link() {
     // Then — all but those reStructuredText has no markup for or the parser
     // replaces, which `test_what_no_markup_gives_…` covers
     let missing: Vec<usize> = (0..KINDS).filter(|kind| !kinds.contains(kind)).collect();
-    assert_eq!(missing, [18, 28, 30, 31, 32, 33]);
+    assert_eq!(missing, [18, 28, 30, 31, 32, 33, 34]);
 }
 
 /// Links as Markdown writes them, whether each is drawn as one, and whether it
@@ -409,6 +410,10 @@ fn test_a_heading_links_back_to_the_contents_unless_it_holds_a_link() {
 fn test_what_no_markup_gives_is_no_link_in_a_link_either() {
     // Given — none is in a document parsed from reStructuredText
     let content = vec![
+        InlineNode::Span {
+            content: vec![InlineNode::Text("s".to_string())],
+            classes: vec!["c".to_string()],
+        },
         InlineNode::SubstitutionReference {
             name: "a".to_string(),
             span: None,

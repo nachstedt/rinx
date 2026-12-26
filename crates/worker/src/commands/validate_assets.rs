@@ -540,6 +540,7 @@ mod tests {
                 target: ast::MarkdownTarget::File(path.to_string()),
                 title: None,
                 span: None,
+                classes: Vec::new(),
             }))
         });
         let doc = document_with_inlines("index.md", links.into());
