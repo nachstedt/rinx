@@ -3,7 +3,7 @@
 Comments
 ========
 
-Two dots and a space start a comment, in Markdown a ``%``. No reader sees it.
+Two dots and a space start a comment. In Markdown, a ``%`` does. No reader sees it.
 
 .. markup-example::
 
@@ -23,7 +23,8 @@ Two dots and a space start a comment, in Markdown a ``%``. No reader sees it.
 
       Pears do not.
 
-For a longer comment, indent the other lines, or start each with ``%``:
+For a longer comment, indent the other lines. In Markdown, start each line with
+``%``:
 
 .. markup-example::
 

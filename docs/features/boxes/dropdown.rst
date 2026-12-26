@@ -20,7 +20,9 @@ details most readers can skip. It comes from sphinx-design and needs no setup.
       Boskoop and Jonagold last until spring in a cool cellar.
       ```
 
-The title is inline markup and the content is anything but a section title.
+The title is inline markup and the content is anything but a section
+title. In Markdown, a title with backquotes in it needs a fence of ``~~~`` instead of
+backquotes.
 
 Options
 -------

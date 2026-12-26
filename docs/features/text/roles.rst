@@ -90,7 +90,7 @@ Differences from Sphinx
   ``<span>`` that docutils adds. It is highlighted by the same grammars as
   :doc:`code blocks <../code/code_blocks>`, and ``code-role.unknown-language``
   reports a language that has none.
-- ``:language: none`` adds no ``highlight`` class.
+- The option ``language`` with the value ``none`` adds no ``highlight`` class.
 - A non-ASCII letter in a ``class`` becomes a hyphen, not a similar ASCII
   letter.
 - The sidebar and the page title show a role in a heading as plain text.

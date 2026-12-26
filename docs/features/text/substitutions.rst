@@ -57,7 +57,7 @@ The option ``ltrim`` removes the space before the name, ``rtrim`` the one after 
 Images
 ------
 
-``image`` takes the options of :doc:`.. image:: <../media/images>`, except
+``image`` takes the options of the :doc:`image directive <../media/images>`, except
 ``name``. Its ``align`` is ``top``, ``middle`` or ``bottom``:
 
 .. rst-example::

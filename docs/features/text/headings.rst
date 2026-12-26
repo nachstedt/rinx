@@ -76,9 +76,10 @@ Where a heading may stand
 -------------------------
 
 A section belongs to the page, so its title cannot stand in a note, a list, a
-table or a quote. Use a :doc:`rubric <rubric>` there. The exceptions are
-descriptions of Python and C objects, :doc:`included files
-<../structure/includes>` and the content of the ``if-builder`` directive.
+table or a quote. Use a :doc:`rubric <rubric>` there. In Markdown, a heading with
+``#`` in such a place becomes a rubric by itself. The exceptions are descriptions of
+Python and C objects, :doc:`included files <../structure/includes>` and the content of
+the ``if-builder`` directive.
 
 A line between sections
 -----------------------

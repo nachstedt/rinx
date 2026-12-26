@@ -31,8 +31,9 @@ A line that starts with a bullet or a number is an item of a list.
       2. Press.
       3. Wait.
 
-A list needs a blank line above and below. Between its items, blank lines are up
-to you. Everything that belongs to an item lines up with the item's text, be it
+In reStructuredText, a list needs a blank line above and below, also one inside
+another list. In Markdown, a nested list needs none. Between the items, blank lines
+are up to you. Everything that belongs to an item lines up with the item's text, be it
 a second paragraph, a note, a table or a list of its own:
 
 .. markup-example::
@@ -120,8 +121,8 @@ In reStructuredText the build then warns, in case it was a mistake:
       7. Bottle
       8. Drink
 
-A line of text that happens to start with a number or an initial is no list if
-the next line goes on without indentation:
+In reStructuredText, a line of text that happens to start with a number or an
+initial is no list if the next line goes on without indentation:
 
 .. markup-example::
 
@@ -135,8 +136,8 @@ the next line goes on without indentation:
       A. Smith planted the first tree.
       It still stands.
 
-If there is no next line, write ``\A. Smith``. In Markdown, letters never start a
-list, but digits always do: write ``7\. June``.
+If there is no next line, write ``\A. Smith``. In Markdown, a letter never starts a
+list, but a number does, whatever the next line is: write ``7\. June``.
 
 Definitions
 -----------

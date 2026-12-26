@@ -253,7 +253,8 @@ Order and alignment
 -------------------
 
 The option ``child-align`` places a cell's content along the cell: ``start``,
-``center``, ``end``, ``justify`` or ``spaced``. ``:child-direction: row`` lays
+``center``, ``end``, ``justify`` or ``spaced``. ``child-direction`` with
+the value ``row`` lays
 the content out across the cell instead of down it. ``reverse`` on the grid draws the
 cells from right to left:
 

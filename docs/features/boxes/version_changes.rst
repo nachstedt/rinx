@@ -36,8 +36,8 @@ first word is the version; the description follows.
 Short and long forms
 --------------------
 
-The description may start on the first line, take several paragraphs, or be
-left out:
+The description may start on the first line (in Markdown, only without
+backquotes), take several paragraphs, or be left out:
 
 .. markup-example::
 

@@ -59,8 +59,8 @@ shown, and Markdown does not need them:
 Writing a character that is markup
 ----------------------------------
 
-A backslash makes the next character ordinary text. For a backslash itself,
-write two:
+A backslash makes the next character ordinary text. In Markdown, a backslash before
+a letter or a digit is only a backslash. For a backslash itself, write two:
 
 .. markup-example::
 

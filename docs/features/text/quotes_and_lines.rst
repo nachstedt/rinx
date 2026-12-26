@@ -11,7 +11,8 @@ Keep the line breaks of a poem or an address with a bar before each line.
 Quotations
 ----------
 
-Indented text is a quotation. A last paragraph that starts with ``--`` says who
+In reStructuredText, indented text is a quotation. In Markdown, four spaces would
+make it code. A last paragraph that starts with ``--`` says who
 said it. In Markdown, that takes the extension
 :ref:`attrs_block <markdown-attrs-block>`.
 

@@ -47,41 +47,52 @@ The nine kinds
 
    .. myst-example::
 
-      ```{note} The orchard opens at eight.
+      ```{note}
+      The orchard opens at eight.
       ```
 
-      ```{tip} Bring your own basket.
+      ```{tip}
+      Bring your own basket.
       ```
 
-      ```{hint} The sweetest apples hang on the sunny side.
+      ```{hint}
+      The sweetest apples hang on the sunny side.
       ```
 
-      ```{important} Weigh your basket before you fill it.
+      ```{important}
+      Weigh your basket before you fill it.
       ```
 
-      ```{attention} The lower gate closes at noon.
+      ```{attention}
+      The lower gate closes at noon.
       ```
 
-      ```{caution} The grass is slippery after rain.
+      ```{caution}
+      The grass is slippery after rain.
       ```
 
-      ```{warning} Do not shake the trees.
+      ```{warning}
+      Do not shake the trees.
       ```
 
-      ```{error} The scales show the wrong weight today.
+      ```{error}
+      The scales show the wrong weight today.
       ```
 
-      ```{danger} Never stand under a ladder in use.
+      ```{danger}
+      Never stand under a ladder in use.
       ```
 
-Text after the name of the directive is the first line of the body. The body may
-go on below, and further paragraphs follow after a blank line.
+In reStructuredText, text after the name of the directive is the first line of the
+body. The body may go on below, indented, and further paragraphs follow after a
+blank line.
 
 A title of your own
 -------------------
 
 The ``admonition`` directive takes its title as the argument. The title is inline
-markup, so it can hold emphasis, literals and references:
+markup, so it can hold emphasis, literals and references. In Markdown, a title with
+backquotes in it needs a fence of ``~~~`` instead of backquotes:
 
 .. markup-example::
 
@@ -200,8 +211,9 @@ admonitions.
       ```
       ````
 
-A section title inside a box is reported. Use a :ref:`rubric <rubric>`, a
-heading that is no section:
+In reStructuredText, a section title inside a box is reported. Use a
+:ref:`rubric <rubric>`, a heading that is no section. In Markdown, a heading with
+``#`` inside a box becomes one by itself:
 
 .. markup-example::
 

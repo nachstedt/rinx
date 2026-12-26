@@ -39,8 +39,9 @@ the table of contents.
       The wasps.
       ````
 
-The title is inline markup. A rubric takes no content: the text below it is an
-ordinary paragraph.
+The title is inline markup. In Markdown, a title with backquotes in it needs a
+fence of ``~~~`` instead of backquotes. A rubric takes no content: the text below
+it is an ordinary paragraph.
 
 Options
 -------
