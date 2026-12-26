@@ -6,11 +6,12 @@ use crate::directives::options::{DirectiveOptions, classify_options, directive_o
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use crate::section_levels::SectionLevels;
 
-use super::admonition::CalloutOption;
+use super::admonition::{Callout, CalloutOption};
 use rinx_ast::Directive;
 
 directive_options! {
-    /// The options `.. seealso::` takes: Sphinx's three, none drawn here.
+    /// The options `.. seealso::` takes: Sphinx's three, of which
+    /// the first is not drawn.
     enum SeeAlsoOption {
         _ => (["collapsible"], Flag, "Draws the callout folded.", "a `seealso` is always drawn unfolded");
         Callout(CalloutOption),
@@ -44,21 +45,27 @@ pub(in crate::directives) fn interpret_seealso(
 /// Parses a `.. seealso::` from its content, which may have begun on the
 /// marker line.
 ///
-/// Sphinx gives it three options, none of which this build draws; each is
-/// reported, and taken off the content so that it is not shown as text.
+/// Of the options Sphinx gives it, `:collapsible:` is reported, and taken off
+/// the content so that it is not shown as text.
 pub(super) fn parse_seealso(
     invocation: &DirectiveInvocation<'_, '_>,
     section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
-    // Every option it takes is unsupported, so classifying them only reports.
-    classify_options::<SeeAlsoOption>(
+    let mut callout = Callout::default();
+    for (option, _) in classify_options::<SeeAlsoOption>(
         &invocation.options,
         invocation.name,
         diagnostics,
         &invocation.ctx,
-    );
+    ) {
+        match option {
+            SeeAlsoOption::Callout(option) => callout.set(option),
+        }
+    }
     Directive::SeeAlso {
+        classes: callout.classes,
+        name: callout.name,
         body: invocation.content().parse(section_levels, diagnostics),
     }
 }
@@ -74,7 +81,7 @@ mod tests {
         let doc = parse_document("test.rst", input);
         let [
             Node::Directive {
-                directive: Directive::SeeAlso { body },
+                directive: Directive::SeeAlso { body, .. },
                 ..
             },
         ] = &doc.nodes[..]
@@ -103,7 +110,7 @@ mod tests {
         let directive = parse_seealso(&invocation, &mut SectionLevels::default(), &mut diagnostics);
 
         // Then
-        let Directive::SeeAlso { body } = directive else {
+        let Directive::SeeAlso { body, .. } = directive else {
             panic!("Expected SeeAlso directive");
         };
         assert!(matches!(body[..], [Node::Paragraph { .. }]));

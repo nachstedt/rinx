@@ -200,6 +200,8 @@ fn test_embedded_image_paths_find_a_figure_a_substitution_and_a_nested_image() {
                 body: vec![Node::directive(Directive::Image(Box::new(embedding(
                     "nested.svg",
                 ))))],
+                classes: Vec::new(),
+                name: None,
             }),
         ],
     );

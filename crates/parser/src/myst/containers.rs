@@ -18,6 +18,8 @@ impl Lowering<'_, '_> {
             title: None,
             collapsible: None,
             body: self.contained(&alert.blocks, block.lines.end, ctx),
+            classes: Vec::new(),
+            name: None,
         })
     }
 

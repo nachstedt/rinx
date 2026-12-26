@@ -34,6 +34,8 @@ fn test_a_label_nested_in_a_directive_takes_its_id_in_document_order() {
             title: None,
             collapsible: None,
             body: vec![label("setup")],
+            classes: Vec::new(),
+            name: None,
         }),
         heading("Setup"),
     ];

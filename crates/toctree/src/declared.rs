@@ -190,6 +190,8 @@ mod tests {
             "docs/index.rst".to_string(),
             vec![Node::directive(Directive::SeeAlso {
                 body: index_with(toctree_of(&["team_a/index"])).nodes,
+                classes: Vec::new(),
+                name: None,
             })],
         );
 

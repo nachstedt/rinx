@@ -189,6 +189,8 @@ mod tests {
                 heading(2, "Usage"),
                 Node::directive(Directive::SeeAlso {
                     body: vec![figure("Nested")],
+                    classes: Vec::new(),
+                    name: None,
                 }),
             ],
         );
@@ -216,6 +218,8 @@ mod tests {
                 toctree(),
                 Node::directive(Directive::SeeAlso {
                     body: vec![toctree()],
+                    classes: Vec::new(),
+                    name: None,
                 }),
             ],
         );

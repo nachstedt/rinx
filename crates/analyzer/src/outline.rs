@@ -262,6 +262,8 @@ mod tests {
         // Given
         let boxed = Node::directive(rinx_ast::Directive::SeeAlso {
             body: vec![toctree_node()],
+            classes: Vec::new(),
+            name: None,
         });
         let nodes = vec![heading(1, "Guide"), heading(2, "Advanced"), boxed];
 
@@ -679,6 +681,8 @@ mod tests {
             heading(2, "Install"),
             Node::directive(rinx_ast::Directive::SeeAlso {
                 body: vec![heading(2, "Not A Section")],
+                classes: Vec::new(),
+                name: None,
             }),
         ];
 

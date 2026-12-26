@@ -328,6 +328,8 @@ fn test_resolves_a_definition_nested_inside_an_admonition() {
             replace_def("x", vec![InlineNode::Text("value".to_string())]),
             Node::paragraph(vec![reference("x")]),
         ],
+        classes: Vec::new(),
+        name: None,
     })];
     let mut diagnostics = Diagnostics::default();
 

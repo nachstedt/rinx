@@ -477,6 +477,8 @@ mod tests {
             external("guide", "https://a.org"),
             Node::directive(Directive::SeeAlso {
                 body: vec![external("guide", "https://a.org")],
+                classes: Vec::new(),
+                name: None,
             }),
         ];
 

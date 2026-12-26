@@ -606,6 +606,8 @@ fn test_a_section_body_is_real_rendered_content_not_text() {
             title: None,
             collapsible: None,
             body: vec![paragraph("Careful.")],
+            classes: Vec::new(),
+            name: None,
         })],
         None,
     )];

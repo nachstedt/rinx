@@ -69,9 +69,11 @@ fn strip(value: &mut Value) {
             items.iter_mut().for_each(strip);
         }
         Value::Object(fields) => {
-            // The numbers `rinx_ast::SourceMap` keeps places under.
-            let is_number =
-                |name: &str, field: &Value| matches!(name, "block" | "id") && field.is_number();
+            // The numbers `rinx_ast::SourceMap` keeps places under. What is
+            // folded over several lines has none.
+            let is_number = |name: &str, field: &Value| {
+                matches!(name, "block" | "id") && (field.is_number() || field.is_null())
+            };
             fields.retain(|name, field| !is_position(field) && !is_number(name, field));
             for (node, texts) in [
                 ("Unknown", &["source"][..]),

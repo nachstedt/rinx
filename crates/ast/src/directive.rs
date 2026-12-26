@@ -92,6 +92,12 @@ pub enum Directive {
         /// `None` for the kinds titled by their own name.
         title: Option<Vec<InlineNode>>,
         collapsible: Option<bool>,
+        /// The `:class:` written beside the class of the kind.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        classes: Vec<String>,
+        /// The `:name:`, a reference target.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        name: Option<Named<TargetName>>,
         body: Vec<Node>,
     },
     /// Blocks in a `<div>` with `classes`: a fence of colons that names no
@@ -214,6 +220,12 @@ pub enum Directive {
         body: Vec<Node>,
     },
     SeeAlso {
+        /// The `:class:` written beside its own.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        classes: Vec<String>,
+        /// The `:name:`, a reference target.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        name: Option<Named<TargetName>>,
         body: Vec<Node>,
     },
     Glossary {

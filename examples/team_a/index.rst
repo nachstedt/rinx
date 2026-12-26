@@ -18,6 +18,17 @@ What happens when you log in
 If the second arrow of :ref:`login-flow` takes longer than a second, ask
 :ref:`Team B <team-b-index>`.
 
+.. admonition:: Before you call
+   :class: tip dropdown
+   :name: before-you-call
+
+   Look at the lamp on the server first. Red means that somebody knows.
+
+.. seealso::
+   :class: contacts
+
+   :ref:`before-you-call`, which saves most calls.
+
 The C library
 -------------
 

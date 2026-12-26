@@ -179,6 +179,8 @@ mod tests {
             title: None,
             collapsible: None,
             body: vec![diagram("nested-in-note")],
+            classes: Vec::new(),
+            name: None,
         })];
 
         // When
@@ -210,6 +212,8 @@ mod tests {
         // Given
         let nodes = vec![Node::directive(Directive::SeeAlso {
             body: vec![diagram("nested-in-seealso")],
+            classes: Vec::new(),
+            name: None,
         })];
 
         // When
@@ -415,11 +419,15 @@ mod tests {
                         title: None,
                         collapsible: None,
                         body: vec![diagram("deeply-nested")],
+                        classes: Vec::new(),
+                        name: None,
                     })],
                     block: None,
                 }],
                 classes: Vec::new(),
             }],
+            classes: Vec::new(),
+            name: None,
         })];
 
         // When
@@ -473,6 +481,8 @@ mod tests {
             Node::Comment,
             Node::directive(Directive::SeeAlso {
                 body: vec![Node::Transition { block: None }],
+                classes: Vec::new(),
+                name: None,
             }),
         ];
 

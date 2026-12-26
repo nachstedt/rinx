@@ -128,6 +128,8 @@ fn test_analyze_with_sites_records_a_target_nested_in_a_directive_body() {
             title: None,
             collapsible: None,
             body: vec![label(&mut map, "inside", Some(span_at(3, 14)))],
+            classes: Vec::new(),
+            name: None,
         })],
         &map,
     );

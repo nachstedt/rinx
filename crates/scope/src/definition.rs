@@ -289,7 +289,11 @@ mod tests {
         scope.python.set_module("pkg");
 
         // When
-        scope.apply_scope_directive(&Directive::SeeAlso { body: vec![] });
+        scope.apply_scope_directive(&Directive::SeeAlso {
+            body: vec![],
+            classes: Vec::new(),
+            name: None,
+        });
 
         // Then — the unrelated directive changed nothing
         assert_eq!(scope.python.qualify("f").qualified_name, "pkg.f");

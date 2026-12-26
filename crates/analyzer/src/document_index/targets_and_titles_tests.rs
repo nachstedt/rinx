@@ -581,6 +581,8 @@ fn test_analyze_registers_a_diagram_name_nested_in_an_admonition() {
             title: None,
             collapsible: None,
             body: vec![diagram_named(Some("nested-flow"))],
+            classes: Vec::new(),
+            name: None,
         })],
     );
 
@@ -743,6 +745,8 @@ fn test_analyze_finds_a_sectnum_directive_nested_in_an_admonition_body() {
             body: vec![Node::directive(Directive::Sectnum(
                 rinx_ast::SectnumOptions::default(),
             ))],
+            classes: Vec::new(),
+            name: None,
         })],
     );
 
@@ -1040,6 +1044,8 @@ fn test_analyze_records_the_title_of_a_heading_labelled_inside_a_directive_body(
         "guide.rst".to_string(),
         vec![Node::directive(Directive::SeeAlso {
             body: vec![label("inner"), heading("Inner")],
+            classes: Vec::new(),
+            name: None,
         })],
     );
 

@@ -144,6 +144,8 @@ fn test_analyze_registers_genindex_entry_for_index_directive_nested_in_admonitio
                 }],
                 id: "index-0".to_string(),
             })],
+            classes: Vec::new(),
+            name: None,
         })],
     );
 

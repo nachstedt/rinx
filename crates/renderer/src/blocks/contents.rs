@@ -482,6 +482,8 @@ mod tests {
                 local: true,
                 ..ContentsOptions::default()
             })],
+            classes: Vec::new(),
+            name: None,
         });
         let nodes = vec![
             heading(1, "Basics"),

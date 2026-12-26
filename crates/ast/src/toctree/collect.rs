@@ -49,6 +49,8 @@ mod tests {
         let nodes = vec![
             Node::directive(Directive::SeeAlso {
                 body: vec![Node::directive(Directive::Toctree(nested.clone()))],
+                classes: Vec::new(),
+                name: None,
             }),
             Node::directive(Directive::Toctree(last.clone())),
         ];
