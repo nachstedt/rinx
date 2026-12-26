@@ -420,29 +420,10 @@ fn test_every_name_option_and_value_completes_in_both_formats() {
     }
 }
 
-/// Every Markdown file of this repository's documentation and examples.
-fn repository_files() -> Vec<std::path::PathBuf> {
-    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let mut directories = vec![root.join("docs"), root.join("examples")];
-    let mut files = Vec::new();
-    while let Some(directory) = directories.pop() {
-        for entry in std::fs::read_dir(directory).expect("a directory") {
-            let path = entry.expect("an entry").path();
-            if path.is_dir() {
-                directories.push(path);
-            } else if path.extension().is_some_and(|suffix| suffix == "md") {
-                files.push(path);
-            }
-        }
-    }
-    files.sort();
-    files
-}
-
 #[test]
 fn test_no_cursor_in_the_repositorys_markdown_asks_for_many_parses() {
     // Given
-    let files = repository_files();
+    let files = repository_files("md");
     assert!(files.len() > 20);
 
     for file in files {
@@ -464,7 +445,7 @@ fn test_completion_answers_all_over_the_repositorys_markdown() {
     // Given
     let (workspace, mut state) = server("markdown_repository");
 
-    for (seed, file) in repository_files().into_iter().enumerate() {
+    for (seed, file) in repository_files("md").into_iter().enumerate() {
         let text = std::fs::read_to_string(&file).expect("a text");
         // What costs no parse is asked above; a long page would take minutes.
         let places: Vec<lsp_types::Position> = text

@@ -4,9 +4,10 @@
 //! They apply to the whole page, the lines above them included, so they are read
 //! before anything is lowered (MyST-Parser's `merge_file_level`).
 
+use std::collections::BTreeMap;
 use std::ops::Range;
 
-use rinx_ast::DiagnosticCode;
+use rinx_ast::{DiagnosticCode, Position};
 use rinx_markdown::{Block, BlockKind, FrontMatter, Options, Text, ZeroBasedPosition};
 use rinx_template::TemplateValue;
 
@@ -116,6 +117,41 @@ pub(super) fn read_page_head(blocks: &[Block], ctx: &ParseCtx<'_>) -> PageHead {
         config,
         faults,
     }
+}
+
+/// Where the front matter of the page `text` names each of its substitutions, as
+/// the parse of the page reads it: under `myst`, or at the top.
+#[must_use]
+pub fn front_matter_substitutions(text: &str) -> BTreeMap<String, Position> {
+    let text = rinx_markdown::normalize(text);
+    let Some(lines) = closed_front_matter_lines(&text) else {
+        return BTreeMap::new();
+    };
+    let head: Vec<&str> = text.lines().take(lines.end + 1).collect();
+    let head = head.join("\n");
+    let document = rinx_markdown::parse(&head, &Options::myst(1));
+    let Some(BlockKind::FrontMatter(FrontMatter { content, .. })) =
+        document.blocks.first().map(|it| &it.kind)
+    else {
+        return BTreeMap::new();
+    };
+    let Ok(yaml) = read_yaml(&content.joined()) else {
+        return BTreeMap::new();
+    };
+    let own = pair_of(&yaml, SETTINGS_KEY).and_then(|(_, own)| pair_of(own, SUBSTITUTIONS_KEY));
+    let Some((_, values)) = pair_of(&yaml, SUBSTITUTIONS_KEY).or(own) else {
+        return BTreeMap::new();
+    };
+    let YamlValue::Mapping(mapping) = &values.value else {
+        return BTreeMap::new();
+    };
+    let one_based = |at: usize| u32::try_from(at + 1).unwrap_or(u32::MAX);
+    let names = mapping.pairs().iter().filter_map(|(key, _)| {
+        let at = place_in(content, key.start)?;
+        let place = Position::new(one_based(at.line), one_based(at.column));
+        Some((field_name(&key.value), place))
+    });
+    names.collect()
 }
 
 /// Whether `value` is a mapping that is not empty.
@@ -286,6 +322,26 @@ mod tests {
     use super::*;
     use crate::document_head::DocumentHead;
     use crate::{AnchorDepth, SlugPreset, load_parser_config};
+
+    #[test]
+    fn test_front_matter_substitutions_says_where_each_is_named() {
+        // Given
+        let nested = "---\nmyst:\n  substitutions:\n    a: 1\n    \"b c\": x\n---\n\na: 1\n";
+        let on_top = "---\nsubstitutions: {a: 1}\n---\n";
+
+        // When / Then
+        let expected = [("a", 4, 5), ("b c", 5, 5)];
+        let expected =
+            expected.map(|(name, line, column)| (name.to_string(), Position::new(line, column)));
+        assert_eq!(front_matter_substitutions(nested), BTreeMap::from(expected));
+        assert_eq!(
+            front_matter_substitutions(on_top)["a"],
+            Position::new(2, 17)
+        );
+        for none in ["a", "---\na: [\n---\n", "---\nmyst: 1\n---\n", ""] {
+            assert!(front_matter_substitutions(none).is_empty(), "{none}");
+        }
+    }
 
     #[test]
     fn test_front_matter_lines_are_those_between_the_dashes() {

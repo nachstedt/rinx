@@ -938,6 +938,12 @@ impl<'a> ParseCtx<'a> {
     /// table. A comment before the table covers them.
     #[must_use]
     pub(crate) fn in_table_cell(&self) -> Self {
+        self.without_suppression_sites()
+    }
+
+    /// The same context, before whose blocks no `.. noqa:` can be written.
+    #[must_use]
+    pub(crate) fn without_suppression_sites(&self) -> Self {
         Self {
             writable_suppressions: false,
             ..*self

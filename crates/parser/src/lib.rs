@@ -49,7 +49,7 @@ pub use inline::{
     ExternalPrefix, RoleSpec, can_precede_inline_markup, is_fixed_role_name,
     is_simple_reference_name, read_role, role_specs, unsupported_role_names,
 };
-pub use myst::{SlugPreset, front_matter_lines, written_link_target};
+pub use myst::{SlugPreset, front_matter_lines, front_matter_substitutions, written_link_target};
 pub use parser_config::{
     AnchorDepth, Checkboxes, Fault as MystFault, IgnoredRoleFault, IgnoredRoles,
     InvalidIgnoredRole, MystConfig, MystTable, ParserConfig, Setting as MystSetting,

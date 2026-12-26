@@ -51,7 +51,9 @@ pub(in crate::directives) fn parse_list_table(
 
     let options = parse_list_table_options(&invocation.options, diagnostics, ctx);
 
-    let body_nodes = invocation.content().parse(section_levels, diagnostics);
+    // A comment beside the list would make it no list table.
+    let content = invocation.content().without_suppression_sites();
+    let body_nodes = content.parse(section_levels, diagnostics);
 
     let [
         Node::BulletList {

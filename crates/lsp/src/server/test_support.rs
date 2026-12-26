@@ -502,3 +502,46 @@ impl Workspace {
             .map(|params| codes(&params))
     }
 }
+
+/// Every file with `suffix` of this repository's documentation and examples.
+pub(super) fn repository_files(suffix: &str) -> Vec<PathBuf> {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let mut directories = vec![root.join("docs"), root.join("examples")];
+    let mut files = Vec::new();
+    while let Some(directory) = directories.pop() {
+        for entry in std::fs::read_dir(directory).expect("a directory") {
+            let path = entry.expect("an entry").path();
+            if path.is_dir() {
+                directories.push(path);
+            } else if path.extension().is_some_and(|found| found == suffix) {
+                files.push(path);
+            }
+        }
+    }
+    files.sort();
+    files
+}
+
+/// `text` with `edits` made in it, whose columns count UTF-16 units.
+pub(super) fn edited(text: &str, mut edits: Vec<lsp_types::TextEdit>) -> String {
+    let offset = |at: lsp_types::Position| {
+        let starts = std::iter::once(0).chain(text.match_indices('\n').map(|(at, _)| at + 1));
+        let start = starts.clone().nth(at.line as usize).expect("a line");
+        let mut units = 0;
+        let characters = text[start..].char_indices();
+        let mut before = characters.take_while(|(_, c)| {
+            let is_before = units < at.character;
+            units += u32::try_from(c.len_utf16()).expect("few");
+            is_before
+        });
+        let last = before.by_ref().last();
+        start + last.map_or(0, |(found, c)| found + c.len_utf8())
+    };
+    edits.sort_by_key(|edit| std::cmp::Reverse(edit.range.start));
+    let mut edited = text.to_string();
+    for edit in edits {
+        let range = offset(edit.range.start)..offset(edit.range.end);
+        edited.replace_range(range, &edit.new_text);
+    }
+    edited
+}

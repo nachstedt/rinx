@@ -1,6 +1,7 @@
 //! What of an open document folds, as `textDocument/foldingRange` answers
 //! it: each section from its title to its last line, each directive, comment,
-//! literal block and table over its own lines.
+//! literal block and table over its own lines, and in Markdown each item of a
+//! list, quote, front matter and HTML block too.
 //!
 //! Read from the blocks the parser recorded in the document's latest parse
 //! (`rinx_ast::SyntaxTable`), so a block folds exactly as far as the parser
@@ -87,7 +88,9 @@ fn block_range(block: &SyntaxBlock) -> Option<FoldingRange> {
     let kind = match block.kind {
         BlockKind::Heading { .. } | BlockKind::SectionEnd { .. } => return None,
         BlockKind::Comment => Some(FoldingRangeKind::Comment),
-        BlockKind::Directive | BlockKind::LiteralBlock | BlockKind::Table => None,
+        BlockKind::Directive | BlockKind::LiteralBlock | BlockKind::Table | BlockKind::Region => {
+            None
+        }
     };
     Some(line_range(
         block.lines.start.line.saturating_sub(1),

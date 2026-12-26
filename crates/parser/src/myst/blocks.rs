@@ -205,6 +205,18 @@ pub(super) struct Lowering<'t, 'd> {
     pub(super) diagnostics: &'d mut Diagnostics,
 }
 
+/// Whether an editor may fold `block` without there being another name for it.
+fn is_region(block: &Block) -> bool {
+    match &block.kind {
+        BlockKind::Fence(fence) => fence.character == FenceCharacter::Colon,
+        BlockKind::FrontMatter(_)
+        | BlockKind::BlockQuote(_)
+        | BlockKind::Alert(_)
+        | BlockKind::Html(_) => true,
+        _ => false,
+    }
+}
+
 /// Where the first character of `block` stands.
 fn first_character(block: &Block, ctx: &ParseCtx<'_>) -> Option<Position> {
     let start = block.start();
@@ -245,7 +257,12 @@ impl Lowering<'_, '_> {
                 let is_last = index + 1 == blocks.len();
                 self.check_transition(block, nodes.last(), is_last, ctx);
             }
-            let mut own = if let Some((fence, marker)) = directive_of(block, ctx) {
+            let directive = directive_of(block, ctx);
+            if directive.is_none() && is_region(block) {
+                let extent = self.lines.extent(block.start(), block.lines.end, ctx);
+                ctx.record_block(SyntaxBlockKind::Region, extent);
+            }
+            let mut own = if let Some((fence, marker)) = directive {
                 let options = if marker.is_braced {
                     Vec::new()
                 } else {

@@ -33,6 +33,7 @@ mod renames;
 mod run;
 mod scan;
 mod state;
+mod substitutions;
 
 #[cfg(test)]
 mod analysis_tests;
@@ -52,6 +53,8 @@ mod markdown_noqa_tests;
 mod markdown_project_tests;
 #[cfg(test)]
 mod markdown_rename_tests;
+#[cfg(test)]
+mod markdown_view_tests;
 #[cfg(test)]
 mod migrate_tests;
 #[cfg(test)]
@@ -89,6 +92,8 @@ mod references_tests;
 mod rename_tests;
 #[cfg(test)]
 mod render_tests;
+#[cfg(test)]
+mod repository_requests_tests;
 #[cfg(test)]
 mod semantic_tokens_tests;
 #[cfg(test)]

@@ -65,7 +65,7 @@ pub(crate) use attributes::quoted_attribute;
 pub(crate) use blocks::parse_markdown_blocks;
 pub use destination::written_link_target;
 pub(crate) use inlines::{markdown_name, read_markdown_text};
-pub use page_head::front_matter_lines;
+pub use page_head::{front_matter_lines, front_matter_substitutions};
 pub(crate) use refused::fence_source;
 pub use slugs::SlugPreset;
 pub(crate) use state::MarkdownState;

@@ -131,7 +131,7 @@ pub struct ServerState {
     /// Whether the client accepts `$/progress` reports.
     progress_supported: bool,
     /// Whether the client takes a definition as a link from the reference.
-    definition_links: bool,
+    pub(super) definition_links: bool,
     /// How the client takes a workspace edit.
     pub(super) edit_shape: EditShape,
     /// How the client takes a document's outline.
@@ -165,7 +165,7 @@ pub(super) struct TrackedDocument {
     pub(super) parsed: ParsedSource,
     /// The project the document is in, whose index it renders against —
     /// `None` for one in no project, which is never rendered.
-    project: Option<ProjectId>,
+    pub(super) project: Option<ProjectId>,
     /// Which parse this is, counted over every document.
     parse: u64,
     rendered: Option<Rendered>,
@@ -534,7 +534,8 @@ impl ServerState {
     /// [`Self::relation_id_at`]): where the built page would link it, from
     /// its project's index. Else the hover of a `.. toctree::` entry
     /// ([`Self::toc_entry_hover`]) or of an entity's own directive
-    /// ([`Self::entity_marker_hover`]), or `None` when the cursor is on none
+    /// ([`Self::entity_marker_hover`]), or of a value a substitution names
+    /// ([`Self::substitution_hover`]), or `None` when the cursor is on none
     /// of these, the reference would be drawn broken, or the document is not
     /// open or is in no project.
     pub(super) fn hover(&mut self, uri: &Uri, position: lsp_types::Position) -> Option<Hover> {
@@ -544,7 +545,8 @@ impl ServerState {
         else {
             return self
                 .toc_entry_hover(uri, position)
-                .or_else(|| self.entity_marker_hover(uri, position));
+                .or_else(|| self.entity_marker_hover(uri, position))
+                .or_else(|| self.substitution_hover(uri, position));
         };
         let located = written_at(
             &target,
@@ -904,7 +906,10 @@ impl ServerState {
             .or_else(|| self.relation_id_at(uri, position))
         {
             Some((range, target, project)) => (range, vec![target], project),
-            None => self.toc_entry_targets_at(uri, position)?,
+            None => match self.toc_entry_targets_at(uri, position) {
+                Some(found) => found,
+                None => return self.substitution_definition(uri, position),
+            },
         };
         let project = self.projects.get(&project)?;
         let locations = targets
@@ -927,7 +932,9 @@ impl ServerState {
         position: lsp_types::Position,
         include_declaration: bool,
     ) -> Option<Vec<lsp_types::Location>> {
-        let (targets, project) = self.use_targets_at(uri, position)?;
+        let Some((targets, project)) = self.use_targets_at(uri, position) else {
+            return self.substitution_references(uri, position, include_declaration);
+        };
         let project = self.projects.get_mut(&project)?;
         let mut texts: HashMap<PathBuf, Option<Cow<'_, str>>> = HashMap::new();
         let mut locations = Vec::new();
