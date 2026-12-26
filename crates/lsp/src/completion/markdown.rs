@@ -10,12 +10,19 @@
 //! [`option_line`] does the same for a directive's options.
 //!
 //! [`fences`] reads the fences around the cursor off the document's latest
-//! parse.
+//! parse, [`destination`] what a link names, and [`front_matter`] the keys at
+//! the top of the page.
 
+mod destination;
 mod fences;
+mod front_matter;
 mod opening;
 mod option_line;
+mod small_items;
 
+pub use destination::{Destination, DestinationContext, written_destination};
 pub use fences::{embedded_rst, is_fence_closed, longer_fences_around};
-pub use opening::{Opened, openings};
+pub use front_matter::{front_matter_at, front_matter_items};
+pub use opening::{Opened, ProbedLink, openings, probed_link};
 pub use option_line::option_line;
+pub use small_items::{language_items, markdown_role_insertion, scheme_items, substitution_items};

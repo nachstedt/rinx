@@ -29,7 +29,8 @@ case "$target" in
       -dict=dictionaries/rst.dict -max_len=4096 -max_total_time="$seconds"
     ;;
   lsp_session)
-    exec cargo fuzz run --target "$host" lsp_session "corpus/lsp_session" -- -max_total_time="$seconds"
+    exec cargo fuzz run --target "$host" lsp_session "corpus/lsp_session" -- \
+      -dict=dictionaries/markdown.dict -len_control=0 -max_len=1024 -max_total_time="$seconds"
     ;;
   # Real `conf.py` files as seeds, so the reader starts from the shapes
   # projects write.

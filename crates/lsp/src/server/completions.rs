@@ -23,7 +23,7 @@ use crate::reference_at::reference_at;
 use crate::uri::file_path;
 
 /// The characters whose typing opens something in Markdown alone.
-pub(super) const MARKDOWN_TRIGGERS: [&str; 1] = ["{"];
+pub(super) const MARKDOWN_TRIGGERS: [&str; 3] = ["{", "(", "#"];
 
 /// How many names of files one answer holds at most.
 const MOST_FILES: usize = 1000;

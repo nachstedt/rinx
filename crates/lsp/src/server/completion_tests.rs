@@ -85,7 +85,7 @@ fn test_initialize_result_announces_completion_on_its_trigger_characters() {
     else {
         panic!("completion announced with trigger characters");
     };
-    assert_eq!(triggers, ["`", "<", "/", ".", ":", " ", "{"]);
+    assert_eq!(triggers, ["`", "<", "/", ".", ":", " ", "{", "(", "#"]);
 }
 
 #[test]

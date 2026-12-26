@@ -7,19 +7,25 @@
 use std::sync::Arc;
 
 use lsp_types::{CompletionItem, Uri};
-use rinx_ast::{BlockKind, SourceFormat};
-use rinx_parser::{PrefixParse, front_matter_lines};
+use rinx_ast::{
+    BlockKind, InlineNode, MarkdownLink, Position, SourceFormat, resolve_from_document,
+};
+use rinx_parser::{MystConfig, PrefixParse, front_matter_lines};
 
 use super::completions::files_in;
 use super::projects::ProjectId;
 use super::state::ServerState;
 use crate::completion::{
-    DirectiveContext, DirectiveVocabulary, FenceRest, Opened, TextFormat, directive_items,
-    is_fence_closed, longer_fences_around, noqa_code_at, noqa_code_items, openings, option_line,
-    probe_text,
+    Destination, DestinationContext, DirectiveContext, DirectiveVocabulary, FenceRest, Opened,
+    ProbedLink, RoleContext, RoleNameContext, RoleVocabulary, TextFormat, directive_items,
+    file_items, front_matter_at, front_matter_items, is_fence_closed, is_scoped, language_items,
+    longer_fences_around, markdown_role_insertion, noqa_code_at, noqa_code_items, openings,
+    option_line, probe_text, probed_link, role_name_items, scheme_items, substitution_items,
+    written_destination,
 };
 use crate::diagnostics::parse_prefix;
 use crate::position::{char_index_of, line_range};
+use crate::reference_at::reference_at;
 
 /// Completion items, and whether the client is to ask again as more is typed.
 type Items = (Vec<CompletionItem>, bool);
@@ -64,8 +70,16 @@ impl ServerState {
             cursor,
             range: &|characters| line_range(written, position.line, characters.clone(), encoding),
         };
-        if front_matter_lines(&text).is_some_and(|within| line < within.end) {
-            return None;
+        if let Some(within) = front_matter_lines(&text)
+            && line < within.end
+        {
+            let context = within
+                .contains(&line)
+                .then(|| front_matter_at(&lines, &within, line, cursor))??;
+            return Some((
+                front_matter_items(&context, (place.range)(&context.replace)),
+                false,
+            ));
         }
         if let Some(context) = noqa_code_at(written, cursor, SourceFormat::Markdown) {
             let number = position.line + 1;
@@ -112,26 +126,55 @@ impl ServerState {
         text: &str,
         trigger: Option<&str>,
     ) -> Option<Items> {
+        let settings = self.projects.get(&place.project)?.model();
+        let settings = settings.parse_settings(Some(place.doc_path));
+        let library = &settings.config.myst;
+        let delimiters = (library.sub_delimiters.open, library.sub_delimiters.close);
         let syntax = &self.tracked.get(place.uri)?.parsed.source_map.syntax;
         let is_closed = is_fence_closed(place.lines, syntax, place.line);
         let written = place.lines[place.line];
-        for opening in openings(written, place.cursor, is_closed) {
-            // A list at each word would be in the way.
-            let is_argument = matches!(
-                opening.opened,
-                Opened::Directive(DirectiveContext::Argument(_))
-            );
-            if trigger == Some(" ") && !is_argument {
+        for opening in openings(written, place.cursor, delimiters, is_closed) {
+            // A list that opens by itself is in the way where none is wanted: at
+            // each word, below the backticks of a fence, behind a `<` in prose.
+            let is_wanted = match (&opening.opened, trigger) {
+                (Opened::Directive(DirectiveContext::Argument(_)), _) => true,
+                (Opened::Substitution(it), Some(" ")) => it.typed.is_empty(),
+                (Opened::Destination(it), Some(" ")) => it.typed.is_empty(),
+                (Opened::Destination(it), Some("<")) => it.angled,
+                (_, Some(" ")) => false,
+                (Opened::Language(_), trigger) => trigger.is_none(),
+                _ => true,
+            };
+            if !is_wanted {
                 continue;
             }
             let parsed = self.probe(place, text, &opening.finished_line)?;
             if !opening.is_read_in(&parsed, place.line) {
                 continue;
             }
-            let Opened::Directive(context) = &opening.opened;
-            return self.markdown_directive_items(place, context);
+            return match &opening.opened {
+                Opened::Directive(context) => self.markdown_directive_items(place, context),
+                Opened::Target(context) => self.markdown_target_items(place, context, &parsed),
+                Opened::Destination(context) => {
+                    self.destination_items(place, context, probed_link(&parsed.document)?)
+                }
+                Opened::Substitution(context) => {
+                    let config = parsed.page_myst.as_ref();
+                    let config = config.unwrap_or(self.library_myst(place)?);
+                    let range = (place.range)(&context.replace);
+                    Some((substitution_items(context, config, range), false))
+                }
+                Opened::RoleName(context) => self.markdown_role_items(place, context, &parsed),
+                Opened::Language(replace) => Some((language_items((place.range)(replace)), false)),
+            };
         }
         None
+    }
+
+    /// How the library of `place` has Markdown read.
+    fn library_myst(&self, place: &Place) -> Option<&MystConfig> {
+        let model = self.projects.get(&place.project)?.model();
+        Some(&model.parse_settings(Some(place.doc_path)).config.myst)
     }
 
     /// `text` up to the line of `place`, parsed with `finished` for that line. A
@@ -181,6 +224,120 @@ impl ServerState {
             if !edits.is_empty() {
                 for item in &mut items {
                     item.additional_text_edits = Some(edits.clone());
+                }
+            }
+        }
+        Some((items, incomplete))
+    }
+
+    /// The items for the target of the role that `parsed` has at `context`.
+    fn markdown_target_items(
+        &mut self,
+        place: &Place,
+        context: &RoleContext,
+        parsed: &PrefixParse,
+    ) -> Option<Items> {
+        let number = |at: usize| u32::try_from(at + 1).ok();
+        let at = Position::new(number(place.line)?, number(context.replace.start)?);
+        let reference = reference_at(&parsed.document, at)?;
+        let document = is_scoped(reference).then_some(&parsed.document);
+        let range = (place.range)(&context.replace);
+        let node = (document, reference);
+        self.targets_of(place.uri, place.project, node, &context.typed, range)
+    }
+
+    /// The items for a role's name, with the roles defined above it.
+    fn markdown_role_items(
+        &self,
+        place: &Place,
+        context: &RoleNameContext,
+        parsed: &PrefixParse,
+    ) -> Option<Items> {
+        let model = self.projects.get(&place.project)?.model();
+        let settings = model.parse_settings(Some(place.doc_path));
+        let vocabulary = RoleVocabulary {
+            domain: settings.domain,
+            schema: &settings.schema,
+            in_force: &parsed.roles,
+        };
+        let range = (place.range)(&context.replace);
+        let items = role_name_items(&context.typed, &vocabulary, range, &|name| {
+            markdown_role_insertion(name, context.closed, self.completion.format)
+        });
+        Some((items, false))
+    }
+
+    /// The items for the destination `context` of a `link`: what the index has of
+    /// the kind it names, and the files beside the document.
+    fn destination_items(
+        &mut self,
+        place: &Place,
+        context: &DestinationContext,
+        link: ProbedLink,
+    ) -> Option<Items> {
+        let source_root = self
+            .projects
+            .get(&place.project)?
+            .model()
+            .source_root
+            .clone();
+        let files = |typed: &str, range| {
+            let list = |directory: &str| {
+                files_in(&source_root, place.doc_path, &directory.replace("%20", " "))
+            };
+            file_items(typed, range, &list)
+        };
+        let (mut items, incomplete) = match (link, context.destination()?) {
+            (ProbedLink::Link, Destination::Scheme) => {
+                return Some((
+                    scheme_items(&context.typed, (place.range)(&context.written)),
+                    false,
+                ));
+            }
+            (ProbedLink::Image, Destination::Named { before: 0, kind })
+                if !kind.to_string().starts_with('#') =>
+            {
+                (
+                    files(&context.typed, (place.range)(&context.written)),
+                    false,
+                )
+            }
+            (ProbedLink::Image, _) => return None,
+            (ProbedLink::Link, Destination::Named { kind, before }) => {
+                let start = context.written.start + before;
+                let range = (place.range)(&(start..context.written.end));
+                let typed = context.typed.get(before..)?.replace("%20", " ");
+                let takes_files = matches!(
+                    kind,
+                    rinx_ast::MarkdownTarget::Path(_) | rinx_ast::MarkdownTarget::File(_)
+                ) && !typed.contains('#');
+                let reference = InlineNode::MarkdownLink(Box::new(MarkdownLink {
+                    text: Vec::new(),
+                    target: kind,
+                    title: None,
+                    classes: Vec::new(),
+                    span: None,
+                }));
+                let node = (None, &reference);
+                let (mut items, incomplete) =
+                    self.targets_of(place.uri, place.project, node, &typed, range)?;
+                if takes_files {
+                    let named = |label: &str| resolve_from_document(label, place.doc_path);
+                    let documents: std::collections::BTreeSet<_> =
+                        items.iter().map(|item| named(&item.label)).collect();
+                    let mut files = files(&typed, range);
+                    files.retain(|file| !documents.contains(&named(&file.label)));
+                    items.append(&mut files);
+                }
+                (items, incomplete)
+            }
+        };
+        for item in &mut items {
+            if let Some(lsp_types::CompletionTextEdit::Edit(edit)) = &mut item.text_edit {
+                let written = written_destination(&edit.new_text, context.angled);
+                if written != edit.new_text {
+                    item.filter_text = Some(written.clone());
+                    edit.new_text = written;
                 }
             }
         }

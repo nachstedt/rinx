@@ -132,6 +132,36 @@ const TWINS: &[Twin] = &[
         markdown: ("```{image} my¦\n```", "```{image} my pic.png\n```"),
     },
     Twin {
+        label: "term",
+        rst: ("é😀 :te¦", "é😀 :term:`$1`$0"),
+        markdown: ("é😀 {te¦", "é😀 {term}`$1`$0"),
+    },
+    Twin {
+        label: "install",
+        rst: ("é😀 :ref:`in¦` b", "é😀 :ref:`install` b"),
+        markdown: ("é😀 {ref}`in¦` b", "é😀 {ref}`install` b"),
+    },
+    Twin {
+        label: "install",
+        rst: (":ref:`Text <ins¦", ":ref:`Text <install"),
+        markdown: ("{ref}`Text <ins¦", "{ref}`Text <install"),
+    },
+    Twin {
+        label: "../guide",
+        rst: (":doc:`¦`", ":doc:`../guide`"),
+        markdown: ("{doc}`¦`", "{doc}`../guide`"),
+    },
+    Twin {
+        label: "bread",
+        rst: (":term:`b¦", ":term:`bread"),
+        markdown: ("{term}`b¦", "{term}`bread"),
+    },
+    Twin {
+        label: "Oven",
+        rst: (":py:class:`O¦`", ":py:class:`Oven`"),
+        markdown: ("{py:class}`O¦`", "{py:class}`Oven`"),
+    },
+    Twin {
         label: "toctree.missing-document",
         rst: (".. noqa: to¦", ".. noqa: toctree.missing-document"),
         markdown: ("% noqa: to¦", "% noqa: toctree.missing-document"),
@@ -206,6 +236,39 @@ fn test_markdown_completes_what_only_it_has() {
             "left",
             "```{image} a\n---\nalign: left\n---\n```",
         ),
+        // Links.
+        ("é😀 [a](¦) b", "../guide.md", "é😀 [a](../guide.md) b"),
+        ("[a](b¦", "b.rst", "[a](b.rst"),
+        ("[a](/¦", "/guide.md", "[a](/guide.md"),
+        (
+            "[a](../guide.md#fi¦)",
+            "../guide.md#first-steps",
+            "[a](../guide.md#first-steps)",
+        ),
+        (
+            "## My part\n\n[a](#m¦)",
+            "my-part",
+            "## My part\n\n[a](#my-part)",
+        ),
+        ("[a](#in¦)", "install", "[a](#install)"),
+        ("[a](my¦)", "my pic.png", "[a](my%20pic.png)"),
+        ("[a](<my p¦>)", "my pic.png", "[a](<my pic.png>)"),
+        ("![a](m¦)", "my pic.png", "![a](my%20pic.png)"),
+        ("[a]: ../g¦", "../guide.md", "[a]: ../guide.md"),
+        ("<pro¦", "project:", "<project:"),
+        ("<project:#in¦>", "install", "<project:#install>"),
+        ("<project:../g¦>", "../guide.md", "<project:../guide.md>"),
+        ("<path:m¦>", "my pic.png", "<path:my%20pic.png>"),
+        // The rest.
+        ("{{¦", "product", "{{ product }}"),
+        (
+            "---\nmyst:\n  substitutions:\n    own: 1\n---\n\na {{ o¦ }}",
+            "own",
+            "---\nmyst:\n  substitutions:\n    own: 1\n---\n\na {{ own }}",
+        ),
+        ("---\nor¦\n---\n", "orphan", "---\norphan: \n---\n"),
+        ("---\nor¦", "orphan", "---\norphan: "),
+        ("```py¦\n```", "python", "```python\n```"),
         (
             "> ```{eval-rst}\n> :re¦\n> ```",
             "ref",
@@ -273,6 +336,17 @@ fn test_a_trigger_opens_the_list_where_something_may_follow() {
     let mut server = server("markdown_triggers");
     let cases = [
         ("```{¦", "{"),
+        ("a {¦", "{"),
+        ("a {{¦", "{"),
+        ("a {{ ¦", " "),
+        ("{ref}`¦", "`"),
+        ("{ref}`a <¦", "<"),
+        ("[a](¦", "("),
+        ("[a](<¦", "<"),
+        ("[a](#¦", "#"),
+        ("[a](/¦", "/"),
+        ("[a]: ¦", " "),
+        ("<project:¦", ":"),
         ("```{image} ¦", " "),
         ("```{image} a\n:¦", ":"),
         ("```{image} a\n:align: ¦", " "),
@@ -312,6 +386,15 @@ fn test_every_name_option_and_value_completes_in_both_formats() {
     let (rst, mut markdown) = both(".. ¦", "```{¦");
     markdown.retain(|name| name != "eval-rst");
     assert_eq!(rst, markdown);
+    let (rst, markdown) = both(":¦", "{¦");
+    assert!(rst.len() > 20);
+    assert_eq!(rst, markdown);
+    for role in [
+        "ref", "doc", "term", "any", "numref", "eq", "py:class", "option",
+    ] {
+        let (rst, markdown) = both(&format!(":{role}:`¦`"), &format!("{{{role}}}`¦`"));
+        assert_eq!(rst, markdown, "{role}");
+    }
     for spec in rinx_parser::directive_specs() {
         let name = spec.names[0];
         let (rst, markdown) = both(
@@ -367,7 +450,7 @@ fn test_no_cursor_in_the_repositorys_markdown_asks_for_many_parses() {
         for line in text.lines() {
             for cursor in 0..=line.chars().count() {
                 // When — each opening costs a parse
-                let found = crate::completion::openings(line, cursor, false);
+                let found = crate::completion::openings(line, cursor, ('{', '}'), false);
 
                 // Then
                 assert!(found.len() <= 4, "{}: {line}", file.display());

@@ -37,10 +37,14 @@ pub use directive_context::{
 pub use directive_items::{
     DirectiveVocabulary, ItemStyle, TextFormat, directive_items, relation_target_at,
 };
+pub use file_items::file_items;
 pub use markdown::{
-    Opened, embedded_rst, is_fence_closed, longer_fences_around, openings, option_line,
+    Destination, DestinationContext, Opened, ProbedLink, embedded_rst, front_matter_at,
+    front_matter_items, is_fence_closed, language_items, longer_fences_around,
+    markdown_role_insertion, openings, option_line, probed_link, scheme_items, substitution_items,
+    written_destination,
 };
 pub use noqa_codes::{noqa_code_at, noqa_code_items};
-pub use role_name_context::role_name_at;
+pub use role_name_context::{RoleNameContext, role_name_at};
 pub use role_name_items::{RoleVocabulary, role_name_insertion, role_name_items};
 pub use targets::{PLACEHOLDER, TargetQuestion, is_scoped, probe_text, target_items};

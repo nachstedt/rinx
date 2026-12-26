@@ -48,10 +48,11 @@ pub fn initialize_result(
             // A role's target opens with a backtick, a titled one's with `<`,
             // and a `:doc:` name turns absolute with `/`; a directive's name
             // follows the `..` of its marker, and an option's name the `:`
-            // opening its line. In Markdown a name follows a `{`.
+            // opening its line. In Markdown a name follows a `{`, a
+            // destination a `(`, and a label or heading a `#`.
             completion_provider: Some(CompletionOptions {
                 trigger_characters: Some(
-                    ["`", "<", "/", ".", ":", " ", "{"]
+                    ["`", "<", "/", ".", ":", " ", "{", "(", "#"]
                         .map(String::from)
                         .to_vec(),
                 ),

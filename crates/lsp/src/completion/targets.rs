@@ -83,6 +83,7 @@ pub fn target_items(question: &TargetQuestion<'_>) -> (Vec<CompletionItem>, bool
     let asking = Asking {
         doc_path: question.doc_path,
         absolute: question.typed.starts_with('/'),
+        typed: question.typed,
     };
     let found = candidates(question.reference, question.index, question.schema, &asking);
     select::select(

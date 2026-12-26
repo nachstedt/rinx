@@ -13,8 +13,14 @@ use rinx_ast::SourceFormat;
 /// `..` to climb out of a directory.
 #[must_use]
 pub fn relative_doc_name(doc_path: &str, target: &str) -> String {
+    relative_path(doc_path, written_stem(target))
+}
+
+/// The path of the file at `target` from the directory of `doc_path`.
+#[must_use]
+pub fn relative_path(doc_path: &str, target: &str) -> String {
     let directory = Path::new(doc_path).parent().unwrap_or(Path::new(""));
-    let target = Path::new(written_stem(target));
+    let target = Path::new(target);
     let relative = pathdiff::diff_paths(target, directory).unwrap_or_else(|| target.into());
     relative
         .components()
@@ -48,6 +54,13 @@ fn written_stem(target: &str) -> &str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_relative_path_keeps_the_suffix() {
+        // When / Then
+        assert_eq!(relative_path("guide/a.md", "b/c.md"), "../b/c.md");
+        assert_eq!(relative_path("a.md", "b.md"), "b.md");
+    }
     use proptest::prelude::*;
     use rinx_toctree::resolve_document;
     use std::collections::BTreeSet;
