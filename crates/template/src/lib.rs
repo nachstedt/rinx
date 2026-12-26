@@ -57,6 +57,7 @@
 //!   write the same include name mean the same template.
 
 mod error;
+mod limits;
 mod loader;
 mod marker;
 mod render;

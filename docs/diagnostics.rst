@@ -2342,7 +2342,8 @@ jinja.render-error
 ~~~~~~~~~~~~~~~~~~
 
 A template that failed to render for a reason that is neither a syntax error
-nor an undefined value.
+nor an undefined value, such as a loop that takes too much work or a page that
+becomes larger than 8 MB.
 
 jinja.template-not-found
 ~~~~~~~~~~~~~~~~~~~~~~~~
