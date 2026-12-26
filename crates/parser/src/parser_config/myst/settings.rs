@@ -96,6 +96,9 @@ fn set_value<P>(
         "strikethrough_single_tilde" => {
             read_flag(setting).map(|on| turn(&mut config.variants, Feature::SingleTilde, on))
         }
+        "linkify_fuzzy_links" => {
+            read_flag(setting).map(|on| turn(&mut config.variants, Feature::FuzzyLinks, on))
+        }
         "dmath_allow_labels" => {
             read_flag(setting).map(|on| turn(&mut config.variants, Feature::MathLabels, on))
         }

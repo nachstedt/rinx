@@ -175,7 +175,7 @@ fn close_label(state: &mut State, named: Pair, label: Pair) -> bool {
     let target = reference(state, labelled, form);
     if let (Some(kind), Some(target)) = (named.open.allowed_kind(), target) {
         // What was read as the content of the brackets is a label.
-        state.tokens.truncate(label.open.token);
+        state.forget_tokens(label.open.token);
         let is_before = |refused: &Range<usize>| refused.start < label.open.content;
         let kept = state.refused.partition_point(is_before);
         state.refused.truncate(kept);

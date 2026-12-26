@@ -35,6 +35,7 @@ mod html_syntax;
 mod inline_tree;
 mod inlines;
 mod link_syntax;
+mod linkify;
 mod normalize;
 mod options;
 mod punycode;

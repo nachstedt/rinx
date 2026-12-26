@@ -243,9 +243,11 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
    ``image``, ``lheading``, ``link``, ``list``, ``myst_block_break``,
    ``myst_line_comment``, ``myst_role``, ``myst_target``, ``newline``,
    ``reference``, ``table``. ``["code"]``, for example, lets text be indented by
-   four spaces or more. ``amsmath``, ``colon_fence``, ``deflist``, ``replacements``,
-   ``smartquotes``, ``strikethrough``, and ``math_block`` and ``math_inline``, the two
-   halves of ``dollarmath``, turn an extension below off for one page.
+   four spaces or more. ``amsmath``, ``colon_fence``, ``deflist``, ``linkify``,
+   ``replacements``, ``smartquotes`` and ``strikethrough`` turn an extension below off
+   for one page, ``math_block`` and ``math_inline`` half of ``dollarmath``, and
+   ``gfm_autolink_www``, ``gfm_autolink_protocol`` and ``gfm_autolink_email`` a part of
+   ``gfm_autolink``.
 ``enable_extensions``
    Syntax that is not read by default, as a list of these names:
 
@@ -271,6 +273,17 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
       ``$$x^2$$`` on lines of its own, where ``$$ (name)`` at the end numbers it
       for ``{eq}`name``` and ``[](#name)``. A ``\$`` is a dollar sign. In
       ``$5 and $10`` the ``5 and`` would be a formula, but for the settings below.
+   ``gfm_autolink``
+      An address is a link without angle brackets, as on GitHub: ``www.example.org``,
+      ``https://example.org``, ``me@example.org`` and those starting with ``mailto:``
+      or ``xmpp:``. It ends at the next space or before punctuation at its end.
+      Before it stands a space, ``(``, ``*``, ``_`` or ``~``.
+   ``linkify``
+      The same for more addresses, and next to most punctuation: also ``ftp:``,
+      ``//example.org`` and, without any scheme, ``example.org/page``. The last
+      needs one of a few common endings, such as ``.org`` and ``.info``, or one of
+      two letters for a country, so ``README.md`` and ``build.rs`` are links as well.
+      ``linkify_fuzzy_links`` turns these off.
    ``replacements``
       A few characters stand for a sign: ``(c)``, ``(r)`` and ``(tm)`` for ©, ® and
       ™, ``+-`` for ±, and ``..`` and more periods for …. Of ``????`` and ``,,`` three
@@ -295,6 +308,9 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
 ``dmath_double_inline``
    Set to ``true``, ``$$x$$`` within a sentence is a formula too, set on a line of
    its own. The default is ``false``.
+``linkify_fuzzy_links``
+   Set to ``false``, ``linkify`` leaves ``example.org`` alone, but not
+   ``me@example.org`` and ``//example.org``. The default is ``true``.
 ``strikethrough_single_tilde``
    Set to ``true``, ``strikethrough`` takes one ``~`` for ``~~`` as well, and
    three or more are text.

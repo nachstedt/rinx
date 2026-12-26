@@ -28,8 +28,8 @@ use crate::SlugPreset;
 pub struct MystConfig {
     /// `enable_extensions`: what is read besides what always is.
     pub extensions: Syntax,
-    /// `colon_fence_exact_match`, `strikethrough_single_tilde` and those that
-    /// start with `dmath_`: what changes how an extension reads.
+    /// `colon_fence_exact_match`, `strikethrough_single_tilde`,
+    /// `linkify_fuzzy_links` and those that start with `dmath_`: what changes how an extension reads.
     pub variants: Syntax,
     /// `disable_syntax`: what is not read, by the names of markdown-it's rules.
     pub disabled_syntax: Syntax,
@@ -81,7 +81,8 @@ impl Default for MystConfig {
             variants: Syntax::NONE
                 .with(Feature::MathLabels)
                 .with(Feature::MathSpaces)
-                .with(Feature::MathDigits),
+                .with(Feature::MathDigits)
+                .with(Feature::FuzzyLinks),
             disabled_syntax: Syntax::NONE,
             heading_anchors: AnchorDepth::default(),
             heading_slug_func: SlugPreset::default(),
@@ -153,12 +154,13 @@ mod tests {
         assert!(!config.heading_anchors.covers(1));
         assert_eq!(config.heading_slug_func, SlugPreset::Github);
         assert!(config.heading_anchors_html_ids && !config.all_links_external);
-        let of_math = [
+        let variants = [
             Feature::MathLabels,
             Feature::MathSpaces,
             Feature::MathDigits,
+            Feature::FuzzyLinks,
         ];
-        assert_eq!(config.variants, Syntax::from_iter(of_math));
+        assert_eq!(config.variants, Syntax::from_iter(variants));
     }
 
     #[test]
@@ -171,7 +173,7 @@ mod tests {
                     colon_fence_exact_match = true\nenable_checkboxes = true\n\
                     strikethrough_single_tilde = true\ndmath_double_inline = true\n\
                     dmath_allow_labels = false\ndmath_allow_space = false\n\
-                    dmath_allow_digits = false\n";
+                    dmath_allow_digits = false\nlinkify_fuzzy_links = false\n";
 
         // When / Then
         assert_eq!(

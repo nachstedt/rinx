@@ -273,6 +273,12 @@
 "---"
 "?..."
 "'a' "
+"http://a.de/"
+"www.a.b"
+"a@b.de"
+"a.de"
+"xmpp:"
+"</a>"
 "~"
 
 # LaTeX that nests, which the build hands to a recursive reader.

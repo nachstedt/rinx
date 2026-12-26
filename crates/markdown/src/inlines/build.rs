@@ -4,19 +4,22 @@
 //! nested any number of times is safe, and nests in the tree only as deep as
 //! allowed.
 
+use std::iter::Peekable;
 use std::ops::Range;
+use std::vec;
 
 use super::backticks;
 use super::emphasis::{Effect, Role};
 use super::link::{Target, Written};
-use super::replacements;
+use super::linkify::within_anchors;
 use super::state::{LinkKind, Token, TokenKind};
+use super::text_pieces::{Piece, pieces};
 use crate::definitions::LinkTitle;
 use crate::inline_tree::{
     self, Autolink, Code, Inline, InlineKind, InlineMath, Inlines, Link, LinkDestination,
     LinkTarget,
 };
-use crate::options::{Feature, Options};
+use crate::options::{Feature, Options, Syntax};
 use crate::text::{TextPositions, ZeroBasedPosition, ZeroBasedSpan};
 
 /// The tree of `tokens`, which were read from `source`. `roles` are those of
@@ -35,16 +38,22 @@ pub(super) fn build<'a>(
     refused: Vec<Range<usize>>,
     options: &Options,
 ) -> Inlines<'a> {
+    let has_links = options.syntax.has(Feature::Linkify);
+    let anchors = has_links.then(|| within_anchors(source, &tokens));
+    let anchors = anchors.unwrap_or_default().into_iter().peekable();
     let mut builder = Builder {
         source,
         positions,
         nesting_left: options.nesting_left,
-        has_replacements: options.syntax.has(Feature::Replacements),
+        syntax: options.syntax,
+        anchors,
         nodes: Vec::new(),
         text: 0..0,
+        character_end: None,
         open: Vec::new(),
         depth: 0,
         images: 0,
+        links: 0,
         too_deep: None,
     };
     let mut roles = roles.iter().copied();
@@ -88,14 +97,8 @@ enum ContainerKind {
 }
 
 impl ContainerKind {
-    const fn is_image(&self) -> bool {
-        matches!(
-            self,
-            Self::Link {
-                kind: LinkKind::Image,
-                ..
-            }
-        )
+    fn is(&self, wanted: LinkKind) -> bool {
+        matches!(self, Self::Link { kind, .. } if *kind == wanted)
     }
 }
 
@@ -104,18 +107,24 @@ struct Builder<'t, 'a> {
     source: &'t str,
     positions: &'t TextPositions<'a>,
     nesting_left: usize,
-    /// Whether [`Feature::Replacements`] is read.
-    has_replacements: bool,
+    syntax: Syntax,
+    /// The parts of the text that stand in links of HTML, as far as they are
+    /// still to come.
+    anchors: Peekable<vec::IntoIter<Range<usize>>>,
     /// The nodes in the innermost container that is kept.
     nodes: Vec<Inline<'a>>,
     /// The bytes of text not made a node yet.
     text: Range<usize>,
+    /// Where the last escaped character or entity ends.
+    character_end: Option<usize>,
     /// The open containers, the innermost last.
     open: Vec<Container<'a>>,
     /// How many of them are kept.
     depth: usize,
     /// How many of those are images.
     images: usize,
+    /// How many are links.
+    links: usize,
     /// The first container that is not kept although it would have an effect.
     too_deep: Option<Range<usize>>,
 }
@@ -182,11 +191,20 @@ impl<'a> Builder<'_, 'a> {
                 kind,
                 address: written[1..written.len() - 1].to_string(),
             }),
+            TokenKind::Address(kind) => InlineKind::Autolink(Autolink {
+                kind,
+                address: written.to_string(),
+            }),
             TokenKind::Html => InlineKind::Html(written.to_string()),
             TokenKind::SoftBreak => InlineKind::SoftBreak,
             TokenKind::HardBreak => InlineKind::HardBreak,
         };
+        let is_character = matches!(kind, InlineKind::Escaped(_) | InlineKind::Entity(_));
+        let end = range.end;
         self.push(range, kind);
+        if is_character {
+            self.character_end = Some(end);
+        }
     }
 
     /// Adds the character at byte `at`, which is a `*`, `_` or `~`.
@@ -214,18 +232,38 @@ impl<'a> Builder<'_, 'a> {
     fn flush_text(&mut self) {
         let text = std::mem::replace(&mut self.text, 0..0);
         let mut at = text.start;
-        if self.has_replacements && self.images == 0 {
-            for (range, sign) in replacements::find(&self.source[text.clone()]) {
+        if self.images == 0 {
+            let follows_character = self.character_end == Some(at);
+            let syntax = self.syntax_at(at);
+            for (range, piece) in pieces(&self.source[text.clone()], syntax, follows_character) {
                 let range = text.start + range.start..text.start + range.end;
                 self.push_slices(at..range.start);
                 at = range.end;
+                let kind = match piece {
+                    Piece::Sign(sign) => InlineKind::Typeset(sign),
+                    Piece::Address(kind) => InlineKind::Autolink(Autolink {
+                        kind,
+                        address: self.source[range.clone()].to_string(),
+                    }),
+                };
                 if let Some(span) = self.span(range) {
-                    let kind = InlineKind::Typeset(sign);
                     self.nodes.push(Inline { span, kind });
                 }
             }
         }
         self.push_slices(at..text.end);
+    }
+
+    /// The rules for the text at `at`, which is behind all that was asked about
+    /// before: no address in a link is one of its own.
+    fn syntax_at(&mut self, at: usize) -> Syntax {
+        while self.anchors.next_if(|anchor| anchor.end <= at).is_some() {}
+        let is_in_anchor = self.anchors.peek().is_some_and(|anchor| anchor.start <= at);
+        if self.links > 0 || is_in_anchor {
+            self.syntax.without(Feature::Linkify)
+        } else {
+            self.syntax
+        }
     }
 
     /// Adds a node for each piece of the source that the bytes `text` are.
@@ -254,12 +292,13 @@ impl<'a> Builder<'_, 'a> {
     /// Starts a container at byte `start`.
     fn open(&mut self, start: usize, kind: ContainerKind) {
         self.flush_text();
-        let is_image = kind.is_image();
+        let is_image = kind.is(LinkKind::Image);
         // One level more for an image, whose content then has none.
         let allowed = self.nesting_left.saturating_add(usize::from(is_image));
         let kept = if self.depth < allowed {
             self.depth += 1;
             self.images += usize::from(is_image);
+            self.links += usize::from(kind.is(LinkKind::Link));
             let before = std::mem::take(&mut self.nodes);
             Some(Kept { kind, before })
         } else {
@@ -284,7 +323,8 @@ impl<'a> Builder<'_, 'a> {
             return;
         };
         self.depth -= 1;
-        self.images -= usize::from(kind.is_image());
+        self.images -= usize::from(kind.is(LinkKind::Image));
+        self.links -= usize::from(kind.is(LinkKind::Link));
         let content = std::mem::replace(&mut self.nodes, before);
         let kind = match kind {
             ContainerKind::Marked(Effect::Emphasis) => InlineKind::Emphasis(content),

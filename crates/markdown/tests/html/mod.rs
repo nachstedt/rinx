@@ -8,7 +8,7 @@ mod plain_text;
 use rinx_markdown::{
     Alert, Alignment, Block, BlockKind, DefinitionList, Document, FenceCharacter, Inline,
     InlineKind, Link, LinkDefinitions, List, ListKind, MathBlock, Options, Table, TableRow, Text,
-    normalize, normalize_link, normalize_link_text, parse, parse_inline,
+    normalize, normalize_link, parse, parse_inline,
 };
 
 /// The HTML of `source`, read with `options`.
@@ -283,7 +283,7 @@ impl Writer<'_> {
                 }
                 InlineKind::Autolink(autolink) => {
                     let destination = escaped(&normalize_link(&autolink.destination()));
-                    let text = escaped(&normalize_link_text(&autolink.address));
+                    let text = escaped(&autolink.text());
                     self.write(&["<a href=\"", &destination, "\">", &text, "</a>"]);
                 }
                 InlineKind::Html(html) => self.write(&[html]),

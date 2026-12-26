@@ -1367,3 +1367,92 @@ One of the two (+smartquotes +replacements -replacements)
 paragraph 0-1 "\"a...\""
 = "“a...”"
 .
+
+Addresses without brackets (+linkify)
+.
+See https://example.org/a_b_(c), http://a b.org. //c.de/?a=&amp; mailto:d@e "f@g.com" h@i xhttp://j.k l.m
+
+example.org/*n* *example.org* `example.org` \example.org http\://example.org <b title="example.org"> \*example.org
+
+[example.org](/u) ![example.org *a*](/u) <a href="/u">example.org</a> <https://example.org> {a}`example.org`
+
+| example.org\|a | http://a\|b.org |
+| --- | --- |
+
+[http://a.b/*c*&amp;](/u) [http://a.b/*c*]
+.
+paragraph 0-1 "See https://example.org/a_b_(c), http://a b.org. //c.de/?a=&amp; mailto:d@e \"f@g.com\" h@i xhttp://j.k l.m"
+= "See " autolink "https://example.org/a_b_(c)" "https://example.org/a_b_(c)" ", " autolink "http://a" "http://a" " " autolink "http://b.org" "b.org" ". " autolink "//c.de/?a=" "//c.de/?a=" entity "&" " " autolink "mailto:d@e" "mailto:d@e" " \"" autolink "mailto:f@g.com" "f@g.com" "\" h@i xhttp://j.k l.m"
+paragraph 2-3 "example.org/*n* *example.org* `example.org` \\example.org http\\://example.org <b title=\"example.org\"> \\*example.org"
+= autolink "http://example.org/" "example.org/" em( "n" ) " " em( autolink "http://example.org" "example.org" ) " " ` "example.org" " \\example.org http" escaped ":" "//example.org " html "<b title=\"example.org\">" " " escaped "*" "example.org"
+paragraph 4-5 "[example.org](/u) ![example.org *a*](/u) <a href=\"/u\">example.org</a> <https://example.org> {a}`example.org`"
+= link "/u" ""( "example.org" ) " " image "/u" ""( "example.org " em( "a" ) ) " " html "<a href=\"/u\">" "example.org" html "</a>" " " autolink "https://example.org" "https://example.org" " " role a "example.org"
+table 6-8
+ row 6-7
+  cell 6-7 "example.org|a"
+  = "example.org|a"
+  cell 6-7 "http://a|b.org"
+  = autolink "http://a%7Cb.org" "http://a|b.org"
+paragraph 9-10 "[http://a.b/*c*&amp;](/u) [http://a.b/*c*]"
+= link "/u" ""( "http://a.b/" em( "c" ) entity "&" ) " [" autolink "http://a.b/*c" "http://a.b/*c" "*]"
+.
+
+Addresses with a scheme only (+linkify -linkify_fuzzy_links)
+.
+example.org me@example.org https://example.org //example.org
+.
+paragraph 0-1 "example.org me@example.org https://example.org //example.org"
+= "example.org " autolink "mailto:me@example.org" "me@example.org" " " autolink "https://example.org" "https://example.org" " " autolink "//example.org" "//example.org"
+.
+
+The rule turned off (+linkify -linkify)
+.
+https://example.org
+.
+paragraph 0-1 "https://example.org"
+= "https://example.org"
+.
+
+Addresses as on GitHub (+gfm_autolink)
+.
+www.example.org/a(b), (www.example.org/c)) https://d me@example.org mailto:e@f.g/h xmpp:e@f.g/h, ftp://i.j
+
+*www.example.org* "www.example.org" [www.example.org](/u) \www.example.org <a>www.example.org</a> example.org
+.
+paragraph 0-1 "www.example.org/a(b), (www.example.org/c)) https://d me@example.org mailto:e@f.g/h xmpp:e@f.g/h, ftp://i.j"
+= autolink "http://www.example.org/a(b)" "www.example.org/a(b)" ", (" autolink "http://www.example.org/c" "www.example.org/c" ")) " autolink "https://d" "https://d" " " autolink "mailto:me@example.org" "me@example.org" " " autolink "mailto:e@f.g" "mailto:e@f.g" "/h " autolink "xmpp:e@f.g/h" "xmpp:e@f.g/h" ", ftp://i.j"
+paragraph 2-3 "*www.example.org* \"www.example.org\" [www.example.org](/u) \\www.example.org <a>www.example.org</a> example.org"
+= em( autolink "http://www.example.org" "www.example.org" ) " \"www.example.org\" " link "/u" ""( "www.example.org" ) " \\www.example.org " html "<a>" "www.example.org" html "</a>" " example.org"
+.
+
+Without one of its rules (+gfm_autolink -gfm_autolink_www)
+.
+www.example.org http://example.org me@example.org
+.
+paragraph 0-1 "www.example.org http://example.org me@example.org"
+= "www.example.org " autolink "http://example.org" "http://example.org" " " autolink "mailto:me@example.org" "me@example.org"
+.
+
+Without the two others (+gfm_autolink -gfm_autolink_protocol -gfm_autolink_email)
+.
+www.example.org http://example.org me@example.org
+.
+paragraph 0-1 "www.example.org http://example.org me@example.org"
+= autolink "http://www.example.org" "www.example.org" " http://example.org me@example.org"
+.
+
+Both kinds of addresses (+gfm_autolink +linkify)
+.
+www.example.org/a) example.org https://example.org/b. me@example.org
+.
+paragraph 0-1 "www.example.org/a) example.org https://example.org/b. me@example.org"
+= autolink "http://www.example.org/a" "www.example.org/a" ") " autolink "http://example.org" "example.org" " " autolink "https://example.org/b" "https://example.org/b" ". " autolink "mailto:me@example.org" "me@example.org"
+.
+
+Signs and quotes beside addresses (+linkify +replacements +smartquotes)
+.
+"example.org/a--b" -- 'https://example.org/(c)' (c)... "me@example.org"...
+.
+paragraph 0-1 "\"example.org/a--b\" -- 'https://example.org/(c)' (c)... \"me@example.org\"..."
+= "“" autolink "http://example.org/a--b" "example.org/a--b" "” – ‘" autolink "https://example.org/(c)" "https://example.org/(c)" "’ ©… “" autolink "mailto:me@example.org" "me@example.org" "”…"
+.

@@ -380,13 +380,68 @@ fn test_time_to_read_repeated_markup_grows_with_its_length() {
 fn test_time_to_read_what_text_is_replaced_by_grows_with_its_length() {
     // Given
     let repeated = [
-        "'", "\"", "'a", "a' ", "\"a'", "'\" ", "*'", "'*", "'<b>", "'\\'", "-", "a--", ".", "?.",
-        "?!", ",", "+-", "(c)", "(c",
+        "'",
+        "\"",
+        "'a",
+        "a' ",
+        "\"a'",
+        "'\" ",
+        "*'",
+        "'*",
+        "'<b>",
+        "'\\'",
+        "-",
+        "a--",
+        ".",
+        "?.",
+        "?!",
+        ",",
+        "+-",
+        "(c)",
+        "(c",
+        "http://",
+        "http://a.b ",
+        "https://a",
+        "://",
+        "//a.b/(",
+        "a.b.",
+        "a$a.",
+        "a$.de/[",
+        "\"a@",
+        "a@b.de ",
+        "a@",
+        "mailto:a@",
+        "xmpp:a@b.c@",
+        "www.",
+        "www.a_",
+        "_www.a_b.c.",
+        "~www.a.b)",
+        "[www.a.b/ ",
+        "[ *www.a.b[*",
+        "www.a.b[*",
+        "[http://a](b)",
+        "[http://a][",
+        "<a>a.de",
+        "</a>",
+        "\\a.de",
+        "&amp;a.de/&a;",
+        ":",
+        "w",
+        "@",
     ];
     for piece in repeated {
         // When / Then
         assert_inlines_grow_with_length(piece, |length| piece.repeat(length / piece.len()));
     }
+}
+
+#[test]
+fn test_time_to_read_one_host_that_is_none_grows_with_its_length() {
+    // Given — each `www.` starts a host with the same end, which makes it none
+    let piece = "_www.a";
+
+    // When / Then
+    assert_inlines_grow_with_length(piece, |length| piece.repeat(length / piece.len()) + " x");
 }
 
 #[test]

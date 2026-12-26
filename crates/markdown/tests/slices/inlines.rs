@@ -111,7 +111,11 @@ impl Source<'_> {
             // What is too deep in a description is not reported.
             InlineKind::Image(link) => self.check_link(span, "![", link, false),
             InlineKind::Autolink(found) => {
-                self.check_ends(span, &format!("<{}>", found.address), ">");
+                if self.from(span.start).starts_with('<') {
+                    self.check_ends(span, &format!("<{}>", found.address), ">");
+                } else {
+                    self.check_ends(span, &found.address, &found.address);
+                }
             }
             InlineKind::Role(role) => {
                 let marker = "`".repeat(role.marker);

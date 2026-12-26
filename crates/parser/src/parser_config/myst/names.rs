@@ -8,7 +8,7 @@ use super::refused::{EXTENSIONS, RULES, refusal};
 use super::setting::{Setting, SettingValue};
 
 /// The extensions rinx has, and what each reads.
-const EXTENSIONS_READ: [(&str, Syntax); 9] = [
+const EXTENSIONS_READ: [(&str, Syntax); 11] = [
     ("alert", Syntax::NONE.with(Feature::Alert)),
     ("amsmath", Syntax::NONE.with(Feature::AmsMath)),
     ("colon_fence", Syntax::NONE.with(Feature::ColonFence)),
@@ -19,6 +19,14 @@ const EXTENSIONS_READ: [(&str, Syntax); 9] = [
             .with(Feature::MathBlock)
             .with(Feature::InlineMath),
     ),
+    (
+        "gfm_autolink",
+        Syntax::NONE
+            .with(Feature::GfmWww)
+            .with(Feature::GfmProtocol)
+            .with(Feature::GfmEmail),
+    ),
+    ("linkify", Syntax::NONE.with(Feature::Linkify)),
     ("replacements", Syntax::NONE.with(Feature::Replacements)),
     ("smartquotes", Syntax::NONE.with(Feature::SmartQuotes)),
     ("strikethrough", Syntax::NONE.with(Feature::Strikethrough)),

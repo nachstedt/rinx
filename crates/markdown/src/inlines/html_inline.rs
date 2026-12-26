@@ -5,7 +5,7 @@ use std::sync::LazyLock;
 use regex::Regex;
 
 use super::state::{State, TokenKind};
-use crate::html_syntax::{TAG, compile};
+use crate::html_syntax::{TAG, closes_anchor, compile, opens_anchor};
 
 /// An opening or closing tag at the start of a text. Where one ends without
 /// matching, the search ends as well, and quotes can lead past at most two
@@ -57,8 +57,15 @@ pub(super) fn read(state: &mut State) -> bool {
     let Some(end) = html_end(state.source, state.at, &mut state.last_ends) else {
         return false;
     };
+    let tag = &state.source[state.at..end];
+    state.open_anchors += anchor_change(tag);
     state.push(end - state.at, TokenKind::Html);
     true
+}
+
+/// How many more tags `<a>` are open behind `tag` than before it.
+pub(super) fn anchor_change(tag: &str) -> isize {
+    isize::from(opens_anchor(tag)) - isize::from(closes_anchor(tag))
 }
 
 /// The byte after the HTML that starts at byte `at` of `source`, which is a

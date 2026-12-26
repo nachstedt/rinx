@@ -5,7 +5,7 @@ use std::ops::Range;
 
 use super::backticks::BacktickRuns;
 use super::footnote_ref::NextStop;
-use super::html_inline::LastEnds;
+use super::html_inline::{LastEnds, anchor_change};
 use super::link::{Opener, Target};
 use crate::definitions::LinkDefinitions;
 use crate::inline_tree::AutolinkKind;
@@ -42,6 +42,8 @@ pub(super) enum TokenKind {
     FootnoteReference,
     /// An address between angle brackets.
     Autolink(AutolinkKind),
+    /// An address without them.
+    Address(AutolinkKind),
     /// Raw HTML.
     Html,
     /// A line ending with the spaces around it.
@@ -82,8 +84,23 @@ pub(super) struct State<'t> {
     pub(super) last_ends: LastEnds,
     /// Where the last label of a footnote looked at ends.
     pub(super) next_stop: NextStop,
+    /// How many tags `<a>` have not been closed, less than 0 for a `</a>` too many.
+    pub(super) open_anchors: isize,
+    /// The byte before which no `www.` starts an address, once that was looked at.
+    pub(super) no_www_before: usize,
     /// Each destination that no link may lead to, in the order written.
     pub(super) refused: Vec<Range<usize>>,
+}
+
+impl Token {
+    /// The token of a text that starts `offset` bytes earlier.
+    pub(super) fn moved_by(self, offset: usize) -> Self {
+        let Range { start, end } = self.range;
+        Self {
+            range: start + offset..end + offset,
+            ..self
+        }
+    }
 }
 
 impl<'t> State<'t> {
@@ -100,6 +117,8 @@ impl<'t> State<'t> {
             backtick_runs: None,
             last_ends: LastEnds::default(),
             next_stop: NextStop::default(),
+            open_anchors: 0,
+            no_www_before: 0,
             refused: Vec::new(),
         }
     }
@@ -138,6 +157,32 @@ impl<'t> State<'t> {
         }
     }
 
+    /// The text just read, up to the last markup.
+    pub(super) fn text_before(&self) -> &'t str {
+        match self.tokens.last() {
+            Some(Token {
+                range,
+                kind: TokenKind::Text,
+            }) => &self.source[range.clone()],
+            _ => "",
+        }
+    }
+
+    /// Takes back the last `length` bytes of [`text_before`](Self::text_before),
+    /// to be read as something else.
+    pub(super) fn take_back(&mut self, length: usize) {
+        if length == 0 {
+            return;
+        }
+        if let Some(last) = self.tokens.last_mut() {
+            last.range.end -= length;
+            self.at -= length;
+            if last.range.is_empty() {
+                self.tokens.pop();
+            }
+        }
+    }
+
     /// Notes that no link may lead to the destination written as `range`.
     pub(super) fn refuse(&mut self, range: Range<usize>) {
         // One in parentheses is read again as text, where `<javascript:x>` is
@@ -154,10 +199,19 @@ impl<'t> State<'t> {
     /// Forgets the tokens from index `token` on, which start at byte `at`, so
     /// that the text is read again from there.
     pub(super) fn go_back(&mut self, token: usize, at: usize) {
-        self.tokens.truncate(token);
+        self.forget_tokens(token);
         let kept = self.refused.partition_point(|refused| refused.start < at);
         self.refused.truncate(kept);
         self.at = at;
+    }
+
+    /// Forgets the tokens from index `token` on.
+    pub(super) fn forget_tokens(&mut self, token: usize) {
+        for Token { range, kind } in self.tokens.drain(token..) {
+            if kind == TokenKind::Html {
+                self.open_anchors -= anchor_change(&self.source[range]);
+            }
+        }
     }
 
     /// Takes the spaces off the end of the text just read, and says how many
@@ -183,6 +237,7 @@ impl<'t> State<'t> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inlines::html_inline;
 
     const fn token(range: Range<usize>, kind: TokenKind) -> Token {
         Token { range, kind }
@@ -210,6 +265,30 @@ mod tests {
         assert_eq!(state.tokens, expected);
         assert_eq!((state.rest(), state.byte(4)), ("d", Some(b'd')));
         assert_eq!(state.byte(5), None);
+    }
+
+    #[test]
+    fn test_take_back_shortens_the_text_before() {
+        // Given
+        let definitions = LinkDefinitions::default();
+        let mut state = State::new("[abc", &definitions, Syntax::MYST);
+        state.push(1, TokenKind::Bracket);
+        assert_eq!(state.text_before(), "");
+        state.push_text(3);
+
+        // When / Then
+        state.take_back(0);
+        state.take_back(1);
+        assert_eq!((state.text_before(), state.at), ("ab", 3));
+        state.take_back(2);
+        assert_eq!(state.tokens, [token(0..1, TokenKind::Bracket)]);
+        assert_eq!(state.at, 1);
+    }
+
+    #[test]
+    fn test_moved_by_keeps_the_kind() {
+        let moved = token(1..2, TokenKind::Html).moved_by(3);
+        assert_eq!(moved, token(4..5, TokenKind::Html));
     }
 
     #[test]
@@ -246,6 +325,23 @@ mod tests {
         assert_eq!(state.at, 2);
         assert_eq!(state.refused.len(), 1);
         assert_eq!(state.refused[0], 0..1);
+    }
+
+    #[test]
+    fn test_forget_tokens_closes_the_anchors_opened_in_them() {
+        // Given
+        let definitions = LinkDefinitions::default();
+        let mut state = State::new("<a><a></a><a>", &definitions, Syntax::MYST);
+        while !state.rest().is_empty() {
+            assert!(html_inline::read(&mut state));
+        }
+        assert_eq!((state.tokens.len(), state.open_anchors), (4, 2));
+
+        // When
+        state.forget_tokens(1);
+
+        // Then
+        assert_eq!((state.tokens.len(), state.open_anchors), (1, 1));
     }
 
     #[test]

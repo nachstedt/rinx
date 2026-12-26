@@ -126,7 +126,11 @@ are data derived from the site's own pages.
 2014 Vitaly Puzrin, Alex Kocharin), of the rules MyST-Parser takes from
 [mdit-py-plugins](https://github.com/executablebooks/mdit-py-plugins) 0.8 (MIT,
 Copyright (c) 2020 ExecutableBookProject, (c) 2016-2020 ParkSB, and (c)
-2014-2015 Vitaly Puzrin, Alex Kocharin), and of the part of
+2014-2015 Vitaly Puzrin, Alex Kocharin), of
+[linkify-it-py](https://github.com/tsutsu3/linkify-it-py) 2.2 (MIT, Copyright (c)
+2020 tsutsu3), itself a port of
+[linkify-it](https://github.com/markdown-it/linkify-it) (MIT, Copyright (c) 2015
+Vitaly Puzrin), and of the part of
 [mdurl](https://github.com/executablebooks/mdurl) that takes a URL apart (MIT,
 Copyright (c) 2015 Vitaly Puzrin, Alex Kocharin, (c) 2021 Taneli Hukkinen, and
 Joyent, Inc. and other Node contributors). The notices are in
@@ -162,6 +166,9 @@ The files in `crates/markdown/tests/myst/`, but for `README.md`, `cases.md` and
 `options.md`, are test fixtures of the two projects above, under the same
 licences. They are unchanged, but for some titles, to which the settings of the
 case are added. Some texts in `cases.md` are from those of the second.
+
+`links.txt` and `not_links.txt` in `crates/markdown/tests/linkify/` are the test
+fixtures of linkify-it-py 2.2.3, unchanged and under the same licence.
 
 The cases of `tables.md` titled "GFM 4.10 Tables (extension)" are examples of the
 [GitHub Flavored Markdown specification](https://github.github.com/gfm/)

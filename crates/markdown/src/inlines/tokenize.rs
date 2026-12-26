@@ -3,12 +3,12 @@
 
 use super::state::State;
 use super::{
-    autolink, backticks, build, emphasis, entity, escape, html_inline, link, math_inline,
-    myst_role, newline, smartquotes, strikethrough,
+    autolink, backticks, build, emphasis, entity, escape, gfm_autolink, html_inline, link, linkify,
+    math_inline, myst_role, newline, smartquotes, strikethrough,
 };
 use crate::definitions::LinkDefinitions;
 use crate::inline_tree::Inlines;
-use crate::options::{Feature, Options};
+use crate::options::{Feature, Options, Syntax};
 use crate::text::Text;
 
 /// Reads the markup within `text`, which is that of a paragraph or heading.
@@ -28,6 +28,7 @@ pub fn parse_inline<'a>(
     let State {
         tokens, refused, ..
     } = state;
+    let tokens = linkify::without_links_in_links(&source, definitions, options.syntax, tokens);
     let roles = emphasis::roles(&source, &tokens);
     let positions = text.positions();
     let mut inlines = build::build(&source, tokens, &roles, &positions, refused, options);
@@ -69,12 +70,31 @@ pub(super) fn read_token(state: &mut State, byte: u8) {
         b'<' if syntax.has(Feature::Autolink) && autolink::read(state) => {}
         b'<' if syntax.has(Feature::InlineHtml) && html_inline::read(state) => {}
         b'&' if syntax.has(Feature::Entity) => entity::read(state),
+        b':' if syntax.has(Feature::Linkify) && linkify::read(state) => {}
+        b':' if syntax.has(Feature::GfmProtocol) && gfm_autolink::read_with_scheme(state) => {}
+        b'w' if syntax.has(Feature::GfmWww) && gfm_autolink::read_www(state) => {}
+        b'@' if syntax.has(Feature::GfmEmail) && gfm_autolink::read_email(state) => {}
         // Whatever starts no markup here is one character of text.
-        _ => state.push_text(text_length(state.rest()).max(1)),
+        _ => {
+            let starts = if syntax.has_any(ADDRESSES) {
+                &STARTS_MARKUP_OR_ADDRESS
+            } else {
+                &STARTS_MARKUP
+            };
+            state.push_text(text_length(state.rest(), starts).max(1));
+        }
     }
 }
 
-/// Whether a rule other than that for text starts with `byte`. All are ASCII.
+/// What reads an address at a character that starts no other markup.
+const ADDRESSES: Syntax = Syntax::NONE
+    .with(Feature::Linkify)
+    .with(Feature::GfmProtocol)
+    .with(Feature::GfmWww)
+    .with(Feature::GfmEmail);
+
+/// Whether a rule other than that for text starts with `byte`, but for those in
+/// [`ADDRESSES`]. All are ASCII.
 const fn starts_markup(byte: u8) -> bool {
     matches!(
         byte,
@@ -84,20 +104,28 @@ const fn starts_markup(byte: u8) -> bool {
 
 /// [`starts_markup`] for each byte: a look at a table is faster than up to
 /// thirteen comparisons, and most bytes of a text are asked about.
-static STARTS_MARKUP: [bool; 256] = {
+static STARTS_MARKUP: [bool; 256] = markup_starts(false);
+
+/// The same with the characters at which an address is found.
+static STARTS_MARKUP_OR_ADDRESS: [bool; 256] = markup_starts(true);
+
+/// The table for these.
+const fn markup_starts(with_addresses: bool) -> [bool; 256] {
     let mut table = [false; 256];
     let mut byte = 0;
     while byte < 128 {
-        table[byte as usize] = starts_markup(byte);
+        let starts_address = with_addresses && matches!(byte, b':' | b'w' | b'@');
+        table[byte as usize] = starts_markup(byte) || starts_address;
         byte += 1;
     }
     table
-};
+}
 
-/// How many bytes of `rest` stand before the next markup (the `text` rule).
-fn text_length(rest: &str) -> usize {
+/// How many bytes of `rest` stand before the next markup (the `text` rule), which
+/// `starts` with one of these.
+fn text_length(rest: &str, starts: &[bool; 256]) -> usize {
     let mut bytes = rest.bytes();
-    let next = bytes.position(|byte| STARTS_MARKUP[usize::from(byte)]);
+    let next = bytes.position(|byte| starts[usize::from(byte)]);
     next.unwrap_or(rest.len())
 }
 
@@ -105,7 +133,7 @@ fn text_length(rest: &str) -> usize {
 mod tests {
     use super::*;
     use crate::inlines::test_support::{abc, outline, read, text, tokens};
-    use crate::{Syntax, parse};
+    use crate::parse;
 
     #[test]
     fn test_parse_inline_reads_every_kind_of_markup() {
@@ -223,8 +251,9 @@ mod tests {
     #[test]
     fn test_text_length_ends_at_the_next_markup() {
         // Given / When / Then
-        assert_eq!(text_length("é# *"), 4);
-        assert_eq!(text_length("ab"), 2);
+        assert_eq!(text_length("é# *", &STARTS_MARKUP), 4);
+        assert_eq!(text_length("aw", &STARTS_MARKUP), 2);
+        assert_eq!(text_length("aw", &STARTS_MARKUP_OR_ADDRESS), 1);
     }
 
     #[test]
@@ -235,7 +264,10 @@ mod tests {
         // Then
         assert_eq!(bytes, b"\n!$&*<[\\]_`{~");
         for byte in 0..=255 {
-            assert_eq!(STARTS_MARKUP[usize::from(byte)], starts_markup(byte));
+            let is_markup = starts_markup(byte);
+            assert_eq!(STARTS_MARKUP[usize::from(byte)], is_markup);
+            let is_either = is_markup || b":w@".contains(&byte);
+            assert_eq!(STARTS_MARKUP_OR_ADDRESS[usize::from(byte)], is_either);
         }
     }
 }

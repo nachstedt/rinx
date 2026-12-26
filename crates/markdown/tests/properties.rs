@@ -82,10 +82,67 @@ fn markdown_like() -> impl Strategy<Value = String> {
 /// definitions of `a`, `b` and `^\]` below.
 fn inline_like() -> impl Strategy<Value = String> {
     let markup = prop::sample::select(vec![
-        "*", "**", "_", "`", "``", "[", "![", "]", "](/u)", "](<", " \"t\")", "[a]", "[b][]", "(",
-        ")", "<b c='", "'>", "<!--", "-->", "<ab:c>", "&amp;", "&#0;", "\\", "\\\n", "  \n",
-        " \n\t", "é", "\u{a0}", ".", " ", "[^", "[^a]", "[^\\]", "{r}`", "{a:b}``", "~", "~~", "$",
-        "$$", "1", "\"", "'", "\"", "--", "(c)", "...", "+-",
+        "*",
+        "**",
+        "_",
+        "`",
+        "``",
+        "[",
+        "![",
+        "]",
+        "](/u)",
+        "](<",
+        " \"t\")",
+        "[a]",
+        "[b][]",
+        "(",
+        ")",
+        "<b c='",
+        "'>",
+        "<!--",
+        "-->",
+        "<ab:c>",
+        "&amp;",
+        "&#0;",
+        "\\",
+        "\\\n",
+        "  \n",
+        " \n\t",
+        "é",
+        "\u{a0}",
+        ".",
+        " ",
+        "[^",
+        "[^a]",
+        "[^\\]",
+        "{r}`",
+        "{a:b}``",
+        "~",
+        "~~",
+        "$",
+        "$$",
+        "1",
+        "\"",
+        "'",
+        "\"",
+        "--",
+        "(c)",
+        "...",
+        "+-",
+        "http://",
+        "https://a.de/",
+        "www.a.b",
+        "a@b.de",
+        "a.de",
+        "//",
+        "mailto:",
+        "xmpp:",
+        "@",
+        ":",
+        "/",
+        "<a>",
+        "</a>",
+        "\\a",
     ]);
     let piece = prop_oneof![4 => markup.prop_map(str::to_string), 1 => "[a-c]{1,3}"];
     prop::collection::vec(piece, 0..40)
@@ -227,8 +284,16 @@ proptest! {
         nesting_left in 0..4_usize,
     ) {
         // Given — without what looks at the markup around it: a quote may pair
-        // with one that is in no container then
-        let syntax = syntax.without(Feature::SmartQuotes);
+        // with one that is in no container then, and an address is linked
+        let syntax = [
+            Feature::SmartQuotes,
+            Feature::Linkify,
+            Feature::GfmWww,
+            Feature::GfmProtocol,
+            Feature::GfmEmail,
+        ]
+        .into_iter()
+        .fold(syntax, Syntax::without);
         let document = parse(&text, &Options { nesting_left: 32, syntax });
         let mut definitions = LinkDefinitions::default();
         for definition in document.definitions {
