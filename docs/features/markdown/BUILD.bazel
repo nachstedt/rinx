@@ -1,0 +1,20 @@
+"""The pages about Markdown, written in Markdown.
+
+A library of their own, because how Markdown is read is a property of the
+library: see `rinx_parser.toml`.
+"""
+
+load("//:defs.bzl", "rinx_library")
+
+rinx_library(
+    name = "docs",
+    srcs = glob(["*.md"]),
+    downloads = ["//docs/features:data/fruits.csv"],
+    images = ["//docs/features:data/apple.svg"],
+    parse_config = "rinx_parser.toml",
+    parse_data = [
+        "//docs/features:shared/picking_rules.rst",
+        "//docs/features:shared/storing.md",
+    ],
+    visibility = ["//docs/features:__pkg__"],
+)

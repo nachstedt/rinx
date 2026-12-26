@@ -22,6 +22,8 @@ BAZEL=${BAZEL:-bazel}
 
 BUILD_FILE=docs/features/BUILD.bazel
 DOC_FILE=docs/features/media/images.rst
+# The guide to Markdown declares the same picture, which would put it on the site.
+GUIDE_BUILD=docs/features/markdown/BUILD.bazel
 # A Markdown page showing a picture, through a file it includes.
 MARKDOWN_BUILD=examples/team_b/BUILD.bazel
 MARKDOWN_DOC=examples/team_b/maintenance.md
@@ -29,9 +31,10 @@ MARKDOWN_DOC=examples/team_b/maintenance.md
 restore() {
     [ -f "$BUILD_FILE.bak" ] && mv "$BUILD_FILE.bak" "$BUILD_FILE"
     [ -f "$DOC_FILE.bak" ] && mv "$DOC_FILE.bak" "$DOC_FILE"
+    [ -f "$GUIDE_BUILD.bak" ] && mv "$GUIDE_BUILD.bak" "$GUIDE_BUILD"
     [ -f "$MARKDOWN_BUILD.bak" ] && mv "$MARKDOWN_BUILD.bak" "$MARKDOWN_BUILD"
     [ -f "$MARKDOWN_DOC.bak" ] && mv "$MARKDOWN_DOC.bak" "$MARKDOWN_DOC"
-    rm -f "$BUILD_FILE.tmp" "$DOC_FILE.tmp" "$MARKDOWN_BUILD.tmp"
+    rm -f "$BUILD_FILE.tmp" "$DOC_FILE.tmp" "$GUIDE_BUILD.tmp" "$MARKDOWN_BUILD.tmp"
 }
 trap restore EXIT
 
@@ -58,6 +61,7 @@ echo "SUCCESS: The generated image's bytes are in the page."
 echo "=== Testing undeclared images ==="
 cp "$BUILD_FILE" "$BUILD_FILE.bak"
 cp "$DOC_FILE" "$DOC_FILE.bak"
+cp "$GUIDE_BUILD" "$GUIDE_BUILD.bak"
 cp "$MARKDOWN_BUILD" "$MARKDOWN_BUILD.bak"
 cp "$MARKDOWN_DOC" "$MARKDOWN_DOC.bak"
 
@@ -71,6 +75,12 @@ sed -i.tmp '/^    images = \[/,/^    \],/{/^        "data\/apple.svg",$/d}' "$BU
 if sed -n '/^    images = \[/,/^    \],/p' "$BUILD_FILE" | grep -q '"data/apple.svg"' ||
     cmp -s "$BUILD_FILE" "$BUILD_FILE.bak"; then
     echo "ERROR: Could not drop data/apple.svg from images in $BUILD_FILE; update this test."
+    exit 1
+fi
+
+sed -i.tmp '/^    images = \["\/\/docs\/features:data\/apple.svg"\],$/d' "$GUIDE_BUILD"
+if cmp -s "$GUIDE_BUILD" "$GUIDE_BUILD.bak"; then
+    echo "ERROR: Could not drop the images of $GUIDE_BUILD; update this test."
     exit 1
 fi
 

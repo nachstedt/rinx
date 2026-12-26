@@ -1,0 +1,4 @@
+# How the pages about Markdown are read. The pages about optional syntax turn
+# on more of it in their front matter.
+[myst]
+heading_anchors = 3
