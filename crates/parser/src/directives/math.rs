@@ -157,6 +157,7 @@ pub(in crate::directives) fn parse_math_directive(
         parts,
         label: options.label,
         nowrap: options.nowrap,
+        is_numbered: false,
         classes: options.classes,
         span: equation_span(invocation),
     }
@@ -210,6 +211,19 @@ mod tests {
             Directive::Math { parts, .. } => parts.clone(),
             other => panic!("expected a math directive, got {other:?}"),
         }
+    }
+
+    #[test]
+    fn test_an_equation_is_stored_without_the_field_only_markdown_sets() {
+        // Given
+        let (directive, _) = parse("x", &[":label: a"]);
+
+        // When
+        let stored = serde_json::to_string(&directive).expect("a directive serializes");
+
+        // Then
+        assert!(stored.contains("nowrap"), "{stored}");
+        assert!(!stored.contains("is_numbered"), "{stored}");
     }
 
     #[test]

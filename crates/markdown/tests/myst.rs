@@ -103,6 +103,7 @@ fn test_the_html_is_that_of_the_plugins() {
             &[struck, Feature::SingleTilde],
         ),
         (include_str!("myst/dollar_math.md"), &math),
+        (include_str!("myst/amsmath.md"), &[Feature::AmsMath]),
         (include_str!("myst/disable_code_block.md"), &[]),
     ];
     let cases = files.iter().flat_map(|(file, features)| {
@@ -125,5 +126,5 @@ fn test_the_html_is_that_of_the_plugins() {
         assert_eq!(html.trim_end(), expected.trim_end(), "{title}");
         compared += 1;
     }
-    assert_eq!(compared, 264);
+    assert_eq!(compared, 284);
 }

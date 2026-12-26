@@ -243,7 +243,7 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
    ``image``, ``lheading``, ``link``, ``list``, ``myst_block_break``,
    ``myst_line_comment``, ``myst_role``, ``myst_target``, ``newline``,
    ``reference``, ``table``. ``["code"]``, for example, lets text be indented by
-   four spaces or more. ``colon_fence``, ``deflist``, ``strikethrough``,
+   four spaces or more. ``amsmath``, ``colon_fence``, ``deflist``, ``strikethrough``,
    ``math_block`` and ``math_inline``, the two halves of ``dollarmath``, turn an
    extension below off for one page.
 ``enable_extensions``
@@ -253,6 +253,10 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
       A quote starting with ``> [!NOTE]`` is a note, as on GitHub. ``TIP``,
       ``IMPORTANT``, ``WARNING`` and ``CAUTION`` are the others. The line holds
       nothing else.
+   ``amsmath``
+      An environment of LaTeX on lines of its own is a formula, from
+      ``\begin{align}`` to ``\end{align}``. It has a number, unless a ``*`` ends its
+      name, but nothing links to it: ``dollarmath`` has labels.
    ``colon_fence``
       A directive may stand between colons, ``:::{note}`` to ``:::``, so that an
       editor shows its content as text. One around others needs more colons than
@@ -280,8 +284,8 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
    sign is text, and so is ``1$x$2`` with a digit outside one. The last two
    leave amounts of money alone.
 ``dmath_double_inline``
-   Set to ``true``, ``$$x$$`` within a sentence is a formula too, drawn as large as
-   one on lines of its own. The default is ``false``.
+   Set to ``true``, ``$$x$$`` within a sentence is a formula too, set on a line of
+   its own. The default is ``false``.
 ``strikethrough_single_tilde``
    Set to ``true``, ``strikethrough`` takes one ``~`` for ``~~`` as well, and
    three or more are text.

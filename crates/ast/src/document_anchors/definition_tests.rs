@@ -1,8 +1,9 @@
 //! Tests for the ids of terms, equations and entities, which all others give way
 //! to.
 
-use super::test_support::{equation, heading, label, section_ids, target_id};
+use super::test_support::{equation, heading, label, section_ids, target_id, unlabelled_equation};
 use super::*;
+use crate::admonition_kind::AdmonitionKind;
 use crate::entity::{EntityBody, EntityId};
 use crate::glossary_entry::{GlossaryEntry, GlossaryTerm};
 
@@ -105,7 +106,8 @@ fn test_equation_ids_depend_on_the_equations_of_the_page_alone() {
     let anchors = DocumentAnchors::of(&nodes);
 
     // Then
-    let id = |label: &str| anchors.equation(&TargetName::new(label));
+    let equation = |label: &str| anchors.equation(&TargetName::new(label));
+    let id = |label: &str| equation(label).map(|equation| equation.id.as_str());
     assert_eq!(id("a_b"), Some("equation-a-b"));
     assert_eq!(id("a b"), Some("equation-0"));
     assert_eq!(id("raw"), None);
@@ -129,6 +131,62 @@ fn test_a_nowrap_equation_takes_no_id() {
 
     // When / Then
     assert_eq!(section_ids(&nodes), ["equation-euler"]);
+}
+
+#[test]
+fn test_equations_are_numbered_in_document_order() {
+    // Given — one in a note, one defined again, and some without a number
+    let note = Node::directive(Directive::Admonition {
+        kind: AdmonitionKind::Note,
+        title: None,
+        collapsible: None,
+        body: vec![equation("nested", false)],
+    });
+    let nodes = vec![
+        equation("first", false),
+        unlabelled_equation(false),
+        note,
+        equation("raw", true),
+        equation("first", false),
+        equation("last", false),
+    ];
+
+    // When
+    let anchors = DocumentAnchors::of(&nodes);
+
+    // Then
+    let numbers: Vec<_> = anchors
+        .equations()
+        .map(|(label, equation)| (label.as_str(), equation.number))
+        .collect();
+    assert_eq!(numbers, [("first", 1), ("last", 4), ("nested", 2)]);
+}
+
+#[test]
+fn test_an_equation_may_have_a_number_without_a_label() {
+    // Given
+    let nodes = vec![
+        unlabelled_equation(true),
+        equation("first", false),
+        unlabelled_equation(false),
+        unlabelled_equation(true),
+    ];
+
+    // When
+    let anchors = DocumentAnchors::of(&nodes);
+
+    // Then — a copy has none
+    let numbered = |node: &Node| match node {
+        Node::Directive { directive, .. } => anchors
+            .unlabelled_equation(directive)
+            .map(|equation| (equation.number, equation.id.clone())),
+        _ => None,
+    };
+    let found: Vec<_> = nodes.iter().map(numbered).collect();
+    let (one, three) = ((1, "equation-0".to_string()), (3, "equation-1".to_string()));
+    assert_eq!(found, [Some(one), None, None, Some(three)]);
+    assert_eq!(anchors.equations().count(), 1);
+    assert_eq!(numbered(&nodes[0].clone()), None);
 }
 
 #[test]

@@ -2,8 +2,8 @@
 
 use super::state::State;
 use super::{
-    block_break, blockquote, code, deflist, fence, footnote_def, front_matter, heading, hr,
-    html_block, lheading, line_comment, list, math_block, paragraph, reference, table, target,
+    amsmath, block_break, blockquote, code, deflist, fence, footnote_def, front_matter, heading,
+    hr, html_block, lheading, line_comment, list, math_block, paragraph, reference, table, target,
 };
 use crate::options::{Feature, Syntax};
 use crate::tree::{BlockKind, FenceCharacter};
@@ -20,6 +20,7 @@ pub(super) enum Rule {
     ColonFence,
     Fence,
     LineComment,
+    AmsMath,
     Blockquote,
     BlockBreak,
     Target,
@@ -66,7 +67,7 @@ impl<'a> From<Option<BlockKind<'a>>> for Read<'a> {
 
 impl Rule {
     /// The rules, in the order they are tried.
-    const ALL: [Self; 19] = [
+    const ALL: [Self; 20] = [
         Self::FrontMatter,
         Self::Table,
         Self::Code,
@@ -74,6 +75,7 @@ impl Rule {
         Self::ColonFence,
         Self::Fence,
         Self::LineComment,
+        Self::AmsMath,
         Self::Blockquote,
         Self::BlockBreak,
         Self::Target,
@@ -104,6 +106,7 @@ impl Rule {
             Self::ColonFence => Feature::ColonFence,
             Self::Fence => Feature::Fence,
             Self::LineComment => Feature::LineComment,
+            Self::AmsMath => Feature::AmsMath,
             Self::Blockquote => Feature::BlockQuote,
             Self::BlockBreak => Feature::BlockBreak,
             Self::Target => Feature::Target,
@@ -129,6 +132,7 @@ impl Rule {
             | Self::Blockquote
             | Self::Hr
             | Self::LineComment
+            | Self::AmsMath
             | Self::BlockBreak
             | Self::Target => true,
             Self::List | Self::HtmlBlock | Self::Heading | Self::Deflist => {
@@ -157,6 +161,7 @@ impl Rule {
             Self::ColonFence => first == b':',
             Self::Fence => matches!(first, b'`' | b'~'),
             Self::LineComment => first == b'%',
+            Self::AmsMath => first == b'\\',
             Self::Blockquote => first == b'>',
             Self::BlockBreak => first == b'+',
             // Whitespace that is no indentation may stand before the `(`.
@@ -179,6 +184,7 @@ impl Rule {
             Self::ColonFence => fence::starts(state, line, &[Colon]),
             Self::Fence => fence::starts(state, line, &[Backtick, Tilde]),
             Self::LineComment => line_comment::starts(state, line),
+            Self::AmsMath => amsmath::starts(state, line),
             Self::Blockquote => blockquote::starts(state, line),
             Self::BlockBreak => block_break::starts(state, line),
             Self::Target => target::starts(state, line),
@@ -208,6 +214,7 @@ impl Rule {
             Self::ColonFence => fence::read(state, start, end, &[Colon]).into(),
             Self::Fence => fence::read(state, start, end, &[Backtick, Tilde]).into(),
             Self::LineComment => line_comment::read(state, start, end).into(),
+            Self::AmsMath => amsmath::read(state, start, end).into(),
             Self::Blockquote => blockquote::read(state, start, end).into(),
             Self::BlockBreak => block_break::read(state, start).into(),
             Self::Target => target::read(state, start).into(),
@@ -253,6 +260,7 @@ mod tests {
             Rule::ColonFence,
             Rule::Fence,
             Rule::LineComment,
+            Rule::AmsMath,
             Rule::Blockquote,
             Rule::BlockBreak,
             Rule::Target,
@@ -295,6 +303,7 @@ mod tests {
             (":::", Rule::ColonFence),
             ("```", Rule::Fence),
             ("% a", Rule::LineComment),
+            ("\\begin{align}\n\\end{align}", Rule::AmsMath),
             ("> a", Rule::Blockquote),
             ("+++", Rule::BlockBreak),
             ("(a)=", Rule::Target),
@@ -349,6 +358,7 @@ mod tests {
             "\n-",
             "\n-|-",
             "\n: a",
+            "begin{align}\\end{align}",
             "--\n---",
             "- --\n  ---",
         ];

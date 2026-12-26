@@ -4,7 +4,7 @@
 `tasklists.md` and `disable_code_block.md` are from
 [markdown-it-py](https://github.com/executablebooks/markdown-it-py) 4.4.0
 (`tests/test_port/fixtures/`), `myst_block.md`, `myst_role.md`,
-`colon_fence.md`, `deflist.md` and `dollar_math.md` are from
+`amsmath.md`, `colon_fence.md`, `deflist.md` and `dollar_math.md` are from
 [mdit-py-plugins](https://github.com/executablebooks/mdit-py-plugins) 0.8.0
 (`tests/fixtures/`), all unchanged, but for the settings in the titles of
 `disable_code_block.md`, the title of the first case of `strikethrough.md` and
@@ -53,7 +53,7 @@ BLOCKS = {
     "html_block": "html",
     "myst_line_comment": "comment",
 }
-EXTENSIONS = {"colon_fence", "deflist", "tasklist", "strikethrough", "alert", "dollarmath"}
+EXTENSIONS = {"colon_fence", "deflist", "tasklist", "strikethrough", "alert", "dollarmath", "amsmath"}
 NAMES = {"myst_block_break": "break", "myst_target": "target"}
 
 
@@ -175,6 +175,9 @@ def outline(text, title="", max_nesting=1000):
             add(BLOCKS[kind], token, content if kind == "code_block" or kind == "html_block" else token.content)
         elif kind in NAMES:
             add(f"{NAMES[kind]} {quoted(token.content)}", token)
+        elif kind == "amsmath":
+            numbered = "" if token.meta["numbered"] else " numbered"
+            add(f"amsmath{numbered}", token, token.content)
         elif kind == "math_block":
             add("math", token, token.content)
         elif kind == "math_block_label":

@@ -1203,3 +1203,108 @@ paragraph 0-1 "$a$ \\$"
 paragraph 2-5 "$$\nb *c*\n$$ (d)"
 = "$$" soft "b " em( "c" ) soft "$$ (d)"
 .
+
+Environments (+amsmath)
+.
+\begin{align}
+a
+
+ b
+\end{align}
+b
+\begin{gather*}c\end{gather*}
+.
+amsmath numbered 0-5 "\\begin{align}\na\n\n b\n\\end{align}"
+paragraph 5-6 "b"
+= "b"
+amsmath 6-7 "\\begin{gather*}c\\end{gather*}"
+.
+
+Environments in quotes, lists, notes and tables (+amsmath)
+.
+> \begin{align}
+>   a
+> \end{align}
+
+- \begin{align}
+  a
+  \end{align}
+
+[^a]: \begin{align}
+    a
+    \end{align}
+
+| a |
+| - |
+\begin{align} | \end{align}
+.
+quote 0-3
+ amsmath numbered 0-3 "\\begin{align}\n  a\n\\end{align}"
+list - 4-8
+ item - 4-8
+  amsmath numbered 4-7 "\\begin{align}\na\n\\end{align}"
+footnote "a" 8-12
+ amsmath numbered 8-11 "\\begin{align}\na\n\\end{align}"
+table 12-14
+ row 12-13
+  cell 12-13 "a"
+  = "a"
+amsmath numbered 14-15 "\\begin{align} | \\end{align}"
+.
+
+An environment with a line that lacks its > (+amsmath)
+.
+> \begin{align}
+a
+> \end{align}
+
+\begin{align}
+\end{align*}
+.
+quote 0-3
+ amsmath numbered 0-3 "\\begin{align}\na\n\\end{align}"
+paragraph 4-6 "\\begin{align}\n\\end{align*}"
+= "\\begin{align}" soft "\\end{align*}"
+.
+
+Environments between items and in dollars (+amsmath +dollarmath)
+.
+- a
+\begin{align}
+\end{align}
+- $$
+  \begin{align}
+  \end{align}
+  $$
+.
+list - 0-7
+ item - 0-3
+  text 0-3 "a\n\\begin{align}\n\\end{align}"
+  = "a" soft "\\begin{align}" soft "\\end{align}"
+ item - 3-7
+  math 3-7 "\n  \\begin{align}\n  \\end{align}\n  "
+.
+
+An environment closed outside of its item (+amsmath)
+.
+- \begin{align}
+a
+\end{align}
+
+b
+.
+list - 0-4
+ item - 0-4
+  amsmath numbered 0-3 "\\begin{align}\na\n\\end{align}"
+paragraph 4-5 "b"
+= "b"
+.
+
+No environments by the name of the rule (+amsmath -amsmath)
+.
+\begin{align}
+\end{align}
+.
+paragraph 0-2 "\\begin{align}\n\\end{align}"
+= "\\begin{align}" soft "\\end{align}"
+.

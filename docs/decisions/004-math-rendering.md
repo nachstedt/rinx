@@ -70,8 +70,9 @@ still shows what its author wrote instead of dropping the content.
 `equation`/`align` environments per converter, while Sphinx numbers *labeled
 directives* per document, and letting both count would put two disagreeing sets
 of numbers on one page. `convert_with_local_state` is called instead, and
-`rinx_analyzer`'s `number_equations` assigns the numbers, storing them
-in `ProjectIndex::equations` so a cross-document `:eq:` can read them. The
+`DocumentAnchors` of `rinx_ast` assigns the numbers with the ids. The analyzer
+stores those of labelled equations in `ProjectIndex::equations` so a
+cross-document `:eq:` can read them. The
 equation's `id` is stored beside the number: it depends on the page's other
 equations (`a_b` and `a b` ask for one id), so a link cannot derive it from the
 label.
@@ -79,6 +80,12 @@ label.
 One visible edge follows from converting each block independently: under
 `:nowrap:`, a self-numbering environment such as `align` restarts its own count
 in every directive. Sphinx's MathJax would continue it across the page.
+
+An environment that Markdown writes without a directive (`amsmath`, ADR-054) has a
+number from rinx though it has no label, so it is converted with
+`TaggingStrategy::None`, which leaves out the number `math-core` would add. The
+`.ast` says so with `is_numbered`. No label means that nothing outside the page can
+name it, so its number is not in the index: the page asks `DocumentAnchors` again.
 
 ### A `Directive` carries a span
 

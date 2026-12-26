@@ -68,7 +68,6 @@ pub(super) const SETTINGS: &[(&str, Refusal)] = &[
 
 /// The extensions, those of `enable_extensions`.
 pub(super) const EXTENSIONS: &[(&str, Refusal)] = &[
-    ("amsmath", Refusal::Step(15)),
     ("attrs_block", Refusal::Step(17)),
     (
         "attrs_image",
@@ -98,7 +97,6 @@ const NOT_SYNTAX: Refusal = Refusal::Never("it reads no syntax by itself");
 /// The rules `disable_syntax` may name in MyST-Parser: those of the extensions
 /// above, and those that read no syntax.
 pub(super) const RULES: &[(&str, Refusal)] = &[
-    ("amsmath", Refusal::Step(15)),
     ("attr", Refusal::Step(17)),
     ("balance_pairs", NOT_SYNTAX),
     ("block", NOT_SYNTAX),

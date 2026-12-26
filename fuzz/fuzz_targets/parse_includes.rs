@@ -8,9 +8,12 @@
 
 #![no_main]
 
+mod read_back;
+
 use std::sync::LazyLock;
 
 use libfuzzer_sys::fuzz_target;
+use read_back::read_back;
 use rinx_ast::{Document, Domain, Node, Span, resolve_from_document};
 use rinx_markdown::normalize;
 use rinx_parser::{LoadedFile, ParseCtx, ParseFileLoader, ParserConfig, load_parser_config, parse};
@@ -20,7 +23,7 @@ static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
     let extensions = "[myst]\nenable_checkboxes = true\nstrikethrough_single_tilde = true\n\
                       dmath_double_inline = true\n\
                       title_to_header = true\n\
-                      enable_extensions = [\"alert\", \"colon_fence\", \"deflist\", \
+                      enable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \"deflist\", \
                       \"dollarmath\", \"strikethrough\", \"tasklist\"]\n";
     load_parser_config(extensions).expect("a valid configuration")
 });
@@ -113,7 +116,7 @@ fuzz_target!(|input: &str| {
             }
         }
         let ast = serde_json::to_string(document).expect("the document serializes");
-        let read_back: Document = serde_json::from_str(&ast).expect("the `.ast` deserializes");
+        let read_back = read_back(&ast);
         assert_eq!(&read_back, document);
     }
 });

@@ -30,8 +30,9 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14.
-- **Next: #15, math.**
+- **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14,
+  #15.
+- **Next: #16, text.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -254,7 +255,7 @@ The lowering and what follows it:
 
 ## D. Optional syntax: the `[myst]` table
 
-### 14. The rest of the configuration, and structure ✅
+### 14. The rest of the configuration, and structure ✅ (PR #795, PR #796 and PR #797)
 
 - Every field and extension of ADR-054's tables is read or refused by name
 - Overrides in a document's front matter
@@ -271,9 +272,17 @@ The lowering and what follows it:
 - For step 21: the server reads the front matter's settings, but the `myst_*` of
   a `conf.py` not yet
 
-### 15. Math
+### 15. Math ✅
 
 - `dollarmath`, `amsmath` and the `dmath_*` settings
+- Both become the nodes of `math`, the directive and the role. What only they can
+  say is `display` of the inline node and `is_numbered` of the block
+- For step 16: a `$` is taken before anything between it and the next is read, so
+  neither quotes, replacements, links nor substitutions are looked for in math
+- For step 17: attributes on math need `classes` on `InlineNode::Math`; the block
+  has them
+- For step 22: the lines of a block and its label are recorded, and the span of
+  inline math holds its dollar signs
 
 ### 16. Text
 

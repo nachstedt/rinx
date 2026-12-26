@@ -64,9 +64,12 @@ pub struct DocumentAnchors {
     slugs: BTreeSet<String>,
     /// The id of every glossary term.
     terms: BTreeMap<TermName, String>,
-    /// The id of every labelled equation but a `:nowrap:` one, which is
-    /// written without.
-    equations: BTreeMap<TargetName, String>,
+    /// Every labelled equation but a `:nowrap:` one, which has neither number
+    /// nor id.
+    equations: BTreeMap<TargetName, NumberedEquation>,
+    /// Every equation with a number and no label, keyed by the address of its
+    /// directive.
+    unlabelled_equations: BTreeMap<usize, NumberedEquation>,
     /// The labels whose id the section below them carries.
     on_section: BTreeSet<TargetName>,
     /// The labels chained to a target with a destination, which no place in
@@ -74,6 +77,17 @@ pub struct DocumentAnchors {
     chained: BTreeSet<TargetName>,
     /// Holds every id above, so what is still to be named avoids them.
     allocator: AnchorIdAllocator,
+}
+
+/// An equation with a number.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NumberedEquation {
+    /// Counted from 1 in each document, over all that have one — Sphinx's
+    /// behaviour with `math_number_all` and `math_numfig` both off, which are
+    /// the only settings rinx supports.
+    pub number: usize,
+    /// The id it carries.
+    pub id: String,
 }
 
 impl DocumentAnchors {
@@ -150,7 +164,7 @@ impl DocumentAnchors {
     /// heading of Markdown that starts no section. `None` for a directive.
     #[must_use]
     pub fn rubric(&self, rubric: &Rubric) -> Option<&SectionId> {
-        self.rubrics.get(&address(rubric))
+        self.rubrics.get(&address::<Rubric>(rubric))
     }
 
     /// Whether the slug of a heading needs an anchor of its own beside the
@@ -168,12 +182,30 @@ impl DocumentAnchors {
         self.terms.get(name).map(String::as_str)
     }
 
-    /// The id the equation labelled `label` carries, or `None` for a label no
-    /// numbered equation of this document has. A label given to two has one,
-    /// the first equation's.
+    /// The equation labelled `label`, or `None` for a label no numbered
+    /// equation of this document has. For a label given to two it is the
+    /// first, and each of them counts.
+    ///
+    /// An unlabelled equation does not count, so that `(1)` and `(2)` stay
+    /// adjacent to the reader, unless it has a number all the same. A
+    /// `:nowrap:` equation does not either: the author has taken over the
+    /// LaTeX environment, so any numbering is theirs to write.
     #[must_use]
-    pub fn equation(&self, label: &TargetName) -> Option<&str> {
-        self.equations.get(label).map(String::as_str)
+    pub fn equation(&self, label: &TargetName) -> Option<&NumberedEquation> {
+        self.equations.get(label)
+    }
+
+    /// Every equation with a label and a number.
+    pub fn equations(&self) -> impl Iterator<Item = (&TargetName, &NumberedEquation)> {
+        self.equations.iter()
+    }
+
+    /// The number and id of the equation `directive` is, one of the document's
+    /// own and no copy, if it has these without a label.
+    #[must_use]
+    pub fn unlabelled_equation(&self, directive: &Directive) -> Option<&NumberedEquation> {
+        self.unlabelled_equations
+            .get(&address::<Directive>(directive))
     }
 
     /// Whether the label `name` needs an anchor of its own: not when the
@@ -200,8 +232,10 @@ impl DocumentAnchors {
             allocator,
             terms,
             equations,
+            unlabelled_equations,
             ..
         } = self;
+        let mut numbers = 1..;
         walk_nodes(nodes, &mut |node| {
             let Node::Directive { directive, .. } = node else {
                 return;
@@ -220,9 +254,22 @@ impl DocumentAnchors {
                     ..
                 } => {
                     let label = label.value();
-                    if !equations.contains_key(label) {
-                        equations.insert(label.clone(), allocator.allocate_equation(label));
-                    }
+                    let number = numbers.next().unwrap_or_default();
+                    equations
+                        .entry(label.clone())
+                        .or_insert_with(|| NumberedEquation {
+                            number,
+                            id: allocator.allocate_equation(label.as_str()),
+                        });
+                }
+                Directive::Math {
+                    is_numbered: true, ..
+                } => {
+                    let equation = NumberedEquation {
+                        number: numbers.next().unwrap_or_default(),
+                        id: allocator.allocate_equation(""),
+                    };
+                    unlabelled_equations.insert(address::<Directive>(directive), equation);
                 }
                 Directive::Entity(entity) => {
                     allocator.reserve(entity_anchor(entity.id.value().as_str()));
@@ -305,7 +352,7 @@ impl DocumentAnchors {
                 && let Some(name) = &rubric.implicit_name
             {
                 let id = self.allocator.allocate_rubric(name);
-                self.rubrics.insert(address(rubric), id);
+                self.rubrics.insert(address::<Rubric>(rubric), id);
             }
         });
         named
@@ -337,9 +384,10 @@ impl DocumentAnchors {
     }
 }
 
-/// The key a rubric is looked up by.
-fn address(rubric: &Rubric) -> usize {
-    std::ptr::from_ref(rubric) as usize
+/// The key that a part of the document without a name is looked up by.
+/// `T` is to be written out: a reference to the `Box` around one has another.
+fn address<T>(part: &T) -> usize {
+    std::ptr::from_ref(part) as usize
 }
 
 /// The id of every top-level heading in `nodes`, a document's node list,

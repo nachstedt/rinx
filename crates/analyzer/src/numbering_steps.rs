@@ -2,9 +2,8 @@
 //! [`NumberingStep`]s the project-wide walk takes through it, and the labels a
 //! `:numref:` may name in it.
 //!
-//! A per-document pass inside `analyze()`, beside
-//! [`super::equation_numbering`], because both halves depend only on this
-//! document. The numbers themselves cannot be assigned here — Sphinx counts
+//! A per-document pass inside `analyze()`, because both halves depend only on
+//! this document. The numbers themselves cannot be assigned here — Sphinx counts
 //! across the whole toctree — which is [`super::element_numbering`]'s job.
 //!
 //! Elements are found by [`rinx_ast::enumerable_elements`], the same function

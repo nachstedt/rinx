@@ -1027,13 +1027,16 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
          with the reason.
    * - The optional syntax of MyST-Parser (``myst_enable_extensions``)
      - 🔶
-     - - ``alert``, ``colon_fence``, ``deflist``, ``dollarmath``, ``strikethrough``
-         and ``tasklist``. Any other is refused with the reason.
+     - - ``alert``, ``amsmath``, ``colon_fence``, ``deflist``, ``dollarmath``,
+         ``strikethrough`` and ``tasklist``. Any other is refused with the reason.
        - Content between colons may start with ``---``, a line or a heading.
          Sphinx takes it for front matter and leaves it out.
        - ``strikethrough`` gives no warning. Sphinx warns at each struck text
          that only HTML shows it, and puts the warning into the id of a heading.
        - A link to an equation shows the text it has. Sphinx shows the number.
+       - Of the environments of ``amsmath``, ``alignat``, ``flalign``, ``eqnarray`` and
+         the matrices with a ``*`` are shown as LaTeX, with a warning, as in
+         ``.. math::``.
    * - Markdown in the language server and the VS Code extension
      - 🔶
      - - The server checks the documents of a ``rinx_library``. In a project

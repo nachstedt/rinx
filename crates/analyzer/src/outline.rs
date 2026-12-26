@@ -2,8 +2,7 @@
 //! [`DocumentOutline`] a `.. toctree::` lists sections from.
 //!
 //! Kept as its own document-order pass rather than an arm inside
-//! [`super::document_index::index_nodes`], for the same reason
-//! [`super::equation_numbering`] is: nesting is inherently sequential (a
+//! [`super::document_index::index_nodes`]: nesting is inherently sequential (a
 //! heading's parent is decided by the levels that came before it), so folding
 //! it in would mean threading a level stack through that recursive walk for
 //! this one node kind.

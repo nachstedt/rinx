@@ -63,4 +63,6 @@
 ": "
 "- [ ] "
 "$$ (a)\x0a"
+"\\begin{align}\x0a"
+"\\end{align}\x0a"
 "~~"

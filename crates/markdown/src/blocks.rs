@@ -1,6 +1,7 @@
 //! Reading a text's blocks (markdown-it's `parser_block` and
 //! `rules_block`, and plugins of mdit-py-plugins).
 
+mod amsmath;
 mod block_break;
 mod blockquote;
 mod code;

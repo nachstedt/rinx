@@ -1,6 +1,6 @@
 //! Assigning `:numbered:` section numbers across the whole project.
 //!
-//! Unlike [`super::equation_numbering`], which restarts in every document and
+//! Unlike the numbers of equations, whose count restarts in every document and
 //! so can run inside `analyze()`, section numbers depend on the entire toctree
 //! graph *and* on every document's outline. They can only be computed once
 //! both exist, which is why this is a separate phase of

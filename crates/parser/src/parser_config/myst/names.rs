@@ -8,8 +8,9 @@ use super::refused::{EXTENSIONS, RULES, refusal};
 use super::setting::{Setting, SettingValue};
 
 /// The extensions rinx has, and what each reads.
-const EXTENSIONS_READ: [(&str, Syntax); 6] = [
+const EXTENSIONS_READ: [(&str, Syntax); 7] = [
     ("alert", Syntax::NONE.with(Feature::Alert)),
+    ("amsmath", Syntax::NONE.with(Feature::AmsMath)),
     ("colon_fence", Syntax::NONE.with(Feature::ColonFence)),
     ("deflist", Syntax::NONE.with(Feature::DefinitionList)),
     (

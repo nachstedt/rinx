@@ -2,7 +2,9 @@
 //! `StateBlock`).
 
 use std::cell::OnceCell;
+use std::collections::BTreeMap;
 
+use super::amsmath;
 use super::line_marks::LineMarks;
 use super::math_block;
 use super::quoted_lines::{Layers, Surroundings};
@@ -45,6 +47,9 @@ pub(super) struct State<'a> {
     pub(super) refused_destinations: Vec<ZeroBasedSpan>,
     /// The lines that may end a block of math, found when one is looked for.
     math_endings: OnceCell<Vec<usize>>,
+    /// The lines that end an environment of LaTeX, by its name, found when one
+    /// is looked for.
+    environment_endings: OnceCell<BTreeMap<&'a str, Vec<usize>>>,
 }
 
 impl<'a> State<'a> {
@@ -79,6 +84,7 @@ impl<'a> State<'a> {
             definitions: Vec::new(),
             refused_destinations: Vec::new(),
             math_endings: OnceCell::new(),
+            environment_endings: OnceCell::new(),
         }
     }
 
@@ -171,6 +177,30 @@ impl<'a> State<'a> {
             math_block::ending(written, self.syntax).is_some()
         });
         ending.map(|(line, _)| line).collect()
+    }
+
+    /// The first line from `line` on and before `end` that ends an environment
+    /// called `name`.
+    pub(super) fn environment_ending(&self, name: &str, line: usize, end: usize) -> Option<usize> {
+        // As for `math_endings`.
+        let endings = self
+            .environment_endings
+            .get_or_init(|| self.environment_endings());
+        let endings = endings.get(name)?;
+        let next = endings.partition_point(|&ending| ending < line);
+        endings.get(next).copied().filter(|&ending| ending < end)
+    }
+
+    /// The lines that end an environment, by its name, in the order written.
+    /// They are looked at whole: no `>` or marker of a list is in the closing.
+    fn environment_endings(&self) -> BTreeMap<&'a str, Vec<usize>> {
+        let mut endings: BTreeMap<_, Vec<usize>> = BTreeMap::new();
+        for (line, &start) in self.line_starts.iter().enumerate() {
+            if let Some(name) = amsmath::closed(&self.source[start..self.marks(line).end]) {
+                endings.entry(name).or_default().push(line);
+            }
+        }
+        endings
     }
 
     /// What decides which lines a quote ending before `end` finds here.

@@ -11,7 +11,9 @@
 //! rinx diagnostic instead of a silent failure in someone's browser.
 //! See `docs/decisions/004-math-rendering.md`.
 
-use math_core::{LatexToMathML, MathCoreConfig, MathDisplay};
+use std::cell::OnceCell;
+
+use math_core::{LatexToMathML, MathCoreConfig, MathDisplay, TaggingStrategy};
 use rinx_ast::{DiagnosticCode, Span};
 
 /// LaTeX the math backend rejected, reported while rendering.
@@ -56,21 +58,30 @@ pub(crate) struct MathFailure {
 /// work, not per-equation work.
 pub(crate) struct MathRenderer {
     converter: LatexToMathML,
+    /// The same without numbers: made for the first equation that needs it.
+    without_numbers: OnceCell<LatexToMathML>,
+}
+
+/// A converter that numbers what `tags` says.
+fn converter(tags: TaggingStrategy) -> LatexToMathML {
+    let config = MathCoreConfig {
+        // Embeds the TeX source in an `<annotation>`, so the markup the
+        // author wrote survives a copy-paste out of the rendered page.
+        annotation: true,
+        tags,
+        ..MathCoreConfig::default()
+    };
+    // The only fallible part of building a converter is parsing custom
+    // macros, and none are passed.
+    LatexToMathML::new(config, Vec::new())
+        .expect("a converter with no custom macros cannot fail to build")
 }
 
 impl MathRenderer {
     pub(crate) fn new() -> Self {
-        let config = MathCoreConfig {
-            // Embeds the TeX source in an `<annotation>`, so the markup the
-            // author wrote survives a copy-paste out of the rendered page.
-            annotation: true,
-            ..MathCoreConfig::default()
-        };
         Self {
-            // The only fallible part of building a converter is parsing custom
-            // macros, and none are passed.
-            converter: LatexToMathML::new(config, Vec::new())
-                .expect("a converter with no custom macros cannot fail to build"),
+            converter: converter(TaggingStrategy::default()),
+            without_numbers: OnceCell::new(),
         }
     }
 
@@ -79,8 +90,8 @@ impl MathRenderer {
     ///
     /// Uses `math-core`'s *local* state deliberately: its global state exists
     /// to number `\begin{equation}` environments across calls, but rinx
-    /// numbers equations itself, per document and from the project index (see
-    /// `rinx_analyzer`'s `number_equations`). Letting both count would
+    /// numbers equations itself, per document (see
+    /// [`rinx_ast::DocumentAnchors`]). Letting both count would
     /// produce two disagreeing sets of numbers on one page.
     pub(crate) fn to_html(&self, latex: &str, display: MathDisplay) -> Result<String, MathFailure> {
         convert(&self.converter, latex, display, display)
@@ -93,6 +104,15 @@ impl MathRenderer {
         display: MathDisplay,
     ) -> Result<String, MathFailure> {
         convert(&self.converter, latex, display, MathDisplay::Inline)
+    }
+
+    /// The same as [`Self::to_html`] for a block of which rinx writes the
+    /// number, so that a `\begin{align}` in it writes none.
+    pub(crate) fn to_html_without_numbers(&self, latex: &str) -> Result<String, MathFailure> {
+        let converter = self
+            .without_numbers
+            .get_or_init(|| converter(TaggingStrategy::None));
+        convert(converter, latex, MathDisplay::Block, MathDisplay::Block)
     }
 }
 
@@ -288,6 +308,23 @@ mod tests {
 
         // Then
         assert!(html.contains("<mtable"), "{html}");
+    }
+
+    #[test]
+    fn test_to_html_without_numbers_leaves_out_those_of_an_environment() {
+        // Given
+        let renderer = MathRenderer::new();
+        let latex = r"\begin{align}a &= b \\ c &= d\end{align}";
+
+        // When
+        let numbered = renderer.to_html(latex, MathDisplay::Block);
+        let without = renderer.to_html_without_numbers(latex);
+
+        // Then
+        assert!(numbered.expect("align is supported").contains("(2)"));
+        let without = without.expect("align is supported");
+        assert!(!without.contains("(1)"), "{without}");
+        assert!(renderer.to_html_without_numbers(r"\nonesuch").is_err());
     }
 
     #[test]

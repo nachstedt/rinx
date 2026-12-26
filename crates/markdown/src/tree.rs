@@ -71,6 +71,8 @@ pub enum BlockKind<'a> {
     Fence(Fence<'a>),
     /// Math between `$$`.
     Math(MathBlock<'a>),
+    /// Math in an environment of LaTeX.
+    Environment(Environment<'a>),
     /// Blocks behind `>`.
     BlockQuote(Vec<Block<'a>>),
     /// The same below a `[!NOTE]` or the like.
@@ -164,6 +166,15 @@ pub enum FenceCharacter {
     Tilde,
     /// `:`. What such a fence holds is Markdown unless a directive reads it.
     Colon,
+}
+
+/// Math in an environment of LaTeX, such as `align`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Environment<'a> {
+    /// All of it, from `\begin{align}` to `\end{align}`.
+    pub content: Text<'a>,
+    /// Whether it has a number: its name has no `*`.
+    pub is_numbered: bool,
 }
 
 /// Math between `$$`.

@@ -101,7 +101,7 @@ const UNKNOWN: &[&str] = &[
 
 /// A configuration with the extensions of the files for them.
 static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
-    let text = "[myst]\nenable_extensions = [\"alert\", \"colon_fence\", \"deflist\", \"dollarmath\", \
+    let text = "[myst]\nenable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \"deflist\", \"dollarmath\", \
                 \"strikethrough\", \"tasklist\"]\nstrikethrough_single_tilde = true\n";
     load_parser_config(text).expect("a valid configuration")
 });
@@ -641,6 +641,7 @@ fn test_the_nodes_of_the_syntax_are_those_of_myst_parser() {
 #[test]
 fn test_the_nodes_of_the_extensions_are_those_of_myst_parser() {
     // Given / When / Then
+    assert_same_nodes_with(&EXTENDED, include_str!("myst/amsmath.md"), &[]);
     assert_same_nodes_with(&EXTENDED, include_str!("myst/containers.md"), &[]);
     assert_same_nodes_with(&EXTENDED, include_str!("myst/definition_lists.md"), &[]);
     assert_same_nodes_with(&EXTENDED, include_str!("myst/dollarmath.md"), &[]);

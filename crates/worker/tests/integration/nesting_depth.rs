@@ -265,7 +265,7 @@ struct Built {
 /// extension of Markdown that nests.
 fn parse(path: &str, text: &str) -> Parsed {
     let schema = schema();
-    let extensions = "[myst]\nenable_extensions = [\"alert\", \"colon_fence\", \"deflist\", \
+    let extensions = "[myst]\nenable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \"deflist\", \
                       \"dollarmath\", \"strikethrough\", \"tasklist\"]\n";
     let config = rinx_parser::load_parser_config(extensions).expect("a valid configuration");
     let ctx = ParseCtx::with_domain(Domain::Py)

@@ -9,6 +9,9 @@ We look after the machines.
 
    maintenance
    handover
+   spare_parts
+
+Something breaks all the time, as :eq:`parts-left` says.
 
 .. include:: snippets/when_slow.rst
 

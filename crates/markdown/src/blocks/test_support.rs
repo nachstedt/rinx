@@ -59,6 +59,14 @@ fn add_blocks(blocks: &[Block], depth: usize, outline: &mut Vec<String>) {
             BlockKind::Fence(fence) => {
                 with_text(&format!("fence {:?}", fence.info.text), &fence.content)
             }
+            BlockKind::Environment(math) => {
+                let kind = if math.is_numbered {
+                    "amsmath numbered"
+                } else {
+                    "amsmath"
+                };
+                with_text(kind, &math.content)
+            }
             BlockKind::Math(math) => {
                 let label = math.label.map(|label| format!(" ({})", label.text));
                 with_text("math", &math.content) + &label.unwrap_or_default()

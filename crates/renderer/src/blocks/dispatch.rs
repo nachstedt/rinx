@@ -472,21 +472,7 @@ fn render_directive(html: &mut String, directive: &Directive, ctx: &mut RenderCt
         Directive::EntityTable(table) => {
             super::entity_table::render_entity_table(html, table, ctx);
         }
-        Directive::Math {
-            parts,
-            label,
-            nowrap,
-            classes,
-            span,
-        } => render_math(
-            html,
-            parts,
-            label.as_ref().map(Named::value),
-            *nowrap,
-            classes,
-            *span,
-            ctx,
-        ),
+        Directive::Math { .. } => render_math(html, directive, ctx),
         Directive::DataTable { .. } => render_data_table_directive(html, directive, ctx),
         Directive::Table { .. } => render_wrapped_table_directive(html, directive, ctx),
         // A directive this build could not turn into content is the one

@@ -119,6 +119,11 @@ impl<'a> Source<'a> {
                     self.check_slice(closing);
                 }
             }
+            BlockKind::Environment(math) => {
+                assert!(self.from(block.start()).starts_with("\\begin{"));
+                assert_eq!(math.content.lines().len(), block.lines.len());
+                self.check_text(&math.content);
+            }
             BlockKind::Math(math) => {
                 assert!(self.from(block.start()).starts_with("$$"));
                 assert_eq!(math.content.lines().len(), block.lines.len());

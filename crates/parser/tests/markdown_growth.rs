@@ -55,7 +55,7 @@ impl ParseFileLoader for Files {
 /// the texts in turn, so that a load on the machine meets both. While the second
 /// takes too long there are more: a load passes, a slow parser stays slow.
 fn shortest_times(texts: &[String; 2]) -> [Duration; 2] {
-    let config = "[myst]\nheading_anchors = 7\nenable_extensions = [\"alert\", \"colon_fence\", \
+    let config = "[myst]\nheading_anchors = 7\nenable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \
                   \"deflist\", \"dollarmath\", \"strikethrough\", \"tasklist\"]\n";
     let config = load_parser_config(config).expect("valid");
     let ctx = ParseCtx::new(Domain::Py, &Files).with_parser_config(&config);
@@ -129,6 +129,12 @@ fn test_time_grows_with_the_length_of_the_text() {
         ("definitions of one term", "a\n", ": b\n"),
         ("math", "", "$a$ $b\nc$ "),
         ("blocks of math", "", "$$\na\n\nb\n$$ (a#)\n"),
+        (
+            "environments of math",
+            "",
+            "\\begin{align}\na\n\nb\n\\end{align}\n",
+        ),
+        ("open environments of math", "", "- \\begin{align}\n"),
         ("blocks of math on many lines", "$$\n", "a\n\n"),
         ("headings", "", "# a\n\n### b\n\n"),
         ("breaks", "", "***\n\n"),
