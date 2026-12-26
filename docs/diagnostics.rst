@@ -53,7 +53,9 @@ An ``:option:`` naming no ``.. option::`` definition.
 link.broken-eq
 ~~~~~~~~~~~~~~
 
-An ``:eq:`` naming no labeled ``.. math::``.
+An ``:eq:`` naming no labeled ``.. math::``, or an ``\eqref`` in a formula
+naming no ``\label`` of the same formula, on a line with a ``\tag`` or a number
+of its own. An equation that rinx numbers has no such line without a ``\tag``.
 
 link.broken-object
 ~~~~~~~~~~~~~~~~~~

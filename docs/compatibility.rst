@@ -354,6 +354,9 @@ Directives
      - - ``math_number_all`` and ``math_numfig`` are not supported.
        - LaTeX nests at most 32 levels deep, a ``\frac{}{}`` counting as two; a
          formula nested deeper is reported and shown as written.
+       - ``\eqref`` finds only a ``\label`` of the same formula, on a line with a
+         ``\tag`` or a number of its own, which an equation that rinx numbers
+         does not have; any other is reported.
    * - .. _compatibility-autodoc:
 
        autodoc (``.. automodule::``, ``.. autofunction::``, …)

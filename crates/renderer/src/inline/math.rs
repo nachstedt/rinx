@@ -10,33 +10,35 @@ use rinx_ast::Span;
 use rinx_index::{EquationLocation, ProjectIndex};
 
 use crate::link::LinkWriter;
-use crate::math::{MathError, MathRenderer, assemble_latex, refused_latex};
-use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
+use crate::math::{MathError, assemble_latex, refused_latex};
+use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget, RenderCtx};
 use rinx_index::relative_doc_href;
 
 /// Renders math within a text, on a line of its own if `is_display`.
 ///
 /// The wrapper span carries Sphinx's class names so a borrowed theme styles
 /// inline math the same way it styles a display equation.
+///
+/// An `\eqref` in it that leads nowhere is a [`BrokenLink`], as an `:eq:` is.
 pub(super) fn render_inline_math(
     html: &mut String,
     latex: &str,
     is_display: bool,
     span: Option<Span>,
-    math: &MathRenderer,
-    math_errors: &mut Vec<MathError>,
+    ctx: &mut RenderCtx<'_>,
 ) {
     html.push_str("<span class=\"math notranslate nohighlight\">");
-    let html_of_math = if is_display {
-        math.to_html(&assemble_latex(&[latex.to_string()]), MathDisplay::Block)
+    let formula = if is_display {
+        ctx.math
+            .to_html(&assemble_latex(&[latex.to_string()]), MathDisplay::Block)
     } else {
-        math.to_html(latex, MathDisplay::Inline)
+        ctx.math.to_html(latex, MathDisplay::Inline)
     };
-    match html_of_math {
-        Ok(mathml) => html.push_str(&mathml),
+    match formula {
+        Ok(formula) => formula.write(&mut ctx.links.writer(html), span, ctx.broken_links),
         Err(message) => {
             html.push_str(&refused_latex(latex, MathDisplay::Inline, &message));
-            math_errors.push(MathError { message, span });
+            ctx.math_errors.push(MathError { message, span });
         }
     }
     html.push_str("</span>");
@@ -125,6 +127,7 @@ pub(super) fn equation_number(location: &EquationLocation) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::blocks::render_test_support::with_ctx;
     use crate::link::LinkState;
     use rinx_ast::Position;
     use rinx_index::EquationLocation;
@@ -138,15 +141,23 @@ mod tests {
         index
     }
 
+    /// What [`render_inline_math`] writes and reports of `latex`.
+    fn draw(
+        latex: &str,
+        is_display: bool,
+        span: Option<Span>,
+    ) -> (String, Vec<MathError>, Vec<BrokenLink>) {
+        with_ctx(|ctx| {
+            let mut html = String::new();
+            render_inline_math(&mut html, latex, is_display, span, ctx);
+            (html, ctx.math_errors.clone(), ctx.broken_links.clone())
+        })
+    }
+
     #[test]
     fn test_render_inline_math_wraps_mathml_in_a_math_span() {
-        // Given
-        let mut html = String::new();
-        let math = MathRenderer::new();
-        let mut errors = Vec::new();
-
-        // When
-        render_inline_math(&mut html, "a + b", false, None, &math, &mut errors);
+        // Given / When
+        let (html, errors, _) = draw("a + b", false, None);
 
         // Then
         assert!(
@@ -160,12 +171,8 @@ mod tests {
 
     #[test]
     fn test_render_inline_math_on_a_line_of_its_own() {
-        // Given
-        let (math, mut errors) = (MathRenderer::new(), Vec::new());
-        let mut html = String::new();
-
-        // When — two rows need an environment around them
-        render_inline_math(&mut html, r"a \\ b", true, None, &math, &mut errors);
+        // Given / When — two rows need an environment around them
+        let (html, errors, _) = draw(r"a \\ b", true, None);
 
         // Then
         assert_eq!(errors, []);
@@ -175,12 +182,8 @@ mod tests {
 
     #[test]
     fn test_a_faulty_formula_of_two_dollar_signs_stays_within_its_text() {
-        // Given
-        let (math, mut errors) = (MathRenderer::new(), Vec::new());
-        let mut html = String::new();
-
-        // When
-        render_inline_math(&mut html, r"a \\ \nonesuch", true, None, &math, &mut errors);
+        // Given / When
+        let (html, errors, _) = draw(r"a \\ \nonesuch", true, None);
 
         // Then
         assert_eq!(errors.len(), 1);
@@ -192,18 +195,34 @@ mod tests {
     #[test]
     fn test_render_inline_math_reports_invalid_latex_and_keeps_the_source() {
         // Given LaTeX the backend rejects
-        let mut html = String::new();
-        let math = MathRenderer::new();
-        let mut errors = Vec::new();
         let span = Some(Span::new(Position::new(4, 2), Position::new(4, 7)));
 
         // When
-        render_inline_math(&mut html, r"\frac{1}{2", false, span, &math, &mut errors);
+        let (html, errors, _) = draw(r"\frac{1}{2", false, span);
 
         // Then the reader still sees the source, and the author gets a placed warning
         assert!(html.contains(r"\frac{1}{2"), "{html}");
         assert_eq!(errors.len(), 1);
         assert_eq!(errors[0].span, span);
+    }
+
+    #[test]
+    fn test_render_inline_math_reports_a_reference_to_another_formula() {
+        // Given
+        let span = Some(Span::new(Position::new(4, 2), Position::new(4, 7)));
+
+        // When
+        let (html, errors, broken) = draw(r"\eqref{x}", false, span);
+
+        // Then
+        assert_eq!(errors, []);
+        let expected = BrokenLink {
+            kind: BrokenLinkKind::LatexEquationReference,
+            target: "x".to_string(),
+            span,
+        };
+        assert_eq!(broken, [expected]);
+        assert!(html.contains("class=\"broken-link\">(??)</a>"), "{html}");
     }
 
     #[test]

@@ -686,6 +686,9 @@ incompatible ways.
   reported in a message on one line.
 - An equation that ends in a comment (`a % note`) is drawn when it has several
   lines or another equation follows, instead of being reported as faulty.
+- An `\eqref` in a formula to a `\label` of another formula, or to none, is
+  reported as `link.broken-eq` and drawn as a broken link. It was a dead link
+  without a warning.
 
 ## [0.2.1] - 2026-12-14
 
