@@ -42,6 +42,8 @@ mod block_attribute_pipeline_tests;
 #[cfg(test)]
 mod directive_position_tests;
 #[cfg(test)]
+mod fence_as_directive_pipeline_tests;
+#[cfg(test)]
 mod front_matter_pipeline_tests;
 #[cfg(test)]
 mod inline_pipeline_tests;

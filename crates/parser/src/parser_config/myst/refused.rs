@@ -1,98 +1,64 @@
 //! What MyST-Parser has and rinx does not: settings, extensions and rules.
 //!
-//! This is the one place that says so. A step of `docs/dev/myst-roadmap.md`
-//! that brings one takes it out here.
-
-/// Why something MyST-Parser has cannot be used.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum Refusal {
-    /// The step of `docs/dev/myst-roadmap.md` that brings it.
-    Step(u8),
-    /// It never will be, for this reason.
-    Never(&'static str),
-}
+//! This is the one place that says so, each with the reason why it stays so.
 
 /// What needs Sphinx's own part of MyST-Parser gone.
 const WITHOUT_SPHINX: &str = "MyST-Parser reads it only where Sphinx does not run";
 
 /// MyST-Parser's other settings, in the order of its documentation.
-pub(super) const SETTINGS: &[(&str, Refusal)] = &[
+pub(super) const SETTINGS: &[(&str, &str)] = &[
     (
         "commonmark_only",
-        Refusal::Never("a page could use nothing of rinx without directives and roles"),
+        "a page could use nothing of rinx without directives and roles",
     ),
     (
         "gfm_only",
-        Refusal::Never("a page could use nothing of rinx without directives and roles"),
+        "a page could use nothing of rinx without directives and roles",
     ),
     (
         "ref_domains",
-        Refusal::Never(
-            "a link that could mean several things is reported with the roles that tell them apart",
-        ),
+        "a link that could mean several things is reported with the roles that tell them apart",
     ),
-    ("fence_as_directive", Refusal::Step(17)),
     (
         "html_meta",
-        Refusal::Never("rinx writes no `<meta>` elements of a page's own"),
+        "rinx writes no `<meta>` elements of a page's own",
     ),
-    (
-        "footnote_sort",
-        Refusal::Never("rinx does not support footnotes"),
-    ),
-    (
-        "footnote_transition",
-        Refusal::Never("rinx does not support footnotes"),
-    ),
-    ("words_per_minute", Refusal::Never("rinx counts no words")),
-    (
-        "update_mathjax",
-        Refusal::Never("rinx writes MathML and needs no MathJax"),
-    ),
-    (
-        "mathjax_classes",
-        Refusal::Never("rinx writes MathML and needs no MathJax"),
-    ),
+    ("footnote_sort", "rinx does not support footnotes"),
+    ("footnote_transition", "rinx does not support footnotes"),
+    ("words_per_minute", "rinx counts no words"),
+    ("update_mathjax", "rinx writes MathML and needs no MathJax"),
+    ("mathjax_classes", "rinx writes MathML and needs no MathJax"),
     (
         "suppress_warnings",
-        Refusal::Never("a comment `% noqa: code` above a block suppresses its diagnostics"),
+        "a comment `% noqa: code` above a block suppresses its diagnostics",
     ),
-    ("highlight_code_blocks", Refusal::Never(WITHOUT_SPHINX)),
-    ("inventories", Refusal::Never(WITHOUT_SPHINX)),
+    ("highlight_code_blocks", WITHOUT_SPHINX),
+    ("inventories", WITHOUT_SPHINX),
 ];
 
 /// The extensions, those of `enable_extensions`.
-pub(super) const EXTENSIONS: &[(&str, Refusal)] = &[
+pub(super) const EXTENSIONS: &[(&str, &str)] = &[
     (
         "fieldlist",
-        Refusal::Never("rinx reads no field list but the one at the head of a document"),
+        "rinx reads no field list but the one at the head of a document",
     ),
-    (
-        "section_ref",
-        Refusal::Never("rinx reads no `§1.2` as a link to a section"),
-    ),
+    ("section_ref", "rinx reads no `§1.2` as a link to a section"),
 ];
 
 /// Why a rule by which markdown-it puts its text together stays.
-const NOT_SYNTAX: Refusal = Refusal::Never("it reads no syntax by itself");
+const NOT_SYNTAX: &str = "it reads no syntax by itself";
 
 /// The rules `disable_syntax` may name in MyST-Parser: those of the extensions
 /// above, and those that read no syntax.
-pub(super) const RULES: &[(&str, Refusal)] = &[
+pub(super) const RULES: &[(&str, &str)] = &[
     ("balance_pairs", NOT_SYNTAX),
     ("block", NOT_SYNTAX),
-    (
-        "fieldlist",
-        Refusal::Never("rinx does not have the extension either"),
-    ),
+    ("fieldlist", "rinx does not have the extension either"),
     ("fragments_join", NOT_SYNTAX),
     ("inline", NOT_SYNTAX),
     ("normalize", NOT_SYNTAX),
     ("paragraph", NOT_SYNTAX),
-    (
-        "section_ref",
-        Refusal::Never("rinx does not have the extension either"),
-    ),
+    ("section_ref", "rinx does not have the extension either"),
     ("text", NOT_SYNTAX),
     ("text_join", NOT_SYNTAX),
     ("wordcount", NOT_SYNTAX),
@@ -100,14 +66,9 @@ pub(super) const RULES: &[(&str, Refusal)] = &[
 
 /// What the author is told who names `name`, which rinx does not have, `table`
 /// being what it is one of. `None` when MyST-Parser does not have it either.
-pub(super) fn refusal(table: &[(&str, Refusal)], name: &str) -> Option<String> {
-    let (_, refusal) = table.iter().find(|(known, _)| *known == name)?;
-    Some(match refusal {
-        Refusal::Step(step) => {
-            format!("is not supported by rinx yet (step {step} of docs/dev/myst-roadmap.md)")
-        }
-        Refusal::Never(reason) => format!("is not supported by rinx: {reason}"),
-    })
+pub(super) fn refusal(table: &[(&str, &str)], name: &str) -> Option<String> {
+    let (_, reason) = table.iter().find(|(known, _)| *known == name)?;
+    Some(format!("is not supported by rinx: {reason}"))
 }
 
 #[cfg(test)]
@@ -115,15 +76,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_refusal_says_whether_it_will_come() {
+    fn test_refusal_gives_the_reason() {
         // Given
         let refused = |name| refusal(SETTINGS, name);
 
         // When / Then
-        assert_eq!(
-            refused("fence_as_directive").as_deref(),
-            Some("is not supported by rinx yet (step 17 of docs/dev/myst-roadmap.md)")
-        );
         assert_eq!(
             refused("words_per_minute").as_deref(),
             Some("is not supported by rinx: rinx counts no words")

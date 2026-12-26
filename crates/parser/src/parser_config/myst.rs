@@ -54,6 +54,9 @@ pub struct MystConfig {
     /// `number_code_blocks`: the languages, as written behind a fence, whose
     /// code has numbered lines.
     pub number_code_blocks: BTreeSet<String>,
+    /// `fence_as_directive`: what is a directive also without braces behind a
+    /// fence.
+    pub fence_as_directive: BTreeSet<String>,
     /// `title_to_header`: whether the `title` in front matter is also the
     /// page's first heading.
     pub title_to_header: bool,
@@ -113,6 +116,7 @@ impl Default for MystConfig {
             address_tab: AddressTab::default(),
             url_schemes: UrlSchemes::default(),
             number_code_blocks: BTreeSet::new(),
+            fence_as_directive: BTreeSet::new(),
             title_to_header: false,
             checkboxes: Checkboxes::default(),
             substitutions: BTreeMap::new(),
@@ -194,7 +198,7 @@ mod tests {
         // Given
         let text = "heading_anchors = 2\nheading_slug_func = \"gitlab\"\n\
                     heading_anchors_html_ids = false\nall_links_external = true\n\
-                    disable_syntax = [\"table\"]\nnumber_code_blocks = [\"python\"]\n\
+                    disable_syntax = [\"table\"]\nnumber_code_blocks = [\"python\"]\nfence_as_directive = [\"note\"]\n\
                     title_to_header = true\nenable_extensions = [\"alert\"]\n\
                     colon_fence_exact_match = true\nenable_checkboxes = true\n\
                     strikethrough_single_tilde = true\ndmath_double_inline = true\n\
@@ -220,6 +224,7 @@ mod tests {
                 address_tab: AddressTab::New,
                 url_schemes: UrlSchemes::as_written(["a"]),
                 number_code_blocks: BTreeSet::from(["python".to_string()]),
+                fence_as_directive: BTreeSet::from(["note".to_string()]),
                 title_to_header: true,
                 checkboxes: Checkboxes::Enabled,
                 substitutions: BTreeMap::from([("a".to_string(), TemplateValue::integer("1"))]),

@@ -23,7 +23,7 @@ use super::transitions::{MISPLACED_LAST, misplaced_after};
 use crate::blocks::{PendingNoqa, refuse_deep_source};
 use crate::context::{ParseCtx, SectionTitles};
 use crate::diagnostics::Diagnostics;
-use crate::directives::{FenceMarker, read_fence_marker};
+use crate::directives::{FenceMarker, read_bare_fence_marker, read_fence_marker};
 use crate::document_head::DocumentHead;
 use crate::front_matter::{YamlError, YamlNode};
 use crate::inline::shown_nodes;
@@ -146,11 +146,22 @@ pub(super) fn place_all(nodes: &mut [Node], extent: Option<Span>, ctx: &ParseCtx
 }
 
 /// The fence `block` is and what it names, when that is a directive.
-fn directive_of<'b, 't>(block: &'b Block<'t>) -> Option<(&'b Fence<'t>, FenceMarker<'t>)> {
+///
+/// A fence of colons needs the braces, whatever `fence_as_directive` names.
+fn directive_of<'b, 't>(
+    block: &'b Block<'t>,
+    ctx: &ParseCtx<'_>,
+) -> Option<(&'b Fence<'t>, FenceMarker<'t>)> {
     let BlockKind::Fence(fence) = &block.kind else {
         return None;
     };
-    Some((fence, read_fence_marker(&fence.info)?))
+    let bare = || {
+        let names = &ctx.myst_config().fence_as_directive;
+        let is_code = fence.character != FenceCharacter::Colon;
+        is_code.then(|| read_bare_fence_marker(&fence.info, names))?
+    };
+    let marker = read_fence_marker(&fence.info).or_else(bare)?;
+    Some((fence, marker))
 }
 
 /// How the text of `ctx` is read.
@@ -219,8 +230,13 @@ impl Lowering<'_, '_> {
                 let is_last = index + 1 == blocks.len();
                 self.check_transition(block, nodes.last(), is_last, ctx);
             }
-            let mut own = if let Some((fence, marker)) = directive_of(block) {
-                self.directive(block, fence, marker, ctx)
+            let mut own = if let Some((fence, marker)) = directive_of(block, ctx) {
+                let options = if marker.is_braced {
+                    Vec::new()
+                } else {
+                    std::mem::take(&mut attributes)
+                };
+                self.directive(block, fence, marker, &options, ctx)
             } else if let BlockKind::FrontMatter(front_matter) = &block.kind
                 && let Some(head) = ctx.document_head()
             {
@@ -445,7 +461,7 @@ mod tests {
         let names: Vec<_> = document
             .blocks
             .iter()
-            .map(|block| directive_of(block).map(|(_, marker)| marker.name))
+            .map(|block| directive_of(block, &ParseCtx::default()).map(|(_, marker)| marker.name))
             .collect();
 
         // Then

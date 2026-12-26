@@ -9,6 +9,7 @@ use rinx_entity::EntitySchema;
 use rinx_parser::{ParseCtx, ParserConfig, load_parser_config, parse, role_specs};
 use serde_json::Value;
 
+use crate::bare::with_bare_names;
 use crate::colons::with_colons;
 use crate::support::{Files, for_each_directive, schema};
 
@@ -23,17 +24,22 @@ struct Outcome {
 }
 
 /// A configuration with the extensions that write what reStructuredText can say.
-static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
-    load_parser_config(
-        "[myst]\nenable_extensions = [\"attrs_block\", \"colon_fence\", \"dollarmath\"]\n",
-    )
+static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| extended_with(&BTreeSet::new()));
+
+/// The same with `names`, those of directives that need no braces.
+fn extended_with(names: &BTreeSet<String>) -> ParserConfig {
+    let extensions = "[\"attrs_block\", \"colon_fence\", \"dollarmath\"]";
+    let names: Vec<_> = names.iter().collect();
+    load_parser_config(&format!(
+        "[myst]\nenable_extensions = {extensions}\nfence_as_directive = {names:?}\n"
+    ))
     .expect("a configuration")
-});
+}
 
 /// The outcome of `text`, in the format of the suffix of `path`.
-fn outcome(path: &str, text: &str, schema: &EntitySchema) -> Outcome {
+fn outcome(path: &str, text: &str, schema: &EntitySchema, config: &ParserConfig) -> Outcome {
     let ctx = ParseCtx::new(Domain::Py, &Files).with_schema(schema);
-    let ctx = ctx.with_parser_config(&EXTENDED);
+    let ctx = ctx.with_parser_config(config);
     let document = parse(path, text, &ctx).document;
     let mut nodes = serde_json::json!([document.metadata, document.nodes]);
     strip(&mut nodes);
@@ -181,16 +187,20 @@ fn names_role(message: &str) -> bool {
 /// Whether `text`, reStructuredText, holds a directive nothing knows, whose
 /// twins agree whatever they say.
 pub(crate) fn holds_unknown_directive(text: &str, schema: &EntitySchema) -> bool {
-    let codes = outcome("a.rst", text, schema).codes;
+    let codes = outcome("a.rst", text, schema, &EXTENDED).codes;
     codes.iter().any(|(code, _)| *code == "directive.unknown")
 }
 
 /// How the twins `rst` and `myst` differ, the latter with its fences as they are
-/// or written with colons, or `None` when they do not.
+/// or written with colons or without braces, or `None` when they do not.
 pub(crate) fn difference(rst: &str, myst: &str, schema: &EntitySchema) -> Option<String> {
-    let expected = outcome("a.rst", rst, schema);
-    difference_from(&expected, rst, myst, schema)
-        .or_else(|| difference_from(&expected, rst, &with_colons(myst), schema))
+    let expected = outcome("a.rst", rst, schema, &EXTENDED);
+    let differs =
+        |myst: &str, config: &ParserConfig| difference_from(&expected, rst, myst, schema, config);
+    let (bare, names) = with_bare_names(myst);
+    differs(myst, &EXTENDED)
+        .or_else(|| differs(&with_colons(myst), &EXTENDED))
+        .or_else(|| differs(&bare, &extended_with(&names)))
 }
 
 /// How `myst` differs from `expected`, the outcome of its twin `rst`.
@@ -199,8 +209,9 @@ fn difference_from(
     rst: &str,
     myst: &str,
     schema: &EntitySchema,
+    config: &ParserConfig,
 ) -> Option<String> {
-    let found = outcome("a.md", myst, schema);
+    let found = outcome("a.md", myst, schema, config);
     let foreign = found.messages.iter().find(|it| is_spelled_in_rst(it));
     if expected.nodes == found.nodes && expected.codes == found.codes && foreign.is_none() {
         return None;

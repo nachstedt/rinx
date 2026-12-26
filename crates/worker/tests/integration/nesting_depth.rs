@@ -271,7 +271,7 @@ fn parse(path: &str, text: &str) -> Parsed {
 /// The same with `values`, lines of the table of substitutions.
 fn parse_with(values: &str, path: &str, text: &str) -> Parsed {
     let schema = schema();
-    let extensions = "[myst]\nlinks_external_new_tab = true\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \"deflist\", \
+    let extensions = "[myst]\nlinks_external_new_tab = true\nfence_as_directive = [\"tip\", \"figure\", \"c:function\"]\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \"deflist\", \
                       \"dollarmath\", \"gfm_autolink\", \"html_admonition\", \"html_image\", \"linkify\", \
                       \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
                       \"tasklist\"]\n[myst.url_schemes]\nhttps = {}\nab = \"{{path}}\"\n\

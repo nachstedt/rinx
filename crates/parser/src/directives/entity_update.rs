@@ -34,10 +34,11 @@ use super::option_value::Boolean;
 use super::options::{DirectiveOptions, OptionLine, OptionRead, directive_options};
 
 /// Exactly the characters of the argument, when it is the marker line's
-/// alone: the block's first line is the text after the `::`, positioned by
+/// alone: the block's opening line is the text after the `::`, positioned by
 /// the invocation's context.
 fn argument_span(invocation: &DirectiveInvocation<'_, '_>) -> Option<Span> {
-    let line = invocation.lines.first()?;
+    let opening = invocation.argument_lines.start;
+    let line = invocation.lines.get(opening)?;
     let argument = line.trim();
     if argument.is_empty() || argument != invocation.argument(0).trim() {
         return None;
@@ -47,8 +48,8 @@ fn argument_span(invocation: &DirectiveInvocation<'_, '_>) -> Option<Span> {
     Some(
         invocation
             .ctx
-            .position(0, start)?
-            .to(invocation.ctx.position(0, end)?),
+            .position(opening, start)?
+            .to(invocation.ctx.position(opening, end)?),
     )
 }
 

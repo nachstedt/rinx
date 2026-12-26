@@ -582,7 +582,8 @@ together because a document may override them in its front matter, under
 `myst:`, which only the parser reads. `heading_slug_func` is the exception, as
 in MyST-Parser. A wrong value in front matter is a diagnostic, not an error.
 
-The number is the roadmap step that adds the field.
+The number is the roadmap step that added the field. What is refused will stay so,
+for the reason given.
 
 | Field | Support |
 |---|---|
@@ -900,6 +901,9 @@ the MiniJinja that renders templates, and the parser does the rest
 72. What the templates of `url_schemes` give counts towards what the links of a
     document may repeat (section 5), since each may take in a long address many
     times. Beyond it a link is reported and shown as written.
+73. An attribute above a fence of `fence_as_directive` that an option in the fence
+    replaces, or for which the directive has no option, is reported where it
+    stands. MyST-Parser says nothing of the first.
 
 ## Alternatives considered
 

@@ -1,6 +1,7 @@
 ---
 myst:
   enable_extensions: [attrs_block, attrs_inline, colon_fence, deflist, html_admonition, html_image]
+  fence_as_directive: [seealso]
   links_external_new_tab: true
   url_schemes:
     https: null
@@ -97,7 +98,15 @@ A fence of colons without a directive.
 | 3    | trained  |
 :::
 
-These names work as well: [](#on-blocks), [the first rule](#rule-one), [the
+This page names `seealso` in `fence_as_directive`, so the directive needs no braces and
+the attributes above it are its options:
+
+{#more-signs .small}
+```seealso
+[](#red-button) and other things with a name.
+```
+
+These names work as well: [](#more-signs), [](#on-blocks), [the first rule](#rule-one), [the
 steps](#steps), [the motto](#motto), [the colours](#sign-colours), [the
 code](#stop-code), [the box](#box) and [](#entry).
 

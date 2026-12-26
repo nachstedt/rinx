@@ -320,3 +320,6 @@
 "{{path}}"
 "url_schemes: {ab: '{{path}}'}"
 "links_external_new_tab: true"
+"```tip"
+"```figure a.png"
+"fence_as_directive: [a]"

@@ -69,6 +69,11 @@ pub(crate) fn read_settings<'k, P: Copy>(
                     config.number_code_blocks = languages;
                 }
             }
+            "fence_as_directive" => {
+                if let Some(names) = read_languages(&setting, &mut report) {
+                    config.fence_as_directive = names;
+                }
+            }
             "url_schemes" => {
                 if let Some(schemes) = read_url_schemes(&setting, &mut report) {
                     config.url_schemes = schemes;

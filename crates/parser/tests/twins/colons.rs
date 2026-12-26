@@ -49,7 +49,7 @@ pub(crate) fn with_colons(text: &str) -> String {
 }
 
 /// The backquotes or tildes `line` starts with, if they are enough for a fence.
-fn marker_of(line: &str) -> &str {
+pub(crate) fn marker_of(line: &str) -> &str {
     let of = |character| &line[..line.len() - line.trim_start_matches(character).len()];
     let marker = if line.starts_with('~') {
         of('~')

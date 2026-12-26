@@ -1041,7 +1041,8 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
          ``strikethrough``, ``substitution`` and ``tasklist``. Any other is refused with
          the reason.
        - An attribute that changes nothing is reported, such as ``{foo=1}`` behind a
-         link, or one above a formula or a directive.
+         link, or one above a formula or a directive
+         in braces.
        - ``html_admonition`` reads a ``<div>`` that has its ``</div>`` before the next
          blank line. Any other stays HTML, which Sphinx ends at the blank line.
        - Content between colons may start with ``---``, a line or a heading.

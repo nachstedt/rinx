@@ -180,7 +180,10 @@ fn equation_span(invocation: &DirectiveInvocation<'_, '_>) -> Option<Span> {
     invocation.lines.get(index).map_or_else(
         // No body content: the argument form, whose equation is on the
         // directive line itself, and the degenerate options-only body.
-        || invocation.ctx.line_span(0, invocation.argument(0)),
+        || {
+            let opening = invocation.argument_lines.start;
+            invocation.ctx.line_span(opening, invocation.argument(0))
+        },
         |line| invocation.ctx.line_span(index, line),
     )
 }

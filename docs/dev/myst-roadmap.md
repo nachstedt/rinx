@@ -31,8 +31,8 @@ A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
 - **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14,
-  #15, #16.
-- **Next: #17, attributes and HTML.**
+  #15, #16, #17. Phase D is complete.
+- **Next: #18, example project and feature pages.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -284,7 +284,7 @@ The lowering and what follows it:
 - For step 22: the lines of a block and its label are recorded, and the span of
   inline math holds its dollar signs
 
-### 16. Text ✅
+### 16. Text ✅ (PR #812, PR #813, PR #814, PR #815 and PR #816)
 
 - `linkify`, `gfm_autolink`, `replacements`, `smartquotes`
 - `substitution`: `rinx_template` evaluates the expression, and
@@ -297,14 +297,15 @@ The lowering and what follows it:
   nowhere, since it is written elsewhere; completion of the names and going to a
   value are not there
 
-### 17. Attributes and HTML
-
-May be two pull requests, the `classes` field and the attributes first.
+### 17. Attributes and HTML ✅
 
 - A shared `classes` field on the nodes MyST-Parser puts classes on, written on
   the element itself
 - `attrs_inline`, `attrs_block`, `html_image`, `html_admonition`
-- `url_schemes`, `links_external_new_tab`, `fence_as_directive`
+- `url_schemes`, `links_external_new_tab`, `fence_as_directive`. With these, a name
+  that `parser_config/myst/refused.rs` still has is one rinx will not support
+- For step 21: `myst_url_schemes` in a `conf.py` may hold `None`, which TOML writes
+  as `{}`
 
 ---
 
