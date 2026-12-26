@@ -16,7 +16,7 @@ that name. Each shows the title of its target.
 
       Read {ref}`doctests`, then {doc}`glossary`.
 
-In Markdown, a link such as ``[](glossary.rst)`` does the same, see
+In Markdown, ``[](#doctests)`` and ``[](glossary.rst)`` do the same, see
 :ref:`markdown-links`.
 
 You can choose another text, as in every role that makes a link:

@@ -130,7 +130,7 @@ Differences from Sphinx
 
 - In reStructuredText, a directive or a target between the terms is left out with a
   warning. Sphinx leaves it out silently. A comment is fine. In Markdown, every line
-  that is not indented is a term.
+  that is not indented is a term, even a comment or a target.
 - Text above the first term is shown.
 - If only case tells two terms apart, and your link matches neither exactly, the
   build warns. Sphinx links to one of them.

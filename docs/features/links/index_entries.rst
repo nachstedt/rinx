@@ -48,8 +48,8 @@ Kinds of entries
    * - ``! grafting``
      - The entry in bold, as the main one
 
-In reStructuredText, one directive can hold several entries, one on each line. In
-Markdown, write a directive for each:
+In reStructuredText, one directive can hold several of these, one on each line. In
+Markdown, a directive takes a single line, so write one directive for each:
 
 .. rst-example::
 

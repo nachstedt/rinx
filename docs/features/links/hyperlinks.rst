@@ -20,7 +20,8 @@ in parentheses:
 The address may also be relative to the page, or a mere ``#`` with an anchor. In
 Markdown, these lead to :ref:`pages and names of the project <markdown-links>`.
 
-To show the address itself, leave out the text:
+To show the address itself, leave out the text. In Markdown, put the address in
+angle brackets instead. An empty pair of square brackets would show nothing:
 
 .. markup-example::
 
@@ -80,7 +81,8 @@ Links to the same page
 ----------------------
 
 This section is about reStructuredText. In Markdown, a link to a title or to another
-place has a ``#`` in its address, see :ref:`markdown-links`.
+place has a ``#`` in its address, as in ``[the wasps](#the-wasps)``, see
+:ref:`markdown-links`.
 
 Every title is a name on its page. An underscore and backquotes make any other
 piece of text one:
@@ -164,8 +166,9 @@ Differences from Sphinx
 -----------------------
 
 - A bare web or e-mail address in the text is not turned into a link.
-- A name that a page gives to two different things is reported, and links to
-  neither. Only the first of them gets the anchor.
+- In reStructuredText, a name that a page gives to two different things is
+  reported, and links to neither. Only the first of them gets the anchor. In
+  Markdown, the first address counts, and the second is reported.
 - A line that starts with ``.. _`` and is no target is reported and shown. A
   space after the underscore is allowed. docutils hides both as comments.
 - If a page has more links without a name than addresses for them, those that

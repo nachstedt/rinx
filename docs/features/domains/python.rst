@@ -192,7 +192,8 @@ Several objects at once
 
 In reStructuredText, objects that share a description stand below each other, and a
 long line goes on behind a backslash. In Markdown, a directive describes one object,
-in one line:
+in one line. Write a directive for each. If they have the same name, all but one need
+the ``no-index`` option, which the next section shows.
 
 .. rst-example::
 

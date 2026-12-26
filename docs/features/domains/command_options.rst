@@ -36,8 +36,9 @@ The ``program`` directive names a program, and ``option`` describes one of its o
 
       Try {option}`-s` or {option}`--strength` with care.
 
-Options with a comma between them share a line. In reStructuredText, a directive can
-also describe options on several lines. In Markdown, it takes one line:
+Options with a comma between them share a line. In Markdown, always write them like
+this. In reStructuredText, a directive can also have several lines, and each is
+shown on its own:
 
 .. rst-example::
 
