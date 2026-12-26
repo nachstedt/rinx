@@ -12,13 +12,14 @@ use super::backticks;
 use super::emphasis::{Effect, Role};
 use super::link::{Target, Written};
 use super::linkify::within_anchors;
-use super::state::{LinkKind, Token, TokenKind};
+use super::state::{Container as Brackets, LinkKind, Token, TokenKind};
 use super::text_pieces::{Piece, pieces};
+use crate::attributes;
 use crate::characters::is_stripped_by_python;
 use crate::definitions::LinkTitle;
 use crate::inline_tree::{
     self, Autolink, Code, Inline, InlineKind, InlineMath, Inlines, Link, LinkDestination,
-    LinkTarget,
+    LinkTarget, SpanOfText,
 };
 use crate::options::{Feature, Options, Syntax};
 use crate::text::{TextPositions, ZeroBasedPosition, ZeroBasedSpan};
@@ -56,6 +57,7 @@ pub(super) fn build<'a>(
         images: 0,
         links: 0,
         too_deep: None,
+        may_have_attributes: false,
     };
     let mut roles = roles.iter().copied();
     for token in tokens {
@@ -89,17 +91,16 @@ struct Kept<'a> {
 
 enum ContainerKind {
     Marked(Effect),
-    Link {
-        kind: LinkKind,
+    Brackets {
         /// The byte its text starts at.
         content: usize,
-        target: Box<Target>,
+        made: Brackets,
     },
 }
 
 impl ContainerKind {
     fn is(&self, wanted: LinkKind) -> bool {
-        matches!(self, Self::Link { kind, .. } if *kind == wanted)
+        matches!(self, Self::Brackets { made, .. } if made.kind() == wanted)
     }
 }
 
@@ -128,6 +129,9 @@ struct Builder<'t, 'a> {
     links: usize,
     /// The first container that is not kept although it would have an effect.
     too_deep: Option<Range<usize>>,
+    /// Whether attributes that come next are about the last node: not if they
+    /// stand behind a container that is not kept.
+    may_have_attributes: bool,
 }
 
 impl<'a> Builder<'_, 'a> {
@@ -143,21 +147,18 @@ impl<'a> Builder<'_, 'a> {
                 }
                 return;
             }
-            TokenKind::Open(kind, target) => {
+            TokenKind::Open(made) => {
                 let content = range.end;
-                let kind = ContainerKind::Link {
-                    kind,
-                    content,
-                    target,
-                };
-                return self.open(range.start, kind);
+                return self.open(range.start, ContainerKind::Brackets { content, made });
             }
-            TokenKind::Close => return self.close(range),
+            TokenKind::Close(_) => return self.close(range),
+            TokenKind::Attributes(found) => return self.attach(range, found),
             TokenKind::Escaped(character) => InlineKind::Escaped(character),
             TokenKind::Entity(characters) => InlineKind::Entity(characters),
             TokenKind::Code(marker) => InlineKind::Code(Code {
                 marker,
                 content: backticks::content(written, marker),
+                attributes: Vec::new(),
             }),
             TokenKind::Math(marker) => {
                 let content = range.start + marker..range.end - marker;
@@ -196,10 +197,12 @@ impl<'a> Builder<'_, 'a> {
             TokenKind::Autolink(kind) => InlineKind::Autolink(Autolink {
                 kind,
                 address: written[1..written.len() - 1].to_string(),
+                attributes: Vec::new(),
             }),
             TokenKind::Address(kind) => InlineKind::Autolink(Autolink {
                 kind,
                 address: written.to_string(),
+                attributes: Vec::new(),
             }),
             TokenKind::Html => InlineKind::Html(written.to_string()),
             TokenKind::SoftBreak => InlineKind::SoftBreak,
@@ -250,6 +253,7 @@ impl<'a> Builder<'_, 'a> {
                     Piece::Address(kind) => InlineKind::Autolink(Autolink {
                         kind,
                         address: self.source[range.clone()].to_string(),
+                        attributes: Vec::new(),
                     }),
                 };
                 if let Some(span) = self.span(range) {
@@ -287,9 +291,30 @@ impl<'a> Builder<'_, 'a> {
         }
     }
 
+    /// Gives the last node the attributes `found`, written as the bytes `range`
+    /// directly behind it.
+    fn attach(&mut self, range: Range<usize>, found: Vec<attributes::Written>) {
+        let Some(written) = self.span(range).filter(|_| self.may_have_attributes) else {
+            return;
+        };
+        let source = self.source;
+        let place = |range| self.span(range);
+        let found = found.into_iter();
+        let placed: Vec<_> = found
+            .filter_map(|found| found.placed(source, place))
+            .collect();
+        if let Some(node) = self.nodes.last_mut()
+            && let Some(attributes) = node.kind.attributes_mut()
+        {
+            attributes.extend(placed);
+            node.span.end = written.end;
+        }
+    }
+
     /// Adds a node for the bytes `range`.
     fn push(&mut self, range: Range<usize>, kind: InlineKind<'a>) {
         self.flush_text();
+        self.may_have_attributes = true;
         if let Some(span) = self.span(range) {
             self.nodes.push(Inline { span, kind });
         }
@@ -321,6 +346,7 @@ impl<'a> Builder<'_, 'a> {
         };
         let range = start..end.end;
         let Some(Kept { kind, before }) = kept else {
+            self.may_have_attributes = false;
             // The outermost of those too deep closes last, and starts first.
             let is_first = |found: &Range<usize>| found.start < range.start;
             if self.images == 0 && !self.too_deep.as_ref().is_some_and(is_first) {
@@ -338,24 +364,34 @@ impl<'a> Builder<'_, 'a> {
             ContainerKind::Marked(Effect::StruckByOne | Effect::StruckByTwo) => {
                 InlineKind::Strikethrough(content)
             }
-            ContainerKind::Link {
-                kind,
-                content: content_start,
-                target,
+            ContainerKind::Brackets {
+                content: start,
+                made,
             } => {
-                let content_span = self.span(content_start..end.start);
-                let target = self.target(*target);
-                let (Some(content_span), Some(target)) = (content_span, target) else {
-                    return;
-                };
-                let link = Box::new(Link {
-                    content,
-                    content_span,
-                    target,
-                });
-                match kind {
-                    LinkKind::Link => InlineKind::Link(link),
-                    LinkKind::Image => InlineKind::Image(link),
+                let is_image = made.kind() == LinkKind::Image;
+                match made {
+                    Brackets::Span => InlineKind::Span(SpanOfText {
+                        content,
+                        attributes: Vec::new(),
+                    }),
+                    Brackets::Link(target) | Brackets::Image(target) => {
+                        let content_span = self.span(start..end.start);
+                        let target = self.target(*target);
+                        let (Some(content_span), Some(target)) = (content_span, target) else {
+                            return;
+                        };
+                        let link = Box::new(Link {
+                            content,
+                            content_span,
+                            target,
+                            attributes: Vec::new(),
+                        });
+                        if is_image {
+                            InlineKind::Image(link)
+                        } else {
+                            InlineKind::Link(link)
+                        }
+                    }
                 }
             }
         };
@@ -402,6 +438,51 @@ mod tests {
     use crate::inlines::parse_inline;
     use crate::inlines::test_support::{abc, outline, text};
     use crate::{BlockKind, parse};
+
+    #[test]
+    fn test_attach_puts_attributes_on_the_node_before() {
+        // Given
+        let source = "`a`{#b\n.c}";
+        let syntax = Syntax::MYST.with(Feature::InlineAttributes);
+        let options = Options {
+            syntax,
+            ..Options::myst(1)
+        };
+
+        // When
+        let inlines = parse_inline(&text(source), &abc(), &options);
+
+        // Then
+        let [node] = &inlines.nodes[..] else {
+            panic!("code: {inlines:?}");
+        };
+        assert_eq!(node.span, span((0, 0), (1, 3)));
+        let InlineKind::Code(code) = &node.kind else {
+            panic!("code: {node:?}");
+        };
+        let places: Vec<_> = code.attributes.iter().map(|found| found.span).collect();
+        assert_eq!(places, [span((0, 4), (0, 6)), span((1, 0), (1, 2))]);
+        assert_eq!(code.attributes[0].value_span, span((0, 5), (0, 6)));
+    }
+
+    #[test]
+    fn test_attach_drops_the_attributes_of_what_is_not_kept() {
+        // Given
+        let syntax = Syntax::MYST
+            .with(Feature::InlineAttributes)
+            .with(Feature::Span);
+        let options = Options {
+            syntax,
+            ..Options::myst(1)
+        };
+
+        // When
+        let inlines = parse_inline(&text("[[`a`]{.b}{.c}]{.d}"), &abc(), &options);
+
+        // Then
+        assert_eq!(outline(&inlines), "{span {code a}}<.d>");
+        assert!(inlines.too_deep.is_some());
+    }
 
     /// The characters from `start` up to `end`, each a line and a column.
     fn span(start: (usize, usize), end: (usize, usize)) -> ZeroBasedSpan {

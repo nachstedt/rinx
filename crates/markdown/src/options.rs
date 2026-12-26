@@ -177,11 +177,19 @@ pub enum Feature {
     SubstitutionBlock,
     /// `{{ name }}` within a text.
     SubstitutionInline,
+    /// `[text]{.class}`.
+    Span,
+    /// `{.class}` behind code, a link, an image or a [`Span`](Self::Span).
+    InlineAttributes,
+    /// `{.class}` behind an image alone.
+    ImageAttributes,
+    /// `{.class}` alone on a line, about the block below.
+    BlockAttributes,
 }
 
 impl Feature {
     /// Every feature.
-    pub const ALL: [Self; 49] = [
+    pub const ALL: [Self; 53] = [
         Self::IndentedCode,
         Self::Fence,
         Self::BlockQuote,
@@ -231,6 +239,10 @@ impl Feature {
         Self::GfmEmail,
         Self::SubstitutionBlock,
         Self::SubstitutionInline,
+        Self::Span,
+        Self::InlineAttributes,
+        Self::ImageAttributes,
+        Self::BlockAttributes,
     ];
 
     /// The one with this [`name`](Self::name).
@@ -239,11 +251,21 @@ impl Feature {
         Self::ALL.into_iter().find(|it| it.name() == name)
     }
 
-    /// The one that the rule of markdown-it called `name` reads. There is none
-    /// for a rule that reads nothing by itself, such as `text`.
+    /// What the rule of markdown-it called `name` reads. There is nothing for a
+    /// rule that reads nothing by itself, such as `text`.
     #[must_use]
-    pub fn from_rule_name(name: &str) -> Option<Self> {
-        Self::from_name(name).filter(|it| it.is_rule())
+    pub fn of_rule(name: &str) -> Option<Syntax> {
+        if name == "attr" {
+            // One rule within texts, set up for different markup, and one for blocks.
+            let all = [
+                Self::InlineAttributes,
+                Self::ImageAttributes,
+                Self::BlockAttributes,
+            ];
+            return Some(all.into_iter().collect());
+        }
+        let feature = Self::from_name(name).filter(|it| it.is_rule())?;
+        Some(Syntax::NONE.with(feature))
     }
 
     /// Whether a rule of markdown-it reads it, and not just reads otherwise
@@ -260,6 +282,9 @@ impl Feature {
                 | Self::MathDigits
                 | Self::DoubleInlineMath
                 | Self::FuzzyLinks
+                | Self::InlineAttributes
+                | Self::ImageAttributes
+                | Self::BlockAttributes
         )
     }
 
@@ -317,6 +342,10 @@ impl Feature {
             Self::GfmEmail => "gfm_autolink_email",
             Self::SubstitutionBlock => "substitution_block",
             Self::SubstitutionInline => "substitution_inline",
+            Self::Span => "span",
+            Self::InlineAttributes => "attrs_inline",
+            Self::ImageAttributes => "attrs_image",
+            Self::BlockAttributes => "attrs_block",
         }
     }
 
@@ -497,13 +526,21 @@ mod tests {
     }
 
     #[test]
-    fn test_from_rule_name_knows_nothing_that_only_changes_a_rule() {
+    fn test_of_rule_knows_nothing_that_only_changes_a_rule() {
         // Given
-        let rule = Feature::from_rule_name;
+        let rule = Feature::of_rule;
+        let only = |feature| Some(Syntax::NONE.with(feature));
 
         // When / Then
-        assert_eq!(rule("blockquote"), Some(Feature::BlockQuote));
-        assert_eq!(rule("colon_fence"), Some(Feature::ColonFence));
+        assert_eq!(rule("blockquote"), only(Feature::BlockQuote));
+        assert_eq!(rule("colon_fence"), only(Feature::ColonFence));
+        assert_eq!(rule("span"), only(Feature::Span));
+        let attributes = [
+            Feature::InlineAttributes,
+            Feature::ImageAttributes,
+            Feature::BlockAttributes,
+        ];
+        assert_eq!(rule("attr"), Some(attributes.into_iter().collect()));
         let others = [
             Feature::Alert,
             Feature::ExactColonFence,
@@ -513,6 +550,9 @@ mod tests {
             Feature::MathSpaces,
             Feature::MathDigits,
             Feature::DoubleInlineMath,
+            Feature::InlineAttributes,
+            Feature::ImageAttributes,
+            Feature::BlockAttributes,
         ];
         for other in others {
             assert_eq!(rule(other.name()), None, "{other:?}");

@@ -2,7 +2,7 @@
 //! these characters do.
 
 use super::balance_pairs::{Delimiter, Marker, balance_pairs};
-use super::state::{LinkKind, State, Token, TokenKind};
+use super::state::{Container, State, Token, TokenKind};
 use super::strikethrough;
 use crate::characters::{is_punctuation, is_whitespace};
 
@@ -67,7 +67,7 @@ pub(super) fn roles(source: &str, tokens: &[Token]) -> Vec<Role> {
                 roles.resize(roles.len() + token.range.len(), Role::Text);
             }
             TokenKind::Open(..) => levels.push(Level::default()),
-            TokenKind::Close => {
+            TokenKind::Close(_) => {
                 if let Some(level) = levels.pop() {
                     level.assign(&mut roles);
                 }
@@ -191,11 +191,11 @@ pub(super) fn flanks(source: &str, tokens: &[Token], index: usize) -> Flanks {
     let kind = |index: Option<usize>| Some(&tokens.get(index?)?.kind);
     let range = &tokens[index].range;
     let before = match kind(index.checked_sub(1)) {
-        Some(TokenKind::Open(LinkKind::Image, _)) => None,
+        Some(TokenKind::Open(Container::Image(_))) => None,
         _ => source[..range.start].chars().next_back(),
     };
     let after = match kind(Some(index + 1)) {
-        Some(TokenKind::Close) => None,
+        Some(TokenKind::Close(_)) => None,
         _ => source[range.end..].chars().next(),
     };
     Flanks {

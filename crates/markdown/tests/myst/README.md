@@ -6,7 +6,7 @@
 [markdown-it-py](https://github.com/executablebooks/markdown-it-py) 4.4.0
 (`tests/test_port/fixtures/`), `myst_block.md`, `myst_role.md`,
 `amsmath.md`, `colon_fence.md`, `deflist.md`, `dollar_math.md`,
-`gfm_autolink.md` and `substitution.md` are from
+`gfm_autolink.md`, `substitution.md` and `attrs.md` are from
 [mdit-py-plugins](https://github.com/executablebooks/mdit-py-plugins) 0.8.0
 (`tests/fixtures/`), all unchanged, but for the settings in the titles of
 `disable_code_block.md`, the titles of the first cases of `strikethrough.md` and
@@ -56,12 +56,27 @@ BLOCKS = {
     "myst_line_comment": "comment",
 }
 EXTENSIONS = {"colon_fence", "deflist", "tasklist", "strikethrough", "alert", "dollarmath", "amsmath",
-              "replacements", "smartquotes", "linkify", "gfm_autolink", "substitution"}
+              "replacements", "smartquotes", "linkify", "gfm_autolink", "substitution",
+              "attrs_inline", "attrs_image", "attrs_block"}
+# Those that a plugin gives its own tokens.
+OWN_CLASSES = {"markdown-alert", "myst-block", "myst-line-comment", "myst-target", "substitution",
+               "contains-task-list", "task-list-item"}
 NAMES = {"myst_block_break": "break", "myst_target": "target"}
 
 
 def quoted(text):
     return json.dumps(text, ensure_ascii=False)
+
+
+def attributes(token):
+    """Those that braces give `token`, but not the ones it has by itself."""
+    own = {"href", "src", "alt", "title", "start", "style", "text"}
+    found = {key: value for key, value in sorted(token.attrs.items()) if key not in own}
+    names = found.get("class", "").split(" ")
+    names = [name for name in names if name not in OWN_CLASSES and not name.startswith("markdown-alert-")]
+    found["class"] = " ".join(names)
+    found = {key: value for key, value in found.items() if key != "class" or value}
+    return " " + json.dumps(found, ensure_ascii=False, separators=(",", ":")) if found else ""
 
 
 def markup(tokens):
@@ -79,7 +94,7 @@ def markup(tokens):
             name = "escaped" if token.info == "escape" else "entity"
             piece = f"{name} {quoted(token.content)}"
         elif kind == "code_inline":
-            piece = f"{token.markup} {quoted(token.content)}"
+            piece = f"{token.markup} {quoted(token.content)}{attributes(token)}"
         elif kind.startswith("math_inline"):
             piece = f"{token.markup} {quoted(token.content)}"
         elif kind == "substitution_inline":
@@ -91,16 +106,16 @@ def markup(tokens):
         elif kind == "html_inline":
             piece = f"html {quoted(token.content)}"
         elif kind == "link_open" and token.info == "auto":
-            piece = f"autolink {quoted(token.attrs['href'])} {quoted(next(tokens).content)}"
+            piece = f"autolink {quoted(token.attrs['href'])} {quoted(next(tokens).content)}{attributes(token)}"
             next(tokens)
         elif kind == "link_open":
             title = token.attrs.get("title", "")
-            piece = f"link {quoted(token.attrs['href'])} {quoted(title)}("
+            piece = f"link {quoted(token.attrs['href'])} {quoted(title)}{attributes(token)}("
         elif kind == "image":
             title = token.attrs.get("title", "")
-            piece = f"image {quoted(token.attrs['src'])} {quoted(title)}( {markup(token.children)} )"
+            piece = f"image {quoted(token.attrs['src'])} {quoted(title)}{attributes(token)}( {markup(token.children)} )"
         elif kind.endswith("_open"):
-            piece = f"{token.tag}("
+            piece = f"{token.tag}{attributes(token)}("
         else:
             piece = ")" if kind.endswith("_close") else kind.removesuffix("break")
         if text:
@@ -136,12 +151,13 @@ def outline(text, title="", max_nesting=1000):
     env = {}
     lines = []
     texts = ""
+    given = ""
     title = False
     depth = 0
 
     def add(kind, token, content=None):
         first, end = token.map
-        shown = "" if content is None else " " + quoted(content)
+        shown = ("" if content is None else " " + quoted(content)) + (given or attributes(token))
         lines.append(f"{' ' * depth}{kind} {first}-{end}{shown}")
 
     tokens = md.parse(text, env)
@@ -150,8 +166,10 @@ def outline(text, title="", max_nesting=1000):
         content = token.content.removesuffix("\n")
         if kind == "paragraph_open":
             texts = "text" if token.hidden else "paragraph"
+            given = attributes(token)
         elif kind == "heading_open":
             texts = "heading" + token.tag[1:]
+            given = attributes(token)
             # An underlined heading has its underline among its lines.
             tokens[index + 1].map = token.map
         elif kind in ("th_open", "td_open"):
@@ -173,6 +191,7 @@ def outline(text, title="", max_nesting=1000):
                 lines.append(f"{' ' * depth}term {token.map[0]} {quoted(token.content)}")
             else:
                 add(texts, token, token.content)
+                given = ""
             lines.append(f"{' ' * depth}= {markup(token.children)}".rstrip())
         elif kind == "hr":
             add("hr", token)

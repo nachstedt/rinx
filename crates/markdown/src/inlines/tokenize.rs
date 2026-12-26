@@ -3,8 +3,8 @@
 
 use super::state::State;
 use super::{
-    autolink, backticks, build, emphasis, entity, escape, gfm_autolink, html_inline, link, linkify,
-    math_inline, myst_role, newline, smartquotes, strikethrough, substitution,
+    attributes, autolink, backticks, build, emphasis, entity, escape, gfm_autolink, html_inline,
+    link, linkify, math_inline, myst_role, newline, smartquotes, strikethrough, substitution,
 };
 use crate::definitions::LinkDefinitions;
 use crate::inline_tree::Inlines;
@@ -65,6 +65,7 @@ pub(super) fn read_token(state: &mut State, byte: u8) {
         b'\n' => newline::read(state),
         b'\\' if syntax.has(Feature::Escape) => escape::read(state),
         b'{' if syntax.has(Feature::Role) && myst_role::read(state) => {}
+        b'{' if syntax.has_any(attributes::ATTRIBUTES) && attributes::read(state) => {}
         b'`' if syntax.has(Feature::Code) => backticks::read(state),
         b'$' if syntax.has(Feature::InlineMath) && math_inline::read(state) => {}
         b'*' | b'_' if syntax.has(Feature::Emphasis) => emphasis::read(state),

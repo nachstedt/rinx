@@ -21,7 +21,7 @@
 
 use std::ops::Range;
 
-use super::state::{LinkKind, State, Token, TokenKind};
+use super::state::{Container, LinkKind, State, Token, TokenKind};
 use super::tokenize::read_token;
 use crate::definitions::LinkDefinitions;
 use crate::html_syntax::{closes_anchor, opens_anchor};
@@ -77,6 +77,9 @@ pub(super) fn without_links_in_links(
         Feature::GfmWww,
         Feature::GfmProtocol,
         Feature::GfmEmail,
+        Feature::Span,
+        Feature::InlineAttributes,
+        Feature::ImageAttributes,
     ];
     let options = Options {
         syntax: options.syntax.without_all(left_out.into_iter().collect()),
@@ -89,17 +92,20 @@ pub(super) fn without_links_in_links(
     let mut tokens = tokens.into_iter().peekable();
     while let Some(token) = tokens.next() {
         match token.kind {
-            TokenKind::Open(kind, _) => {
-                let is_link = kind == LinkKind::Link;
+            TokenKind::Open(ref container) => {
+                let is_link = container.kind() == LinkKind::Link;
                 links += usize::from(is_link);
                 open.push(is_link);
             }
-            TokenKind::Close => links -= usize::from(open.pop() == Some(true)),
+            TokenKind::Close(_) => links -= usize::from(open.pop() == Some(true)),
             TokenKind::Address(_) if links > 0 => {
                 let Range { start, end } = token.range;
                 // What starts in the address may end in the text behind it.
+                let is_attributes = |token: &Token| matches!(token.kind, TokenKind::Attributes(_));
+                let attributes = tokens.next_if(is_attributes);
                 let behind = tokens.next_if(|next| next.kind == TokenKind::Text);
-                let text_end = behind.map_or(end, |text| text.range.end);
+                let last = behind.or(attributes);
+                let text_end = last.map_or(end, |last| last.range.end);
                 let mut state = State::new(&source[start..text_end], definitions, &options);
                 while state.at < end - start
                     && let Some(byte) = state.byte(state.at)
@@ -129,8 +135,10 @@ pub(super) fn within_anchors(source: &str, tokens: &[Token]) -> Vec<Range<usize>
     let mut end = 0;
     for token in tokens.iter().rev() {
         match token.kind {
-            TokenKind::Close => links += 1,
-            TokenKind::Open(..) => links = links.saturating_sub(1),
+            // The text of a span is text like that around it.
+            TokenKind::Close(LinkKind::Span) | TokenKind::Open(Container::Span) => {}
+            TokenKind::Close(_) => links += 1,
+            TokenKind::Open(_) => links = links.saturating_sub(1),
             TokenKind::Html if links == 0 => {
                 let tag = &source[token.range.clone()];
                 if opens_anchor(tag) && open > 0 {

@@ -230,6 +230,12 @@ fn test_time_to_read_blocks_of_math_grows_with_the_length_of_the_text() {
         ("open labels of math", "$$ a $$ (", "("),
         ("substitutions", "", "{{ a }}\n"),
         ("substitutions that are none", "", "{{ a }} }}\n"),
+        ("attributes", "", "{#a .b c=\"d\"}\n"),
+        ("attributes above paragraphs", "", "{.a}\nb\n\n"),
+        ("attributes that are none", "", "{.a} b}\n"),
+        ("a line of attributes", "{", ".a "),
+        ("a line of comments", "{", "%a%"),
+        ("a line of open comments", "{%", "}"),
     ];
 
     for (name, start, repeated) in cases {
@@ -378,6 +384,34 @@ fn test_time_to_read_repeated_markup_grows_with_its_length() {
         "}}",
         "*$",
         "`$",
+    ];
+    for piece in repeated {
+        assert_inlines_grow_with_length(piece, |length| piece.repeat(length / piece.len()));
+    }
+}
+
+#[test]
+fn test_time_to_read_attributes_grows_with_their_length() {
+    // Given
+    let repeated = [
+        "{.a}",
+        "`a`{",
+        "`a`{.a}",
+        "`a`{.a} ",
+        "`a`{%",
+        "`a`{%}",
+        "`a`{%}%",
+        "`a`{%%",
+        "`a`{b=\"",
+        "`a`{b=\"\\",
+        "`a`{b=\"\\{",
+        "[a]{.a}",
+        "[a]{.a",
+        "[x]{.a",
+        "[x]{%",
+        "[{.a}",
+        "]{.a}",
+        "![x]{.a}",
     ];
     for piece in repeated {
         assert_inlines_grow_with_length(piece, |length| piece.repeat(length / piece.len()));

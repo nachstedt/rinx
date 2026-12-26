@@ -6,8 +6,8 @@ use super::footnote::{read_footnote, read_label, take_footnote_opener};
 use super::target::{Target, TargetScan, read_target};
 use crate::definitions::LinkLabel;
 use crate::inline_tree::ReferenceForm;
-use crate::inlines::footnote_ref;
-use crate::inlines::state::{LinkKind, State, Token, TokenKind};
+use crate::inlines::state::{Container, LinkKind, State, Token, TokenKind};
+use crate::inlines::{attributes, footnote_ref};
 use crate::options::Feature;
 
 /// An opening bracket.
@@ -159,9 +159,26 @@ pub(crate) fn close(state: &mut State) {
         make_link(state, pair, kind, target);
     } else {
         state.at = close + 1;
-        leave_as_text(state, pair);
-        read_footnote(state, bracket);
+        if !read_span(state, pair) {
+            leave_as_text(state, pair);
+            read_footnote(state, bracket);
+        }
     }
+}
+
+/// Makes `pair`, which is neither link nor image, a span if attributes follow it
+/// at `state.at` (mdit-py-plugins' rule `span`). Tells whether they do.
+fn read_span(state: &mut State, pair: Pair) -> bool {
+    // A footnote comes first.
+    if !state.syntax.has(Feature::Span) || pair.open.footnote_end.is_some() {
+        return false;
+    }
+    let is_span = state.byte(state.at) == Some(b'{') && attributes::push(state);
+    if is_span {
+        replace_brackets(state, pair, Container::Span, pair.close..pair.close + 1);
+        bar_link(state);
+    }
+    is_span
 }
 
 /// Makes `named` a link or image if `label`, the pair of brackets after it, is
@@ -217,21 +234,26 @@ fn finish_pair(state: &mut State, pair: Pair) {
 /// Makes `pair` a link or image that ends at `state.at`.
 fn make_link(state: &mut State, pair: Pair, kind: LinkKind, target: Target) {
     let close = pair.close..state.at;
-    replace_brackets(state, pair, kind, target, close);
-    if let (LinkKind::Link, Some(outer)) = (kind, state.openers.last_mut()) {
+    let target = Box::new(target);
+    if kind == LinkKind::Image {
+        replace_brackets(state, pair, Container::Image(target), close);
+    } else {
+        replace_brackets(state, pair, Container::Link(target), close);
+        bar_link(state);
+    }
+}
+
+/// Lets no link stand around what was just read.
+fn bar_link(state: &mut State) {
+    if let Some(outer) = state.openers.last_mut() {
         outer.bracket.bars_link = true;
     }
 }
 
-/// Makes the tokens of `pair` those of a link or image, which ends with the
+/// Makes the tokens of `pair` those of `container`, which ends with the
 /// bytes `close`.
-fn replace_brackets(
-    state: &mut State,
-    pair: Pair,
-    kind: LinkKind,
-    target: Target,
-    close: Range<usize>,
-) {
+fn replace_brackets(state: &mut State, pair: Pair, container: Container, close: Range<usize>) {
+    let kind = container.kind();
     let mut start = pair.open.content - 1;
     if kind == LinkKind::Image {
         // The `!` was read as the end of the text before.
@@ -240,11 +262,11 @@ fn replace_brackets(
     }
     state.tokens[pair.open.token] = Token {
         range: start..pair.open.content,
-        kind: TokenKind::Open(kind, Box::new(target)),
+        kind: TokenKind::Open(container),
     };
     state.tokens[pair.close_token] = Token {
         range: close,
-        kind: TokenKind::Close,
+        kind: TokenKind::Close(kind),
     };
 }
 
@@ -290,9 +312,9 @@ pub(super) fn definition(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::Options;
     use crate::definitions::LinkDefinitions;
-    use crate::inlines::test_support::{abc, definitions, read as outline};
+    use crate::inlines::test_support::{abc, definitions, read as outline, read_with};
+    use crate::{Options, Syntax};
 
     fn bracket(follows_bang: bool, bars_link: bool) -> Bracket {
         Bracket {
@@ -459,6 +481,52 @@ mod tests {
             // When / Then
             assert_eq!(outline(source), expected, "{source}");
         }
+    }
+
+    #[test]
+    fn test_read_span_takes_what_is_no_link() {
+        // Given
+        let syntax = Syntax::MYST.with(Feature::Span);
+        let cases = [
+            ("[x]{.b}", "{span x}<.b>"),
+            ("[]{}", "{span }"),
+            ("![x]{.b}", "!{span x}<.b>"),
+            (
+                "[*x* [a] `]`]{#b}",
+                "{span {em x} {link a|/a Shortcut} {code ]}}<#b>",
+            ),
+            ("[x [y]{.b} z]{.c}", "{span x {span y}<.b> z}<.c>"),
+            // As around a link, there is no link around one.
+            ("[x [y]{.b} z](/u)", "[x {span y}<.b> z](/u)"),
+            ("![x [y]{.b} z](/u)", "{image x {span y}<.b> z|/u}"),
+            ("[*x]{.b}*", "{span *x}<.b>*"),
+            ("[x][y]{.b}", "[x]{span y}<.b>"),
+            ("[^x]{.b}", "{footnote x}{.b}"),
+            ("[x](y z){.b}", "[x](y z){.b}"),
+            ("[x]{b}", "[x]{b}"),
+            ("[x] {.b}", "[x] {.b}"),
+        ];
+
+        for (source, expected) in cases {
+            // When / Then
+            assert_eq!(read_with(source, syntax), expected, "{source}");
+        }
+        assert_eq!(outline("[x]{.b}"), "[x]{.b}");
+    }
+
+    #[test]
+    fn test_bar_link_tells_the_brackets_around() {
+        // Given
+        let definitions = LinkDefinitions::default();
+        let mut state = State::new("[", &definitions, &Options::myst(1));
+        bar_link(&mut state);
+        open(&mut state);
+
+        // When
+        bar_link(&mut state);
+
+        // Then
+        assert!(state.openers[0].bracket.bars_link);
     }
 
     #[test]

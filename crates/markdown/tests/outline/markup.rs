@@ -1,11 +1,12 @@
 //! The markup within a text in one line.
 
 use rinx_markdown::{
-    Feature, Inline, InlineKind, Link, LinkDefinitions, Options, Syntax, Text, normalize_link,
-    parse_inline,
+    Attribute, Feature, Inline, InlineKind, Link, LinkDefinitions, Options, Syntax, Text,
+    normalize_link, parse_inline,
 };
 
 use super::quoted;
+use crate::merged::merged;
 
 /// Writes markup.
 pub struct Markup {
@@ -42,7 +43,13 @@ impl Markup {
                 }
                 InlineKind::Entity(characters) => format!("entity {}", quoted(characters)),
                 InlineKind::Code(code) => {
-                    format!("{} {}", "`".repeat(code.marker), quoted(&code.content))
+                    let marker = "`".repeat(code.marker);
+                    let attributes = attributes(&code.attributes);
+                    format!("{marker} {}{attributes}", quoted(&code.content))
+                }
+                InlineKind::Span(span) => {
+                    let name = format!("span{}", attributes(&span.attributes));
+                    self.container(&name, &span.content)
                 }
                 InlineKind::Substitution(content) => format!("substitution {}", quoted(content)),
                 InlineKind::Math(math) => {
@@ -57,7 +64,8 @@ impl Markup {
                 InlineKind::Autolink(found) => {
                     let destination = quoted(&normalize_link(&found.destination()));
                     let address = quoted(&found.text());
-                    format!("autolink {destination} {address}")
+                    let attributes = attributes(&found.attributes);
+                    format!("autolink {destination} {address}{attributes}")
                 }
                 InlineKind::Role(role) => format!("role {} {}", role.name, quoted(&role.content)),
                 InlineKind::FootnoteReference(label) => format!("footnote {}", quoted(label)),
@@ -84,10 +92,25 @@ impl Markup {
         let destination = quoted(&normalize_link(link.target.destination()));
         let title = link.target.title().map_or("", |title| &title.text);
         self.container(
-            &format!("{name} {destination} {}", quoted(title)),
+            &format!(
+                "{name} {destination} {}{}",
+                quoted(title),
+                attributes(&link.attributes)
+            ),
             &link.content,
         )
     }
+}
+
+/// `found` as a JSON object behind a space, if there are any: all classes
+/// together, and the last of anything else.
+pub fn attributes(found: &[Attribute]) -> String {
+    let merged = merged(found);
+    if merged.is_empty() {
+        return String::new();
+    }
+    let json = serde_json::to_string(&merged).expect("an object of texts");
+    format!(" {json}")
 }
 
 /// Moves `text`, unless it is empty, to the end of `pieces`.

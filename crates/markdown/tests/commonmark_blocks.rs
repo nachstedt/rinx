@@ -2,6 +2,7 @@
 //! with those markdown-it-py reads. `tests/spec/README.md` says where the
 //! files come from.
 
+mod merged;
 mod outline;
 mod slices;
 

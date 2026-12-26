@@ -73,7 +73,7 @@ pub(super) fn read_rules<P: Copy>(
 ) -> Option<Syntax> {
     let items = listed(setting, report)?;
     Some(named(items, report, |name| {
-        Feature::from_rule_name(name).ok_or_else(|| {
+        Feature::of_rule(name).ok_or_else(|| {
             refusal(RULES, name).unwrap_or_else(|| "is no rule of MyST-Parser".to_string())
         })
     }))

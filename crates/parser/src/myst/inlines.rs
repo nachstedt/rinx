@@ -222,6 +222,8 @@ impl<'t> InlineText<'t> {
             InlineKind::Emphasis(content) => InlineNode::Emphasis(self.nodes(content)),
             InlineKind::Strong(content) => InlineNode::Strong(self.nodes(content)),
             InlineKind::Strikethrough(content) => InlineNode::Strikethrough(self.nodes(content)),
+            // No extension reads one yet.
+            InlineKind::Span(span) => return Lowered::Nodes(self.nodes(&span.content)),
             InlineKind::Link(link) => self.link(link, inline.span),
             InlineKind::Image(link) => self.image(link, inline.span),
             InlineKind::Autolink(autolink) => self.autolink(autolink, inline.span),

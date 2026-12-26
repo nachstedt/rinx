@@ -7,6 +7,7 @@ use super::backticks::BacktickRuns;
 use super::footnote_ref::NextStop;
 use super::html_inline::{LastEnds, anchor_change};
 use super::link::{Opener, Target};
+use crate::attributes::Written;
 use crate::definitions::LinkDefinitions;
 use crate::inline_tree::AutolinkKind;
 use crate::options::{Options, SubstitutionDelimiters, Syntax};
@@ -54,10 +55,30 @@ pub(super) enum TokenKind {
     HardBreak,
     /// A run of `*`, `_` or `~`.
     Delimiters,
-    /// The start of a link or image, up to the text in it.
-    Open(LinkKind, Box<Target>),
-    /// The end of a link or image, from the text in it on.
-    Close,
+    /// The start of a link, image or span, up to the text in it.
+    Open(Container),
+    /// The end of a link, image or span, from the text in it on.
+    Close(LinkKind),
+    /// The attributes in braces behind what the token before ends.
+    Attributes(Vec<Written>),
+}
+
+/// What brackets make, and where that leads.
+#[derive(Debug, PartialEq, Eq)]
+pub(super) enum Container {
+    Link(Box<Target>),
+    Image(Box<Target>),
+    Span,
+}
+
+impl Container {
+    pub(super) const fn kind(&self) -> LinkKind {
+        match self {
+            Self::Link(_) => LinkKind::Link,
+            Self::Image(_) => LinkKind::Image,
+            Self::Span => LinkKind::Span,
+        }
+    }
 }
 
 /// What brackets make.
@@ -65,6 +86,8 @@ pub(super) enum TokenKind {
 pub(super) enum LinkKind {
     Link,
     Image,
+    /// Text with nothing but attributes.
+    Span,
 }
 
 /// The text being read.

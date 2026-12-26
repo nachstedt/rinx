@@ -2,9 +2,10 @@
 
 use super::state::State;
 use super::tokenize::parse;
+use crate::attributes::Attribute;
 use crate::options::{Options, Syntax};
 use crate::text::{Slice, Text};
-use crate::tree::{Alert, Block, BlockKind, Footnote, ListKind, TableRow};
+use crate::tree::{Alert, Block, BlockKind, DefinitionList, Footnote, ListKind, TableRow};
 
 /// How deep blocks may nest in the tests, unless one is about that.
 pub(super) const NESTING: usize = 32;
@@ -42,6 +43,12 @@ pub(super) fn outline_with(text: &str, syntax: Syntax) -> Vec<String> {
         ));
     }
     outline
+}
+
+/// `found` in one line.
+fn short(found: &[Attribute]) -> String {
+    let found: Vec<_> = found.iter().map(ToString::to_string).collect();
+    found.join(" ")
 }
 
 /// Adds `blocks`, which stand inside `depth` others.
@@ -105,6 +112,7 @@ fn add_blocks(blocks: &[Block], depth: usize, outline: &mut Vec<String>) {
             BlockKind::Comment(text) => with_text("comment", text),
             BlockKind::BlockBreak(text) => format!("break {lines} {:?}", text.text),
             BlockKind::Target(label) => format!("target {lines} {:?}", label.text),
+            BlockKind::Attributes(found) => format!("attributes {lines} {}", short(found)),
             BlockKind::Footnote(found) => format!("footnote {:?} {lines}", found.label.text),
             BlockKind::TooDeep(text) => with_text("too deep", text),
         };
@@ -129,21 +137,25 @@ fn add_blocks(blocks: &[Block], depth: usize, outline: &mut Vec<String>) {
                     add_blocks(&item.blocks, depth + 2, outline);
                 }
             }
-            BlockKind::DefinitionList(list) => {
-                let indentation = " ".repeat(depth + 1);
-                for item in &list.items {
-                    outline.push(format!("{indentation}term {:?}", item.term.joined()));
-                    for found in &item.definitions {
-                        let (marker, lines) = (found.marker.text, &found.lines);
-                        outline.push(format!(
-                            "{indentation}definition {marker} {}-{}",
-                            lines.start, lines.end
-                        ));
-                        add_blocks(&found.blocks, depth + 2, outline);
-                    }
-                }
-            }
+            BlockKind::DefinitionList(list) => add_definitions(list, depth + 1, outline),
             _ => {}
+        }
+    }
+}
+
+/// Adds the terms of `list`, which stand inside `depth` blocks, and their
+/// definitions.
+fn add_definitions(list: &DefinitionList, depth: usize, outline: &mut Vec<String>) {
+    let indentation = " ".repeat(depth);
+    for item in &list.items {
+        outline.push(format!("{indentation}term {:?}", item.term.joined()));
+        for found in &item.definitions {
+            let (marker, lines) = (found.marker.text, &found.lines);
+            outline.push(format!(
+                "{indentation}definition {marker} {}-{}",
+                lines.start, lines.end
+            ));
+            add_blocks(&found.blocks, depth + 1, outline);
         }
     }
 }

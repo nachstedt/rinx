@@ -308,6 +308,8 @@ impl Lowering<'_, '_> {
                 self.front_matter_of_item(block, front_matter, ctx)
             }
             BlockKind::Target(label) => target(*label, ctx),
+            // No extension reads them yet.
+            BlockKind::Attributes(_) => return Vec::new(),
             BlockKind::Footnote(_) => self.footnote(block, ctx),
             BlockKind::TooDeep(text) => self.too_deep(block, text, ctx),
         };

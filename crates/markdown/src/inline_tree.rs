@@ -3,6 +3,7 @@
 use std::borrow::Cow;
 use std::rc::Rc;
 
+use crate::attributes::Attribute;
 use crate::definitions::{LinkDefinition, LinkTitle};
 use crate::text::ZeroBasedSpan;
 use crate::url::normalize_link_text;
@@ -64,6 +65,8 @@ pub enum InlineKind<'a> {
     Link(Box<Link<'a>>),
     /// `![description](destination)` or `![description][label]`.
     Image(Box<Link<'a>>),
+    /// `[text]{.class}`.
+    Span(SpanOfText<'a>),
     /// `<https://example.org>` or `<someone@example.org>`.
     Autolink(Autolink),
     /// `` {name}`content` ``.
@@ -88,6 +91,17 @@ pub struct Code {
     /// The text, with a space for each line ending, and without one space on
     /// either side if there is one on both.
     pub content: String,
+    /// What stands behind it in braces.
+    pub attributes: Vec<Attribute>,
+}
+
+/// A text that only attributes say something about.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SpanOfText<'a> {
+    /// What stands between its brackets.
+    pub content: Vec<Inline<'a>>,
+    /// What stands behind them in braces, which may be nothing.
+    pub attributes: Vec<Attribute>,
 }
 
 /// Math within a text.
@@ -129,6 +143,8 @@ pub struct Link<'a> {
     pub content_span: ZeroBasedSpan,
     /// Where it leads.
     pub target: LinkTarget,
+    /// What stands behind it in braces.
+    pub attributes: Vec<Attribute>,
 }
 
 /// Where a [`Link`] leads, and how that is written.
@@ -203,6 +219,8 @@ pub struct Autolink {
     pub kind: AutolinkKind,
     /// The address as written, without the brackets.
     pub address: String,
+    /// What stands behind it in braces.
+    pub attributes: Vec<Attribute>,
 }
 
 /// What an [`Autolink`] leads to.
@@ -214,6 +232,19 @@ pub enum AutolinkKind {
     Email,
     /// A page on the web, without `http://`. Never between brackets.
     Host,
+}
+
+impl InlineKind<'_> {
+    /// The attributes of what may have some.
+    pub(crate) const fn attributes_mut(&mut self) -> Option<&mut Vec<Attribute>> {
+        match self {
+            Self::Code(code) => Some(&mut code.attributes),
+            Self::Link(link) | Self::Image(link) => Some(&mut link.attributes),
+            Self::Span(span) => Some(&mut span.attributes),
+            Self::Autolink(autolink) => Some(&mut autolink.attributes),
+            _ => None,
+        }
+    }
 }
 
 impl Autolink {
@@ -307,11 +338,25 @@ mod tests {
     }
 
     #[test]
+    fn test_attributes_mut_knows_what_may_have_some() {
+        // Given
+        let mut span = InlineKind::Span(SpanOfText {
+            content: Vec::new(),
+            attributes: Vec::new(),
+        });
+
+        // When / Then
+        assert_eq!(span.attributes_mut(), Some(&mut Vec::new()));
+        assert_eq!(InlineKind::SoftBreak.attributes_mut(), None);
+    }
+
+    #[test]
     fn test_destination_of_an_autolink_has_a_scheme() {
         // Given
         let autolink = |kind, address: &str| Autolink {
             kind,
             address: address.to_string(),
+            attributes: Vec::new(),
         };
 
         // When / Then

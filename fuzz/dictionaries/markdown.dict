@@ -287,6 +287,12 @@
 "{{ env.docname|upper }}"
 "{{ m | join(', ') }}"
 "myst:\x0a  substitutions:\x0a    a: "
+"{.a}"
+"{#a .b c=d}"
+"{a=\"b "
+"\"}"
+"{%"
+"]{.a}"
 
 # LaTeX that nests, which the build hands to a recursive reader.
 "{{{{{{{{"

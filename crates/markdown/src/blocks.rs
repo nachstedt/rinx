@@ -2,6 +2,7 @@
 //! `rules_block`, and plugins of mdit-py-plugins).
 
 mod amsmath;
+mod attributes;
 mod block_break;
 mod blockquote;
 mod code;

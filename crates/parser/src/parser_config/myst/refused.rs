@@ -89,7 +89,6 @@ const NOT_SYNTAX: Refusal = Refusal::Never("it reads no syntax by itself");
 /// The rules `disable_syntax` may name in MyST-Parser: those of the extensions
 /// above, and those that read no syntax.
 pub(super) const RULES: &[(&str, Refusal)] = &[
-    ("attr", Refusal::Step(17)),
     ("balance_pairs", NOT_SYNTAX),
     ("block", NOT_SYNTAX),
     (
@@ -104,7 +103,6 @@ pub(super) const RULES: &[(&str, Refusal)] = &[
         "section_ref",
         Refusal::Never("rinx does not have the extension either"),
     ),
-    ("span", Refusal::Step(17)),
     ("text", NOT_SYNTAX),
     ("text_join", NOT_SYNTAX),
     ("wordcount", NOT_SYNTAX),

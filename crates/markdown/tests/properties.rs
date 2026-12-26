@@ -74,6 +74,9 @@ fn markdown_like() -> impl Strategy<Value = String> {
         "{{",
         "}}",
         "{{ a }}\n",
+        "{.a}",
+        "{#a b=\"",
+        "{%",
     ]);
     let piece = prop_oneof![4 => markup.prop_map(str::to_string), 1 => "[a-c ]{0,3}"];
     let pieces = prop::collection::vec(piece, 0..40).prop_map(|pieces| pieces.concat());
@@ -146,6 +149,11 @@ fn inline_like() -> impl Strategy<Value = String> {
         "<a>",
         "</a>",
         "\\a",
+        "{.a}",
+        "{#a}",
+        "{b=\"",
+        "\"}",
+        "{%",
     ]);
     let piece = prop_oneof![4 => markup.prop_map(str::to_string), 1 => "[a-c]{1,3}"];
     prop::collection::vec(piece, 0..40)
@@ -176,6 +184,7 @@ fn inline_depth(inlines: &[Inline]) -> usize {
         InlineKind::Emphasis(content)
         | InlineKind::Strong(content)
         | InlineKind::Strikethrough(content) => 1 + inline_depth(content),
+        InlineKind::Span(span) => 1 + inline_depth(&span.content),
         InlineKind::Link(link) | InlineKind::Image(link) => 1 + inline_depth(&link.content),
         _ => 0,
     };
