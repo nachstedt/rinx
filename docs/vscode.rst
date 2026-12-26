@@ -106,7 +106,7 @@ By default the server reads ``conf.py`` without running it, since running it nee
 These are the settings read:
 
 - ``root_doc`` (or ``master_doc``): the root document. As in Sphinx, ``contents`` stands in for a missing ``index``.
-- ``source_suffix``: the suffixes of documents. Only reStructuredText's are read, so a Markdown suffix is reported, and a file under two suffixes is one document, the first by name.
+- ``source_suffix``: the suffixes of documents, and which are reStructuredText and which are Markdown. As in Sphinx, ``.md`` files are Markdown documents without being listed when ``extensions`` declares ``myst_parser``, and no documents otherwise. A suffix of another format, such as that of MyST-NB, is reported. Two files called the same but for their suffixes, such as ``intro.rst`` beside ``intro.md`` or ``intro.txt``, would be one page: each shows a ``document.duplicate-name`` error that names the other.
 - ``exclude_patterns`` and ``include_patterns``: which files are documents, matched as Sphinx matches them. ``templates_path``, ``html_static_path`` and ``html_extra_path`` are excluded too, as Sphinx excludes them. An excluded file you open is still checked, but it is in no index and is not rendered.
 - ``default_role``: the role a bare `` `text` `` is read as.
 - ``smartquotes``: whether prose shows curly quotes, dashes and ellipses. A ``rinx_parser.toml`` beside ``conf.py`` decides instead when there is one (see below).

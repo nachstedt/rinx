@@ -41,6 +41,7 @@ use super::intersphinx::{DEFAULT_CACHE_LIMIT_DAYS, IntersphinxSettings, read_map
 use super::model::{ParseSettings, ProjectSettings, Splice};
 use super::myst_conf::{MARKDOWN_FILETYPES, MYST_PARSER, MYST_PREFIX, conf_name, myst_setting};
 use super::needs::{NEEDS_EXTENSIONS, NeedsDeclaration, conf_setting_names, read_declaration};
+use super::source_suffix::{SourceSuffix, default_suffixes, read_source_suffixes};
 use super::strictness::Strictness;
 
 /// What reading one `conf.py` found: the settings, and every way the reading
@@ -82,7 +83,7 @@ fn read_conf(text: &str, executed: Option<&ConfValues>) -> ConfReading {
     };
     let extensions = reader.strings("extensions").unwrap_or_default();
     let reads_markdown = reader.reads_markdown(&extensions);
-    let (mut settings, needs) = reader.settings(&extensions);
+    let (mut settings, needs) = reader.settings(&extensions, reads_markdown);
     let mut facts = read_conf_facts(&module, executed.as_ref(), reads_markdown);
     if reads_markdown {
         let (myst, refused) = reader.myst_config();
@@ -207,7 +208,11 @@ struct Reader<'a> {
 }
 
 impl<'a> Reader<'a> {
-    fn settings(&mut self, extensions: &[String]) -> (ProjectSettings, Option<NeedsDeclaration>) {
+    fn settings(
+        &mut self,
+        extensions: &[String],
+        reads_markdown: bool,
+    ) -> (ProjectSettings, Option<NeedsDeclaration>) {
         let defaults = ProjectSettings::default();
         let root_doc = self
             .string("root_doc")
@@ -218,7 +223,7 @@ impl<'a> Reader<'a> {
         let needs = self.needs(extensions);
         let settings = ProjectSettings {
             root_doc,
-            source_suffixes: self.source_suffixes(),
+            source_suffixes: self.source_suffixes(reads_markdown),
             exclusion: self.exclusion(),
             parse: ParseSettings {
                 domain,
@@ -568,53 +573,15 @@ impl<'a> Reader<'a> {
         Some(strings)
     }
 
-    /// `source_suffix`: a string, a list of them, or a dict from suffix to
-    /// the parser reading it, as Sphinx's `convert_source_suffix` takes it.
-    /// Only reStructuredText's suffixes are kept.
-    fn source_suffixes(&mut self) -> Vec<String> {
-        let defaults = ProjectSettings::default().source_suffixes;
-        let Some(value) = self.literal("source_suffix") else {
-            return defaults;
-        };
-        match &value.kind {
-            ValueKind::Str(suffix) => vec![suffix.clone()],
-            ValueKind::List(_) | ValueKind::Tuple(_) => {
-                self.strings_in(value, "source_suffix").unwrap_or(defaults)
-            }
-            ValueKind::Dict(entries) => {
-                let mut suffixes = Vec::new();
-                for (suffix, parser) in entries {
-                    let Some(suffix_text) = suffix.as_str() else {
-                        self.invalid(suffix, "a `source_suffix` key must be a string".to_string());
-                        continue;
-                    };
-                    match &parser.kind {
-                        ValueKind::Str(name) if name == "restructuredtext" => {
-                            suffixes.push(suffix_text.to_string());
-                        }
-                        ValueKind::None => suffixes.push(suffix_text.to_string()),
-                        ValueKind::Str(name) => self.invalid(
-                            suffix,
-                            format!(
-                                "rinx reads reStructuredText only, so `{suffix_text}` files ({name}) are not documents"
-                            ),
-                        ),
-                        _ => self.invalid(
-                            parser,
-                            "a `source_suffix` value must name a parser".to_string(),
-                        ),
-                    }
-                }
-                suffixes
-            }
-            _ => {
-                self.invalid(
-                    value,
-                    "`source_suffix` must be a string, a list of strings or a dict".to_string(),
-                );
-                defaults
-            }
-        }
+    /// `source_suffix`, `reads_markdown` being whether the project uses
+    /// MyST-Parser.
+    fn source_suffixes(&mut self, reads_markdown: bool) -> Vec<SourceSuffix> {
+        let suffixes = self.literal("source_suffix").and_then(|value| {
+            read_source_suffixes(value, reads_markdown, &mut |value, message| {
+                self.invalid(value, message);
+            })
+        });
+        suffixes.unwrap_or_else(|| default_suffixes(reads_markdown))
     }
 
     /// What Sphinx's `Environment.find_files` leaves out: `exclude_patterns`,
@@ -759,6 +726,7 @@ pub(super) fn to_span(span: rinx_pyconf::Span) -> Span {
 mod tests {
     use super::*;
     use rinx_ast::Domain;
+    use rinx_ast::SourceFormat;
 
     /// The codes `text` is reported with, each with its line.
     fn findings(text: &str) -> Vec<(&'static str, u32)> {
@@ -789,7 +757,7 @@ mod tests {
 
         // Then
         assert_eq!(settings.root_doc, "index");
-        assert_eq!(settings.source_suffixes, [".rst"]);
+        assert_eq!(suffixes(&settings), [(".rst", false)]);
         assert_eq!(settings.parse, ParseSettings::default());
         assert!(!settings.numfig);
         assert_eq!(settings.highlight_language, ResolvedLanguage::default());
@@ -809,52 +777,39 @@ mod tests {
         );
     }
 
-    #[test]
-    fn test_read_sphinx_conf_reads_every_spelling_of_source_suffix() {
-        // When / Then
-        assert_eq!(
-            settings("source_suffix = '.txt'\n").source_suffixes,
-            [".txt"]
-        );
-        assert_eq!(
-            settings("source_suffix = ['.rst', '.txt']\n").source_suffixes,
-            [".rst", ".txt"]
-        );
-        assert_eq!(
-            settings("source_suffix = {'.rst': 'restructuredtext', '.txt': None}\n")
-                .source_suffixes,
-            [".rst", ".txt"]
-        );
+    /// The suffixes of `settings` for documents, a Markdown one marked.
+    fn suffixes(settings: &ProjectSettings) -> Vec<(&str, bool)> {
+        let suffixes = settings.source_suffixes.iter();
+        suffixes
+            .map(|it| (it.suffix.as_str(), it.format == SourceFormat::Markdown))
+            .collect()
     }
 
     #[test]
-    fn test_read_sphinx_conf_leaves_out_and_reports_a_markdown_suffix() {
+    fn test_read_sphinx_conf_reads_markdown_with_myst_parser_alone() {
         // Given
-        let text =
-            "source_suffix = {\n    '.rst': 'restructuredtext',\n    '.md': 'markdown',\n}\n";
+        let set = "source_suffix = {\n    '.txt': None,\n    '.md': 'markdown',\n}\n";
+        let with = "extensions = ['myst_parser']\n";
 
-        // When
-        let reading = read_sphinx_conf(text);
-
-        // Then
-        assert_eq!(reading.settings.source_suffixes, [".rst"]);
-        assert_eq!(findings(text), [("conf.invalid-value", 3)]);
-        assert!(
-            reading.findings[0]
-                .message
-                .contains("`.md` files (markdown)")
+        // When / Then
+        assert_eq!(suffixes(&settings("")), [(".rst", false)]);
+        assert_eq!(suffixes(&settings(with)), [(".rst", false), (".md", true)]);
+        assert_eq!(
+            suffixes(&settings(&format!("{with}{set}"))),
+            [(".txt", false), (".md", true)]
         );
+        assert_eq!(suffixes(&settings(set)), [(".txt", false)]);
+        assert_eq!(findings(set), [("conf.invalid-value", 3)]);
     }
 
     #[test]
-    fn test_read_sphinx_conf_reports_a_source_suffix_of_the_wrong_kind() {
+    fn test_read_sphinx_conf_keeps_the_default_for_suffixes_of_the_wrong_kind() {
+        // Given
+        let text = "source_suffix = 3\n";
+
         // When / Then
-        assert_eq!(findings("source_suffix = 3\n"), [("conf.invalid-value", 1)]);
-        assert_eq!(settings("source_suffix = 3\n").source_suffixes, [".rst"]);
-        assert_eq!(
-            findings("source_suffix = {1: 'restructuredtext', '.x': 2}\n"),
-            [("conf.invalid-value", 1), ("conf.invalid-value", 1)]
-        );
+        assert_eq!(findings(text), [("conf.invalid-value", 1)]);
+        assert_eq!(suffixes(&settings(text)), [(".rst", false)]);
     }
 
     #[test]
@@ -1444,7 +1399,7 @@ extlinks = {1: ('u', 'c'), 'pypi': ('u', 'c')}
 
         // When
         let extensions = reader.strings("extensions").expect("a list");
-        reader.settings(&extensions);
+        reader.settings(&extensions, true);
         reader.myst_config();
 
         // Then

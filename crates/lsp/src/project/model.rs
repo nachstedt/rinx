@@ -15,8 +15,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use rinx_analyzer::IndexSettings;
-use rinx_ast::{Domain, ResolvedLanguage, SourceFormat};
+use rinx_analyzer::{IndexSettings, duplicate_docname};
+use rinx_ast::{Diagnostic, Domain, ResolvedLanguage, SourceFormat};
 use rinx_entity::EntitySchema;
 use rinx_index::DomainIndex;
 use rinx_parser::{DefaultRole, ParserConfig};
@@ -29,13 +29,15 @@ use super::conf_facts::ConfFacts;
 use super::declarations::BuildDeclarations;
 use super::exclusion::Exclusion;
 use super::intersphinx::IntersphinxSettings;
+use super::source_suffix::SourceSuffix;
 use super::strictness::Strictness;
 
 /// Where a project's configuration comes from.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ProjectSource {
     /// A workspace folder, or what of it lies outside every `conf.py`: no
-    /// configuration, so every `.rst` file is a document.
+    /// configuration, so every `.rst` file is a document, and no file in
+    /// Markdown, which a README is as well.
     Folder,
     /// A Sphinx project, configured by the `conf.py` at `conf`.
     SphinxConf { conf: PathBuf },
@@ -237,9 +239,9 @@ impl Listing {
 pub struct ProjectSettings {
     /// The root document's name, without a suffix — `root_doc`.
     pub root_doc: String,
-    /// The file suffixes of documents, in the order a name is tried against
-    /// them — the reStructuredText entries of `source_suffix`.
-    pub source_suffixes: Vec<String>,
+    /// The file suffixes of documents, each with its format, in the order a
+    /// name is tried against them — `source_suffix`.
+    pub source_suffixes: Vec<SourceSuffix>,
     /// Which files under the root are considered.
     pub exclusion: Exclusion,
     /// How a document is parsed when no library says otherwise — every
@@ -298,7 +300,7 @@ impl Default for ProjectSettings {
     fn default() -> Self {
         Self {
             root_doc: DEFAULT_ROOT_DOC.to_string(),
-            source_suffixes: vec![SourceFormat::Rst.suffix().to_string()],
+            source_suffixes: vec![SourceSuffix::canonical(SourceFormat::Rst)],
             exclusion: Exclusion::none(),
             parse: ParseSettings::default(),
             membership: Membership::Matched,
@@ -381,9 +383,8 @@ impl ProjectModel {
         if !self.settings.exclusion.considers_file(&relative) {
             return None;
         }
-        let stem = self.docname_of(file)?;
-        // Only reStructuredText's suffixes are among `source_suffixes`.
-        Some(SourceFormat::Rst.path_of(&if directory.is_empty() {
+        let (stem, format) = self.split_suffix(file)?;
+        Some(format.path_of(&if directory.is_empty() {
             stem.to_string()
         } else {
             format!("{directory}/{stem}")
@@ -418,19 +419,68 @@ impl ProjectModel {
     }
 
     /// The file name `file` without the first source suffix it ends with,
-    /// as Sphinx's `Project.path2doc` tries them; `None` without one.
-    fn docname_of<'a>(&self, file: &'a str) -> Option<&'a str> {
-        self.settings
-            .source_suffixes
-            .iter()
-            .find_map(|suffix| file.strip_suffix(suffix.as_str()))
-            .filter(|stem| !stem.is_empty())
+    /// as Sphinx's `Project.path2doc` tries them, and the suffix's format;
+    /// `None` without one.
+    fn split_suffix<'a>(&self, file: &'a str) -> Option<(&'a str, SourceFormat)> {
+        let mut suffixes = self.settings.source_suffixes.iter();
+        suffixes
+            .find_map(|it| Some((file.strip_suffix(it.suffix.as_str())?, it.format)))
+            .filter(|(stem, _)| !stem.is_empty())
+    }
+
+    /// The other files that are the same document as the one at `path`: beside
+    /// it, called the same but for a source suffix, and there as `is_file`
+    /// says. All of them would be written to one page.
+    ///
+    /// None in a project that lists its documents, where the build has refused
+    /// such a pair.
+    #[must_use]
+    pub fn files_of_same_docname(
+        &self,
+        path: &Path,
+        is_file: impl Fn(&Path) -> bool,
+    ) -> Vec<PathBuf> {
+        if matches!(self.settings.membership, Membership::Listed(_))
+            || self.doc_path_of(path).is_none()
+        {
+            return Vec::new();
+        }
+        let name = path.file_name().and_then(|name| name.to_str());
+        let Some((stem, _)) = name.and_then(|name| self.split_suffix(name)) else {
+            return Vec::new();
+        };
+        let suffixes = self.settings.source_suffixes.iter();
+        suffixes
+            .map(|it| path.with_file_name(format!("{stem}{}", it.suffix)))
+            .filter(|other| other != path && is_file(other) && self.doc_path_of(other).is_some())
+            .collect()
+    }
+
+    /// The failure on each of [`Self::files_of_same_docname`] that the file at
+    /// `path` has, which the fold of the documents reports for the formats
+    /// alone, and by the names the build would give the files.
+    #[must_use]
+    pub fn same_docname_failures(
+        &self,
+        path: &Path,
+        is_file: impl Fn(&Path) -> bool,
+    ) -> Vec<Diagnostic> {
+        let name = |path: &Path| {
+            relative_names(&self.source_root, path).map_or_else(String::new, |it| it.join("/"))
+        };
+        let Some(doc_path) = self.doc_path_of(path) else {
+            return Vec::new();
+        };
+        let others = self.files_of_same_docname(path, is_file);
+        let others = others.iter();
+        others
+            .map(|other| duplicate_docname(&doc_path, &name(path), &name(other)))
+            .collect()
     }
 
     /// Where the document named `doc_path` would be: with the first source
-    /// suffix, as Sphinx's `doc2path` places a document it has not found, or
-    /// as its name says when that names another format than
-    /// reStructuredText's, the only one of `source_suffixes`.
+    /// suffix of the format its name says, as Sphinx's `doc2path` places a
+    /// document it has not found.
     #[must_use]
     pub fn source_path(&self, doc_path: &str) -> PathBuf {
         if let Membership::Listed(listing) = &self.settings.membership
@@ -439,14 +489,8 @@ impl ProjectModel {
             return listed.path.clone();
         }
         let stem = SourceFormat::docname(doc_path);
-        let suffix = match SourceFormat::of_path(doc_path) {
-            Some(SourceFormat::Markdown) => SourceFormat::Markdown.suffix(),
-            Some(SourceFormat::Rst) | None => self
-                .settings
-                .source_suffixes
-                .first()
-                .map_or(SourceFormat::Rst.suffix(), String::as_str),
-        };
+        let format = SourceFormat::of_path(doc_path).unwrap_or(SourceFormat::Rst);
+        let suffix = SourceSuffix::first_of(&self.settings.source_suffixes, format);
         let named = format!("{stem}{suffix}");
         named
             .split('/')
@@ -566,7 +610,17 @@ mod tests {
                 conf: PathBuf::from("/work/docs/conf.py"),
             },
             settings: ProjectSettings {
-                source_suffixes: suffixes.iter().map(|s| (*s).to_string()).collect(),
+                source_suffixes: suffixes
+                    .iter()
+                    .map(|suffix| SourceSuffix {
+                        suffix: (*suffix).to_string(),
+                        format: if matches!(*suffix, ".md" | ".markdown") {
+                            SourceFormat::Markdown
+                        } else {
+                            SourceFormat::Rst
+                        },
+                    })
+                    .collect(),
                 exclusion: Exclusion::sphinx(&excluded, &["**".to_string()]),
                 ..ProjectSettings::default()
             },
@@ -587,6 +641,49 @@ mod tests {
         assert_eq!(model.doc_path_of(Path::new("/work/docs/data.csv")), None);
         assert_eq!(model.doc_path_of(Path::new("/work/docs/.venv/x.rst")), None);
         assert_eq!(model.doc_path_of(Path::new("/work/docs/.rst")), None);
+    }
+
+    #[test]
+    fn test_a_document_has_the_canonical_suffix_of_its_format() {
+        // Given
+        let model = sphinx(&[".txt", ".rst", ".markdown", ".md"], &[]);
+        let path = |name: &str| Path::new("/work/docs").join(name);
+
+        for (file, doc_path) in [
+            ("a.txt", "a.rst"),
+            ("a.rst", "a.rst"),
+            ("b/a.markdown", "b/a.md"),
+            ("a.md", "a.md"),
+        ] {
+            // When / Then
+            assert_eq!(model.doc_path_of(&path(file)).as_deref(), Some(doc_path));
+        }
+        assert_eq!(model.source_path("a.rst"), path("a.txt"));
+        assert_eq!(model.source_path("b/a.md"), path("b/a.markdown"));
+    }
+
+    #[test]
+    fn test_files_of_same_docname_are_beside_it_and_documents() {
+        // Given — `a` as four files, one of them excluded
+        let model = sphinx(&[".rst", ".txt", ".md"], &["a.txt"]);
+        let is_file = |path: &Path| path.file_stem().is_some_and(|stem| stem == "a");
+        let path = |name: &str| Path::new("/work/docs").join(name);
+
+        // When
+        let of = |name: &str| model.files_of_same_docname(&path(name), is_file);
+        let failures = model.same_docname_failures(&path("a.md"), is_file);
+
+        // Then
+        assert_eq!(of("a.rst"), [path("a.md")]);
+        assert_eq!(of("a.md"), [path("a.rst")]);
+        for name in ["a.txt", "a.png", "b.rst", ".md"] {
+            assert_eq!(of(name), Vec::<PathBuf>::new(), "{name}");
+        }
+        let messages: Vec<_> = failures.iter().map(|it| it.message.as_str()).collect();
+        assert_eq!(
+            messages,
+            ["Documents 'a.md' and 'a.rst' would both be written to 'a.html'; rename one of them."]
+        );
     }
 
     #[test]

@@ -47,7 +47,7 @@ use lsp_types::{
     FoldingRange, GlobPattern, GotoDefinitionResponse, Hover, Range, Registration,
     RegistrationParams, SemanticTokens, Uri,
 };
-use rinx_ast::{EntityId, TargetName, find_docname};
+use rinx_ast::{DiagnosticCode, EntityId, TargetName, find_docname};
 use rinx_index::DefinitionKey;
 use rinx_renderer::{Destination, ReferenceResolver, ReferenceTarget};
 use std::borrow::Cow;
@@ -1054,7 +1054,7 @@ impl ServerState {
                 reads: &parsed.reads,
                 open: &self.documents,
             };
-            let found = self.diagnosed_with(tracked, |rendered, strictness| {
+            let found = self.diagnosed_with(&producer, tracked, |rendered, strictness| {
                 let findings = shown_findings(
                     &parsed.document,
                     rendered,
@@ -1459,6 +1459,15 @@ impl ServerState {
         if is_document || is_read {
             touched.extend(self.uri_of_path(&path));
         }
+        // The file may be a second one for a document, or no longer.
+        touched.extend(self.project_holding(&path).into_iter().flat_map(|project| {
+            let others = project
+                .model()
+                .files_of_same_docname(&path, |other| self.documents.uri_of(other).is_some());
+            others
+                .into_iter()
+                .filter_map(|other| self.uri_of_path(&other))
+        }));
         let under: Vec<PathBuf> = if event.typ == FileChangeType::CREATED && is_directory(&path) {
             let visible = self
                 .folders
@@ -1712,10 +1721,22 @@ impl ServerState {
         let Some(tracked) = self.tracked.get(uri) else {
             return self.graph.forget(uri);
         };
-        let mut diagnosis = self.diagnosed_with(tracked, |rendered, strictness| {
+        // A file that says nothing is diagnosed as an empty one.
+        let nothing = self.is_silent(uri, tracked).then(|| {
+            parse_source(
+                uri,
+                None,
+                None,
+                "",
+                &ParseSettings::default(),
+                &self.documents,
+            )
+        });
+        let parsed = nothing.as_ref().unwrap_or(&tracked.parsed);
+        let mut diagnosis = self.diagnosed_with(uri, tracked, |rendered, strictness| {
             diagnose_source(
                 uri,
-                &tracked.parsed,
+                parsed,
                 rendered,
                 strictness,
                 &self.documents,
@@ -1728,11 +1749,31 @@ impl ServerState {
         self.graph.record(uri.clone(), diagnosis)
     }
 
-    /// `diagnose` called with what the tracked document is diagnosed with
-    /// besides its parse: what rendering found (nothing until it is
-    /// rendered), and its project's strictness.
+    /// Whether nothing in the tracked document at `uri` is reported, as it is
+    /// the second of two files that would be one document.
+    fn is_silent(&self, uri: &Uri, tracked: &TrackedDocument) -> bool {
+        tracked.project.is_none() && !self.same_docname_failures(uri).is_empty()
+    }
+
+    /// What is wrong with the file at `uri` for the other files that are the
+    /// same document.
+    fn same_docname_failures(&self, uri: &Uri) -> Vec<rinx_ast::Diagnostic> {
+        let Some(path) = file_path(uri) else {
+            return Vec::new();
+        };
+        self.project_holding(&path)
+            .map_or_else(Vec::new, |project| {
+                project.model().same_docname_failures(&path, Path::is_file)
+            })
+    }
+
+    /// `diagnose` called with what the tracked document at `uri` is diagnosed
+    /// with besides its parse: what rendering found (nothing until it is
+    /// rendered) and which files are the same document, and its project's
+    /// strictness.
     fn diagnosed_with<R>(
         &self,
+        uri: &Uri,
         tracked: &TrackedDocument,
         diagnose: impl FnOnce(&RenderFindings, &Strictness) -> R,
     ) -> R {
@@ -1748,7 +1789,17 @@ impl ServerState {
             .project
             .and_then(|project| self.projects.get(&project))
             .map_or(&default_strictness, Project::strictness);
-        diagnose(rendered, strictness)
+        let failures = self.same_docname_failures(uri);
+        if failures.is_empty() {
+            return diagnose(rendered, strictness);
+        }
+        let mut findings = rendered.clone();
+        // In place of what the fold knows, which has the names of the formats.
+        findings
+            .failing
+            .retain(|failure| failure.code != DiagnosticCode::DocumentDuplicateName);
+        findings.failing.extend(failures);
+        diagnose(&findings, strictness)
     }
 
     /// Whether a document the server shows has not been rendered against its
