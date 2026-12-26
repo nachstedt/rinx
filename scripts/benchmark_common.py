@@ -708,7 +708,7 @@ def timing_rows(result: BuildResult) -> list[SummaryRow]:
 def render_terminal_summary(title: str, rows: Iterable[SummaryRow]) -> str:
     """The compact, aligned summary printed at the end of a run."""
     lines = [f"=== {title} ==="]
-    lines.extend(f"  {row.label:<28}{row.value}" for row in rows)
+    lines.extend(f"  {row.label:<27} {row.value}" for row in rows)
     return "\n".join(lines)
 
 
@@ -854,6 +854,7 @@ class MigrationFinding(TypedDict, total=False):
     setting: str
     name: str
     path: str
+    base_url: str
     build_path: str
     entry: dict[str, str]
 

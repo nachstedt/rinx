@@ -19,12 +19,11 @@ import argparse
 import os
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 import time
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -68,67 +67,6 @@ EDIT = "\n\nOne more sentence.\n"
 UNKNOWN_DIRECTIVE = "directive.unknown"
 ROLE_CODES = ("interpreted.unknown-role", "interpreted.unsupported-role")
 SETTING = "setting"
-
-
-# ── Settings ──────────────────────────────────────────────────────────────────
-
-# What rinx says about a setting it knows and does not support.
-REFUSED_ENTRY = re.compile(r"`myst\.(?P<key>\w+)` names `(?P<entry>\w+)`, which is not supported")
-REFUSED_SETTING = re.compile(r"`myst\.(?P<key>\w+)` is not supported by rinx")
-
-
-def without_refused(
-    settings: Mapping[str, myst_corpora.Setting], message: str
-) -> tuple[dict[str, myst_corpora.Setting], list[WarningEntry]]:
-    """`settings` without those the `message` of `rinx parse` refuses, and a warning for each."""
-    kept = dict(settings)
-    warnings: list[WarningEntry] = []
-    for refused in REFUSED_ENTRY.finditer(message):
-        key, entry = refused["key"], refused["entry"]
-        entries = kept.get(key)
-        if isinstance(entries, Sequence):
-            kept[key] = [item for item in entries if item != entry]
-            warnings.append({"kind": SETTING, "target": f"{key}: {entry}"})
-    for refused in REFUSED_SETTING.finditer(message):
-        if refused["key"] in kept:
-            del kept[refused["key"]]
-            warnings.append({"kind": SETTING, "target": refused["key"]})
-    return kept, warnings
-
-
-def drop_refused_settings(binary: Path, project: Project) -> list[WarningEntry]:
-    """Takes the settings `binary` refuses out of `project`, giving a warning for each.
-
-    rinx is asked rather than a list kept here, which would hide a setting
-    after rinx has learned it.
-    """
-    with tempfile.TemporaryDirectory() as directory:
-        config, page = Path(directory) / "config.toml", Path(directory) / "page.md"
-        page.write_text("# Page\n")
-        config.write_text(myst_corpora.parser_config(project.settings))
-        result = subprocess.run(
-            [
-                str(binary),
-                "parse",
-                "--input",
-                "page.md",
-                "--output",
-                "page.ast",
-                "--parse-config",
-                "config.toml",
-            ],
-            cwd=directory,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-    if result.returncode == 0:
-        return []
-    project.settings, warnings = without_refused(project.settings, result.stderr)
-    if not warnings:
-        message = f"rinx refuses the translated settings:\n{result.stderr}"
-        raise SystemExit(message)
-    return warnings
 
 
 # ── Build ─────────────────────────────────────────────────────────────────────
@@ -423,8 +361,7 @@ def run_corpus(
     corpus: Corpus, project: Project, warmup_seconds: float, binary: Path, outputs: RunOutputs
 ) -> int:
     """Builds `corpus` and reports about it, returning the exit status."""
-    settings = drop_refused_settings(binary, project)
-    myst_corpora.write_project(corpus, project, TARGET_DIR, run=str(time.time_ns()))
+    settings = corpus.write(corpus, project, TARGET_DIR, binary, str(time.time_ns()))
     build = build_corpus(corpus, TARGET_DIR, warmup_seconds)
     rows, failures = analyze(corpus, project, TARGET_DIR, build, settings)
     outcome = RunOutcome(

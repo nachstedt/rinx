@@ -5,7 +5,8 @@ import pytest
 
 import benchmark_common
 import myst_corpora
-from myst_corpora import CORPORA, Inventory, Project, TocEntry
+from benchmark_common import Migration, MigrationFinding
+from myst_corpora import CORPORA, Project, TocEntry
 
 TOC = """project:
   toc:
@@ -32,15 +33,6 @@ extends:
 def write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
-
-
-class TestReadConf:
-    def test_literals_are_read_and_the_others_named(self) -> None:
-        # Given
-        text = "from datetime import date\na = {'b': None}\nc = date.today()\nd.e = 1\n"
-
-        # When / Then
-        assert myst_corpora.read_conf(text) == ({"a": {"b": None}}, ["c"])
 
 
 class TestRenameDirective:
@@ -126,29 +118,123 @@ class TestWriteApiPage:
         assert myst_corpora.API_PAGE in note
 
 
+# What `rinx init` writes for a project with one page that reads one file.
+MIGRATED = """load("@rinx//:defs.bzl", "rinx_library", "rinx_site")
+
+rinx_library(
+    name = "docs",
+    parse_data = ["a.csv"],
+    images = ["a.svg"],
+)
+
+rinx_site(
+    name = "site",
+    deps = [":docs"],
+)
+"""
+
+
 class TestMystParserProject:
-    def test_the_settings_come_from_conf_py_and_the_rest_is_noted(self, tmp_path: Path) -> None:
+    def test_every_page_is_a_document(self, tmp_path: Path) -> None:
         # Given
-        write(
-            tmp_path / "conf.py",
-            "extensions = ['myst_parser', 'autodoc2']\n"
-            "intersphinx_mapping = {'python': ('p', None), 'sphinx': ('s', None)}\n"
-            "nitpicky = True\nversion = f()\nmyst_heading_anchors = 2\n",
-        )
         write(tmp_path / "a/b.md", "```{syntax-example}\n```\n")
 
         # When
         project = myst_corpora.myst_parser_project(tmp_path)
 
         # Then
-        assert project.settings == {"heading_anchors": 2}
         assert project.documents == ["a/b.md", "apidocs/index.rst"]
-        assert project.inventories == (Inventory("sphinx", "s"),)
-        notes = "\n".join(project.notes)
-        assert "not translated: nitpicky, version." in notes
-        assert "is run: autodoc2." in notes
-        assert "left out: python." in notes
-        assert "1 directives {syntax-example}" in notes
+        assert "1 directives {syntax-example}" in "\n".join(project.notes)
+
+
+def migration(*findings: MigrationFinding) -> Migration:
+    return Migration(files=[], findings=list(findings))
+
+
+class TestRefusedSettings:
+    def test_a_refused_setting_and_a_refused_entry_are_named(self) -> None:
+        # Given
+        messages = (
+            "conf.py:1: `myst_enable_extensions` names `fieldlist`, which is not supported by rinx",
+            "conf.py:2: `myst_footnote_transition` is not supported by rinx: no",
+            "conf.py:3: `language` must be a string",
+        )
+
+        # When
+        warnings = myst_corpora.refused_settings(
+            migration(*(MigrationFinding(kind="configuration", message=it) for it in messages))
+        )
+
+        # Then
+        assert [warning["target"] for warning in warnings] == [
+            "enable_extensions: fieldlist",
+            "footnote_transition",
+        ]
+
+
+class TestReplaceOnce:
+    def test_a_text_that_is_not_there_once_is_an_error(self) -> None:
+        # When / Then
+        assert myst_corpora.replace_once("a b", "a", "c") == "c b"
+        with pytest.raises(ValueError, match="does not hold this once: 'a'"):
+            myst_corpora.replace_once("a a", "a", "c")
+
+
+class TestInventoryRule:
+    def test_the_address_ends_with_a_slash(self) -> None:
+        # When / Then
+        assert 'base_url = "https://s.org/en/"' in myst_corpora.inventory_rule(
+            "s", "https://s.org/en"
+        )
+
+
+class TestMigrateProject:
+    def test_the_build_gets_what_init_leaves_out(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # Given
+        corpus = CORPORA[0]
+        docs = corpus.docs(tmp_path)
+        write(docs / "BUILD.bazel", MIGRATED)
+        write(docs / "rinx.toml", "project = 'a'\n")
+        write(docs / myst_corpora.PARSER_CONFIG, "[myst]\n")
+        write(tmp_path / "inventories/s.inv", "")
+        report = migration(
+            {"kind": "inventory", "name": "s", "base_url": "https://s.org", "message": ""},
+            {"kind": "inventory", "name": "t", "base_url": "https://t.org", "message": ""},
+            {"kind": "outside-source-root", "path": str(docs.parent / "Y.md"), "message": ""},
+            {"kind": "missing-file", "message": f"{docs}/a.png does not exist"},
+        )
+        monkeypatch.setattr(benchmark_common, "migrate_corpus", lambda *_args: report)
+        project = Project(["x.md"])
+
+        # When
+        warnings = corpus.write(corpus, project, tmp_path, Path("rinx"), "7")
+
+        # Then
+        assert warnings == []
+        build = (docs / "BUILD.bazel").read_text()
+        for part in (
+            'parse_data = ["//myst_parser:Y.md"] + ["a.csv"]',
+            'images = ["_static/logo-wide.svg"] + ["a.svg"]',
+            "//inventories:s.inv",
+            'inventories = [":s"],',
+            '"rinx_inventory", ',
+        ):
+            assert part in build
+        assert (docs.parent / "BUILD.bazel").read_text() == 'exports_files(["Y.md"])\n'
+        assert (docs / "rinx.toml").read_text().startswith("# Run 7\n")
+        assert (docs / myst_corpora.PARSER_CONFIG).read_text() == "# Run 7\n[myst]\n"
+        assert "left out: t." in project.notes[0]
+        assert project.notes[1] == "Left out by rinx init: a.png does not exist"
+
+    def test_a_failed_migration_ends_the_run(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        # Given
+        monkeypatch.setattr(benchmark_common, "migrate_corpus", lambda *_args: None)
+
+        # When / Then
+        with pytest.raises(SystemExit, match="did not migrate"):
+            CORPORA[0].write(CORPORA[0], Project([]), Path("w"), Path("rinx"), "7")
 
 
 class TestReadToc:
@@ -223,24 +309,6 @@ class TestMystmdProject:
         assert "no pages: README.md." in notes
 
 
-class TestTomlValue:
-    def test_every_kind_of_value_is_what_was_written(self) -> None:
-        # Given
-        value = {"a b": [True, 2, 'ä"\\\n'], "c": {"d": "e"}, "f": None}
-
-        # When
-        read = tomllib.loads(f"x = {myst_corpora.toml_value(value)}")
-
-        # Then a scheme without a conversion is an empty table
-        assert read["x"] == {**value, "f": {}}
-
-
-class TestParserConfig:
-    def test_the_settings_are_under_myst(self) -> None:
-        # Given / When / Then
-        assert myst_corpora.parser_config({"a": 1}) == "[myst]\na = 1\n"
-
-
 class TestCorpus:
     def test_the_docs_are_a_package_of_the_workspace(self) -> None:
         # Given
@@ -266,28 +334,19 @@ class TestCorpus:
 class TestWriteProject:
     def test_the_build_names_all_the_project_has(self, tmp_path: Path) -> None:
         # Given
-        corpus = CORPORA[0]
+        corpus = CORPORA[1]
         docs = corpus.docs(tmp_path)
         docs.mkdir(parents=True)
-        project = Project({"a": 1}, ["x.md"], (Inventory("s", "https://s.org/en"),), ("Y.md",))
 
         # When
-        myst_corpora.write_project(corpus, project, tmp_path, run="7")
+        warnings = corpus.write(corpus, Project(["x.md"]), tmp_path, Path("rinx"), "7")
 
         # Then
-        build = (docs / "BUILD.bazel").read_text()
-        for part in (
-            '"x.md"',
-            "//myst_parser:Y.md",
-            "//inventories:s.inv",
-            'base_url = "https://s.org/en/"',
-            'inventories = [":s"]',
-        ):
-            assert part in build
-        assert (docs / "rinx.toml").read_text().startswith("# Run 7\n")
-        assert (docs.parent / "BUILD.bazel").read_text() == 'exports_files(["Y.md"])\n'
-        assert tomllib.loads((docs / "rinx.toml").read_text()) == {
-            "project": corpus.title,
-            "root_doc": "myst_parser/docs/index",
-        }
-        assert (docs / myst_corpora.PARSER_CONFIG).read_text() == ("# Run 7\n[myst]\na = 1\n")
+        assert warnings == []
+        assert '"x.md"' in (docs / "BUILD.bazel").read_text()
+        site = (docs / "rinx.toml").read_text()
+        assert site.startswith("# Run 7\n")
+        assert tomllib.loads(site) == {"project": corpus.title, "root_doc": "mystmd/docs/index"}
+        parser = (docs / myst_corpora.PARSER_CONFIG).read_text()
+        assert parser.startswith("# Run 7\n")
+        assert tomllib.loads(parser) == {"myst": myst_corpora.MYSTMD_SETTINGS}

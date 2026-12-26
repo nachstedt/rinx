@@ -1,5 +1,4 @@
 import io
-import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -37,53 +36,6 @@ def workspace(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     (root / "scripts").mkdir(parents=True)
     monkeypatch.chdir(root)
     return tmp_path / "work"
-
-
-class TestWithoutRefused:
-    def test_refused_settings_go_and_each_is_a_warning(self) -> None:
-        # Given what rinx says of a table with a setting and an extension it lacks
-        message = (
-            "`myst.enable_extensions` names `fieldlist`, which is not supported by rinx: no; "
-            "`myst.footnote_transition` is not supported by rinx: no; check"
-        )
-        settings: dict[str, myst_corpora.Setting] = {
-            "enable_extensions": ["alert", "fieldlist"],
-            "footnote_transition": True,
-            "heading_anchors": 2,
-        }
-
-        # When
-        kept, warnings = benchmark_myst.without_refused(settings, message)
-
-        # Then
-        assert kept == {"enable_extensions": ["alert"], "heading_anchors": 2}
-        assert [warning["target"] for warning in warnings] == [
-            "enable_extensions: fieldlist",
-            "footnote_transition",
-        ]
-
-
-class TestDropRefusedSettings:
-    def test_an_answer_that_names_no_setting_ends_the_run(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        # Given a rinx that fails for another reason
-        failed = subprocess.CompletedProcess([], 1, "", "no such file")
-        monkeypatch.setattr(subprocess, "run", lambda *_args, **_kwargs: failed)
-
-        # When / Then
-        with pytest.raises(SystemExit, match="no such file"):
-            benchmark_myst.drop_refused_settings(Path("rinx"), Project({}, []))
-
-    def test_settings_rinx_takes_stay(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        # Given
-        worked = subprocess.CompletedProcess([], 0, "", "")
-        monkeypatch.setattr(subprocess, "run", lambda *_args, **_kwargs: worked)
-        project = Project({"heading_anchors": 2}, [])
-
-        # When / Then
-        assert benchmark_myst.drop_refused_settings(Path("rinx"), project) == []
-        assert project.settings == {"heading_anchors": 2}
 
 
 class TestGenerateWorkspace:
@@ -294,7 +246,7 @@ class TestWriteFindings:
 class TestCountUses:
     def test_what_was_warned_about_is_unsupported(self, workspace: Path) -> None:
         # When
-        uses = benchmark_myst.count_uses(MYST_PARSER, Project({}, ["a.md"]), workspace, [KBD])
+        uses = benchmark_myst.count_uses(MYST_PARSER, Project(["a.md"]), workspace, [KBD])
 
         # Then
         assert uses.roles.unsupported == Counter(kbd=2)
@@ -306,7 +258,7 @@ class TestAnalyze:
         # Given
         entry: WarningEntry = {**KBD, "classification": "rst-too", "issue": "TODO: kbd"}
         benchmark_common.write_whitelist(benchmark_myst.whitelist_of(MYST_PARSER), [entry])
-        project = Project({}, ["a.md"], notes=["A note."])
+        project = Project(["a.md"], notes=["A note."])
 
         # When
         rows, failures = benchmark_myst.analyze(MYST_PARSER, project, workspace, corpus_build(), [])
@@ -329,7 +281,7 @@ class TestAnalyze:
 
         # When
         rows, failures = benchmark_myst.analyze(
-            MYST_PARSER, Project({}, ["a.md"]), workspace, corpus_build(), []
+            MYST_PARSER, Project(["a.md"]), workspace, corpus_build(), []
         )
 
         # Then
@@ -346,7 +298,7 @@ class TestAnalyze:
 
         # When
         rows, _ = benchmark_myst.analyze(
-            MYST_PARSER, Project({}, ["a.md"]), workspace, corpus_build(succeeded=False), []
+            MYST_PARSER, Project(["a.md"]), workspace, corpus_build(succeeded=False), []
         )
 
         # Then
