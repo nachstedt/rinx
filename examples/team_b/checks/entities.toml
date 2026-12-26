@@ -1,4 +1,5 @@
-# The entity types of the example site: something the team checks.
+# The entity types of the example site: something team B checks, and something
+# team C counts.
 
 [[entity_type]]
 name = "check"
@@ -15,6 +16,39 @@ name = "machine"
 label = "Machine"
 type = "string"
 
+[[entity_type]]
+name = "metric"
+label = "Metric"
+argument = { fields = ["title"] }
+
+[[entity_type.attribute]]
+name = "title"
+label = "Title"
+type = "string"
+
+[[entity_type.attribute]]
+name = "unit"
+label = "Unit"
+type = "string"
+
+[[entity_type.attribute]]
+name = "state"
+label = "State"
+type = "enum"
+values = ["wanted", "counted"]
+default = "wanted"
+
+[[entity_type.relation]]
+name = "watches"
+label = "Watches"
+to = ["check"]
+incoming = "watched_by"
+incoming_label = "Watched by"
+
 [[role]]
 name = "check"
 types = ["check"]
+
+[[role]]
+name = "metric"
+types = ["metric"]

@@ -47,6 +47,10 @@ their code. The project in `examples/
        checks/
          BUILD.bazel      a library with other settings
          index.md
+     team_c/
+       BUILD.bazel        the library of team C, which writes Markdown only
+       index.md
+       rinx_parser.toml   how its pages are read
 
 Each team has a library, with the settings that it likes:
 

@@ -1822,6 +1822,12 @@ figure.align-center {
   text-align: center;
 }
 
+/* The picture is a block, which `text-align` does not move. */
+figure.align-center img {
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* A heading must not ride up beside a floated image: each section here starts
    below whatever the previous one floated. */
 .document h1,

@@ -28,8 +28,8 @@ rinx_doctest_tests(
     lib = ":docs",
 )
 
-# The site needs the entity types as well.
+# The site needs the entity types as well, and team C uses them.
 exports_files(
     ["entities.toml"],
-    visibility = ["//examples:__pkg__"],
+    visibility = ["//examples:__subpackages__"],
 )

@@ -32,7 +32,8 @@ one 🔶. No marker means the step has not started.
 
 - **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14,
   #15, #16, #17. Phase D is complete.
-- **Next: #18, example project and feature pages.**
+- **Begun: #18.** The example project is there.
+- **Next: the feature pages of #18.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -297,7 +298,7 @@ The lowering and what follows it:
   nowhere, since it is written elsewhere; completion of the names and going to a
   value are not there
 
-### 17. Attributes and HTML ✅
+### 17. Attributes and HTML ✅ (PR #820, PR #821, PR #822, PR #823, PR #824, PR #825, PR #826, PR #827, PR #828 and PR #829)
 
 - A shared `classes` field on the nodes MyST-Parser puts classes on, written on
   the element itself
@@ -311,9 +312,9 @@ The lowering and what follows it:
 
 ## E. Documentation, examples and measurement
 
-### 18. Example project and feature pages
+### 18. Example project and feature pages 🔶
 
-- A third team in `examples/`, written in MyST, linking to the RST teams and
+- Done: a third team in `examples/`, written in MyST, linking to the RST teams and
   linked from them; `ast_round_trip.rs` covers its `.md` files
 - `docs/features/markdown/`, itself in MyST, with every variant beside its
   result, for which `myst-example` joins `rst-example`
