@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercises and Solutions — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Exercises and Solutions"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="exercises.html#exercise-directive">Exercise Directive</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="exercises.html#solution-directive">Solution Directive</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="exercises.html#referencing-exercises-solutions">Referencing Exercises &amp; Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="exercises.html#alternative-gated-syntax">Alternative Gated Syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="exercises.html#hiding-directive-content">Hiding Directive Content</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="proofs-and-theorems.html">&larr; Proofs, Theorems and Algorithms</a>
+        <a class="next" href="blocks.html">Blocks and Comments &rarr;</a>
+      </nav>
+      
+      <h1 id="exercises-and-solutions">Exercises and Solutions</h1>
+<p>There are two directives available to add exercises and solutions to your documents: (1) an <code>exercise</code> directive; and (2) a <code>solution</code> directive.
+The exercises are enumerated by default and can take in an optional title argument as well as be “gated” around Jupyter Notebook cells.</p>
+<h2 id="exercise-directive">Exercise Directive</h2>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'tab-set'</p>
+<pre class="directive-error-source">::::{tab-set}
+:::{tab-item} Example
+
+```{exercise}
+:label: my-exercise
+
+Recall that $n!$ is read as "$n$ factorial" and defined as
+$n! = n \times (n - 1) \times \cdots \times 2 \times 1$.
+
+There are functions to compute this in various modules, but let's
+write our own version as an exercise.
+
+In particular, write a function `factorial` such that `factorial(n)` returns $n!$
+for any positive integer $n$.
+```
+
+:::
+:::{tab-item} MyST Syntax
+
+````markdown
+```{exercise}
+:label: my-exercise
+
+Recall that $n!$ is read as "$n$ factorial" and defined as
+$n! = n \times (n - 1) \times \cdots \times 2 \times 1$.
+
+There are functions to compute this in various modules, but let's
+write our own version as an exercise.
+
+In particular, write a function `factorial` such that `factorial(n)` returns $n!$
+for any positive integer $n$.
+```
+````
+
+:::
+::::</pre>
+</div>
+<p><em>Source:</em> <a href="https://python-programming.quantecon.org/functions.html#Exercise-1">QuantEcon</a></p>
+<p>The following options for exercise directives are supported:</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'myst:directive'</p>
+<pre class="directive-error-source">:::{myst:directive} exercise
+:::</pre>
+</div>
+<h2 id="solution-directive">Solution Directive</h2>
+<p>A solution directive can be included using the <code>solution</code> pattern.
+It takes in the label of the directive it wants to link to as a required argument.
+Unlike the <code>exercise</code> directive, the solution directive is not enumerable as it inherits numbering directly from the linked exercise.
+The argument for a solution is the label of the linked exercise, which is required.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'tab-set'</p>
+<pre class="directive-error-source">::::{tab-set}
+:::{tab-item} Example
+
+````{solution} my-exercise
+:label: my-solution
+
+Here's one solution.
+
+```{code-block} python
+def factorial(n):
+    k = 1
+    for i in range(n):
+        k = k * (i + 1)
+    return k
+
+factorial(4)
+```
+````
+
+:::
+:::{tab-item} MyST Syntax
+
+`````markdown
+````{solution} my-exercise
+:label: my-solution
+
+Here's one solution.
+
+```{code-block} python
+def factorial(n):
+    k = 1
+    for i in range(n):
+        k = k * (i + 1)
+    return k
+
+factorial(4)
+```
+````
+`````
+
+:::
+::::</pre>
+</div>
+<p><em>Source:</em> <a href="https://python-programming.quantecon.org/functions.html#Exercise-1">QuantEcon</a></p>
+<p>The following options for solution directives are supported:</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'myst:directive'</p>
+<pre class="directive-error-source">:::{myst:directive} solution
+:::</pre>
+</div>
+<a id="referencing-exercises--solutions"></a>
+<h2 id="referencing-exercises-solutions">Referencing Exercises &amp; Solutions</h2>
+<p>You can refer to an exercise using the standard link syntax:</p>
+<ul>
+<li><p><code>[](#my-exercise)</code>, creates <a href="#my-exercise" class="broken-link">#my-exercise</a></p>
+</li>
+<li><p><code>[{name}](#nfactorial)</code>[^note] creates <a href="#nfactorial" class="broken-link">{name}</a></p>
+</li>
+<li><p><code>[{number}](#my-exercise)</code> creates <a href="#my-exercise" class="broken-link">{number}</a></p>
+</li>
+<li><p><code>[See Exercise](#my-exercise)</code> creates <a href="#my-exercise" class="broken-link">See Exercise</a></p>
+</li>
+</ul>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>Compatibility with Sphinx Exercise</p>
+<p>You can also refer to an exercise using the {myst:role}`ref` role like <code>{ref}`my-exercise`</code>, which will display the title of the exercise directive. In the event that directive does not have a title, the title will be the default “Exercise” or “Exercise {number}” like so: <a href="#my-exercise" class="broken-link">my-exercise</a>.</p>
+<p>Enumerable directives can also be referenced through the {myst:role}`numref` role like <code>{numref}`my-exercise`</code>, which will display the number of the exercise directive. Referencing the above directive will display <a href="#" class="broken-link">my-exercise</a>. In this case it displays the same result as the {myst:role}`ref` role as <code>exercise</code> notes are (by default) enumerated.</p>
+<p>Furthermore, <code>numref</code> can take in three additional placeholders for more customized titles:</p>
+<ol class="arabic period">
+<li><p><em>%s</em></p>
+</li>
+<li><p><em>{number}</em> which get replaced by the exercise number, and</p>
+</li>
+<li><p><em>{name}</em> by the exercise title.[^note]</p>
+</li>
+</ol>
+<p>For example,<br />
+<code>{numref}`My custom {number} and {name} &lt;my-exercise-label&gt;`</code>.</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^note]: If the exercise directive does not have a title, the `label` will be used instead.</pre>
+</div>
+</details>
+<h3 id="referencing-solutions">Referencing Solutions</h3>
+<p>You can refer to a solution directly as well using a Markdown link or using the {myst:role}`ref` role like: <code>{ref}`my-solution`</code> the output of which depends on the attributes of the linked directive.
+If the linked directive is enumerable, the role will replace the solution reference with the linked directive type and its appropriate number like so: <a href="#my-solution" class="broken-link">my-solution</a>.</p>
+<p>In the event that the directive being referenced is unenumerable, the reference will display its title: <a href="#nfactorial-solution" class="broken-link">nfactorial-solution</a>.</p>
+<details class="admonition note dropdown simple">
+  <summary class="admonition-title">Note</summary>
+<p>Named Exercise &amp; Solution</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'exercise'</p>
+<pre class="directive-error-source">```{exercise} $n!$ Factorial
+:label: nfactorial
+:enumerated: false
+
+Write a function `factorial` such that `factorial(int n)` returns $n!$
+for any positive integer $n$.
+```</pre>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'solution'</p>
+<pre class="directive-error-source">````{solution} nfactorial
+:label: nfactorial-solution
+
+Here's a solution in Java.
+
+```{code-block} java
+static int factorial(int n){
+    if (n == 0)
+        return 1;
+    else {
+        return(n * factorial(n-1));
+    }
+}
+````</pre>
+</div>
+</details>
+<p>If the title of the linked directive being reference does not exist, it will default to <a href="#nfactorial-notitle-solution" class="broken-link">nfactorial-notitle-solution</a>.</p>
+<details class="admonition note dropdown simple">
+  <summary class="admonition-title">Note</summary>
+<p>Unnumbered Exercise &amp; Solution</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'exercise'</p>
+<pre class="directive-error-source">```{exercise}
+:label: nfactorial-notitle
+:enumerated: false
+
+Write a function `factorial` such that `factorial(int n)` returns $n!$
+for any positive integer $n$.
+```</pre>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'solution'</p>
+<pre class="directive-error-source">````{solution} nfactorial-notitle
+:label: nfactorial-notitle-solution
+
+Here's a solution in Java.
+
+```{code-block} java
+static int factorial(int n){
+    if (n == 0)
+        return 1;
+    else {
+        return(n * factorial(n-1));
+    }
+}
+````</pre>
+</div>
+</details>
+<h2 id="alternative-gated-syntax">Alternative Gated Syntax</h2>
+<p>To be able to be viewed as Jupyter Notebooks (e.g. in <a class="reference internal" href="quickstart-jupyter-lab-myst.html">JupyterLab MyST</a>) <code>code-cell</code> directives must be at the root level of the document for them to be executed.
+This maintains direct compatibility with the <code>jupyter notebook</code> and enables tools like <code>jupytext</code> to convert between <code>myst</code> and <code>ipynb</code> files.</p>
+<p>As a result <strong>executable</strong> <code>code-cell</code> directives cannot be nested inside of exercises or solution directives.</p>
+<p>The solution to this is to use the <strong>gated syntax</strong>.</p>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>This syntax can also be a convenient way of surrounding blocks of text that may include other directives that you wish
+to include in an exercise or solution admonition.</p>
+</div>
+<p><strong>Basic Syntax</strong></p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'tab-set'</p>
+<pre class="directive-error-source">::::{tab-set}
+:::{tab-item} Example
+
+```{exercise-start}
+:label: ex1
+```
+
+```python
+# Some setup code that needs executing
+```
+
+and maybe you wish to add a figure
+
+```{figure} https://github.com/rowanc1/pics/blob/main/sunset.png
+
+```
+
+```{exercise-end}
+
+```
+
+:::
+
+:::{tab-item} MyST Syntax
+
+````markdown
+```{exercise-start}
+:label: ex1
+```
+
+```python
+# Some code to explain the figure
+```
+
+and maybe you wish to add a figure
+
+```{figure} https://github.com/rowanc1/pics/blob/main/beach.png
+
+```
+
+```{exercise-end}
+
+```
+````
+
+:::
+::::</pre>
+</div>
+<p>This can also be completed for solutions with <code>solution-start</code> and <code>solution-end</code> directives.
+The <code>solution-start</code> and <code>exercise-start</code> directives have the same options as original directive.</p>
+<details class="admonition warning dropdown">
+  <summary class="admonition-title">Warning</summary>
+<p>Mismatched Start &amp; End</p>
+<p>If there are missing <code>-start</code> and <code>-end</code> directives, this will cause an extension error,
+alongside feedback to diagnose the issue in document structure.</p>
+</details>
+<h2 id="hiding-directive-content">Hiding Directive Content</h2>
+<p>To visually hide the content, simply add <code>:class: dropdown</code> as a directive option, similar to an admonition.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'tab-set'</p>
+<pre class="directive-error-source">::::{tab-set}
+:::{tab-item} Example
+
+```{exercise}
+:class: dropdown
+
+Recall that $n!$ is read as "$n$ factorial" and defined as
+$n! = n \times (n - 1) \times \cdots \times 2 \times 1$.
+
+There are functions to compute this in various modules, but let's
+write our own version as an exercise.
+
+In particular, write a function `factorial` such that `factorial(n)` returns $n!$
+for any positive integer $n$.
+```
+
+:::
+
+:::{tab-item} MyST Syntax
+
+````markdown
+```{exercise}
+:class: dropdown
+
+Recall that $n!$ is read as "$n$ factorial" and defined as
+$n! = n \times (n - 1) \times \cdots \times 2 \times 1$.
+
+There are functions to compute this in various modules, but let's
+write our own version as an exercise.
+
+In particular, write a function `factorial` such that `factorial(n)` returns $n!$
+for any positive integer $n$.
+```
+````
+
+:::
+::::</pre>
+</div>
+<h3 id="remove-directives">Remove Directives</h3>
+<p>Any specific directive can be hidden by introducing the <code>:hidden:</code> option. For example, the following example will not be displayed</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{exercise}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:hidden:</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">This is a hidden exercise directive.</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'exercise'</p>
+<pre class="directive-error-source">```{exercise}
+:hidden:
+
+This is a hidden exercise directive.
+```</pre>
+</div>
+</div>
+</div>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>Exercises are not supported in some PDF outputs
+You’ll encounter warnings when exporting exercises and solutions to pdf using either LaTeX or Typst.
+This is because these directives are not natively supported in these formats.
+See <a href="https://github.com/jupyter-book/myst-plugins/tree/main/plugins/exercise-admonition-pdf">this plugin</a> to enable exporting these directives to pdf formats - including numeration.</p>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="proofs-and-theorems.html">&larr; Proofs, Theorems and Algorithms</a>
+        <a class="next" href="blocks.html">Blocks and Comments &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

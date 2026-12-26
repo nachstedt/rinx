@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silencing a warning — rinx</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../version_switcher.js"></script>
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="../index.html">Features</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Features"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="../text/index.html">Text</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../tables/index.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../code/index.html">Code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../media/index.html">Images, diagrams and formulas</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../links/index.html">Links and references</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../boxes/index.html">Boxes and buttons</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../structure/index.html">Structure</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../domains/index.html">Describing code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../markdown/index.html">Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="index.html">When something is wrong</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle When something is wrong"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="unknown_directives.html">Markup that rinx cannot read</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="noqa.html">Silencing a warning</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Silencing a warning"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="noqa.html#several-codes">Several codes</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="noqa.html#which-block">Which block</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="noqa.html#a-mistake-in-the-code">A mistake in the code</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="noqa.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="noqa.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="ignored_roles/index.html">Roles of your own extensions</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../search.html">Search</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../decisions/index.html">Decision records</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="unknown_directives.html">&larr; Markup that rinx cannot read</a>
+        <a class="next" href="ignored_roles/index.html">Roles of your own extensions &rarr;</a>
+      </nav>
+      
+      <a id="noqa-example"></a>
+<h1 id="silencing-a-warning">Silencing a warning</h1>
+<p>A <code>.. noqa:</code> comment names the codes of warnings that you do not want to see
+for the next block. Sphinx takes it for an ordinary comment. In a Markdown page,
+write <code>% noqa:</code> instead.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"><span class="hl-punctuation hl-definition hl-comment hl-restructuredtext">..</span> noqa: link.broken-ref</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span>The page on <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>wasps-we-love<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> is not written yet.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>The page on <a href="#wasps-we-love" class="broken-link">wasps-we-love</a> is not written yet.</p>
+</div>
+</div>
+<p>The code is a part of each warning. In the editor, a quick fix writes the comment
+for you.</p>
+<h2 id="several-codes">Several codes</h2>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"><span class="hl-punctuation hl-definition hl-comment hl-restructuredtext">..</span> noqa: link.broken-ref, link.broken-term</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span>See <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>wasps-we-love<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>, or <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>term<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>stings<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>See <a href="#wasps-we-love" class="broken-link">wasps-we-love</a>, or <a href="#" class="broken-link"><span class="xref std std-term">stings</span></a>.</p>
+</div>
+</div>
+<p>Without a code, the comment silences everything. It then also hides the next
+mistake, which you do not know about yet:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"><span class="hl-punctuation hl-definition hl-comment hl-restructuredtext">..</span> noqa</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span>See <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>wasps-we-love<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>See <a href="#wasps-we-love" class="broken-link">wasps-we-love</a>.</p>
+</div>
+</div>
+<h2 id="which-block">Which block</h2>
+<p>The comment works for the next block and all that is in it. A comment inside a box
+only works there:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"><span class="hl-punctuation hl-definition hl-comment hl-restructuredtext">..</span> noqa: link.broken-ref</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> note<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Both <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>wasps-we-love<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> and <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>bees-we-love<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> are missing.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> note<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext">   <span class="hl-punctuation hl-definition hl-comment hl-restructuredtext">..</span> noqa: link.broken-ref</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span>   This <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>wasps-we-love<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> is silenced.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   The next one would not be.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Both <a href="#wasps-we-love" class="broken-link">wasps-we-love</a> and <a href="#bees-we-love" class="broken-link">bees-we-love</a> are missing.</p>
+</div>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>This <a href="#wasps-we-love" class="broken-link">wasps-we-love</a> is silenced.</p>
+<p>The next one would not be.</p>
+</div>
+</div>
+</div>
+<h2 id="a-mistake-in-the-code">A mistake in the code</h2>
+<p>A code that does not exist silences nothing, and is reported as
+<code>noqa.unknown-code</code>.</p>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
+<ul>
+<li><p>This comment is an addition of rinx.</p>
+</li>
+<li><p>A comment that silences nothing is not reported.</p>
+</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><p><a href="../../diagnostics.html#diagnostics">Diagnostic codes</a>, for all codes.</p>
+</li>
+<li><p><a class="reference internal" href="unknown_directives.html"><span class="doc">Markup that rinx cannot read</span></a>, for what the page shows.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="unknown_directives.html">&larr; Markup that rinx cannot read</a>
+        <a class="next" href="ignored_roles/index.html">Roles of your own extensions &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

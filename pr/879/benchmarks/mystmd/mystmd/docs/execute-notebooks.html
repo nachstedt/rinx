@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Execute Notebooks at Build Time — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 current has-children">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Execute Notebooks at Build Time"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="execute-notebooks.html#what-content-will-be-executed">What content will be executed?</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="execute-notebooks.html#limit-simultaneous-executions">Limit simultaneous executions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="execute-notebooks.html#show-raw-python-objects-like-modules-and-classes">Show raw Python objects like modules and classes</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="execute-notebooks.html#allow-a-code-cell-to-error-without-failing-the-build">Allow a code-cell to error without failing the build</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="execute-notebooks.html#skip-particular-code-cells">Skip particular code cells</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="execute-notebooks.html#skip-entire-notebooks">Skip entire notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="execute-notebooks.html#cache-execution-outputs">Cache execution outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="execute-notebooks.html#install-jupyter-server">Install Jupyter Server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="execute-notebooks.html#manually-launch-a-jupyter-server">Manually launch a Jupyter server</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="inline-options.html">&larr; Inline Options</a>
+        <a class="next" href="notebooks-with-markdown.html">Executable Markdown Files &rarr;</a>
+      </nav>
+      
+      <h1 id="execute-notebooks-at-build-time">Execute Notebooks at Build Time</h1>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>MyST execution features are in Beta
+By default, execution is disabled and computational outputs are only inserted if the notebook has already been executed (for text-based notebooks, there are no outputs!).
+We are adding support for executing markdown notebooks and ipynb files, including inline execution.
+As we are adding this functionality we appreciate any feedback from the community on how it is working in your environments. Please add <a href="https://github.com/jupyter-book/mystmd/issues/new">issues</a> or join <a href="https://discord.mystmd.org/">Discord</a> to give feedback.</p>
+</div>
+<p>The MyST CLI can execute your notebooks and markdown files by passing the <code>--execute</code> flag to the <code>start</code> and <code>build</code> commands, i.e.:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> start<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>execute</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> build<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>execute</span></span></span></pre></div>
+</div>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Other flags can be relevant as well
+For example if you want to produce a static HTML output from your content, you may wish to pass the <code>--html</code> flag as well:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> build<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>execute</span><span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>html</span></span></span></pre></div>
+</div>
+</div>
+<h2 id="what-content-will-be-executed">What content will be executed?</h2>
+<p>If you enable execution with the <code>--execute</code> flag as above, the following content will be executed at build time:</p>
+<ul>
+<li><p><strong>Cells in a Jupyter Notebook (<code>.ipynb</code>)</strong>. These will be executed in the order they appeared in a notebook.</p>
+</li>
+<li><p><strong>Markdown code cells with <a class="reference internal" href="notebooks-with-markdown.html#code-cell">the <code>code-cell</code> directive</a></strong>. These will be executed similar to a code cell. See <a class="reference internal" href="notebooks-with-markdown.html"><span class="doc">Executable Markdown Files</span></a> for more information.</p>
+</li>
+<li><p><strong>Inline expressions with <a class="reference internal" href="notebooks-with-markdown.html#myst-inline-expressions">the <code>eval</code> role</a></strong>. These can be used to insert the outputs of a computation in-line with other text.</p>
+</li>
+</ul>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Jupyter is required for execution
+In order to execute your MyST content, you must install a Jupyter Server and the kernel needed to execute your code (e.g., the <a href="https://ipython.readthedocs.io/en/stable/">IPython kernel</a>, the <a href="https://github.com/jupyter-xeus/xeus-python">Xeus Python kernel</a>, or the <a href="https://irkernel.github.io/">IRKernel</a>.)</p>
+</div>
+<h2 id="limit-simultaneous-executions">Limit simultaneous executions</h2>
+<p>By default, up to <span class="math notranslate nohighlight"><math><semantics><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N-1</annotation></semantics></math></span> executable files are run concurrently, where <span class="math notranslate nohighlight"><math><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></span> is the number of available CPUs.</p>
+<p>You can change this by using the <code>--execute-parallel &lt;n&gt;</code> option in your build command, where <code>&lt;n&gt;</code> sets the maximum number of executable documents that can run at the same time. This option is useful when your project includes executable content that is resource intensive or starts multiple subprocesses that might interfere with one another when run in parallel.</p>
+<p>For example, setting <code>--execute-parallel 2</code> will execute the documents two at a time.</p>
+<p><strong>To disable parallel execution</strong>: set <code>--execute-parallel 1</code></p>
+<h2 id="show-raw-python-objects-like-modules-and-classes">Show raw Python objects like modules and classes</h2>
+<p>By default, MyST will suppress outputs from cells that return <strong>raw</strong> Python objects - like modules and classes - that don’t have a string representation. For example with regular Python, you would observe this:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">math</span></span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">math</span></span></span></pre></div>
+</div>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">module</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">math<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> </span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">/some/path/math.cpython-312-darwin.so<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
+</div>
+<p>But within MyST, this output is suppressed by default. This also applies to results like matplotlib’s Axes objects, pandas’ GroupBy objects, etc..<br />
+If you’d like to instead show these outputs, see <a class="reference internal" href="settings.html#setting-output-matplotlib-strings">#setting:output_matplotlib_strings</a>.</p>
+<h2 id="allow-a-code-cell-to-error-without-failing-the-build">Allow a code-cell to error without failing the build</h2>
+<p>By default, MyST will stop executing a notebook if a cell raises an error.
+If instead you’d like MyST to continue executing subsequent cells (e.g., in order to demonstrate an expected error message), add the <code>raises-exception</code> tag to the cell. If a cell with this tag raises an error, then the error is provided with the cell output, and MyST will continue executing the rest of the cells in a notebook.</p>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>How to manage cell tags</p>
+<p>See <a class="reference internal" href="notebook-configuration.html#notebook-cell-tags">notebook cell tags</a> for how to manage cell tags<br />
+For example, in a <a class="reference internal" href="notebooks-with-markdown.html#code-cell">{myst:directive}`code-cell` directive</a>, you would add the <code>raises-exception</code> tag as follows:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{code-cell}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:tags: [raises-exception]</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">print(&quot;Hello&quot; + 10001)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+</details>
+<h2 id="skip-particular-code-cells">Skip particular code cells</h2>
+<p>Sometimes, you might have a notebook containing code that you <em>don’t</em> want to execute. For example, you might have code-cells that prompt the user for input, which should be skipped during a website build. MyST understands the same <code>skip-execution</code> cell-tag that other Jupyter Notebook tools (such as Jupyter Book V1) use to prevent a cell from being executed.</p>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>Example of skipping a code cell</p>
+<p>For example, in a <a class="reference internal" href="notebooks-with-markdown.html#code-cell">{myst:directive}`code-cell` directive</a>, the <code>skip-execution</code> tag can be added as follows:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{code-cell}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:tags: [skip-execution]</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">name = input(&quot;What is your name?&quot;)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<p>Here again, see <a class="reference internal" href="notebook-configuration.html#notebook-cell-tags">notebook cell tags</a> for more details on how to manage cell tags</p>
+</details>
+<p><a href="#tbl:notebook-cell-tags" class="broken-link">Additional cell tags</a>, to hide or remove cells inputs or outputs, are also available.</p>
+<h2 id="skip-entire-notebooks">Skip entire notebooks</h2>
+<p>You may wish to disable execution for certain notebooks. This can be done by setting the <code>execute.skip</code> frontmatter option to <code>true</code>, e.g.</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-separator hl-thematic-break hl-markdown"><span class="hl-punctuation hl-definition hl-thematic-break hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">kernelspec:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">  name: python3</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">  display_name: Python 3</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">execute:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">  skip: true</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-heading hl-2 hl-setext hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-setext hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{code-cell}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">print(&quot;This will never be executed!&quot;)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<p>See also <a class="reference internal" href="notebook-configuration.html#notebook-tags-ipynb">notebook tags</a> for how to set notebook-level metadata on a Jupyter Notebook.</p>
+<h2 id="cache-execution-outputs">Cache execution outputs</h2>
+<p>When MyST executes your notebook, it will store the outputs in a cache in a folder called <code>execute/</code> in your MyST build folder.
+On subsequent builds, MyST will re-use this cache rather than re-execute.</p>
+<p>If you change the computational content of a notebook or a markdown page (ie, code in a code cell, or in an inline expression), then this cache will be reset and the code will be re-executed at the next build.</p>
+<h3 id="force-execution-by-deleting-the-cache">Force execution by deleting the cache</h3>
+<p>If you’d like to force re-execution of all the code in your MyST documents, use the following command:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> clean<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>execute</span></span></span></pre></div>
+</div>
+<p>Alternatively, you can manually delete the <code>execute/</code> folder in your build folder, e.g.:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">rm</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"><span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>rf</span> _build/execute</span></span></pre></div>
+</div>
+<h2 id="install-jupyter-server">Install Jupyter Server</h2>
+<p>MyST uses a <a href="https://jupyter-server.readthedocs.io/">Jupyter Server</a> to execute your code.
+Jupyter Server is distributed as a Python package, which can be installed from PyPI or conda-forge, e.g.</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">pip</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> install jupyter-server</span></span></pre></div>
+</div>
+<p>Jupyter Server is only responsible for orchestrating execution of your code. To actually perform execution, you must also install a kernel. For Python, this might be <code>ipykernel</code>, e.g.</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">pip</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> install ipykernel</span></span></pre></div>
+</div>
+<p>If Jupyter Server is installed and the <code>--execute</code> flag is passed to <code>myst start</code> or <code>myst build</code> MyST will attempt to launch a Jupyter Server using <code>python -m jupyter_server</code>.</p>
+<h2 id="manually-launch-a-jupyter-server">Manually launch a Jupyter server</h2>
+<p>You can manually launch a Jupyter server and instruct MyST to use it for computation (rather than having MyST start its own Jupyter server).
+This gives you more control over the process that executes your content, including specifying Jupyter servers that exist on non-local hardware (e.g. running in the cloud).</p>
+<p>To manually specify a server, you must set two variables:</p>
+<ul>
+<li><p><strong><code>JUPYTER_BASE_URL</code></strong>: a URL where the server can be found. On a local machine, this is by default <code>http://localhost:8888</code>.</p>
+</li>
+<li><p><strong><code>JUPYTER_TOKEN</code></strong>: the token that allows access to the Jupyter server.</p>
+</li>
+</ul>
+<p>For example, the following code sets these variables, then starts a Jupyter server with them so that MyST will use them to execute code:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Set the port for our local Jupyter process</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-variable hl-other hl-readwrite hl-assignment hl-shell">port</span><span class="hl-keyword hl-operator hl-assignment hl-shell">=</span><span class="hl-string hl-unquoted hl-shell"><span class="hl-string hl-quoted hl-double hl-shell"><span class="hl-punctuation hl-definition hl-string hl-begin hl-shell">&quot;</span>8888<span class="hl-punctuation hl-definition hl-string hl-end hl-shell">&quot;</span></span></span></span>
+<span class="hl-source hl-shell hl-bash"></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Define environment variables that will be used by MyST</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> We&#39;ll use the values of these variables in our Jupyter server as well.</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-storage hl-modifier hl-shell">export</span> <span class="hl-variable hl-other hl-readwrite hl-assignment hl-shell">JUPYTER_BASE_URL</span><span class="hl-keyword hl-operator hl-assignment hl-shell">=</span><span class="hl-string hl-unquoted hl-shell"><span class="hl-string hl-quoted hl-double hl-shell"><span class="hl-punctuation hl-definition hl-string hl-begin hl-shell">&quot;</span>http://localhost:<span class="hl-meta hl-group hl-expansion hl-parameter hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-shell">$</span><span class="hl-punctuation hl-section hl-expansion hl-parameter hl-begin hl-shell">{</span></span><span class="hl-meta hl-group hl-expansion hl-parameter hl-shell"><span class="hl-variable hl-other hl-readwrite hl-shell">port</span></span><span class="hl-meta hl-group hl-expansion hl-parameter hl-shell"><span class="hl-punctuation hl-section hl-expansion hl-parameter hl-end hl-shell">}</span></span><span class="hl-punctuation hl-definition hl-string hl-end hl-shell">&quot;</span></span></span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-storage hl-modifier hl-shell">export</span> <span class="hl-variable hl-other hl-readwrite hl-assignment hl-shell">JUPYTER_TOKEN</span><span class="hl-keyword hl-operator hl-assignment hl-shell">=</span><span class="hl-string hl-unquoted hl-shell"><span class="hl-string hl-quoted hl-double hl-shell"><span class="hl-punctuation hl-definition hl-string hl-begin hl-shell">&quot;</span>my-jupyter-token<span class="hl-punctuation hl-definition hl-string hl-end hl-shell">&quot;</span></span></span></span></span>
+<span class="hl-source hl-shell hl-bash"></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Start the Jupyter server re-using the variables above</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">jupyter</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> server<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>IdentityProvider</span>.token=<span class="hl-string hl-quoted hl-double hl-shell"><span class="hl-punctuation hl-definition hl-string hl-begin hl-shell">&quot;</span><span class="hl-meta hl-group hl-expansion hl-parameter hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-shell">$</span><span class="hl-punctuation hl-section hl-expansion hl-parameter hl-begin hl-shell">{</span></span><span class="hl-meta hl-group hl-expansion hl-parameter hl-shell"><span class="hl-variable hl-other hl-readwrite hl-shell">JUPYTER_TOKEN</span></span><span class="hl-meta hl-group hl-expansion hl-parameter hl-shell"><span class="hl-punctuation hl-section hl-expansion hl-parameter hl-end hl-shell">}</span></span><span class="hl-punctuation hl-definition hl-string hl-end hl-shell">&quot;</span></span><span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>ServerApp</span>.port=<span class="hl-string hl-quoted hl-double hl-shell"><span class="hl-punctuation hl-definition hl-string hl-begin hl-shell">&quot;</span><span class="hl-meta hl-group hl-expansion hl-parameter hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-shell">$</span><span class="hl-punctuation hl-section hl-expansion hl-parameter hl-begin hl-shell">{</span></span><span class="hl-meta hl-group hl-expansion hl-parameter hl-shell"><span class="hl-variable hl-other hl-readwrite hl-shell">port</span></span><span class="hl-meta hl-group hl-expansion hl-parameter hl-shell"><span class="hl-punctuation hl-section hl-expansion hl-parameter hl-end hl-shell">}</span></span><span class="hl-punctuation hl-definition hl-string hl-end hl-shell">&quot;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-job hl-shell">&amp;</span></span>
+<span class="hl-source hl-shell hl-bash"></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Run the MyST build</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> It will use the JUPYTER_* variables above to look for the server.</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> build<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>execute</span></span></span>
+<span class="hl-source hl-shell hl-bash"></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Stop the Jupyter server!</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-kill hl-shell">kill</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> <span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-job hl-shell">1</span></span></span></span></pre></div>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="inline-options.html">&larr; Inline Options</a>
+        <a class="next" href="notebooks-with-markdown.html">Executable Markdown Files &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

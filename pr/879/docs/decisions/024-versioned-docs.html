@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24. Versioned documentation and pull-request previews — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 24. Versioned documentation"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="024-versioned-docs.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="024-versioned-docs.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="024-versioned-docs.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="024-versioned-docs.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="023-inventories.html">&larr; 23. Inventories: intersphinx as pinned build inputs</a>
+        <a class="next" href="025-any-role.html">25. The :any: role: one question, answered while rendering &rarr;</a>
+      </nav>
+      
+      <h1 id="versioned-documentation-and-pull-request-previews">24. Versioned documentation and pull-request previews</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p><code>.github/workflows/pages.yml</code> builds <code>//docs:site</code> and <code>//examples:site</code> once
+CI has passed on <code>main</code>, and publishes them with <code>actions/deploy-pages</code>. That
+deployment mode replaces the whole site on every deploy, so the site holds
+exactly one build. Two things follow:</p>
+<ul>
+<li><p>a change’s rendered pages cannot be seen until it is merged, although
+rendering <em>is</em> the product, and</p>
+</li>
+<li><p>once <code>main</code> moves on, a release’s documentation is gone — a user pinned to
+<code>v0.1.0</code> reads about features their version does not have.</p>
+</li>
+</ul>
+<p>What other projects do:</p>
+<ul>
+<li><p><strong>Read the Docs</strong> is the norm for Sphinx projects: versions, a switcher and
+pull-request previews out of the box. But its build runs in its own
+environment, so Bazel would build from scratch there, without CI’s disk
+cache and under RTD’s time limits.</p>
+</li>
+<li><p><strong><code>mike</code></strong> (MkDocs) keeps one directory per version on a <code>gh-pages</code>
+branch, plus a <code>versions.json</code> and a <code>latest</code> alias. Together with
+<code>pr-preview-action</code> for previews, it is the common pattern that needs no
+external service.</p>
+</li>
+<li><p><strong>Netlify / Cloudflare Pages</strong> give every deployment its own URL.
+Netlify’s credit-based free tier is too tight for a deploy per push.
+Cloudflare’s would do, but it adds an account, a token and a second URL,
+and it still needs the version directories assembled by us.</p>
+</li>
+</ul>
+<h2 id="decision">Decision</h2>
+<h3 id="github-pages-served-from-a-gh-pages-branch-laid-out-like-mike">1. GitHub Pages, served from a <code>gh-pages</code> branch laid out like <code>mike</code></h3>
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span>                       <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">redirect</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">to</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">the</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">newest</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">release</span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">s docs/index.html</span></span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">versions</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">json</span></span>          <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">the</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">switcher</span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">s data (§4)</span></span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">robots</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">txt</span></span>             <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Disallow</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pr</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span>, <span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span> <span class="hl-keyword hl-operator hl-logical hl-python">and</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">every</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">benchmarks</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span> — <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">search</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">engines</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">index</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">releases</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">only</span></span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span>.<span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">nojekyll</span></span>              <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">without</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">it</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Pages</span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"> Jekyll drops `_images/`</span></span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">latest</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span>                <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">redirects</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">into</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">the</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">newest</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">release</span></span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">vX</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">Y</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">Z</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span>                <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">one</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">per</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">release</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">immutable</span></span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span>                  <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">rebuilt</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">on</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">every</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">merge</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">to</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pr</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">N</span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span>                <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">one</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">per</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-builtin hl-python">open</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pull</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">request</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">removed</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">within</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">day</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">after</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">it</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">closes</span></span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">docs</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span>…, <span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">example</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">site</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span>…  <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">redirects</span></span> <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">the</span> <span class="hl-meta hl-generic-name hl-python">URLs</span> <span class="hl-meta hl-generic-name hl-python">published</span> <span class="hl-meta hl-generic-name hl-python">before</span> <span class="hl-meta hl-generic-name hl-python">this</span></span></span></pre></div>
+</div>
+<p>Every version directory has today’s shape: <code>//docs:site</code> at its root and
+<code>//examples:site</code> under <code>example-site/</code>, plus an <code>index.html</code> at each of
+the two roots leading to the site’s front page, which is where the switcher
+lands when a page does not exist in the version switched to.</p>
+<p>Since CI started running the benchmarks, <code>main/</code>, every <code>pr/&lt;N&gt;/</code> and the
+<strong>newest release only</strong> also hold the two benchmark corpora’s rendered sites
+under <code>benchmarks/&lt;name&gt;/</code>, with a landing page at <code>benchmarks/index.html</code>.
+They are a comparison point — how this version renders someone else’s
+documentation — and only those three are worth comparing against, so the
+publisher deletes the previous release’s <code>benchmarks/</code> when a newer release
+lands, leaving its documentation untouched. For the same reason they are never
+mirrored into <code>latest/</code> or the pre-version URLs, and never indexed. Each benchmark script
+exports its site with the front page named in an <code>entry.txt</code> beside it, so the
+publisher and the workflows name no benchmark: <code>--benchmarks-dir</code> publishes
+whatever subdirectories it is given. A tag from before the benchmarks, or a
+run where a corpus failed to build, publishes without them.</p>
+<p><code>latest/</code> and the URLs from before versions existed (the release’s tree at
+the branch’s root) are <strong>redirects, not copies</strong>: one page per page, each
+relative and keeping the <code>?query</code> and <code>#fragment</code> it was opened with. A copy
+would sit under no <code>url</code> in <code>versions.json</code>, so the switcher would take it for
+a preview; a redirect lands the reader on the real <code>vX.Y.Z/</code> page, where it
+knows its version. Each <code>objects.inv</code> is the exception and <em>is</em> copied, since
+a tool fetching one does not follow an HTML redirect (ADR-023). Its entries are
+relative too, so they resolve to the redirects and from there to the real
+pages: another site can name <code>…/latest/objects.inv</code> and keep up with releases.
+Until a release is published, all of these lead to <code>main/</code>.</p>
+<p>The branch is storage, not history. A scheduled job squashes it into a single
+orphan commit monthly, so pull-request churn does not accumulate. One build is
+about 7 MB, almost all of it the example site — plus about 70 MB of benchmark
+sites, nearly all of it CPython’s, for main, each open preview and the newest
+release. Pages refuses a site over 1 GB, which is why an older release keeps
+no benchmarks: that way their cost does not grow with the release count, only
+with the number of open pull requests. ADR-031 is how they got that small;
+CPython’s site alone was 612 MB before the sidebar collapsed.</p>
+<h3 id="one-script-writes-the-branch">2. One script writes the branch</h3>
+<p><code>scripts/publish_pages.py</code> (stdlib-only, tested like the other scripts) is the
+only writer. It publishes or removes one version directory and then
+regenerates everything outside the version directories from them —
+<code>versions.json</code>, the redirects, <code>robots.txt</code> — so no run depends on what an
+earlier one wrote. It refuses to overwrite or remove an existing <code>vX.Y.Z/</code>
+without <code>--force</code>. A push that loses a race is not rebased: the script fetches
+the new tip and applies its change again, which is exact because everything
+derived is regenerated anyway.
+Writers are deliberately <strong>not</strong> queued in a <code>concurrency</code> group: GitHub keeps
+one pending run per group and cancels every other, so a release’s publish
+could be dropped behind a pull request’s preview. They race instead, and the
+retry — up to ten attempts, each after a random wait growing with the attempt
+— is what makes a burst of them all land. A <code>main</code> build whose commit is no
+longer <code>main</code>’s tip publishes nothing, so a run finishing late cannot put an
+older <code>main/</code> back.</p>
+<table>
+<thead>
+<tr>
+<th><p>Trigger</p>
+</th>
+<th><p>Writes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>CI succeeded on <code>main</code> (<code>pages.yml</code>)</p>
+</td>
+<td><p><code>main/</code>, with the benchmark sites CI rendered</p>
+</td>
+</tr>
+<tr>
+<td><p>the release workflow’s <code>finalize</code> succeeded</p>
+</td>
+<td><p><code>vX.Y.Z/</code> (and so <code>latest/</code>)</p>
+</td>
+</tr>
+<tr>
+<td><p><code>workflow_dispatch</code> with a tag</p>
+</td>
+<td><p>the same, to backfill a release (first: <code>v0.1.0</code>)</p>
+</td>
+</tr>
+<tr>
+<td><p>CI succeeded on a pull request</p>
+</td>
+<td><p><code>pr/&lt;N&gt;/</code>, with CI’s benchmark sites, and a sticky comment linking it</p>
+</td>
+</tr>
+<tr>
+<td><p>daily</p>
+</td>
+<td><p>removes <code>pr/&lt;N&gt;/</code> of every pull request no longer open</p>
+</td>
+</tr>
+<tr>
+<td><p>monthly</p>
+</td>
+<td><p>squashes the branch</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="previews-are-built-unprivileged-and-published-privileged">3. Previews are built unprivileged and published privileged</h3>
+<p>This is GitHub’s recommended split for pull requests from forks. <code>ci.yml</code>,
+which <code>pull-request.yml</code> calls, already builds both sites on a pull request,
+with a read-only token. It now also uploads them, with the pull request’s
+number, as an artifact. A separate workflow triggered by <code>workflow_run</code>
+downloads that artifact and publishes it. It holds write permissions, but it
+never checks out or runs the pull request’s code; it only copies static files.</p>
+<p>The cleanup is a daily sweep, not a reaction to a pull request closing. It
+first used <code>pull_request_target</code>, which GitHub’s default Actions policy has
+blocked on public repositories since December 2026, and <code>pull_request</code> holds
+no write access for a fork’s pull request. The sweep runs the default branch’s
+code and takes nothing from any pull request, only the list of open ones, from
+which it removes every other <code>pr/&lt;N&gt;/</code>. A preview therefore outlives its pull
+request by up to a day, and a cleanup that failed is caught up on the next run.</p>
+<p>On a pull request from a fork, CI runs the fork’s own workflow files, so
+the artifact is entirely the fork’s to choose. The files are acceptable: they are
+what a preview is. The pull-request number is not, since it decides which
+directory is written. The publisher therefore publishes only when that pull
+request is open and its head is exactly the commit CI built. A fork cannot
+name another pull request’s preview, and a run overtaken by a newer push
+publishes nothing.</p>
+<p>CI uploads the preview right after building the sites, before the remaining
+checks. A pull request whose tests fail still gets its preview, which is
+often exactly when a reviewer wants it. One comment per pull request links the
+preview and is edited on every push, rather than a new one being added.</p>
+<h3 id="the-version-switcher-is-a-feature-of-rinx-s-default-theme">4. The version switcher is a feature of rinx’s default theme</h3>
+<p>This is not deploy-time glue, because every rinx user publishing more than one
+version needs the same thing. It follows pydata-sphinx-theme’s design, which is
+the de-facto standard, including its <code>versions.json</code> format:</p>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-begin hl-toml">[</span><span class="hl-meta hl-tag hl-table hl-toml"><span class="hl-entity hl-name hl-table hl-toml">version_switcher</span></span><span class="hl-punctuation hl-definition hl-table hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">json_url</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>https://nachstedt.github.io/rinx/versions.json<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span></pre></div>
+</div>
+<div class="highlight-json notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-json">[</span><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-json">{</span></span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>version<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>v0.2.0<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span> </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>name<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>v0.2.0 (latest)<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span> </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>url<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>https://nachstedt.github.io/rinx/v0.2.0/<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span> </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>preferred<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-constant hl-language hl-json">true</span><span class="hl-punctuation hl-section hl-mapping hl-end hl-json">}</span></span><span class="hl-punctuation hl-separator hl-sequence hl-json">,</span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-sequence hl-json"> <span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-json">{</span></span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>version<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>main<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span> </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>name<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>main (development)<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span> </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>url<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>https://nachstedt.github.io/rinx/main/<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-section hl-mapping hl-end hl-json">}</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-json">]</span></span></span></pre></div>
+</div>
+<p>A URL is not a file path, so this respects ADR-001’s rule for <code>rinx.toml</code>.
+With it set, <code>templates/default.html</code> renders a placeholder in the sidebar
+header and loads <code>version_switcher.js</code>, which <code>rinx_site</code> copies next to
+<code>default.css</code>. Without it, the page is byte-identical to today’s.</p>
+<p><strong>The build never learns which version it is.</strong> The script identifies the
+current version as the <code>versions.json</code> entry whose <code>url</code> is a prefix of the
+page’s address, and a page matching none is an unlisted build — a preview.
+pydata-sphinx-theme instead stamps a <code>version_match</code> into every page. Here
+that would make a commit’s <code>main/</code> and <code>pr/&lt;N&gt;/</code> builds differ in every page,
+so neither could reuse the other’s cached render action.</p>
+<p>The script:</p>
+<ul>
+<li><p>offers every listed version, keeping the current page’s path when switching
+and falling back to the version’s root when that page does not exist there;</p>
+</li>
+<li><p>shows a banner on anything other than the preferred release: the development
+version, an older release, or an unlisted build;</p>
+</li>
+<li><p>shows nothing when <code>versions.json</code> cannot be fetched, which is the case for
+a local <code>bazel build</code>’s output and in the VS Code preview.</p>
+</li>
+</ul>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>Once the new workflow is live, the Pages source has to be switched by hand
+to <em>Deploy from a branch: <code>gh-pages</code> /</em>. The <code>github-pages</code> environment is
+no longer used.</p>
+</li>
+<li><p>Published releases are permanent. A fix to an old release’s docs is an
+explicit <code>--force</code> backfill, never a side effect.</p>
+</li>
+<li><p>Previews share the origin of the real site. The site sets no cookies and
+has no login, so a pull request’s HTML can do nothing there that it could
+not do on any other page.</p>
+</li>
+<li><p>Each preview is an ordinary directory, so it can be linked, archived and
+reviewed like the released site. The price is the branch’s size, which the
+monthly squash bounds.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="023-inventories.html">&larr; 23. Inventories: intersphinx as pinned build inputs</a>
+        <a class="next" href="025-any-role.html">25. The :any: role: one question, answered while rendering &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tables — MyST Parser</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">MyST Parser</h2>
+        
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../intro.html">🚀 Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../live-preview.html">⚡ Live Preview</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">✏️ Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="images_and_figures.html">Images and figures</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="tables.html">Tables</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Tables"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="tables.html#markdown-syntax">Markdown syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html#table-with-captions">Table with captions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html#list-tables">List tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html#csv-tables">CSV tables</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code_and_apis.html">Source code and APIs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-referencing.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and equations</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📚 Guides</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../configuration.html">Configuration</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="organising_content.html">Organising content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="optional.html">Syntax Extensions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles-and-directives.html">Roles and Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../docutils.html">Single Page Builds</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../faq/index.html">FAQ</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📖 Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../develop/_changelog.html">Changelog</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/index.html">Contribute</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reference.html">Syntax tokens</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/background.html">Background</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../apidocs/index.html">API reference</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="images_and_figures.html">&larr; Images and figures</a>
+        <a class="next" href="code_and_apis.html">Source code and APIs &rarr;</a>
+      </nav>
+      
+      <h1 id="tables">Tables</h1>
+<h2 id="markdown-syntax">Markdown syntax</h2>
+<p>Tables can be written using the standard <a href="https://github.github.com/gfm/#tables-extension-">Github Flavoured Markdown syntax</a>:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> foo <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> bar <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header-separator hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span><span class="hl-meta hl-table hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> baz <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> bim <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table>
+<thead>
+<tr>
+<th><p>foo</p>
+</th>
+<th><p>bar</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>baz</p>
+</td>
+<td><p>bim</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Cells in a column can be aligned using the <code>:</code> character:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> left <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> center <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> right <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header-separator hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-definition hl-table-cell-alignment hl-markdown">:</span><span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-definition hl-table-cell-alignment hl-markdown">:</span><span class="hl-punctuation hl-section hl-table-header hl-markdown">----</span><span class="hl-punctuation hl-definition hl-table-cell-alignment hl-markdown">:</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">----</span><span class="hl-punctuation hl-definition hl-table-cell-alignment hl-markdown">:</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span><span class="hl-meta hl-table hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> a    <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> b      <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> c     <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table>
+<thead>
+<tr>
+<th class="text-left"><p>left</p>
+</th>
+<th class="text-center"><p>center</p>
+</th>
+<th class="text-right"><p>right</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="text-left"><p>a</p>
+</td>
+<td class="text-center"><p>b</p>
+</td>
+<td class="text-right"><p>c</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<details class="admonition admonition tip dropdown">
+  <summary class="admonition-title">Aligning cells in Sphinx HTML themes</summary>
+<p>Text is aligned by assigning <code>text-left</code>, <code>text-center</code>, or <code>text-right</code> to the cell.
+It is then necessary for the theme you are using to include the appropriate css styling.</p>
+<div class="highlight-html notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-basic"><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">table</span> <span class="hl-meta hl-attribute-with-value hl-class hl-html"><span class="hl-entity hl-other hl-attribute-name hl-class hl-html">class</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-meta hl-class-name hl-html">colwidths-auto</span> <span class="hl-meta hl-class-name hl-html">table</span><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">  <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">thead</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">    <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span> <span class="hl-meta hl-attribute-with-value hl-class hl-html"><span class="hl-entity hl-other hl-attribute-name hl-class hl-html">class</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-meta hl-class-name hl-html">text-left</span> <span class="hl-meta hl-class-name hl-html">head</span><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>left<span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">  <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">thead</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">  <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tbody</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">    <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-class hl-html"><span class="hl-entity hl-other hl-attribute-name hl-class hl-html">class</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-meta hl-class-name hl-html">text-left</span><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>a<span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">  <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tbody</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic"><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">table</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></pre></div>
+</div>
+</details>
+<h2 id="table-with-captions">Table with captions</h2>
+<p>The <code>table</code> directive can be used to create a table with a caption:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{table} Table caption</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:widths: auto</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:align: center</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> foo <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> bar <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header-separator hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span><span class="hl-meta hl-table hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> baz <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> bim <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-markdown-gfm">:::</span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="align-center">
+<caption>Table caption</caption>
+<thead>
+<tr>
+<th><p>foo</p>
+</th>
+<th><p>bar</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>baz</p>
+</td>
+<td><p>bim</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>A long caption may continue on the lines directly after the opening line,
+before the table:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{table} A table caption that is too long</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">to fit on the opening line</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> foo <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> bar <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header-separator hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span><span class="hl-meta hl-table hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> baz <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> bim <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-markdown-gfm">:::</span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table>
+<caption>A table caption that is too long
+to fit on the opening line</caption>
+<thead>
+<tr>
+<th><p>foo</p>
+</th>
+<th><p>bar</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>baz</p>
+</td>
+<td><p>bim</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>There must be no blank line between the opening line and the rest of the caption,
+and the rest of the caption must read as plain paragraph text
+(not indented by four or more spaces, and not starting a list, heading or block quote).
+The two parts are parsed separately,
+so inline markup, such as emphasis, a link or code, cannot span the line break between them:
+keep each such span on one line.
+If the table has options, they must come first, directly after the opening line,
+with the rest of the caption after them.
+This applies to the <code>table</code> directive only:
+<code>list-table</code> and <code>csv-table</code> captions must stay on the opening line.</p>
+<p>The following options are recognized:</p>
+<div class="admonition admonition hint">
+  <p class="admonition-title">Table options</p>
+<dl class="simple myst">
+<dt><code>align</code> : “left”, “center”, or “right”</dt>
+<dd><p>The horizontal alignment of the table.</p>
+</dd>
+<dt><code>width</code> : <a class="reference internal" href="glossary.html#units-length">length</a> or <a class="reference internal" href="glossary.html#units-percentage">percentage</a></dt>
+<dd><p>Sets the width of the table to the specified length or percentage of the line width.</p>
+</dd>
+<dd><p>If omitted, the renderer determines the width of the table based on its contents or the column widths.</p>
+</dd>
+<dt><code>widths</code> : “auto”, “grid”, or a list of integers</dt>
+<dd><p>Explicitly set column widths. Specifies relative widths if used with the width option.</p>
+</dd>
+<dd><p>“auto” delegates the determination of column widths to the backend renderer.</p>
+</dd>
+<dd><p>“grid” determines column widths from the widths of the input columns (in characters).</p>
+</dd>
+</dl>
+</div>
+<h2 id="list-tables">List tables</h2>
+<p>The <code>list-table</code> directive is used to create a table from data in a uniform two-level bullet list.
+“Uniform” means that each sublist (second-level list) must contain the same number of list items.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{list-table} Frozen Delights!</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:widths: 15 10 30</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:header-rows: 1</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">*</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown">   </span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> Treat</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown">    </span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> Quantity</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown">    </span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> Description</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">*</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown">   - Albatross</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown">    </span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> 2.99</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown">    </span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> On a stick!</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">*</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown">   - Crunchy Frog</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown">    </span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> 1.49</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown">    </span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> If we took the bones out, it wouldn&#39;t be</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> </span><span class="hl-meta hl-paragraph hl-list hl-markdown">crunchy, now would it?</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">*</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown">   - Gannet Ripple</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown">    </span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> 1.99</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown">    </span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> On a stick!</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown">:::</span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="list-table">
+<caption>Frozen Delights!</caption>
+<colgroup>
+<col style="width: 27.27%" />
+<col style="width: 18.18%" />
+<col style="width: 54.55%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Treat</p>
+</th>
+<th><p>Quantity</p>
+</th>
+<th><p>Description</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Albatross</p>
+</td>
+<td><p>2.99</p>
+</td>
+<td><p>On a stick!</p>
+</td>
+</tr>
+<tr>
+<td><p>Crunchy Frog</p>
+</td>
+<td><p>1.49</p>
+</td>
+<td><p>If we took the bones out, it wouldn’t be
+crunchy, now would it?</p>
+</td>
+</tr>
+<tr>
+<td><p>Gannet Ripple</p>
+</td>
+<td><p>1.99</p>
+</td>
+<td><p>On a stick!</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The following options are recognized:</p>
+<div class="admonition admonition hint">
+  <p class="admonition-title">List table options</p>
+<dl class="simple myst">
+<dt><code>align</code> : “left”, “center”, or “right”</dt>
+<dd><p>The horizontal alignment of the table.</p>
+</dd>
+<dt><code>header-rows</code> : integer</dt>
+<dd><p>The number of rows of list data to use in the table header. Defaults to 0.</p>
+</dd>
+<dt><code>stub-columns</code> : integer</dt>
+<dd><p>The number of table columns to use as stubs (row titles, on the left). Defaults to 0.</p>
+</dd>
+<dt><code>width</code> : <a class="reference internal" href="glossary.html#units-length">length</a> or <a class="reference internal" href="glossary.html#units-percentage">percentage</a></dt>
+<dd><p>Sets the width of the table to the specified length or percentage of the line width.</p>
+</dd>
+<dd><p>If omitted, the renderer determines the width of the table based on its contents or the column widths.</p>
+</dd>
+<dt><code>widths</code> : integer <code>[integer...]</code> or “auto”</dt>
+<dd><p>A list of relative column widths. The default is equal-width columns (100%/#columns).</p>
+</dd>
+<dd><p>“auto” delegates the determination of column widths to the output builder.</p>
+</dd>
+<dt><code>class</code></dt>
+<dd><p>A space-separated list of CSS classes to add to the table.</p>
+</dd>
+<dt><code>name</code></dt>
+<dd><p>A reference target for the admonition (see <a class="reference internal" href="cross-referencing.html#syntax-referencing">cross-referencing</a>).</p>
+</dd>
+</dl>
+</div>
+<h2 id="csv-tables">CSV tables</h2>
+<p>The <code>csv-table</code> directive is used to create a table from Comma-Separated-Values data.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{csv-table} Frozen Delights!</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:header: &gt;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:    &quot;Treat&quot;, &quot;Quantity&quot;, &quot;Description&quot;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:widths: 15, 10, 30</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">&quot;Albatross&quot;, 2.99, &quot;On a stick!&quot;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">&quot;Crunchy Frog&quot;, 1.49, &quot;If we took the bones out, it wouldn&#39;t be crunchy, now would it?&quot;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">&quot;Gannet Ripple&quot;, 1.99, &quot;On a stick!&quot;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="csv-table">
+<caption>Frozen Delights!</caption>
+<colgroup>
+<col style="width: 27.27%" />
+<col style="width: 18.18%" />
+<col style="width: 54.55%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Treat</p>
+</th>
+<th><p>Quantity</p>
+</th>
+<th><p>Description</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Albatross</p>
+</td>
+<td><p>2.99</p>
+</td>
+<td><p>On a stick!</p>
+</td>
+</tr>
+<tr>
+<td><p>Crunchy Frog</p>
+</td>
+<td><p>1.49</p>
+</td>
+<td><p>If we took the bones out, it wouldn’t be crunchy, now would it?</p>
+</td>
+</tr>
+<tr>
+<td><p>Gannet Ripple</p>
+</td>
+<td><p>1.99</p>
+</td>
+<td><p>On a stick!</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The following options are recognized:</p>
+<div class="admonition admonition hint">
+  <p class="admonition-title">CSV table options</p>
+<dl class="simple myst">
+<dt><code>align</code> : “left”, “center”, or “right”</dt>
+<dd><p>The horizontal alignment of the table.</p>
+</dd>
+<dt><code>delim</code> : char | “tab” | “space”</dt>
+<dd><p>A one-character string used to separate fields. Defaults to , (comma).
+May be specified as a Unicode code point; see the unicode directive for syntax details.</p>
+</dd>
+<dt><code>encoding</code> : string</dt>
+<dd><p>The text encoding of the external CSV data (file or URL).
+Defaults to the document’s input_encoding.</p>
+</dd>
+<dt><code>escape</code> : char</dt>
+<dd><p>A one-character string used to escape the delimiter or quote characters. May be specified as a Unicode code point; see the unicode directive for syntax details. Used when the delimiter is used in an unquoted field, or when quote characters are used within a field. The default is to double-up the character, e.g. “He said, ““Hi!”””</p>
+</dd>
+<dt><code>file</code> : string (newlines removed)</dt>
+<dd><p>The local filesystem path to a CSV data file.</p>
+</dd>
+<dt><code>header</code> : CSV data</dt>
+<dd><p>Supplemental data for the table header, added independently of and before any header-rows from the main CSV data. Must use the same CSV format as the main CSV data.</p>
+</dd>
+<dt><code>header-rows</code> : integer</dt>
+<dd><p>The number of rows of CSV data to use in the table header. Defaults to 0.</p>
+</dd>
+<dt><code>keepspace</code> : flag</dt>
+<dd><p>Treat whitespace immediately following the delimiter as significant. The default is to ignore such whitespace.</p>
+</dd>
+<dt><code>quote</code> : char</dt>
+<dd><p>A one-character string used to quote elements containing the delimiter or which start with the quote character. Defaults to “ (quote). May be specified as a Unicode code point; see the unicode directive for syntax details.</p>
+</dd>
+<dt><code>stub-columns</code> : integer</dt>
+<dd><p>The number of table columns to use as stubs (row titles, on the left). Defaults to 0.</p>
+</dd>
+<dt><code>url</code> : string (whitespace removed)</dt>
+<dd><p>An Internet URL reference to a CSV data file.</p>
+</dd>
+<dt><code>widths</code> : integer, <code>[integer...]</code> or “auto”</dt>
+<dd><p>A list of relative column widths. The default is equal-width columns (100%/#columns).</p>
+</dd>
+<dd><p>“auto” delegates the determination of column widths to the backend renderer.</p>
+</dd>
+<dt><code>width</code> : <a class="reference internal" href="glossary.html#units-length">length</a> or <a class="reference internal" href="glossary.html#units-percentage">percentage</a></dt>
+<dd><p>Sets the width of the table to the specified length or percentage of the line width. If omitted, the renderer determines the width of the table based on its contents or the column widths.</p>
+</dd>
+<dt><code>class</code></dt>
+<dd><p>A space-separated list of CSS classes to add to the table.</p>
+</dd>
+<dt><code>name</code></dt>
+<dd><p>A reference target for the admonition (see <a class="reference internal" href="cross-referencing.html#syntax-referencing">cross-referencing</a>).</p>
+</dd>
+</dl>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="images_and_figures.html">&larr; Images and figures</a>
+        <a class="next" href="code_and_apis.html">Source code and APIs &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
