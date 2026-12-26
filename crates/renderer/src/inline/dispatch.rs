@@ -256,7 +256,11 @@ fn render_refused_role(html: &mut String, text: &str, refusal: &rinx_ast::RoleRe
         | rinx_ast::RoleRefusal::RoleAndReference
         | rinx_ast::RoleRefusal::UnknownRole { .. }
         | rinx_ast::RoleRefusal::UnsupportedRole { .. }
-        | rinx_ast::RoleRefusal::UnclosedStartString(_) => {
+        | rinx_ast::RoleRefusal::UnclosedStartString(_)
+        | rinx_ast::RoleRefusal::FootnoteReference
+        | rinx_ast::RoleRefusal::UnsupportedMarkdown(_)
+        | rinx_ast::RoleRefusal::ImageWithoutAddress
+        | rinx_ast::RoleRefusal::LinkTotalExceeded => {
             let _ = write!(html, "{}", html_escape::encode_text(text));
         }
         rinx_ast::RoleRefusal::IndexEntry { title, .. } => {

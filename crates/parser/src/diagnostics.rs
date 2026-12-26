@@ -38,6 +38,11 @@ impl Diagnostics {
         self.entries.push(diagnostic);
     }
 
+    /// Records several problems found while parsing.
+    pub(crate) fn extend(&mut self, diagnostics: impl IntoIterator<Item = Diagnostic>) {
+        self.entries.extend(diagnostics);
+    }
+
     /// Records a `.. noqa:` comment's resolved range.
     pub(crate) fn suppress(&mut self, suppression: Suppression) {
         self.suppressions.push(suppression);

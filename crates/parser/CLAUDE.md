@@ -10,6 +10,13 @@
 - Tabs are expanded (8 columns, or an include's `:tab-width:`) before a line is read, so parsers measure expanded columns and never see a tab, except in `rst_prolog`/`rst_epilog`. `ParseCtx::position` tells a column back in the file's characters: never compute a file column by adding to a `Span`'s. Editor code reading raw lines measures indentation with `indent_columns`.
 - A Jinja-rendered source (`jinja = True`) moves lines and columns, so `ParseCtx::position` resolves every position through the `TemplateMap` last; it is not an offset and does not compose.
 
+## Markdown
+
+- A `.md` document is read by `rinx_markdown` and lowered in `myst/` (ADR-054). `parse_blocks` and `scan_inline_text` dispatch on `ParseCtx::format`; everything else is shared, so code that takes text out of a block hands it to the same functions in either format.
+- One text's blocks are lowered by the methods of `Lowering`, spread over the files of `myst/`. Its context never moves: the grammar's places are those of the whole text, whatever quote or list a block stands in, and `places.rs` is the one conversion to `rinx_ast`'s, which count from 1.
+- Every `Text` of a tree is read by `read_inlines`. What it reports goes through `MarkdownState::report`, since inline text is read where no `Diagnostics` is at hand.
+- A tab stays a character in Markdown, and `rst_prolog`/`rst_epilog` are not added.
+
 ## Nesting
 
 - Every nested block is read through `parse_blocks`, whose check of `ParseCtx`'s nesting (`nesting.rs`) is the only thing keeping this and every later phase, which recurse over the tree, from overflowing the stack. A tree built without it (a line block's lines) asks `ParseCtx::nesting_left`. A new container joins `CONSTRUCTS` in `crates/worker/tests/integration/nesting_depth.rs`.

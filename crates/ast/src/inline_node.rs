@@ -18,8 +18,7 @@ use crate::registry_target::{Registry, RegistryTarget};
 use crate::script_position::ScriptPosition;
 use crate::start_string::StartString;
 
-/// Why the parser refused a role, or the start-string of other inline
-/// markup — see [`InlineNode::RefusedRole`].
+/// Why the parser refused a role, or other inline markup — see [`InlineNode::RefusedRole`].
 ///
 /// One variant per role that can be refused, each carrying what its own
 /// diagnostic and its own lowering need: the roles share the reporting pass,
@@ -67,6 +66,27 @@ pub enum RoleRefusal {
     /// lowered to the start-string as docutils' `problematic` node shows it;
     /// the scan resumed right after it.
     UnclosedStartString(StartString),
+    /// A Markdown footnote reference (`[^label]`), lowered to its source text.
+    FootnoteReference,
+    /// Markdown markup this build does not implement yet, lowered to its
+    /// source text.
+    UnsupportedMarkdown(UnsupportedMarkdown),
+    /// A Markdown image without an address, lowered to its source text.
+    ImageWithoutAddress,
+    /// A Markdown link or image that repeats more of its definition than may be
+    /// added to a document, lowered to its source text.
+    LinkTotalExceeded,
+}
+
+/// The inline Markdown markup that is not implemented yet — see
+/// [`RoleRefusal::UnsupportedMarkdown`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum UnsupportedMarkdown {
+    /// `` {name}`text` ``.
+    Role,
+    /// A link to a page, a file, a label or an inventory.
+    ProjectLink,
 }
 
 /// Why the parser refused a `:numref:` — see [`RoleRefusal::NumberReference`].

@@ -14,6 +14,18 @@ pub(crate) struct SectionLevels {
     /// The adornments of reStructuredText titles, in the order they first
     /// occur, which is all that says how deep each lies.
     adornments: Vec<Adornment>,
+    /// The number of `#` of each Markdown heading whose section is open, the
+    /// outermost first. It grows from one to the next.
+    open_signs: Vec<u8>,
+}
+
+/// The level of a Markdown heading.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct MarkdownLevel {
+    /// How deep its section lies, 1 at the top.
+    pub(crate) level: u8,
+    /// The number of `#` of the heading it is directly below, 0 at the top.
+    pub(crate) parent_signs: u8,
 }
 
 impl SectionLevels {
@@ -30,6 +42,23 @@ impl SectionLevels {
             return as_level(self.adornments.len());
         }
         as_level(known.unwrap_or(self.adornments.len()) + 1)
+    }
+
+    /// The level of a Markdown heading of `signs` times `#`, whose section ends
+    /// every one that has as many or more.
+    ///
+    /// It is a depth and not that number: after `# A`, both `## B` and `### B`
+    /// lie at level 2. Only for a heading that starts a section.
+    pub(crate) fn of_markdown(&mut self, signs: u8) -> MarkdownLevel {
+        while self.open_signs.last().is_some_and(|&open| open >= signs) {
+            self.open_signs.pop();
+        }
+        let parent_signs = self.open_signs.last().copied().unwrap_or(0);
+        self.open_signs.push(signs);
+        MarkdownLevel {
+            level: as_level(self.open_signs.len()),
+            parent_signs,
+        }
     }
 }
 
@@ -67,6 +96,27 @@ mod tests {
         // Then
         assert_eq!((forbidden, known, third, allowed), (2, 1, 2, 3));
         assert_eq!(levels.adornments, [top, underlined('~'), other]);
+    }
+
+    #[test]
+    fn test_of_markdown_counts_the_open_sections_and_not_the_signs() {
+        // Given
+        let mut levels = SectionLevels::default();
+
+        // When
+        let found = [3, 1, 3, 3, 2, 6, 1].map(|signs| {
+            let MarkdownLevel {
+                level,
+                parent_signs,
+            } = levels.of_markdown(signs);
+            (level, parent_signs)
+        });
+
+        // Then
+        assert_eq!(
+            found,
+            [(1, 0), (1, 0), (2, 1), (2, 1), (2, 1), (3, 2), (1, 0)]
+        );
     }
 
     #[test]

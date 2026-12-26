@@ -65,11 +65,12 @@ mod title_in_paragraph_tests;
 pub(crate) use block_marker::opens_marked_block;
 pub(crate) use comment::{is_empty_comment, opens_comment};
 pub use dispatch::{Parsed, PrefixParse, parse, parse_prefix};
-pub(crate) use dispatch::{parse_blocks, written_extent};
+pub(crate) use dispatch::{parse_blocks, refuse_deep_source, written_extent};
 #[cfg(test)]
 pub(crate) use dispatch::{
     parse_document, parse_placed, parse_source_map, placed_heading, unplaced, unplaced_node,
 };
 pub(crate) use explicit_markup::{explicit_markup_text, span_in_block};
 pub(crate) use pending_noqa::PendingNoqa;
+pub(crate) use refused_roles::{UNSUPPORTED_FOOTNOTE, refusal_diagnostic, unsupported_in_markdown};
 pub use target::target_destination_start;

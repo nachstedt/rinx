@@ -2,7 +2,9 @@
 //! match among every role and markup candidate, and stripping escape
 //! markers off the nodes on the way out.
 
-use rinx_ast::{Domain, InlineNode, Named, RoleRefusal, inline_nodes, inline_plain_text};
+use rinx_ast::{
+    Domain, InlineNode, Named, RoleRefusal, SourceFormat, inline_nodes, inline_plain_text,
+};
 
 use super::dispatch::handle_role;
 use super::escapes::{EscapedText, unescape, unescape_keeping_backslashes};
@@ -18,6 +20,7 @@ use super::source_map::SourceMap;
 use super::syntax::{internal_target_name, record_inline_syntax};
 use super::typography::typeset_nodes;
 use crate::context::ParseCtx;
+use crate::myst::{markdown_name, read_markdown_text};
 
 /// Parses a plain text string into a list of [`InlineNode`]s, recording where
 /// each cross-reference role was written.
@@ -51,9 +54,17 @@ pub(crate) fn parse_named_inline_text(
     map: &SourceMap,
     ctx: &ParseCtx<'_>,
 ) -> (Vec<InlineNode>, String) {
-    let scanned = scan_inline_text(raw_text, default_domain, map, ctx);
+    named_nodes(scan_inline_text(raw_text, default_domain, map, ctx), ctx)
+}
+
+/// The `scanned` nodes as shown, and the text they name something by.
+fn named_nodes(scanned: Vec<InlineNode>, ctx: &ParseCtx<'_>) -> (Vec<InlineNode>, String) {
     let written: Vec<InlineNode> = scanned.iter().cloned().map(unescape_node).collect();
-    (shown_nodes(scanned, ctx), inline_plain_text(&written))
+    let name = match ctx.format() {
+        SourceFormat::Rst => inline_plain_text(&written),
+        SourceFormat::Markdown => markdown_name(&written),
+    };
+    (shown_nodes(scanned, ctx), name)
 }
 
 /// [`parse_inline_text_mapped`] for the text of a title, also returning what
@@ -66,7 +77,16 @@ pub(crate) fn parse_titling_inline_text(
     map: &SourceMap,
     ctx: &ParseCtx<'_>,
 ) -> (Vec<InlineNode>, Option<String>) {
-    let (nodes, name) = parse_named_inline_text(raw_text, default_domain, map, ctx);
+    titling_nodes(scan_inline_text(raw_text, default_domain, map, ctx), ctx)
+}
+
+/// The `scanned` nodes of a title as shown, and what it is called where they
+/// do not say it.
+pub(crate) fn titling_nodes(
+    scanned: Vec<InlineNode>,
+    ctx: &ParseCtx<'_>,
+) -> (Vec<InlineNode>, Option<String>) {
+    let (nodes, name) = named_nodes(scanned, ctx);
     let differs = has_substitution(&nodes) || inline_plain_text(&nodes) != name;
     (nodes, differs.then_some(name))
 }
@@ -79,7 +99,7 @@ pub(crate) fn has_substitution(nodes: &[InlineNode]) -> bool {
 /// The scanned nodes as the document holds them: their prose set in smart
 /// typography, unless the library's configuration turns it off, and their
 /// escape markers gone.
-fn shown_nodes(mut scanned: Vec<InlineNode>, ctx: &ParseCtx<'_>) -> Vec<InlineNode> {
+pub(crate) fn shown_nodes(mut scanned: Vec<InlineNode>, ctx: &ParseCtx<'_>) -> Vec<InlineNode> {
     if ctx.smartquotes() {
         typeset_nodes(&mut scanned);
     }
@@ -94,6 +114,9 @@ fn scan_inline_text(
     map: &SourceMap,
     ctx: &ParseCtx<'_>,
 ) -> Vec<InlineNode> {
+    if ctx.format() == SourceFormat::Markdown {
+        return read_markdown_text(raw_text, map, ctx);
+    }
     // Rewrite escapes to markers once, up front, and match markup over that
     // form for the rest of the function. The rewrite preserves byte lengths,
     // so every offset below means the same thing it did before.

@@ -15,7 +15,7 @@
 use rinx_ast::{
     Diagnostic, DiagnosticCode, DiagnosticSubject, DocutilsPepNumber, DocutilsRfcNumber,
     IndexEntryType, InlineNode, Node, NumberFormat, NumberReferenceRefusal, Registry,
-    RegistryTarget, RoleRefusal, Span, StartString, for_each_inline_list_mut,
+    RegistryTarget, RoleRefusal, Span, StartString, UnsupportedMarkdown, for_each_inline_list_mut,
     for_each_inline_node_mut,
 };
 
@@ -59,7 +59,11 @@ fn lowered(text: String, refusal: &RoleRefusal, span: Option<Span>) -> InlineNod
         | RoleRefusal::RoleAndReference
         | RoleRefusal::UnknownRole { .. }
         | RoleRefusal::UnsupportedRole { .. }
-        | RoleRefusal::UnclosedStartString(_) => InlineNode::Text(text),
+        | RoleRefusal::UnclosedStartString(_)
+        | RoleRefusal::FootnoteReference
+        | RoleRefusal::UnsupportedMarkdown(_)
+        | RoleRefusal::ImageWithoutAddress
+        | RoleRefusal::LinkTotalExceeded => InlineNode::Text(text),
         RoleRefusal::IndexEntry { title, .. } => InlineNode::IndexReference {
             title: title.clone(),
             entries: Vec::new(),
@@ -70,7 +74,11 @@ fn lowered(text: String, refusal: &RoleRefusal, span: Option<Span>) -> InlineNod
 }
 
 /// The diagnostic one refusal is reported as.
-fn refusal_diagnostic(text: &str, refusal: &RoleRefusal, span: Option<Span>) -> Diagnostic {
+pub(crate) fn refusal_diagnostic(
+    text: &str,
+    refusal: &RoleRefusal,
+    span: Option<Span>,
+) -> Diagnostic {
     match refusal {
         RoleRefusal::NumberReference(refusal) => number_reference_diagnostic(text, *refusal, span),
         RoleRefusal::RegistryTarget { registry, target } => Diagnostic::at(
@@ -140,7 +148,49 @@ fn refusal_diagnostic(text: &str, refusal: &RoleRefusal, span: Option<Span>) -> 
             unclosed_start_string_message(*start_string),
             span,
         ),
+        RoleRefusal::FootnoteReference => Diagnostic::at(
+            DiagnosticCode::FootnoteUnsupported,
+            UNSUPPORTED_FOOTNOTE,
+            span,
+        ),
+        RoleRefusal::ImageWithoutAddress => Diagnostic::at(
+            DiagnosticCode::ImageNoDestination,
+            "image without an address; shown as written",
+            span,
+        ),
+        RoleRefusal::LinkTotalExceeded => Diagnostic::at(
+            DiagnosticCode::LinkTotalExceeded,
+            "the links of this document repeat too much of their definitions; \
+             this one is shown as written",
+            span,
+        ),
+        RoleRefusal::UnsupportedMarkdown(markup) => Diagnostic::at(
+            DiagnosticCode::MarkdownUnsupported,
+            unsupported_markdown_message(*markup),
+            span,
+        ),
     }
+}
+
+/// What a footnote and a reference to one are reported with.
+pub(crate) const UNSUPPORTED_FOOTNOTE: &str =
+    "footnotes are not supported by rinx yet; shown as written";
+
+/// What Markdown markup that is not implemented yet is reported with.
+fn unsupported_markdown_message(markup: UnsupportedMarkdown) -> String {
+    let what = match markup {
+        UnsupportedMarkdown::Role => "roles",
+        UnsupportedMarkdown::ProjectLink => {
+            "links to anything but an http, https, mailto or ftp address"
+        }
+    };
+    unsupported_in_markdown(&format!("{what} are"))
+}
+
+/// The message for Markdown that is not implemented yet, `subject` saying what
+/// it is, with its verb.
+pub(crate) fn unsupported_in_markdown(subject: &str) -> String {
+    format!("{subject} not supported in Markdown by rinx yet; shown as written")
 }
 
 /// The code a start-string without an end-string is reported as: the

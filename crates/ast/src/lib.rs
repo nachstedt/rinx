@@ -189,7 +189,8 @@ pub use inline_children::{InlineNodes, for_each_inline_node_mut, inline_nodes};
 pub use inline_lists::{for_each_inline_list, for_each_inline_list_mut};
 pub use inline_nesting::{InlineTooDeep, MAX_INLINE_NESTING, limit_inline_nesting};
 pub use inline_node::{
-    InlineNode, NumberReferenceRefusal, RoleRefusal, inline_plain_text, written_name,
+    InlineNode, NumberReferenceRefusal, RoleRefusal, UnsupportedMarkdown, inline_plain_text,
+    written_name,
 };
 pub use inventory_selector::InventorySelector;
 pub use label_rotation::{InvalidLabelRotation, LabelRotation};

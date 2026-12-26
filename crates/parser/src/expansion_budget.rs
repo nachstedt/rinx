@@ -3,9 +3,10 @@
 //! Bounding how deep includes or substitutions nest does not bound how many
 //! there are: a file including ten parts of itself, or a chain of definitions
 //! each using the next one twice, multiplies with every level and would keep a
-//! parse busy for years while its result filled the memory. Includes and
-//! substitutions each have a budget of their own; what a use costs is decided
-//! by the code that spends it.
+//! parse busy for years while its result filled the memory. So does a Markdown
+//! document of many references to one long address, or of table rows leaving out
+//! many cells. Includes, substitutions, addresses and cells each have a budget
+//! of their own; what a use costs is decided by the code that spends it.
 
 /// What a document's repeated includes, or its substitutions, may add up to,
 /// in bytes. All of `CPython`'s documentation is less than this.

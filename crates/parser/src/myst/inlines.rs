@@ -1,0 +1,295 @@
+//! The markup within a text.
+
+use std::borrow::Cow;
+use std::cell::OnceCell;
+use std::collections::BTreeSet;
+
+use rinx_ast::{
+    InlineNode, MAX_INLINE_NESTING, RoleRefusal, Span, UnsupportedMarkdown, inline_nodes,
+    inline_plain_text,
+};
+use rinx_markdown::{
+    Inline, InlineKind, Inlines, LinkDefinitions, Options, Text, TextPositions, ZeroBasedPosition,
+    ZeroBasedSpan,
+};
+
+use super::links::refused_destination;
+use super::places;
+use super::state::MarkdownState;
+use crate::context::ParseCtx;
+use crate::inline::SourceMap;
+use crate::nesting::inline_too_deep;
+
+/// The markup of `raw_text`, a text an interpreter took out of the document,
+/// whose places `map` knows: what the inline scan does for a text in this
+/// format.
+///
+/// Its problems are kept in the document's [`MarkdownState`], which the
+/// lowering reports.
+pub(crate) fn read_markdown_text(
+    raw_text: &str,
+    map: &SourceMap,
+    ctx: &ParseCtx<'_>,
+) -> Vec<InlineNode> {
+    let own = MarkdownState::default();
+    let state = ctx.markdown_state().unwrap_or(&own);
+    let raw_text = rinx_markdown::normalize(raw_text);
+    let text = Text::of(&raw_text);
+    let definitions = state.definitions();
+    read_inlines(&text, Some(map), &definitions, &BTreeSet::new(), state, ctx)
+}
+
+/// The markup of `text`, whose links are looked up in `definitions`. It has no
+/// smart typography yet.
+///
+/// `map` says where the text is written, unless its places are those of the
+/// text `ctx` reads. A refused destination at one of `reported` is not reported
+/// again.
+pub(super) fn read_inlines(
+    text: &Text,
+    map: Option<&SourceMap>,
+    definitions: &LinkDefinitions,
+    reported: &BTreeSet<ZeroBasedPosition>,
+    state: &MarkdownState,
+    ctx: &ParseCtx<'_>,
+) -> Vec<InlineNode> {
+    let options = Options::myst(MAX_INLINE_NESTING);
+    let Inlines {
+        nodes,
+        too_deep,
+        refused_destinations,
+    } = rinx_markdown::parse_inline(text, definitions, &options);
+    let text = InlineText {
+        text,
+        joined: OnceCell::new(),
+        map,
+        state,
+        ctx,
+    };
+    if let Some(too_deep) = too_deep {
+        state.report(inline_too_deep(text.span(too_deep)));
+    }
+    for destination in refused_destinations {
+        if !reported.contains(&destination.start) {
+            state.report(refused_destination(text.span(destination)));
+        }
+    }
+    text.nodes(&nodes)
+}
+
+/// The text a title made of `nodes` is called by.
+///
+/// It is docutils' `clean_astext`, by which MyST-Parser names a section: an
+/// image, raw HTML and a line break give nothing.
+pub(crate) fn markdown_name(nodes: &[InlineNode]) -> String {
+    let name: String = inline_nodes(nodes)
+        .map(|node| match node {
+            InlineNode::InlineImage(_)
+            | InlineNode::RawHtml(_)
+            | InlineNode::LineBreak
+            // Their content follows as nodes of its own.
+            | InlineNode::Emphasis(_)
+            | InlineNode::Strong(_)
+            | InlineNode::Hyperlink { .. } => String::new(),
+            _ => inline_plain_text(std::slice::from_ref(node)),
+        })
+        .collect();
+    name.trim().to_string()
+}
+
+/// One text whose markup is being lowered.
+pub(super) struct InlineText<'t> {
+    text: &'t Text<'t>,
+    /// The text as one string and where its bytes stand, made when first asked
+    /// for: most texts hold nothing that is shown as written.
+    joined: OnceCell<(Cow<'t, str>, TextPositions<'t>)>,
+    map: Option<&'t SourceMap>,
+    pub(super) state: &'t MarkdownState,
+    pub(super) ctx: &'t ParseCtx<'t>,
+}
+
+impl<'t> InlineText<'t> {
+    /// What `inlines` become, neighbouring texts joined: the grammar has a node
+    /// for each line, escape and entity, but smart typography looks at the
+    /// characters around a quote.
+    pub(super) fn nodes(&self, inlines: &[Inline]) -> Vec<InlineNode> {
+        let mut nodes = Vec::new();
+        for inline in inlines {
+            match self.node(inline) {
+                Lowered::Text(text) => push_text(&mut nodes, &text),
+                Lowered::Node(InlineNode::Text(text)) => push_text(&mut nodes, &text),
+                Lowered::Node(node) => nodes.push(node),
+            }
+        }
+        nodes
+    }
+
+    /// What `inline` becomes.
+    fn node<'i>(&self, inline: &'i Inline) -> Lowered<'i> {
+        Lowered::Node(match &inline.kind {
+            InlineKind::Text(text) => return Lowered::Text(Cow::Borrowed(text)),
+            // Characters like any other: smart quotes set those behind a
+            // backslash too, as Sphinx does.
+            InlineKind::Escaped(character) => {
+                return Lowered::Text(Cow::Owned(character.to_string()));
+            }
+            InlineKind::Entity(text) => return Lowered::Text(Cow::Borrowed(text)),
+            InlineKind::SoftBreak => return Lowered::Text(Cow::Borrowed("\n")),
+            InlineKind::Code(code) => InlineNode::Literal(code.content.clone()),
+            InlineKind::Emphasis(content) => InlineNode::Emphasis(self.nodes(content)),
+            InlineKind::Strong(content) => InlineNode::Strong(self.nodes(content)),
+            InlineKind::Link(link) => self.link(link, inline.span),
+            InlineKind::Image(link) => self.image(link, inline.span),
+            InlineKind::Autolink(autolink) => self.autolink(autolink, inline.span),
+            InlineKind::Role(_) => self.refused(
+                inline.span,
+                RoleRefusal::UnsupportedMarkdown(UnsupportedMarkdown::Role),
+            ),
+            InlineKind::FootnoteReference(_) => {
+                self.refused(inline.span, RoleRefusal::FootnoteReference)
+            }
+            InlineKind::Html(html) => InlineNode::RawHtml(html.clone()),
+            InlineKind::HardBreak => InlineNode::LineBreak,
+        })
+    }
+
+    /// Markup written at `written` that is shown as it stands there, `refusal`
+    /// saying why. It is reported once the document is read, as a role that is
+    /// refused is.
+    pub(super) fn refused(&self, written: ZeroBasedSpan, refusal: RoleRefusal) -> InlineNode {
+        InlineNode::RefusedRole {
+            text: self.source(written),
+            refusal,
+            span: self.span(written),
+        }
+    }
+
+    /// The text written at `written`.
+    pub(super) fn source(&self, written: ZeroBasedSpan) -> String {
+        let (joined, positions) = self.joined();
+        let range = positions.offset_of(written.start)..positions.offset_of(written.end);
+        joined.get(range).unwrap_or_default().to_string()
+    }
+
+    /// Where `written` stands in the source of the document.
+    pub(super) fn span(&self, written: ZeroBasedSpan) -> Option<Span> {
+        let Some(map) = self.map else {
+            return places::span(written, self.ctx);
+        };
+        let (_, positions) = self.joined();
+        map.span(
+            positions.offset_of(written.start),
+            positions.offset_of(written.end),
+            self.ctx,
+        )
+    }
+
+    fn joined(&self) -> &(Cow<'t, str>, TextPositions<'t>) {
+        self.joined
+            .get_or_init(|| (self.text.joined(), self.text.positions()))
+    }
+}
+
+/// What one piece of markup becomes.
+enum Lowered<'i> {
+    /// Text, to be joined with that around it.
+    Text(Cow<'i, str>),
+    Node(InlineNode),
+}
+
+/// Adds `text` to `nodes`, in the last of them if that is text as well.
+fn push_text(nodes: &mut Vec<InlineNode>, text: &str) {
+    if let Some(InlineNode::Text(before)) = nodes.last_mut() {
+        before.push_str(text);
+    } else {
+        nodes.push(InlineNode::Text(text.to_string()));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::inline::parse_titling_inline_text;
+    use crate::myst::test_support::{inlines, text};
+    use rinx_ast::Domain;
+
+    #[test]
+    fn test_push_text_joins_neighbours() {
+        // Given
+        let mut nodes = Vec::new();
+
+        // When
+        push_text(&mut nodes, "a");
+        push_text(&mut nodes, "b");
+        nodes.push(InlineNode::LineBreak);
+        push_text(&mut nodes, "c");
+
+        // Then
+        assert_eq!(nodes, [text("ab"), InlineNode::LineBreak, text("c")]);
+    }
+
+    #[test]
+    fn test_markdown_name_leaves_out_what_is_no_text() {
+        // Given
+        let nodes = inlines("a ![b](c.png) *<b>d</b>* `e`\\\n[f](https://g.org)");
+
+        // When
+        let name = markdown_name(&nodes);
+
+        // Then
+        assert_eq!(name, "a  d ef");
+    }
+
+    #[test]
+    fn test_a_text_of_an_interpreter_is_read_and_placed_as_markdown() {
+        // Given — a title on line 3, from column 5 on
+        let state = MarkdownState::default();
+        let base = ParseCtx::default().for_document("a.md");
+        let ctx = base.with_markdown_state(&state);
+        let map = SourceMap::single_line("é *a* -- [b](https://c.org) [d](file:e)", 2, 4);
+
+        // When
+        let raw = "é *a* -- [b](https://c.org) [d](file:e)";
+        let (nodes, name) = parse_titling_inline_text(raw, Domain::Py, &map, &ctx);
+
+        // Then
+        assert_eq!(name.as_deref(), Some("é a -- b [d](file:e)"));
+        let [
+            _,
+            InlineNode::Emphasis(_),
+            InlineNode::Text(between),
+            link,
+            _,
+        ] = nodes.as_slice()
+        else {
+            panic!("emphasis and a link: {nodes:?}");
+        };
+        assert_eq!(between, " \u{2013} ");
+        let InlineNode::Hyperlink { span, .. } = link else {
+            panic!("a link: {link:?}");
+        };
+        let start = span.expect("the map places it").start;
+        assert_eq!((start.line, start.column), (3, 14));
+        let reports = state.take_reports();
+        let start = reports[0].span.expect("the map places it").start;
+        assert_eq!((start.line, start.column), (3, 37));
+    }
+
+    #[test]
+    fn test_a_text_without_a_state_or_with_a_nul_is_read_too() {
+        // Given
+        let ctx = ParseCtx::default().for_document("a.md");
+
+        // When
+        let nodes = read_markdown_text("a\0`b\0`", &SourceMap::none(), &ctx);
+
+        // Then
+        assert_eq!(
+            nodes,
+            [
+                text("a\u{fffd}"),
+                InlineNode::Literal("b\u{fffd}".to_string())
+            ]
+        );
+    }
+}

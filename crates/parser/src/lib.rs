@@ -1,4 +1,5 @@
-//! The parser module converts RST text into an Abstract Syntax Tree (Document).
+//! The parser module converts RST or `MyST` Markdown text into an Abstract Syntax
+//! Tree (Document).
 
 pub(crate) mod blocks;
 pub(crate) mod column_line;
@@ -17,6 +18,7 @@ pub(crate) mod indent;
 pub(crate) mod inline;
 pub(crate) mod line_endings;
 pub(crate) mod line_shifts;
+pub(crate) mod myst;
 pub(crate) mod nesting;
 mod parser_config;
 pub(crate) mod section_levels;

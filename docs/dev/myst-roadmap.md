@@ -150,7 +150,10 @@ Five pull requests:
   - A broken reference inside a link keeps the `broken-link` class
 - **Section levels, third:** `SectionLevels`, one type for the levels of the
   titles in either format. It knows RST's adornments so far
-- **The lowering, fourth**, in the parser alone
+- **The lowering, fourth**, in the parser alone: `crates/parser/src/myst/`. What
+  is not implemented yet is `markdown.unsupported`, footnotes for good
+  `footnote.unsupported`. `scan_inline_text` reads Markdown already, for the
+  directives of step 10
 - **`.md` files accepted, fifth**
 
 The lowering and what follows it:

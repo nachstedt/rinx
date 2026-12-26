@@ -87,6 +87,7 @@ pub use simple_name::is_simple_reference_name;
 pub(super) use source_map::SourceMap;
 pub(super) use text::{
     has_substitution, parse_inline_text_mapped, parse_named_inline_text, parse_titling_inline_text,
+    shown_nodes, titling_nodes,
 };
 pub(crate) use unknown_role::meant_role_question;
 pub use unknown_role::unsupported_role_names;

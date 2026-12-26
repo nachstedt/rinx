@@ -102,6 +102,10 @@ What the crate offers, so that the lowering can rely on it:
   spaces are left of the tab. A table cell is such a text too. A `\|` in it takes
   it apart, since the backslash belongs to the table: the pieces are of one line
   and are joined without a line ending.
+- `Text::of` makes a text of a string that stands nowhere in the document as it
+  is, such as a directive's title, and `TextPositions::offset_of` finds the byte
+  written at a place. With both, the `SourceMap` an interpreter has for its text
+  also places the markup in it.
 - Link definitions are returned beside the blocks, all of them in the order
   written, since the blocks do not depend on them. `LinkDefinitions` is the
   table the document's are entered in: labels are normalized, the first of a
@@ -160,6 +164,13 @@ place it stands in. Moving a directive up or down does not change its quote;
 tabs are expanded by column, so another indentation can.
 `InlineNode::RefusedRole` already does.
 
+What is recognised but not implemented (a footnote, and until the roadmap gets
+there directives, roles, front matter, targets and links into the project) is
+shown as written as well: a block as `Directive::RefusedSource`, a piece of a
+text as `InlineNode::RefusedRole`. Footnotes have a diagnostic code of their own,
+`footnote.unsupported`, the others share `markdown.unsupported` for as long as
+there are any.
+
 **What each construct becomes:**
 
 | Markdown | AST |
@@ -169,6 +180,8 @@ tabs are expanded by column, so another indentation can.
 | Indented code | a code block that is not highlighted, as MyST-Parser gives it `none` |
 | `(label)=` | `Node::Target` without a destination, standing for what follows |
 | `% comment`, `+++` | `Node::Comment` |
+| `# x` in a quote or list | `Directive::Rubric` |
+| HTML | `Node::RawHtml`, `InlineNode::RawHtml` |
 | `**x**`, `*x*`, `` `x` `` | `Strong`, `Emphasis`, `Literal` |
 | `![alt](file)` | `InlineNode::InlineImage`, in its paragraph |
 | Front matter | the document's metadata, as a leading field list is |
@@ -206,6 +219,12 @@ unknown in RST:
 - `:relative-images:` resolves the paths of images against the included file
   instead of the including one.
 - `:relative-docs: prefix` does the same for links starting with `prefix`.
+
+**Problems in inline text.** The inline scan returns nodes and has nowhere to
+report. A refused role therefore travels on its node, in either format. What
+leaves no node behind (a destination no link may lead to, markup nested too
+deeply) is kept in the document's `MarkdownState`, beside the link definitions,
+and reported after the block it stands in.
 
 **Messages** name a construct in the format of the text: `{rubric}`, not
 `.. rubric::`. One helper on `ParseCtx` spells it. The renderer, which suggests
@@ -268,6 +287,14 @@ that the two limits do not multiply on the stack. The lowering stops at 20
 levels too, so its own recursion is bounded. A container refuses to be read
 from an `.ast` that nests deeper. New containers join
 `crates/worker/tests/integration/nesting_depth.rs`.
+
+Two more limits keep a short text from making a large document, each 16 MiB per
+document, as for includes and substitutions. A link through a definition copies
+its address and title into the `.ast`, and is charged what they take there: a
+link that no longer fits is shown as written (`link.total-exceeded`). A table row may leave out cells, which the
+lowering fills in, as every later phase expects a row to be complete: a row whose
+cells no longer fit stays short (`table.markdown.total-exceeded`). markdown-it ends a table
+after 65,536 missing cells, but does not count over several.
 
 ### 6. Heading levels
 
@@ -555,9 +582,21 @@ refused field is reported and left out rather than failing.
     an RST escape.
 11. An image has the title the author gave it. Sphinx's HTML writer drops it.
 12. Smart quotes look past raw HTML: `<b>"x"</b>` gives “x”. Sphinx takes the
-    `>` for the character before the quote and gives ”x”.
+    `>` for the character before the quote and gives ”x”. Nor does a line
+    ending end the text a quote is set in, as in RST: it matters only for a
+    quote standing alone.
 13. An address in an autolink is shown as written. Sphinx sets dashes in it, so
     `<https://example.org/a--b>` shows an address that does not exist.
+14. The path of an image is taken as written: `![a](<my image.png>)` shows that
+    file. MyST-Parser percent-encodes it, and Sphinx looks for `my%20image.png`.
+15. An image's `alt` holds the text in backticks too, and a space for each line
+    ending. MyST-Parser leaves out the first and joins the lines.
+16. `![a]()` is shown as written and reported. Sphinx writes an `<img>` without
+    a source and reports the unreadable file.
+17. What MyST-Parser drops or refuses without a word is reported: cells for which
+    a table has no column, and a destination no link may lead to.
+18. A transition in a quote or a list is not reported, as in RST. docutils calls
+    it an error there, and draws it all the same.
 
 ## Alternatives considered
 

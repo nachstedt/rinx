@@ -9,12 +9,15 @@ use crate::document_head::DocumentHead;
 use crate::document_roles::{DocumentRoles, RolesInForce};
 use crate::headings::try_parse_heading;
 use crate::indent::strip_common_indent;
+use crate::myst::{MarkdownState, parse_markdown_blocks};
 use crate::nesting::MAX_NESTING;
 use crate::section_levels::SectionLevels;
 use crate::syntax_recorder::SyntaxRecorder;
 use crate::tab_expansion::{TabWidth, expand_tabs};
 use crate::vertical_whitespace::vertical_whitespace_as_spaces;
-use rinx_ast::{BlockKind, Diagnostic, DiagnosticCode, Directive, Document, Node, Span};
+use rinx_ast::{
+    BlockKind, Diagnostic, DiagnosticCode, Directive, Document, Node, SourceFormat, Span,
+};
 
 use super::block_quote::try_parse_block_quote;
 use super::bullet_list::try_parse_bullet_list;
@@ -35,8 +38,9 @@ use super::table::try_parse_grid_table;
 use super::target::try_parse_target;
 use super::transition::try_parse_transition;
 
-/// Parses an RST-formatted string into a [`Document`], beside the
-/// [`rinx_ast::SourceMap`] of where its markup was written.
+/// Parses a document into a [`Document`], beside the [`rinx_ast::SourceMap`] of
+/// where its markup was written. The suffix of `path` says its format: `.md` is
+/// `MyST` Markdown, anything else RST.
 ///
 /// `ctx` says how: the default domain bare constructs resolve in, the
 /// [`crate::ParseFileLoader`] a directive reads files through, the entity
@@ -197,13 +201,6 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
     };
     let ctx = templated_ctx.as_ref().unwrap_or(ctx);
 
-    // Every construct below measures columns in the expanded text, and the
-    // context tells them back in the file's own characters.
-    let expansion = expand_tabs(input, TabWidth::DEFAULT);
-    let tabbed_ctx = ctx.with_tab_columns(&expansion.columns);
-    let ctx = &tabbed_ctx;
-    let input = vertical_whitespace_as_spaces(&expansion.text);
-    let all_lines: Vec<&str> = input.lines().collect();
     let document_ctx = ctx.for_document(path);
     // One table per document: Sphinx forgets a `.. role::` when the document
     // ends, and it applies only from its definition onwards, which the
@@ -214,54 +211,13 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
     let whole_ctx = roles_ctx.with_syntax_recorder(&syntax);
     let head = DocumentHead::default();
     let whole_ctx = whole_ctx.with_document_head(Some(&head));
+    let markdown = MarkdownState::default();
+    let whole_ctx = whole_ctx.with_markdown_state(&markdown);
 
-    let mut section_levels: SectionLevels = SectionLevels::default();
-
-    let mut nodes = Vec::new();
-    // Fields the document opens with are read ahead of the prolog, which
-    // Sphinx inserts below them. Fields below a comment are read by
-    // `parse_blocks`, as Sphinx inserts the prolog above the comment.
-    let first = all_lines
-        .iter()
-        .take_while(|line| line.trim().is_empty())
-        .count();
-    let mut start = 0;
-    if let Some((consumed, shown)) = try_parse_metadata(
-        &all_lines,
-        first,
-        &mut section_levels,
-        &mut diagnostics,
-        &whole_ctx,
-    ) {
-        PendingNoqa::default().resolve(first, consumed, &mut diagnostics, &whole_ctx);
-        nodes.extend(shown);
-        start = first + consumed;
-    }
-    let ctx = &whole_ctx.nested(start, 0);
-
-    // `rst_prolog` and `rst_epilog`, each a segment of its own around the
-    // document's lines, sharing its section levels and role table — see
-    // `splice`.
-    nodes.extend(parse_spliced(
-        ctx.prolog(),
-        &mut section_levels,
-        &mut diagnostics,
-        ctx,
-    ));
-    nodes.extend(parse_blocks(
-        &all_lines[start..],
-        &mut section_levels,
-        &mut diagnostics,
-        ctx,
-    ));
-    if epilog == Epilog::Appended {
-        nodes.extend(parse_spliced(
-            ctx.epilog(),
-            &mut section_levels,
-            &mut diagnostics,
-            ctx,
-        ));
-    }
+    let mut nodes = match whole_ctx.format() {
+        SourceFormat::Rst => read_rst(input, epilog, &mut diagnostics, &whole_ctx),
+        SourceFormat::Markdown => read_markdown(input, &mut diagnostics, &whole_ctx),
+    };
 
     let mut index_id_counter = 0;
     super::index_ids::assign_index_ids(&mut nodes, &mut index_id_counter);
@@ -306,6 +262,76 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
     }
 }
 
+/// The blocks of `input`, a reStructuredText document, with those of the prolog
+/// and epilog around them.
+fn read_rst(
+    input: &str,
+    epilog: Epilog,
+    diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
+) -> Vec<Node> {
+    // Every construct below measures columns in the expanded text, and the
+    // context tells them back in the file's own characters.
+    let expansion = expand_tabs(input, TabWidth::DEFAULT);
+    let ctx = &ctx.with_tab_columns(&expansion.columns);
+    let input = vertical_whitespace_as_spaces(&expansion.text);
+    let all_lines: Vec<&str> = input.lines().collect();
+    let mut section_levels = SectionLevels::default();
+
+    let mut nodes = Vec::new();
+    // Fields the document opens with are read ahead of the prolog, which
+    // Sphinx inserts below them. Fields below a comment are read by
+    // `parse_blocks`, as Sphinx inserts the prolog above the comment.
+    let first = all_lines
+        .iter()
+        .take_while(|line| line.trim().is_empty())
+        .count();
+    let mut start = 0;
+    if let Some((consumed, shown)) =
+        try_parse_metadata(&all_lines, first, &mut section_levels, diagnostics, ctx)
+    {
+        PendingNoqa::default().resolve(first, consumed, diagnostics, ctx);
+        nodes.extend(shown);
+        start = first + consumed;
+    }
+    let ctx = &ctx.nested(start, 0);
+
+    // `rst_prolog` and `rst_epilog`, each a segment of its own around the
+    // document's lines, sharing its section levels and role table — see
+    // `splice`.
+    nodes.extend(parse_spliced(
+        ctx.prolog(),
+        &mut section_levels,
+        diagnostics,
+        ctx,
+    ));
+    nodes.extend(parse_blocks(
+        &all_lines[start..],
+        &mut section_levels,
+        diagnostics,
+        ctx,
+    ));
+    if epilog == Epilog::Appended {
+        nodes.extend(parse_spliced(
+            ctx.epilog(),
+            &mut section_levels,
+            diagnostics,
+            ctx,
+        ));
+    }
+    nodes
+}
+
+/// The blocks of `input`, a Markdown document.
+///
+/// A tab in it is no spaces but a character, which code keeps. `rst_prolog` and
+/// `rst_epilog` are not added: Sphinx's RST parser does that, which MyST-Parser
+/// does not go through.
+fn read_markdown(input: &str, diagnostics: &mut Diagnostics, ctx: &ParseCtx<'_>) -> Vec<Node> {
+    let lines: Vec<&str> = input.lines().collect();
+    parse_blocks(&lines, &mut SectionLevels::default(), diagnostics, ctx)
+}
+
 /// Parses `lines` as blocks, in document order.
 ///
 /// Blocks nested deeper than [`crate::nesting::MAX_NESTING`] are reported and
@@ -321,6 +347,9 @@ pub(crate) fn parse_blocks(
     let Some(ctx) = &ctx.one_level_deeper() else {
         return refuse_deep_blocks(lines, diagnostics, ctx);
     };
+    if ctx.format() == SourceFormat::Markdown {
+        return parse_markdown_blocks(lines, section_levels, diagnostics, ctx);
+    }
     let mut nodes = Vec::new();
     let mut i = 0;
     let mut pending_noqa = PendingNoqa::default();
@@ -381,18 +410,28 @@ fn refuse_deep_blocks(
     let Some(first) = lines.iter().position(is_written) else {
         return Vec::new();
     };
+    let source = strip_common_indent(&lines[first..]).trim_end().to_string();
+    let written = written_extent(lines, first, lines.len() - first, ctx);
+    vec![Node::Directive {
+        directive: refuse_deep_source(source, ctx.line_span(first, lines[first]), diagnostics),
+        block: ctx.record_block_lines(written),
+    }]
+}
+
+/// The error block quoting `source`, blocks nested too deeply to be parsed,
+/// reported at `first_line`.
+pub(crate) fn refuse_deep_source(
+    source: String,
+    first_line: Option<Span>,
+    diagnostics: &mut Diagnostics,
+) -> Directive {
     let message = format!("blocks nested more than {MAX_NESTING} deep; shown as written");
     diagnostics.push(Diagnostic::at(
         DiagnosticCode::BlockDepthExceeded,
         message.clone(),
-        ctx.line_span(first, lines[first]),
+        first_line,
     ));
-    let source = strip_common_indent(&lines[first..]).trim_end().to_string();
-    let written = written_extent(lines, first, lines.len() - first, ctx);
-    vec![Node::Directive {
-        directive: Directive::RefusedSource { source, message },
-        block: ctx.record_block_lines(written),
-    }]
+    Directive::RefusedSource { source, message }
 }
 
 /// Reads the field list at line `i` as the document's metadata, when nothing

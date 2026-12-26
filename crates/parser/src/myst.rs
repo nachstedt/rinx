@@ -1,0 +1,33 @@
+//! Lowering Markdown: from the syntax tree of [`rinx_markdown`] to the nodes
+//! reStructuredText is parsed into. `docs/decisions/054-myst-markdown.md`
+//! says what each construct becomes.
+//!
+//! The rest of the parser reaches Markdown through two functions, each called
+//! by the one that reads the same kind of text in either format:
+//! [`parse_markdown_blocks`] by `parse_blocks`, [`read_markdown_text`] by the
+//! inline scan. What nothing gives a meaning yet is shown as written and
+//! reported.
+
+mod blocks;
+mod code;
+mod headings;
+mod inlines;
+mod links;
+mod places;
+mod refused;
+mod state;
+mod tables;
+mod transitions;
+
+#[cfg(test)]
+mod inline_pipeline_tests;
+#[cfg(test)]
+mod pipeline_tests;
+#[cfg(test)]
+mod position_tests;
+#[cfg(test)]
+mod test_support;
+
+pub(crate) use blocks::parse_markdown_blocks;
+pub(crate) use inlines::{markdown_name, read_markdown_text};
+pub(crate) use state::MarkdownState;
