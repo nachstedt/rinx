@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>43. The directives are a table, and one reader splits every block — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 43. Table of directives"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="043-directive-table.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="043-directive-table.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="043-directive-table.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="043-directive-table.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="043-directive-table.html#alternatives-considered">Alternatives considered</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="043-directive-table.html#not-done">Not done</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="042-preview-diagrams.html">&larr; 42. The preview draws diagrams with PlantUML’s JavaScript build</a>
+        <a class="next" href="044-role-table.html">44. The roles are a table, and each pattern is built from its spec &rarr;</a>
+      </nav>
+      
+      <h1 id="the-directives-are-a-table-and-one-reader-splits-every-block">43. The directives are a table, and one reader splits every block</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>Roadmap #25 is directive and option completion in the editor. Its known risk
+was that no table of directives existed: the dispatcher was a chain of
+<code>if name == …</code> arms, the names an entity schema may not take were a second
+hand-kept list beside it (<code>BUILTIN_DIRECTIVE_NAMES</code>), and each of ~36
+directive parsers split its own block into argument, options and content —
+<code>unindent_body_lines</code>, <code>scan_option_lines</code>, <code>ctx.nested(body_start, 0)</code> —
+with the reStructuredText surface (the marker line, indentation) spread across
+all of them. A completion list built from a second copy would drift from what
+the parser accepts, and MyST, a planned second syntax, would have had to
+re-implement every directive.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="the-spec-is-data-beside-its-parser">The spec is data, beside its parser</h3>
+<p>Each directive module holds a <code>DirectiveSpec</code> (<code>toctree.rs</code>’s <code>SPEC</code>, …):
+its names and purpose, the arguments it takes, whether it takes content, and
+its options — whether it takes any is derived from them. It is built from the leaf
+<code>spec/vocabulary.rs</code> alone and holds no behaviour, so any reader of any
+syntax, completion and documentation can share it.</p>
+<h3 id="a-registry-pairs-each-spec-with-its-interpreter">A registry pairs each spec with its interpreter</h3>
+<p><code>spec/registry.rs</code>’s <code>DIRECTIVES</code> lists one entry per directive: its spec and
+its <code>interpret_*</code>, of one shared signature over a <code>DirectiveInvocation</code>. The
+dispatcher finds a written name’s entry and calls its interpreter. A directive
+is identified by its spec, so there is no enum of directive kinds to keep in
+step with the names. A module whose spec and interpreter are missing from the
+list is dead code, which <code>cargo clippy</code> refuses — the completeness the
+exhaustive <code>match</code> of an earlier draft gave. <code>is_builtin_directive_name</code> is
+derived from the list plus two tables of the vocabularies resolved against the
+default domain: <code>OBJECT_DIRECTIVES</code> and <code>SCOPE_DIRECTIVES</code>.</p>
+<h3 id="reading-the-syntax-is-one-reader-interpreting-is-one-function-per-directive">Reading the syntax is one reader; interpreting is one function per directive</h3>
+<p><code>directives/rst_block/reader.rs</code> reads a reStructuredText block into an invocation by
+docutils’ own rule (<code>RSTState.parse_directive_block</code>,
+<code>parse_directive_arguments</code>, docutils 0.21.2): the text after the <code>::</code> and the
+indented lines below it form the block; when the directive takes arguments or
+options, the argument block runs to the first blank line and its options, from
+the first field marker on, are taken off its end; a directive taking no
+argument reads the text left there as the start of its content; the argument
+block splits on whitespace, the last argument keeping the rest under
+<code>final_argument_whitespace</code>. The block’s shared indentation is stripped, as
+docutils strips the smallest one. Every interpreter reads the invocation, never
+the source, so a MyST reader producing the same invocation reuses every one.</p>
+<p>What were special cases are instances of the rule: content on an admonition’s
+marker line, the generic admonition’s title, a version change’s second
+argument, a domain object’s signatures continued below the marker — Sphinx’s
+<code>ObjectDescription</code> takes one argument keeping the rest, split into one
+signature per line — and an <code>.. index::</code>’s entries.</p>
+<h3 id="the-shapes-are-transcribed">The shapes are transcribed</h3>
+<p>Each shape is read from the directive’s class in docutils 0.21.2, Sphinx 9.0.4,
+sphinx-design 0.7.0, sphinx-needs 9.1.0, sphinxcontrib-plantuml 0.31 or
+sphinx-simplepdf 1.7.0 (<code>required_arguments</code>, <code>optional_arguments</code>,
+<code>final_argument_whitespace</code>, <code>option_spec</code>, <code>has_content</code>). Where this build
+accepts something else, the spec states what it accepts: <code>.. entity-table::</code>
+and <code>.. entity-flow::</code> take no argument, <code>.. entity-flow::</code> and
+<code>.. entity-sequence::</code> no content, <code>.. entity-update::</code> content sphinx-needs’
+<code>needextend</code> does not, and <code>.. role::</code> reads its role as an argument where
+docutils reads the content’s first line — which splits a block identically.</p>
+<h3 id="a-shape-error-is-reported-and-the-directive-read-anyway">A shape error is reported, and the directive read anyway</h3>
+<p>Where docutils discards a directive — too few arguments, surplus words without
+<code>final_argument_whitespace</code>, content for a directive taking none — this build
+reports it under one of three shared codes, <code>directive.missing-argument</code>,
+<code>directive.too-many-arguments</code> and <code>directive.content-not-permitted</code>, and reads
+the directive from what was written: a missing argument is absent, surplus
+words are ignored, refused content is not interpreted. The codes each
+directive had for the same mistake are removed rather than aliased
+(<code>directive.version-argument-missing</code>, <code>directive.title-argument-missing</code>,
+<code>directive.namespace-push-argument-missing</code>, <code>image.missing-uri</code>,
+<code>image.content-not-allowed</code>, <code>sectnum.unexpected-argument</code>,
+<code>include.missing-path</code>, <code>needimport.missing-path</code>,
+<code>button-link.missing-target</code>, <code>if-builder.missing-builder</code>,
+<code>code-block.empty-language</code>, <code>default-role.unexpected-content</code>), since the
+mistake is the same whichever directive it is written in. A directive refusing
+content may still say what to write instead: the shape’s <code>content_hint</code>,
+appended to the refusal (<code>.. image::</code> points at <code>.. figure::</code>,
+<code>.. entity-flow::</code> at <code>:filter:</code> and <code>.. entity-diagram::</code>).</p>
+<p>One leniency is this build’s own: text directly below the options, before a
+blank line, starts the content, where docutils refuses the block as an invalid
+option block.</p>
+<h3 id="options-are-an-enum-per-directive-generated-from-one-table">Options are an enum per directive, generated from one table</h3>
+<p>Each directive declares its options with <code>directive_options!</code>
+(<code>directives/options/declare.rs</code>), one row per option: its variant, its spellings —
+the canonical one first, an alias beside it (<code>link_types</code>, <code>link-types</code>) — what
+its value is (<code>OptionValue</code>: a flag, text, a length, a choice computed from the
+enum the value is read into, …) and what it does in one sentence. The macro
+generates the enum, its lookup by spelling, and the <code>OptionSpec</code>s the spec’s
+<code>options</code> field holds. A shared set — the five table presentation options, the
+code blocks’ common ones, a picture’s, the chart figure options, the
+object-description flags, sphinx-needs’ shorthand filters — is an enum of its
+own, included as a wrapped variant (<code>Table(TableOption)</code>), so one reader
+handles it for every directive taking it.</p>
+<p><code>classify_options</code> turns the invocation’s option lines into the enum, and the
+parser matches on it with no <code>_</code> arm: an option listed and not read, or read
+and not listed, does not compile, and completion cannot offer an option the
+parser does not take.</p>
+<p>An option the reference implementation takes and this build does not is a row
+too, written <code>_ =&gt; (["name"], Value, "doc", advice)</code>: it has no variant, so no
+parser reads it, and <code>classify_options</code> reports it as
+<code>directive.unsupported-option</code> with the advice — what to write instead — while
+completion still knows the name. Every other option is
+<code>directive.unknown-option</code>. Both are one code whichever directive it is
+written in, for the reason the argument codes are: the mistake is the same.
+The per-directive codes are removed rather than aliased
+(<code>directive.toctree-unknown-option</code> and eleven siblings, <code>include.</code>,
+<code>doctest.</code>, <code>uml.</code> and <code>needimport.unknown-option</code>,
+<code>doctest.option-not-supported</code>, the five <code>*.unsupported-option</code> codes,
+<code>uml.save-unsupported</code>, <code>uml.option-needs-template</code>), superseding what
+ADR-012, ADR-014, ADR-016, ADR-018, ADR-020 and ADR-021 say about them.</p>
+<p>The option sets are transcribed from the same classes as the shapes. Where one
+spelling serves several directives with different options, the spec is split:
+<code>.. code-block::</code> and <code>.. code::</code>, the plain and the templated diagrams, and
+the doctest directives (<code>doctest</code>/<code>testoutput</code>, <code>testcode</code>,
+<code>testsetup</code>/<code>testcleanup</code>) each have one per option set.</p>
+<h3 id="a-row-names-the-type-its-value-is-read-into">A row names the type its value is read into</h3>
+<p>A row may name a type, and its variant then carries the value, parsed:
+<code>Align(ImageAlign) =&gt; (["align"], EntityFlowInvalidAlign, "Where the chart sits.")</code>. The type implements <code>OptionValueType</code> (<code>directives/option_value.rs</code>):
+it reads a written value or says why it is none, and it says what completion
+offers, so what is offered and what is accepted cannot drift apart — before,
+a row’s <code>Choice</code> list and the arm’s <code>ImageAlign::parse</code> were two statements of
+it, and disagreed (six values offered, three accepted). <code>classify_options</code>
+reads each value and reports one that does not read on its line, under the
+row’s code or, when the row names none, the shared
+<code>directive.invalid-option-value</code>, in one shape: <code>{directive}: :{name}: {problem}</code>. The interpreter still receives one <code>(option, line)</code> pair per line
+written and keeps its exhaustive <code>match</code>; a bad value never reaches it.</p>
+<p>A value that does not read and was not written at all is a missing value,
+reported as <code>directive.empty-option-value</code> whichever option it is: one
+mistake, one code. That replaces sixteen codes of their own
+(<code>toctree.empty-name</code>, <code>math.empty-label</code>, <code>sectnum.empty-prefix</code>, the eight
+<code>*.empty-option-value</code>, …), and lets an option whose emptiness used to have a
+code apart from its other failures — grid’s <code>:margin:</code>, dropdown’s <code>:icon:</code> —
+be typed like any other.</p>
+<p>Two mistakes of the option block are reported centrally too, and the line is
+still handed over, so what it means stays the directive’s to decide:</p>
+<ul>
+<li><p>an option written again under the same spelling is
+<code>directive.duplicate-option</code>, which docutils refuses outright. Two spellings
+of one option are no repeat: docutils keys options by spelling, and CPython
+writes <code>:noindex:</code> and <code>:no-index:</code> together on purpose, for two Sphinx
+versions;</p>
+</li>
+<li><p>a flag written with a value is <code>directive.flag-with-value</code>, which docutils’
+<code>directives.flag</code> refuses; the flag still applies.</p>
+</li>
+</ul>
+<p>The value types are written once and shared: text, counts, a <code>DepthLimit</code>
+whose zero means unlimited (<code>:maxdepth:</code>, both <code>:depth:</code>s), a non-empty text
+or label, classes, a percentage, a length, a boolean, every choice enum the
+AST already has, and <code>Located&lt;T&gt;</code> for a value checked later against what only
+the content says — <code>:widths:</code> against the column count, now reported on the
+<code>:widths:</code> line, and <code>:emphasize-lines:</code> against the block’s lines.</p>
+<p>A value is still read by its directive, from the line handed over with a
+variant that carries none, where one type cannot say what is valid:</p>
+<ul>
+<li><p>the valid values depend on where the directive stands (an image’s <code>:align:</code>
+inside a substitution, a role’s <code>:language:</code> on its base);</p>
+</li>
+<li><p>one option has two failure codes for two written values (the CSV dialect
+characters: not a character, and not ASCII);</p>
+</li>
+<li><p>the reading needs the schema, reports several things, or keeps the text for
+a later step (filters, relations, columns, <code>:labels:</code>, <code>:extra:</code>, doctest’s
+<code>:options:</code>, a <code>:caption:</code> whose bare form <code>.. literalinclude::</code> reads);</p>
+</li>
+<li><p>a shared group answers to its owner’s codes (the chart figure options).</p>
+</li>
+</ul>
+<h3 id="a-spec-says-when-it-takes-options-beyond-the-listed-ones">A spec says when it takes options beyond the listed ones</h3>
+<p><code>DirectiveSpec::accepts_further</code> marks a directive whose interpreter reads
+option lines beyond the ones it lists: <code>.. entity-update::</code> lists <code>:strict:</code>
+and reads every other line as a field mutation checked against the schema,
+and <code>.. needservice::</code> takes whatever options the external service defines.
+A spec takes options exactly when it declares some or accepts further ones
+(<code>DirectiveSpec::takes_options</code>), so the two cannot disagree; a registry test
+checks that only those two accept further ones.</p>
+<h3 id="every-directive-has-a-spec">Every directive has a spec</h3>
+<p>The directives whose name is not fixed have specs too, so the reader splits
+every block by a spec, and completion lists every directive from one kind of
+record:</p>
+<ul>
+<li><p><strong>A domain object</strong> has a static spec per object type, beside its parser
+(<code>py/function.rs</code>’s <code>FUNCTION_SPEC</code>, …), its options the type’s option enum.
+Its names are the bare spellings in its domain (<code>function</code>; <code>member</code> and
+<code>var</code>): <code>OBJECT_DIRECTIVES</code> pairs each object type with the domain it is
+qualified in, and the names are the spec’s, never a second list. The scope
+directives (<code>.. py:currentmodule::</code>, <code>.. c:namespace::</code>, …) likewise, taking
+no options. <code>domain_directive_specs</code> lists both with their domain, so a
+caller resolves <code>function</code> against the default domain as the dispatcher
+does.</p>
+</li>
+<li><p><strong>An entity type’s</strong> spec is the schema’s, known only once it loads. A spec
+is therefore <code>DirectiveSpec&lt;'a&gt;</code>, a built-in’s <code>'static</code>, and an entity
+type’s is lent by an <code>EntitySpec</code> built from the <code>EntityType</code>: <code>:id:</code>, then
+its attributes and relations as options, borrowing their names and labels.
+A type’s sections are directives written in its content, not options, so
+they are not listed. A choice the schema declares is
+<code>OptionValue::Declared</code>, borrowing the type’s list, where a built-in’s
+choice is computed from an enum. The dispatcher builds the spec where it
+reads the block, rather than once beside the schema: it is a handful of
+borrowed records, and building it there keeps <code>ParseCtx</code> and every caller
+constructing one unchanged.</p>
+</li>
+</ul>
+<p>Two consequences shape the vocabulary. An option is a canonical <code>name</code> and
+its <code>aliases</code> rather than one list of spellings, so an entity’s option borrows
+its name from the schema with no list to own; and a spec’s options are an
+<code>OptionSet</code> of its own options and the shared groups, so an entity’s own list
+needs no slice of groups beside it.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>Text directly below a marker continues the argument of a directive taking
+one, as in docutils. Measured: CPython’s <code>Doc/</code> writes it 3400 times, every
+one a version change’s explanation or an <code>.. index::</code>’s further entries —
+both readings this build already had — and never for a directive whose
+content would become its argument; this repository’s documents likewise.
+<code>//examples:site</code> builds byte-identical.</p>
+</li>
+<li><p>An argument may wrap onto the next line, for every directive taking one:
+<code>.. button-link::</code> (ADR-018’s point 5 is superseded) and an image’s address,
+which, as docutils’ <code>directives.uri</code>, drops unescaped whitespace and keeps an
+escaped space.</p>
+</li>
+<li><p><code>.. py:module::</code> with a line directly below it reports the surplus words
+docutils refuses, rather than reading them as content; <code>.. index::</code> without
+an argument, <code>.. highlight::</code> without a language and <code>.. currentmodule::</code>
+without a module report the missing argument.</p>
+</li>
+<li><p><code>.. glossary::</code>, <code>.. index::</code> and the entity directives read their options
+through the reader, so an option they take none of is reported.</p>
+</li>
+<li><p>No directive splits its own block any more. <code>collect_argument_continuation_lines</code>,
+<code>directive_content</code> and <code>take_option_block</code> are gone.</p>
+</li>
+<li><p>An option an admonition, <code>.. seealso::</code> or an entity view does not take was
+ignored silently and is now reported; so are <code>:class:</code> and <code>:name:</code> on an
+admonition, which Sphinx takes and this build does not draw.</p>
+</li>
+<li><p><code>.. py:method::</code> reads <code>:abstract:</code> as Sphinx does, a spelling of
+<code>:abstractmethod:</code>; <code>:setup:</code> on a <code>.. needimport::</code>, which sphinx-needs 9.1
+does not take, is unknown rather than unsupported.</p>
+</li>
+<li><p>Typed values: the value messages take the shared shape, a <code>:widths:</code> list
+of the wrong length is reported on its own line, and about thirty
+hand-written value checks and their helpers are gone
+(<code>parse_positive_depth</code>, <code>parse_widths_option</code>, <code>parse_positive_integer</code>,
+per-directive <code>report_invalid_choice</code>s). CPython’s <code>lsp --check</code> is
+unchanged, diagnostic for diagnostic, and <code>//examples:site</code> builds
+byte-identical.</p>
+</li>
+<li><p>The options measured the same way as the reader below: CPython’s warnings
+are unchanged, 2628, and identical diagnostic for diagnostic but for 159
+<code>:no-typesetting:</code> on an object, now <code>directive.unsupported-option</code> where it
+was unknown; <code>//examples:site</code> builds byte-identical.</p>
+</li>
+<li><p>Measured with <code>rinx lsp --check</code> over CPython’s <code>Doc/</code> (556 documents, in
+10 s before and after): one warning more, 2628 against 2627 — a
+<code>.. availability::</code> in <code>library/socket.rst</code> written at a smaller indent
+than the rest of its <code>.. data::</code> body, which the shared indent now reads as
+docutils does instead of losing it — and three directives inside
+<code>.. list-table::</code> cells reported on their own line, two lines lower than
+before, since a list table’s content is now positioned below its options.</p>
+</li>
+</ul>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<ul>
+<li><p><strong>A mirror table for the editor, checked by tests.</strong> An option the parser
+accepts and the table omits would go unnoticed; the table must be the
+parser’s own.</p>
+</li>
+<li><p><strong>Directive families as dispatch groups</strong> (marker content, splicing, …),
+then <strong>a flat enum of kinds.</strong> Both existed in earlier drafts. The families
+mixed a real difference in calling convention with a split made only to keep
+a <code>match</code> short, and the enum named every directive a second time; with one
+invocation and a registry entry, neither is needed.</p>
+</li>
+<li><p><strong>The parse function inside the spec.</strong> It would tie the spec to behaviour,
+and to one syntax.</p>
+</li>
+<li><p><strong>Exceptions for the quirky directives.</strong> Every one turned out to be an
+instance of docutils’ rule.</p>
+</li>
+</ul>
+<h2 id="not-done">Not done</h2>
+<ul>
+<li><p>Completion itself, which reads these specs (roadmap #25).</p>
+</li>
+<li><p>An entity <em>section</em> inside an entity, and a substitution definition’s inner
+directive, still split their own block.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="042-preview-diagrams.html">&larr; 42. The preview draws diagrams with PlantUML’s JavaScript build</a>
+        <a class="next" href="044-role-table.html">44. The roles are a table, and each pattern is built from its spec &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

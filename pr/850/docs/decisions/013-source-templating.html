@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13. Templated sources: rendering an .rst as Jinja before parsing it — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 13. Jinja templates"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="013-source-templating.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="013-source-templating.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="013-source-templating.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="013-source-templating.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="013-source-templating.html#narrowings">Narrowings</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="012-entity-diagrams.html">&larr; 12. Diagrams over the entity graph, and moving compilation behind the index</a>
+        <a class="next" href="014-entity-flow.html">14. Flowcharts of the entity graph &rarr;</a>
+      </nav>
+      
+      <h1 id="templated-sources-rendering-an-rst-as-jinja-before-parsing-it">13. Templated sources: rendering an <code>.rst</code> as Jinja before parsing it</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>Real Sphinx projects template their documents, and there is no Sphinx feature
+for it. What they do instead is connect the <code>source-read</code> event in <code>conf.py</code>
+and run every file through Jinja2 on its way to docutils — the recipe from Eric
+Holscher’s “Integrating Jinja with RST”, reached for to share a boilerplate
+header, to generate repetitive sections from data, or to vary a page by build.</p>
+<p>useblocks’ sphinx-needs demo — the corpus <code>bazel run //scripts:benchmark_entities</code>
+builds — opens 24 of its 31 documents with exactly two lines:</p>
+<div class="highlight-none notranslate">
+<div class="highlight hl-code"><pre>
+{% set page="index.rst" %}
+{% include "demo_page_header.rst" with context %}</pre></div>
+</div>
+<p>rinx cannot run a <code>conf.py</code>, and will not: a documentation build whose
+inputs are arbitrary Python is not a build Bazel can cache. Before this change
+the two lines were not recognised as anything, so they parsed as the prose they
+literally are and shipped as a stray <code>{% ... %}</code> paragraph at the top of 24
+pages, with the shared header they exist to pull in appearing on none of them.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="the-transform-is-a-declared-feature-and-it-is-opt-in">The transform is a declared feature, and it is opt-in</h3>
+<p><code>rinx_library</code> gains <code>jinja = True</code> and a <code>jinja_context</code> string dict,
+which is the <code>html_context</code> a Sphinx project passes to the same render. The
+flags reach <code>parse</code> and <code>preview</code> as <code>--jinja</code> and <code>--jinja-context k=v ...</code>,
+through the <code>ParseInputs</code> both already share.</p>
+<p>Opt-in rather than always on, unlike the extension directives of ADR 11. A
+directive name is a construct nobody writes by accident; <code>{{</code> and <code>{%</code> are
+ordinary characters, and a page <em>about</em> templating — the CPython corpus has
+several — would become a syntax error. Within an opted-in library the same
+concern is handled by a cheaper rule: a document holding no Jinja delimiter at
+all is not rendered, so only the documents that use the feature are subject to
+it.</p>
+<h3 id="the-templates-are-parse-data-and-nothing-new">The templates are <code>parse_data</code>, and nothing new</h3>
+<p>A template is a file the parser reads while parsing, which is the exact
+definition of <code>parse_data</code> (ADR 8). It joins the parse action’s inputs, an
+undeclared one is absent from the sandbox and fails the build, and — the same
+trap <code>.. include::</code> has — a template listed in <code>srcs</code> as well would be
+published as a page of its own. No fifth dependency mechanism was added.</p>
+<h3 id="a-template-name-resolves-from-the-source-root">A template name resolves from the source root</h3>
+<p>This is the one place where <code>{% include %}</code> and <code>.. include::</code> deliberately
+disagree. A <code>.. include::</code> resolves against the file it is written in, as
+docutils does. A template name resolves against the <strong>source root</strong>, as Jinja
+does: the <code>FileSystemLoader</code> a <code>conf.py</code> builds is rooted at the Sphinx source
+directory, so a project’s shared header is named the same way from every
+document however deep — which is what the corpus’s 24 documents rely on.</p>
+<h3 id="the-rendered-source-is-never-materialized">The rendered source is never materialized</h3>
+<p>It lives inside the parse action, between the read and the parse, and dies with
+the process. Making it a pipeline phase of its own would mean emitting two
+files — the rendered <code>.rst</code> and a serialized line map, which cannot be
+reconstructed from the text — to split a microsecond transform off an action
+that already reads the same inputs. There is no cache firewall to win here, the
+way there is for the doctest plans (ADR 2) or the embedded image assets
+(ADR 7): both actions would take identical inputs.</p>
+<p><code>parse</code> takes <code>--dump-rendered &lt;path&gt;</code> for the times somebody needs to see it
+(<code>-</code> writes to standard output). No Bazel rule passes it, and <code>preview</code> does
+not have it: its standard output <em>is</em> the page the editor reads.</p>
+<h3 id="every-rendered-line-remembers-where-it-was-written">Every rendered line remembers where it was written</h3>
+<p>This is the part that is not “call MiniJinja”.</p>
+<p>A Jinja pass moves lines. An <code>{% include %}</code> splices a whole file in, so
+everything below it shifts by however long that file is, and <code>MiniJinja</code> offers
+no source map. Ignoring that would break more than a warning’s cosmetics: the
+parser’s positions, <code>.. noqa:</code> suppression, and the <code>Span</code> stored on every AST
+node for the <em>renderer</em> to report a broken <code>:ref:</code> against in a different
+process all run through those numbers. ADR 8’s rule applies unchanged —
+confidently wrong is worse than positionless — but positionless would cost 24
+pages every line number they have.</p>
+<p>So <code>rinx_template</code> injects a <code>(template, line, column)</code> marker at the start of
+every line that does not begin inside a tag, and wherever output text resumes
+after a tag mid-line, renders, and reads the markers back off the output. Two
+rules decide the rest:</p>
+<ul>
+<li><p><strong>The last marker on a rendered line wins.</strong> An <code>{% include %}</code> on its own
+line renders as that line’s marker immediately followed by the included
+file’s first line and its marker; the text visible there is the included
+file’s, so that is what it is attributed to.</p>
+</li>
+<li><p><strong>A line with no marker inherits the one above it</strong>, unchanged rather than
+incremented: it was produced by a construct spanning several lines, and the
+construct is the thing worth pointing at.</p>
+</li>
+</ul>
+<p><code>ParseCtx</code> gains that map, and it is not an offset. <code>Origin</code> is affine and
+composes through every nested parse; a template map cannot, so it is consulted
+once, at the end of <code>ParseCtx::position</code>, after every nested offset has been
+added. <code>position</code> therefore returns a <code>SourcePoint</code> — a position <em>and</em> the file
+it was measured in — and building a <code>Span</code> moved onto it as <code>SourcePoint::to</code>.
+That keeps ADR 8’s invariant intact in a stronger form: a span cannot be
+measured in one file and named after another, because the file arrives already
+attached to the point.</p>
+<p>An <code>.. include::</code> fragment is <strong>not</strong> Jinja-rendered — Sphinx’s <code>source-read</code>
+fires for documents, not for transcluded text — so <code>ParseCtx::included</code> clears
+the map and positions restart at line 1 of that file, exactly as before.</p>
+<h3 id="a-template-that-will-not-render-is-a-diagnostic-not-a-failure">A template that will not render is a diagnostic, not a failure</h3>
+<p>The parse then continues on the <em>unrendered</em> text. A broken template costs the
+page its expansion and nothing else, which is the error-resilience the whole
+parser is written for and what the live preview needs over a half-typed
+document. Seven codes in the <code>jinja.*</code> family name the cases. The one thing
+that does fail the build is a template that could not be <em>read</em>, and that
+happens through the machinery <code>parse_data</code> already had: the loader records the
+failure, and <code>cmd_parse</code> refuses to write an <code>.ast</code> when it did.</p>
+<h3 id="a-template-has-limits">A template has limits</h3>
+<p>The language server parses pages that somebody else wrote, and a few characters
+ask for any amount of work: <code>1 in [2] * 10**15</code>, or a loop that doubles a text.
+<code>render_marked</code> therefore sets MiniJinja’s <em>fuel</em>, which since 3.1 pays for the
+memory and the work of operators and filters as well as for instructions. The
+page gets 4,000,000 of it. That is half a second of loops in a debug build, or
+256 MB. For comparison, a page of 1 MB with one tag takes 20,000, and a loop that
+writes a table of 10,000 rows and 10 columns takes 1,300,000. The largest page of
+CPython has 0.24 MB, and what a page may become is limited to 8 MB. A page that
+goes beyond is reported as <code>jinja.render-error</code>.</p>
+<p>Fuel leaves some things open, and rinx bounds two of them:</p>
+<ul>
+<li><p><strong>Writing out a value on the page.</strong> It is charged once it is written, though
+<code>[[0] * 10**5] * 10**5</code> is short. So a formatter charges for the contents first,
+and refuses more than 100 levels or a namespace that holds itself. The filters
+<code>string</code> and <code>join</code> do the same.</p>
+</li>
+<li><p><strong>The stack that a long expression takes.</strong> <code>a|e|e|e…</code> is parsed in a loop, but
+walked by recursion, and MiniJinja counts only brackets and blocks. <code>scan</code> counts
+the tokens since the last comma in all brackets that are open. This is at least
+the depth of the syntax tree, and a long table of data does not add up. With the
+open blocks and their <code>{% elif %}</code>s, 1,000 may lie within each other, which a
+debug build reads on 1.5 MB. A thread has 2 MB.
+<code>scan</code> has to see the same tokens as MiniJinja for this: a line break separates
+two names, <code>1if</code> is two tokens, <code>}}</code> may close two mappings, and nothing but
+<code>{% endraw %}</code> counts in a raw block.</p>
+</li>
+</ul>
+<p>Two things stay open, and a short template is enough for either:</p>
+<ul>
+<li><p><strong>Writing out a value elsewhere.</strong> <code>~</code>, and any other filter that takes a text,
+such as <code>upper</code>, <code>e</code> or <code>format</code>, writes out a list without paying first, and <code>==</code>
+compares one so. <code>'x' ~ [[0] * 10**5] * 10**5</code> had not ended after 90 seconds. With
+a namespace that holds itself, <code>~</code> and <code>==</code> overflow the stack.</p>
+</li>
+<li><p><strong>Dropping a value.</strong> A list in a list, 20,000 times, which a loop can build in a
+<code>namespace()</code>, overflows the stack when it is dropped.</p>
+</li>
+</ul>
+<p>MiniJinja has no hook for its operators or for the drop. A filter can be replaced,
+but only one by one.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p><code>rinx_template</code> is a new leaf crate, a peer of <code>rinx_cdecl</code>
+and <code>rinx_filter</code>: a text-to-text step that depends on nothing of
+ours and learns what it cannot do itself through an injected
+<code>TemplateLoader</code>, which <code>rinx_parser</code> implements over the file loader
+an <code>.. include::</code> already reads through.</p>
+</li>
+<li><p>The live preview gets the feature for free, since it shares <code>ParseInputs</code> —
+though the VS Code extension cannot yet <em>discover</em> that a site’s library sets
+<code>jinja = True</code>, so a previewed template renders only when the setting is
+passed by hand.</p>
+</li>
+<li><p>On the benchmark corpus the stray preamble paragraphs are gone, the shared
+header is spliced into all 24 documents, and <code>if-builder: 24</code> now appears in
+the unsupported-directive tally: the header’s body is behind
+<code>.. if-builder:: html</code> (sphinx-simplepdf’s), and an unknown directive never
+parses its body. Supporting it is a separate change.</p>
+</li>
+</ul>
+<h2 id="narrowings">Narrowings</h2>
+<ul>
+<li><p><strong>Whitespace-control modifiers (<code>{%-</code>, <code>-%}</code>) are refused</strong> with
+<code>jinja.whitespace-control</code>. A line marker is not whitespace, so it would
+defeat the trim they ask for, and in reStructuredText a silently changed
+indent changes what a block contains.</p>
+</li>
+<li><p><strong>A template name must be a quoted literal</strong>
+(<code>jinja.dynamic-template-name</code>). Every file an action reads is declared
+before it runs, so a name that only exists mid-render could never be one of
+them — it would fail inside the sandbox instead, which is a worse place to
+learn it.</p>
+</li>
+<li><p><strong>An undefined value is reported</strong> (<code>jinja.undefined-value</code>), where Jinja2
+substitutes the empty string. A page silently missing a value it asked for
+looks finished, is wrong, and leaves nothing to grep for.</p>
+</li>
+<li><p><strong>Templates resolve by the name written</strong>, globally: two documents writing
+the same include name mean the same template.</p>
+</li>
+<li><p><strong>Columns are exact on the line a rendered line is attributed to.</strong> A
+marker also names a column and is injected wherever output text resumes
+after a tag mid-line, so a <code>{{ }}</code> whose value is shorter or longer than
+itself does not shift what follows it. Text <em>produced</em> by a tag is measured
+from where the tag starts. Inside a <code>{% set name %}…{% endset %}</code> capture no
+such marker is injected — it would become part of the captured value — so
+there columns are rendered-text columns, as are those of a rendered line
+mixing text from two written lines, which only the winning line’s markers
+measure.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="012-entity-diagrams.html">&larr; 12. Diagrams over the entity graph, and moving compilation behind the index</a>
+        <a class="next" href="014-entity-flow.html">14. Flowcharts of the entity graph &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
