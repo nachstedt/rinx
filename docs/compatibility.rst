@@ -1035,11 +1035,13 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
      - 🔶
      - - ``alert``, ``amsmath``, ``attrs_block``, ``attrs_image``, ``attrs_inline``,
          ``colon_fence``, ``deflist``, ``dollarmath``,
-         ``gfm_autolink``, ``linkify``, ``replacements``, ``smartquotes``,
+         ``gfm_autolink``, ``html_admonition``, ``html_image``, ``linkify``, ``replacements``, ``smartquotes``,
          ``strikethrough``, ``substitution`` and ``tasklist``. Any other is refused with
          the reason.
        - An attribute that changes nothing is reported, such as ``{foo=1}`` behind a
          link, or one above a formula or a directive.
+       - ``html_admonition`` reads a ``<div>`` that has its ``</div>`` before the next
+         blank line. Any other stays HTML, which Sphinx ends at the blank line.
        - Content between colons may start with ``---``, a line or a heading.
          Sphinx takes it for front matter and leaves it out.
        - ``strikethrough`` gives no warning. Sphinx warns at each struck text

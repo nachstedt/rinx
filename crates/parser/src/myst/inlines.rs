@@ -232,7 +232,7 @@ impl<'t> InlineText<'t> {
             InlineKind::FootnoteReference(_) => {
                 self.refused(inline.span, RoleRefusal::FootnoteReference)
             }
-            InlineKind::Html(html) => InlineNode::RawHtml(html.clone()),
+            InlineKind::Html(html) => return self.html(html, inline.span),
             InlineKind::HardBreak => InlineNode::LineBreak,
         })
     }
@@ -338,12 +338,16 @@ impl<'t> InlineText<'t> {
         if let Some(map) = self.map {
             return map.span(range.start, range.end, self.ctx);
         }
+        places::span(self.written_at(range)?, self.ctx)
+    }
+
+    /// Where the bytes `range` of the joined text are written in the text.
+    pub(super) fn written_at(&self, range: Range<usize>) -> Option<ZeroBasedSpan> {
         let (_, positions) = self.joined();
-        let written = ZeroBasedSpan {
+        Some(ZeroBasedSpan {
             start: positions.at(range.start)?,
             end: positions.end_at(range.end)?,
-        };
-        places::span(written, self.ctx)
+        })
     }
 
     fn joined(&self) -> &(Cow<'t, str>, TextPositions<'t>) {
