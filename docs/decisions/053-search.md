@@ -398,6 +398,13 @@ and finds it as text and index entry only.
   `ProjectIndex::no_search_documents` names these documents, and is written
   only where there is one.
 
+**`search = false`** in a library's `rinx_parser.toml` does the same for all its
+documents. It was added when these decision records became pages, which would
+otherwise stand above the guides: with them in the search, 37 of 38 queries
+about rinx had a record among the first five results. The parser adds the field, so
+no later step knows of the setting. Front matter in each record would have been
+a table at its top on GitHub, and easy to forget in a new one.
+
 `Document::is_left_out_of_search` answers for both. The class `no-search`, with
 which Sphinx skips a part of a page, is not supported.
 

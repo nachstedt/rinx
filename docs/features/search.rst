@@ -83,6 +83,9 @@ options or entities, these are still found by name.
 
 ``:nosearch:`` is an older name for the same.
 
+**Bazel setup:** to leave out all pages of a library, write ``search = false`` in its
+:ref:`parse configuration <parser-config>`. The pages stay as they are.
+
 .. toctree::
    :hidden:
 
