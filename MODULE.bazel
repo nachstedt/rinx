@@ -47,6 +47,14 @@ crate.from_cargo(
         "x86_64-unknown-linux-gnu",
     ],
 )
+
+# As in Cargo.toml: an assertion that `math-core` itself breaks. It is on when
+# rinx is built as a target itself; as a build tool it is optimized.
+crate.annotation(
+    crate = "math-core-renderer-internal",
+    repositories = ["rinx_crates"],
+    rustc_flags = ["-Cdebug-assertions=off"],
+)
 use_repo(crate, "rinx_crates")
 
 # ── Java toolchain & PlantUML ──────────────────────────────────────────────────

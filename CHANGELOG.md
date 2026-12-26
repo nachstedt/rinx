@@ -678,6 +678,9 @@ incompatible ways.
 - The default stylesheet no longer draws an empty band in an entity without a
   text and a bar before a link to an entity. It frames an `.. entity-update::`,
   and keeps a chart within the width of the text.
+- A delimiter such as `\Big|` or `\middle|` keeps its size in a formula behind
+  `\mathrel` or a command like it. It was drawn small, and ended a debug build of
+  rinx, such as the language server that `bazel build @rinx//:rinx` makes.
 
 ## [0.2.1] - 2026-12-14
 
