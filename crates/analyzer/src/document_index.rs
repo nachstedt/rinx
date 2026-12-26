@@ -1,9 +1,9 @@
 use std::collections::BTreeSet;
 
 use rinx_ast::{
-    Child, Directive, Document, DocumentAnchors, IndexEntry, InlineNode, Named, Node, SourceMap,
+    Child, Directive, Document, DocumentAnchors, IndexEntry, InlineNode, Node, SourceMap,
     TargetName, collect_toctrees, duplicate_explicit_targets, explicit_targets, for_each_child,
-    for_each_inline_list, inline_nodes,
+    for_each_inline_list, for_each_target_title, inline_nodes,
 };
 use rinx_index::{
     DefinitionKey, DefinitionSites, EquationLocation, GenIndexEntry, GenIndexRedirect,
@@ -325,7 +325,9 @@ pub(super) fn index_nodes(
     scopes: &DocumentScopes,
     anchors: &DocumentAnchors,
 ) {
-    record_target_titles(nodes, index);
+    for_each_target_title(nodes, &mut |name, title| {
+        index.target_titles.insert(name.clone(), title.to_string());
+    });
     for node in nodes {
         index_node(node, doc_path, index, spans, scopes, anchors);
         for_each_child(node, &mut |child| {
@@ -408,83 +410,6 @@ fn index_glossary(
             doc_path: doc_path.to_string(),
             anchor: anchor.to_string(),
         });
-    }
-}
-
-/// Records the title a `:ref:` with no explicit title shows for each target:
-/// the heading an internal target is written directly above, or the caption
-/// of a figure, table, code block or diagram, or a rubric — for the targets
-/// above it and for its own `:name:` alike, as Sphinx takes them.
-///
-/// Follows docutils' `PropagateTargets`: consecutive targets chain onto the
-/// same element, across a directive that leaves none
-/// ([`Node::hands_targets_on`]), and anything else in between — including a comment, which
-/// docutils counts as invisible and so will not move a target onto — ends
-/// the chain. A target with a URI names a URL rather than what follows it,
-/// so it ends the chain too. An element with no title leaves its targets
-/// without one. Called once per node list by [`index_nodes`], which is what
-/// makes an element inside a directive body count as well.
-fn record_target_titles(nodes: &[Node], index: &mut ProjectIndex) {
-    let mut pending: Vec<&TargetName> = Vec::new();
-    for node in nodes {
-        if node.hands_targets_on() {
-            if let Node::Target { name, .. } = node {
-                pending.push(name.value());
-            }
-            continue;
-        }
-        let (own_name, title) = element_title(node);
-        if let Some(title) = title {
-            for name in pending.drain(..).chain(own_name) {
-                index.target_titles.insert(name.clone(), title.clone());
-            }
-        }
-        pending.clear();
-    }
-}
-
-/// The title a `:ref:` to `node` shows, paired with the `:name:` the node
-/// makes a target of itself — `(None, None)` for anything with neither.
-fn element_title(node: &Node) -> (Option<&TargetName>, Option<String>) {
-    match node {
-        Node::Heading { text, .. } => (None, Some(rinx_ast::inline_plain_text(text))),
-        Node::Directive {
-            directive: Directive::Figure(figure),
-            ..
-        } => (
-            figure.image.name.as_ref().map(Named::value),
-            figure.caption.as_deref().map(rinx_ast::inline_plain_text),
-        ),
-        Node::Directive {
-            directive:
-                Directive::Table { title, name, .. } | Directive::DataTable { title, name, .. },
-            ..
-        } => (
-            name.as_ref().map(Named::value),
-            title.as_deref().map(rinx_ast::inline_plain_text),
-        ),
-        Node::Directive {
-            directive: Directive::CodeBlock(block),
-            ..
-        } => (
-            block.name.as_ref().map(Named::value),
-            block.caption.as_deref().map(rinx_ast::inline_plain_text),
-        ),
-        Node::Directive {
-            directive: Directive::Uml(uml),
-            ..
-        } => (
-            uml.name.as_ref().map(Named::value),
-            uml.caption.as_deref().map(rinx_ast::inline_plain_text),
-        ),
-        Node::Directive {
-            directive: Directive::Rubric(rubric),
-            ..
-        } => (
-            rubric.name.as_ref().map(Named::value),
-            Some(rinx_ast::inline_plain_text(&rubric.title)),
-        ),
-        _ => (None, None),
     }
 }
 

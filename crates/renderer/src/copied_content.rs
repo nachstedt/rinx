@@ -306,7 +306,7 @@ mod tests {
         let link = Node::paragraph(vec![InlineNode::Hyperlink {
             text: vec![InlineNode::Text("a".to_string())],
             target: HyperlinkTarget::Uri {
-                uri: "a.html".to_string(),
+                uri: rinx_ast::LinkAddress::new("a.html").expect("an address"),
                 title: AdvisoryTitle::new("A"),
             },
             span: None,
@@ -491,6 +491,8 @@ mod tests {
         on_page(&index, |ctx| {
             assert_eq!(ctx.written_in(), "reqs.rst");
             assert_eq!(ctx.page_uri("near.html"), "near.html");
+            let near = rinx_ast::LinkAddress::new("near.html").expect("an address");
+            assert_eq!(ctx.page_address(&near), near);
 
             // When
             ctx.copied = Some(CopiedContent {
@@ -503,6 +505,7 @@ mod tests {
             // Then
             assert_eq!(ctx.written_in(), "specs/updates.rst");
             assert_eq!(ctx.page_uri("near.html"), "specs/near.html");
+            assert_eq!(ctx.page_address(&near).as_str(), "specs/near.html");
         });
     }
 }

@@ -634,11 +634,11 @@ mod tests {
             span: None,
         };
         let written = HyperlinkTarget::Uri {
-            uri: "https://e.com/a--b".to_string(),
+            uri: rinx_ast::LinkAddress::new("https://e.com/a--b").expect("an address"),
             title: AdvisoryTitle::new("it's"),
         };
         let mail = HyperlinkTarget::Autolink {
-            uri: "mailto:a--b@e.com".to_string(),
+            uri: rinx_ast::LinkAddress::new("mailto:a--b@e.com").expect("an address"),
         };
 
         // When / Then — an address is shown as it is, whatever its URI

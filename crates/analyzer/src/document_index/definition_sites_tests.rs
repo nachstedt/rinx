@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 use super::*;
 use rinx_ast::{
     AdmonitionKind, AttributeValue, DescriptionFlags, DomainObjectBody, EntityBody, EntityId,
-    GlossaryEntry, GlossaryTerm, InlineNode, LinkDestination, ModuleOptions, NonEmptyVector,
+    GlossaryEntry, GlossaryTerm, InlineNode, LinkDestination, ModuleOptions, Named, NonEmptyVector,
     ObjectName, ObjectType, Position, PyObjectType, SectionId, Span, TableSource, TermName,
 };
 use rinx_index::{DefinitionKey, DefinitionSite, DefinitionSites, NameRange};

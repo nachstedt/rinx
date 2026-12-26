@@ -187,7 +187,7 @@ fn linked(content: Vec<InlineNode>) -> Vec<InlineNode> {
     vec![InlineNode::Hyperlink {
         text: vec![InlineNode::Strong(content)],
         target: HyperlinkTarget::Uri {
-            uri: "https://outer.example".to_string(),
+            uri: rinx_ast::LinkAddress::new("https://outer.example").expect("an address"),
             title: None,
         },
         span: None,

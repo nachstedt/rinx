@@ -1,12 +1,56 @@
 //! Any text as a Markdown document: it must never panic, what is reported must
-//! be at a place of the text, and the document must read back from its `.ast`.
+//! be at a place of the text, the document must read back from its `.ast`, and no
+//! link or image of it may lead a browser to a script, a local file or a page
+//! made of data.
 
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
-use rinx_ast::Document;
+use rinx_ast::{Document, HyperlinkTarget, InlineNode, Node, for_each_inline_list, inline_nodes};
+use rinx_index::ProjectIndex;
 use rinx_markdown::normalize;
 use rinx_parser::ParseCtx;
+
+/// The links and images that `document` writes in the syntax of Markdown, each
+/// without its text. Raw HTML, directives and roles are the author's own.
+fn links(document: &Document) -> Vec<InlineNode> {
+    let mut found = Vec::new();
+    for_each_inline_list(&document.nodes, &mut |list| {
+        for node in inline_nodes(list) {
+            let mut node = node.clone();
+            match &mut node {
+                InlineNode::Hyperlink {
+                    text,
+                    target: HyperlinkTarget::Uri { .. } | HyperlinkTarget::Autolink { .. },
+                    ..
+                } => text.clear(),
+                InlineNode::MarkdownLink(link) => link.text.clear(),
+                InlineNode::InlineImage(_) => {}
+                _ => continue,
+            }
+            found.push(node);
+        }
+    });
+    found
+}
+
+/// Whether a browser takes `value`, that of an attribute, for an address that
+/// runs a script, or opens a local file or data other than a picture. It drops
+/// control characters and spaces around an address, and tabs and line endings.
+fn is_dangerous(value: &str) -> bool {
+    let read: String = value
+        .replace("&amp;", "&")
+        .trim_matches(|character| character <= ' ')
+        .chars()
+        .filter(|character| !matches!(character, '\t' | '\n' | '\r'))
+        .collect();
+    let read = read.to_ascii_lowercase();
+    let pictures = ["gif;", "png;", "jpeg;", "webp;"].map(|kind| format!("data:image/{kind}"));
+    ["javascript:", "vbscript:", "file:", "data:"]
+        .iter()
+        .any(|scheme| read.starts_with(scheme))
+        && !pictures.iter().any(|picture| read.starts_with(picture))
+}
 
 fuzz_target!(|text: &str| {
     let document = rinx_parser::parse("fuzz.md", text, &ParseCtx::default()).document;
@@ -22,4 +66,20 @@ fuzz_target!(|text: &str| {
     let ast = serde_json::to_string(&document).expect("the document serializes");
     let read_back: Document = serde_json::from_str(&ast).expect("the `.ast` deserializes");
     assert_eq!(read_back, document);
+
+    // Embedded reStructuredText may write any address, as anywhere else.
+    if text.contains("eval-rst") {
+        return;
+    }
+    let page = Document::new(
+        "fuzz.md".to_string(),
+        vec![Node::paragraph(links(&read_back))],
+    );
+    let html = rinx_renderer::render(&page, &ProjectIndex::default(), "fuzz").html;
+    for attribute in [" href=\"", " src=\""] {
+        for rest in html.split(attribute).skip(1) {
+            let value = rest.split('"').next().unwrap_or_default();
+            assert!(!is_dangerous(value), "{value:?}");
+        }
+    }
 });

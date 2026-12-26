@@ -773,10 +773,12 @@ dependencies = [
  "libfuzzer-sys",
  "lsp-server",
  "rinx_ast",
+ "rinx_index",
  "rinx_lsp",
  "rinx_markdown",
  "rinx_parser",
  "rinx_pyconf",
+ "rinx_renderer",
  "serde_json",
 ]
 

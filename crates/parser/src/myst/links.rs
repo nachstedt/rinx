@@ -5,7 +5,7 @@
 
 use rinx_ast::{
     AdvisoryTitle, AssetUri, Diagnostic, DiagnosticCode, HyperlinkTarget, ImageOptions, InlineNode,
-    RoleRefusal, Span, TokenKind, TokenModifiers, UnsupportedMarkdown, inline_nodes,
+    LinkAddress, RoleRefusal, Span, TokenKind, TokenModifiers, UnsupportedMarkdown, inline_nodes,
     inline_plain_text,
 };
 use rinx_markdown::{
@@ -51,6 +51,10 @@ impl InlineText<'_> {
             let refusal = RoleRefusal::UnsupportedMarkdown(UnsupportedMarkdown::ProjectLink);
             return self.refused(written, refusal);
         }
+        let Some(uri) = LinkAddress::new(&normalize_link(destination)) else {
+            let refusal = RoleRefusal::UnsupportedMarkdown(UnsupportedMarkdown::ProjectLink);
+            return self.refused(written, refusal);
+        };
         if !self.can_afford(&link.target) {
             return self.refused(written, RoleRefusal::LinkTotalExceeded);
         }
@@ -58,7 +62,7 @@ impl InlineText<'_> {
         InlineNode::Hyperlink {
             text: self.nodes(&link.content),
             target: HyperlinkTarget::Uri {
-                uri: normalize_link(destination),
+                uri,
                 title: advisory_title(&link.target),
             },
             span: self.span(written),
@@ -72,11 +76,13 @@ impl InlineText<'_> {
             let refusal = RoleRefusal::UnsupportedMarkdown(UnsupportedMarkdown::ProjectLink);
             return self.refused(written, refusal);
         }
+        let Some(uri) = LinkAddress::new(&normalize_link(&destination)) else {
+            let refusal = RoleRefusal::UnsupportedMarkdown(UnsupportedMarkdown::ProjectLink);
+            return self.refused(written, refusal);
+        };
         InlineNode::Hyperlink {
             text: vec![InlineNode::Text(autolink_text(autolink))],
-            target: HyperlinkTarget::Autolink {
-                uri: normalize_link(&destination),
-            },
+            target: HyperlinkTarget::Autolink { uri },
             span: self.span(written),
         }
     }
@@ -100,15 +106,11 @@ impl InlineText<'_> {
             return self.refused(written, RoleRefusal::LinkTotalExceeded);
         }
         self.record_destination(&link.target);
-        let uri = match AssetUri::new(destination) {
-            AssetUri::External(uri) => AssetUri::External(normalize_link(&uri)),
-            file @ AssetUri::Document(_) => file,
-        };
         InlineNode::InlineImage(Box::new(ImageOptions {
             alt: Some(self.description(link)),
             title: advisory_title(&link.target),
             span: self.span(written),
-            ..ImageOptions::new(uri)
+            ..ImageOptions::new(image_uri(destination))
         }))
     }
 
@@ -155,6 +157,19 @@ impl InlineText<'_> {
     }
 }
 
+/// The picture that an image leads to by `destination`: an address, or a file of
+/// the project, which it also is taken for where no address may be used. No
+/// project has such a file, so the build reports it.
+fn image_uri(destination: &str) -> AssetUri {
+    match AssetUri::new(destination) {
+        AssetUri::External(uri) => LinkAddress::new(&normalize_link(&uri)).map_or_else(
+            || AssetUri::Document(uri),
+            |address| AssetUri::External(address.as_str().to_string()),
+        ),
+        file @ AssetUri::Document(_) => file,
+    }
+}
+
 /// What `autolink` shows: its address, readable.
 pub(super) fn autolink_text(autolink: &Autolink) -> String {
     match autolink.kind {
@@ -182,7 +197,7 @@ mod tests {
         InlineNode::Hyperlink {
             text: content,
             target: HyperlinkTarget::Uri {
-                uri: uri.to_string(),
+                uri: LinkAddress::new(uri).expect("an address"),
                 title: title.and_then(AdvisoryTitle::new),
             },
             span: None,
@@ -294,12 +309,21 @@ mod tests {
     }
 
     #[test]
+    fn test_an_image_that_no_address_may_lead_to_is_a_missing_file() {
+        // Given / When / Then
+        assert_eq!(
+            image_uri("javascript://a"),
+            AssetUri::Document("javascript://a".to_string())
+        );
+    }
+
+    #[test]
     fn test_an_autolink_shows_its_address_without_typography() {
         // Given
         let autolink = |shown: &str, uri: &str| InlineNode::Hyperlink {
             text: vec![text(shown)],
             target: HyperlinkTarget::Autolink {
-                uri: uri.to_string(),
+                uri: LinkAddress::new(uri).expect("an address"),
             },
             span: None,
         };

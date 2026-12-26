@@ -28,6 +28,7 @@ mod link_in_link;
 mod lsp;
 mod lsp_client;
 mod lsp_parity;
+mod markdown_addresses;
 mod markdown_only_nodes;
 mod named_references;
 mod needs_schema;
