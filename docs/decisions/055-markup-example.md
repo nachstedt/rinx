@@ -73,6 +73,8 @@ and the result once below them.
 - The tabs are a named group for a screen reader. The `sd-tab-set` element has the role,
   because it alone surrounds both radio buttons, so the sources are in the group as well.
 - `tab-set` and `tab-item` themselves are still missing.
+- The browser shows a page with tabs only once `tabs.js` has arrived or failed to. The
+  template loads it before the other deferred scripts, which the page would wait for as well.
 - A browser that does not know `blocking="render"` may show the first tab for a moment. A
   custom template without the script has tabs that switch one by one, as has the preview
   of the VS Code extension.

@@ -173,7 +173,7 @@ pub fn render_preview(
         files,
         file_modified: settings.file_modified,
     });
-    let output = rinx_renderer::render_with_page_assets(
+    let mut output = rinx_renderer::render_with_page_assets(
         document,
         index,
         &document.path,
@@ -193,6 +193,8 @@ pub fn render_preview(
         settings.schema,
         &entity_templates,
     );
+    // Nothing serves `tabs.js` to a preview, whose tabs switch one by one.
+    output.synced_tab_sets = 0;
     let css_path = stylesheet_href(
         &settings.presentation.stylesheet,
         settings.resources,

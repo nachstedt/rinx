@@ -37,6 +37,8 @@
   // Remembers the id chosen in a group, if the browser lets it.
   function writeChoice(getStorage, group, id) {
     try {
+      // An older choice must not come back if there is no room for this one.
+      getStorage().removeItem(storageKey(group));
       getStorage().setItem(storageKey(group), id);
     } catch {
       // The choice still holds for this page.

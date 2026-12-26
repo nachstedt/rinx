@@ -122,7 +122,7 @@ pub struct RenderOutput {
     pub(crate) marked_html: Option<String>,
     /// How many sets of tabs [`Self::html`] has that a script switches
     /// together: a page with none needs no such script.
-    pub(crate) synced_tab_sets: usize,
+    pub synced_tab_sets: usize,
 }
 
 /// Shared rendering state threaded through the node traversal.

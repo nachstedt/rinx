@@ -76,6 +76,16 @@ fn test_default_template_loads_the_script_for_tabs_before_the_page_is_shown() {
 }
 
 #[test]
+fn test_default_template_loads_the_script_for_tabs_before_the_other_scripts() {
+    // Given — deferred scripts run in order, and this one holds back the page.
+    let place = |variable: &str| DEFAULT_TEMPLATE.find(variable).expect("a script");
+
+    // When / Then
+    assert!(place("{{ tabs.script }}") < place("{{ version_switcher.script }}"));
+    assert!(place("{{ tabs.script }}") < place("{{ search.script }}"));
+}
+
+#[test]
 fn test_default_template_shows_a_caption_above_its_entries() {
     // Given — one toctree with a caption and one without.
     let captioned = SidebarGroup {

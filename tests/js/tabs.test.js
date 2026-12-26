@@ -23,6 +23,7 @@ function storageOf(entries = {}) {
   return {
     getItem: (key) => items.get(key) ?? null,
     setItem: (key, value) => items.set(key, value),
+    removeItem: (key) => items.delete(key),
   };
 }
 
@@ -89,6 +90,17 @@ test("storage that is missing or forbidden is no error", () => {
     writeChoice(getStorage, "markup", "myst");
     assert.equal(readChoice(getStorage, "markup"), null);
   }
+});
+
+test("a choice that cannot be written does not leave an older one behind", () => {
+  // Given
+  const storage = storageOf();
+  writeChoice(() => storage, "markup", "myst");
+  storage.setItem = forbidden;
+  // When
+  writeChoice(() => storage, "markup", "rst");
+  // Then
+  assert.equal(readChoice(() => storage, "markup"), null);
 });
 
 test("choose checks the id in every set of the group", () => {

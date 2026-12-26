@@ -546,15 +546,15 @@ Tabs in a custom template
 On a page with a :ref:`markup-example <markup-example>`, a template gets the
 ``tabs`` variable. Its ``script`` is the path of ``tabs.js``, which switches all
 examples together. ``rinx_site`` writes that file next to ``default.css``. Load it
-in the ``<head>``:
+in the ``<head>``, before other scripts with ``defer``:
 
 .. code-block:: html
 
    {% if tabs %}<script defer blocking="render" src="{{ tabs.script }}"></script>{% endif %}
 
 ``blocking="render"`` lets the browser show the page only after the remembered
-choice is applied. A template that ignores ``tabs`` still gets tabs that work, each
-example by itself.
+choice is applied, and it would wait for ``defer`` scripts above this one, too. A
+template that ignores ``tabs`` still gets tabs that work, each example by itself.
 
 rinx_inventory
 --------------

@@ -80,6 +80,8 @@ fn test_preview_shows_an_example_in_both_formats_in_tabs() {
     let page = page_of(&response);
     assert_eq!(page.matches("class=\"sd-tab-label\"").count(), 2, "{page}");
     assert_eq!(page.matches("class=\"result docutils").count(), 1, "{page}");
+    // Nothing serves the script there.
+    assert!(!page.contains("tabs.js"), "{page}");
 }
 
 #[test]
