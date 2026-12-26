@@ -242,6 +242,9 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
     doc.diagnostics = entries;
     doc.suppressions = suppressions;
     doc.metadata = head.into_fields();
+    if !ctx.parser_config().search {
+        doc.leave_out_of_search();
+    }
     doc.source_files = source_files;
     let mut source_map = syntax.into_source_map();
     source_map.include_sites = include_sites;

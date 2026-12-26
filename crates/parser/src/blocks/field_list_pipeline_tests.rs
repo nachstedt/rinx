@@ -2,7 +2,7 @@
 //! leading one, read as its metadata, and any other, shown as text for want
 //! of support but ending where docutils ends it.
 
-use crate::parse_document;
+use crate::{ParseCtx, parse, parse_document};
 use rinx_ast::{DiagnosticCode, Document, Node};
 
 /// The codes `doc` reports, each with its line.
@@ -265,4 +265,23 @@ fn test_noqa_above_the_fields_covers_them_and_no_more() {
             .collect::<Vec<_>>(),
         [7]
     );
+}
+
+#[test]
+fn test_a_library_left_out_of_the_search_marks_each_document() {
+    // Given
+    let config = crate::load_parser_config("search = false\n").expect("a valid configuration");
+    let ctx = ParseCtx::default().with_parser_config(&config);
+    let left_out = |path: &str, text: &str, ctx: &ParseCtx<'_>| {
+        parse(path, text, ctx).document.is_left_out_of_search()
+    };
+
+    // When / Then
+    for (path, text) in [
+        ("a.rst", "Text."),
+        ("a.md", "---\norphan: true\n---\nText."),
+    ] {
+        assert!(left_out(path, text, &ctx), "{path}");
+        assert!(!left_out(path, text, &ParseCtx::default()), "{path}");
+    }
 }
