@@ -3,16 +3,27 @@
 Math
 ====
 
-Write formulas in LaTeX, in a sentence with ``:math:`` or on a line of their own
-with ``.. math::``.
+Write formulas in LaTeX, in a sentence with the ``math`` role or on a line of their
+own with the ``math`` directive. In Markdown, they can also stand between dollar signs
+if you turn on ``dollarmath`` (see :ref:`markdown-extensions`).
 
-.. rst-example::
+.. markup-example::
 
-   An apple of radius :math:`r` has this volume:
+   .. rst-example::
 
-   .. math::
+      An apple of radius :math:`r` has this volume:
 
+      .. math::
+
+         V = \frac{4}{3} \pi r^3
+
+   .. myst-example::
+
+      An apple of radius {math}`r` has this volume:
+
+      ```{math}
       V = \frac{4}{3} \pi r^3
+      ```
 
 The build turns them into `MathML <https://www.w3.org/TR/mathml-core/>`__, which
 browsers show without a script. LaTeX that it cannot read is a warning.
@@ -26,27 +37,39 @@ Options
 
    * - Option
      - Effect
-   * - ``:label:``, ``:name:``
+   * - ``label``, ``name``
      - Numbers the equation, and lets you refer to it.
-   * - ``:nowrap:``, ``:no-wrap:``
+   * - ``nowrap``, ``no-wrap``
      - You write the environment around the equation yourself.
-   * - ``:class:``
+   * - ``class``
      - CSS classes for the equation.
 
 Numbered equations
 ------------------
 
-``:eq:`` links to an equation by its number, also from other pages. The numbers
+The ``eq`` role links to an equation by its number, also from other pages. The numbers
 start anew on each page:
 
-.. rst-example::
+.. markup-example::
 
-   .. math::
+   .. rst-example::
+
+      .. math::
+         :label: baskets
+
+         b = t \cdot \sum_{k=1}^{n} a_k
+
+      With more trees :math:`t`, :eq:`baskets` gives more baskets.
+
+   .. myst-example::
+
+      ```{math}
       :label: baskets
 
       b = t \cdot \sum_{k=1}^{n} a_k
+      ```
 
-   With more trees :math:`t`, :eq:`baskets` gives more baskets.
+      With more trees {math}`t`, {eq}`baskets` gives more baskets.
 
 Several lines
 -------------
@@ -54,56 +77,108 @@ Several lines
 ``\\`` starts a new line, and ``&`` marks what stands below each other. A blank
 line starts another equation, aligned with the first:
 
-.. rst-example::
+.. markup-example::
 
-   .. math::
+   .. rst-example::
 
+      .. math::
+
+         (a + p)^2 &= (a + p)(a + p) \\
+                   &= a^2 + 2ap + p^2
+
+      .. math::
+
+         c = 6b
+
+         g = 4c
+
+   .. myst-example::
+
+      ```{math}
       (a + p)^2 &= (a + p)(a + p) \\
                 &= a^2 + 2ap + p^2
+      ```
 
-   .. math::
-
+      ```{math}
       c = 6b
 
       g = 4c
+      ```
 
-A short equation fits behind the directive:
+A short equation also fits behind the name of the directive, as in the
+reStructuredText here:
 
-.. rst-example::
+.. markup-example::
 
-   .. math:: 6 \cdot 12 = 72
+   .. rst-example::
+
+      .. math:: 6 \cdot 12 = 72
+
+   .. myst-example::
+
+      ```{math}
+      6 \cdot 12 = 72
+      ```
 
 Cases, matrices and other environments
 --------------------------------------
 
-.. rst-example::
+.. markup-example::
 
-   .. math::
+   .. rst-example::
 
+      .. math::
+
+         \operatorname{taste}(m) = \begin{cases}
+           \text{sour}  & m < 10 \\
+           \text{sweet} & m \geq 10
+         \end{cases}
+
+      .. math::
+
+         \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}
+
+   .. myst-example::
+
+      ```{math}
       \operatorname{taste}(m) = \begin{cases}
         \text{sour}  & m < 10 \\
         \text{sweet} & m \geq 10
       \end{cases}
+      ```
 
-   .. math::
-
+      ```{math}
       \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}
+      ```
 
 An equation with several lines gets the environment ``aligned`` around it.
-``:nowrap:`` leaves that out, so that you can write another:
+``nowrap`` leaves that out, so that you can write another:
 
-.. rst-example::
+.. markup-example::
 
-   .. math::
+   .. rst-example::
+
+      .. math::
+         :nowrap:
+
+         \begin{align}
+         x + y &= 10 \\
+         x - y &= 2
+         \end{align}
+
+   .. myst-example::
+
+      ```{math}
       :nowrap:
 
       \begin{align}
       x + y &= 10 \\
       x - y &= 2
       \end{align}
+      ```
 
-Without a ``:label:``, ``align`` numbers its lines itself, starting at 1 in each
-directive. With one, the equation has a single number, the one ``:eq:`` shows.
+Without a ``label``, ``align`` numbers its lines itself, starting at 1 in each
+directive. With one, the equation has a single number, the one ``eq`` shows.
 
 Differences from Sphinx
 -----------------------
@@ -112,9 +187,9 @@ Differences from Sphinx
   with their content, the reader's computer needs a font for math.
 - Several lines are wrapped in ``aligned``, not in ``split``. They look the
   same.
-- An equation with ``:label:`` and ``:nowrap:`` shows its number. In Sphinx only
-  ``:eq:`` does.
+- An equation with ``label`` and ``nowrap`` shows its number. In Sphinx only
+  ``eq`` does.
 - ``math_number_all`` and ``math_numfig`` are not supported.
-- ``:math:numref:`` is not supported. ``:eq:`` does the same.
+- The role ``math:numref`` is not supported. ``eq`` does the same.
 - Two labels that differ only in punctuation, such as ``a_b`` and ``a b``, get
   different anchors.

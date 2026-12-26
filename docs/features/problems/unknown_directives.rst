@@ -9,19 +9,31 @@ Each problem is a warning with the file, the line, the column and a code:
 
    trees.rst:12:1: directive.unknown: unknown directive type 'mermaid'
 
-The page shows the source, so that nothing is lost.
+The page shows the source, so that nothing is lost. The results below show it in
+reStructuredText. On a Markdown page, you see your Markdown.
 
 Unknown directives
 ------------------
 
-.. rst-example::
+.. markup-example::
 
-   .. noqa: directive.unknown
+   .. rst-example::
 
-   .. mermaid:: From tree to glass
+      .. noqa: directive.unknown
 
+      .. mermaid:: From tree to glass
+
+         graph LR;
+           Tree --> Basket --> Press --> Glass;
+
+   .. myst-example::
+
+      % noqa: directive.unknown
+
+      ```{mermaid} From tree to glass
       graph LR;
         Tree --> Basket --> Press --> Glass;
+      ```
 
 The comment in the first line :doc:`silences the warning <noqa>`. The box stays.
 
@@ -30,26 +42,44 @@ Directives with a mistake
 
 The box says what is wrong. Here, the figure lacks its picture:
 
-.. rst-example::
+.. markup-example::
 
-   .. noqa: directive.missing-argument
+   .. rst-example::
 
-   .. figure::
+      .. noqa: directive.missing-argument
 
+      .. figure::
+
+         The biggest apple of all times.
+
+   .. myst-example::
+
+      % noqa: directive.missing-argument
+
+      ```{figure}
       The biggest apple of all times.
+      ```
 
 Unknown roles
 -------------
 
 They stay in the sentence, just as you wrote them:
 
-.. rst-example::
+.. markup-example::
 
-   .. noqa: interpreted.unknown-role, interpreted.unsupported-role
+   .. rst-example::
 
-   Press :kbd:`Enter`, then :fruit:`apples`.
+      .. noqa: interpreted.unknown-role, interpreted.unsupported-role
 
-Sphinx knows ``:kbd:`` and rinx does not, yet. The warning is
+      Press :kbd:`Enter`, then :fruit:`apples`.
+
+   .. myst-example::
+
+      % noqa: interpreted.unknown-role, interpreted.unsupported-role
+
+      Press {kbd}`Enter`, then {fruit}`apples`.
+
+Sphinx knows ``kbd`` and rinx does not, yet. The warning is
 ``interpreted.unsupported-role`` for such a role, and ``interpreted.unknown-role``
 for one that nobody knows.
 
@@ -66,7 +96,7 @@ Differences from Sphinx
   does not show the content.
 - All warnings have a code.
 - The place of a warning is less exact in two cases. For a mistake in a formula,
-  it is the first line of the formula, and for one in a cell of a ``.. csv-table::``
+  it is the first line of the formula, and for one in a cell of a ``csv-table``
   there is none.
 
 See also

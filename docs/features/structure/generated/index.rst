@@ -12,13 +12,23 @@ This template and a table of fruits become a page:
    :language: rst
    :end-before: .. toctree::
 
-.. rst-example::
+.. markup-example::
 
-   .. toctree::
+   .. rst-example::
 
+      .. toctree::
+
+         catalog
+
+      Read the :doc:`catalog`, or jump :ref:`to its table <fruit-catalog>`.
+
+   .. myst-example::
+
+      ```{toctree}
       catalog
+      ```
 
-   Read the :doc:`catalog`, or jump :ref:`to its table <fruit-catalog>`.
+      Read the {doc}`catalog`, or jump {ref}`to its table <fruit-catalog>`.
 
 **Bazel setup:** list what the rule writes in ``srcs``. The page is found where it
 would be if it were in the workspace. Paths on it start there, too.
