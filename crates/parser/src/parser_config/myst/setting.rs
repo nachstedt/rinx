@@ -7,15 +7,15 @@ use toml::value::{Datetime, Offset};
 /// A value, and its place in the file: a `P`, or `()` for one whose places are
 /// not known.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct Setting<P> {
-    pub(crate) value: SettingValue<P>,
-    pub(crate) place: P,
+pub struct Setting<P> {
+    pub value: SettingValue<P>,
+    pub place: P,
 }
 
 /// What a value is, as far as a setting makes use of it.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) enum SettingValue<P> {
-    /// None, which only a page can say.
+pub enum SettingValue<P> {
+    /// None, which a `[myst]` table cannot say.
     Null,
     Flag(bool),
     /// A whole number, as it is written in full.
@@ -57,7 +57,7 @@ impl From<&Value> for Setting<()> {
 /// `value` as an expression has it.
 ///
 /// It goes as deep as the value, which is bounded when it is read.
-fn template_value(value: &Value) -> TemplateValue {
+pub(super) fn template_value(value: &Value) -> TemplateValue {
     match value {
         Value::Boolean(flag) => (*flag).into(),
         Value::Integer(number) => TemplateValue::integer(&number.to_string()),

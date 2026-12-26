@@ -8,7 +8,7 @@ use super::refused::{EXTENSIONS, RULES, refusal};
 use super::setting::{Setting, SettingValue};
 
 /// The extensions rinx has, and what each reads.
-const EXTENSIONS_READ: [(&str, Syntax); 17] = [
+pub(super) const EXTENSIONS_READ: [(&str, Syntax); 17] = [
     ("alert", Syntax::NONE.with(Feature::Alert)),
     ("amsmath", Syntax::NONE.with(Feature::AmsMath)),
     ("attrs_block", Syntax::NONE.with(Feature::BlockAttributes)),
@@ -104,13 +104,17 @@ pub(super) fn read_languages<P: Copy>(
 
 /// The directives named in `setting`, that a fence names without braces, or
 /// `None` when it is no list. What is wrong goes to `report`, also a name that
-/// can stand behind no fence, of which MyST-Parser says nothing.
+/// can stand behind no fence, of which MyST-Parser says nothing. The one of
+/// these lists that MyST-Parser also takes as a set.
 pub(super) fn read_bare_names<P: Copy>(
     setting: &Setting<P>,
     report: &mut impl FnMut(P, String),
 ) -> Option<BTreeSet<String>> {
     let is_wrong = |c: char| c.is_whitespace() || matches!(c, '{' | '}');
-    let items = listed(setting, report)?;
+    let items = match &setting.value {
+        SettingValue::Names(items) => items,
+        _ => listed(setting, report)?,
+    };
     Some(named(items, report, |name| {
         if name.is_empty() || name.contains(is_wrong) {
             return Err("is no name of a directive, such as `note`".to_string());
@@ -371,5 +375,19 @@ mod tests {
         // Then
         assert_eq!(none, None);
         assert_eq!(faults, ["0 takes a list of names"]);
+    }
+
+    #[test]
+    fn test_bare_names_are_also_read_from_a_set() {
+        // Given
+        let names = setting(SettingValue::Names(list(&["dot"])));
+
+        // When
+        let (read, faults) = reported(|mut report| read_bare_names(&names, &mut report));
+        let (languages, _) = reported(|mut report| read_languages(&names, &mut report));
+
+        // Then
+        assert_eq!(read, Some(BTreeSet::from(["dot".to_string()])));
+        assert_eq!((faults.len(), languages), (0, None));
     }
 }

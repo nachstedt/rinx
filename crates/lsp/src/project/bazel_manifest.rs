@@ -1092,13 +1092,17 @@ mod tests {
             &text,
             &[
                 CONFIG,
-                ("/work/a/rinx_parser.toml", "ignored_roles = [\"gh\"]\n"),
+                (
+                    "/work/a/rinx_parser.toml",
+                    "ignored_roles = [\"gh\"]\n[myst]\ntitle_to_header = true\n",
+                ),
             ],
         );
 
         // Then
         let settings = reading.model.parse_settings(Some("a/index.rst"));
         assert!(settings.config.ignored_roles.contains("gh"));
+        assert!(settings.config.myst.title_to_header);
         assert!(
             reading
                 .model

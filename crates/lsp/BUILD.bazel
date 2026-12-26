@@ -30,6 +30,7 @@ rust_library(
         "//crates/pyconf:rinx_pyconf",
         "//crates/renderer:rinx_renderer",
         "//crates/scope:rinx_scope",
+        "//crates/template:rinx_template",
         "//crates/toctree:rinx_toctree",
     ],
 )

@@ -31,7 +31,7 @@ pub(super) fn collect_duplicate_docname_failures(
                 paths
                     .iter()
                     .filter(move |other| *other != path)
-                    .map(move |other| duplicate_docname(path, other))
+                    .map(move |other| duplicate_docname_failure(path, other))
             })
         })
         .collect()
@@ -39,22 +39,28 @@ pub(super) fn collect_duplicate_docname_failures(
 
 /// The failure on the document at `path`, which shares its docname with the
 /// one at `other`.
-fn duplicate_docname(path: &str, other: &str) -> DocumentDiagnostics {
+fn duplicate_docname_failure(path: &str, other: &str) -> DocumentDiagnostics {
     DocumentDiagnostics {
         source_path: path.to_string(),
-        diagnostics: vec![Diagnostic::at(
-            DiagnosticCode::DocumentDuplicateName,
-            format!(
-                "Documents '{path}' and '{other}' would both be written to '{}'; rename one of \
-                 them.",
-                page_path(path)
-            ),
-            // The mistake is the file's name, which no line of it holds. Having
-            // no span is also what keeps a `.. noqa:` from silencing it, in the
-            // build and the editor alike (`rinx_ast::Suppression::suppresses`).
-            None,
-        )],
+        diagnostics: vec![duplicate_docname(path, path, other)],
     }
+}
+
+/// What is said on the document `doc_path` about its file and the file `other`,
+/// which both are it.
+#[must_use]
+pub fn duplicate_docname(doc_path: &str, file: &str, other: &str) -> Diagnostic {
+    Diagnostic::at(
+        DiagnosticCode::DocumentDuplicateName,
+        format!(
+            "Documents '{file}' and '{other}' would both be written to '{}'; rename one of them.",
+            page_path(doc_path)
+        ),
+        // The mistake is the file's name, which no line of it holds. Having
+        // no span is also what keeps a `.. noqa:` from silencing it, in the
+        // build and the editor alike (`rinx_ast::Suppression::suppresses`).
+        None,
+    )
 }
 
 #[cfg(test)]
@@ -77,8 +83,8 @@ mod tests {
         assert_eq!(
             found,
             [
-                duplicate_docname("guide/intro.md", "guide/intro.rst"),
-                duplicate_docname("guide/intro.rst", "guide/intro.md"),
+                duplicate_docname_failure("guide/intro.md", "guide/intro.rst"),
+                duplicate_docname_failure("guide/intro.rst", "guide/intro.md"),
             ]
         );
     }
@@ -103,7 +109,7 @@ mod tests {
         }];
 
         // When
-        let failure = duplicate_docname("a.md", "a.rst");
+        let failure = duplicate_docname_failure("a.md", "a.rst");
 
         // Then
         assert_eq!(
@@ -113,9 +119,9 @@ mod tests {
     }
 
     #[test]
-    fn test_duplicate_docname_names_both_files_and_the_page() {
+    fn test_duplicate_docname_failure_names_both_files_and_the_page() {
         // Given / When
-        let failure = duplicate_docname("a.md", "a.rst");
+        let failure = duplicate_docname_failure("a.md", "a.rst");
 
         // Then
         assert_eq!(failure.source_path, "a.md");

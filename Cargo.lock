@@ -1138,6 +1138,7 @@ dependencies = [
  "rinx_pyconf",
  "rinx_renderer",
  "rinx_scope",
+ "rinx_template",
  "rinx_toctree",
  "serde",
  "serde_json",
@@ -1230,6 +1231,8 @@ version = "0.2.1"
 dependencies = [
  "minijinja",
  "minijinja-contrib",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

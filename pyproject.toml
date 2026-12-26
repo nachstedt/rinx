@@ -31,6 +31,7 @@ src = ["scripts", "crates/lsp/src/project"]
 extend-exclude = [
     "crates/inventory/testdata",
     "crates/pyconf/testdata",
+    "crates/worker/tests/parity_markdown",
     "crates/worker/tests/parity_project",
     "editors/test-fixtures",
     "editors/vscode/test-fixtures",
@@ -139,6 +140,7 @@ extra-paths = ["crates/lsp/src/project"]
 exclude = [
     "crates/inventory/testdata",
     "crates/pyconf/testdata",
+    "crates/worker/tests/parity_markdown",
     "crates/worker/tests/parity_project",
     "editors/test-fixtures",
     "editors/vscode/test-fixtures",

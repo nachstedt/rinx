@@ -615,6 +615,47 @@ mod tests {
     }
 
     #[test]
+    fn test_discover_projects_has_the_markdown_of_a_project_with_myst_parser() {
+        // Given — a package with a README, a changelog and tools of its own,
+        // whose documentation is in `docs`
+        let root = temp_tree(
+            "markdown",
+            &[
+                ("README.md", "x"),
+                ("notes.rst", "x"),
+                ("node_modules/a/README.md", "x"),
+                ("rst/conf.py", "extensions = ['sphinx.ext.math']\n"),
+                ("rst/index.rst", "x"),
+                ("rst/README.md", "x"),
+                (
+                    "docs/conf.py",
+                    "extensions = ['myst_parser']\nexclude_patterns = ['drafts']\n",
+                ),
+                ("docs/index.md", "x"),
+                ("docs/a.rst", "x"),
+                ("docs/a.md", "x"),
+                ("docs/drafts/b.md", "x"),
+                ("docs/.venv/c.md", "x"),
+            ],
+        );
+
+        // When
+        let projects = discover_projects(&root);
+
+        // Then
+        let found: Vec<_> = projects.iter().map(names).collect();
+        assert_eq!(
+            found,
+            [
+                vec!["notes.rst"],
+                vec!["a.md", "a.rst", "index.md"],
+                vec!["index.rst"],
+            ]
+        );
+        assert!(projects.iter().all(|project| project.findings.is_empty()));
+    }
+
+    #[test]
     fn test_discover_projects_finds_nothing_in_a_missing_folder() {
         // Given
         let root = std::env::temp_dir().join("rinx_lsp_discover_missing_folder_does_not_exist");

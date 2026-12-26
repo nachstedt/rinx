@@ -14,10 +14,12 @@
 use std::collections::BTreeMap;
 
 use rinx_entity::needs_conf::ReportEntry;
+use rinx_parser::myst_setting_names;
 use rinx_pyconf::{BoundValue, ModuleReading, Value, ValueKind};
 use rinx_renderer::config::{PepBaseUrl, RfcBaseUrl, SiteLanguage};
 
 use super::conf_eval::ExecutedValue;
+use super::myst_conf::conf_name;
 
 /// The settings only a migration reads, which a run is asked for too.
 pub(crate) const MIGRATION_SETTINGS: &[&str] = &[
@@ -79,6 +81,9 @@ pub struct ConfFacts {
     /// The project's sphinx-needs configuration, converted into an entity
     /// schema — when `extensions` declares sphinx-needs.
     pub needs: Option<ConvertedNeeds>,
+    /// What rinx refuses of the `myst_*` settings, a sentence for each that
+    /// starts with its name. The rest is in the parse settings.
+    pub refused_myst: Vec<String>,
 }
 
 /// A sphinx-needs configuration as a migration writes it.
@@ -95,11 +100,13 @@ pub enum ConvertedNeeds {
 }
 
 /// What `module`, a `conf.py` read without running it, binds for a
-/// migration — or, when it ran, what `executed` holds.
+/// migration — or, when it ran, what `executed` holds. The settings of
+/// MyST-Parser count only in a project that `reads_markdown`.
 #[must_use]
 pub(crate) fn read_conf_facts(
     module: &ModuleReading,
     executed: Option<&BTreeMap<String, ExecutedValue>>,
+    reads_markdown: bool,
 ) -> ConfFacts {
     let mut reader = FactReader {
         module,
@@ -116,6 +123,9 @@ pub(crate) fn read_conf_facts(
     for name in CARRIED_SETTINGS {
         reader.literal(name);
     }
+    for name in myst_setting_names().filter(|_| reads_markdown) {
+        reader.literal(&conf_name(name));
+    }
     reader.check_language();
     ConfFacts {
         project,
@@ -126,6 +136,7 @@ pub(crate) fn read_conf_facts(
         modindex_common_prefix,
         unread: reader.unread,
         needs: None,
+        refused_myst: Vec::new(),
     }
 }
 
@@ -237,7 +248,7 @@ mod tests {
     use rinx_pyconf::read_module;
 
     fn facts(text: &str) -> ConfFacts {
-        read_conf_facts(&read_module(text), None)
+        read_conf_facts(&read_module(text), None, true)
     }
 
     #[test]
@@ -374,7 +385,7 @@ mod tests {
         ]);
 
         // When
-        let found = read_conf_facts(&module, Some(&executed));
+        let found = read_conf_facts(&module, Some(&executed), false);
 
         // Then
         assert_eq!(found.version.as_deref(), Some("3.14.2"));

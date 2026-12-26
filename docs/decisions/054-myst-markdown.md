@@ -475,9 +475,10 @@ it has, and what its docname is. It replaces the `.rst` checks spread over
   `a.html`. `library.bzl` calls `fail()`; Bazel would only complain about two
   actions with one output. The index phase refuses a pair from two libraries or
   from a build without Bazel (`document.duplicate-name`), whatever a `noqa`
-  says. In the language server it is an error on both documents. There a link
-  to `a` leads to `a.rst`, so that the one mistake is not also reported at
-  every link.
+  says. In the language server it is an error on both documents, and so is a pair
+  in one format, such as `a.rst` beside `a.txt`, of which only the first is
+  read. There a link to `a` leads to `a.rst`, so that the one mistake is not also
+  reported at every link.
 
 ### 9. Links
 
@@ -638,6 +639,11 @@ countries, and `xn--…`. rinx has the same as a constant in
 `crates/markdown/src/linkify/host.rs`. The full list would need updates, and
 would link more file names: `.zip`, `.sh` and `.py` are domains, of which the
 short list has the last two already.
+
+A Markdown file that is no document shows no diagnostics in the language
+server: one outside every project, one that the project leaves out, and any in a
+Sphinx project without `myst_parser`. A README is written for another reader. An
+`.rst` file is checked in any case.
 
 `rinx init` and the language server read `myst_*` from `conf.py`. There a
 refused field is reported and left out rather than failing.

@@ -42,6 +42,8 @@ mod completion_tests;
 #[cfg(test)]
 mod markdown_link_tests;
 #[cfg(test)]
+mod markdown_project_tests;
+#[cfg(test)]
 mod migrate_tests;
 #[cfg(test)]
 mod noqa_action_tests;

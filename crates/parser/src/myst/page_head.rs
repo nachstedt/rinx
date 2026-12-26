@@ -168,7 +168,7 @@ impl SettingsReader<'_> {
         settings: impl Iterator<Item = (&'k str, ZeroBasedPosition, Setting<ZeroBasedPosition>)>,
     ) {
         for fault in read_settings(settings, Scope::Page, self.config) {
-            self.refuse(&fault.message, fault.place);
+            self.refuse(&fault.message("myst."), fault.place);
         }
     }
 

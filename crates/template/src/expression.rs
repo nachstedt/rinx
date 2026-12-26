@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use minijinja::value::ValueKind;
 use minijinja::{Environment, Value};
+use serde::{Serialize, Serializer};
 
 use crate::error::TemplateErrorKind;
 use crate::expression_limits::{MAX_BYTES, MAX_CHARACTERS, expression_environment, with_factors};
@@ -82,6 +83,37 @@ impl TemplateValue {
             (Self(key), Self(value))
         });
         Some(pairs.collect())
+    }
+}
+
+impl Serialize for TemplateValue {
+    /// Writes the value with the types it has, for a file it may be read from
+    /// again. What few formats have, such as a date or a whole number of more
+    /// than 64 bits, is written as its text.
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        if let Some(items) = self.items() {
+            return serializer.collect_seq(items);
+        }
+        if let Some(pairs) = self.pairs() {
+            return serializer.collect_map(pairs);
+        }
+        match self.0.kind() {
+            ValueKind::None | ValueKind::Undefined => serializer.serialize_none(),
+            ValueKind::Bool => serializer.serialize_bool(self.0.is_true()),
+            ValueKind::Number if self.0.is_integer() => {
+                // MiniJinja keeps whole numbers in 128 bits, which few formats
+                // have.
+                match i64::try_from(self.0.clone()) {
+                    Ok(number) => serializer.serialize_i64(number),
+                    Err(_) => serializer.collect_str(&self.0),
+                }
+            }
+            ValueKind::Number => {
+                let number = f64::try_from(self.0.clone()).map_err(serde::ser::Error::custom)?;
+                serializer.serialize_f64(number)
+            }
+            _ => serializer.collect_str(&self.0),
+        }
     }
 }
 
@@ -300,6 +332,26 @@ mod tests {
         };
         let values = values.map(|(name, value)| (name.to_string(), value));
         ExpressionEvaluator::new(&values.into(), &page)
+    }
+
+    #[test]
+    fn test_a_value_is_written_with_the_types_it_has() {
+        // Given
+        let text = TemplateValue::list(vec!["1".into(), TemplateValue::integer("1")]);
+        let value = TemplateValue::mapping(vec![
+            ("a".into(), 2.0.into()),
+            ("b".into(), text),
+            (
+                "c".into(),
+                TemplateValue::list(vec![true.into(), TemplateValue::none()]),
+            ),
+        ]);
+
+        // When
+        let written = serde_json::to_string(&value).expect("a value");
+
+        // Then
+        assert_eq!(written, r#"{"a":2.0,"b":["1",1],"c":[true,null]}"#);
     }
 
     #[test]

@@ -39,6 +39,7 @@ pub use declarations::{
 pub use document_analysis::DocumentAnalysis;
 pub use document_duplicates::report_duplicate_definitions;
 pub use document_index::analyze;
+pub use duplicate_docnames::duplicate_docname;
 // `normalize_path` lives in `rinx_ast`, which is the only crate both
 // its callers — toctree entry resolution and image URI resolution — are
 // allowed to share; re-exported here so the worker's existing import keeps

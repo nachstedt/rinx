@@ -101,9 +101,12 @@ pub fn handle_notification(state: &mut ServerState, notification: Notification) 
                 return Vec::new();
             };
             let document = params.text_document;
-            state
-                .documents
-                .open(document.uri.clone(), document.version, document.text);
+            state.documents.open_in(
+                &document.uri,
+                document.version,
+                document.text,
+                &document.language_id,
+            );
             state.refresh(&document.uri)
         }
         DidChangeTextDocument::METHOD => {

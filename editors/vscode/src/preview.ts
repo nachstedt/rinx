@@ -50,6 +50,7 @@ import {
     isDiagramsMessage,
 } from './diagrams';
 import { errorMessage } from './errors';
+import { isDocumentLanguage } from './languages';
 import { ACTIVE_LINE_STYLE, SCROLL_SYNC, THROTTLED, revealedPosition, syncEnabled, visibleLine } from './scrollSync';
 
 /** The request the server answers with a document's page. */
@@ -597,8 +598,8 @@ interface Source {
 }
 
 /** Whether `document` is one the preview can show. */
-function isRestructuredText(document: vscode.TextDocument): boolean {
-    return document.languageId === 'restructuredtext';
+function isDocument(document: vscode.TextDocument): boolean {
+    return isDocumentLanguage(document.languageId);
 }
 
 /**
@@ -738,14 +739,14 @@ export class PreviewPanel {
         vscode.workspace.onDidChangeTextDocument(
             (event) => {
                 const onType = vscode.workspace.getConfiguration('rinx').get('previewMode') === 'onType';
-                if (onType && isRestructuredText(event.document)) this.scheduleUpdate();
+                if (onType && isDocument(event.document)) this.scheduleUpdate();
             },
             null,
             this.disposables,
         );
         vscode.workspace.onDidSaveTextDocument(
             (document) => {
-                if (isRestructuredText(document)) this.scheduleUpdate();
+                if (isDocument(document)) this.scheduleUpdate();
             },
             null,
             this.disposables,
@@ -904,7 +905,7 @@ export class PreviewPanel {
 
     /** Shows the document of `editor`, if it is one the preview can show. */
     private followEditor(editor: vscode.TextEditor | undefined): void {
-        if (!editor || !isRestructuredText(editor.document)) return;
+        if (!editor || !isDocument(editor.document)) return;
         this.document = editor.document.uri;
         this.sourceColumn = editor.viewColumn ?? this.sourceColumn;
         this.scheduleUpdate();

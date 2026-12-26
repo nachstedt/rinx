@@ -9,6 +9,7 @@
 //! buffer behind the path it resolved.
 
 use lsp_types::Uri;
+use rinx_ast::SourceFormat;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
@@ -19,7 +20,13 @@ use crate::uri::file_path;
 pub struct OpenDocument {
     pub version: i32,
     pub text: String,
+    /// Whether it is Markdown: by the language the client says it has, or by
+    /// its name.
+    pub is_markdown: bool,
 }
+
+/// The language id of Markdown in the protocol.
+const MARKDOWN_LANGUAGE: &str = "markdown";
 
 /// The documents currently open, by URI.
 #[derive(Debug, Default)]
@@ -35,7 +42,23 @@ impl DocumentStore {
         if let Some(path) = file_path(&uri) {
             self.by_path.insert(path, uri.clone());
         }
-        self.documents.insert(uri, OpenDocument { version, text });
+        let is_markdown = self.get(&uri).is_some_and(|open| open.is_markdown)
+            || SourceFormat::of_path(uri.path().as_str()) == Some(SourceFormat::Markdown);
+        let document = OpenDocument {
+            version,
+            text,
+            is_markdown,
+        };
+        self.documents.insert(uri, document);
+    }
+
+    /// Records `uri` as [`Self::open`] does, in the language the client calls
+    /// `language_id`.
+    pub fn open_in(&mut self, uri: &Uri, version: i32, text: String, language_id: &str) {
+        self.open(uri.clone(), version, text);
+        if let Some(document) = self.documents.get_mut(uri) {
+            document.is_markdown |= language_id == MARKDOWN_LANGUAGE;
+        }
     }
 
     /// Replaces the text of `uri` with `text` at `version`.
@@ -100,9 +123,28 @@ mod tests {
             store.get(&uri()),
             Some(&OpenDocument {
                 version: 1,
-                text: "Title\n".to_string()
+                text: "Title\n".to_string(),
+                is_markdown: false,
             })
         );
+    }
+
+    #[test]
+    fn test_a_document_is_markdown_by_its_name_or_language() {
+        // Given
+        let uri = |name: &str| -> Uri { format!("file:///work/{name}").parse().unwrap() };
+        let mut store = DocumentStore::default();
+
+        // When
+        store.open(uri("a.md"), 1, String::new());
+        store.open_in(&uri("b.markdown"), 1, String::new(), "markdown");
+        store.replace(uri("b.markdown"), 2, String::new());
+        store.open_in(&uri("c.rst"), 1, String::new(), "restructuredtext");
+
+        // Then
+        let is_markdown = |name| store.get(&uri(name)).unwrap().is_markdown;
+        assert!(is_markdown("a.md") && is_markdown("b.markdown"));
+        assert!(!is_markdown("c.rst"));
     }
 
     #[test]
