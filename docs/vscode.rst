@@ -51,7 +51,7 @@ Opening a ``.rst`` file starts the language server, ``rinx lsp``. It is the bina
 
 A mistake inside a file that an open document pulls in with ``.. include::`` is underlined in that file, at its own line, even when the file itself is not open. The ``.. include::`` line itself carries a note saying how many problems the file brought in, with a link to each, so the problem is visible from the document you are editing; it is information rather than a warning, so a problem is not counted twice. Editing an included file, saved or not, re-checks the open documents that include it. While an open document includes a file, that file shows what was found through its includers rather than what it reports on its own, because a fragment on its own lacks what its includer defines before the ``.. include::``.
 
-That holds for documents that are not open, too. The server reads every ``.rst`` file under each workspace folder when it starts, so a fragment opened on its own is checked as the documents including it read it, whether or not they are open.
+That holds for documents that are not open, too. The server reads every document under each workspace folder when it starts, which is every ``.rst`` file, and in a Sphinx project what its ``conf.py`` says (see :ref:`vscode-sphinx-projects`), so a fragment opened on its own is checked as the documents including it read it, whether or not they are open.
 
 That scan also builds the project index the server keeps current as you edit. The status bar shows its progress, then for example ``rinx: 512 docs indexed (0.8 s)``; clicking it opens the server's log. The scan skips hidden directories and does not follow a symlinked directory, so a Bazel workspace's ``bazel-*`` output links are not read twice; ``.gitignore`` is not consulted, since generated sources are often part of the documentation; a project says which files are documents in its ``conf.py`` (see :ref:`vscode-sphinx-projects`). A workspace folder with no ``conf.py`` is one project, with ``index`` as its root document. ``docs/dev/lsp-roadmap.md`` in the repository lists the steps, and :doc:`decisions/038-language-server` describes the design.
 
@@ -95,6 +95,8 @@ Sphinx projects
 
 A directory holding a ``conf.py`` is a Sphinx project, and every file belongs to the nearest project above it. What lies under no ``conf.py`` stays the workspace folder's own project. The status bar then names the project, for example ``rinx: Sphinx project (docs/conf.py) · 512 docs (0.8 s)``, and its tooltip lists every project.
 
+A Markdown file that is no document of a project, such as a ``README.md`` or one that ``exclude_patterns`` leaves out, shows no diagnostics, since it is hardly written for rinx.
+
 By default the server reads ``conf.py`` without running it, since running it needs the project's Python and its extensions, and runs code you have not chosen to trust (see :ref:`vscode-running-conf` to let it). It takes each setting below where it is written as a literal: a string, a number, ``True``, ``False``, ``None``, or a list, tuple or dict of those. Every setting it cannot take as written is reported in ``conf.py`` itself:
 
 - ``conf.unread-setting``: the value is computed or imported, so the setting keeps its default.
@@ -107,7 +109,7 @@ These are the settings read:
 
 - ``root_doc`` (or ``master_doc``): the root document. As in Sphinx, ``contents`` stands in for a missing ``index``.
 - ``source_suffix``: the suffixes of documents, and which are reStructuredText and which are Markdown. As in Sphinx, ``.md`` files are Markdown documents without being listed when ``extensions`` declares ``myst_parser``, and no documents otherwise. A suffix of another format, such as that of MyST-NB, is reported. Two files called the same but for their suffixes, such as ``intro.rst`` beside ``intro.md`` or ``intro.txt``, would be one page: each shows a ``document.duplicate-name`` error that names the other.
-- ``exclude_patterns`` and ``include_patterns``: which files are documents, matched as Sphinx matches them. ``templates_path``, ``html_static_path`` and ``html_extra_path`` are excluded too, as Sphinx excludes them. An excluded file you open is still checked, but it is in no index and is not rendered.
+- ``exclude_patterns`` and ``include_patterns``: which files are documents, matched as Sphinx matches them. ``templates_path``, ``html_static_path`` and ``html_extra_path`` are excluded too, as Sphinx excludes them. An excluded reStructuredText file you open is still checked, but it is in no index and is not rendered.
 - ``default_role``: the role a bare `` `text` `` is read as.
 - ``smartquotes``: whether prose shows curly quotes, dashes and ellipses. A ``rinx_parser.toml`` beside ``conf.py`` decides instead when there is one (see below).
 - ``add_function_parentheses``: whether a ``()`` follows the name a ``:func:`` or ``:meth:`` reference shows. A ``rinx_parser.toml`` decides instead here too.

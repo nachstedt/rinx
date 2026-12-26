@@ -195,3 +195,7 @@ extensions = ["sphinxcontrib.mermaid"]
 [[row]]
 anchor = "compatibility-bibtex"
 extensions = ["sphinxcontrib.bibtex"]
+
+[[row]]
+anchor = "compatibility-myst"
+extensions = ["myst_parser"]

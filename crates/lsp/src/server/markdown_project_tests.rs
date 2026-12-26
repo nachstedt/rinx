@@ -1,13 +1,18 @@
-//! Markdown in projects without a manifest: which files are documents, and how
-//! they are read.
+//! Markdown in projects without a manifest: which files are documents, how
+//! they are read, and that nothing is said about the others.
 
 use super::test_support::*;
+use crate::project::is_conf;
 use lsp_types::{DiagnosticSeverity, FileChangeType, FileEvent};
+use std::path::Path;
 
 /// A `conf.py` with MyST-Parser and the settings `text`.
 fn conf(text: &str) -> String {
     format!("extensions = ['myst_parser']\n{text}")
 }
+
+/// A page with a mistake that is one whatever the project says.
+const WRONG: &str = "# Title\n\n{nosuch}`x`\n";
 
 /// The codes last published for the open file `file` of `workspace`.
 fn shown(workspace: &Workspace, state: &mut ServerState, file: &str) -> Vec<String> {
@@ -37,6 +42,88 @@ fn test_markdown_is_read_by_what_conf_py_says() {
 
     // Then
     assert_eq!(found, ["link.broken-markdown"]);
+}
+
+#[test]
+fn test_markdown_outside_every_project_shows_nothing() {
+    // Given
+    let myst = conf("exclude_patterns = ['drafts']\n");
+    let files = [
+        ("README.md", WRONG),
+        ("node_modules/a/README.md", WRONG),
+        (".venv/CHANGELOG.md", WRONG),
+        ("rst/conf.py", ""),
+        ("rst/README.md", WRONG),
+        ("docs/conf.py", &*myst),
+        ("docs/index.md", WRONG),
+        ("docs/drafts/a.md", WRONG),
+        ("notes.rst", ":nosuch:`x`\n"),
+    ];
+    let (workspace, mut state) = scanned("markdown_outside", &files);
+
+    for (file, _) in files
+        .into_iter()
+        .filter(|(name, _)| !is_conf(Path::new(name)))
+    {
+        // When
+        let found = shown(&workspace, &mut state, file);
+
+        // Then
+        let is_checked = matches!(file, "docs/index.md" | "notes.rst");
+        assert_eq!(!found.is_empty(), is_checked, "{file}: {found:?}");
+    }
+}
+
+#[test]
+fn test_a_markdown_file_opened_by_itself_shows_nothing() {
+    // Given — no folder, and a name that only the client knows for Markdown
+    let workspace = Workspace::new("markdown_alone", &[("a.md", WRONG)]);
+    let mut state = ServerState::new(PositionEncoding::Utf16);
+    let open = |name: &str, language: &str| {
+        let mut notification = workspace.open(name, "Title\n==\n\n:nosuch:`x`\n");
+        notification.params["textDocument"]["languageId"] = language.into();
+        notification
+    };
+
+    // When
+    let named = shown(&workspace, &mut state, "a.md");
+    let by_language = handle_notification(&mut state, open("a.markdown", "markdown"));
+    let rst = handle_notification(&mut state, open("a.txt", "restructuredtext"));
+
+    // Then
+    assert_eq!(named, Vec::<String>::new());
+    assert_eq!(
+        workspace
+            .codes_for(&by_language, "a.markdown")
+            .unwrap_or_default(),
+        Vec::<String>::new()
+    );
+    assert!(
+        !workspace
+            .codes_for(&rst, "a.txt")
+            .expect("codes")
+            .is_empty()
+    );
+}
+
+#[test]
+fn test_a_markdown_file_that_a_document_includes_shows_what_that_finds() {
+    // Given
+    let index = "# Home\n\n```{include} ../README.md\n```\n";
+    let settings = conf("");
+    let files = [
+        ("README.md", WRONG),
+        ("docs/conf.py", &*settings),
+        ("docs/index.md", index),
+    ];
+    let (workspace, mut state) = scanned("markdown_included", &files);
+    shown(&workspace, &mut state, "docs/index.md");
+
+    // When
+    let found = shown(&workspace, &mut state, "README.md");
+
+    // Then
+    assert_eq!(found, ["interpreted.unknown-role"]);
 }
 
 #[test]

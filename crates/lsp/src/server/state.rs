@@ -47,7 +47,7 @@ use lsp_types::{
     FoldingRange, GlobPattern, GotoDefinitionResponse, Hover, Range, Registration,
     RegistrationParams, SemanticTokens, Uri,
 };
-use rinx_ast::{DiagnosticCode, EntityId, TargetName, find_docname};
+use rinx_ast::{DiagnosticCode, EntityId, SourceFormat, TargetName, find_docname};
 use rinx_index::DefinitionKey;
 use rinx_renderer::{Destination, ReferenceResolver, ReferenceTarget};
 use std::borrow::Cow;
@@ -1749,10 +1749,20 @@ impl ServerState {
         self.graph.record(uri.clone(), diagnosis)
     }
 
-    /// Whether nothing in the tracked document at `uri` is reported, as it is
-    /// the second of two files that would be one document.
+    /// Whether nothing in the tracked document at `uri` is reported, as it is no
+    /// document of any project: a file in Markdown, which is not meant for rinx
+    /// then, as a README is not; or the second of two files that would be one
+    /// document. A file in reStructuredText outside every project is reported
+    /// on, since next to nobody writes that for another tool.
     fn is_silent(&self, uri: &Uri, tracked: &TrackedDocument) -> bool {
-        tracked.project.is_none() && !self.same_docname_failures(uri).is_empty()
+        let is_markdown = || {
+            let open = self.documents.get(uri);
+            open.map_or_else(
+                || SourceFormat::of_path(uri.path().as_str()) == Some(SourceFormat::Markdown),
+                |open| open.is_markdown,
+            )
+        };
+        tracked.project.is_none() && (is_markdown() || !self.same_docname_failures(uri).is_empty())
     }
 
     /// What is wrong with the file at `uri` for the other files that are the

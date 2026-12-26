@@ -55,6 +55,11 @@ incompatible ways.
   or `:nosearch:` is left out, but for the objects it defines, and
   so is every page of a library whose `rinx_parser.toml` has `search = false`.
   `search = False` on `rinx_site` turns the search off.
+- The language server reads the Markdown of a Sphinx project whose
+  `extensions` have `myst_parser`: by its `myst_*` settings, and in the files its
+  `source_suffix` says are Markdown. Two files that would be one page, such as
+  `a.rst` beside `a.md` or `a.txt`, are an error on both. A Markdown file outside
+  every project, such as a README, shows no diagnostics.
 - `language` in `rinx.toml`, Sphinx's setting of that name: the `lang` of every
   page, also given to templates, and the language whose word forms the search
   knows. `rinx init --from-sphinx` and the language server take it from
