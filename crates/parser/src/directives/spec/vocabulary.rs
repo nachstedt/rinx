@@ -56,6 +56,21 @@ impl<'a> DirectiveSpec<'a> {
         find_spelling(written, self.option_specs().flat_map(OptionSpec::names))
     }
 
+    /// The first of the spellings listed for the option written as `written`, by
+    /// which two that set the same are known, or `written` when it is none.
+    #[must_use]
+    pub fn canonical_option<'w>(&self, written: &'w str) -> &'w str
+    where
+        'a: 'w,
+    {
+        self.option_spelling(written)
+            .and_then(|spelling| {
+                self.option_specs()
+                    .find(|option| option.names().any(|name| name == spelling))
+            })
+            .map_or(written, |option| option.name)
+    }
+
     /// Every option it takes, its own first.
     pub fn option_specs(&self) -> impl Iterator<Item = &'a OptionSpec<'a>> + use<'a> {
         self.options.iter()
@@ -287,6 +302,20 @@ mod tests {
         );
         assert!(!OptionValue::Text.is_list());
         assert!(!OptionValue::Declared(&[]).is_list());
+    }
+
+    #[test]
+    fn test_canonical_option_is_the_first_spelling() {
+        // Given
+        let spec = crate::directives::spec::directive_spec("entity-sequence", rinx_ast::Domain::Py)
+            .expect("a directive");
+
+        // When
+        let found =
+            ["max-items", "max_items", "Max_Items", "zz"].map(|it| spec.canonical_option(it));
+
+        // Then
+        assert_eq!(found, ["max-items", "max-items", "max-items", "zz"]);
     }
 
     #[test]

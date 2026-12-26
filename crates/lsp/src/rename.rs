@@ -330,6 +330,13 @@ pub enum RenameRefusal {
         line: u32,
         name: String,
     },
+    /// A place in a text written otherwise than it is read, of which only the
+    /// start is known: an admonition in HTML, or what a substitution inserts.
+    Unplaced {
+        path: PathBuf,
+        line: u32,
+        name: String,
+    },
     /// A new name that cannot stand where the old one does.
     InvalidName { name: String, reason: &'static str },
     /// A new name the project already defines.
@@ -374,6 +381,12 @@ impl fmt::Display for RenameRefusal {
             Self::Stale { path, line, name } => write!(
                 f,
                 "line {line} of {} no longer reads as '{name}'; save it and try again",
+                path.display()
+            ),
+            Self::Unplaced { path, line, name } => write!(
+                f,
+                "'{name}' is in what line {line} of {} writes in HTML or inserts by a \
+                 substitution, which a rename does not edit; change it there by hand first",
                 path.display()
             ),
             Self::InvalidName { name, reason } => write!(f, "'{name}': {reason}"),

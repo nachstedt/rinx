@@ -32,4 +32,5 @@ only one line. Several read best as a list:
 Differences from Sphinx
 -----------------------
 
-- ``:class:``, ``:name:`` and ``:collapsible:`` are not supported.
+- ``:collapsible:`` is not supported, and the class ``dropdown`` does not fold the
+  box.
