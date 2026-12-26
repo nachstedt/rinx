@@ -4,9 +4,10 @@
 //! An entity's template shows the justification of every update made to it,
 //! which another document may have written. What that document alone knows
 //! about the body therefore travels with it: the scope it starts in, how many
-//! captioned elements precede it, and where its `` `name`_ `` and `` `text`__ `` references lead, which docutils
-//! resolves among the targets of their own document only. Everything else a
-//! body refers to is found in the project index.
+//! captioned elements precede it, the numbers of its equations without a
+//! label, and where its `` `name`_ `` and `` `text`__ `` references lead,
+//! which docutils resolves among the targets of their own document only.
+//! Everything else a body refers to is found in the project index.
 
 use rinx_ast::{
     AnonymousLinks, Child, ChildMut, Directive, Document, DocumentAnchors, EnumerableElement,
@@ -58,6 +59,7 @@ pub(super) fn index_entity_updates(
             update: recorded,
             scope: scopes.body_scope(update).clone(),
             captions_before: captions_before(&captioned, &update.body),
+            unlabelled_equations: anchors.unlabelled_equations_in(&update.body),
         });
     }
 }
@@ -326,6 +328,33 @@ Last.
         // Then
         let before: Vec<usize> = records.iter().map(|r| r.captions_before).collect();
         assert_eq!(before, [0, 1, 2]);
+    }
+
+    #[test]
+    fn test_index_entity_updates_records_the_equations_numbered_without_a_label() {
+        // Given
+        let config = "[myst]\nenable_extensions = [\"amsmath\"]\n";
+        let config = rinx_parser::load_parser_config(config).expect("a valid configuration");
+        let ctx = rinx_parser::ParseCtx::default().with_parser_config(&config);
+        let equation = r"\begin{align}a\end{align}";
+        let source = format!(
+            "{equation}\n\n```{{entity-update}} REQ_001\n{equation}\n```\n\n\
+             ```{{entity-update}} REQ_002\nNone.\n```\n"
+        );
+        let doc = rinx_parser::parse("page.md", &source, &ctx).document;
+
+        // When
+        let records = crate::analyze(&doc).entity_updates;
+
+        // Then
+        let found: Vec<Vec<_>> = records
+            .iter()
+            .map(|record| {
+                let equations = record.unlabelled_equations.iter();
+                equations.map(|it| (it.number, it.id.as_str())).collect()
+            })
+            .collect();
+        assert_eq!(found, [vec![(2, "equation-1")], vec![]]);
     }
 
     #[test]

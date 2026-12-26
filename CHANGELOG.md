@@ -644,7 +644,8 @@ incompatible ways.
   share it, which led `:eq:` and `:any:` to the first for both: the later one is
   `#equation-0`, `#equation-1`, …, and so is one whose label has no ASCII letter
   or digit (`公式`, was `#equation-公式`). The permalink of an equation in a
-  copied `.. entity-update::` justification leads to the original.
+  copied `.. entity-update::` justification leads to the original, and the copy
+  of an equation without a label (`\begin{align}` in Markdown) shows its number.
 - An equation with `:label:` and `:nowrap:` counts and has its anchor, as in
   Sphinx, so that `:eq:` links to it. It shows its number, and an environment such
   as `align` in a labelled equation no longer writes one of its own beside it.

@@ -333,7 +333,7 @@ impl<'a> RenderCtx<'a> {
         let anchors = self.anchors;
         anchors
             .equation(label)
-            .map(|equation| equation.id.as_str())
+            .map(|equation| equation.numbered.id.as_str())
             .filter(|id| self.claim_anchor_id(id))
     }
 
@@ -344,7 +344,10 @@ impl<'a> RenderCtx<'a> {
         directive: &Directive,
     ) -> Option<(&'a NumberedEquation, bool)> {
         let anchors = self.anchors;
-        let equation = anchors.unlabelled_equation(directive)?;
+        let equation = anchors.unlabelled_equation(directive).or_else(|| {
+            let copied = self.copied.as_ref()?;
+            copied.unlabelled_equation(directive)
+        })?;
         Some((equation, self.claim_anchor_id(&equation.id)))
     }
 

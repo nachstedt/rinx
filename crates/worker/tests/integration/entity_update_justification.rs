@@ -40,7 +40,11 @@ fn render_site(
     shows_history: bool,
 ) -> Vec<RenderOutput> {
     let schema = schema();
-    let ctx = parser::ParseCtx::default().with_schema(&schema);
+    let math = "[myst]\nenable_extensions = [\"amsmath\"]\n";
+    let parser_config = parser::load_parser_config(math).expect("a valid one");
+    let ctx = parser::ParseCtx::default()
+        .with_schema(&schema)
+        .with_parser_config(&parser_config);
     let documents: Vec<_> = documents
         .iter()
         .map(|(path, source)| parser::parse(path, source, &ctx).document)
@@ -676,4 +680,80 @@ fn test_e2e_the_permalink_of_a_copied_equation_leads_to_the_original() {
         written.contains(&permalink("#equation-copied")),
         "{written}"
     );
+}
+
+/// A document in Markdown with three numbered equations, the last two in the
+/// justification of an update. The label takes the id that the first equation
+/// without one would have.
+const MARKDOWN_UPDATES: &str = "\
+# Updates
+
+```{math}
+:label: 0
+x
+```
+
+````{entity-update} REQ_001
+:status: closed
+
+\\begin{align}a &= b\\end{align}
+
+> \\begin{gather}c\\end{gather}
+````
+";
+
+/// The number and the link of every equation in `html` that has these.
+fn equation_numbers(html: &str) -> Vec<(&str, &str)> {
+    let numbers = html.split("<span class=\"eqno\">").skip(1);
+    numbers
+        .map(|rest| (between(rest, "(", ")"), between(rest, " href=\"", "\"")))
+        .collect()
+}
+
+#[test]
+fn test_e2e_a_copied_equation_without_a_label_has_the_number_of_the_original() {
+    // Given
+    let documents = [("reqs.rst", REQS), ("specs/updates.md", MARKDOWN_UPDATES)];
+
+    // When
+    let pages = render_site(&documents, &SiteConfig::default(), true);
+
+    // Then — the copy carries no id of its own
+    let shown = copy(&pages[0].html);
+    assert_eq!(
+        equation_numbers(shown),
+        [
+            ("2", "specs/updates.html#equation-1"),
+            ("3", "specs/updates.html#equation-2")
+        ],
+        "{shown}"
+    );
+    assert!(!shown.contains(" id="), "{shown}");
+    assert_eq!(
+        equation_numbers(&pages[1].html),
+        [
+            ("1", "#equation-0"),
+            ("2", "#equation-1"),
+            ("3", "#equation-2")
+        ]
+    );
+}
+
+#[test]
+fn test_e2e_a_hidden_equation_without_a_label_has_its_id_in_the_copy_on_its_page() {
+    // Given
+    let updates = format!("```{{req}}\n:id: REQ_001\n```\n\n{MARKDOWN_UPDATES}");
+
+    // When
+    let pages = render_site(&[("updates.md", &updates)], &hiding_updates(), true);
+
+    // Then
+    let shown = copy(&pages[0].html);
+    assert_eq!(
+        equation_numbers(shown),
+        [("2", "#equation-1"), ("3", "#equation-2")],
+        "{shown}"
+    );
+    assert!(shown.contains(" id=\"equation-1\""), "{shown}");
+    assert!(shown.contains(" id=\"equation-2\""), "{shown}");
 }

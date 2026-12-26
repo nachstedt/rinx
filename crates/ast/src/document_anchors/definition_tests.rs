@@ -75,7 +75,7 @@ fn test_the_name_of_an_equation_is_its_label_unless_it_has_one() {
 
     // Then
     let equation = |name: &str| anchors.equation(&TargetName::new(name));
-    let found = |name| equation(name).map(|it| (it.id.as_str(), it.is_labelled_by_name));
+    let found = |name| equation(name).map(|it| (it.numbered.id.as_str(), it.is_labelled_by_name));
     assert_eq!(found("pi"), Some(("equation-pi", true)));
     assert_eq!(found("e"), Some(("equation-e", false)));
     assert_eq!(found("same"), Some(("equation-same", true)));
@@ -130,7 +130,7 @@ fn test_equation_ids_depend_on_the_equations_of_the_page_alone() {
 
     // Then
     let equation = |label: &str| anchors.equation(&TargetName::new(label));
-    let id = |label: &str| equation(label).map(|equation| equation.id.as_str());
+    let id = |label: &str| equation(label).map(|equation| equation.numbered.id.as_str());
     assert_eq!(id("a_b"), Some("equation-a-b"));
     assert_eq!(id("a b"), Some("equation-0"));
     assert_eq!(section_ids(&nodes), ["equation-0-1"]);
@@ -181,7 +181,7 @@ fn test_equations_are_numbered_in_document_order() {
     // Then
     let numbers: Vec<_> = anchors
         .equations()
-        .map(|(label, equation)| (label.as_str(), equation.number))
+        .map(|(label, equation)| (label.as_str(), equation.numbered.number))
         .collect();
     assert_eq!(
         numbers,
@@ -214,6 +214,38 @@ fn test_an_equation_may_have_a_number_without_a_label() {
     assert_eq!(found, [Some(one), None, None, Some(three)]);
     assert_eq!(anchors.equations().count(), 1);
     assert_eq!(numbered(&nodes[0].clone()), None);
+}
+
+#[test]
+fn test_unlabelled_equations_in_a_part_are_numbered_as_in_the_document() {
+    // Given
+    let note = Node::directive(Directive::Admonition {
+        kind: AdmonitionKind::Note,
+        title: None,
+        collapsible: None,
+        body: vec![unlabelled_equation(true)],
+        classes: Vec::new(),
+        name: None,
+    });
+    let nodes = vec![
+        unlabelled_equation(true),
+        note,
+        equation("labelled", false),
+        unlabelled_equation(false),
+        unlabelled_equation(true),
+    ];
+    let part = &nodes[1..];
+
+    // When
+    let equations = DocumentAnchors::of(&nodes).unlabelled_equations_in(part);
+
+    // Then
+    let found: Vec<_> = equations
+        .iter()
+        .map(|equation| (equation.number, equation.id.as_str()))
+        .collect();
+    assert_eq!(found, [(2, "equation-1"), (4, "equation-2")]);
+    assert_eq!(equations_numbered_without_label(part).len(), 2);
 }
 
 #[test]
