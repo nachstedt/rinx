@@ -17,7 +17,9 @@ pub(super) fn literal(reading: &ModuleReading, name: &str) -> Option<ValueKind> 
 /// literals and its values are not all.
 pub(super) fn dict_keys(reading: &ModuleReading, name: &str) -> Option<Vec<ValueKind>> {
     match &reading.binding(name)?.value {
-        BoundValue::Dict { keys, .. } => Some(keys.iter().map(|key| key.kind.clone()).collect()),
+        BoundValue::Dict { entries, .. } => {
+            Some(entries.iter().map(|(key, _)| key.kind.clone()).collect())
+        }
         BoundValue::Literal(_) | BoundValue::Unread(_) => None,
     }
 }

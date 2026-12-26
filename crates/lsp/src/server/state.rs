@@ -1809,6 +1809,11 @@ impl ServerState {
             .failing
             .retain(|failure| failure.code != DiagnosticCode::DocumentDuplicateName);
         findings.failing.extend(failures);
+        // A toctree that names the document leads to the other file, so this one
+        // may seem to be in none.
+        findings
+            .reported
+            .retain(|finding| finding.code != DiagnosticCode::ToctreeOrphanDocument);
         diagnose(&findings, strictness)
     }
 

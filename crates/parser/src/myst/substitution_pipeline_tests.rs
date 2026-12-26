@@ -491,3 +491,33 @@ fn test_only_the_substitution_itself_is_recorded_for_an_editor() {
         [(1, 1, 8), (3, 5, 12), (5, 3, 10)]
     );
 }
+
+#[test]
+fn test_a_value_that_could_not_be_read_is_shown_as_written_and_not_reported() {
+    // Given — a library that has `v` without knowing its value
+    let mut config = load_parser_config(&format!(
+        "[myst]\n{EXTENSION}[myst.substitutions]\nw = \"w {{{{ v }}}}\"\n"
+    ))
+    .expect("valid");
+    config.myst.unread_substitutions = ["v".to_string()].into();
+    let page = |source: &str| {
+        let ctx = ParseCtx::new(Domain::Py, &crate::RejectParseFiles).with_parser_config(&config);
+        let parsed = parse("a.md", source, &ctx);
+        let nodes = unplaced(&parsed.document).nodes;
+        (outline(&nodes), places(&parsed.document.diagnostics))
+    };
+    let front = "---\nmyst:\n  substitutions:\n    v: x\n---\n";
+
+    // When
+    let used = page("{{ v }}\n\na {{ v ~ 1 }} b\n\n{{ w }}\n");
+    let undefined = page("{{ other }}\n");
+    let set = page(&format!("{front}{{{{ v }}}}\n"));
+    let beside = page(&format!("{front}a {{{{ v ~ other }}}}\n"));
+
+    // Then
+    let shown = "p({{ v }}) p(a {{ v ~ 1 }} b) p(w {{ v }})".to_string();
+    assert_eq!(used, (shown, vec![]));
+    assert_eq!(undefined.1, [("substitution.undefined", 1, 1)]);
+    assert_eq!(set, ("p(x)".to_string(), vec![]));
+    assert_eq!(beside.1, [("substitution.undefined", 6, 3)]);
+}

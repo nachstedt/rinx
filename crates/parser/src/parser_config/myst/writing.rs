@@ -16,7 +16,8 @@ pub struct MystTable {
     /// configuration.
     pub table: Table,
     /// The names of the `substitutions` left out of it, since TOML has no such
-    /// value: Python's `None`, alone or within another.
+    /// value: Python's `None`, alone or within another, or one that is nested too
+    /// deep.
     pub left_out: Vec<String>,
 }
 
@@ -173,8 +174,23 @@ fn conversion_table(conversion: &AddressConversion) -> Table {
 /// The value of TOML that is read as `value`, if there is one.
 fn toml_value(value: &TemplateValue) -> Option<Value> {
     let written = Value::try_from(value).ok()?;
+    if let (Value::String(text), None) = (&written, value.as_text())
+        && let Ok(date) = text.parse()
+    {
+        return Some(Value::Datetime(date));
+    }
     // What TOML has no type for may still be written, as something else.
-    (template_value(&written) == *value).then_some(written)
+    (template_value(&written) == *value && is_read_back(&written)).then_some(written)
+}
+
+/// Whether the parser of TOML takes `value` where a substitution has it: it
+/// refuses what is nested too deep.
+fn is_read_back(value: &Value) -> bool {
+    let mut around = value.clone();
+    for name in ["name", "substitutions", "myst"] {
+        around = Table::from_iter([(name.to_string(), around)]).into();
+    }
+    toml::to_string(&around).is_ok_and(|text| text.parse::<Table>().is_ok())
 }
 
 #[cfg(test)]
@@ -297,5 +313,44 @@ mod tests {
         );
         assert_eq!(texts(["a"]).to_string(), "[\"a\"]");
         assert_eq!(toml_value(&true.into()), Some(Value::Boolean(true)));
+    }
+
+    #[test]
+    fn test_a_date_is_written_as_one() {
+        // Given
+        let config = read("substitutions = { day = 2026-01-02, time = 2026-01-02 03:04:05.5 }");
+
+        // When
+        let written = config.to_table();
+
+        // Then
+        assert_eq!(written.left_out, Vec::<String>::new());
+        assert_eq!(
+            written.table.to_string().trim(),
+            "[substitutions]\nday = 2026-01-02\ntime = 2026-01-02T03:04:05.5"
+        );
+    }
+
+    #[test]
+    fn test_what_is_nested_too_deep_to_be_read_back_is_left_out() {
+        // Given
+        let nested = |depth| {
+            let nest = |value, _| TemplateValue::mapping(vec![("b".into(), value)]);
+            (0..depth).fold(TemplateValue::from("x"), nest)
+        };
+        let mut config = MystConfig::default();
+        for (name, depth) in [("deep", 95), ("flat", 20)] {
+            config.substitutions.insert(name.to_string(), nested(depth));
+        }
+
+        // When
+        let written = config.to_table();
+
+        // Then
+        assert_eq!(written.left_out, ["deep"]);
+        assert_eq!(
+            written.table["substitutions"].as_table().map(Table::len),
+            Some(1)
+        );
     }
 }

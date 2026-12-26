@@ -28,12 +28,13 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use rinx_ast::{Diagnostic, DiagnosticCode, Position, Span};
-use rinx_parser::load_parser_config;
+use rinx_parser::{ParserConfig, load_parser_config};
 
 use super::conf_eval::{ConfEvaluation, ConfEvaluations};
 use super::model::{ProjectModel, ProjectSource};
 use super::needs::resolve_needs;
-use super::sphinx_conf::{ConfReading, read_executed_sphinx_conf, read_sphinx_conf};
+use super::sphinx_conf::read_conf;
+use super::unread_markdown::{Found, unread_markdown};
 
 /// The file that makes a directory a Sphinx project's source root.
 pub(crate) const CONF_FILE: &str = "conf.py";
@@ -106,8 +107,23 @@ pub fn discover_projects_with(
     let mut walk = Walk {
         evaluations,
         claimed: &claimed,
+        unread_markdown: BTreeMap::new(),
     };
     walk.directory(folder, 0, &mut projects);
+    for (index, unread) in walk.unread_markdown {
+        let project = &mut projects[index];
+        let run = evaluations.get(&project.model.source_root.join(CONF_FILE));
+        let is_run =
+            run.is_some_and(|run| run.outcome.is_ok() && run.conf_text == project.conf_text);
+        let found = Found {
+            unread,
+            has_documents: !project.sources.is_empty(),
+            is_run,
+        };
+        project
+            .findings
+            .extend(unread_markdown(&project.conf_text, found));
+    }
     projects.extend(bazel);
     projects
 }
@@ -126,6 +142,7 @@ pub fn sources_under(model: &ProjectModel, directory: &Path) -> Vec<(String, Pat
     let mut walk = Walk {
         evaluations: &ConfEvaluations::new(),
         claimed: &BTreeSet::new(),
+        unread_markdown: BTreeMap::new(),
     };
     walk.directory(directory, 0, &mut projects);
     projects.swap_remove(0).sources
@@ -186,10 +203,12 @@ fn sphinx_project_at(directory: &Path, evaluations: &ConfEvaluations) -> Option<
     let evaluation = evaluations
         .get(&conf)
         .filter(|evaluation| evaluation.conf_text == text);
-    let mut reading = match evaluation.map(|evaluation| &evaluation.outcome) {
-        Some(Ok(values)) => read_executed_sphinx_conf(&text, values),
-        _ => read_sphinx_conf(&text),
+    let run = evaluation.and_then(|evaluation| evaluation.outcome.as_ref().ok());
+    let (parser_config, parser_finding) = match read_parser_config(directory) {
+        Ok(config) => (config, None),
+        Err(finding) => (None, Some(finding)),
     };
+    let mut reading = read_conf(&text, run, parser_config);
     if let Some(evaluation) = evaluation {
         reading.findings.extend(run_failure(evaluation));
     }
@@ -205,8 +224,11 @@ fn sphinx_project_at(directory: &Path, evaluations: &ConfEvaluations) -> Option<
             facts.needs = Some(needs.converted);
         }
     }
-    read_parser_config(directory, &mut reading);
-    if let Some(Ok(values)) = evaluation.map(|evaluation| &evaluation.outcome) {
+    // Watched whether or not it exists, so creating one finds the project again.
+    let parser_config = directory.join(PARSER_CONFIG_FILE);
+    reading.settings.config_files.push(parser_config);
+    reading.findings.extend(parser_finding);
+    if let Some(values) = run {
         // A module `conf.py` imports changes what it computes, so editing
         // one finds the project again, as editing `conf.py` does.
         reading
@@ -227,32 +249,26 @@ fn sphinx_project_at(directory: &Path, evaluations: &ConfEvaluations) -> Option<
     })
 }
 
-/// Reads the `rinx_parser.toml` beside a `conf.py` in `directory` into
-/// `reading`'s parse settings — what a Bazel library names as its
-/// `parse_config` — reporting a fault in it on `conf.py`. It replaces what
-/// `conf.py` set itself, as the build reads the file alone. The file is
-/// watched whether or not it exists, so creating one finds the project
-/// again.
-fn read_parser_config(directory: &Path, reading: &mut ConfReading) {
-    let path = directory.join(PARSER_CONFIG_FILE);
-    reading.settings.config_files.push(path.clone());
-    let text = match fs::read_to_string(&path) {
+/// The `rinx_parser.toml` beside a `conf.py` in `directory`, if there is one:
+/// what a Bazel library names as its `parse_config`. It replaces what `conf.py`
+/// sets itself, as the build reads the file alone. A fault in it is reported on
+/// `conf.py`.
+fn read_parser_config(directory: &Path) -> Result<Option<ParserConfig>, Diagnostic> {
+    let text = match fs::read_to_string(directory.join(PARSER_CONFIG_FILE)) {
         Ok(text) => text,
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
         Err(error) => {
-            reading.findings.push(parser_config_finding(format!(
+            return Err(parser_config_finding(format!(
                 "cannot read `{PARSER_CONFIG_FILE}`: {error}"
             )));
-            return;
         }
     };
-    match load_parser_config(&text) {
-        Ok(config) => reading.settings.parse.config = config,
-        Err(errors) => reading.findings.push(parser_config_finding(format!(
+    load_parser_config(&text).map(Some).map_err(|errors| {
+        parser_config_finding(format!(
             "`{PARSER_CONFIG_FILE}` is invalid, so rinx reads the project without it: {}",
             errors.join("; ")
-        ))),
-    }
+        ))
+    })
 }
 
 /// A finding about the `rinx_parser.toml` beside `conf.py`, which names no
@@ -285,6 +301,9 @@ fn run_failure(evaluation: &ConfEvaluation) -> Option<Diagnostic> {
 struct Walk<'a> {
     evaluations: &'a ConfEvaluations,
     claimed: &'a BTreeSet<PathBuf>,
+    /// How many Markdown files each Sphinx project has and does not read, by its
+    /// place among the projects.
+    unread_markdown: BTreeMap<usize, usize>,
 }
 
 impl Walk<'_> {
@@ -327,6 +346,9 @@ impl Walk<'_> {
         for file in files {
             let project = &mut projects[current];
             let Some(doc_path) = project.model.doc_path_of(&file) else {
+                if project.model.leaves_markdown_unread(&file) {
+                    *self.unread_markdown.entry(current).or_default() += 1;
+                }
                 continue;
             };
             if let Some(first) = seen.get(&doc_path) {
@@ -968,6 +990,79 @@ mod tests {
         assert_eq!(
             run_failure(&evaluation("", Ok(ConfValues::default()))),
             None
+        );
+    }
+
+    #[test]
+    fn test_markdown_that_may_be_meant_to_be_read_is_reported_on_conf_py() {
+        // Given
+        let conf =
+            "extensions = []\nextensions.append('myst_parser')\nexclude_patterns = ['x.md']\n";
+        let root = temp_tree(
+            "unread_markdown",
+            &[
+                ("conf.py", conf),
+                ("index.rst", "x"),
+                ("a.md", "x"),
+                ("x.md", "x"),
+                ("rst/conf.py", "extensions = []\n"),
+                ("rst/index.rst", "x"),
+                ("rst/README.md", "x"),
+            ],
+        );
+        let evaluation = ConfEvaluation {
+            conf_text: conf.to_string(),
+            interpreter: PathBuf::from("python"),
+            outcome: Ok(ConfValues::default()),
+        };
+        let run = ConfEvaluations::from([(root.join("conf.py"), evaluation)]);
+
+        // When
+        let read = discover_projects(&root);
+        let run = discover_projects_with(&root, &run, Vec::new());
+
+        // Then
+        let about_markdown = |project: &DiscoveredProject| -> Vec<String> {
+            let findings = project
+                .findings
+                .iter()
+                .map(|finding| finding.message.clone());
+            findings
+                .filter(|message| message.contains("`.md`"))
+                .collect()
+        };
+        let found = about_markdown(&read[0]);
+        assert_eq!(found.len(), 1);
+        assert!(
+            found[0].starts_with("1 `.md` file is not read"),
+            "{found:?}"
+        );
+        assert_eq!(read[1].findings, []);
+        assert_eq!(about_markdown(&run[0]), Vec::<String>::new());
+    }
+
+    #[test]
+    fn test_an_invalid_parser_config_leaves_the_decision_to_conf_py() {
+        // Given
+        let root = temp_tree(
+            "invalid_parser_config",
+            &[
+                ("conf.py", "smartquotes = 3\n"),
+                ("rinx_parser.toml", "nonsense = 1\n"),
+            ],
+        );
+
+        // When
+        let projects = discover_projects(&root);
+
+        // Then
+        let codes: Vec<_> = projects[0].findings.iter().map(|it| it.code).collect();
+        assert_eq!(
+            codes,
+            [
+                DiagnosticCode::ConfInvalidValue,
+                DiagnosticCode::ConfParserConfigInvalid
+            ]
         );
     }
 }
