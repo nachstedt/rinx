@@ -173,7 +173,8 @@ any other, so {math}`\sqrt{h}` needs no second one.
 
 `{myst-example}` shows Markdown as it is written, and as what it renders to. All examples of
 these pages are made with it. It has the options of
-{doc}`rst-example <../code/rst_example>`, and either one works in pages of both formats.
+{doc}`rst-example <../code/rst_example>`, and either one works in pages of both formats. {ref}`markup-example <markup-example>` shows
+an example in both formats at once.
 
 ## Differences from Sphinx
 

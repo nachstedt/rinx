@@ -314,6 +314,58 @@ Some **text**
 1. a
 ```
 
+%%% an example in both formats
+.. markup-example:: A *title*
+   :output-prefix: Becomes
+
+   .. rst-example::
+      :emphasize-lines: 1
+
+      Some *text*
+
+   .. myst-example::
+
+      Some *text*
+
+.. markup-example::
+   :no-result:
+
+   .. rst-example::
+
+      Title
+      =====
+
+   .. myst-example::
+
+      # Title
+%%%
+````{markup-example} A *title*
+:output-prefix: Becomes
+
+```{rst-example}
+:emphasize-lines: 1
+
+Some *text*
+```
+
+```{myst-example}
+Some *text*
+```
+````
+
+````{markup-example}
+:no-result:
+
+```{rst-example}
+Title
+=====
+```
+
+```{myst-example}
+# Title
+```
+````
+
 %%% an example of reStructuredText
 .. rst-example:: A *title*
    :output-prefix: Becomes

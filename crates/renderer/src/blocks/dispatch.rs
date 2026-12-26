@@ -444,6 +444,9 @@ fn render_directive(html: &mut String, directive: &Directive, ctx: &mut RenderCt
         Directive::RstExample(example) => {
             super::rst_example::render_rst_example(html, example, number, ctx);
         }
+        Directive::MarkupExample(example) => {
+            super::markup_example::render_markup_example(html, example, number, ctx);
+        }
         Directive::Rubric(rubric) => super::rubric::render_rubric(html, rubric, ctx),
         Directive::ButtonLink(button) => {
             super::button_link::render_button_link(html, button, ctx);

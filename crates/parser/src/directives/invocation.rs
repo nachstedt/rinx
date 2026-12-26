@@ -11,6 +11,7 @@ use std::ops::Range;
 use crate::context::{ParseCtx, SectionTitles};
 use crate::diagnostics::Diagnostics;
 use crate::document_head::DocumentHead;
+use crate::example_pair::ExamplePair;
 use crate::indent::{indent_width, strip_indent};
 use crate::myst::fence_source;
 use crate::section_levels::SectionLevels;
@@ -103,6 +104,9 @@ pub(in crate::directives) struct DirectiveInvocation<'a, 'c> {
     pub(in crate::directives) enclosing_titles: SectionTitles,
     /// The head of the document, when the directive stands at it.
     pub(in crate::directives) enclosing_head: Option<&'c DocumentHead>,
+    /// The `.. markup-example::` whose content the directive stands in, itself
+    /// and not something else there.
+    pub(in crate::directives) enclosing_pair: Option<&'c ExamplePair>,
     /// The directive as written, for a node that quotes it back.
     pub(in crate::directives) source: DirectiveSource<'a>,
 }

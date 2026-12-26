@@ -74,6 +74,7 @@ mod entity_update;
 mod enumerable;
 mod enumerator;
 mod explicit_target;
+mod format_comparison;
 mod glossary_entry;
 mod grid;
 mod hashed_content;
@@ -94,6 +95,7 @@ mod link_attributes;
 mod link_destination;
 mod list_item;
 mod markdown_link;
+mod markup_example;
 mod module_options;
 mod named;
 mod node;
@@ -182,6 +184,7 @@ pub use enumerator::{Enumerator, EnumeratorError, EnumeratorFormat, EnumeratorSe
 pub use explicit_target::{
     ExplicitTarget, ExplicitTargetKind, TargetSite, duplicate_explicit_targets, explicit_targets,
 };
+pub use format_comparison::{comparable_nodes, with_roles_as_in_markdown};
 pub use glossary_entry::{GlossaryEntry, GlossaryTerm};
 pub use grid::{
     ChildAlign, ChildDirection, ColumnPrefix, ColumnSpec, Grid, GridItem, Gutter, InvalidMediaSpec,
@@ -210,6 +213,7 @@ pub use link_attributes::LinkAttributes;
 pub use link_destination::{HyperlinkTarget, LinkDestination};
 pub use list_item::{Checkbox, ListItem};
 pub use markdown_link::{FragmentedPath, MarkdownLink, MarkdownTarget};
+pub use markup_example::MarkupExample;
 pub use module_options::{ModuleFlag, ModuleOptions};
 pub use named::{NameId, Named};
 pub use node::Node;

@@ -12,7 +12,7 @@ use rinx_renderer::config::SiteConfig;
 
 /// Every construct whose title is inline text, titled `title`, with the name
 /// of the construct.
-fn titled(title: &str) -> [(&'static str, String); 11] {
+fn titled(title: &str) -> [(&'static str, String); 12] {
     [
         (
             "admonition",
@@ -26,6 +26,12 @@ fn titled(title: &str) -> [(&'static str, String); 11] {
         (
             "rst-example",
             format!(".. rst-example:: {title}\n\n   Body.\n"),
+        ),
+        (
+            "markup-example",
+            format!(
+                ".. markup-example:: {title}\n\n   .. rst-example::\n\n      Body.\n\n   .. myst-example::\n\n      Body.\n"
+            ),
         ),
         ("rubric", format!(".. rubric:: {title}\n")),
         (

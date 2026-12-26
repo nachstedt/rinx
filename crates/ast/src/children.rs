@@ -172,6 +172,13 @@ macro_rules! child_walker {
                     $optional(& $($m)? example.output_prefix, visit);
                     visit($child::Nodes(& $($m)? example.body));
                 }
+                Directive::MarkupExample(example) => {
+                    $optional(& $($m)? example.caption, visit);
+                    $optional(& $($m)? example.output_prefix, visit);
+                    if let Some(body) = & $($m)? example.body {
+                        visit($child::Nodes(body));
+                    }
+                }
                 // Its body is ordinary content, exactly as a dropdown's is — a
                 // target or entity written in the justification belongs to
                 // this document.

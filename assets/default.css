@@ -1203,6 +1203,71 @@ details.admonition[open] summary {
 .document .results > .result > :last-child,
 .document .results > .result > [class^="highlight-"]:last-child > .highlight.hl-code { margin-bottom: 0; }
 
+/* ── Tabs of `.. markup-example::` ─────────────────────────────────── */
+
+/* The structure and class names are sphinx-design's `.. tab-set::`: for each
+   tab a radio button, its label and its content. The style sheet alone shows
+   the content behind the checked button, so no script is needed. */
+
+.document .sd-tab-set {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Out of sight, but still reached by the keyboard. */
+.document .sd-tab-set > input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.document .sd-tab-label {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.document .sd-tab-label:hover { color: var(--text-main); }
+
+.document .sd-tab-set > input:checked + .sd-tab-label {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.document .sd-tab-set > input:focus-visible + .sd-tab-label {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  border-radius: calc(var(--radius) - 1px);
+}
+
+/* Below all labels, whatever stands between them. */
+.document .sd-tab-content {
+  display: none;
+  order: 1;
+  width: 100%;
+}
+
+.document .sd-tab-set > input:checked + .sd-tab-label + .sd-tab-content { display: block; }
+
+.document .sd-tab-content > div[class^="highlight-"],
+.document .sd-tab-content > div[class^="highlight-"] > .highlight.hl-code {
+  margin-bottom: 0;
+}
+
+.document .sd-tab-content > div[class^="highlight-"] > .highlight.hl-code {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Without a result the code reaches the frame's lower corners. */
+.document .results > .sd-tab-set:last-child > .sd-tab-content .highlight.hl-code {
+  border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px);
+}
+
 /* ── Dropdowns (sphinx-design's `.. dropdown::`) ────────────────────── */
 
 /* The class names below are sphinx-design's, so a page written for that

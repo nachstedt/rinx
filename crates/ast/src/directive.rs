@@ -20,6 +20,7 @@ use crate::grid::{Grid, GridItem};
 use crate::image::{Figure, ImageOptions};
 use crate::index_entry::IndexEntry;
 use crate::inline_node::InlineNode;
+use crate::markup_example::MarkupExample;
 use crate::named::Named;
 use crate::node::Node;
 use crate::rst_example::RstExample;
@@ -123,6 +124,11 @@ pub enum Directive {
     ///
     /// Boxed like [`Self::Dropdown`], for the same reason.
     RstExample(Box<RstExample>),
+    /// `.. markup-example::` — a piece of markup in both formats, with what
+    /// either renders to.
+    ///
+    /// Boxed like [`Self::Dropdown`], for the same reason.
+    MarkupExample(Box<MarkupExample>),
     /// `.. rubric::` — a heading that is no section.
     Rubric(Box<Rubric>),
     /// `.. grid::` — sphinx-design's responsive row of cells.

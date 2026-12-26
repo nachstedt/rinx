@@ -9,7 +9,7 @@ use crate::headings::Adornment;
 
 /// The section titles read so far, as far as the level of the next one
 /// depends on them.
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub(crate) struct SectionLevels {
     /// The adornments of reStructuredText titles, in the order they first
     /// occur, which is all that says how deep each lies.

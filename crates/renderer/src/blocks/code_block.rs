@@ -200,7 +200,7 @@ fn exceeds_threshold(line_count: usize, threshold: Option<NonZeroU32>) -> bool {
 
 /// Emits a block's `:caption:`, if it has one, starting with its `numfig`
 /// number when it has one.
-fn render_caption(
+pub(super) fn render_caption(
     html: &mut String,
     caption: Option<&[InlineNode]>,
     number: Option<&str>,

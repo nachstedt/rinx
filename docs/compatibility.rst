@@ -561,6 +561,10 @@ always available, and its name cannot be used by an entity schema.
      - ✅ ℹ️
      - - ``:tab-width:``, and the other directives and roles of both extensions,
          are not supported.
+   * - :ref:`Examples in both formats <markup-example>` (``..
+       markup-example::``)
+     - ✅ ℹ️
+     - - A directive of rinx, which Sphinx does not know.
    * - .. _compatibility-simplepdf:
 
        ``.. ifinclude::``, ``.. pdfinclude::`` (sphinx-simplepdf)

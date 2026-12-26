@@ -11,6 +11,7 @@ pub(crate) mod document_head;
 pub(crate) mod document_roles;
 mod embedded_text;
 pub(crate) mod entity_schema;
+pub(crate) mod example_pair;
 pub(crate) mod expansion_budget;
 pub(crate) mod explicit_title;
 pub(crate) mod front_matter;

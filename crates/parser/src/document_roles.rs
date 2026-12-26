@@ -16,6 +16,7 @@
 
 use std::cell::RefCell;
 use std::collections::BTreeMap;
+use std::rc::Rc;
 
 use rinx_ast::{ResolvedLanguage, ScriptPosition};
 
@@ -47,9 +48,11 @@ pub(crate) struct CodeRole {
 
 /// The custom roles defined so far in one document, by lowercased name, and
 /// the default role a `.. default-role::` last chose, if any has.
-#[derive(Debug, Default)]
+///
+/// A clone is cheap and does not change when more is defined in the original.
+#[derive(Debug, Clone, Default)]
 pub(crate) struct DocumentRoles {
-    roles: RefCell<BTreeMap<String, CustomRole>>,
+    roles: RefCell<Rc<BTreeMap<String, CustomRole>>>,
     /// `None` until a `.. default-role::` is written, so the library's own
     /// default applies until then.
     default: RefCell<Option<DefaultRole>>,
@@ -59,7 +62,7 @@ impl DocumentRoles {
     /// Defines `name`, replacing an earlier definition of it — docutils lets a
     /// document redefine its own role, and the later one wins from there on.
     pub(crate) fn define(&self, name: &str, role: CustomRole) {
-        self.roles.borrow_mut().insert(name.to_lowercase(), role);
+        Rc::make_mut(&mut self.roles.borrow_mut()).insert(name.to_lowercase(), role);
     }
 
     /// The role `name` was defined as, if it has been by now. Role names are
@@ -78,6 +81,17 @@ impl DocumentRoles {
     /// text whose own default role ends with it.
     fn restore_default(&self, before: Option<DefaultRole>) {
         *self.default.borrow_mut() = before;
+    }
+
+    /// Has `read` read a text as if the roles were those of `other`: what it
+    /// defines is forgotten behind it.
+    pub(crate) fn with_roles_of<T>(&self, other: &Self, read: impl FnOnce() -> T) -> T {
+        let roles = self.roles.replace(Rc::clone(&other.roles.borrow()));
+        let default = self.default.replace(other.default_role());
+        let result = read();
+        self.roles.replace(roles);
+        self.default.replace(default);
+        result
     }
 
     /// The default a `.. default-role::` chose, or `None` while none has.
@@ -159,6 +173,33 @@ pub struct DefinedRole {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_with_roles_of_reads_with_earlier_roles_and_forgets_new_ones() {
+        // Given
+        let script = |class: &str| CustomRole::Script {
+            position: ScriptPosition::Subscript,
+            classes: vec![class.to_string()],
+        };
+        let roles = DocumentRoles::default();
+        roles.define("early", script("a"));
+        let earlier = roles.clone();
+        roles.define("early", script("b"));
+
+        // When
+        let seen = roles.with_roles_of(&earlier, || {
+            roles.define("inside", script("c"));
+            roles.set_default(DefaultRole::default());
+            roles.lookup("early")
+        });
+
+        // Then
+        assert_eq!(seen, Some(script("a")));
+        assert_eq!(roles.lookup("early"), Some(script("b")));
+        assert_eq!(roles.lookup("inside"), None);
+        assert_eq!(roles.default_role(), None);
+        assert_eq!(earlier.lookup("inside"), None);
+    }
 
     fn plain() -> CustomRole {
         CustomRole::Code(CodeRole {

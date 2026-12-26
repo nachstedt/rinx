@@ -122,6 +122,25 @@ impl MarkdownState {
         result
     }
 
+    /// The language named by the last `{highlight}`, to read a text with it by
+    /// [`Self::apart`].
+    pub(crate) fn last_highlight(&self) -> Option<String> {
+        self.highlighted.borrow().clone()
+    }
+
+    /// Has `read` read a text that leaves nothing behind but its reports and
+    /// what it counts against the limits of the document. It knows none of the
+    /// link definitions and headings around it, and its code is in the language
+    /// `highlighted`.
+    pub(crate) fn apart<T>(&self, highlighted: Option<String>, read: impl FnOnce() -> T) -> T {
+        let slugs = self.slugs.take();
+        let highlighted = self.highlighted.replace(highlighted);
+        let result = self.with_own_definitions(read);
+        self.slugs.replace(slugs);
+        self.highlighted.replace(highlighted);
+        result
+    }
+
     /// Counts `cells` added to a table, or returns `false` when that is more
     /// than may be added to a document.
     pub(super) fn spend_on_cells(&self, cells: usize) -> bool {
@@ -253,6 +272,32 @@ mod tests {
         let after = state.definitions();
         assert_eq!(after.get(&a).expect("the first").destination, "/1");
         assert_eq!(state.link_costs.borrow()[&a], "/1".len());
+    }
+
+    #[test]
+    fn test_apart_leaves_nothing_behind() {
+        // Given
+        let state = MarkdownState::default();
+        state.highlight("c");
+        let highlighted = state.last_highlight();
+        state.highlight("python");
+        state.number_slug("a".to_string());
+
+        // When
+        let (language, slug) = state.apart(highlighted, || {
+            let language = state.highlighted();
+            state.highlight("rust");
+            let _ = state.enter(definition("[a]: /1\n"), None);
+            state.number_slug("b".to_string());
+            (language, state.number_slug("a".to_string()))
+        });
+
+        // Then
+        assert_eq!((language.as_str(), slug.as_str()), ("c", "a"));
+        assert_eq!(state.highlighted(), "python");
+        assert!(state.definitions().is_empty());
+        assert_eq!(state.number_slug("a".to_string()), "a-1");
+        assert_eq!(state.number_slug("b".to_string()), "b");
     }
 
     #[test]

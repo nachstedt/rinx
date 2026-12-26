@@ -13,18 +13,21 @@
 //! parse it as the document is.
 
 use rinx_ast::{
-    CodeBlock, CodeBlockSource, CodeLanguage, Directive, InlineNode, Named, RstExample,
-    RstExampleSource, SourceFormat, TargetName,
+    CodeBlock, CodeBlockSource, CodeLanguage, Diagnostic, DiagnosticCode, Directive, InlineNode,
+    Named, Node, RstExample, RstExampleSource, SourceFormat, TargetName,
 };
 
+use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
+use crate::example_pair::ExamplePair;
 use crate::section_levels::SectionLevels;
 
+use super::body::DirectiveContent;
 use super::code_block::{Dedent, apply_dedent, resolve_emphasize_lines};
 use super::inline_text::{parse_option_text, parse_title_argument};
 use super::invocation::{DirectiveInvocation, ParseState, single, unknown};
 use super::option_value::{Classes, Located};
-use super::options::{DirectiveOptions, classify_options, directive_options};
+use super::options::{DirectiveOptions, OptionLine, classify_options, directive_options};
 use super::spec::{Arguments, DirectiveSpec};
 
 /// What an `:output-prefix:` without a value says, in sphinx-immaterial's
@@ -81,88 +84,194 @@ pub(in crate::directives) const MYST_SPEC: DirectiveSpec = DirectiveSpec {
 pub(in crate::directives) fn interpret_rst_example(
     input: &DirectiveInvocation<'_, '_>,
     state: &mut ParseState<'_>,
-) -> Vec<rinx_ast::Node> {
+) -> Vec<Node> {
     let Ok(source) = input.name.parse::<RstExampleSource>() else {
         return unknown(input, state);
     };
-    single(parse_rst_example(
-        source,
-        input,
-        state.section_levels,
-        state.diagnostics,
-    ))
+    match input.enclosing_pair {
+        Some(pair) => {
+            let example = parse_paired_source(source, input, pair, state);
+            pair.add(example);
+            Vec::new()
+        }
+        None => single(Directive::RstExample(Box::new(parse_rst_example(
+            source,
+            input,
+            state.section_levels,
+            state.diagnostics,
+        )))),
+    }
 }
 
-/// Parses any of the names into a [`Directive::RstExample`].
-fn parse_rst_example(
+/// Parses a source of `pair`: what is about the example as a whole is reported,
+/// since the `.. markup-example::` says it for both.
+fn parse_paired_source(
     source: RstExampleSource,
     invocation: &DirectiveInvocation<'_, '_>,
-    section_levels: &mut SectionLevels,
-    diagnostics: &mut Diagnostics,
-) -> Directive {
+    pair: &ExamplePair,
+    state: &mut ParseState<'_>,
+) -> RstExample {
     let ctx = &invocation.ctx;
-    let mut output_prefix = None;
-    let mut classes = Vec::new();
-    let mut name = None;
-    let mut emphasize_lines = None;
-    let mut dedent = None;
-    let mut force = false;
+    let (options, dropped) = read_options(invocation, state.diagnostics);
+    let caption = invocation.argument_span().or(invocation.span);
+    let has_caption = !invocation.argument_text().is_empty();
+    let dropped = has_caption
+        .then(|| ("the caption".to_string(), caption))
+        .into_iter()
+        .chain(
+            dropped
+                .into_iter()
+                .map(|line| (format!("`:{}:`", line.name), line.span(ctx))),
+        );
+    for (what, span) in dropped {
+        state.diagnostics.push(Diagnostic::at(
+            DiagnosticCode::MarkupExampleMisplacedOption,
+            format!(
+                "{}: {what} belongs on the `{}` around it",
+                invocation.name,
+                ctx.directive("markup-example")
+            ),
+            span,
+        ));
+    }
+    let (code, content) = read_source(source, invocation, &options, state.diagnostics);
+    RstExample {
+        source,
+        code,
+        output_prefix: None,
+        classes: Vec::new(),
+        name: None,
+        body: parse_paired_body(source.format(), &content, pair, state),
+        span: invocation.span,
+    }
+}
+
+/// Parses the content of a source of `pair`. Only the result of the
+/// reStructuredText is shown, so the Markdown leaves nothing in the document.
+fn parse_paired_body(
+    format: SourceFormat,
+    content: &DirectiveContent<'_>,
+    pair: &ExamplePair,
+    state: &mut ParseState<'_>,
+) -> Vec<Node> {
+    if !pair.has_result() {
+        return Vec::new();
+    }
+    match format {
+        SourceFormat::Rst => content.parse_as(format, state.section_levels, state.diagnostics),
+        SourceFormat::Markdown => pair.read_apart(&content.ctx, |section_levels| {
+            content.parse_as(format, section_levels, state.diagnostics)
+        }),
+    }
+}
+
+/// The options of an example, read.
+#[derive(Default)]
+struct ExampleOptions {
+    output_prefix: Option<Vec<InlineNode>>,
+    classes: Vec<String>,
+    name: Option<Named<TargetName>>,
+    emphasize_lines: Option<Located<String>>,
+    dedent: Option<Dedent>,
+    force: bool,
+}
+
+/// Reads the options of `invocation`. Also gives back the lines of those about
+/// the example as a whole, not about its source.
+fn read_options<'i>(
+    invocation: &'i DirectiveInvocation<'_, '_>,
+    diagnostics: &mut Diagnostics,
+) -> (ExampleOptions, Vec<&'i OptionLine>) {
+    let ctx = &invocation.ctx;
+    let mut options = ExampleOptions::default();
+    let mut about_example = Vec::new();
     for (option, line) in
         classify_options::<RstExampleOption>(&invocation.options, invocation.name, diagnostics, ctx)
     {
         match option {
             RstExampleOption::OutputPrefix => {
-                output_prefix =
-                    Some(parse_option_text(line, ctx).unwrap_or_else(|| {
-                        vec![InlineNode::Text(DEFAULT_OUTPUT_PREFIX.to_string())]
-                    }));
+                options.output_prefix = Some(parse_output_prefix(line, ctx));
+                about_example.push(line);
             }
-            RstExampleOption::Class(written) => classes = written.0,
-            RstExampleOption::Name(written) => name = Some(written),
-            RstExampleOption::EmphasizeLines(written) => emphasize_lines = Some(written),
-            RstExampleOption::Dedent(written) => dedent = Some(written),
-            RstExampleOption::Force => force = true,
+            RstExampleOption::Class(written) => {
+                options.classes = written.0;
+                about_example.push(line);
+            }
+            RstExampleOption::Name(written) => {
+                options.name = Some(written);
+                about_example.push(line);
+            }
+            RstExampleOption::EmphasizeLines(written) => options.emphasize_lines = Some(written),
+            RstExampleOption::Dedent(written) => options.dedent = Some(written),
+            RstExampleOption::Force => options.force = true,
         }
     }
+    (options, about_example)
+}
 
-    let caption = parse_title_argument(invocation);
+/// The text of an `:output-prefix:`, or the default one without a value.
+pub(super) fn parse_output_prefix(line: &OptionLine, ctx: &ParseCtx<'_>) -> Vec<InlineNode> {
+    parse_option_text(line, ctx)
+        .unwrap_or_else(|| vec![InlineNode::Text(DEFAULT_OUTPUT_PREFIX.to_string())])
+}
+
+/// The source `invocation` shows, without a caption, and the content it is of.
+fn read_source<'c>(
+    source: RstExampleSource,
+    invocation: &DirectiveInvocation<'_, 'c>,
+    options: &ExampleOptions,
+    diagnostics: &mut Diagnostics,
+) -> (CodeBlock, DirectiveContent<'c>) {
     // A comment in the content would be shown with it.
     let content = invocation.content().without_suppression_sites();
-    let written = apply_dedent(&content, dedent);
+    let written = apply_dedent(&content, options.dedent);
     let emphasize_lines = resolve_emphasize_lines(
-        emphasize_lines.as_ref(),
+        options.emphasize_lines.as_ref(),
         written.lines().count(),
         invocation.name,
         diagnostics,
     );
+    let code = CodeBlock {
+        source: CodeBlockSource::CodeBlock,
+        language: CodeLanguage::parse(language(source.format())),
+        content: written,
+        caption: None,
+        name: None,
+        classes: Vec::new(),
+        linenos: false,
+        lineno_start: None,
+        emphasize_lines,
+        force: options.force,
+        span: invocation.content_span(),
+    };
+    (code, content)
+}
 
-    Directive::RstExample(Box::new(RstExample {
+/// Parses any of the names, standing for itself.
+fn parse_rst_example(
+    source: RstExampleSource,
+    invocation: &DirectiveInvocation<'_, '_>,
+    section_levels: &mut SectionLevels,
+    diagnostics: &mut Diagnostics,
+) -> RstExample {
+    let (options, _) = read_options(invocation, diagnostics);
+    let caption = parse_title_argument(invocation);
+    let (code, content) = read_source(source, invocation, &options, diagnostics);
+    RstExample {
         source,
-        code: CodeBlock {
-            source: CodeBlockSource::CodeBlock,
-            language: CodeLanguage::parse(language(source.format())),
-            content: written,
-            caption,
-            name: None,
-            classes: Vec::new(),
-            linenos: false,
-            lineno_start: None,
-            emphasize_lines,
-            force,
-            span: invocation.content_span(),
-        },
-        output_prefix,
-        classes,
-        name,
+        code: CodeBlock { caption, ..code },
+        output_prefix: options.output_prefix,
+        classes: options.classes,
+        name: options.name,
         body: content.parse_as(source.format(), section_levels, diagnostics),
         span: invocation.span,
-    }))
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{Diagnostic, DiagnosticCode, Node, inline_plain_text};
+    use rinx_ast::inline_plain_text;
 
     /// The one example of `input`, with what the document reports.
     fn parse_example(input: &str) -> (RstExample, Vec<Diagnostic>) {

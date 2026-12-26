@@ -19,7 +19,7 @@ no script for it.
    Examples that ``bazel test`` runs, so that they keep working.
 
 :doc:`rst_example`
-   reStructuredText beside what it renders to.
+   reStructuredText or Markdown, or both, above what it renders to.
 
 .. toctree::
    :hidden:
