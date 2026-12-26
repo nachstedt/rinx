@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adding Analytics to your MyST Website — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Adding Analytics to your MyST Website"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="analytics.html#google-analytics">Google Analytics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="analytics.html#plausible">Plausible</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="analytics.html#testing-your-integration">Testing your integration</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="accessibility-and-performance.html">&larr; Accessibility and Performance</a>
+        <a class="next" href="website-downloads.html">Downloads, Links and Static Files &rarr;</a>
+      </nav>
+      
+      <h1 id="adding-analytics-to-your-myst-website">Adding Analytics to your MyST Website</h1>
+<p>By default, MyST sites contain no tracking cookies or analytics.
+However, we offer support for two analytics tracking systems:</p>
+<ol class="arabic period">
+<li><p><a href="https://marketingplatform.google.com/about/analytics/">Google Analytics</a>; and</p>
+</li>
+<li><p><a href="https://plausible.io/">Plausible</a>, which is privacy-friendly alternative to Google.</p>
+</li>
+</ol>
+<p>These are set using template specific options in your site configuration using either an <code>analytics_google</code> or an <code>analytics_plausible</code> key.
+See <a class="reference internal" href="website-templates.html#site-options">Site Options</a> for more on site options and how to set them.</p>
+<h2 id="google-analytics">Google Analytics</h2>
+<p>Use the <code>site.options.analytics_google</code> configuration, with the contents being your <strong>Measurement ID</strong> (G-XXXXXX) or <strong>Tracking ID</strong> (UA-XXXXXX).</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">version</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">1</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">site</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">options</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">analytics_google</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">UA-XXXXX</span> <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> Measurement ID or Tracking ID</span></span></pre></div>
+</div>
+<p>{embed}`#page-site-options-note`</p>
+<p>See <a href="https://developers.google.com/analytics/devguides/collection/gtagjs">Google Analytics docs</a> for more information on how to find this Measurement ID.</p>
+<h2 id="plausible">Plausible</h2>
+<p>Use <code>site.options.analytics_plausible</code>, set to the script URL from your site’s installation snippet in Plausible (Settings &gt; General &gt; Tracking):</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">version</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">1</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">site</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">options</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">analytics_plausible</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">https://plausible.io/js/pa-XXXXX.js</span></span></pre></div>
+</div>
+<p>{embed}`#page-site-options-note`</p>
+<p>See <a href="https://plausible.io/docs/plausible-script">Plausible docs</a> for more information.</p>
+<h2 id="testing-your-integration">Testing your integration</h2>
+<p>Run <code>myst start</code> and view the page source. The analytics section should be in the <code>&lt;head&gt;</code> section of the HTML, you should also start to see real-time tracking in your dashboard.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="accessibility-and-performance.html">&larr; Accessibility and Performance</a>
+        <a class="next" href="website-downloads.html">Downloads, Links and Static Files &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

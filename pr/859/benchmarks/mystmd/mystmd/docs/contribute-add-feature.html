@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adding a New MyST Feature — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Adding a New MyST Feature"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="contribute-add-feature.html#cloning-the-repository">Cloning the Repository</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contribute-add-feature.html#defining-a-role">Defining a Role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contribute-add-feature.html#create-a-demo">Create a Demo</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contribute-add-feature.html#investigate-the-ast">Investigate the AST</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contribute-add-feature.html#writing-a-transform">Writing a Transform</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contribute-add-feature.html#contributing">Contributing</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="contribute-build-locally.html">&larr; Installing &amp; Building MyST Locally</a>
+        <a class="next" href="developer-api.html">MyST engine internals &rarr;</a>
+      </nav>
+      
+      <h1 id="adding-a-new-myst-feature">Adding a New MyST Feature</h1>
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<p>Objective</p>
+<p>The goal of this tutorial is to walk through the process of adding a new word-count role to MyST, <code>{word-count}</code>, as a core feature. It is also possible to extend MyST by <a class="reference internal" href="plugins.html">writing a plugin</a>, however, this tutorial covers the steps required to implement a feature that ships with MyST <em>out-of-the-box</em>. We will start from the very beginning of cloning the MyST repository, and finish with a working <code>word-count</code> role!</p>
+<p>A full, unmerged pull request of this feature is available in <a href="https://github.com/jupyter-book/mystmd/pull/1027">#1027</a> to see the end-result.</p>
+</div>
+<p>{embed}`#lookout-for-tutorial-actions`</p>
+<h2 id="cloning-the-repository">Cloning the Repository</h2>
+<p>The rest of this tutorial requires that you have basic knowledge of using Git and running commands in a terminal/shell (using one of the major operating systems). Although you can author a new MyST feature on any (supported) operating system, we will assume that you are using a typical Linux distribution for simplicity.</p>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>Unfamiliar with Git?</p>
+<p>If you have not used Git before, the <a href="https://git-scm.com/book/">Git book</a> is a <em>comprehensive</em> guide to the tool. Whilst it is recommended to develop a good understanding of Git, if you’re short on time, Roger Dudler’s <a href="https://rogerdudler.github.io/git-guide/">Git Guide</a>, should cover enough to get you started.</p>
+</details>
+<p>🛠 Clone <a href="https://github.com/jupyter-book/mystmd">the <code>mystmd</code> repository</a></p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">$</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> git clone https://github.com/jupyter-book/mystmd</span></span></pre></div>
+</div>
+<p>This will populate a new <code>mystmd</code> directory in the working directory with the current checkout (snapshot) of the MyST source code. This checkout may include new features that have yet to be released to the public, or new bugs that have yet to be identified!</p>
+<p>🛠 Change to the <code>mystmd</code> directory</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">$</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> cd mystmd</span></span></pre></div>
+</div>
+<p>From this point in the tutorial, terminal sessions will show the current working directory before the <code>$</code> prefix, excluding the path to the <code>mystmd</code> directory itself, for example:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">$</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> echo MyST is cool!</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">MyST</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> is cool!</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">$</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> cd packages</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-punctuation hl-definition hl-compound hl-begin hl-shell">(</span><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">packages</span></span><span class="hl-punctuation hl-definition hl-compound hl-end hl-shell">)</span><span class="hl-meta hl-function-call hl-arguments hl-shell">$ echo MyST is cool!</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">MyST</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> is cool!</span></span></pre></div>
+</div>
+<a id="defining-roles"></a>
+<h2 id="defining-a-role">Defining a Role</h2>
+<p>The core specification for the MyST markup language is defined in <a href="https://mystmd.org/spec">the MyST spec</a>. Most features in MyST should, over time, be incorporated into this specification so that consumers of MyST documents (such as <code>myst-parser</code> from the Jupyter Book V1 software stack) agree on the manner in which the content should be parsed and rendered. The process of adding features to the MyST Spec is more formalized, and is described in the <a href="https://mep.mystmd.org">MyST Enhancement Proposals</a>. This tutorial does not cover updating the MyST Spec.</p>
+<p>We should begin by asking the question “What is a role?” The spec <a href="https://mystmd.org/spec/overview#roles">defines roles</a> as:</p>
+<blockquote>
+<p>similar to directives, but they are written entirely in one line.</p>
+</blockquote>
+<p>One such role is the {myst:role}`underline` role, which can be used to format text:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">The following text {underline}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>is underlined<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>The following text {underline}`is underlined`</p>
+</div>
+</div>
+<p>We want to create a <em>new</em> <code>word-count</code> role that injects the total word count into a document. It should accept a format-string that allows us to format the resulting text, i.e.</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is a lengthy document ...</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{word-count}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>The number of words in this document is {number} words<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+<p>should become</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is a lengthy document ...</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">The number of words in this document is 5 words</span></span></pre></div>
+</div>
+<p>Many of the “core” roles in <code>mystmd</code> (including {myst:role}`underline`) are implemented in the <a href="https://github.com/jupyter-book/mystmd/tree/main/packages/myst-roles"><code>myst-roles</code> package</a>. Although a word-count role might not be considered a “core” feature, we will pretend it is for this tutorial. Let’s start by looking at the existing {myst:role}`abbreviation` role in <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-roles/src/abbreviation.ts"><code>packages/myst-roles/src/abbreviation.ts</code></a></p>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>You can hover your mouse cursor over the link to <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-roles/src/abbreviation.ts"><code>packages/myst-roles/src/abbreviation.ts</code></a> to see the contents of the file. 🥳</p>
+</div>
+<p>We can see that <code>abbreviationRole</code> is annotated with the type <code>RoleSpec</code>. This is the basic type of a role declaration defined by the MyST specification. There are a number of important fields, such as the <code>name</code>, <code>alias</code>, and <code>body</code>.</p>
+<p>🛠 Add a new source file[^src] <code>word-count.ts</code> in the <code>myst-roles</code> package, and write the following.</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^src]: Source files are files that are added under the `src/` directory of a package, e.g. `packages/myst-roles/src/abbreviation.ts`</pre>
+</div>
+<div class="highlight-typescript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-keyword hl-control hl-type hl-ts">type</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">RoleSpec</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">RoleData</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">GenericNode</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>myst-common<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="hl-source hl-ts"></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">wordCountRole</span></span><span class="hl-meta hl-type hl-annotation hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">RoleSpec</span> </span></span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-meta hl-objectliteral hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts">  <span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts">name</span></span><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts"><span class="hl-punctuation hl-separator hl-key-value hl-ts">:</span></span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>word-count<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts">  <span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts">body</span></span><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts"><span class="hl-punctuation hl-separator hl-key-value hl-ts">:</span></span> <span class="hl-meta hl-objectliteral hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span></span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-objectliteral hl-ts">    <span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts">type</span></span><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts"><span class="hl-punctuation hl-separator hl-key-value hl-ts">:</span></span> <span class="hl-support hl-class hl-builtin hl-ts">String</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span></span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-objectliteral hl-ts">    <span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts">required</span></span><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts"><span class="hl-punctuation hl-separator hl-key-value hl-ts">:</span></span> <span class="hl-constant hl-language hl-boolean hl-true hl-ts">true</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span></span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-objectliteral hl-ts">  <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-method hl-declaration hl-ts">  <span class="hl-meta hl-definition hl-method hl-ts"><span class="hl-entity hl-name hl-function hl-ts">run</span></span><span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">data</span><span class="hl-meta hl-type hl-annotation hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">RoleData</span></span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span><span class="hl-meta hl-return hl-type hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">GenericNode</span><span class="hl-meta hl-type hl-tuple hl-ts"><span class="hl-meta hl-brace hl-square hl-ts">[</span><span class="hl-meta hl-brace hl-square hl-ts">]</span></span> </span><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span></span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-method hl-declaration hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-whitespace hl-comment hl-leading hl-ts">    </span><span class="hl-comment hl-line hl-double-slash hl-ts"><span class="hl-punctuation hl-definition hl-comment hl-ts">//</span></span><span class="hl-comment hl-line hl-double-slash hl-ts"> TODO!</span></span></span></span></span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-method hl-declaration hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-keyword hl-control hl-flow hl-ts">return</span><span class="hl-meta hl-array hl-literal hl-ts"> <span class="hl-meta hl-brace hl-square hl-ts">[</span><span class="hl-meta hl-brace hl-square hl-ts">]</span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span></span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-method hl-declaration hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span></span></span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></pre></div>
+</div>
+<p>This defines a simple role called <code>word-count</code>, whose <em>body</em> (the raw text between the backticks in <code>{word-count}`&lt;BODY&gt;`</code>) is a string.</p>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>Other kinds of <code>role</code> body types</p>
+<p>It is also possible to write a role whose body is an AST, using <code>type: 'myst'</code>, e.g. <a href="https://github.com/jupyter-book/mystmd/blob/e07d55a0b32673ff9d557991ea1260c5f0bf835e/packages/myst-roles/src/underline.ts#L7">the <code>underline</code> role</a>. Declaring <code>body</code> as a MyST AST allows us to implement more complex markup, such as nesting roles-in-roles:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">The following text {underline}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>is underlined and also **bold!**<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>The following text {underline}`is underlined and also **bold!**`</p>
+</div>
+</div>
+<p>For our role, however, we are keeping things simple!</p>
+</details>
+<p>With an empty <code>run</code> function, this role doesn’t do anything! In order to determine what should our <code>run</code> function <em>should</em> do, we must understand how MyST documents are built. MyST generates a website or article from a MyST Markdown file in roughly three phases, shown in the diagram below.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'mermaid'</p>
+<pre class="directive-error-source">:::{mermaid}
+
+graph LR;
+parse[Parse Markdown into AST]
+transform[Transform AST into New ASTs]
+export[Export AST to Website/Article]
+
+parse --&gt; transform --&gt; export
+:::</pre>
+</div>
+<p>At the heart of MyST is the AST, defined by the <a href="https://spec.mystmd.org/">MyST Specification</a>, which serves as a structured representation of a document. Whilst directives, roles, and fragments of Markdown syntax are individually processed to build this AST, transforms are performed on the <em>entire</em> tree, i.e. over the entire document. As computing the word-count requires access to the entire document, it is clear that all of the logic of our new feature will need to be implemented as a transform. Therefore, our role definition will be very simple - generating a simple AST node that our yet-unwritten transform can later replace.</p>
+<p>🛠 Modify <code>word-count.ts</code></p>
+<div class="highlight-typescript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="linenos">1</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-keyword hl-control hl-type hl-ts">type</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">RoleSpec</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">RoleData</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">GenericNode</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>myst-common<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="linenos">2</span><span class="hl-source hl-ts"></span>
+<span class="linenos">3</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">wordCountRole</span></span><span class="hl-meta hl-type hl-annotation hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">RoleSpec</span> </span></span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-meta hl-objectliteral hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span>
+<span class="linenos">4</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts">  <span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts">name</span></span><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts"><span class="hl-punctuation hl-separator hl-key-value hl-ts">:</span></span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>word-count<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span>
+<span class="linenos">5</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts">  <span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts">body</span></span><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts"><span class="hl-punctuation hl-separator hl-key-value hl-ts">:</span></span> <span class="hl-meta hl-objectliteral hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span></span></span>
+<span class="linenos">6</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-objectliteral hl-ts">    <span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts">type</span></span><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts"><span class="hl-punctuation hl-separator hl-key-value hl-ts">:</span></span> <span class="hl-support hl-class hl-builtin hl-ts">String</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span></span></span>
+<span class="linenos">7</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-objectliteral hl-ts">    <span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts">required</span></span><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts"><span class="hl-punctuation hl-separator hl-key-value hl-ts">:</span></span> <span class="hl-constant hl-language hl-boolean hl-true hl-ts">true</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span></span></span>
+<span class="linenos">8</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-objectliteral hl-ts">  <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span>
+<span class="linenos">9</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-method hl-declaration hl-ts">  <span class="hl-meta hl-definition hl-method hl-ts"><span class="hl-entity hl-name hl-function hl-ts">run</span></span><span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">data</span><span class="hl-meta hl-type hl-annotation hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">RoleData</span></span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span><span class="hl-meta hl-return hl-type hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">GenericNode</span><span class="hl-meta hl-type hl-tuple hl-ts"><span class="hl-meta hl-brace hl-square hl-ts">[</span><span class="hl-meta hl-brace hl-square hl-ts">]</span></span> </span><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span></span></span>
+<span class="hll"><span class="linenos">10</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-method hl-declaration hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-keyword hl-control hl-flow hl-ts">return</span><span class="hl-meta hl-array hl-literal hl-ts"> <span class="hl-meta hl-brace hl-square hl-ts">[</span></span></span></span></span></span></span>
+</span><span class="hll"><span class="linenos">11</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-method hl-declaration hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-meta hl-array hl-literal hl-ts">        <span class="hl-meta hl-objectliteral hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span></span></span></span></span>
+</span><span class="hll"><span class="linenos">12</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-method hl-declaration hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-meta hl-array hl-literal hl-ts"><span class="hl-meta hl-objectliteral hl-ts">          <span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts">type</span></span><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts"><span class="hl-punctuation hl-separator hl-key-value hl-ts">:</span></span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>wordCount<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span></span></span></span></span>
+</span><span class="hll"><span class="linenos">13</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-method hl-declaration hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-meta hl-array hl-literal hl-ts"><span class="hl-meta hl-objectliteral hl-ts">          <span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts">value</span></span><span class="hl-meta hl-object hl-member hl-ts"><span class="hl-meta hl-object-literal hl-key hl-ts"><span class="hl-punctuation hl-separator hl-key-value hl-ts">:</span></span> <span class="hl-variable hl-other hl-object hl-ts">data</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-variable hl-property hl-dom hl-ts">body</span> <span class="hl-keyword hl-control hl-as hl-ts">as</span> <span class="hl-support hl-type hl-primitive hl-ts">string</span></span></span></span></span></span></span></span></span>
+</span><span class="hll"><span class="linenos">14</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-method hl-declaration hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-meta hl-array hl-literal hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-object hl-member hl-ts">        </span><span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span></span></span></span></span></span>
+</span><span class="hll"><span class="linenos">15</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-method hl-declaration hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-meta hl-array hl-literal hl-ts">    <span class="hl-meta hl-brace hl-square hl-ts">]</span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span></span></span>
+</span><span class="linenos">16</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-meta hl-method hl-declaration hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span></span></span></span>
+<span class="linenos">17</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-objectliteral hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></pre></div>
+</div>
+<p>Our new role is not-yet ready to be used. We next need to tell MyST that it should be included in the main program.</p>
+<p>🛠 Import the role in <code>packages/myst-roles/src/index.ts</code></p>
+<div class="highlight-typescript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">wordCountRole</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>./word-count.js<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></pre></div>
+</div>
+<p>Notice the <code>.js</code> extension instead of <code>.ts</code>; it is important, this is just <a href="https://www.typescriptlang.org/docs/handbook/modules/reference.html#the-moduleresolution-compiler-option">how typescript works</a>.</p>
+<p>Next, we must instruct MyST to load our role when parsing a document.</p>
+<p>🛠 Add <code>wordCountRole</code> to <code>defaultRoles</code>:</p>
+<div class="highlight-typescript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="linenos">1</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">defaultRoles</span></span> </span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span><span class="hl-meta hl-array hl-literal hl-ts"> <span class="hl-meta hl-brace hl-square hl-ts">[</span></span></span></span>
+<span class="hll"><span class="linenos">2</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-array hl-literal hl-ts">  <span class="hl-variable hl-other hl-readwrite hl-ts">wordCountRole</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span>
+</span><span class="linenos">3</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-array hl-literal hl-ts">  <span class="hl-variable hl-other hl-readwrite hl-ts">abbreviationRole</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span>
+<span class="linenos">4</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-array hl-literal hl-ts">  <span class="hl-variable hl-other hl-readwrite hl-ts">chemRole</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span>
+<span class="linenos">5</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-array hl-literal hl-ts">  <span class="hl-variable hl-other hl-readwrite hl-ts">citeRole</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span>
+<span class="linenos">6</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-array hl-literal hl-ts">  <span class="hl-keyword hl-operator hl-spread hl-ts">...</span></span></span></span>
+<span class="linenos">7</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-array hl-literal hl-ts"><span class="hl-meta hl-brace hl-square hl-ts">]</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></pre></div>
+</div>
+<p>Finally, we should <em>export</em> the role from <code>myst-roles</code>, so that other packages may use it (should they need to!).</p>
+<p>🛠 Add an export statement from the <code>myst-roles</code> package</p>
+<div class="highlight-typescript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-ts"><span class="hl-meta hl-export hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">wordCountRole</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>./word-count.js<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></pre></div>
+</div>
+<p>In order to try out our new <code>word-count</code> role, we need to build the <code>myst</code> application.</p>
+<p>🛠 Install packages, build and link myst. See <a class="reference internal" href="contribute-build-locally.html"><span class="doc">Installing &amp; Building MyST Locally</span></a> for more details.</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">$</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> bun install</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">$</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> bun run build</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">$</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> bun run link</span></span></pre></div>
+</div>
+<p>After running these steps, the MyST CLI (as described in <a class="reference internal" href="quickstart-myst-documents.html"><span class="doc">Scientific Articles</span></a>) can be used.</p>
+<h2 id="create-a-demo">Create a Demo</h2>
+<p>With our custom role now included in a development build of MyST, we can see it in action. First, we’ll create a playground directory in which we can build a MyST project.</p>
+<p>🛠 Create a new <code>demo</code> directory, outside of the <code>mystmd</code> source.</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">$</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> mkdir demo</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">$</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> cd demo</span></span></pre></div>
+</div>
+<p>and add a new file <code>main.md</code> in which we will write the following:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-1 hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">#</span> </span><span class="hl-markup hl-heading hl-1 hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">Demo</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This document is not very long.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{word-count}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>It is {number} words long<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>.</span></span></pre></div>
+</div>
+<p>🛠 Initialize a simple MyST project with:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-punctuation hl-definition hl-compound hl-begin hl-shell">(</span><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">demo</span></span><span class="hl-punctuation hl-definition hl-compound hl-end hl-shell">)</span><span class="hl-meta hl-function-call hl-arguments hl-shell">$ myst init</span></span></pre></div>
+</div>
+<p>Once <code>myst init</code> has finished setting up the project, it will ask you whether to run <code>myst start</code>, we don’t want to start the server now as we are going to create a single build.</p>
+<p>🛠 Press {kbd}`n` to exit <code>myst init</code>[^or-kill-process]</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^or-kill-process]: If you have already started the server, use {kbd}`Ctrl`-{kbd}`C` to kill the process.</pre>
+</div>
+<h2 id="investigate-the-ast">Investigate the AST</h2>
+<p>Now we can run <code>myst build</code> in the <code>demo/</code> directory to run MyST.</p>
+<p>🛠 Build the AST for the entire project</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-punctuation hl-definition hl-compound hl-begin hl-shell">(</span><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">demo</span></span><span class="hl-punctuation hl-definition hl-compound hl-end hl-shell">)</span><span class="hl-meta hl-function-call hl-arguments hl-shell">$ myst build</span></span></pre></div>
+</div>
+<p>MyST outputs the final AST in the <code>_build/site/content</code> directory. Running <code>ls</code>, we can see</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-punctuation hl-definition hl-compound hl-begin hl-shell">(</span><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">demo</span></span><span class="hl-punctuation hl-definition hl-compound hl-end hl-shell">)</span><span class="hl-meta hl-function-call hl-arguments hl-shell">$ ls _build/site/content</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">main.json</span></span></span></pre></div>
+</div>
+<p>The contents of <code>main.json</code> are the MyST AST. We can pretty-print the file with the <code>jq</code> utility</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-punctuation hl-definition hl-compound hl-begin hl-shell">(</span><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">demo</span></span><span class="hl-punctuation hl-definition hl-compound hl-end hl-shell">)</span><span class="hl-meta hl-function-call hl-arguments hl-shell">$ jq . _build/site/content/main.json</span></span></pre></div>
+</div>
+<p>The new <code>wordCount</code> node generated by our <code>wordCount</code> role can clearly be seen:</p>
+<div class="highlight-json notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-json">{</span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-json">    <span class="hl-invalid hl-illegal hl-expected-mapping-key hl-json">.</span><span class="hl-invalid hl-illegal hl-expected-mapping-key hl-json">.</span><span class="hl-invalid hl-illegal hl-expected-mapping-key hl-json">.</span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-json">    <span class="hl-invalid hl-illegal hl-expected-mapping-key hl-json">{</span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-json">      </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>type<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>wordCount<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json">      </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>value<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>{number} words long<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json">    <span class="hl-punctuation hl-section hl-mapping hl-end hl-json">}</span></span>,</span>
+<span class="hl-source hl-json">    ...</span>
+<span class="hl-source hl-json">}</span></pre></div>
+</div>
+<h2 id="writing-a-transform">Writing a Transform</h2>
+<p>As discussed in <a class="reference internal" href="#defining-roles">Defining a Role</a>, the logic of our word count feature needs to be implemented as a transform, so that we can view the entire document. Most transforms in MyST are defined in the <a href="https://mystmd.org/myst-transforms"><code>myst-transforms</code> package</a>, such as <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-transforms/src/images.ts">the image alt text transform</a> which generates an image <a href="https://en.wikipedia.org/wiki/Alt_attribute">alt text</a> from figure captions. Our transform will need to visit every text-like node and perform a basic word-count.</p>
+<p>Let’s make a start. First, we need to implement a function that accepts a MyST AST <code>tree</code>, and modifies it in-place.</p>
+<p>🛠 Create a <code>wordCountTransform</code> in a new file <code>packages/myst-transforms/src/word-count.ts</code></p>
+<div class="highlight-typescript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-keyword hl-control hl-type hl-ts">type</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">GenericParent</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>myst-common<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="hl-source hl-ts"></span>
+<span class="hl-source hl-ts"></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-storage hl-type hl-function hl-ts">function</span> <span class="hl-meta hl-definition hl-function hl-ts"><span class="hl-entity hl-name hl-function hl-ts">wordCountTransform</span></span><span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">tree</span><span class="hl-meta hl-type hl-annotation hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span></span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"></span></span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span></span></pre></div>
+</div>
+<p>The MyST AST is inspired by (and re-uses parts of) <a href="https://github.com/syntax-tree/mdast">the MDAST specification</a> for a Markdown abstract syntax tree. MDAST, like MyST, implements <a href="https://github.com/syntax-tree/unist">the unist specification</a>, which has only three node types:</p>
+<ul>
+<li><p><a href="https://github.com/syntax-tree/unist/blob/main/readme.md#node"><code>Node</code></a></p>
+</li>
+<li><p><a href="https://github.com/syntax-tree/unist/blob/main/readme.md#parent"><code>Parent</code></a></p>
+</li>
+<li><p><a href="https://github.com/syntax-tree/unist/blob/main/readme.md#literal"><code>Literal</code></a></p>
+</li>
+</ul>
+<p>These nodes form the basic building blocks of any abstract syntax tree, and <code>unist</code> defines <a href="https://unifiedjs.com/explore/topic/unist-util/">some utility functions</a> to manipulate trees composed of them.</p>
+<p>Given that we want to count <em>meaningful</em> words, we must look at the MyST specification to determine <em>which</em> nodes we need to look at. As MyST AST is a unist AST, and only <code>Literal</code> unist nodes can hold values, we can start by only considering <code>Literal</code> MyST nodes. The MyST specification contains <a href="https://mystmd.org/spec/myst-schema">a list of all node types</a>, and it can be seen that there are only a few <code>Literal</code> types, such as <a href="https://mystmd.org/spec/myst-schema#text"><code>Text</code></a> or <a href="https://mystmd.org/spec/myst-schema#html"><code>HTML</code></a>.</p>
+<p>To begin with, let’s count the words only in <code>Text</code> nodes. To do this, we’ll need to pull out a list of all of the <code>Text</code> nodes from the AST. We can use the <code>unist-util-select</code> package to find all nodes with a particular <a href="https://github.com/syntax-tree/unist/blob/main/readme.md#node"><code>type</code></a>.</p>
+<p>🛠 Modify the transform to select all the <code>'text'</code> nodes</p>
+<div class="highlight-typescript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hll"><span class="linenos">1</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">selectAll</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>unist-util-select<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+</span><span class="linenos">2</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-keyword hl-control hl-type hl-ts">type</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">GenericParent</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">GenericNode</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>myst-common<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="linenos">3</span><span class="hl-source hl-ts"></span>
+<span class="linenos">4</span><span class="hl-source hl-ts"></span>
+<span class="linenos">5</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-storage hl-type hl-function hl-ts">function</span> <span class="hl-meta hl-definition hl-function hl-ts"><span class="hl-entity hl-name hl-function hl-ts">wordCountTransform</span></span><span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">tree</span><span class="hl-meta hl-type hl-annotation hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span></span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span>
+<span class="hll"><span class="linenos">6</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">textNodes</span></span> </span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-meta hl-function-call hl-ts"><span class="hl-entity hl-name hl-function hl-ts">selectAll</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>text<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-ts">tree</span><span class="hl-meta hl-brace hl-round hl-ts">)</span> <span class="hl-keyword hl-control hl-as hl-ts">as</span> <span class="hl-entity hl-name hl-type hl-ts">GenericNode</span><span class="hl-meta hl-type hl-tuple hl-ts"><span class="hl-meta hl-brace hl-square hl-ts">[</span><span class="hl-meta hl-brace hl-square hl-ts">]</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span>
+</span><span class="linenos">7</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span></span></pre></div>
+</div>
+<p>It’s conventional to also define a “plugin” that makes it easy to include this transform in a suite of transformations.</p>
+<p>🛠 Export a plugin to invoke the transform</p>
+<div class="highlight-typescript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hll"><span class="linenos">1</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-keyword hl-control hl-type hl-ts">type</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">Plugin</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>unified<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+</span><span class="linenos">2</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">selectAll</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>unist-util-select<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="linenos">3</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-keyword hl-control hl-type hl-ts">type</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">GenericParent</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">GenericNode</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>myst-common<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="linenos">4</span><span class="hl-source hl-ts"></span>
+<span class="linenos">5</span><span class="hl-source hl-ts"></span>
+<span class="linenos">6</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-storage hl-type hl-function hl-ts">function</span> <span class="hl-meta hl-definition hl-function hl-ts"><span class="hl-entity hl-name hl-function hl-ts">wordCountTransform</span></span><span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">tree</span><span class="hl-meta hl-type hl-annotation hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span></span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span>
+<span class="linenos">7</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">textNodes</span></span> </span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-meta hl-function-call hl-ts"><span class="hl-entity hl-name hl-function hl-ts">selectAll</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>text<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-ts">tree</span><span class="hl-meta hl-brace hl-round hl-ts">)</span> <span class="hl-keyword hl-control hl-as hl-ts">as</span> <span class="hl-entity hl-name hl-type hl-ts">GenericNode</span><span class="hl-meta hl-type hl-tuple hl-ts"><span class="hl-meta hl-brace hl-square hl-ts">[</span><span class="hl-meta hl-brace hl-square hl-ts">]</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span>
+<span class="linenos">8</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span></span>
+<span class="linenos">9</span><span class="hl-source hl-ts"></span>
+<span class="hll"><span class="linenos">10</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">wordCountPlugin</span></span><span class="hl-meta hl-type hl-annotation hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">Plugin</span><span class="hl-meta hl-type hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-typeparameters hl-begin hl-ts">&lt;</span></span><span class="hl-meta hl-type hl-parameters hl-ts"><span class="hl-meta hl-type hl-tuple hl-ts"><span class="hl-meta hl-brace hl-square hl-ts">[</span><span class="hl-meta hl-brace hl-square hl-ts">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span></span><span class="hl-meta hl-type hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-typeparameters hl-end hl-ts">&gt;</span></span> </span></span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span></span></span>
+</span><span class="hll"><span class="linenos">11</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-arrow hl-ts">  <span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span><span class="hl-meta hl-arrow hl-ts"> <span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">tree</span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> </span></span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span></span>
+</span><span class="hll"><span class="linenos">12</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-arrow hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-entity hl-name hl-function hl-ts">wordCountTransform</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-variable hl-other hl-readwrite hl-ts">tree</span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span></span>
+</span><span class="hll"><span class="linenos">13</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-arrow hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+</span></pre></div>
+</div>
+<p>Now that we have the text nodes, let’s split them by whitespace, and count the total of words.</p>
+<p>🛠 Implement the logic to count the words</p>
+<div class="highlight-typescript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="linenos">1</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-keyword hl-control hl-type hl-ts">type</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">Plugin</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>unified<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="linenos">2</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">selectAll</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>unist-util-select<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="linenos">3</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-keyword hl-control hl-type hl-ts">type</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">GenericParent</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">GenericNode</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>myst-common<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="linenos">4</span><span class="hl-source hl-ts"></span>
+<span class="linenos">5</span><span class="hl-source hl-ts"></span>
+<span class="linenos">6</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-storage hl-type hl-function hl-ts">function</span> <span class="hl-meta hl-definition hl-function hl-ts"><span class="hl-entity hl-name hl-function hl-ts">wordCountTransform</span></span><span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">tree</span><span class="hl-meta hl-type hl-annotation hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span></span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span>
+<span class="linenos">7</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">textNodes</span></span> </span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-meta hl-function-call hl-ts"><span class="hl-entity hl-name hl-function hl-ts">selectAll</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>text<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-ts">tree</span><span class="hl-meta hl-brace hl-round hl-ts">)</span> <span class="hl-keyword hl-control hl-as hl-ts">as</span> <span class="hl-entity hl-name hl-type hl-ts">GenericNode</span><span class="hl-meta hl-type hl-tuple hl-ts"><span class="hl-meta hl-brace hl-square hl-ts">[</span><span class="hl-meta hl-brace hl-square hl-ts">]</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span>
+<span class="hll"><span class="linenos">8</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">numWords</span></span> </span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-variable hl-other hl-readwrite hl-ts">textNodes</span></span></span></span></span>
+</span><span class="hll"><span class="linenos">9</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-whitespace hl-comment hl-leading hl-ts">    </span><span class="hl-comment hl-line hl-double-slash hl-ts"><span class="hl-punctuation hl-definition hl-comment hl-ts">//</span></span><span class="hl-comment hl-line hl-double-slash hl-ts"> Split by space</span></span></span></span>
+</span><span class="hll"><span class="linenos">10</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">map</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-meta hl-arrow hl-ts"><span class="hl-variable hl-parameter hl-ts">node</span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> </span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-variable hl-other hl-object hl-ts">node</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-variable hl-property hl-dom hl-ts">value</span> <span class="hl-keyword hl-control hl-as hl-ts">as</span> <span class="hl-support hl-type hl-primitive hl-ts">string</span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-function hl-ts">split</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-string hl-quoted hl-double hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&quot;</span> <span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&quot;</span></span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-meta hl-brace hl-round hl-ts">)</span></span></span></span>
+</span><span class="hll"><span class="linenos">11</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-whitespace hl-comment hl-leading hl-ts">    </span><span class="hl-comment hl-line hl-double-slash hl-ts"><span class="hl-punctuation hl-definition hl-comment hl-ts">//</span></span><span class="hl-comment hl-line hl-double-slash hl-ts"> Filter punctuation-only words</span></span></span></span>
+</span><span class="hll"><span class="linenos">12</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">map</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-meta hl-arrow hl-ts"><span class="hl-variable hl-parameter hl-ts">words</span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> </span><span class="hl-meta hl-function-call hl-ts"><span class="hl-variable hl-other hl-object hl-ts">words</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">filter</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-meta hl-arrow hl-ts"><span class="hl-variable hl-parameter hl-ts">word</span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> </span><span class="hl-meta hl-function-call hl-ts"><span class="hl-variable hl-other hl-object hl-ts">word</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-function hl-ts">match</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-string hl-regexp hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">/</span><span class="hl-constant hl-other hl-character-class hl-set hl-regexp"><span class="hl-punctuation hl-definition hl-character-class hl-regexp">[</span><span class="hl-keyword hl-operator hl-negation hl-regexp">^</span><span class="hl-constant hl-other hl-character-class hl-regexp">.</span>,:!?<span class="hl-punctuation hl-definition hl-character-class hl-regexp">]</span></span><span class="hl-punctuation hl-definition hl-string hl-end hl-ts">/</span></span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-meta hl-brace hl-round hl-ts">)</span></span></span></span>
+</span><span class="hll"><span class="linenos">13</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-whitespace hl-comment hl-leading hl-ts">    </span><span class="hl-comment hl-line hl-double-slash hl-ts"><span class="hl-punctuation hl-definition hl-comment hl-ts">//</span></span><span class="hl-comment hl-line hl-double-slash hl-ts"> Count words in each `Text` node</span></span></span></span>
+</span><span class="hll"><span class="linenos">14</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">map</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-meta hl-arrow hl-ts"><span class="hl-variable hl-parameter hl-ts">words</span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> </span><span class="hl-variable hl-other hl-object hl-ts">words</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-variable hl-property hl-ts">length</span><span class="hl-meta hl-brace hl-round hl-ts">)</span></span></span></span>
+</span><span class="hll"><span class="linenos">15</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-whitespace hl-comment hl-leading hl-ts">    </span><span class="hl-comment hl-line hl-double-slash hl-ts"><span class="hl-punctuation hl-definition hl-comment hl-ts">//</span></span><span class="hl-comment hl-line hl-double-slash hl-ts"> Sum together the counts</span></span></span></span>
+</span><span class="hll"><span class="linenos">16</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">reduce</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span></span></span></span>
+</span><span class="hll"><span class="linenos">17</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-meta hl-arrow hl-ts">      <span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">total</span><span class="hl-punctuation hl-separator hl-parameter hl-ts">,</span> <span class="hl-variable hl-parameter hl-ts">value</span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> </span><span class="hl-variable hl-other hl-readwrite hl-ts">total</span> <span class="hl-keyword hl-operator hl-arithmetic hl-ts">+</span> <span class="hl-variable hl-other hl-readwrite hl-ts">value</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span>
+</span><span class="hll"><span class="linenos">18</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">      <span class="hl-constant hl-numeric hl-decimal hl-ts">0</span></span></span></span>
+</span><span class="hll"><span class="linenos">19</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span>
+</span><span class="linenos">20</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span></span>
+<span class="linenos">21</span><span class="hl-source hl-ts"></span>
+<span class="linenos">22</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">wordCountPlugin</span></span><span class="hl-meta hl-type hl-annotation hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">Plugin</span><span class="hl-meta hl-type hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-typeparameters hl-begin hl-ts">&lt;</span></span><span class="hl-meta hl-type hl-parameters hl-ts"><span class="hl-meta hl-type hl-tuple hl-ts"><span class="hl-meta hl-brace hl-square hl-ts">[</span><span class="hl-meta hl-brace hl-square hl-ts">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span></span><span class="hl-meta hl-type hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-typeparameters hl-end hl-ts">&gt;</span></span> </span></span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span></span></span>
+<span class="linenos">23</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-arrow hl-ts">  <span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span><span class="hl-meta hl-arrow hl-ts"> <span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">tree</span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> </span></span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span></span>
+<span class="linenos">24</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-arrow hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-entity hl-name hl-function hl-ts">wordCountTransform</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-variable hl-other hl-readwrite hl-ts">tree</span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span></span>
+<span class="linenos">25</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-arrow hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></pre></div>
+</div>
+<p>Having computed the total number of words, let’s replace our <code>word-count</code> nodes with text formatted with this value. In the same way that we selected all <code>Text</code> nodes</p>
+<p>🛠 Select all nodes with a ‘type’ of <code>wordCount</code></p>
+<div class="highlight-typescript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="linenos">1</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-keyword hl-control hl-type hl-ts">type</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">Plugin</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>unified<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="linenos">2</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">selectAll</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>unist-util-select<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="linenos">3</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-keyword hl-control hl-type hl-ts">type</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">GenericParent</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">GenericNode</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>myst-common<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="linenos">4</span><span class="hl-source hl-ts"></span>
+<span class="linenos">5</span><span class="hl-source hl-ts"></span>
+<span class="linenos">6</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-storage hl-type hl-function hl-ts">function</span> <span class="hl-meta hl-definition hl-function hl-ts"><span class="hl-entity hl-name hl-function hl-ts">wordCountTransform</span></span><span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">tree</span><span class="hl-meta hl-type hl-annotation hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span></span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span>
+<span class="linenos">7</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">textNodes</span></span> </span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-meta hl-function-call hl-ts"><span class="hl-entity hl-name hl-function hl-ts">selectAll</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>text<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-ts">tree</span><span class="hl-meta hl-brace hl-round hl-ts">)</span> <span class="hl-keyword hl-control hl-as hl-ts">as</span> <span class="hl-entity hl-name hl-type hl-ts">GenericNode</span><span class="hl-meta hl-type hl-tuple hl-ts"><span class="hl-meta hl-brace hl-square hl-ts">[</span><span class="hl-meta hl-brace hl-square hl-ts">]</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span>
+<span class="linenos">8</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">numWords</span></span> </span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-variable hl-other hl-readwrite hl-ts">textNodes</span></span></span></span></span>
+<span class="linenos">9</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-whitespace hl-comment hl-leading hl-ts">    </span><span class="hl-comment hl-line hl-double-slash hl-ts"><span class="hl-punctuation hl-definition hl-comment hl-ts">//</span></span><span class="hl-comment hl-line hl-double-slash hl-ts"> Split by space</span></span></span></span>
+<span class="linenos">10</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">map</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-meta hl-arrow hl-ts"><span class="hl-variable hl-parameter hl-ts">node</span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> </span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-variable hl-other hl-object hl-ts">node</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-variable hl-property hl-dom hl-ts">value</span> <span class="hl-keyword hl-control hl-as hl-ts">as</span> <span class="hl-support hl-type hl-primitive hl-ts">string</span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-function hl-ts">split</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-string hl-quoted hl-double hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&quot;</span> <span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&quot;</span></span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-meta hl-brace hl-round hl-ts">)</span></span></span></span>
+<span class="linenos">11</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-whitespace hl-comment hl-leading hl-ts">    </span><span class="hl-comment hl-line hl-double-slash hl-ts"><span class="hl-punctuation hl-definition hl-comment hl-ts">//</span></span><span class="hl-comment hl-line hl-double-slash hl-ts"> Filter punctuation-only words</span></span></span></span>
+<span class="linenos">12</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">map</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-meta hl-arrow hl-ts"><span class="hl-variable hl-parameter hl-ts">words</span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> </span><span class="hl-meta hl-function-call hl-ts"><span class="hl-variable hl-other hl-object hl-ts">words</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">filter</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-meta hl-arrow hl-ts"><span class="hl-variable hl-parameter hl-ts">word</span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> </span><span class="hl-meta hl-function-call hl-ts"><span class="hl-variable hl-other hl-object hl-ts">word</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-function hl-ts">match</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-string hl-regexp hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">/</span><span class="hl-constant hl-other hl-character-class hl-set hl-regexp"><span class="hl-punctuation hl-definition hl-character-class hl-regexp">[</span><span class="hl-keyword hl-operator hl-negation hl-regexp">^</span><span class="hl-constant hl-other hl-character-class hl-regexp">.</span>,:!?<span class="hl-punctuation hl-definition hl-character-class hl-regexp">]</span></span><span class="hl-punctuation hl-definition hl-string hl-end hl-ts">/</span></span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-meta hl-brace hl-round hl-ts">)</span></span></span></span>
+<span class="linenos">13</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-whitespace hl-comment hl-leading hl-ts">    </span><span class="hl-comment hl-line hl-double-slash hl-ts"><span class="hl-punctuation hl-definition hl-comment hl-ts">//</span></span><span class="hl-comment hl-line hl-double-slash hl-ts"> Count words in each `Text` node</span></span></span></span>
+<span class="linenos">14</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">map</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-meta hl-arrow hl-ts"><span class="hl-variable hl-parameter hl-ts">words</span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> </span><span class="hl-variable hl-other hl-object hl-ts">words</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-variable hl-property hl-ts">length</span><span class="hl-meta hl-brace hl-round hl-ts">)</span></span></span></span>
+<span class="linenos">15</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-whitespace hl-comment hl-leading hl-ts">    </span><span class="hl-comment hl-line hl-double-slash hl-ts"><span class="hl-punctuation hl-definition hl-comment hl-ts">//</span></span><span class="hl-comment hl-line hl-double-slash hl-ts"> Sum together the counts</span></span></span></span>
+<span class="linenos">16</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">reduce</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span></span></span></span>
+<span class="linenos">17</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-meta hl-arrow hl-ts">      <span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">total</span><span class="hl-punctuation hl-separator hl-parameter hl-ts">,</span> <span class="hl-variable hl-parameter hl-ts">value</span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> </span><span class="hl-variable hl-other hl-readwrite hl-ts">total</span> <span class="hl-keyword hl-operator hl-arithmetic hl-ts">+</span> <span class="hl-variable hl-other hl-readwrite hl-ts">value</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span>
+<span class="linenos">18</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">      <span class="hl-constant hl-numeric hl-decimal hl-ts">0</span></span></span></span>
+<span class="linenos">19</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span>
+<span class="linenos">20</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"></span></span></span>
+<span class="hll"><span class="linenos">21</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">countNodes</span></span> </span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-meta hl-function-call hl-ts"><span class="hl-entity hl-name hl-function hl-ts">selectAll</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>wordCount<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-ts">tree</span><span class="hl-meta hl-brace hl-round hl-ts">)</span> <span class="hl-keyword hl-control hl-as hl-ts">as</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span><span class="hl-meta hl-type hl-tuple hl-ts"><span class="hl-meta hl-brace hl-square hl-ts">[</span><span class="hl-meta hl-brace hl-square hl-ts">]</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span>
+</span><span class="linenos">22</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span></span>
+<span class="linenos">23</span><span class="hl-source hl-ts"></span>
+<span class="linenos">24</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">wordCountPlugin</span></span><span class="hl-meta hl-type hl-annotation hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">Plugin</span><span class="hl-meta hl-type hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-typeparameters hl-begin hl-ts">&lt;</span></span><span class="hl-meta hl-type hl-parameters hl-ts"><span class="hl-meta hl-type hl-tuple hl-ts"><span class="hl-meta hl-brace hl-square hl-ts">[</span><span class="hl-meta hl-brace hl-square hl-ts">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span></span><span class="hl-meta hl-type hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-typeparameters hl-end hl-ts">&gt;</span></span> </span></span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span></span></span>
+<span class="linenos">25</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-arrow hl-ts">  <span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span><span class="hl-meta hl-arrow hl-ts"> <span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">tree</span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> </span></span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span></span>
+<span class="linenos">26</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-arrow hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-entity hl-name hl-function hl-ts">wordCountTransform</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-variable hl-other hl-readwrite hl-ts">tree</span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span></span>
+<span class="linenos">27</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-arrow hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></pre></div>
+</div>
+<p>Now we can use the <code>value</code> attribute of each <code>wordCount</code> node to transform this into a known node type of a <code>text</code> node.</p>
+<p>🛠 Change the node to <code>text</code> and replace <code>{number}</code> with the word count</p>
+<div class="highlight-typescript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="linenos">1</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-keyword hl-control hl-type hl-ts">type</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">Plugin</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>unified<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="linenos">2</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">selectAll</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>unist-util-select<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="linenos">3</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-keyword hl-control hl-type hl-ts">type</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">GenericParent</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">GenericNode</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>myst-common<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="linenos">4</span><span class="hl-source hl-ts"></span>
+<span class="linenos">5</span><span class="hl-source hl-ts"></span>
+<span class="linenos">6</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-storage hl-type hl-function hl-ts">function</span> <span class="hl-meta hl-definition hl-function hl-ts"><span class="hl-entity hl-name hl-function hl-ts">wordCountTransform</span></span><span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">tree</span><span class="hl-meta hl-type hl-annotation hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span></span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span>
+<span class="linenos">7</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">textNodes</span></span> </span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-meta hl-function-call hl-ts"><span class="hl-entity hl-name hl-function hl-ts">selectAll</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>text<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-ts">tree</span><span class="hl-meta hl-brace hl-round hl-ts">)</span> <span class="hl-keyword hl-control hl-as hl-ts">as</span> <span class="hl-entity hl-name hl-type hl-ts">GenericNode</span><span class="hl-meta hl-type hl-tuple hl-ts"><span class="hl-meta hl-brace hl-square hl-ts">[</span><span class="hl-meta hl-brace hl-square hl-ts">]</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span>
+<span class="linenos">8</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">numWords</span></span> </span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-variable hl-other hl-readwrite hl-ts">textNodes</span></span></span></span></span>
+<span class="linenos">9</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-whitespace hl-comment hl-leading hl-ts">    </span><span class="hl-comment hl-line hl-double-slash hl-ts"><span class="hl-punctuation hl-definition hl-comment hl-ts">//</span></span><span class="hl-comment hl-line hl-double-slash hl-ts"> Split by space</span></span></span></span>
+<span class="linenos">10</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">map</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-meta hl-arrow hl-ts"><span class="hl-variable hl-parameter hl-ts">node</span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> </span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-variable hl-other hl-object hl-ts">node</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-variable hl-property hl-dom hl-ts">value</span> <span class="hl-keyword hl-control hl-as hl-ts">as</span> <span class="hl-support hl-type hl-primitive hl-ts">string</span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-function hl-ts">split</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-string hl-quoted hl-double hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&quot;</span> <span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&quot;</span></span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-meta hl-brace hl-round hl-ts">)</span></span></span></span>
+<span class="linenos">11</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-whitespace hl-comment hl-leading hl-ts">    </span><span class="hl-comment hl-line hl-double-slash hl-ts"><span class="hl-punctuation hl-definition hl-comment hl-ts">//</span></span><span class="hl-comment hl-line hl-double-slash hl-ts"> Filter punctuation-only words</span></span></span></span>
+<span class="linenos">12</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">map</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-meta hl-arrow hl-ts"><span class="hl-variable hl-parameter hl-ts">words</span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> </span><span class="hl-meta hl-function-call hl-ts"><span class="hl-variable hl-other hl-object hl-ts">words</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">filter</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-meta hl-arrow hl-ts"><span class="hl-variable hl-parameter hl-ts">word</span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> </span><span class="hl-meta hl-function-call hl-ts"><span class="hl-variable hl-other hl-object hl-ts">word</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-function hl-ts">match</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-string hl-regexp hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">/</span><span class="hl-constant hl-other hl-character-class hl-set hl-regexp"><span class="hl-punctuation hl-definition hl-character-class hl-regexp">[</span><span class="hl-keyword hl-operator hl-negation hl-regexp">^</span><span class="hl-constant hl-other hl-character-class hl-regexp">.</span>,:!?<span class="hl-punctuation hl-definition hl-character-class hl-regexp">]</span></span><span class="hl-punctuation hl-definition hl-string hl-end hl-ts">/</span></span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-meta hl-brace hl-round hl-ts">)</span></span></span></span>
+<span class="linenos">13</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-whitespace hl-comment hl-leading hl-ts">    </span><span class="hl-comment hl-line hl-double-slash hl-ts"><span class="hl-punctuation hl-definition hl-comment hl-ts">//</span></span><span class="hl-comment hl-line hl-double-slash hl-ts"> Count words in each `Text` node</span></span></span></span>
+<span class="linenos">14</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">map</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-meta hl-arrow hl-ts"><span class="hl-variable hl-parameter hl-ts">words</span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> </span><span class="hl-variable hl-other hl-object hl-ts">words</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-variable hl-property hl-ts">length</span><span class="hl-meta hl-brace hl-round hl-ts">)</span></span></span></span>
+<span class="linenos">15</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-whitespace hl-comment hl-leading hl-ts">    </span><span class="hl-comment hl-line hl-double-slash hl-ts"><span class="hl-punctuation hl-definition hl-comment hl-ts">//</span></span><span class="hl-comment hl-line hl-double-slash hl-ts"> Sum together the counts</span></span></span></span>
+<span class="linenos">16</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">reduce</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span></span></span></span>
+<span class="linenos">17</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-meta hl-arrow hl-ts">      <span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">total</span><span class="hl-punctuation hl-separator hl-parameter hl-ts">,</span> <span class="hl-variable hl-parameter hl-ts">value</span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> </span><span class="hl-variable hl-other hl-readwrite hl-ts">total</span> <span class="hl-keyword hl-operator hl-arithmetic hl-ts">+</span> <span class="hl-variable hl-other hl-readwrite hl-ts">value</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span>
+<span class="linenos">18</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">      <span class="hl-constant hl-numeric hl-decimal hl-ts">0</span></span></span></span>
+<span class="linenos">19</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span>
+<span class="linenos">20</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"></span></span></span>
+<span class="linenos">21</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">countNodes</span></span> </span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-meta hl-function-call hl-ts"><span class="hl-entity hl-name hl-function hl-ts">selectAll</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>wordCount<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-ts">tree</span><span class="hl-meta hl-brace hl-round hl-ts">)</span> <span class="hl-keyword hl-control hl-as hl-ts">as</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span><span class="hl-meta hl-type hl-tuple hl-ts"><span class="hl-meta hl-brace hl-square hl-ts">[</span><span class="hl-meta hl-brace hl-square hl-ts">]</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span>
+<span class="hll"><span class="linenos">22</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-meta hl-function-call hl-ts"><span class="hl-variable hl-other hl-object hl-ts">countNodes</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-function hl-dom hl-ts">forEach</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-meta hl-arrow hl-ts"><span class="hl-variable hl-parameter hl-ts">node</span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span></span></span>
+</span><span class="hll"><span class="linenos">23</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-meta hl-arrow hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-whitespace hl-comment hl-leading hl-ts">    </span><span class="hl-comment hl-line hl-double-slash hl-ts"><span class="hl-punctuation hl-definition hl-comment hl-ts">//</span></span><span class="hl-comment hl-line hl-double-slash hl-ts"> Change the node type to text</span></span></span></span></span></span>
+</span><span class="hll"><span class="linenos">24</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-meta hl-arrow hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-variable hl-other hl-object hl-ts">node</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-variable hl-property hl-dom hl-ts">type</span> <span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>text<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span></span></span>
+</span><span class="hll"><span class="linenos">25</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-meta hl-arrow hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-whitespace hl-comment hl-leading hl-ts">    </span><span class="hl-comment hl-line hl-double-slash hl-ts"><span class="hl-punctuation hl-definition hl-comment hl-ts">//</span></span><span class="hl-comment hl-line hl-double-slash hl-ts"> Replace the number with the word count</span></span></span></span></span></span>
+</span><span class="hll"><span class="linenos">26</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-meta hl-arrow hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-variable hl-other hl-object hl-ts">node</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-variable hl-property hl-dom hl-ts">value</span> <span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-variable hl-other hl-object hl-ts">node</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-variable hl-property hl-dom hl-ts">value</span> <span class="hl-keyword hl-control hl-as hl-ts">as</span> <span class="hl-support hl-type hl-primitive hl-ts">string</span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-function hl-ts">replace</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>{number}<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-string hl-template hl-ts"><span class="hl-punctuation hl-definition hl-string hl-template hl-begin hl-ts">`</span><span class="hl-meta hl-template hl-expression hl-ts"><span class="hl-punctuation hl-definition hl-template-expression hl-begin hl-ts">${</span></span><span class="hl-meta hl-template hl-expression hl-ts"><span class="hl-meta hl-embedded hl-line hl-ts"><span class="hl-variable hl-other hl-readwrite hl-ts">numWords</span></span><span class="hl-punctuation hl-definition hl-template-expression hl-end hl-ts">}</span></span><span class="hl-punctuation hl-definition hl-string hl-template hl-end hl-ts">`</span></span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span></span></span>
+</span><span class="hll"><span class="linenos">27</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-meta hl-arrow hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span>
+</span><span class="linenos">28</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span></span>
+<span class="linenos">29</span><span class="hl-source hl-ts"></span>
+<span class="linenos">30</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">wordCountPlugin</span></span><span class="hl-meta hl-type hl-annotation hl-ts"><span class="hl-keyword hl-operator hl-type hl-annotation hl-ts">:</span> <span class="hl-entity hl-name hl-type hl-ts">Plugin</span><span class="hl-meta hl-type hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-typeparameters hl-begin hl-ts">&lt;</span></span><span class="hl-meta hl-type hl-parameters hl-ts"><span class="hl-meta hl-type hl-tuple hl-ts"><span class="hl-meta hl-brace hl-square hl-ts">[</span><span class="hl-meta hl-brace hl-square hl-ts">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-entity hl-name hl-type hl-ts">GenericParent</span></span><span class="hl-meta hl-type hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-typeparameters hl-end hl-ts">&gt;</span></span> </span></span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span></span></span>
+<span class="linenos">31</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-arrow hl-ts">  <span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span><span class="hl-meta hl-arrow hl-ts"> <span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">tree</span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> </span></span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span></span>
+<span class="linenos">32</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-arrow hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-entity hl-name hl-function hl-ts">wordCountTransform</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-variable hl-other hl-readwrite hl-ts">tree</span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span></span>
+<span class="linenos">33</span><span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-meta hl-arrow hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></pre></div>
+</div>
+<p>This pattern, of mutating existing nodes using a transform, is commonly used in the MyST ecosystem. If you want to keep information about the node’s source, for example, to style it differently, you could store a flag on <code>data</code> or <code>kind</code>. If you are introducing a new node into the final rendered document, that will require you to add a new renderer. By staying within the existing node types, all existing renderers will work out of the box.</p>
+<p>If we build MyST with <code>bun run build</code>, we’d notice that this transform never runs. Like our earlier <code>word-count</code> role, we need to include the <code>wordCountTransform</code> in the set of MyST transforms that run during building.</p>
+<p>🛠 Add a new <em>export</em> line in <code>packages/myst-transforms/src/index.ts</code></p>
+<div class="highlight-typescript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-ts"><span class="hl-meta hl-export hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">wordCountTransform</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">wordCountPlugin</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>./word-count.js<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></pre></div>
+</div>
+<p>Then we must use this transform in the <code>myst-cli</code> package, which contains much of the <code>myst build</code> logic.</p>
+<p>🛠 Import the <code>wordCountPlugin</code> in <code>packages/myst-cli/src/process/mdast.ts</code></p>
+<div class="highlight-typescript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="linenos">1</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span>
+<span class="linenos">2</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-meta hl-block hl-ts">  ...<span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span>
+<span class="hll"><span class="linenos">3</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">wordCountPlugin</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span></span></span></span>
+</span><span class="linenos">4</span><span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>myst-transforms<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></pre></div>
+</div>
+<p>Finally, we’ll <em>use</em> this plugin as part of the MyST transformations in the same file</p>
+<p>🛠 Add the <code>wordCountPlugin</code> to the unified pipe of transformations</p>
+<div class="highlight-typescript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="linenos">1</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-keyword hl-control hl-export hl-ts">export</span> <span class="hl-storage hl-modifier hl-async hl-ts">async</span> <span class="hl-storage hl-type hl-function hl-ts">function</span> <span class="hl-meta hl-definition hl-function hl-ts"><span class="hl-entity hl-name hl-function hl-ts">transformMdast</span></span><span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span>...<span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span>
+<span class="linenos">2</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-keyword hl-operator hl-spread hl-ts">...</span></span></span></span>
+<span class="linenos">3</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">pipe</span></span> </span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-meta hl-function-call hl-ts"><span class="hl-entity hl-name hl-function hl-ts">unified</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-meta hl-brace hl-round hl-ts">)</span></span></span></span></span>
+<span class="linenos">4</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">use</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-keyword hl-operator hl-spread hl-ts">...</span><span class="hl-meta hl-brace hl-round hl-ts">)</span></span></span></span>
+<span class="hll"><span class="linenos">5</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts">    <span class="hl-meta hl-function-call hl-ts"><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-entity hl-name hl-function hl-ts">use</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-variable hl-other hl-readwrite hl-ts">wordCountPlugin</span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span>
+</span><span class="linenos">6</span><span class="hl-source hl-ts"><span class="hl-meta hl-function hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span></span></pre></div>
+</div>
+<p>Having modified all of the source files required to implement our word count feature.</p>
+<p>🛠 Run <code>bun run build</code> to build the <code>myst</code> package</p>
+<p>Now let’s see what happens over in our demo!</p>
+<p>🛠 In your demo directory, run <code>myst start</code></p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-punctuation hl-definition hl-compound hl-begin hl-shell">(</span><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">demo</span></span><span class="hl-punctuation hl-definition hl-compound hl-end hl-shell">)</span><span class="hl-meta hl-function-call hl-arguments hl-shell">$ myst start</span></span></pre></div>
+</div>
+<p>This will result in the following page with the word count that excludes its own text!</p>
+<figure class="align-left">
+<img src="../../_images/mystmd/docs/images/word-count-initial-result.png" alt="images/word-count-initial-result.png" class="framed" />
+<figcaption>
+<p>The result of running <code>myst start</code> with support for our new <code>word-count</code> role in <a href="#main-md" class="broken-link">our document</a>.</p>
+</figcaption>
+</figure>
+<h2 id="contributing">Contributing</h2>
+<p>The next steps to bring this into being a core feature would be <a class="reference internal" href="contribute-docs.html">adding documentation</a> and running <code>bun run changeset</code> to add a description of what you have completed. You can then open a pull request, and the developers of MyST will aim to get this into MyST and released so everyone can use it!</p>
+<p>A full, unmerged pull request of this feature is available in <a href="https://github.com/jupyter-book/mystmd/pull/1027">#1027</a> to see the end-result.</p>
+<p>Thanks for your contributions! 🥳</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="contribute-build-locally.html">&larr; Installing &amp; Building MyST Locally</a>
+        <a class="next" href="developer-api.html">MyST engine internals &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

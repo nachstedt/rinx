@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>010 — Exporting the entity graph, and where validation belongs — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 10. Entity export"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="010-entity-export.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="010-entity-export.html#decision-1-three-tiers-drawn-by-what-the-pipeline-must-know">Decision 1 — three tiers, drawn by what the pipeline must know</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="010-entity-export.html#decision-2-the-index-gains-a-documented-entity-export-in-its-own-output-group">Decision 2 — the index gains a documented entity export, in its own output group</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="010-entity-export.html#decision-3-tier-3-validation-is-a-test-target-not-a-build-step">Decision 3 — tier-3 validation is a test target, not a build step</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="010-entity-export.html#decision-4-the-export-follows-sphinx-needs-needs-json-field-names-where-they-fit">Decision 4 — the export follows sphinx-needs’ needs.json field names where they fit</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="010-entity-export.html#decision-5-tiers-1-and-2-stay-where-they-are">Decision 5 — tiers 1 and 2 stay where they are</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="010-entity-export.html#decision-6-a-future-filter-language-does-not-collapse-the-tiers">Decision 6 — a future filter language does not collapse the tiers</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="010-entity-export.html#options-considered">Options considered</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="010-entity-export.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="010-entity-export.html#open-questions">Open questions</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="009-entities.html">&larr; 009 — A user-definable entity meta-model</a>
+        <a class="next" href="011-entity-listing.html">11. Listing entities: a directive of our own, and a filter language of our own &rarr;</a>
+      </nav>
+      
+      <h1 id="exporting-the-entity-graph-and-where-validation-belongs">010 — Exporting the entity graph, and where validation belongs</h1>
+<ul>
+<li><p><strong>Status</strong>: Proposed</p>
+</li>
+<li><p><strong>Date</strong>: 2026-09-06</p>
+</li>
+</ul>
+<h2 id="context">Context</h2>
+<p><code>scripts/benchmark_entities.py</code> builds useblocks’ sphinx-needs demo against a
+schema converted from that project’s own <code>ubproject.toml</code>, and reports what the
+conversion could not carry over. The first run found 28 such constructs. Six of
+the shapes are <em>policy asked of the entity graph</em>, and they are what this ADR is
+about:</p>
+<ul>
+<li><p><strong>Expressions over an entity’s own fields</strong> — <code>[needs.constraints]</code> holds
+Python: <code>"asil is not None and asil in ['A','B','C','D']"</code>,
+<code>"len(mitigates) &gt; 0"</code>, each with an <code>error_message</code> and a severity that
+drives both a warning and a CSS bar colour.</p>
+</li>
+<li><p><strong>Rules conditional on where the document lives</strong> — six <code>schemas.json</code> rules
+select on <code>allOf: [type-req, {docname: {pattern: ".*automotive-adas.*"}}]</code>:
+<em>requirements under this subtree must carry a status; hazards under that one
+must carry an ASIL rating.</em></p>
+</li>
+<li><p><strong>Rules over linked entities</strong> — <code>spec-links-to-req</code> requires every target of
+<code>:reqs:</code> to itself be of type <code>req</code>.</p>
+</li>
+<li><p><strong>Disjunctions</strong> — <code>test-has-spec-or-impl</code>: at least one of <code>:spec:</code>,
+<code>:specs:</code> or <code>:links:</code>.</p>
+</li>
+<li><p><strong>Patterns on values</strong> — eleven id-pattern rules, e.g.
+<code>^(R_|SWREQ_|REQ_|EX_REQ_)[A-Za-z0-9_]+$</code>, which our <code>id = { prefix = "R_" }</code>
+approximates with a single literal prefix applied only to <em>derived</em> ids.</p>
+</li>
+<li><p><strong>Cardinality beyond required/multiple</strong> — <code>minItems</code>, <code>minLength</code>.</p>
+</li>
+</ul>
+<p>Three of the reported constructs are <em>not</em> policy, and the tiering below places
+them without needing this ADR’s answer. <code>[needs.variants]</code> selects different
+attribute values per build (<code>:status: customer_a:open, customer_b:closed</code>) — a
+build-configuration feature, not a check, and one that would have to reach the
+parser because it changes what a value <em>is</em>. <code>[needs.links.runs]</code>’s
+<code>predicates</code> generate edges by calling a Python function, which ADR-009
+decision 9 already covers. And sphinx-needs’ generic <code>.. need::</code>, which names
+its type in a <code>:type:</code> option, is a parsing question: tier 1 by construction,
+since our model resolves a type from the directive name.</p>
+<p>The tempting response is to grow the schema language until it covers all six.
+ADR-009 decision 9 already declined <em>Python</em> for filters, and planned “a small
+typed expression language, evaluated against <code>EntityRecord</code>” for a later
+increment. That plan matters here and is not simply an argument for this ADR:
+if such a language arrives for <code>needtable</code>-style filters, constraints could
+reuse it. See Decision 6, which is where that tension is resolved rather than
+avoided.</p>
+<p>This ADR answers the prior question: which of these belong inside rinx
+at all, and what does the build hand to whatever handles the rest.</p>
+<h2 id="decision-1-three-tiers-drawn-by-what-the-pipeline-must-know">Decision 1 — three tiers, drawn by what the pipeline must know</h2>
+<p>The line is <em>not</em> “validation versus not validation”. It is what each phase
+cannot proceed without.</p>
+<p><strong>Tier 1 — the parser cannot parse without it.</strong> The schema is what makes
+<code>.. req::</code> a directive rather than an unknown name, and an attribute’s declared
+type is what decides whether a value becomes an <code>AttributeValue::Int</code> or a
+<code>String</code> in the <code>.ast</code>. These are not checks bolted onto parsing; they are the
+failure modes <em>of</em> parsing:</p>
+<p><code>entity.unknown-attribute</code>, <code>entity.invalid-attribute-value</code>,
+<code>entity.missing-required-attribute</code>, <code>entity.malformed-argument</code>,
+<code>entity.invalid-id</code>, <code>entity.unknown-section</code>, <code>entity.duplicate-section</code>,
+<code>entity.missing-required-section</code>, <code>entity.section-outside-entity</code>,
+<code>entity.missing-required-relation</code>, <code>entity.multiple-relation-targets</code>.</p>
+<p><strong>Tier 2 — resolution computes it anyway.</strong> An entity reference has to resolve
+for the renderer to emit a link at all, and back-links have to be derived for
+the index to be complete. The check is a by-product of work already done;
+deferring it would mean building the graph twice:</p>
+<p><code>entity.duplicate-id</code>, <code>entity.unknown-target</code>, <code>entity.disallowed-relation</code>,
+<code>entity.role-type-mismatch</code>, plus <code>entity.schema-mismatch</code>, which is a
+build-integrity check rather than a document one (a library parsed against a
+different schema than the site indexes with).</p>
+<p><strong>Tier 3 — policy over a finished graph.</strong> All six shapes listed in the Context.
+None of them changes how a document parses or how a reference resolves. They are
+questions asked of the whole graph once it exists.</p>
+<p>The tiers were derived from what each phase needs, but they land exactly on the
+crate boundary that already exists: every tier-1 code is emitted by
+<code>rinx_parser</code>, every tier-2 code by <code>rinx_analyzer</code> or
+<code>rinx_renderer</code>. That the two derivations agree is the main evidence the
+line is in the right place.</p>
+<h2 id="decision-2-the-index-gains-a-documented-entity-export-in-its-own-output-group">Decision 2 — the index gains a documented entity export, in its own output group</h2>
+<p>The site rule’s index action already produces <code>&lt;name&gt;.project.index</code>, and
+<code>rinx_index::ProjectIndex</code> already carries the whole graph:
+<code>entities: BTreeMap&lt;EntityId, EntityRecord&gt;</code> — type, document, title, parsed
+attribute values and outgoing edges (<code>crates/index/src/entity_record.rs</code>) — and
+<code>entity_backlinks</code>, the derived incoming side.</p>
+<p>So the export is close to free. What is missing is not data but a <em>contract</em>:
+<code>project.index</code> is an internal cache format that may change shape whenever a
+phase needs it to.</p>
+<p><code>rinx_site</code> therefore gains an <code>entities.json</code> in a <strong>non-default output
+group</strong> (<code>entity_export</code>), the same mechanism <code>doctest_plans</code> uses on
+<code>rinx_library</code> and <code>domain_warnings</code> on the site. Building a site never
+produces it; a target that wants it asks for the group.</p>
+<p>It stays out of the site bundle deliberately. The bundle is what gets published;
+the export is build metadata, and a project that publishes its requirement graph
+to a web root should do so because it chose to, not because we bundled it.</p>
+<h2 id="decision-3-tier-3-validation-is-a-test-target-not-a-build-step">Decision 3 — tier-3 validation is a test target, not a build step</h2>
+<p>This is the shape ADR-002 already established for doctests: the build produces a
+<code>.doctests.json</code> and never starts an interpreter; a separate <code>py_test</code> executes
+it; between them sits a cache firewall.</p>
+<p>Entity validation is the same move. The build indexes and exports; a validator
+consumes the export as a test. Consequences worth stating plainly:</p>
+<ul>
+<li><p><strong>It is a whole-project action.</strong> Unlike a tier-1 diagnostic, which is cached
+with the one document it belongs to, a validator over one exported artifact
+re-runs whenever any document changes and cannot be sharded. That is
+acceptable for <code>bazel test</code> — doctests have the same property — and is a
+large part of why tiers 1 and 2 are <em>not</em> moved out (see Decision 5).</p>
+</li>
+<li><p><strong>Projects bring their own validator.</strong> rinx ships no expression
+language, severity taxonomy or rule format. A project that already has
+<code>schemas.json</code> and a JSON-Schema runner keeps using it; one that wants Python
+expressions writes Python.</p>
+</li>
+</ul>
+<h2 id="decision-4-the-export-follows-sphinx-needs-needs-json-field-names-where-they-fit">Decision 4 — the export follows sphinx-needs’ <code>needs.json</code> field names where they fit</h2>
+<p>A migrating project already has tooling pointed at <code>needs.json</code> — and needs an
+interchange format for reasons that have nothing to do with validation.
+<code>needimport</code> and external needs are exactly this format read backwards: the
+unresolved <code>REQ_1_1_ext</code> and <code>SPEC_1_1_ext</code> targets in the benchmark’s first run
+are needs the demo imports from a <code>needs_external.json</code> we do not read.</p>
+<p>Reusing the field names costs nothing and makes both directions plausible later.
+Where our model has no sphinx-needs equivalent — sections, whose bodies are
+parsed RST rather than strings — the export carries our own shape, and section
+<em>bodies</em> stay out for the reason <code>EntityRecord</code> already omits them: a project
+with thousands of requirements should not pay for its prose twice.</p>
+<p>The obligation this creates is the real price of the whole split: an exported
+format is a public API, and versioning it is a cost <code>project.index</code> never had.
+It is worth paying only because interop needs the format regardless.</p>
+<h2 id="decision-5-tiers-1-and-2-stay-where-they-are">Decision 5 — tiers 1 and 2 stay where they are</h2>
+<p>Stated explicitly, because “export the raw data and validate externally” reads
+like it should apply to all of it.</p>
+<ul>
+<li><p><strong>Caching granularity.</strong> A tier-1 diagnostic is attributed to one document and
+cached with its <code>.ast</code>; edit one file and only that file re-reports. Moving
+those to a whole-project validator would trade per-file caching — the thesis
+of <code>docs/dev/architecture.md</code> — for uniformity.</p>
+</li>
+<li><p><strong>Live preview.</strong> <code>process_preview</code> merges a fresh local analysis into a stale
+global index on every keystroke, which is what makes tiers 1 and 2 available
+in the editor for free. Tier 3 never will be, and should not be: an
+expression evaluator does not belong in a debounce loop. That the two behave
+differently is a reason to keep the boundary, not to erase it.</p>
+</li>
+</ul>
+<h2 id="decision-6-a-future-filter-language-does-not-collapse-the-tiers">Decision 6 — a future filter language does not collapse the tiers</h2>
+<p>ADR-009 plans a typed expression language over <code>EntityRecord</code>, for filters. Once
+it exists, <code>"len(mitigates) &gt; 0"</code> becomes expressible, and the obvious question
+is whether tier-3 constraints should then move back in.</p>
+<p>Partly, and the tiers say where: such a language would evaluate against the
+<em>index</em>, not during parsing, so a constraint written in it would be a <strong>tier 2</strong>
+check — computed where the graph already exists — not a tier 1 one. Nothing
+about that changes the parser, and nothing about it changes Decision 5.</p>
+<p>What it would not absorb is the rest of tier 3: rules conditional on document
+location, rules over linked entities’ types, severity taxonomies with
+failure-driven styling, and any rule format a project already owns and points
+existing tooling at. Nor does it remove the need for the export, whose primary
+consumers are interop (Decision 4) and the reporting directives (Consequences).</p>
+<p>So the tiers are a statement about <em>phases</em>, not a permanent statement about
+which features exist. A construct may move from tier 3 to tier 2 when the
+machinery to evaluate it cheaply is already running; it may not move into tier 1
+unless the parser genuinely cannot proceed without it.</p>
+<h2 id="options-considered">Options considered</h2>
+<p><strong>Grow the schema language until it covers tier 3.</strong> Rejected as a whole,
+though not in every part. Expressing all six shapes in <code>entities.toml</code> means an
+evaluator in the parser — the phase that must stay fast and error-resilient —
+for rules that do not affect parsing. Decision 6 records the part that is not
+rejected: a construct may become a tier-2 check once the index can evaluate it
+cheaply.</p>
+<p><strong>Move all entity validation out, including tiers 1 and 2.</strong> Rejected for the
+two reasons in Decision 5. It also cannot be done for tier 1 even in principle:
+the parser must consult the schema to know that <code>.. req::</code> is a directive, so
+the information is present and the check is nearly free at that point.</p>
+<p><strong>Publish <code>project.index</code> as the interop format.</strong> Rejected. It is an internal
+cache format carrying toctree graphs, section numbering and outlines, none of
+which an entity consumer wants, and freezing it would constrain every future
+phase that needs a new field.</p>
+<p><strong>Emit per-document entity sidecars instead of one project file.</strong> Rejected for
+the <em>export</em> — the point of the export is the resolved graph, and back-links are
+a project-wide product (ADR-009 decision 5) that no single document can produce.
+Per-document sidecars would push the join into every consumer.</p>
+<p><strong>Make validation part of <code>bazel build</code> rather than <code>bazel test</code>.</strong> Rejected.
+A whole-project action in the build path serializes against every render, and
+would fail the site build on a policy question. <code>rinx_site</code> already
+takes the opposite position for broken links — they warn by default and fail
+only under an opt-in <code>strict_links</code>, which <code>tests/test_strict_links.sh</code> pins —
+and the same reasoning applies with more force to project-defined policy. The
+<code>bazel test</code> boundary also lets a project adopt validation incrementally.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>The benchmark’s “Sphinx-Needs Constructs Without An Entity-Model Equivalent”
+section changes meaning: it stops being a list of gaps to close in the schema
+language and becomes a specification for what an external validator must
+cover. The converter’s categories (<code>rinx_entity::needs_conf::ReportCategory</code>,
+once <code>scripts/needs_schema.py</code>’s) should be re-grouped
+accordingly — they currently conflate “cannot be expressed”, “could be
+expressed and is not yet” (<code>minItems: 1</code> is our <code>required</code>; a <code>network</code> items
+rule is our <code>to = [...]</code>), and “already converted, with a redundant half
+dropped”.</p>
+</li>
+<li><p><code>needtable</code>, <code>needflow</code>, <code>needpie</code> and <code>needbar</code> — 35 of the 79 unsupported
+directive uses in the demo corpus, a larger slice than validation — consume
+the same exported graph. Whatever answers those will want this export, so its
+shape should not assume a validator is the only reader.</p>
+</li>
+<li><p>Two-way interop becomes possible but is explicitly out of scope here:
+<em>importing</em> external entities (sphinx-needs’ <code>needimport</code>) raises questions
+about ids the project does not own and about what <code>entity.unknown-target</code>
+should say, and deserves its own decision.</p>
+</li>
+<li><p>The export is one more thing the index action writes, so it must not become a
+reason for the index to hold data no other phase needs.</p>
+</li>
+</ul>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li><p>Does the export belong to <code>rinx_site</code> only, or should
+<code>rinx_library</code> expose a per-library one for a project that composes
+sites from several libraries?</p>
+</li>
+<li><p>Should <code>id = { pattern = "..." }</code> be added after all? It is the one tier-3
+shape that is purely local, cheap, and checkable at parse time — which would
+make it tier 1 rather than an exception to this ADR.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="009-entities.html">&larr; 009 — A user-definable entity meta-model</a>
+        <a class="next" href="011-entity-listing.html">11. Listing entities: a directive of our own, and a filter language of our own &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

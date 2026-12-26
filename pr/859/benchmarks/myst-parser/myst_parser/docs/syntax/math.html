@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math and equations — MyST-Parser 5.2.1</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">MyST-Parser 5.2.1</h2>
+        
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../intro.html">🚀 Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../live-preview.html">⚡ Live Preview</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">✏️ Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="images_and_figures.html">Images and figures</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code_and_apis.html">Source code and APIs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-referencing.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="math.html">Math and equations</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Math and equations"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="math.html#math-role-and-directive">Math role and directive</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="math.html#dollar-delimited-math">Dollar delimited math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="math.html#direct-latex-math">Direct LaTeX Math</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📚 Guides</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../configuration.html">Configuration</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="organising_content.html">Organising content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="optional.html">Syntax Extensions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles-and-directives.html">Roles and Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../docutils.html">Single Page Builds</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../faq/index.html">FAQ</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📖 Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../develop/_changelog.html">Changelog</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/index.html">Contribute</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reference.html">Syntax tokens</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/background.html">Background</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../apidocs/index.html">API reference</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="cross-referencing.html">&larr; Cross-references</a>
+        <a class="next" href="../configuration.html">Configuration &rarr;</a>
+      </nav>
+      
+      <h1 id="math-and-equations">Math and equations</h1>
+<p>Math can be written in the common LaTeX markup.
+There are several syntaxes to define inline and block math,
+depending on your preference.</p>
+<h2 id="math-role-and-directive">Math role and directive</h2>
+<p>The <code>math</code> <a class="reference internal" href="roles-and-directives.html#syntax-roles">role</a> and <a class="reference internal" href="roles-and-directives.html#syntax-directives">directive</a> are used to define inline and block math respectively.</p>
+<p>The directive supports multiple equations, which should be separated by a blank line.
+Each single equation can have multiple aligned lines, which should be separated by <code>\\</code> characters, and each line can have multiple <code>&amp;</code> characters to align the equations.</p>
+<p>The <code>label</code> option can also be used to reference the equation later on, with the <code>eq</code> role.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Since Pythagoras, we know that {math}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>a^2 + b^2 = c^2<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{math}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:label: mymath</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">(a + b)^2 = a^2 + 2ab + b^2</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">(a + b)^2  &amp;=  (a + b)(a + b) \\</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">           &amp;=  a^2 + 2ab + b^2</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">The equation {eq}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>mymath<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span> is a quadratic equation.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>Since Pythagoras, we know that <span class="math notranslate nohighlight"><math><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a^2 + b^2 = c^2</annotation></semantics></math></span>.</p>
+<div class="math notranslate nohighlight" id="equation-mymath">
+<span class="eqno">(1)<a class="headerlink" href="#equation-mymath" title="Permalink to this equation">¶</a></span><math display="block"><semantics><mtable displaystyle="true" scriptlevel="0"><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mtd></mtr><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mtable displaystyle="true" scriptlevel="0"><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mtd></mtr><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mtd></mtr></mtable></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}(a + b)^2 = a^2 + 2ab + b^2\\\begin{aligned}(a + b)^2  &amp;=  (a + b)(a + b) \\
+           &amp;=  a^2 + 2ab + b^2\end{aligned}\end{aligned}</annotation></semantics></math>
+</div>
+<p>The equation <a class="reference internal" href="math.html#equation-mymath"><span class="eqno">(1)</span></a> is a quadratic equation.</p>
+</div>
+</div>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>Sphinx documentation on the <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/roles.html#role-math" title="(in Sphinx v9.3.0)">role</a> and <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#directive-math" title="(in Sphinx v9.3.0)">directive</a>,
+and <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/extensions/math.html#math-support" title="(in Sphinx v9.3.0)">math support for HTML outputs in Sphinx</a>.</p>
+</div>
+<h2 id="dollar-delimited-math">Dollar delimited math</h2>
+<p>Enabling the <a class="reference internal" href="optional.html#syntax-math-dollar">dollarmath</a> extension will allow parsing the following syntax:</p>
+<ul>
+<li><p>Inline math: <code>$...$</code></p>
+</li>
+<li><p>Display (block) math: <code>$$...$$</code></p>
+</li>
+</ul>
+<p>Additionally if <code>myst_dmath_allow_labels=True</code> is set (the default):</p>
+<ul>
+<li><p>Display (block) math with equation label: <code>$$...$$ (1)</code></p>
+</li>
+</ul>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">$$</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">(a + b)^2  <span class="hl-meta hl-other hl-valid-ampersand hl-markdown">&amp;</span>=  (a + b)(a + b) <span class="hl-constant hl-character hl-escape hl-markdown">\\</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">           <span class="hl-meta hl-other hl-valid-ampersand hl-markdown">&amp;</span>=  a^2 + 2ab + b^2</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">$$ (mymath2)</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">The equation {eq}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>mymath2<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span> is also a quadratic equation.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="math notranslate nohighlight" id="equation-mymath2">
+<span class="eqno">(2)<a class="headerlink" href="#equation-mymath2" title="Permalink to this equation">¶</a></span><math display="block"><semantics><mtable displaystyle="true" scriptlevel="0"><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mtd></mtr><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}(a + b)^2  &amp;=  (a + b)(a + b) \\
+           &amp;=  a^2 + 2ab + b^2\end{aligned}</annotation></semantics></math>
+</div>
+<p>The equation <a class="reference internal" href="math.html#equation-mymath2"><span class="eqno">(2)</span></a> is also a quadratic equation.</p>
+</div>
+</div>
+<details class="admonition admonition tip dropdown">
+  <summary class="admonition-title">Escaping Dollars</summary>
+<p>Math can be escaped (negated) by adding a <code>\</code> before the first symbol, e.g. <code>\$a$</code> renders as $a$.
+Escaping can also be used inside math, e.g. <code>$a=\$3$</code> renders as <span class="math notranslate nohighlight"><math><semantics><mrow><mi>a</mi><mo>=</mo><mi>$</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">a=\$3</annotation></semantics></math></span>.</p>
+<p>Conversely <code>\\</code> will negate the escaping, so <code>\\$a$</code> renders as \<span class="math notranslate nohighlight"><math><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span>.</p>
+</details>
+<h2 id="direct-latex-math">Direct LaTeX Math</h2>
+<p>Enabling the <a class="reference internal" href="optional.html#syntax-amsmath">amsmath</a> extension will directly parse the following top-level math environments:</p>
+<blockquote>
+<p>equation, multiline, gather, align, alignat, flalign, matrix, pmatrix, bmatrix, Bmatrix, vmatrix, Vmatrix, eqnarray.</p>
+</blockquote>
+<p>As expected, environments ending in <code>*</code> will not be numbered, for example:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">\begin{gather<span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>}</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-italic hl-markdown">a_1=b_1+c_1<span class="hl-constant hl-character hl-escape hl-markdown">\\</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-italic hl-markdown">a_2=b_2+c_2-d_2+e_2</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-italic hl-markdown">\end{gather<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span>}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">\begin{align}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">a_{11}<span class="hl-meta hl-other hl-valid-ampersand hl-markdown">&amp;</span> =b_{11}<span class="hl-meta hl-other hl-valid-ampersand hl-markdown">&amp;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">  a_{12}<span class="hl-meta hl-other hl-valid-ampersand hl-markdown">&amp;</span> =b_{12}<span class="hl-constant hl-character hl-escape hl-markdown">\\</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">a_{21}<span class="hl-meta hl-other hl-valid-ampersand hl-markdown">&amp;</span> =b_{21}<span class="hl-meta hl-other hl-valid-ampersand hl-markdown">&amp;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">  a_{22}<span class="hl-meta hl-other hl-valid-ampersand hl-markdown">&amp;</span> =b_{22}+c_{22}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">\end{align}</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="math notranslate nohighlight amsmath">
+<math display="block"><semantics><mtable displaystyle="true" scriptlevel="0" style="width: 100%"><mtr><mtd style="width: 50%"></mtd><mtd><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><msub><mi>b</mi><mn>1</mn></msub><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub></mtd><mtd style="width: 50%"></mtd></mtr><mtr><mtd style="width: 50%"></mtd><mtd><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><msub><mi>b</mi><mn>2</mn></msub><mo>+</mo><msub><mi>c</mi><mn>2</mn></msub><mo>−</mo><msub><mi>d</mi><mn>2</mn></msub><mo>+</mo><msub><mi>e</mi><mn>2</mn></msub></mtd><mtd style="width: 50%"></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{gather*}
+a_1=b_1+c_1\\
+a_2=b_2+c_2-d_2+e_2
+\end{gather*}</annotation></semantics></math>
+</div>
+<div class="math notranslate nohighlight amsmath" id="equation-0">
+<span class="eqno">(3)<a class="headerlink" href="#equation-0" title="Permalink to this equation">¶</a></span><math display="block"><semantics><mtable displaystyle="true" scriptlevel="0" style="width: 100%"><mtr><mtd style="width: 50%"></mtd><mtd style="text-align: right;justify-items: end;padding-right: 0;"><msub><mi>a</mi><mn>11</mn></msub></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><msub><mi>b</mi><mn>11</mn></msub></mtd><mtd style="text-align: right;justify-items: end;padding-right: 0;"><msub><mi>a</mi><mn>12</mn></msub></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><msub><mi>b</mi><mn>12</mn></msub></mtd><mtd style="width: 50%"></mtd></mtr><mtr><mtd style="width: 50%"></mtd><mtd style="text-align: right;justify-items: end;padding-right: 0;"><msub><mi>a</mi><mn>21</mn></msub></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><msub><mi>b</mi><mn>21</mn></msub></mtd><mtd style="text-align: right;justify-items: end;padding-right: 0;"><msub><mi>a</mi><mn>22</mn></msub></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><msub><mi>b</mi><mn>22</mn></msub><mo>+</mo><msub><mi>c</mi><mn>22</mn></msub></mtd><mtd style="width: 50%"></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align}
+a_{11}&amp; =b_{11}&amp;
+  a_{12}&amp; =b_{12}\\
+a_{21}&amp; =b_{21}&amp;
+  a_{22}&amp; =b_{22}+c_{22}
+\end{align}</annotation></semantics></math>
+</div>
+</div>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="cross-referencing.html">&larr; Cross-references</a>
+        <a class="next" href="../configuration.html">Configuration &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

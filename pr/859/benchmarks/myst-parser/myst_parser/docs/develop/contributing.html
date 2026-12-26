@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contributing — MyST-Parser 5.2.1</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">MyST-Parser 5.2.1</h2>
+        
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../intro.html">🚀 Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../live-preview.html">⚡ Live Preview</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">✏️ Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../syntax/typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/admonitions.html">Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/images_and_figures.html">Images and figures</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/code_and_apis.html">Source code and APIs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/cross-referencing.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/math.html">Math and equations</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📚 Guides</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../configuration.html">Configuration</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/organising_content.html">Organising content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/optional.html">Syntax Extensions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/roles-and-directives.html">Roles and Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../docutils.html">Single Page Builds</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../faq/index.html">FAQ</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📖 Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="_changelog.html">Changelog</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Contribute</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Contribute"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="index.html#code-of-conduct">Code of Conduct</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="contributing.html">Contributing</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Contributing"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="contributing.html#install-for-development">Install for development</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="contributing.html#code-style">Code Style</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="contributing.html#testing">Testing</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="architecture.html">The MyST implementation architecture</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="test_infrastructure.html">Testing Infrastructure</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/reference.html">Syntax tokens</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">Background</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../apidocs/index.html">API reference</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; Contribute</a>
+        <a class="next" href="architecture.html">The MyST implementation architecture &rarr;</a>
+      </nav>
+      
+      <h1 id="contributing">Contributing</h1>
+<p><a href="https://github.com/executablebooks/MyST-Parser"><img src="https://github.com/executablebooks/MyST-Parser/workflows/continuous-integration/badge.svg?branch=master" alt="Github-CI" /></a>
+<a href="https://codecov.io/gh/executablebooks/MyST-Parser"><img src="https://codecov.io/gh/executablebooks/MyST-Parser/branch/master/graph/badge.svg" alt="Coverage Status" /></a>
+<a href="https://myst-parser.readthedocs.io/en/latest/?badge=latest"><img src="https://readthedocs.org/projects/myst-parser/badge/?version=latest" alt="Documentation Status" /></a>
+<a href="https://github.com/ambv/black"><img src="https://img.shields.io/badge/code%20style-black-000000.svg" alt="Code style: black" /></a></p>
+<p>We welcome all contributions!
+See the <a href="https://executablebooks.org/en/latest/contributing.html">EBP Contributing Guide</a> for general details, and below for guidance specific to MyST-Parser.</p>
+<h2 id="install-for-development">Install for development</h2>
+<p>To install <code>myst-parser</code> for development, take the following steps:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">git</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> clone https://github.com/executablebooks/MyST-Parser</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-cd hl-shell">cd</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> MyST-Parser</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">git</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> checkout master</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">pip</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> install<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>e</span> .<span class="hl-keyword hl-control hl-regexp hl-set hl-begin hl-shell">[</span>code_style,linkify,testing,rtd<span class="hl-keyword hl-control hl-regexp hl-set hl-end hl-shell">]</span></span></span></pre></div>
+</div>
+<h2 id="code-style">Code Style</h2>
+<p>Code style is tested using <a href="http://flake8.pycqa.org">flake8</a>,
+with the configuration set in <code>.flake8</code>,
+and code formatted with <a href="https://github.com/ambv/black">black</a>.</p>
+<p>Installing with <code>myst-parser[code_style]</code> makes the <a href="https://pre-commit.com/">pre-commit</a>
+package available, which will ensure this style is met before commits are submitted, by reformatting the code
+and testing for lint errors.
+It can be setup by:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;&gt;</span> cd <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">MyST-Parser</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;&gt;</span> pre-commit <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">install</span></span></span></pre></div>
+</div>
+<p>Optionally you can run <code>black</code> and <code>flake8</code> separately:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;&gt;</span> black <span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-dot hl-shell">.</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;&gt;</span> flake8 <span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-dot hl-shell">.</span></span></span></pre></div>
+</div>
+<p>Editors like VS Code also have automatic code reformat utilities, which can adhere to this standard.</p>
+<p>All functions and class methods should be annotated with types and include a docstring. The preferred docstring format is outlined in <code>MyST-Parser/docstring.fmt.mustache</code> and can be used automatically with the
+<a href="https://marketplace.visualstudio.com/items?itemName=njpwerner.autodocstring">autodocstring</a> VS Code extension.</p>
+<h2 id="testing">Testing</h2>
+<p>For code tests, myst-parser uses <a href="https://docs.pytest.org">pytest</a>:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;&gt;</span> cd <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">MyST-Parser</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;&gt;</span> pytest</span></pre></div>
+</div>
+<p>You can also use <a href="https://tox.readthedocs.io">tox</a>, to run the tests in multiple isolated environments (see the <code>tox.ini</code> file for available test environments):</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;&gt;</span> cd <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">MyST-Parser</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;&gt;</span> tox</span></pre></div>
+</div>
+<p>For documentation build tests:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;&gt;</span> cd <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">MyST-Parser/docs</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;&gt;</span> make <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">clean</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;&gt;</span> make <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">html-strict</span></span></span></pre></div>
+</div>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p><a href="test_infrastructure.html#develop-testing">Testing Infrastructure</a></p>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; Contribute</a>
+        <a class="next" href="architecture.html">The MyST implementation architecture &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

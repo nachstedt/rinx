@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>54. MyST Markdown is a second input format — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 54. MyST Markdown"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="054-myst-markdown.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="054-myst-markdown.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="054-myst-markdown.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="054-myst-markdown.html#alternatives-considered">Alternatives considered</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="054-myst-markdown.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="054-myst-markdown.html#amendment-the-decision-records-are-pages">Amendment: the decision records are pages</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="053-search.html">&larr; 53. Site search: a symbol index of our own, and Pagefind for full text</a>
+        
+      </nav>
+      
+      <h1 id="myst-markdown-is-a-second-input-format">54. MyST Markdown is a second input format</h1>
+<h2 id="status">Status</h2>
+<p>Accepted. Implemented step by step; <code>docs/dev/myst-roadmap.md</code> has the steps
+and their status.</p>
+<h2 id="context">Context</h2>
+<p>A Sphinx project can write pages in MyST Markdown through MyST-Parser. rinx
+reads only reStructuredText, so such a project cannot use it, and rinx’s own
+decision records, which are Markdown, are missing from its documentation site.</p>
+<p>The goal is that a <code>.md</code> document can do what a <code>.rst</code> document can: the same
+directives, roles, cross-references, Bazel rules, language server and preview.</p>
+<p>ADR-043 and ADR-044 prepared for this. A directive is interpreted from a
+<code>DirectiveInvocation</code>, never from its source, and neither a <code>DirectiveSpec</code>
+nor a <code>RoleSpec</code> says anything about the syntax it is written in.</p>
+<p>Four questions were decided with the maintainer:</p>
+<table>
+<thead>
+<tr>
+<th><p>Question</p>
+</th>
+<th><p>Decision</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Reference dialect</p>
+</td>
+<td><p>MyST-Parser 5.2.1, by its source and its real output. mystmd is measured, not implemented</p>
+</td>
+</tr>
+<tr>
+<td><p>Grammar</p>
+</td>
+<td><p>Port the rules of markdown-it-py 4.4 and of the mdit-py-plugins 0.8 that MyST-Parser uses. <code>pulldown-cmark</code> only as a dev-dependency to compare with</p>
+</td>
+</tr>
+<tr>
+<td><p>Optional syntax</p>
+</td>
+<td><p>Off by default, as in MyST-Parser; turned on in a <code>[myst]</code> table of <code>rinx_parser.toml</code>, which <code>rinx init</code> fills in from <code>conf.py</code></p>
+</td>
+</tr>
+<tr>
+<td><p>Footnotes</p>
+</td>
+<td><p>Not part of this work: shown as written, with a diagnostic. RST lacks them too; #708 covers both</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>What this record says about MyST-Parser was read in its source and, where
+behaviour was in doubt, checked against the output of Sphinx 9.0.4.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="a-crate-of-its-own-reads-the-grammar-into-a-tree">1. A crate of its own reads the grammar into a tree</h3>
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python">.<span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">rst</span></span> ─► <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">blocks</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">inline</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span> ─────────────┐</span>
+<span class="hl-source hl-python">                                              ├─► <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">directive</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">and</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">role</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">interpreters</span></span> ─► <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Document</span></span></span> </span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">ast</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+<span class="hl-source hl-python">.<span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">md</span></span> ──► <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">rinx_markdown</span></span> ─► <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span> ───────┘</span>
+<span class="hl-source hl-python">        <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">syntax</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tree</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">lowering</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+<p><code>crates/markdown</code> (<code>rinx_markdown</code>) turns text into a syntax tree with source
+positions. It knows that a fence has an info string and content, not that
+<code>{note}</code> is a directive. It is a leaf crate: it does not depend on <code>rinx_ast</code>,
+and does no I/O. <code>crates/parser/src/myst/</code> lowers the tree to <code>rinx_ast</code>.</p>
+<p>Markdown gets a tree although RST is parsed straight into the AST, for three
+reasons:</p>
+<ul>
+<li><p><strong>Blocks must be read before inlines.</strong> <code>[text][label]</code> is a link only if
+<code>[label]: url</code> stands somewhere in the document, possibly further down.
+RST reads <code>`text`_</code> as a reference without knowing its target.</p>
+</li>
+<li><p><strong>The tree can be tested exactly.</strong> The CommonMark suite, the comparison
+with <code>pulldown-cmark</code> and fuzzing all apply to the grammar alone. The
+<code>.ast</code> could not express their expectations: it has no node for a tight
+list, for one.</p>
+</li>
+<li><p><strong>A fence marks its own end.</strong> In MyST a directive’s block ends where its
+fence does, whatever its name, so the grammar needs no directive table. In
+RST, how a block splits into argument, options and content depends on which
+directive it is (ADR-043), and the blocks inside can only be read once
+that is known. A generic RST tree would hold little more than indented text.</p>
+</li>
+</ul>
+<p>The price is an asymmetry: two front ends of different shape, and a second set
+of node types. The tree exists only in memory, while one document is parsed.
+It never reaches the <code>.ast</code>, and no later phase knows of it.</p>
+<p>The rules keep markdown-it’s names and order, so a rule can be compared with
+its original. The ported code is MIT; <code>THIRD_PARTY.md</code> carries the notices.</p>
+<p>What the crate offers, so that the lowering can rely on it:</p>
+<ul>
+<li><p><code>parse</code> reads blocks, <code>parse_inline</code> a single run of text. Both take the
+enabled syntax and the nesting left, <code>parse_inline</code> also the link definitions
+known by then.</p>
+</li>
+<li><p><code>Options</code> name the syntax as a set of <code>Feature</code>s, one for each rule that
+<code>disable_syntax</code> can turn off, those of CommonMark included. <code>Options::commonmark</code>
+has only the latter, as the specification and markdown-it’s tests want, and
+<code>Options::myst</code> has what MyST-Parser reads by default. An optional syntax
+becomes another <code>Feature</code>. Those of <code>myst</code> only add rules: MyST-Parser changes none
+of CommonMark’s, and leaves HTML on. Front matter is one of them, so that it
+can be turned off for the content of a directive, which may start with <code>---</code>.</p>
+</li>
+<li><p>Tables, front matter, comments, targets, block breaks, roles and footnotes are
+nodes of their own. A table row has the cells that were written: which are
+missing, and which exceed the header, is for the lowering to see. Inline
+footnotes (<code>^[...]</code>) are text, as in MyST-Parser.</p>
+</li>
+<li><p>Each piece of inline markup has its span, a link also those of its text,
+destination, title and label. Emphasis and links deeper than allowed leave
+their content, and the place of the first is returned to be reported. A
+destination that markdown-it refuses (<code>javascript:</code>, <code>file:</code>) makes no link:
+the text stays as written, and the place of the destination is returned to be
+reported, for a link definition too.</p>
+</li>
+<li><p>A reference shares its definition with the table (<code>Rc</code>), so that a directive’s
+definitions can be entered while the inlines around it are still in use.</p>
+</li>
+<li><p>Destinations are in the tree as written, unescaped. <code>normalize_link</code> gives the
+<code>href</code> markdown-it writes, percent-encoded and with an international host name
+in ASCII, and <code>normalize_link_text</code> what it shows for an autolink.</p>
+</li>
+<li><p>A block carries its line range and the column it starts at. The text of a
+leaf block, a fence’s content included, is a list of lines, each with its
+line number and the number of characters stripped in front of it. Where the
+indentation taken off a line ends within a tab, the line also says how many
+spaces are left of the tab. A table cell is such a text too. A <code>\|</code> in it takes
+it apart, since the backslash belongs to the table: the pieces are of one line
+and are joined without a line ending.</p>
+</li>
+<li><p><code>Text::of</code> makes a text of a string that stands nowhere in the document as it
+is, such as a directive’s title, and <code>TextPositions::offset_of</code> finds the byte
+written at a place. With both, the <code>SourceMap</code> an interpreter has for its text
+also places the markup in it.</p>
+</li>
+<li><p>Link definitions are returned beside the blocks, all of them in the order
+written, since the blocks do not depend on them. <code>LinkDefinitions</code> is the
+table the document’s are entered in: labels are normalized, the first of a
+label counts, and the others are given back so they can be reported.</p>
+</li>
+<li><p>The time to read a text grows with its length, whatever it holds.
+markdown-it needs quadratic time for quotes that end early (a fence in a
+quote, then a line without <code>&gt;</code>, over and over), as each looks for its end
+before its content is read. Here the next quote uses what the last one found,
+and lines below a deep quote are looked at once, not once per level.
+Brackets are read once as well, and judged as they close, where markdown-it
+looks for the end of each one it opens. <code>[^a]</code> is a footnote unless a link
+starts there, and what follows is then read again; at most one waits for that
+at a time. <code>inlines/link.rs</code> lists the few contrived texts, such as a footnote
+in an image in what may be a footnote, that are read differently for it.</p>
+</li>
+</ul>
+<h3 id="the-lowering-builds-what-the-interpreters-already-read">2. The lowering builds what the interpreters already read</h3>
+<p><strong>Directives.</strong> <code>```{name} argument</code> becomes a <code>DirectiveInvocation</code> in
+the index space it has today: line 0 is the text after <code>{name}</code>, line <em>i</em> the
+<em>i</em>-th line below the opening fence. The name is looked up as RST’s is: a
+domain object, an entity type, the registry, a scope directive, an entity
+section, else unknown. Reading an RST block (<code>directives/rst_block/</code>) is
+therefore apart from what every syntax shares: <code>resolve_directive</code> says what a
+name means and by which spec its block is split, <code>invoke_directive</code> holds the
+split block to that spec, and <code>interpret_directive</code> makes the nodes. A second
+reader splits a fence as MyST-Parser’s <code>parse_directive_text</code> and <code>options.py</code>
+do:</p>
+<ul>
+<li><p>The argument is the opening line only. It never continues below, so a
+directive reading one entry per argument line (<code>{index}</code>, a domain object
+with several signatures) takes one per fence.</p>
+</li>
+<li><p>Options are either the lines starting with <code>:</code> directly below, or a block
+between <code>---</code> lines. Values follow the small YAML subset of <code>options.py</code>,
+multi-line values and comments included.</p>
+</li>
+<li><p>The reader records where each option’s name and value stand (<code>OptionLine</code>).
+Computing it from the RST spelling <code>:name:</code> would be wrong for <code>name: value</code>.</p>
+</li>
+<li><p>For a directive without arguments, text on the opening line is the start of
+the content. The first blank line above the content is dropped. Any further
+one is a line of code, counted by <code>:emphasize-lines:</code> and <code>:lineno-start:</code>,
+unless Pygments drops it, as it does for most languages but Python and C.
+Other content does not show them.</p>
+</li>
+<li><p>Options that are no YAML of the subset are all ignored, with
+<code>directive.invalid-options</code>. A <code>#</code> that starts a comment among them is
+reported (<code>directive.option-comment</code>), as <code>:caption: Issue #5</code> loses text.</p>
+</li>
+<li><p>Shape errors and unknown options have the codes ADR-043 gave them.</p>
+</li>
+</ul>
+<p><strong>Roles.</strong> A <code>RoleInvocation</code> holds the name as written, the text, and the
+source for a refusal to quote. The RST scanner builds one from
+<code>:name:`text` </code>, the lowering from <code>{name}`text` </code>, and <code>handle_role</code> does
+the rest: <code>resolve_role</code> finds what the name means, its domain and <code>external</code>
+prefix included, and the handler in <code>inline/roles/</code> gets the text alone. RST
+text has escapes, while in a MyST role a backslash is a character like any
+other. Both are a <code>MarkedText</code>, in which a marker stands for each escaping
+backslash: one made with <code>MarkedText::verbatim</code> has none. Handlers, smart
+typography and the final <code>unescape_node</code> therefore treat both alike. Where
+MyST-Parser does not, section 12 says so.</p>
+<p><strong>Quoting.</strong> An error block shows a fence where a fence was written.
+<code>Directive::Unknown</code> and <code>Directive::Malformed</code> therefore keep the source as
+written beside the name, argument and body, without the indentation of the
+place it stands in. Moving a directive up or down does not change its quote;
+tabs are expanded by column, so another indentation can.
+<code>InlineNode::RefusedRole</code> already does.</p>
+<p>What is recognised but not implemented (a footnote, and until the roadmap gets
+there targets and links into the project) is
+shown as written as well: a block as <code>Directive::RefusedSource</code>, a piece of a
+text as <code>InlineNode::RefusedRole</code>. Footnotes have a diagnostic code of their own,
+<code>footnote.unsupported</code>, the others share <code>markdown.unsupported</code> for as long as
+there are any.</p>
+<p><strong>What each construct becomes:</strong></p>
+<table>
+<thead>
+<tr>
+<th><p>Markdown</p>
+</th>
+<th><p>AST</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Paragraph, block quote, lists, thematic break, table</p>
+</td>
+<td><p>the nodes RST uses</p>
+</td>
+</tr>
+<tr>
+<td><p><code>```python</code></p>
+</td>
+<td><p><code>Directive::CodeBlock</code>; without a language it inherits the <code>{highlight}</code> in force</p>
+</td>
+</tr>
+<tr>
+<td><p>Indented code</p>
+</td>
+<td><p>a code block that is not highlighted, as MyST-Parser gives it <code>none</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>(label)=</code></p>
+</td>
+<td><p><code>Node::Target</code> without a destination, standing for what follows</p>
+</td>
+</tr>
+<tr>
+<td><p><code>% comment</code>, <code>+++</code></p>
+</td>
+<td><p><code>Node::Comment</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code># x</code> in a quote or list</p>
+</td>
+<td><p><code>Directive::Rubric</code></p>
+</td>
+</tr>
+<tr>
+<td><p>HTML</p>
+</td>
+<td><p><code>Node::RawHtml</code>, <code>InlineNode::RawHtml</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>**x**</code>, <code>*x*</code>, <code>`x`</code></p>
+</td>
+<td><p><code>Strong</code>, <code>Emphasis</code>, <code>Literal</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>![alt](file)</code></p>
+</td>
+<td><p><code>InlineNode::InlineImage</code>, in its paragraph</p>
+</td>
+</tr>
+<tr>
+<td><p>Front matter</p>
+</td>
+<td><p>the document’s metadata, as a leading field list is</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Front matter.</strong> <code>render_front_matter</code> makes a field list of the YAML, which
+docutils and Sphinx then read as any other. rinx has the metadata of a document
+as texts, so each value becomes the text it has there: <code>str()</code> of a scalar,
+<code>json.dumps()</code> of anything else. The types are those of PyYAML, which reads YAML
+1.1: <code>yes</code> is <code>True</code>, <code>1.50</code> is <code>1.5</code> and <code>1:30</code> is <code>90</code>. <code>front_matter/</code> keeps
+them, and where each value stands, for the settings that will be read from it.</p>
+<ul>
+<li><p>An abstract and a dedication stay on the page, as in RST, and their text is
+Markdown.</p>
+</li>
+<li><p>The keys <code>myst</code> and <code>substitutions</code> set up MyST-Parser and are read before the
+text. <code>html_meta</code> is <code>markdown.unsupported</code>, with its lines shown. <code>mystnb</code> is
+passed over, as by MyST-Parser.</p>
+</li>
+<li><p>YAML with a mistake is reported where the mistake is
+(<code>front-matter.invalid-yaml</code>) and shown in full; the page below it is read.</p>
+</li>
+<li><p>A value may stand for at most 100,000 others, MyST-Parser’s own limit, and
+all of them together for 16 MB, since a few aliases can stand for billions.
+An alias shares the value it names, whose size is known without writing it out.
+Lists and mappings may nest 100 deep. The names of values may have 1 MB more
+than the text, since an alias or a <code>&lt;&lt;</code> repeats a long one.</p>
+</li>
+<li><p>The front matter of an included file is dropped. It is about that file alone.</p>
+</li>
+<li><p>An <code>{eval-rst}</code> at the head of the document may start with the field list
+instead, as with Sphinx.</p>
+</li>
+</ul>
+<h3 id="parsectx-knows-the-format-of-the-lines-being-read">3. <code>ParseCtx</code> knows the format of the lines being read</h3>
+<p><code>ParseCtx</code> gains a <code>format: SourceFormat</code> (its field <code>syntax</code> is already taken
+by the <code>SyntaxRecorder</code>). <code>parse_blocks</code> and <code>scan_inline_text</code> dispatch on it.
+The second lies below every function reading inline text, those for titles
+included, which also need their text from before smart typography. An
+interpreter keeps calling them for its content, title or caption, and gets the
+syntax it was written in. No directive is implemented twice. An interpreter asks
+which format it is in only where the text itself differs: <code>{include}</code> for the
+options that Markdown alone has, code for the indentation a fence need not have,
+<code>{figure}</code> for an empty comment in place of a caption, and <code>{table}</code> for a title
+going on below the opening line.</p>
+<p>The format changes in three places only:</p>
+<ul>
+<li><p><code>{eval-rst}</code> reads its content as RST.</p>
+</li>
+<li><p><code>:parser:</code> on an include names the format of the file. Without it a file is
+read in the format of the text including it, whatever its suffix, as in
+Sphinx.</p>
+</li>
+<li><p><code>rst-example</code> and its sibling <code>myst-example</code> (ADR-052) read the syntax their
+name says.</p>
+</li>
+</ul>
+<p><code>{eval-rst}</code> shares the document’s <code>DocumentRoles</code>, link targets and
+substitutions with the rest of the document.</p>
+<p><strong>Includes.</strong> <code>:parser:</code> accepts docutils’ names. <code>rst</code>, <code>restructuredtext</code>,
+<code>rest</code>, <code>restx</code>, <code>rtxt</code> and <code>docutils.parsers.rst</code> mean RST; <code>myst</code>,
+<code>markdown</code>, <code>commonmark</code>, <code>recommonmark</code>, <code>myst_parser.docutils_</code> and
+<code>myst_parser.sphinx_</code> mean MyST, in any case. Any other name is reported
+(<code>include.unknown-parser</code>) and ignored, as in MyST-Parser; docutils drops the
+whole include. The front matter of an included file is dropped, and so is the
+field list at the head of an RST file in a Markdown page.</p>
+<p>A file whose format is named is a document of its own, as in docutils: it has
+its own adornment order, link definitions and default role. Its targets,
+substitutions and roles are the page’s, and its headings get slugs numbered
+with the page’s. Only Markdown in Markdown is part of the page with or without
+<code>:parser:</code>. <code>ParseCtx</code> carries what an include says about the headings and paths
+of a file as a <code>MarkdownInclusion</code>, and the lowering applies it, so the <code>.ast</code>
+holds paths as if they were written in the page.</p>
+<p>Three options exist only in Markdown, and stay unknown in RST:</p>
+<ul>
+<li><p><code>:heading-offset:</code> is added to the level of each heading.</p>
+</li>
+<li><p><code>:relative-images:</code> resolves the paths of images against the included file
+instead of the including one.</p>
+</li>
+<li><p><code>:relative-docs: prefix</code> does the same for links starting with <code>prefix</code>.</p>
+</li>
+</ul>
+<p>The last two go on in the files that the file includes; the first does not.</p>
+<p><strong>Problems in inline text.</strong> The inline scan returns nodes and has nowhere to
+report. A refused role therefore travels on its node, in either format. What
+leaves no node behind (a destination no link may lead to, markup nested too
+deeply) is kept in the document’s <code>MarkdownState</code>, beside the link definitions,
+and reported after the block it stands in.</p>
+<p><strong>Messages</strong> name a construct in the format of the text: <code>{rubric}</code>, not
+<code>.. rubric::</code>. One helper on <code>ParseCtx</code> spells it, through <code>SourceFormat</code>, and
+fixed texts such as an option’s advice name a directive by its bare name. The
+renderer, which suggests
+a role for an ambiguous reference, makes the same choice by the document’s
+format.</p>
+<p><strong>Link definitions</strong> are state of the document, in a table on <code>ParseCtx</code> like
+<code>DocumentRoles</code>. The document’s own are all entered before anything is
+lowered, so a directive’s content may use one written further down. The same
+holds for the text inside a directive: its definitions are entered first, and
+the directives after it can use them. The text around the directive cannot,
+because all inlines of one text are read against the table as it stood once
+that text’s own definitions were entered, before any of its directives is
+interpreted. MyST-Parser’s shared environment has the same effect.</p>
+<h3 id="positions">4. Positions</h3>
+<p>The lines of a directive inside a block quote may each have lost a different
+prefix: <code>&gt; text</code> two characters, <code>&gt;text</code> one. The indentation of a fence is
+also taken off each line only as far as the line has it. One column offset, as
+<code>ParseCtx::nested</code> takes, cannot say that. <code>LineShifts</code> can: it holds a shift
+per line, is keyed by the lines of the parsed text and adds up when nested. It
+exists for table cells and is used here:</p>
+<ul>
+<li><p>The lowering enters a fence’s content with <code>nested(line, 0)</code> and a
+<code>LineShifts</code> made from the characters stripped off each line. The argument on
+the opening line is placed with <code>hanging</code>, as in RST.</p>
+</li>
+<li><p>Inline text is placed by the <code>SourceMap</code> of <code>inline/source_map.rs</code>, one
+segment per line.</p>
+</li>
+</ul>
+<p>Markdown text is <strong>not</strong> tab-expanded before it is read, unlike RST: a tab in
+code is content, and Markdown’s tab stops are 4 apart, not 8. The content of an
+<code>{eval-rst}</code> is expanded when it is entered, as an included file is. A tab stop
+there counts from the start of the fence’s content, not of the line in the
+file. A column is therefore taken back through the expansion first, and only
+then placed in the text around, with the shift of its line there
+(<code>EmbeddedText</code>).</p>
+<p>As in RST, where something was written is recorded in the source map beside the
+document. Only the spans a later phase reports at stay in the <code>.ast</code>.</p>
+<h3 id="blocks-and-inline-content-both-have-a-nesting-limit">5. Blocks and inline content both have a nesting limit</h3>
+<p><code>parse_blocks</code> counts one level per call, but <code>rinx_markdown</code> reads all quotes
+and lists of a text in one call. It is therefore given <code>ctx.nesting_left()</code>,
+and returns what lies deeper as one refused block, which becomes the
+<code>RefusedSource</code> and <code>block.depth-exceeded</code> RST has. The lowering takes
+<code>one_level_deeper</code> for each quote and list item it enters, so that the content
+of a fence starts at its real depth and not at zero. markdown-it drops the text
+beyond its limit of 20 silently.</p>
+<p>Inline content can now nest as well, and every later phase recurses into it.
+The parser limits it to 20 levels: what is deeper keeps its text, loses its
+effect and is reported as <code>inline.depth-exceeded</code>. The limit is rinx’s own and
+a deliberate deviation. markdown-it’s <code>maxNesting</code> of 20 counts the link texts
+and image descriptions inside each other, but not emphasis, which it nests
+without end. A substitution’s markup counts on top of the markup around its
+reference, and both count towards the length of a chain of substitutions, so
+that the two limits do not multiply on the stack. The lowering stops at 20
+levels too, so its own recursion is bounded. A container refuses to be read
+from an <code>.ast</code> that nests deeper. New containers join
+<code>crates/worker/tests/integration/nesting_depth.rs</code>.</p>
+<p>Two more limits keep a short text from making a large document, each 16 MiB per
+document, as for includes and substitutions. A link through a definition copies
+its address and title into the <code>.ast</code>, and is charged what they take there: a
+link that no longer fits is shown as written (<code>link.total-exceeded</code>). A table row may leave out cells, which the
+lowering fills in, as every later phase expects a row to be complete: a row whose
+cells no longer fit stays short (<code>table.markdown.total-exceeded</code>). markdown-it ends a table
+after 65,536 missing cells, but does not count over several.</p>
+<h3 id="heading-levels">6. Heading levels</h3>
+<p>The parameter <code>adornment_order: &amp;mut Vec&lt;Adornment&gt;</code> becomes one type for both
+formats, which knows the RST adornments in order, the Markdown headings that
+are open, and the level of the section being read.</p>
+<ul>
+<li><p><strong>RST in RST</strong> is unchanged: an included file shares the adornment order,
+unless <code>:parser: rst</code> makes it a document of its own.</p>
+</li>
+<li><p><strong>Markdown</strong> levels are depths, not counts of <code>#</code>. <code># A</code> followed by <code>### B</code>
+gives levels 1 and 2, and a document starting with <code>##</code> starts at level 1.
+Both are reported, as MyST-Parser does.</p>
+</li>
+<li><p><strong>Markdown in Markdown</strong>: an included file counts its <code>#</code> with the page’s
+own, after adding <code>:heading-offset:</code>. Its <code># Part</code> is a sibling of the page’s
+<code># Title</code>, not a section of it.</p>
+</li>
+<li><p><strong>RST in Markdown</strong> (<code>{eval-rst}</code>, or an include with <code>:parser: rst</code>): a
+fresh adornment order for each block or file, whose first level lies one
+below the section around it.</p>
+</li>
+<li><p><strong>Markdown in RST</strong> (<code>:parser:</code>): the first <code>#</code> lies one below the section
+around the include.</p>
+</li>
+<li><p><strong>The content of a domain object</strong> is read the same way: its first heading
+lies one below the section around the object. When the object ends, the open
+sections are again those from before it.</p>
+</li>
+</ul>
+<p>Behind an <code>{eval-rst}</code> or a file read with a parser of its own, the page goes
+on in the section around it. The headings of a document are a flat list, from
+which a later phase could not tell that. If the text leaves a section open, the
+parser therefore writes a <code>Node::SectionEnd</code> behind it, with the level to go
+back to. Nothing else has one, so the <code>.ast</code> of an RST document without
+<code>:parser:</code> is as before. Whatever asks what a section holds (the outline, the
+numbering, the renderer, the search and the editor’s outline and folding) walks
+the headings with <code>rinx_ast::OpenSections</code>, which reads the node.</p>
+<p>Where a section may not stand, in a list or most directives, a Markdown
+heading is a rubric, without a report, as in MyST-Parser. Its <code>heading_level</code>
+stays <code>None</code>, as MyST-Parser writes <code>&lt;p class="rubric"&gt;</code>. It has an id made of
+its text, as a section does, and no name <code>:ref:</code> would find. RST reports
+<code>heading.unexpected</code> there, as docutils does.</p>
+<h3 id="changes-to-the-ast">7. Changes to the AST</h3>
+<p><code>Emphasis</code>, <code>Strong</code> and <code>Hyperlink</code> hold <code>Vec&lt;InlineNode&gt;</code> instead of a
+<code>String</code>, for <code>**bold `code`**</code> and <code>[*x*](url)</code>. A link written inside a
+link is drawn as its text, as in a button’s label.</p>
+<p>New, each added by the step that first needs it:</p>
+<table>
+<thead>
+<tr>
+<th><p>Node or field</p>
+</th>
+<th><p>For</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>Node::RawHtml</code>, <code>InlineNode::RawHtml</code></p>
+</td>
+<td><p>HTML, passed through unchanged</p>
+</td>
+</tr>
+<tr>
+<td><p><code>InlineNode::LineBreak</code></p>
+</td>
+<td><p>a hard line break</p>
+</td>
+</tr>
+<tr>
+<td><p><code>HyperlinkTarget::Uri</code>, with a <code>title</code></p>
+</td>
+<td><p><code>[a](b "title")</code>; unlike <code>`a &lt;b&gt;`_</code> it names nothing</p>
+</td>
+</tr>
+<tr>
+<td><p><code>HyperlinkTarget::Autolink</code></p>
+</td>
+<td><p><code>&lt;https://example.org&gt;</code>, whose text is an address and no prose</p>
+</td>
+</tr>
+<tr>
+<td><p><code>title</code> on <code>ImageOptions</code></p>
+</td>
+<td><p><code>![a](b "title")</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>align</code> on <code>TableCell</code></p>
+</td>
+<td><p><code>:--:</code> columns</p>
+</td>
+</tr>
+<tr>
+<td><p><code>InlineNode::MarkdownLink</code></p>
+</td>
+<td><p>a destination only the index can resolve (section 9)</p>
+</td>
+</tr>
+<tr>
+<td><p><code>Node::SectionEnd</code></p>
+</td>
+<td><p>the end of an embedded text (section 6)</p>
+</td>
+</tr>
+<tr>
+<td><p><code>slug</code> on <code>Node::Heading</code> and <code>Rubric</code></p>
+</td>
+<td><p><code>heading_anchors</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>checkbox</code> on <code>ListItem</code></p>
+</td>
+<td><p><code>tasklist</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>further_definitions</code> on <code>DefinitionListItem</code>, <code>classes</code> on <code>Node::DefinitionList</code></p>
+</td>
+<td><p><code>deflist</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>is_numbered</code> on <code>Directive::Math</code></p>
+</td>
+<td><p>a number without a label, <code>amsmath</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>display</code> on <code>InlineNode::Math</code></p>
+</td>
+<td><p><code>$$x$$</code> within a text, <code>dmath_double_inline</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>InlineNode::Strikethrough</code></p>
+</td>
+<td><p><code>strikethrough</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>Directive::Container</code>, <code>InlineNode::Span</code></p>
+</td>
+<td><p><code>:::name</code> without braces, <code>[x]{.class}</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>attributes</code> on <code>HyperlinkTarget::Uri</code> and <code>Autolink</code>: classes, <code>target</code> and <code>rel</code></p>
+</td>
+<td><p><code>[a](https://b.org){target=_blank}</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>source</code> on <code>Directive::Unknown</code> and <code>Malformed</code></p>
+</td>
+<td><p>the block as written (section 2)</p>
+</td>
+</tr>
+<tr>
+<td><p><code>classes</code> on the nodes named below</p>
+</td>
+<td><p><code>attrs_block</code>, <code>attrs_inline</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Attributes</strong> (<code>{#id .class key=value}</code>) become what the AST can already say,
+where it can:</p>
+<ul>
+<li><p><code>#id</code> is a <code>Node::Target</code> before the block. Before an inline it is an
+<code>InternalTarget</code> without text. Either can be linked to, as in MyST-Parser.</p>
+</li>
+<li><p><code>.class</code> goes into a <code>classes</code> field, written on the element itself, and left
+out of the <code>.ast</code> when empty. An inline literal with a class is an
+<code>InlineNode::Code</code>, which has the field for <code>.. role:: name(code)</code>.</p>
+</li>
+<li><p>A key that an option of the node expresses sets that option: <code>language</code> on a
+literal, <code>lineno-start</code> and <code>emphasize-lines</code> on a code block, <code>width</code>,
+<code>height</code> and <code>align</code> on an image, <code>start</code> and <code>style</code> on a list,
+<code>attribution</code> on a quote.</p>
+</li>
+<li><p>Above a block, <code>myst/block_attributes.rs</code> sets them on the node that the block
+became, so that the lowering of each kind of block need not know of them. The
+classes of a heading are on its <code>&lt;h2&gt;</code>, for the page has no element for a section.</p>
+</li>
+<li><p>Anything else is reported as <code>attribute.unused</code>, and a value that the option does
+not take as <code>attribute.invalid-value</code>. MyST-Parser leaves out most of it without a
+word.</p>
+</li>
+</ul>
+<p>Attributes cannot make a page do more than its links and images do. Only what an
+element asks for by name reaches the page, so an <code>onclick=</code> or <code>style=</code> never does,
+nor does an <code>href=</code> or <code>src=</code> replace the address that was judged. Every value is
+escaped. An author who wants a handler writes HTML, which stands in the page as it
+is anyway: this is no protection from the author, but keeps a page free of what
+nobody expects of such a short notation, as when its text comes from elsewhere.</p>
+<p>Raw HTML is not checked or cleaned, as in MyST-Parser: the authors of a site
+are trusted. It is left out of titles, labels and other plain text, where a
+<code>&lt;br&gt;</code> is a space, as a hard line break is.</p>
+<p><code>html_image</code> and <code>html_admonition</code> make an image and an admonition of the HTML for
+them, the same nodes as <code>![]()</code> and <code>{admonition}</code>, so that the <code>images</code> attribute is
+checked. The HTML is read by a tokenizer that knows quotes, comments and elements
+like <code>&lt;script&gt;</code>, in one pass. It converts a piece of HTML only if that holds nothing
+else.</p>
+<p>An <code>&lt;a&gt;</code> in raw HTML is the author’s own, so it is written even inside a link.
+Only the link rinx adds itself gives way: a heading that holds an <code>&lt;a&gt;</code> gets no
+link back to the <code>.. contents::</code>.</p>
+<h3 id="document-names">8. Document names</h3>
+<p><code>SourceFormat</code> in <code>rinx_ast</code> answers both questions about a path: which format
+it has, and what its docname is. It replaces the <code>.rst</code> checks spread over
+<code>toctree</code>, <code>analyzer</code>, <code>renderer</code> and <code>lsp</code>.</p>
+<ul>
+<li><p>The project knows a document by its logical path, which ends in the canonical
+suffix of its format: <code>.rst</code> or <code>.md</code>. Under Bazel that is the file’s own
+suffix, which the rules must stop stripping. The language server maps the
+suffixes of a project’s <code>source_suffix</code> to a format, so with
+<code>{'.txt': 'markdown'}</code> the file <code>intro.txt</code> is <code>intro.md</code>. Today it names
+every document <code>.rst</code>.</p>
+</li>
+<li><p>A docname is resolved against the known documents instead of by appending
+<code>.rst</code>. A toctree entry or a <code>:doc:</code> may name either format. An entry written
+with a suffix (<code>intro.md</code>) names that document, and a glob with one
+(<code>api/*.md</code>) matches documents of that format. The lookup tries the name as
+written and then once per format, so it costs the same in a project of any
+size. A docname stays a plain string: it lives only between the path it is
+taken from and the lookup or message it is used in, so a type of its own
+would guard nothing.</p>
+</li>
+<li><p><code>a.rst</code> beside <code>a.md</code> is an error naming both files, since both would write
+<code>a.html</code>. <code>library.bzl</code> calls <code>fail()</code>; Bazel would only complain about two
+actions with one output. The index phase refuses a pair from two libraries or
+from a build without Bazel (<code>document.duplicate-name</code>), whatever a <code>noqa</code>
+says. In the language server it is an error on both documents, and so is a pair
+in one format, such as <code>a.rst</code> beside <code>a.txt</code>, of which only the first is
+read. There a link to <code>a</code> leads to <code>a.rst</code>, so that the one mistake is not also
+reported at every link.</p>
+</li>
+</ul>
+<h3 id="links">9. Links</h3>
+<p>What a destination means is split between the phases by what each can know. The
+parser sees only the text: it does no I/O, and nothing about other files may
+enter the <code>.ast</code>, which would then change when they do. The renderer has the
+index.</p>
+<p><strong>The parser</strong> classifies, in MyST-Parser’s order (<code>render_link</code>):</p>
+<table>
+<thead>
+<tr>
+<th><p>Destination</p>
+</th>
+<th><p>Becomes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>any, with <code>all_links_external</code> or the class <code>external</code></p>
+</td>
+<td><p><code>Hyperlink</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>#name</code></p>
+</td>
+<td><p><code>MarkdownLink</code>, a name</p>
+</td>
+</tr>
+<tr>
+<td><p>a scheme in <code>url_schemes</code> (<code>http</code>, <code>https</code>, <code>mailto</code>, <code>ftp</code>)</p>
+</td>
+<td><p><code>Hyperlink</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>inv:key:domain:type#name</code></p>
+</td>
+<td><p><code>MarkdownLink</code>, an inventory filter</p>
+</td>
+</tr>
+<tr>
+<td><p><code>path:file</code></p>
+</td>
+<td><p><code>MarkdownLink</code>, a file</p>
+</td>
+</tr>
+<tr>
+<td><p><code>project:#name</code>, <code>project:page.md#name</code></p>
+</td>
+<td><p><code>MarkdownLink</code>, a name or a document</p>
+</td>
+</tr>
+<tr>
+<td><p><code>&lt;scheme:…&gt;</code> with any other scheme</p>
+</td>
+<td><p><code>Hyperlink</code></p>
+</td>
+</tr>
+<tr>
+<td><p>anything else</p>
+</td>
+<td><p><code>MarkdownLink</code>, a path</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The index</strong> gains three things. As with inventories, it keeps only what the
+documents write, so a site without Markdown has the same index as before.</p>
+<ul>
+<li><p><em>Slugs</em>: the slug, id and title of each heading of a Markdown document that
+has a slug.</p>
+</li>
+<li><p><em>Section ids</em>, of documents in either format, are already in
+<code>document_outlines</code>, except that of a lone title heading. It is added for
+each document that a Markdown link names with a fragment.</p>
+</li>
+<li><p><em>Files</em>: which declared downloads a Markdown path names. <code>rinx index</code> gets
+the paths of the declared downloads in a flag, never their contents, so
+editing a file does not index the site again. A project without a manifest
+declares none; there the language server supplies the files on disk.</p>
+</li>
+</ul>
+<p>The pruning of the inventories has to keep whatever an <code>inv:</code> filter matches,
+wildcards included.</p>
+<p><strong>The renderer</strong> resolves, through <code>ReferenceResolver</code>, so hover and
+go-to-definition agree with the page:</p>
+<ul>
+<li><p><em>A name</em>: an explicit target of this page, a heading slug of this page, then
+whatever <code>:any:</code> finds in the project and the inventories, last a section id
+of this page.</p>
+</li>
+<li><p><em>A document</em>: the document, by its path with the suffix. A fragment is a slug
+of it, a section id of it, or a label in it.</p>
+</li>
+<li><p><em>A path</em>: a document as above; else a declared download file; else, taken
+whole, whatever <code>:any:</code> finds (<code>[](label)</code>, <code>[](page)</code> without a suffix).</p>
+</li>
+<li><p><em>A file</em>: a download. <code>validate_assets</code> checks that it is declared, as it
+does for <code>:download:</code>.</p>
+</li>
+<li><p><em>An inventory filter</em>: the one URL its matches have. Several matches with the
+same URL count as one. With different URLs the link resolves to nothing, and
+the message names the candidates as <code>inv:key:domain:type#name</code>.</p>
+</li>
+</ul>
+<p>What <code>:any:</code> finds is decided by the code of <code>:any:</code>, inventories included:
+there the first listing wins, without a report.</p>
+<p>A link without text shows the title of what it reaches. One that resolves
+nowhere is reported. A path or <code>#name</code> then links to the destination as
+written; <code>project:</code>, <code>path:</code> and <code>inv:</code>, which no browser can follow, leave
+only the text. For a path that names no document, the message mentions
+<code>downloads</code>.</p>
+<p>No link or image leads to a script, a local file or a page made of data, however
+that is written. The grammar judges a destination as markdown-it does, by how it
+starts. That is not enough once percent-encoding is undone: browsers drop tabs
+and line endings anywhere in an address, and control characters and spaces around
+it, so <code>java%09script:</code> decoded is a script. Hence an address that Markdown writes
+reaches a page only as a <code>LinkAddress</code>, whose constructor encodes it and judges
+the result; a link that has none keeps only its text. The type is in <code>rinx_ast</code>,
+since the <code>.ast</code> holds such addresses too and judges them when it is read. So the
+renderer need not know the grammar. Directives, roles and raw HTML are not
+covered: <code>:target: javascript:…</code> is what the author wrote, in either format and
+with Sphinx.</p>
+<p>A reference inside a link’s text shows its title and is reported when it leads
+nowhere, but is no link of its own: the outer one stays. One that leads nowhere
+is still marked as broken, in a <code>&lt;span class="broken-link"&gt;</code>. MyST-Parser writes
+an <code>&lt;a&gt;</code> inside the other, which HTML forbids and browsers take apart. Whatever
+renders inline content writes its links through the renderer’s <code>link.rs</code>, which
+knows whether one is open.</p>
+<p>Slugs follow <code>slugs.py</code>, with its three presets. They are computed while
+parsing, from the heading’s text before smart typography, and numbered within
+the document. Text and code count, in emphasis and links as well, but no role,
+image or HTML; a line ending gives nothing, not even a space. A slug is an
+additional id beside the section’s own, unless the page already has an element
+with that id.
+<code>heading_anchors_html_ids = false</code> leaves the slug out of the page, and links
+go to the section’s id, or to that of a rubric. A heading in the content of a
+domain object has neither in rinx, so its slug stays an id even then.</p>
+<h3 id="configuration">10. Configuration</h3>
+<p><code>rinx_parser.toml</code> gets a <code>[myst]</code> table. Its keys are MyST-Parser’s names
+without <code>myst_</code>. The defaults are MyST-Parser’s, so all optional syntax is off.
+An unknown key, and every field or extension marked <em>refused</em> below, is an
+error when the file is loaded, naming the key and the reason. Ignoring one
+would change what a page says without a word.</p>
+<p>Some of the settings only affect HTML and could live in <code>rinx.toml</code>. They stay
+together because a document may override them in its front matter, under
+<code>myst:</code>, which only the parser reads. <code>heading_slug_func</code> is the exception, as
+in MyST-Parser. A wrong value in front matter is a diagnostic, not an error.</p>
+<p>The number is the roadmap step that added the field. What is refused will stay so,
+for the reason given.</p>
+<table>
+<thead>
+<tr>
+<th><p>Field</p>
+</th>
+<th><p>Support</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>enable_extensions</code></p>
+</td>
+<td><p>14, the extensions below</p>
+</td>
+</tr>
+<tr>
+<td><p><code>disable_syntax</code></p>
+</td>
+<td><p>14; the names of the ported rules</p>
+</td>
+</tr>
+<tr>
+<td><p><code>all_links_external</code></p>
+</td>
+<td><p>12</p>
+</td>
+</tr>
+<tr>
+<td><p><code>links_external_new_tab</code></p>
+</td>
+<td><p>17</p>
+</td>
+</tr>
+<tr>
+<td><p><code>url_schemes</code></p>
+</td>
+<td><p>17; the default schemes from 12. <code>javascript</code>, <code>vbscript</code>, <code>data</code> and <code>file</code> are refused also when listed, in any case</p>
+</td>
+</tr>
+<tr>
+<td><p><code>fence_as_directive</code></p>
+</td>
+<td><p>17</p>
+</td>
+</tr>
+<tr>
+<td><p><code>number_code_blocks</code></p>
+</td>
+<td><p>14</p>
+</td>
+</tr>
+<tr>
+<td><p><code>title_to_header</code></p>
+</td>
+<td><p>14</p>
+</td>
+</tr>
+<tr>
+<td><p><code>heading_anchors</code></p>
+</td>
+<td><p>12</p>
+</td>
+</tr>
+<tr>
+<td><p><code>heading_slug_func</code></p>
+</td>
+<td><p>12, the presets <code>docutils</code>, <code>github</code>, <code>gitlab</code>. A Python import path is refused: rinx runs no Python</p>
+</td>
+</tr>
+<tr>
+<td><p><code>heading_anchors_html_ids</code></p>
+</td>
+<td><p>12</p>
+</td>
+</tr>
+<tr>
+<td><p><code>substitutions</code>, <code>sub_delimiters</code></p>
+</td>
+<td><p>16</p>
+</td>
+</tr>
+<tr>
+<td><p><code>linkify_fuzzy_links</code></p>
+</td>
+<td><p>16</p>
+</td>
+</tr>
+<tr>
+<td><p><code>dmath_allow_labels</code>, <code>dmath_allow_space</code>, <code>dmath_allow_digits</code>, <code>dmath_double_inline</code></p>
+</td>
+<td><p>15</p>
+</td>
+</tr>
+<tr>
+<td><p><code>enable_checkboxes</code></p>
+</td>
+<td><p>14</p>
+</td>
+</tr>
+<tr>
+<td><p><code>strikethrough_single_tilde</code></p>
+</td>
+<td><p>14</p>
+</td>
+</tr>
+<tr>
+<td><p><code>colon_fence_exact_match</code></p>
+</td>
+<td><p>14</p>
+</td>
+</tr>
+<tr>
+<td><p><code>commonmark_only</code>, <code>gfm_only</code></p>
+</td>
+<td><p>refused: without directives and roles a page cannot use rinx</p>
+</td>
+</tr>
+<tr>
+<td><p><code>ref_domains</code></p>
+</td>
+<td><p>refused: rinx has four domains, and an ambiguous link is reported with the roles that settle it</p>
+</td>
+</tr>
+<tr>
+<td><p><code>html_meta</code></p>
+</td>
+<td><p>refused: rinx has no <code>.. meta::</code> either</p>
+</td>
+</tr>
+<tr>
+<td><p><code>footnote_sort</code>, <code>footnote_transition</code></p>
+</td>
+<td><p>refused, with footnotes (#708)</p>
+</td>
+</tr>
+<tr>
+<td><p><code>words_per_minute</code></p>
+</td>
+<td><p>refused: rinx counts no words</p>
+</td>
+</tr>
+<tr>
+<td><p><code>update_mathjax</code>, <code>mathjax_classes</code></p>
+</td>
+<td><p>refused: math is MathML, without MathJax (ADR-004)</p>
+</td>
+</tr>
+<tr>
+<td><p><code>suppress_warnings</code></p>
+</td>
+<td><p>refused: MyST-Parser reads it only without Sphinx; use <code>% noqa:</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>highlight_code_blocks</code>, <code>inventories</code></p>
+</td>
+<td><p>refused: read only without Sphinx, where rinx has settings of its own</p>
+</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th><p>Extension</p>
+</th>
+<th><p>Support</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>alert</code>, <code>colon_fence</code>, <code>deflist</code>, <code>strikethrough</code>, <code>tasklist</code></p>
+</td>
+<td><p>14</p>
+</td>
+</tr>
+<tr>
+<td><p><code>amsmath</code>, <code>dollarmath</code></p>
+</td>
+<td><p>15</p>
+</td>
+</tr>
+<tr>
+<td><p><code>gfm_autolink</code>, <code>linkify</code>, <code>replacements</code>, <code>smartquotes</code>, <code>substitution</code></p>
+</td>
+<td><p>16</p>
+</td>
+</tr>
+<tr>
+<td><p><code>attrs_block</code>, <code>attrs_inline</code>, <code>html_admonition</code>, <code>html_image</code></p>
+</td>
+<td><p>17</p>
+</td>
+</tr>
+<tr>
+<td><p><code>attrs_image</code></p>
+</td>
+<td><p>17, for images alone. MyST-Parser says to use <code>attrs_inline</code> instead</p>
+</td>
+</tr>
+<tr>
+<td><p><code>fieldlist</code></p>
+</td>
+<td><p>refused: rinx reads no field lists outside a document’s head (#709)</p>
+</td>
+</tr>
+<tr>
+<td><p><code>section_ref</code></p>
+</td>
+<td><p>refused: not implemented (<code>§1.2</code> as a link to a section of the page)</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>rinx’s own <code>smartquotes</code> setting applies to <code>.md</code> as well: Sphinx sets quotes
+and dashes in every document, whether or not the MyST extension of that name is
+on. The extensions <code>smartquotes</code> and <code>replacements</code> are rules of the syntax and
+come first. What they set is a character like any other then, which Sphinx’s
+quotes leave alone, so nothing is quoted twice. A quote the extension finds no
+partner for is still straight, and Sphinx’s set it.</p>
+<p><strong>Which endings make a link.</strong> Without a scheme, <code>linkify</code> knows an address by the
+end of its host. linkify-it-py contains the full list of top-level domains, but
+uses it only when told to, and MyST-Parser does not. What applies is its short
+default: seventeen common endings, <code>рф</code>, those of two letters assigned to
+countries, and <code>xn--…</code>. rinx has the same as a constant in
+<code>crates/markdown/src/linkify/host.rs</code>. The full list would need updates, and
+would link more file names: <code>.zip</code>, <code>.sh</code> and <code>.py</code> are domains, of which the
+short list has the last two already.</p>
+<p>A Markdown file that is no document shows no diagnostics in the language
+server: one outside every project, one that the project leaves out, and any in a
+Sphinx project without <code>myst_parser</code>. A README is written for another reader. An
+<code>.rst</code> file is checked in any case.</p>
+<p><code>rinx init</code> and the language server read <code>myst_*</code> from <code>conf.py</code>. There a
+refused field is reported and left out rather than failing.</p>
+<p><strong>Substitutions.</strong> <code>{{ … }}</code> is an expression, whose value the parser reads as
+Markdown in its place. <code>rinx_template</code> evaluates it (<code>ExpressionEvaluator</code>), with
+the MiniJinja that renders templates, and the parser does the rest
+(<code>myst/substitutions.rs</code>).</p>
+<ul>
+<li><p>A value keeps the type it has in TOML or YAML. The text of the result is what
+Python’s <code>str()</code> writes: <code>True</code>, <code>1e+20</code>, <code>[1, 'a']</code>. Within an expression, in
+<code>x ~ y</code> or <code>x | string</code>, MiniJinja writes the text, which differs for a few
+numbers (deviation 52). A date is an object with <code>strftime</code>, <code>year</code> and so on.
+The methods of Python’s texts, lists and mappings come from
+<code>minijinja-contrib</code> (Apache-2.0, <code>pycompat</code>).</p>
+</li>
+<li><p>MyST-Parser gives the expression Sphinx’s whole environment as <code>env</code>. rinx has
+no such thing while it parses one page: <code>env.docname</code> and <code>env.metadata</code> of the
+page itself are there, anything else is reported by name.</p>
+</li>
+<li><p>The page’s values are added to the library’s. The key <code>substitutions</code> beside
+<code>myst</code> works, and is reported as deprecated, as by MyST-Parser.</p>
+</li>
+<li><p>A value is written elsewhere than it is read, or in no file. Everything about
+it, a mistake in it, a link that leads nowhere, is therefore reported at the
+<code>{{ … }}</code> of the page, and an editor sees no markup there. A pinned <code>Origin</code>
+does this, as for generated cells.</p>
+</li>
+<li><p>A substitution is a level of nesting, for blocks and markup alike, and uses the
+budget of 16 MiB and the codes that RST’s substitutions have. A value that is
+used while it is replaced is <code>substitution.circular-reference</code>.</p>
+</li>
+<li><p>An expression is the author’s own, but must not stop an editor: opening
+somebody else’s page evaluates it. MiniJinja’s fuel, which since 3.1 pays for
+memory and the work of operators and filters, is limited to 4 MB, and an
+expression to 1,000 characters, since a syntax tree that deep fits on the
+stack of a thread. Fuel does not see a value that stands in a list many times:
+<code>x ~ [y] * 10**8</code> writes out all of it before it pays. An expression has few
+ways to such a list. So <code>*</code> refuses lists, and <code>map</code>, <code>batch</code>, <code>slice</code> and
+<code>format</code> pay for each use of a value (<code>expression_limits.rs</code>).</p>
+</li>
+<li><p>What an expression gave is kept, also that it has no value, and counts for
+the 16 MiB: a value with its length and 4 KiB, a failure with 64 KiB. So a page
+of many expensive expressions ends as well.</p>
+</li>
+</ul>
+<h3 id="what-else-differs-from-rst">11. What else differs from RST</h3>
+<ul>
+<li><p><strong><code>rst_prolog</code> and <code>rst_epilog</code> do not apply to <code>.md</code>.</strong> Sphinx adds them in
+<code>RSTParser.decorate</code>, which MyST-Parser does not go through. They do not
+reach an <code>{eval-rst}</code> either.</p>
+</li>
+<li><p><strong><code>% noqa: code</code></strong> is <code>.. noqa: code</code>: same codes, same scope, the next
+block, or the link definition directly below, which is no block. MyST-Parser
+joins adjacent comment lines into one; each is read on its own here. An HTML
+comment suppresses nothing: it is raw HTML, which the page keeps.</p>
+</li>
+<li><p><strong>There is no default role.</strong> Single backquotes are code. <code>default_role</code>
+affects only <code>{eval-rst}</code>.</p>
+</li>
+<li><p><strong>What rinx lacks in RST it lacks here.</strong> A footnote is recognised, since
+MyST always enables it, then shown as written and reported (#708). An unknown
+directive or role (<code>{raw}</code> (#710), <code>{only}</code>, <code>{kbd}</code>) is reported as in RST.</p>
+</li>
+</ul>
+<h3 id="deliberate-deviations-from-myst-parser">12. Deliberate deviations from MyST-Parser</h3>
+<ol class="arabic period">
+<li><p><code>:parser:</code> on an <code>{include}</code> is honoured. MyST-Parser accepts it and reads
+the file as Markdown regardless.</p>
+</li>
+<li><p>A substitution defined in an <code>{eval-rst}</code> can be used, there and in later
+ones. MyST-Parser reports it as undefined even in the block defining it.</p>
+</li>
+<li><p>A heading in a domain object’s content stays there, as in RST. MyST-Parser
+takes the section out of the object and puts it where its count of <code>#</code>
+belongs among the sections open around it.</p>
+</li>
+<li><p>A fragment naming a section id that exists (<code>page.rst#section</code>, or a heading
+below the <code>heading_anchors</code> depth) resolves. MyST-Parser links it but warns,
+as it knows slugs only.</p>
+</li>
+<li><p>A name that is ambiguous within the project resolves to nothing, as with
+<code>:any:</code>, and so does an <code>inv:</code> filter matching several URLs. Both name the
+candidates. MyST-Parser takes the first and warns.</p>
+</li>
+<li><p>A link to a file needs the file declared in <code>downloads</code>; MyST-Parser looks
+at the disk. A path to an undeclared file is reported as a broken link,
+since the renderer cannot tell it from a typing error.</p>
+</li>
+<li><p>A flag may have a value, as MyST-Parser allows, but one that says no
+(<code>:hidden: false</code>) is reported: the flag applies all the same.</p>
+</li>
+<li><p><code>a.rst</code> beside <code>a.md</code> is an error. Sphinx warns and builds one of them.</p>
+</li>
+<li><p>An unresolved <code>project:</code>, <code>path:</code> or <code>inv:</code> link always leaves its text.
+MyST-Parser does so for <code>project:missing.md</code>, but drops the text of an
+<code>inv:</code> link and gives <code>project:missing</code> a link to <code>project:missing</code>.</p>
+</li>
+<li><p>A backslash the author wrote stays: <code>{sup}`a\-b` </code> shows <code>a\-b</code>, and so
+does <code>a\\-b</code> in ordinary text. MyST-Parser drops one before <code>"</code>, <code>'</code>, <code>.</code>,
+<code>-</code>, <code>`</code> and another backslash, since docutils’ smart quotes read it as
+an RST escape.</p>
+</li>
+<li><p>An image has the title the author gave it. Sphinx’s HTML writer drops it.</p>
+</li>
+<li><p>Smart quotes look past raw HTML: <code>&lt;b&gt;"x"&lt;/b&gt;</code> gives “x”. Sphinx takes the
+<code>&gt;</code> for the character before the quote and gives ”x”. Nor does a line
+ending end the text a quote is set in, as in RST: it matters only for a
+quote standing alone.</p>
+</li>
+<li><p>An address in an autolink is shown as written. Sphinx sets dashes in it, so
+<code>&lt;https://example.org/a--b&gt;</code> shows an address that does not exist.</p>
+</li>
+<li><p>The path of an image is taken as written: <code>![a](&lt;my image.png&gt;)</code> shows that
+file. MyST-Parser percent-encodes it, and Sphinx looks for <code>my%20image.png</code>.</p>
+</li>
+<li><p>An image’s <code>alt</code> holds the text in backticks too, and a space for each line
+ending. MyST-Parser leaves out the first and joins the lines.</p>
+</li>
+<li><p><code>![a]()</code> is shown as written and reported. Sphinx writes an <code>&lt;img&gt;</code> without
+a source and reports the unreadable file.</p>
+</li>
+<li><p>What MyST-Parser drops or refuses without a word is reported: cells for which
+a table has no column, and a destination no link may lead to.</p>
+</li>
+<li><p>A transition in a quote or a list is not reported, as in RST. docutils calls
+it an error there, and draws it all the same.</p>
+</li>
+<li><p>An option’s name may be in any case, as in RST, where docutils lowers it.
+MyST-Parser refuses <code>:Name:</code>.</p>
+</li>
+<li><p>Text beside the name of a directive without arguments ends a paragraph when
+options follow it. MyST-Parser lets that go on in the content below, and
+warns. rinx keeps the option lines as blank ones, so that each line of the
+content has the number it has in the source, by which problems are placed.</p>
+</li>
+<li><p>A block value (<code>|</code>, <code>&gt;</code>) has no line ending at its end. MyST-Parser hands it
+over, which gives a CSV header an empty row, as further blank lines above
+the data of a <code>{csv-table}</code> do.</p>
+</li>
+<li><p>The content of a directive may start with <code>---</code>, below a blank line or the
+options. MyST-Parser takes that for front matter and drops all up to the next
+<code>---</code> without a word.</p>
+</li>
+<li><p>Front matter that is no YAML or no mapping is shown on the page, and so is a
+field that is too large. MyST-Parser leaves them out. Text beside the <code>---</code>
+above it, which it drops without a word, is shown and reported.</p>
+</li>
+<li><p>What only YAML 1.2 allows is read, such as <code>...</code> on the first line or a tab
+between two values. Sphinx reports a malformed document. The tags <code>!!binary</code>,
+<code>!!omap</code> and <code>!!pairs</code> are refused: a text is all a field can hold.
+The other way round, YAML 1.2 and <code>saphyr-parser</code> refuse some of what PyYAML
+reads: a quoted text, list or mapping that goes on at the start of a line
+(indenting the line helps), a comment right behind a <code>]</code> or <code>}</code> (<code>[a]#c</code>), an
+emoji written as two escapes (<code>"\ud83d\ude00"</code>), and a <code>?</code> with no name
+behind it. The page says so and shows the front matter.</p>
+</li>
+<li><p>The text of an <code>Abstract</code> is Markdown as that of an <code>abstract</code> is. MyST-Parser
+compares the names by case and docutils does not, so there it is code.</p>
+</li>
+<li><p><code>[](&lt;#my heading&gt;)</code> does not find a heading by its text, only by its slug or
+id. MyST-Parser finds it when written in lower case, the name that docutils
+makes of the text.</p>
+</li>
+<li><p>A link to a label that has no title, in another document, shows the name.
+MyST-Parser reports it unless the link has a text.</p>
+</li>
+<li><p>A document that has no such place is linked to the destination as written
+and marked as broken. MyST-Parser links to <code>page.html#name</code> all the same.</p>
+</li>
+<li><p>The tooltip of an <code>inv:</code> link is that of any reference into an inventory,
+<code>(in Python v3.14)</code>. MyST-Parser writes <code>Python 3.14</code>.</p>
+</li>
+<li><p>A title is shown on a link to a file, where Sphinx drops it.</p>
+</li>
+<li><p><code>:relative-images:</code> and <code>:relative-docs:</code> on an include within an included
+file count from the page, so the paths are right. MyST-Parser counts them
+from the file around, and has forgotten the outer ones when the text goes on
+behind the inner include. A link starting with <code>/</code> stays as it is, whatever
+<code>:relative-docs:</code> says.</p>
+</li>
+<li><p>A file that an included file includes is looked for in the folder of the file
+naming it, as docutils does and rinx does in RST. Sphinx looks in the folder
+of the page.</p>
+</li>
+<li><p>The field list at the head of an RST file in a Markdown page is left out, as
+front matter is, and so is the front matter of a Markdown file in an RST
+page. docutils shows it, or takes it for the page’s when nothing stands
+above.</p>
+</li>
+<li><p>Of a list under <code>myst:</code> with a wrong name in it, the right ones apply.
+MyST-Parser reports the name and ignores the list. In the <code>rinx_parser.toml</code>
+a wrong name in <code>disable_syntax</code> is an error; MyST-Parser says nothing.</p>
+</li>
+<li><p>The settings under <code>myst:</code> in an included file have no effect, which is
+reported once for the file. MyST-Parser reads them in a file included with
+<code>:parser: myst</code> from reStructuredText, and passes over them in one included
+from Markdown without a word.</p>
+</li>
+<li><p><code>number_code_blocks</code> takes a fence without a language for <code>default</code> where no
+<code>{highlight}</code> stands above it. Sphinx takes the project’s
+<code>highlight_language</code>, which is in the <code>rinx.toml</code> that no parser sees.</p>
+</li>
+<li><p>A fence of colons that names no directive may start with <code>---</code>, as the
+content of a directive may (22).</p>
+</li>
+<li><p>Struck text is drawn without a warning. MyST-Parser says at each that only
+HTML shows it, which is all rinx writes, and the warning gets into the id of
+a heading and the navigation. Quotes at its start are set as in emphasis; for
+Sphinx it is raw HTML (12).</p>
+</li>
+<li><p>Whitespace beyond ASCII before and behind the line that closes <code>$$</code> takes
+nothing off the math. The plugin counts the length of the stripped line from
+the start of the one with the whitespace, and loses characters.</p>
+</li>
+<li><p>A link to an equation shows the text the author gave it: <code>[that](#euler)</code>.
+Sphinx replaces it with the number, as it does for <code>{any}</code>.</p>
+</li>
+<li><p><code>$$x$$</code> within a text is a <code>&lt;span&gt;</code> in the paragraph. With
+<code>dmath_double_inline</code> MyST-Parser puts a block there, a <code>&lt;div&gt;</code> in a <code>&lt;p&gt;</code>,
+which browsers take out of it.</p>
+</li>
+<li><p>The id of a numbered environment of <code>amsmath</code> is <code>equation-0</code>, <code>equation-1</code>
+and so on. MyST-Parser makes a random one for each build. The page shows
+its number, one for the whole environment. LaTeX numbers each row, and
+Sphinx’s page shows none, though Sphinx counts it.</p>
+</li>
+<li><p>Where markdown-it-py departs from CommonMark by a slip, rinx follows
+CommonMark. The plugin for front matter reads the <code>---</code> of <code>- a---</code> in a
+list item as its start, and <code>[a](1 (b)\[c]</code> loses a part of its text.</p>
+</li>
+<li><p><code>smartquotes</code> leaves the quotes in the address of an autolink as written, for
+the reason of 13. MyST-Parser curls them.</p>
+</li>
+<li><p><code>linkify</code> finds <code>example.org</code> in <code>example.org&lt;br&gt;</code>. markdown-it asks first
+whether the paragraph can have any address, and misses this one unless there
+is another.</p>
+</li>
+<li><p><code>gfm_autolink</code> ends an address within open brackets at the next bracket.
+mdit-py-plugins knows by then whether the brackets are a link, whose text has
+no address, and otherwise reads up to the next space. They differ for
+<code>[www.example.org/a[1]]</code> without a link.</p>
+</li>
+<li><p>The description of an image shows the text of a substitution in it.
+MyST-Parser leaves it out.</p>
+</li>
+<li><p>A substitution in a paragraph or a cell that gives a directive ends the
+paragraph, and another follows it. MyST-Parser puts the directive into the
+<code>&lt;p&gt;</code>, which browsers end there as well. In a heading, a link or emphasis it
+is <code>substitution.misplaced-directive</code>; MyST-Parser writes HTML that is not
+valid.</p>
+</li>
+<li><p>A substitution that cannot be replaced is shown as written. MyST-Parser
+leaves it out with a warning.</p>
+</li>
+<li><p>Between the delimiters stands one expression. MyST-Parser puts it between
+braces and renders that as a template, so with other <code>sub_delimiters</code> a
+page could end the expression and write statements. rinx reports it.</p>
+</li>
+<li><p><code>strftime</code> writes English names and knows only what does not depend on the
+machine. Python uses the language of the machine that builds.</p>
+</li>
+<li><p>An expression has the filters, tests and methods of MiniJinja, not all of
+Jinja’s and Python’s. One that is missing is
+<code>substitution.invalid-expression</code>. So are a list repeated with <code>*</code>, whole numbers
+beyond 128 bits, more than 1,000 characters, <code>debug()</code>, and <code>int</code> or <code>float</code> of a
+text that is no number, which is 0 in Jinja. What Jinja shows as a
+<code>&lt;generator object …&gt;</code> or <code>range(0, 3)</code> is a list, and a date in a list is
+<code>2026-03-01</code>, not <code>datetime.date(2026, 3, 1)</code>. In a part of an expression that
+is made a text, <code>1e20</code> has all of its digits, <code>1e-05</code> is <code>0.00001</code> and <code>nan</code> is
+<code>NaN</code>.</p>
+</li>
+<li><p>A link in the value of a substitution that stands in a link keeps only its
+text. MyST-Parser writes an <code>&lt;a&gt;</code> in an <code>&lt;a&gt;</code>, which HTML does not allow.</p>
+</li>
+<li><p><code>sub_delimiters</code> work within a text whatever they are. markdown-it does not
+stop at every character, <code>|</code> for one, so MyST-Parser replaces <code>|| name ||</code>
+only alone on a line, or directly behind other markup.</p>
+</li>
+<li><p>With <code>sub_delimiters: ["$", "$"]</code> and <code>dollarmath</code>, <code>$$ w $$</code> alone on a line is
+a substitution. MyST-Parser reads a formula.</p>
+</li>
+<li><p>A value in quotation marks within attributes may go on over the end of a line.
+The plugin keeps only its first line.</p>
+</li>
+<li><p>A line with anything behind the <code>}</code> of its attributes, <code>{.a} b {.c}</code>, is a
+paragraph. The plugin takes the attributes and drops the rest.</p>
+</li>
+<li><p>The text of a link is read with its attributes. markdown-it looks for the end
+of the text without them, so the <code>]</code> in <code>[`a`{b="]"}](/u)</code> ends it there.</p>
+</li>
+<li><p>Attributes an element does not take, and those replaced by a later one, are
+reported. MyST-Parser does so for the values of <code>width</code>, <code>height</code>, <code>align</code> and
+<code>emphasize-lines</code> alone.</p>
+</li>
+<li><p>The id of a link to an address can be linked to. Sphinx does not find it.</p>
+</li>
+<li><p>The <code>title</code> of an image’s attributes is shown, as that of the image is. That of a
+link can be written as <code>title</code>, not as <code>reftitle</code>, docutils’ own name for it.</p>
+</li>
+<li><p>Attributes above a block that MyST-Parser gives none are reported: a transition,
+a formula, HTML, a comment, a label, an alert, a directive. So are those that no
+block follows. For a formula they do not become options, for it has a label.</p>
+</li>
+<li><p>A numbered list keeps its numbers when <code>style</code> names none docutils has, or one
+that cannot write the first number. Sphinx writes <code>start=…</code> as it stands, even if
+it is no number.</p>
+</li>
+<li><p>A wrong entry of <code>emphasize-lines</code> leaves out itself, as in a directive, and a
+<code>lineno-start</code> below 1 is reported. Sphinx leaves out all the lines for the
+former, and says nothing about the latter.</p>
+</li>
+<li><p>Attributes above the caption of a <code>{figure}</code>: the id is that of the figure, and a
+class is reported, where docutils drops both. A <code>(label)=</code> above it or the table of
+<code>{table}</code> does the same.</p>
+</li>
+<li><p>An <code>&lt;img&gt;</code> or <code>&lt;div class="admonition"&gt;</code> is converted only as a whole element. One
+whose end is missing stays HTML: the end usually stands below a blank line, with
+Markdown between them. MyST-Parser ends the box at the blank line, and
+leaves a <code>&lt;/div&gt;</code> over that closes something else of the page.</p>
+</li>
+<li><p>An <code>&lt;img&gt;</code> without <code>src</code> is reported and stays HTML, where MyST-Parser puts an
+error in its place. So does, without a report, one whose address no image of
+Markdown may have (<code>javascript:</code>).</p>
+</li>
+<li><p>Attributes of these two that have no effect are reported. The <code>id</code> counts, and
+the <code>title</code> of an <code>&lt;img&gt;</code>, which MyST-Parser leaves out. An empty title of an
+admonition is “Note”, as no title is.</p>
+</li>
+<li><p>What an admonition in HTML holds is written otherwise than it is read, so all
+reports about it point at its opening tag. So do references and definitions in
+the editor, and a name used or defined in there cannot be renamed: the rename is
+refused, saying so, as it is for a use in what a <code>{{ substitution }}</code> inserts.</p>
+</li>
+<li><p><code>url_schemes</code> takes no <code>javascript</code>, <code>vbscript</code>, <code>data</code> or <code>file</code>, in whatever
+case, and says so. In MyST-Parser listing one does nothing, as markdown-it
+takes no link to it, but a template such as <code>{{path}}</code> leads to one after all:
+<code>&lt;ab:javascript:…&gt;</code>. Here what a template gives is a <code>LinkAddress</code> like any
+other, encoded first and then judged, so no way of writing it gets past. Such
+a link is reported (<code>link.refused-destination</code>) and shown as written.
+Pictures in <code>data:</code> stay allowed, as without the setting.</p>
+</li>
+<li><p>Something under <code>url_schemes</code> that is no scheme, or a key other than <code>url</code>,
+<code>title</code> and <code>classes</code>, is reported. TOML has no <code>null</code>; <code>{}</code> says the same.</p>
+</li>
+<li><p>What the templates of <code>url_schemes</code> give counts towards what the links of a
+document may repeat (section 5), since each may take in a long address many
+times. Beyond it a link is reported and shown as written.</p>
+</li>
+<li><p>An attribute above a fence of <code>fence_as_directive</code> that an option in the fence
+replaces, or for which the directive has no option, is reported where it
+stands. MyST-Parser says nothing of the first.</p>
+</li>
+</ol>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<p><strong>An existing parser</strong> (checked 2026-12-23):</p>
+<ul>
+<li><p><strong><code>pulldown-cmark</code> 0.13.6</strong> (MIT, maintained). Its grammar is fixed. Its
+<code>:::</code> containers know only the spoiler kind, and it cannot be given a rule
+for <code>(label)=</code>, <code>%</code> or <code>+++</code>. Cutting these out beforehand means finding
+block boundaries, which is the parser’s job. Good to compare with, so it is
+a dev-dependency.</p>
+</li>
+<li><p><strong><code>markdown-it</code> 0.6.1</strong> (MIT). A Rust port of the same original, and
+extensible, but its last commit is from July 2024. We would adopt it and
+still write every MyST rule.</p>
+</li>
+<li><p><strong><code>comrak</code></strong> (BSD-2-Clause) is outside the MIT or Apache-2.0 rule.</p>
+</li>
+<li><p><strong><code>markdown</code> 1.0</strong> (MIT, last release April 2025) cannot be extended.</p>
+</li>
+</ul>
+<p><strong>Translating Markdown to RST text</strong> and parsing that. Positions would be lost,
+errors would quote text nobody wrote, and RST cannot express nested inline
+markup.</p>
+<p><strong>Lowering while reading</strong>, without a tree. Link definitions would need a pass
+of their own over the same block structure, and the CommonMark suite could
+only test the result through the renderer.</p>
+<p><strong>A syntax tree for RST too</strong>, for symmetry. It would rewrite a parser that
+works, for a tree that says little (section 1).</p>
+<p><strong>Resolving links while parsing</strong>, as MyST-Parser does with files. The parser
+would read the directory, and a page’s <code>.ast</code> would change when another file is
+added.</p>
+<p><strong>A YAML crate that gives values</strong> (checked 2026-12-24). What reads front matter
+has to give the types of YAML 1.1, the place of every value for a diagnostic,
+and an alias without a copy of what it names.</p>
+<ul>
+<li><p><strong><code>saphyr-parser</code> 0.4.1</strong> (MIT or Apache-2.0, released November 2026) gives
+events with their places and leaves types and aliases to us. It does not
+recurse, and limits how deep <code>[</code> may nest. It is the one used: the types are
+a few hundred lines ported from PyYAML, and only the syntax can differ. It is
+young, with a dozen releases since October 2026, three of them breaking, so
+only <code>front_matter/compose.rs</code> uses it.</p>
+</li>
+<li><p><strong><code>saphyr</code></strong> and <strong><code>serde-saphyr</code></strong> give values with types of their own choice,
+after YAML 1.2, where <code>yes</code> is a text. An alias is copied out.</p>
+</li>
+<li><p><strong><code>granit-parser</code></strong>, beneath <code>serde-saphyr</code>, gives events as well, but is three
+times the code.</p>
+</li>
+<li><p><strong><code>yaml-rust2</code></strong>, which <code>saphyr</code> was forked from, says where an event starts
+but not where it ends, and gains nothing over the fork.</p>
+</li>
+<li><p><strong><code>serde_yaml</code></strong> is deprecated, and <code>serde_yaml_ng</code> had no release since 2024.</p>
+</li>
+<li><p><strong>The reader of directive options</strong> (<code>fence_block/yaml</code>) knows one level of
+<code>name: value</code>, no lists. MyST-Parser has two readers as well.</p>
+</li>
+</ul>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>Every directive and role works in <code>.md</code> when it works in <code>.rst</code>. A new one
+needs no Markdown code, and fails a test if it has no MyST spelling.</p>
+</li>
+<li><p>The <code>.ast</code> of an RST document does not change for nested inline content, and
+neither does its HTML: content that is one text, all that RST writes in
+emphasis or a link, is stored as a string, and only other content as a list.</p>
+</li>
+<li><p>The parser depends on <code>saphyr-parser</code> for front matter (see above), which
+brings <code>arraydeque</code>; <code>thiserror</code> was there.</p>
+</li>
+<li><p>A project mixing formats can move one page at a time.</p>
+</li>
+<li><p>MyST-Parser’s <code>{figure-md}</code> directive and <code>{sub-ref}</code> role are not in the
+registries rinx has, and are reported as unknown until the parity audit
+decides on them.</p>
+</li>
+</ul>
+<h3 id="how-parity-is-measured">How parity is measured</h3>
+<ol class="arabic period">
+<li><p><strong>The twin test.</strong> Driven by the registries, not by a list of its own: each
+directive, role, domain object, scope directive and entity directive is
+written in RST and in MyST, and must give the same AST, positions aside. It
+has no list of exceptions.</p>
+</li>
+<li><p><strong>The CommonMark suite.</strong> Every example of the specification passes in
+<code>rinx_markdown</code>, through an HTML writer that exists only in the tests. The
+examples are CC-BY-SA, so they stay out of the published crate.</p>
+</li>
+<li><p><strong>MyST-Parser’s fixtures.</strong> Each passes, or is listed with a reason.</p>
+</li>
+<li><p><strong>Property tests and fuzzing.</strong> The tree is compared with
+<code>pulldown-cmark</code>’s; no input may panic, and long pathological ones must
+parse in linear time.</p>
+</li>
+<li><p><strong>Two corpora in CI</strong>: MyST-Parser’s documentation, the reference dialect,
+and mystmd’s. Each remaining warning is classified as mystmd-only,
+unsupported in RST too, or a filed issue.</p>
+</li>
+<li><p><strong>The build and the editor agree.</strong> <code>lsp_parity.rs</code> and
+<code>ast_round_trip.rs</code> cover <code>.md</code> files.</p>
+</li>
+</ol>
+<h2 id="amendment-the-decision-records-are-pages">Amendment: the decision records are pages</h2>
+<p>These records are the pages of <code>docs/decisions/</code>, a library of its own, below
+“Development” in the navigation. They stay ordinary Markdown for GitHub:</p>
+<ul>
+<li><p>A record links to another by its relative path, ending in <code>.md</code>, and to a
+source file or a note in <code>docs/dev/</code> by its URL on GitHub.</p>
+</li>
+<li><p>The toctree of <code>index.md</code> gives each record a short name and ends in <code>*</code>, so a
+new record is on the site without being listed.</p>
+</li>
+<li><p>The library’s <code>rinx_parser.toml</code> leaves them out of the search
+(ADR-053, §7).</p>
+</li>
+</ul>
+<p><code>docs/dev/</code> is not on the site.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="053-search.html">&larr; 53. Site search: a symbol index of our own, and Pagefind for full text</a>
+        
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
