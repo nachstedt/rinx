@@ -3,8 +3,10 @@
 use super::line_marks::{LineMarks, skip_indentation};
 use super::rule::Interrupted;
 use super::state::State;
+use super::task;
 use super::tokenize::{Content, read_container};
 use crate::characters::is_space;
+use crate::options::Feature;
 use crate::tree::{BlockKind, Bullet, Delimiter, List, ListItem, ListKind};
 
 /// The most digits of an item's number.
@@ -137,11 +139,17 @@ fn read_item<'a>(
     let written = state.slice(line, outside.content, marker_end);
     let (inside, indent) = inside_item(state.source, outside, marker.length);
 
+    let task = state
+        .syntax
+        .has(Feature::TaskList)
+        .then(|| task::opening(state.slice(line, inside.content, inside.end)))
+        .flatten();
+
     state.layers.replace(line, inside);
     let list_indent = state.list_indent.replace(state.block_indent);
     let block_indent = std::mem::replace(&mut state.block_indent, indent);
 
-    let content = if inside.is_blank() && state.is_blank(line + 1) {
+    let mut content = if inside.is_blank() && state.is_blank(line + 1) {
         // Text below the blank line is outside the item, however far it is
         // indented.
         state.line = end.min(line + 2);
@@ -156,6 +164,7 @@ fn read_item<'a>(
     let item = ListItem {
         lines: line..state.line,
         marker: written,
+        task: task.and_then(|task| task::detach(task, &mut content.blocks)),
         blocks: content.blocks,
     };
     (item, content.tight)

@@ -119,6 +119,7 @@ mod tests {
         let mut nodes = vec![Node::BulletList {
             bullet: '-',
             items: vec![ListItem {
+                checkbox: None,
                 nodes: vec![index_directive()],
                 block: None,
             }],
@@ -228,6 +229,7 @@ mod tests {
             Node::BulletList {
                 bullet: '-',
                 items: vec![ListItem {
+                    checkbox: None,
                     nodes: vec![index_directive()],
                     block: None,
                 }],

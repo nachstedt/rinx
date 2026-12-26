@@ -28,7 +28,7 @@ impl Source<'_> {
             // Markers that lost their effect are in no node.
             let is_whole = inlines.too_deep.is_none();
             if let Some(span) = inlines.too_deep {
-                assert!(["*", "_", "["].contains(&self.first(span)), "{span:?}");
+                assert!(["*", "_", "~", "["].contains(&self.first(span)), "{span:?}");
             }
             let content = ZeroBasedSpan { start, end };
             let mut at = start;
@@ -91,6 +91,10 @@ impl Source<'_> {
             }
             InlineKind::Emphasis(content) => self.check_emphasis(span, 1, content, is_whole),
             InlineKind::Strong(content) => self.check_emphasis(span, 2, content, is_whole),
+            InlineKind::Strikethrough(content) => {
+                let is_double = self.from(span.start).starts_with("~~");
+                self.check_emphasis(span, 1 + usize::from(is_double), content, is_whole);
+            }
             InlineKind::Link(link) => self.check_link(span, "[", link, is_whole),
             // What is too deep in a description is not reported.
             InlineKind::Image(link) => self.check_link(span, "![", link, false),
@@ -145,7 +149,7 @@ impl Source<'_> {
     ) {
         let marker = self.first(span).repeat(width);
         assert!(
-            ["*", "_", "**", "__"].contains(&marker.as_str()),
+            ["*", "_", "**", "__", "~", "~~"].contains(&marker.as_str()),
             "{span:?}"
         );
         self.check_ends(span, &marker, &marker);

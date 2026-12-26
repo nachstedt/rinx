@@ -73,6 +73,10 @@ fn add_blocks(blocks: &[Block], depth: usize, outline: &mut Vec<String>) {
                 let spacing = if list.tight { "tight" } else { "loose" };
                 format!("list {marker} {spacing} {lines}")
             }
+            BlockKind::DefinitionList(list) => {
+                let spacing = if list.tight { "tight" } else { "loose" };
+                format!("definitions {spacing} {lines}")
+            }
             BlockKind::Html(text) => with_text("html", text),
             BlockKind::FrontMatter(found) => with_text("front matter", &found.content),
             BlockKind::Table(table) => {
@@ -99,13 +103,29 @@ fn add_blocks(blocks: &[Block], depth: usize, outline: &mut Vec<String>) {
             BlockKind::List(list) => {
                 for item in &list.items {
                     let lines = &item.lines;
+                    let task = item.task.map(|task| format!(" {}", task.marker.text));
                     outline.push(format!(
-                        "{}item {}-{}",
+                        "{}item {}-{}{}",
                         " ".repeat(depth + 1),
                         lines.start,
-                        lines.end
+                        lines.end,
+                        task.unwrap_or_default()
                     ));
                     add_blocks(&item.blocks, depth + 2, outline);
+                }
+            }
+            BlockKind::DefinitionList(list) => {
+                let indentation = " ".repeat(depth + 1);
+                for item in &list.items {
+                    outline.push(format!("{indentation}term {:?}", item.term.joined()));
+                    for found in &item.definitions {
+                        let (marker, lines) = (found.marker.text, &found.lines);
+                        outline.push(format!(
+                            "{indentation}definition {marker} {}-{}",
+                            lines.start, lines.end
+                        ));
+                        add_blocks(&found.blocks, depth + 2, outline);
+                    }
                 }
             }
             _ => {}

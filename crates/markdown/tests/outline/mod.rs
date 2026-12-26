@@ -6,8 +6,8 @@ mod markup;
 
 use markup::Markup;
 use rinx_markdown::{
-    Alignment, Block, BlockKind, Document, LinkDefinitions, List, ListKind, Syntax, Table,
-    TableRow, Text, normalize_link,
+    Alignment, Block, BlockKind, DefinitionList, Document, LinkDefinitions, List, ListKind, Syntax,
+    Table, TableRow, Text, normalize_link,
 };
 
 /// One line per block of `document`, indented below the block around it, and
@@ -67,6 +67,7 @@ impl Outline {
                 BlockKind::BlockQuote(_) => ("quote".to_string(), None),
                 BlockKind::Alert(found) => (format!("alert {:?}", found.kind).to_lowercase(), None),
                 BlockKind::List(list) => (format!("list {}", marker(list.kind)), None),
+                BlockKind::DefinitionList(_) => ("definitions".to_string(), None),
                 BlockKind::Html(text) => ("html".to_string(), Some(text)),
                 BlockKind::FrontMatter(found) => ("front_matter".to_string(), Some(&found.content)),
                 BlockKind::Table(_) => ("table".to_string(), None),
@@ -87,6 +88,7 @@ impl Outline {
                 BlockKind::Alert(found) => self.add_blocks(&found.blocks, false, depth + 1),
                 BlockKind::Footnote(found) => self.add_blocks(&found.blocks, false, depth + 1),
                 BlockKind::List(list) => self.add_items(list, depth + 1),
+                BlockKind::DefinitionList(list) => self.add_definitions(list, depth + 1),
                 BlockKind::Table(table) => {
                     for row in std::iter::once(&table.head).chain(&table.rows) {
                         self.add_row(row, table, depth + 1);
@@ -100,9 +102,29 @@ impl Outline {
     /// Adds the items of `list`, which stand inside `depth` blocks.
     fn add_items(&mut self, list: &List, depth: usize) {
         for item in &list.items {
-            let kind = format!("item {}", item.marker.text);
+            let task = item
+                .task
+                .map(|task| if task.is_done { " [x]" } else { " [ ]" });
+            let kind = format!("item {}{}", item.marker.text, task.unwrap_or_default());
             self.add(&kind, &item.lines, None, depth);
             self.add_blocks(&item.blocks, list.tight, depth + 1);
+        }
+    }
+
+    /// Adds the terms of `list`, which stand inside `depth` blocks, and their
+    /// definitions. The plugin does not say where these start.
+    fn add_definitions(&mut self, list: &DefinitionList, depth: usize) {
+        let indentation = " ".repeat(depth);
+        for item in &list.items {
+            let line = item.term.lines().first().map_or(0, |line| line.slice.line);
+            let term = quoted(&item.term.joined());
+            self.lines.push(format!("{indentation}term {line} {term}"));
+            self.add_markup(&item.term, depth);
+            for definition in &item.definitions {
+                let end = definition.lines.end;
+                self.lines.push(format!("{indentation}definition -{end}"));
+                self.add_blocks(&definition.blocks, list.tight, depth + 1);
+            }
         }
     }
 

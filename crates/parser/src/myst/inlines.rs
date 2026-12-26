@@ -104,6 +104,7 @@ pub(crate) fn markdown_name(nodes: &[InlineNode]) -> String {
             // Their content follows as nodes of its own.
             | InlineNode::Emphasis(_)
             | InlineNode::Strong(_)
+            | InlineNode::Strikethrough(_)
             | InlineNode::Hyperlink { .. } => String::new(),
             // Without a text, only a file has something to show already.
             InlineNode::MarkdownLink(link) => match &link.target {
@@ -157,6 +158,7 @@ impl<'t> InlineText<'t> {
             InlineKind::Code(code) => InlineNode::Literal(code.content.clone()),
             InlineKind::Emphasis(content) => InlineNode::Emphasis(self.nodes(content)),
             InlineKind::Strong(content) => InlineNode::Strong(self.nodes(content)),
+            InlineKind::Strikethrough(content) => InlineNode::Strikethrough(self.nodes(content)),
             InlineKind::Link(link) => self.link(link, inline.span),
             InlineKind::Image(link) => self.image(link, inline.span),
             InlineKind::Autolink(autolink) => self.autolink(autolink, inline.span),

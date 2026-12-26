@@ -27,8 +27,10 @@ incompatible ways.
   MyST-Parser's `heading_anchors`, `heading_slug_func`,
   `heading_anchors_html_ids`, `all_links_external`, `disable_syntax`,
   `number_code_blocks` and `title_to_header`, and a page sets its own under `myst:`
-  in its front matter. `enable_extensions` turns on `alert` (`> [!NOTE]`) and
-  `colon_fence` (`:::{note}`, with `colon_fence_exact_match`).
+  in its front matter. `enable_extensions` turns on `alert` (`> [!NOTE]`),
+  `colon_fence` (`:::{note}`, with `colon_fence_exact_match`), `deflist`,
+  `strikethrough` (`~~old~~`, with `strikethrough_single_tilde`) and `tasklist`
+  (`- [ ] todo`, with `enable_checkboxes`).
 - `:parser:` of `.. include::` and `{include}`, so that a page can include a file
   of the other format: `:parser: myst` or `:parser: rst`.
   `include.unknown-parser` reports a name that is neither.

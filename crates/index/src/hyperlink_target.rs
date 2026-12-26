@@ -338,6 +338,7 @@ mod tests {
         let nodes = vec![Node::BulletList {
             bullet: '-',
             items: vec![ListItem {
+                checkbox: None,
                 nodes: vec![external("Python", "https://python.org")],
                 block: None,
             }],

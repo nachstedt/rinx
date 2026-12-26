@@ -740,6 +740,33 @@ tbody.modindex-group:has(.modindex-toggle:not(:checked)) tr.modindex-submodule {
   margin-bottom: 0.5rem;
 }
 
+/* A task has its box where the bullet of another item is, or behind its
+   number. */
+.document ul > li.task-list-item {
+  list-style: none;
+}
+
+.document .task-list-item-checkbox {
+  margin-right: 0.35em;
+}
+
+.document ul > li.task-list-item > p > .task-list-item-checkbox:first-child {
+  margin-left: -1.35em;
+}
+
+/* The definition list of a Markdown page. */
+.document dl.myst {
+  margin-bottom: 1.5rem;
+}
+
+.document dl.myst > dt {
+  font-weight: 600;
+}
+
+.document dl.myst > dd {
+  margin-left: 2rem;
+}
+
 /* Enumerated lists carry two classes: the enumeration sequence and the
    punctuation format. The sequence picks the glyphs. */
 .document ol.arabic { list-style-type: decimal; }

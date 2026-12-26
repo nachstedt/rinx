@@ -3,14 +3,26 @@
 //! the document must read back from its `.ast`.
 //!
 //! The input is one text, cut at each [`SEPARATOR`]: the page, read once as
-//! Markdown and once as reStructuredText, and then [`NAMES`].
+//! Markdown and once as reStructuredText, and then [`NAMES`]. Half of the inputs
+//! are read with every extension of Markdown.
 
 #![no_main]
+
+use std::sync::LazyLock;
 
 use libfuzzer_sys::fuzz_target;
 use rinx_ast::{Document, Domain, Node, Span, resolve_from_document};
 use rinx_markdown::normalize;
-use rinx_parser::{LoadedFile, ParseCtx, ParseFileLoader, parse};
+use rinx_parser::{LoadedFile, ParseCtx, ParseFileLoader, ParserConfig, load_parser_config, parse};
+
+/// A configuration with every extension rinx has.
+static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
+    let extensions = "[myst]\nenable_checkboxes = true\nstrikethrough_single_tilde = true\n\
+                      title_to_header = true\n\
+                      enable_extensions = [\"alert\", \"colon_fence\", \"deflist\", \
+                      \"strikethrough\", \"tasklist\"]\n";
+    load_parser_config(extensions).expect("a valid configuration")
+});
 
 /// A character no document needs, so that every cut is one the fuzzer made.
 const SEPARATOR: char = '\x1c';
@@ -75,7 +87,12 @@ fuzz_target!(|input: &str| {
             texts: input.split(SEPARATOR).collect(),
         };
         let page = files.text(path).expect("the page");
-        let parsed = parse(path, page, &ParseCtx::new(Domain::Py, &files));
+        let ctx = ParseCtx::new(Domain::Py, &files);
+        let ctx = match input.len() % 2 {
+            0 => ctx,
+            _ => ctx.with_parser_config(&EXTENDED),
+        };
+        let parsed = parse(path, page, &ctx);
         let document = &parsed.document;
         let reported = document.diagnostics.iter().filter_map(|found| found.span);
         let blocks = parsed.source_map.syntax.blocks.iter();

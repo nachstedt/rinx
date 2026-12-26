@@ -151,6 +151,21 @@ fn test_time_grows_with_the_length_of_the_text() {
             "> > [!NOTE]\n> > ```\nb\n",
         ),
         ("an alert that is none", "> [!NOTE", " "),
+        ("definitions", "", "a\n: b\n"),
+        ("definitions of one term", "a\n", ": b\n"),
+        ("loose definitions", "a\n", "\n: b\n"),
+        ("definitions in one another", "a\n", ": a\n  "),
+        ("one deep definition", "a\n", ": "),
+        ("terms without a definition", "", "a\n\n"),
+        ("quotes that end early in definitions", "", "a\n: > ```\n"),
+        (
+            "quotes that end early at a definition",
+            "a\n: b\n",
+            "\n  > ```\n: c\n",
+        ),
+        ("tasks", "", "- [ ] a\n"),
+        ("tasks with nothing to do", "", "- [x] \n"),
+        ("a task with blank lines", "- [x] \n", "  \n"),
     ];
 
     for (name, start, repeated) in cases {
@@ -281,6 +296,14 @@ fn test_time_to_read_repeated_markup_grows_with_its_length() {
         "{a}",
         "{a}`",
         "{a}``b`",
+        "~~a~~ ",
+        "~a~",
+        "~~a ~b ",
+        "~~a",
+        "~",
+        "a~~~",
+        "*~~",
+        "~~a*b",
     ];
     for piece in repeated {
         assert_inlines_grow_with_length(piece, |length| piece.repeat(length / piece.len()));

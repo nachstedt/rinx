@@ -1,11 +1,13 @@
 //! What Markdown can write and reStructuredText cannot, from the `.ast` to the
 //! page: raw HTML, hard line breaks, links that name nothing, titles of links
-//! and images, aligned cells, and blocks in a `<div>`. The documents are made by hand.
+//! and images, aligned cells, blocks in a `<div>`, struck text,
+//! tasks and terms with several definitions. The documents are made by hand.
 
 use rinx_analyzer::{IndexSettings, build_project_index_reporting};
 use rinx_ast::{
-    AdvisoryTitle, AssetUri, Contents, Directive, Document, HyperlinkTarget, ImageOptions,
-    InlineNode, LinkAddress, Node, TableAlign, TableCell, TableRow, TargetName, explicit_targets,
+    AdvisoryTitle, AssetUri, Checkbox, Contents, DefinitionListItem, Directive, Document,
+    HyperlinkTarget, ImageOptions, InlineNode, LinkAddress, ListItem, Node, TableAlign, TableCell,
+    TableRow, TargetName, explicit_targets,
 };
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
@@ -251,6 +253,64 @@ fn test_a_container_shows_its_blocks_and_defines_what_they_do() {
         html,
         "<div class=\"a docutils\">\n<a id=\"b\"></a>\n<p>In it.</p>\n</div>\n"
     );
+}
+
+#[test]
+fn test_struck_text_is_text_everywhere_but_on_the_page() {
+    // Given
+    let struck = InlineNode::Strikethrough(vec![text("old"), InlineNode::LineBreak, text("way")]);
+
+    // When
+    let document = read_back(vec![heading(1, vec![text("The "), struck])]);
+    let index = index_of(&document);
+    let html = rinx_renderer::render(&document, &index, "page.md").html;
+
+    // Then
+    assert!(html.contains("The <s>old<br />\nway</s></h1>"), "{html}");
+    assert_eq!(index.document_title("page.md"), Some("The old way"));
+}
+
+#[test]
+fn test_tasks_and_further_definitions_define_what_they_hold() {
+    // Given
+    let target = |name| Node::Target {
+        name: TargetName::new(name).into(),
+        destination: None,
+        block: None,
+    };
+    let checkbox = Checkbox {
+        is_checked: true,
+        is_enabled: false,
+    };
+    let list = Node::BulletList {
+        bullet: '-',
+        items: vec![ListItem {
+            checkbox: Some(checkbox),
+            nodes: vec![Node::paragraph(vec![text("Done.")]), target("a")],
+            block: None,
+        }],
+    };
+    let terms = Node::DefinitionList {
+        classes: vec!["myst".to_string()],
+        items: vec![DefinitionListItem {
+            term: vec![text("Term")],
+            definition: vec![target("b")],
+            further_definitions: vec![vec![target("c")], vec![target("d")]],
+            block: None,
+        }],
+    };
+
+    // When
+    let document = read_back(vec![list, terms]);
+    let html = rinx_renderer::render(&document, &index_of(&document), "page.md").html;
+
+    // Then
+    assert_eq!(explicit_targets(&document.nodes).len(), 4);
+    assert!(html.contains("type=\"checkbox\">Done.</p>"), "{html}");
+    assert!(html.contains("<dl class=\"myst\">"), "{html}");
+    for name in ["a", "b", "c", "d"] {
+        assert!(html.contains(&format!("<a id=\"{name}\">")), "{html}");
+    }
 }
 
 #[test]

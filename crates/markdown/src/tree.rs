@@ -75,6 +75,8 @@ pub enum BlockKind<'a> {
     Alert(Alert<'a>),
     /// A bullet or numbered list.
     List(List<'a>),
+    /// Terms with their definitions.
+    DefinitionList(DefinitionList<'a>),
     /// Lines of raw HTML.
     Html(Text<'a>),
     /// Metadata at the start of the document.
@@ -326,6 +328,48 @@ pub struct ListItem<'a> {
     /// The lines it covers, which may include blank lines below it.
     pub lines: Range<usize>,
     /// Its bullet, or its number with the delimiter.
+    pub marker: Slice<'a>,
+    /// The box to check off at its start, if it has one.
+    pub task: Option<Task<'a>>,
+    /// What it holds. The first block is a paragraph if there is a `task`,
+    /// whose text is without it and may be empty.
+    pub blocks: Vec<Block<'a>>,
+}
+
+/// What makes an item of a list a task.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Task<'a> {
+    /// `[ ]`, `[x]` or `[X]`.
+    pub marker: Slice<'a>,
+    /// Whether it is checked off.
+    pub is_done: bool,
+}
+
+/// Terms with their definitions.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DefinitionList<'a> {
+    /// Whether the paragraphs directly in the definitions are plain text, as
+    /// [`List::tight`] says for those of a list.
+    pub tight: bool,
+    /// The terms, of which there is at least one.
+    pub items: Vec<DefinedTerm<'a>>,
+}
+
+/// A term with its definitions.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DefinedTerm<'a> {
+    /// The term, one line.
+    pub term: Text<'a>,
+    /// What stands below, at least one.
+    pub definitions: Vec<Definition<'a>>,
+}
+
+/// One definition of a [`DefinedTerm`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Definition<'a> {
+    /// The lines it covers, which may include blank lines below it.
+    pub lines: Range<usize>,
+    /// The `:` or `~` before it.
     pub marker: Slice<'a>,
     /// What it holds.
     pub blocks: Vec<Block<'a>>,

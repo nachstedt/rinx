@@ -53,3 +53,13 @@
 "% noqa: all"
 "---"
 "\x09"
+# Front matter, and the optional syntax.
+"---\x0amyst:\x0a  title_to_header: true\x0a---\x0a"
+"title: a\x0a"
+":::{include} a.md"
+":::a"
+":::"
+"> [!NOTE]\x0a"
+": "
+"- [ ] "
+"~~"

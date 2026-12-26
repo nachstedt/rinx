@@ -5,12 +5,20 @@ use rinx_ast::{Diagnostic, InlineNode, Node, Position, for_each_inline_node_mut}
 use crate::context::ParseCtx;
 use crate::{Parsed, load_parser_config, parse, parse_document, unplaced};
 
-/// `text`, a Markdown document, read with every extension.
-fn parse_extended(text: &str) -> Parsed {
-    let extensions = "[myst]\nenable_extensions = [\"alert\", \"colon_fence\"]\n";
-    let config = load_parser_config(extensions).expect("a valid configuration");
+/// `text`, a Markdown document, read with `settings`, lines of a `[myst]`
+/// table.
+pub(super) fn parse_with(settings: &str, text: &str) -> Parsed {
+    let config = load_parser_config(&format!("[myst]\n{settings}"));
+    let config = config.expect("a valid configuration");
     let ctx = ParseCtx::default().with_parser_config(&config);
     parse("a.md", text, &ctx)
+}
+
+/// `text`, a Markdown document, read with every extension.
+fn parse_extended(text: &str) -> Parsed {
+    let extensions = "enable_extensions = [\"alert\", \"colon_fence\", \"deflist\", \
+                      \"strikethrough\", \"tasklist\"]\n";
+    parse_with(extensions, text)
 }
 
 /// The nodes of `text`, a Markdown document read with every extension, none of

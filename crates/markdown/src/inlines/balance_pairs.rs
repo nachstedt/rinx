@@ -1,23 +1,29 @@
-//! Finding the pairs among the delimiters of emphasis (markdown-it's
+//! Finding the pairs among the delimiters of emphasis and struck text (markdown-it's
 //! `balance_pairs`).
 
-/// A character that marks emphasis.
+/// A character that marks emphasis or struck text.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Marker {
     Asterisk,
     Underscore,
+    Tilde,
 }
 
 /// How many markers there are.
-const MARKERS: usize = 2;
+const MARKERS: usize = 3;
 
-/// One character of a run of `*` or `_`.
+/// One character of a run of `*` or `_`, or one or two of `~`.
 #[derive(Debug, Clone)]
 pub(super) struct Delimiter {
     pub(super) marker: Marker,
     /// Its byte in the text.
     pub(super) at: usize,
-    /// How many characters its run has.
+    /// How many characters it has.
+    pub(super) width: usize,
+    /// Whether a `~` of its run that belongs to no delimiter stands before it.
+    pub(super) behind_one: bool,
+    /// How many characters its run has. 0 for `~`, whose pairs the "rule of 3"
+    /// does not limit.
     pub(super) run_length: usize,
     /// Whether emphasis may start with it. No longer once it has closed some.
     pub(super) opens: bool,
@@ -39,7 +45,7 @@ impl Delimiter {
 
     /// Whether `self` stands right behind `before`, which is the same marker.
     pub(super) fn follows(&self, before: &Self) -> bool {
-        self.marker == before.marker && self.at == before.at + 1
+        self.marker == before.marker && self.at == before.at + before.width
     }
 }
 
@@ -128,6 +134,8 @@ mod tests {
                         _ => Marker::Underscore,
                     },
                     at: index * 100 + offset,
+                    width: 1,
+                    behind_one: false,
                     run_length: run.len(),
                     opens,
                     closes,

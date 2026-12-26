@@ -1,15 +1,26 @@
-//! Any text as a Markdown document: it must never panic, what is reported must
-//! be at a place of the text, the document must read back from its `.ast`, and no
-//! link or image of it may lead a browser to a script, a local file or a page
-//! made of data.
+//! Any text as a Markdown document, half of them with every extension: it must
+//! never panic, what is reported must be at a place of the text, the document
+//! must read back from its `.ast`, and no link or image of it may lead a browser
+//! to a script, a local file or a page made of data.
 
 #![no_main]
+
+use std::sync::LazyLock;
 
 use libfuzzer_sys::fuzz_target;
 use rinx_ast::{Document, HyperlinkTarget, InlineNode, Node, for_each_inline_list, inline_nodes};
 use rinx_index::ProjectIndex;
 use rinx_markdown::normalize;
-use rinx_parser::ParseCtx;
+use rinx_parser::{ParseCtx, ParserConfig, load_parser_config};
+
+/// A configuration with every extension rinx has.
+static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
+    let extensions = "[myst]\nenable_checkboxes = true\nstrikethrough_single_tilde = true\n\
+                      title_to_header = true\n\
+                      enable_extensions = [\"alert\", \"colon_fence\", \"deflist\", \
+                      \"strikethrough\", \"tasklist\"]\n";
+    load_parser_config(extensions).expect("a valid configuration")
+});
 
 /// The links and images that `document` writes in the syntax of Markdown, each
 /// without its text. Raw HTML, directives and roles are the author's own.
@@ -53,7 +64,11 @@ fn is_dangerous(value: &str) -> bool {
 }
 
 fuzz_target!(|text: &str| {
-    let document = rinx_parser::parse("fuzz.md", text, &ParseCtx::default()).document;
+    let ctx = match text.len() % 2 {
+        0 => ParseCtx::default(),
+        _ => ParseCtx::default().with_parser_config(&EXTENDED),
+    };
+    let document = rinx_parser::parse("fuzz.md", text, &ctx).document;
     // The grammar takes a lone carriage return for a line's end, too.
     let ends = normalize(text).matches('\n').count();
     let lines = u32::try_from(ends + 1).expect("a short text");

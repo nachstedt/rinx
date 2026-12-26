@@ -32,7 +32,7 @@ fn outline(nodes: &[Node]) -> Vec<String> {
                     .collect();
                 format!("list({})", items.join(" / "))
             }
-            Node::DefinitionList { items } => {
+            Node::DefinitionList { items, .. } => {
                 let items: Vec<String> = items
                     .iter()
                     .map(|i| outline(&i.definition).join(" | "))

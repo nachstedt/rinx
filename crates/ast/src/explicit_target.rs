@@ -415,6 +415,7 @@ mod tests {
             Node::BulletList {
                 bullet: '-',
                 items: vec![ListItem {
+                    checkbox: None,
                     nodes: vec![embedded("Guide", "https://guide.example")],
                     block: None,
                 }],

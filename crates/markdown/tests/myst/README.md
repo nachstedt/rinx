@@ -1,14 +1,15 @@
 # The syntax of MyST
 
-`tables.md`, `alerts.md` and `disable_code_block.md` are from
+`tables.md`, `alerts.md`, `strikethrough.md`, `strikethrough_single_tilde.md`,
+`tasklists.md` and `disable_code_block.md` are from
 [markdown-it-py](https://github.com/executablebooks/markdown-it-py) 4.4.0
-(`tests/test_port/fixtures/`), `myst_block.md`, `myst_role.md` and
-`colon_fence.md` are from
+(`tests/test_port/fixtures/`), `myst_block.md`, `myst_role.md`,
+`colon_fence.md` and `deflist.md` are from
 [mdit-py-plugins](https://github.com/executablebooks/mdit-py-plugins) 0.8.0
 (`tests/fixtures/`), all unchanged, but for the settings in the titles of
-`disable_code_block.md`, and under the MIT licence, but for the cases
-of `tables.md` that are from the GFM specification: these are under CC-BY-SA 4.0
-(`THIRD_PARTY.md`).
+`disable_code_block.md` and the title of the first case of `strikethrough.md`,
+and under the MIT licence, but for the cases of `tables.md` that are from the
+GFM specification: these are under CC-BY-SA 4.0 (`THIRD_PARTY.md`).
 Each case is a title, a text and its HTML, with a `.` on the lines around and
 between the last two.
 
@@ -144,10 +145,22 @@ def outline(text, title="", max_nesting=1000):
         elif kind in ("th_open", "td_open"):
             align = token.attrs.get("style", "").removeprefix("text-align:")
             texts = f"cell {align}".rstrip()
+        elif kind == "dt_open":
+            texts = "term"
+        elif kind == "dl_open":
+            add("definitions", token)
+            depth += 1
+        elif kind == "dd_open":
+            # Its first line may be that of the term.
+            lines.append(f"{' ' * depth}definition -{token.map[1]}")
+            depth += 1
         elif kind == "inline" and title:
             pass
         elif kind == "inline":
-            add(texts, token, token.content)
+            if texts == "term":
+                lines.append(f"{' ' * depth}term {token.map[0]} {quoted(token.content)}")
+            else:
+                add(texts, token, token.content)
             lines.append(f"{' ' * depth}= {markup(token.children)}".rstrip())
         elif kind == "hr":
             add("hr", token)
@@ -179,11 +192,12 @@ def outline(text, title="", max_nesting=1000):
             add(f"list {start}{token.markup}", token)
             depth += 1
         elif kind == "list_item_open":
-            add(f"item {token.info}{token.markup}", token)
+            task = {None: "", True: " [x]", False: " [ ]"}[token.meta.get("checked")]
+            add(f"item {token.info}{token.markup}{task}", token)
             depth += 1
         elif kind in ("thead_open", "tbody_open", "thead_close", "tbody_close"):
             pass
-        elif kind in ("paragraph_close", "heading_close", "th_close", "td_close"):
+        elif kind in ("paragraph_close", "heading_close", "th_close", "td_close", "dt_close"):
             pass
         elif kind.endswith("_close"):
             depth -= 1

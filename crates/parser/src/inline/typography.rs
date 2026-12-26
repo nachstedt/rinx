@@ -40,7 +40,9 @@ fn typeset_nodes_after(nodes: &mut [InlineNode], mut before: char) {
 /// `:download:`, `:program:`) stays as written.
 fn typeset_node(node: &mut InlineNode, before: char) {
     match node {
-        InlineNode::Emphasis(content) | InlineNode::Strong(content) => {
+        InlineNode::Emphasis(content)
+        | InlineNode::Strong(content)
+        | InlineNode::Strikethrough(content) => {
             typeset_nodes_after(content, before);
         }
         InlineNode::Text(text)
@@ -562,12 +564,14 @@ mod tests {
         let anonymous = |text| InlineNode::AnonymousReference { text, span: None };
         let emphasis = |text| InlineNode::Emphasis(vec![InlineNode::Text(text)]);
         let strong = |text| InlineNode::Strong(vec![InlineNode::Text(text)]);
+        let struck = |text| InlineNode::Strikethrough(vec![InlineNode::Text(text)]);
 
         // When / Then
         for prose in [
             InlineNode::Text,
             emphasis,
             strong,
+            struck,
             InlineNode::TitleReference,
             script,
             anonymous,

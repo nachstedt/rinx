@@ -108,7 +108,7 @@ fn test_each_definition_list_item_records_its_lines_from_its_term() {
     let (doc, map) = crate::parse_placed("test.rst", input);
 
     // Then
-    let Node::DefinitionList { items } = &doc.nodes[0] else {
+    let Node::DefinitionList { items, .. } = &doc.nodes[0] else {
         panic!("expected a definition list, found {:?}", doc.nodes[0]);
     };
     let lines: Vec<_> = items

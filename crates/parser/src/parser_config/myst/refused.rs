@@ -62,8 +62,6 @@ pub(super) const SETTINGS: &[(&str, Refusal)] = &[
         "mathjax_classes",
         Refusal::Never("rinx writes MathML and needs no MathJax"),
     ),
-    ("enable_checkboxes", Refusal::Step(14)),
-    ("strikethrough_single_tilde", Refusal::Step(14)),
     (
         "suppress_warnings",
         Refusal::Never("a comment `% noqa: code` above a block suppresses its diagnostics"),
@@ -81,7 +79,6 @@ pub(super) const EXTENSIONS: &[(&str, Refusal)] = &[
         Refusal::Never("MyST-Parser gives it up in favour of `attrs_inline`"),
     ),
     ("attrs_inline", Refusal::Step(17)),
-    ("deflist", Refusal::Step(14)),
     ("dollarmath", Refusal::Step(15)),
     (
         "fieldlist",
@@ -97,9 +94,7 @@ pub(super) const EXTENSIONS: &[(&str, Refusal)] = &[
         Refusal::Never("rinx reads no `§1.2` as a link to a section"),
     ),
     ("smartquotes", Refusal::Step(16)),
-    ("strikethrough", Refusal::Step(14)),
     ("substitution", Refusal::Step(16)),
-    ("tasklist", Refusal::Step(14)),
 ];
 
 /// Why a rule by which markdown-it puts its text together stays.
@@ -112,7 +107,6 @@ pub(super) const RULES: &[(&str, Refusal)] = &[
     ("attr", Refusal::Step(17)),
     ("balance_pairs", NOT_SYNTAX),
     ("block", NOT_SYNTAX),
-    ("deflist", Refusal::Step(14)),
     (
         "fieldlist",
         Refusal::Never("rinx does not have the extension either"),
@@ -134,7 +128,6 @@ pub(super) const RULES: &[(&str, Refusal)] = &[
     ),
     ("smartquotes", Refusal::Step(16)),
     ("span", Refusal::Step(17)),
-    ("strikethrough", Refusal::Step(14)),
     ("substitution_block", Refusal::Step(16)),
     ("substitution_inline", Refusal::Step(16)),
     ("text", NOT_SYNTAX),

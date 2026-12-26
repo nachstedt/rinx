@@ -6,7 +6,8 @@ The files beside this one are from
 (`THIRD_PARTY.md`). Each case of a `.md` file is a title, a text and docutils'
 nodes, with a `.` on the lines around and between the last two.
 `syntax_extensions.md` has the cases of `docutil_syntax_extensions.txt` about the
-extensions rinx has.
+extensions rinx has. `definition_lists.md` and `containers.md` are about one
+each.
 
 `../myst_fixtures.rs` compares them with the nodes of rinx, and lists the cases
 that differ with the reason. A step that adds syntax takes its cases off the list,

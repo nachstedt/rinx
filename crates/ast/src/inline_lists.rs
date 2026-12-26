@@ -52,10 +52,13 @@ macro_rules! inline_list_walker {
                             $walk(& $($m)? item.nodes, visit);
                         }
                     }
-                    Node::DefinitionList { items } => {
+                    Node::DefinitionList { items, .. } => {
                         for item in items {
                             visit(& $($m)? item.term);
                             $walk(& $($m)? item.definition, visit);
+                            for definition in & $($m)? item.further_definitions {
+                                $walk(definition, visit);
+                            }
                         }
                     }
                     Node::OptionList { items } => {
@@ -280,7 +283,9 @@ mod tests {
                 block: None,
             },
             Node::DefinitionList {
+                classes: Vec::new(),
                 items: vec![DefinitionListItem {
+                    further_definitions: Vec::new(),
                     term: text("term"),
                     definition: vec![Node::paragraph(text("definition"))],
                     block: None,

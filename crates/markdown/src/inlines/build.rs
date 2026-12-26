@@ -7,7 +7,7 @@
 use std::ops::Range;
 
 use super::backticks;
-use super::emphasis::{Role, Strength};
+use super::emphasis::{Effect, Role};
 use super::link::{Target, Written};
 use super::state::{LinkKind, Token, TokenKind};
 use crate::definitions::LinkTitle;
@@ -74,7 +74,7 @@ struct Kept<'a> {
 }
 
 enum ContainerKind {
-    Emphasis(Strength),
+    Marked(Effect),
     Link {
         kind: LinkKind,
         /// The byte its text starts at.
@@ -172,12 +172,12 @@ impl<'a> Builder<'_, 'a> {
         self.push(range, kind);
     }
 
-    /// Adds the character at byte `at`, which is a `*` or `_`.
+    /// Adds the character at byte `at`, which is a `*`, `_` or `~`.
     fn add_delimiter(&mut self, at: usize, role: Role) {
         match role {
             Role::Text => self.add_text(at..at + 1),
-            Role::Open(strength) => self.open(at, ContainerKind::Emphasis(strength)),
-            Role::Close(strength) => self.close(at..at + strength.width()),
+            Role::Open(effect) => self.open(at, ContainerKind::Marked(effect)),
+            Role::Close(effect) => self.close(at..at + effect.width()),
             Role::Second => {}
         }
     }
@@ -252,8 +252,11 @@ impl<'a> Builder<'_, 'a> {
         self.images -= usize::from(kind.is_image());
         let content = std::mem::replace(&mut self.nodes, before);
         let kind = match kind {
-            ContainerKind::Emphasis(Strength::Emphasis) => InlineKind::Emphasis(content),
-            ContainerKind::Emphasis(Strength::Strong) => InlineKind::Strong(content),
+            ContainerKind::Marked(Effect::Emphasis) => InlineKind::Emphasis(content),
+            ContainerKind::Marked(Effect::Strong) => InlineKind::Strong(content),
+            ContainerKind::Marked(Effect::StruckByOne | Effect::StruckByTwo) => {
+                InlineKind::Strikethrough(content)
+            }
             ContainerKind::Link {
                 kind,
                 content: content_start,

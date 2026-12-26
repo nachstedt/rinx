@@ -1,22 +1,28 @@
-//! `*emphasis*` and `**strong emphasis**`.
+//! `*emphasis*`, `**strong emphasis**` and `~~struck text~~`: what the runs of
+//! these characters do.
 
 use super::balance_pairs::{Delimiter, Marker, balance_pairs};
 use super::state::{LinkKind, State, Token, TokenKind};
+use super::strikethrough;
 use crate::characters::{is_punctuation, is_whitespace};
 
-/// How strong an emphasis is.
+/// What the characters of a pair do to the text between them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum Strength {
+pub(super) enum Effect {
     Emphasis,
     Strong,
+    /// By `~` on either side.
+    StruckByOne,
+    /// By `~~`.
+    StruckByTwo,
 }
 
-impl Strength {
+impl Effect {
     /// How many characters mark it on either side.
     pub(super) const fn width(self) -> usize {
         match self {
-            Self::Emphasis => 1,
-            Self::Strong => 2,
+            Self::Emphasis | Self::StruckByOne => 1,
+            Self::Strong | Self::StruckByTwo => 2,
         }
     }
 }
@@ -26,11 +32,11 @@ impl Strength {
 pub(super) enum Role {
     /// Text.
     Text,
-    /// The first character that starts an emphasis.
-    Open(Strength),
-    /// The first character that ends an emphasis.
-    Close(Strength),
-    /// The second character of `**` or `__`.
+    /// The first character that starts an effect.
+    Open(Effect),
+    /// The first character that ends one.
+    Close(Effect),
+    /// The second character of `**`, `__` or `~~`.
     Second,
 }
 
@@ -84,13 +90,19 @@ struct Level {
 }
 
 impl Level {
-    /// Adds each character of the run `token`, the first of which has the role
+    /// Adds each delimiter of the run `token`, whose first character has the role
     /// at index `role`.
     fn add(&mut self, source: &str, token: &Token, flanks: Flanks, role: usize) {
-        let marker = if source[token.range.clone()].starts_with('*') {
-            Marker::Asterisk
-        } else {
-            Marker::Underscore
+        let marker = match source.as_bytes()[token.range.start] {
+            b'*' => Marker::Asterisk,
+            b'_' => Marker::Underscore,
+            _ => {
+                for (offset, delimiter) in strikethrough::delimiters(&token.range, flanks) {
+                    self.roles.push(role + offset);
+                    self.delimiters.push(delimiter);
+                }
+                return;
+            }
         };
         let run_length = token.range.len();
         for (offset, at) in token.range.clone().enumerate() {
@@ -98,6 +110,8 @@ impl Level {
             self.delimiters.push(Delimiter {
                 marker,
                 at,
+                width: 1,
+                behind_one: false,
                 run_length,
                 opens: flanks.can_open(marker),
                 closes: flanks.can_close(marker),
@@ -111,12 +125,16 @@ impl Level {
     fn assign(mut self, roles: &mut [Role]) {
         balance_pairs(&mut self.delimiters);
         let delimiters = &self.delimiters;
+        strikethrough::assign(delimiters, &self.roles, roles);
         let mut index = delimiters.len();
         while index > 0 {
             index -= 1;
             let Some(closer) = delimiters[index].closer else {
                 continue;
             };
+            if delimiters[index].marker == Marker::Tilde {
+                continue;
+            }
             // `*` within `*`, without anything between them on either side,
             // make one strong emphasis.
             let is_strong = index > 0
@@ -128,13 +146,13 @@ impl Level {
                 roles[self.roles[closer + 1]] = Role::Second;
                 index -= 1;
             }
-            let strength = if is_strong {
-                Strength::Strong
+            let effect = if is_strong {
+                Effect::Strong
             } else {
-                Strength::Emphasis
+                Effect::Emphasis
             };
-            roles[self.roles[index]] = Role::Open(strength);
-            roles[self.roles[closer]] = Role::Close(strength);
+            roles[self.roles[index]] = Role::Open(effect);
+            roles[self.roles[closer]] = Role::Close(effect);
         }
     }
 }
@@ -160,7 +178,7 @@ impl Beside {
 
 /// What stands on either side of a run of delimiters (`scanDelims`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-struct Flanks {
+pub(super) struct Flanks {
     before: Beside,
     after: Beside,
 }
@@ -169,7 +187,7 @@ struct Flanks {
 ///
 /// As in markdown-it, the end of a link or image counts as a space, and so does
 /// the start of an image, but the start of a link is its `[`.
-fn flanks(source: &str, tokens: &[Token], index: usize) -> Flanks {
+pub(super) fn flanks(source: &str, tokens: &[Token], index: usize) -> Flanks {
     let kind = |index: Option<usize>| Some(&tokens.get(index?)?.kind);
     let range = &tokens[index].range;
     let before = match kind(index.checked_sub(1)) {
@@ -206,18 +224,18 @@ impl Flanks {
         .is_left_flanking()
     }
 
-    /// Whether a run of `marker` can start emphasis: `_` not within a word.
-    fn can_open(self, marker: Marker) -> bool {
+    /// Whether a run of `marker` can start an effect: `_` not within a word.
+    pub(super) fn can_open(self, marker: Marker) -> bool {
         self.is_left_flanking()
-            && (marker == Marker::Asterisk
+            && (marker != Marker::Underscore
                 || !self.is_right_flanking()
                 || self.before == Beside::Punctuation)
     }
 
-    /// Whether a run of `marker` can end emphasis: `_` not within a word.
-    fn can_close(self, marker: Marker) -> bool {
+    /// Whether a run of `marker` can end one: `_` not within a word.
+    pub(super) fn can_close(self, marker: Marker) -> bool {
         self.is_right_flanking()
-            && (marker == Marker::Asterisk
+            && (marker != Marker::Underscore
                 || !self.is_left_flanking()
                 || self.after == Beside::Punctuation)
     }
@@ -289,7 +307,7 @@ mod tests {
         let roles = roles(source, &state.tokens);
 
         // Then
-        let strong = Strength::Strong;
+        let strong = Effect::Strong;
         let expected = [
             Role::Open(strong),
             Role::Second,
@@ -317,7 +335,7 @@ mod tests {
         level.assign(&mut roles);
 
         // Then
-        let (weak, strong) = (Strength::Emphasis, Strength::Strong);
+        let (weak, strong) = (Effect::Emphasis, Effect::Strong);
         let expected = [
             Role::Text,
             Role::Open(weak),
@@ -333,8 +351,10 @@ mod tests {
     #[test]
     fn test_width_is_the_length_of_a_marker() {
         // Given / When / Then
-        assert_eq!(Strength::Emphasis.width(), 1);
-        assert_eq!(Strength::Strong.width(), 2);
+        assert_eq!(Effect::Emphasis.width(), 1);
+        assert_eq!(Effect::Strong.width(), 2);
+        assert_eq!(Effect::StruckByOne.width(), 1);
+        assert_eq!(Effect::StruckByTwo.width(), 2);
     }
 
     #[test]

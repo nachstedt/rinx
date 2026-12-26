@@ -62,12 +62,9 @@ pub(crate) fn render_inline(
         rinx_ast::InlineNode::Text(text) => {
             let _ = write!(html, "{}", html_escape::encode_text(text));
         }
-        rinx_ast::InlineNode::Emphasis(content) => {
-            render_container(html, "em", content, ctx);
-        }
-        rinx_ast::InlineNode::Strong(content) => {
-            render_container(html, "strong", content, ctx);
-        }
+        rinx_ast::InlineNode::Emphasis(content) => render_container(html, "em", content, ctx),
+        rinx_ast::InlineNode::Strong(content) => render_container(html, "strong", content, ctx),
+        rinx_ast::InlineNode::Strikethrough(content) => render_container(html, "s", content, ctx),
         rinx_ast::InlineNode::Literal(text) => render_plain_element(html, "code", text),
         rinx_ast::InlineNode::Program(text) => {
             let _ = write!(
@@ -435,6 +432,7 @@ fn render_cross_reference(
         rinx_ast::InlineNode::Text(_)
         | rinx_ast::InlineNode::Emphasis(_)
         | rinx_ast::InlineNode::Strong(_)
+        | rinx_ast::InlineNode::Strikethrough(_)
         | rinx_ast::InlineNode::Literal(_)
         | rinx_ast::InlineNode::Math { .. }
         | rinx_ast::InlineNode::Code { .. }

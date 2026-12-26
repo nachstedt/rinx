@@ -243,7 +243,8 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
    ``image``, ``lheading``, ``link``, ``list``, ``myst_block_break``,
    ``myst_line_comment``, ``myst_role``, ``myst_target``, ``newline``,
    ``reference``, ``table``. ``["code"]``, for example, lets text be indented by
-   four spaces or more.
+   four spaces or more. ``colon_fence``, ``deflist`` and ``strikethrough`` turn an
+   extension below off for one page.
 ``enable_extensions``
    Syntax that is not read by default, as a list of these names:
 
@@ -256,9 +257,23 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
       editor shows its content as text. One around others needs more colons than
       they have. ``:::name`` without braces puts its content in a ``<div>`` with
       the class ``name``. ``{eval-rst}`` needs backticks.
+   ``deflist``
+      A line followed by one starting with ``:`` or ``~`` and a space is a term
+      with its definition. A term may have several. A definition goes on in the
+      lines indented as far as its text.
+   ``strikethrough``
+      Text between ``~~`` is struck out.
+   ``tasklist``
+      An item of a list may start with a box, ``- [ ]`` or ``- [x]``.
 ``colon_fence_exact_match``
    Set to ``true``, a fence of colons ends only at a line with as many colons as
    it began with. By default a longer one ends it too.
+``strikethrough_single_tilde``
+   Set to ``true``, ``strikethrough`` takes one ``~`` for ``~~`` as well, and
+   three or more are text.
+``enable_checkboxes``
+   Set to ``true``, a reader can click the boxes of ``tasklist``. The page does
+   not remember it. The default is ``false``.
 
 Any other setting or extension of MyST-Parser fails the build, which says why.
 

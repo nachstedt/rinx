@@ -8,7 +8,7 @@
 //!    open brackets on a stack and turns a pair into a link at the closing one.
 //!    A `[^` that proves to start no link is read again, as a footnote; no
 //!    piece of the text is read more than a few times for that.
-//! 2. `emphasis` pairs the `*` and `_` left over, within each link by itself.
+//! 2. `emphasis` pairs the `*`, `_` and `~` left over, within each link by itself.
 //! 3. `build` makes the tree, with the place of each node.
 
 mod autolink;
@@ -24,6 +24,7 @@ mod link;
 mod myst_role;
 mod newline;
 mod state;
+mod strikethrough;
 #[cfg(test)]
 mod test_support;
 mod tokenize;

@@ -610,6 +610,10 @@ fn test_every_page_and_search_file_names_the_sites_language() {
 
 /// Raw HTML as people write it, and as one may try to speak to the search.
 const PAGE_WITH_HTML: &str = "\
+---
+myst:
+  enable_extensions: [deflist, strikethrough, tasklist]
+---
 # An orchard & its trees
 
 Apples <kbd data-pagefind-ignore>K</kbd> ripen.
@@ -624,6 +628,12 @@ Apples <kbd data-pagefind-ignore>K</kbd> ripen.
 <script>const quince = 1;</script>
 
 After a stray end tag.
+
+- [x] water ~~often~~ daily
+
+quince
+: a fruit
+: a script
 
 <!-- a comment nobody closes
 ";
@@ -658,6 +668,11 @@ fn test_a_markdown_page_is_searched_by_its_titles_and_its_text() {
     assert_eq!(read.matches("data-pagefind-").count(), 1, "{read}");
     assert_eq!(read.matches("</body>").count(), 1, "{read}");
     assert!(read.contains("After a stray end tag."), "{read}");
+    assert!(read.contains("water <s>often</s> daily"), "{read}");
+    assert!(
+        read.contains("a fruit") && read.contains("a script"),
+        "{read}"
+    );
     // The page itself has what the author wrote.
     assert!(page.contains("<div data-pagefind-body>"), "{page}");
 }

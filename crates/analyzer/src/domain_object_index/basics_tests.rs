@@ -659,6 +659,7 @@ fn test_analyze_registers_domain_object_nested_in_bullet_list() {
         vec![Node::BulletList {
             bullet: '-',
             items: vec![rinx_ast::ListItem {
+                checkbox: None,
                 nodes: vec![Node::directive(Directive::DomainObject {
                     object: rinx_ast::DomainObjectBody::PyFunction {
                         flags: rinx_ast::DescriptionFlags::default(),
@@ -689,7 +690,9 @@ fn test_analyze_registers_domain_object_nested_in_definition_list() {
     let doc = Document::new(
         "test.rst".to_string(),
         vec![Node::DefinitionList {
+            classes: Vec::new(),
             items: vec![rinx_ast::DefinitionListItem {
+                further_definitions: Vec::new(),
                 term: vec![InlineNode::Text("term".to_string())],
                 definition: vec![Node::directive(Directive::DomainObject {
                     object: rinx_ast::DomainObjectBody::PyFunction {

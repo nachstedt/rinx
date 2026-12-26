@@ -173,6 +173,19 @@ impl<'a> Text<'a> {
         Self::new(lines)
     }
 
+    /// The text without its first `count` bytes, which are on its first line,
+    /// and the ASCII whitespace behind them.
+    pub(crate) fn without_start(self, count: usize) -> Self {
+        let mut lines = self.lines;
+        if let Some(first) = lines.first_mut() {
+            *first = first.slice.split_at(count).1.into();
+        }
+        let is_blank = |line: &TextLine<'_>| line.slice.trimmed_start().text.is_empty();
+        let blank = lines.iter().take_while(|line| is_blank(line)).count();
+        lines.drain(..blank);
+        Self::trimmed(lines)
+    }
+
     /// The lines, in the order they are written. Those of a table cell are the
     /// pieces of its one line.
     #[must_use]
@@ -466,6 +479,21 @@ mod tests {
         // Then
         assert_eq!(text.joined(), "a  \n  b");
         assert_eq!(text.positions().at(0), Some(at(0, 2)));
+    }
+
+    #[test]
+    fn test_without_start_goes_on_to_the_next_line_with_text() {
+        // Given
+        let text = |text| Text::of(text).without_start(3);
+
+        // When / Then
+        assert_eq!(
+            text("[ ] a \n b"),
+            Text::new(vec![slice(0, 4, "a ").into(), slice(1, 0, " b").into()])
+        );
+        assert_eq!(text("[ ] \n b"), Text::new(vec![slice(1, 1, "b").into()]));
+        assert_eq!(text("[ ]"), Text::default());
+        assert_eq!(Text::default().without_start(3), Text::default());
     }
 
     #[test]

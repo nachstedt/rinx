@@ -76,6 +76,7 @@ pub(super) fn try_parse_bullet_list(
                 None => IndentedBlock::after_marker(lines, i, item_indent, None),
             };
             items.push(rinx_ast::ListItem {
+                checkbox: None,
                 nodes: body.parse(section_levels, diagnostics, ctx),
                 block: ctx.record_block_lines(written_extent(lines, i, body.end - i, ctx)),
             });

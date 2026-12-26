@@ -46,7 +46,7 @@ pub(super) enum TokenKind {
     SoftBreak,
     /// The same, for a hard line break.
     HardBreak,
-    /// A run of `*` or `_`.
+    /// A run of `*`, `_` or `~`.
     Delimiters,
     /// The start of a link or image, up to the text in it.
     Open(LinkKind, Box<Target>),

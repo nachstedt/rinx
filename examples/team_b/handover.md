@@ -8,6 +8,11 @@ myst:
   enable_extensions:            # What is not Markdown everywhere.
     - alert
     - colon_fence
+    - deflist
+    - strikethrough
+    - tasklist
+  strikethrough_single_tilde: true  # ~One~ will do, too.
+  enable_checkboxes: true           # The boxes can be clicked.
 ---
 
 This page sets options of its own, under `myst:` in its front matter. A library
@@ -35,3 +40,21 @@ One around others has more colons than they have.
 :::shift-notes
 Without braces, the word names a class of the box around this text.
 :::
+
+Before you leave:
+
+- [x] Read the log.
+- [ ] Say what is open, in this order:
+
+  1. [ ] what fails
+  2. [ ] what may fail
+- Take your cup with you.
+
+The words of the log:
+
+open
+: Nobody looks at it yet.
+
+taken
+: Somebody does, whose name stands beside it.
+: ~~Somebody will.~~ That is ~taken~ *open*.

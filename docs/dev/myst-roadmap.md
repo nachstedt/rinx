@@ -30,8 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13.
-- **Next: #14, the rest of the configuration, and structure.**
+- **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14.
+- **Next: #15, math.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -235,7 +235,7 @@ The lowering and what follows it:
   Renaming a label that one uses is refused, and completion knows none of them.
   The labels of `[](#…)` are found by `MarkdownLinkResolver`
 
-### 13. Mixing formats ✅
+### 13. Mixing formats ✅ (PR #786 to #790)
 
 - Toctrees across formats; `literalinclude`, Jinja, doctests, diagrams and
   entities from `.md`
@@ -254,13 +254,22 @@ The lowering and what follows it:
 
 ## D. Optional syntax: the `[myst]` table
 
-### 14. The rest of the configuration, and structure
+### 14. The rest of the configuration, and structure ✅
 
 - Every field and extension of ADR-054's tables is read or refused by name
 - Overrides in a document's front matter
 - `Syntax` holds CommonMark's rules too, and footnotes are two entries, for
   `disable_syntax`
 - `colon_fence`, `deflist`, `tasklist`, `strikethrough`, `alert`
+- For steps 15 to 17: a setting or extension comes with its row taken out of
+  `parser_config/myst/refused.rs`, an arm in `settings.rs` or an entry of
+  `EXTENSIONS_READ` in `names.rs`, and a `Feature` of `rinx_markdown` with the
+  name MyST-Parser gives it. A feature that only changes how another reads goes
+  into `MystConfig::variants`
+- For step 17: `DefinitionList` and `Directive::Container` have `classes`
+  already; a definition list with the class `glossary` is a glossary
+- For step 21: the server reads the front matter's settings, but the `myst_*` of
+  a `conf.py` not yet
 
 ### 15. Math
 

@@ -134,7 +134,9 @@ fn push_slug_text(markup: &[Inline], text: &mut String) {
             InlineKind::Escaped(character) => text.push(*character),
             InlineKind::Entity(plain) => text.push_str(plain),
             InlineKind::Code(code) => text.push_str(&code.content),
-            InlineKind::Emphasis(content) | InlineKind::Strong(content) => {
+            InlineKind::Emphasis(content)
+            | InlineKind::Strong(content)
+            | InlineKind::Strikethrough(content) => {
                 push_slug_text(content, text);
             }
             InlineKind::Link(link) => push_slug_text(&link.content, text),

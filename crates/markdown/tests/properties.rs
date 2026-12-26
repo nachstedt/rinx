@@ -60,6 +60,12 @@ fn markdown_like() -> impl Strategy<Value = String> {
         "[^a]: ",
         "[^b]",
         "{r}`",
+        ":::",
+        "> [!NOTE]\n",
+        "\n: ",
+        "~ ",
+        "[ ] ",
+        "[x]\t",
     ]);
     let piece = prop_oneof![4 => markup.prop_map(str::to_string), 1 => "[a-c ]{0,3}"];
     let pieces = prop::collection::vec(piece, 0..40).prop_map(|pieces| pieces.concat());
@@ -73,7 +79,7 @@ fn inline_like() -> impl Strategy<Value = String> {
     let markup = prop::sample::select(vec![
         "*", "**", "_", "`", "``", "[", "![", "]", "](/u)", "](<", " \"t\")", "[a]", "[b][]", "(",
         ")", "<b c='", "'>", "<!--", "-->", "<ab:c>", "&amp;", "&#0;", "\\", "\\\n", "  \n",
-        " \n\t", "é", "\u{a0}", ".", " ", "[^", "[^a]", "[^\\]", "{r}`", "{a:b}``",
+        " \n\t", "é", "\u{a0}", ".", " ", "[^", "[^a]", "[^\\]", "{r}`", "{a:b}``", "~", "~~",
     ]);
     let piece = prop_oneof![4 => markup.prop_map(str::to_string), 1 => "[a-c]{1,3}"];
     prop::collection::vec(piece, 0..40)
@@ -101,14 +107,16 @@ fn first_paragraph<'b, 'a>(blocks: &'b [Block<'a>]) -> Option<&'b Text<'a>> {
 /// How many nodes the deepest of `inlines` stands in.
 fn inline_depth(inlines: &[Inline]) -> usize {
     let inside = |inline: &Inline| match &inline.kind {
-        InlineKind::Emphasis(content) | InlineKind::Strong(content) => 1 + inline_depth(content),
+        InlineKind::Emphasis(content)
+        | InlineKind::Strong(content)
+        | InlineKind::Strikethrough(content) => 1 + inline_depth(content),
         InlineKind::Link(link) | InlineKind::Image(link) => 1 + inline_depth(&link.content),
         _ => 0,
     };
     inlines.iter().map(inside).max().unwrap_or(0)
 }
 
-/// How many quotes, list items and footnotes the deepest of `blocks` stands in.
+/// How many quotes, list items, definitions and footnotes the deepest of `blocks` stands in.
 fn depth(blocks: &[Block]) -> usize {
     let inside = |block: &Block| match &block.kind {
         BlockKind::BlockQuote(blocks) => 1 + depth(blocks),
@@ -117,6 +125,11 @@ fn depth(blocks: &[Block]) -> usize {
         BlockKind::List(list) => {
             let items = list.items.iter().map(|item| depth(&item.blocks));
             1 + items.max().unwrap_or(0)
+        }
+        BlockKind::DefinitionList(list) => {
+            let definitions = list.items.iter().flat_map(|item| &item.definitions);
+            let depths = definitions.map(|definition| depth(&definition.blocks));
+            1 + depths.max().unwrap_or(0)
         }
         _ => 0,
     };

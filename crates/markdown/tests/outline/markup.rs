@@ -46,6 +46,7 @@ impl Markup {
                 }
                 InlineKind::Emphasis(content) => self.container("em", content),
                 InlineKind::Strong(content) => self.container("strong", content),
+                InlineKind::Strikethrough(content) => self.container("s", content),
                 InlineKind::Link(link) => self.container_of_link("link", link),
                 InlineKind::Image(link) => self.container_of_link("image", link),
                 InlineKind::Autolink(found) => {

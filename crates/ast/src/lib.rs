@@ -206,7 +206,7 @@ pub use label_rotation::{InvalidLabelRotation, LabelRotation};
 pub use line_block::LineBlockItem;
 pub use link_address::{LinkAddress, RefusedAddress};
 pub use link_destination::{HyperlinkTarget, LinkDestination};
-pub use list_item::ListItem;
+pub use list_item::{Checkbox, ListItem};
 pub use markdown_link::{FragmentedPath, MarkdownLink, MarkdownTarget};
 pub use module_options::{ModuleFlag, ModuleOptions};
 pub use named::{NameId, Named};

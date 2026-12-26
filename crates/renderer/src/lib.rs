@@ -1375,6 +1375,7 @@ Para.
                     start: Enumerator::new(EnumeratorSequence::Arabic, EnumeratorFormat::Period, 1)
                         .unwrap(),
                     items: vec![ListItem {
+                        checkbox: None,
                         nodes: vec![Node::AnonymousTarget {
                             destination: Some(rinx_ast::LinkDestination::Uri(
                                 "https://example.com/".to_string(),
