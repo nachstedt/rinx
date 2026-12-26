@@ -119,10 +119,33 @@ The text in brackets says what the image shows. The path starts at the folder of
 ````
 
 For a size, use the directive {doc}`image <../media/images>` or
-[attributes](extensions.md#attrs_inline), and for a caption the directive
-{doc}`figure <../media/figures>`.
+[attributes](extensions.md#attrs_inline).
 
 **Bazel setup:** list the file in the `images` of the library.
+
+(markdown-figures)=
+### Figures
+
+`{figure-md}` puts a caption below an image. Its content is the image, a blank line and
+one paragraph:
+
+`````{myst-example}
+```{figure-md} ripe-apple
+:width: 200px
+
+![A red apple](../data/apple.svg)
+
+An apple that is *ripe*
+```
+
+{numref}`ripe-apple` shows a ripe one.
+`````
+
+`ripe-apple` is a name to [link to](links.md#markdown-targets), and may be left out. `:width:`, `:class:`
+and `:align:` are about the figure. For the size of the image, write
+[attributes](extensions.md#attrs_inline) or an `<img>`, which is an image here also without
+the extension `html_image`. The directive {doc}`figure <../media/figures>` has more options,
+and can hold more text below the caption.
 
 ## HTML
 
@@ -186,6 +209,7 @@ names in {ref}`parser-config`.
 ## Differences from Sphinx
 
 - The title of an image is shown. Sphinx leaves it out.
+- `{figure-md}` also takes its name from `:name:`, and reports text behind the image.
 - The path of an image is taken as written, also with spaces: `![](<my apple.png>)`.
 - A row with more cells than the table has columns is reported.
 - Front matter that is no valid YAML is reported and shown on the page.

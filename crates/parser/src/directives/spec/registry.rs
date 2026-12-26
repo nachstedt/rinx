@@ -136,6 +136,8 @@ const DIRECTIVES: &[RegisteredDirective] = &[
     entry(&image::IMAGE_SPEC, image::interpret_image),
     // `.. figure::`.
     entry(&image::FIGURE_SPEC, image::interpret_figure),
+    // MyST-Parser's `figure-md`.
+    entry(&image::FIGURE_MD_SPEC, image::interpret_figure_md),
     // `.. math::`.
     entry(&math::SPEC, math::interpret_math),
     // `.. table::`.

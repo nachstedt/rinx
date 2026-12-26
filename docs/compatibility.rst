@@ -962,9 +962,12 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
    * - :ref:`reStructuredText in a Markdown page <markdown-includes>` (``{eval-rst}``)
      - ✅ ℹ️
      - - A substitution defined in one can be used there and in later ones.
-   * - ``{figure-md}``
-     - ❌
-     - - A figure made of Markdown. Use ``{figure}``.
+   * - :ref:`A figure made of Markdown <markdown-figures>` (``{figure-md}``)
+     - ✅ ℹ️
+     - - ``:name:`` is a name of the figure too. Sphinx passes over it.
+       - Text behind the image is reported. Sphinx leaves it out.
+       - It works in reStructuredText as well, as ``.. figure-md::`` with an
+         ``.. image::`` in it.
    * - :ref:`Text from another file <markdown-includes>`
        (``{include}``), also of the other format
      - ✅ ℹ️
@@ -988,8 +991,8 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
        - An unknown role is shown as you wrote it. Sphinx leaves its text out.
    * - ``{sub-ref}``
      - ❌
-     - - The value of a reStructuredText substitution. Use ``{{ name }}`` of the
-         extension ``substitution``.
+     - - Puts in the version, the date of today or the number of words of a page. Use
+         ``{{ name }}`` of the extension ``substitution``.
    * - Comments that :doc:`suppress a diagnostic <features/problems/noqa>`
        (``% noqa: code``)
      - ✅
