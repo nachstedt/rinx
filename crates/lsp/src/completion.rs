@@ -13,23 +13,38 @@
 //! which role name the cursor is typing, and [`role_name_items`] turns the
 //! parser's role table, the schema's roles and the document's own into the
 //! items for it.
+//!
+//! All that is for reStructuredText. [`markdown`] reads the same contexts where
+//! Markdown writes them, for the same items. [`noqa_codes`] and [`file_items`]
+//! serve both.
 
 mod context;
 mod directive_context;
 mod directive_items;
 mod doc_name;
 mod entity_id_items;
+mod file_items;
+mod markdown;
+mod noqa_codes;
 mod role_name_context;
 mod role_name_items;
 mod targets;
 
 pub use context::{RoleContext, WrittenRole, role_at};
 pub use directive_context::{
-    DirectiveContext, directive_at, identity_marker_line, on_option_marker,
+    DirectiveContext, FenceRest, directive_at, identity_marker_line, on_option_marker,
 };
 pub use directive_items::{
     DirectiveVocabulary, ItemStyle, TextFormat, directive_items, relation_target_at,
 };
-pub use role_name_context::role_name_at;
-pub use role_name_items::{RoleVocabulary, role_name_items};
+pub use file_items::file_items;
+pub use markdown::{
+    Destination, DestinationContext, Opened, ProbedLink, embedded_rst, front_matter_at,
+    front_matter_items, is_fence_closed, language_items, longer_fences_around,
+    markdown_role_insertion, openings, option_line, probed_link, scheme_items, substitution_items,
+    written_destination,
+};
+pub use noqa_codes::{noqa_code_at, noqa_code_items};
+pub use role_name_context::{RoleNameContext, role_name_at};
+pub use role_name_items::{RoleVocabulary, role_name_insertion, role_name_items};
 pub use targets::{PLACEHOLDER, TargetQuestion, is_scoped, probe_text, target_items};

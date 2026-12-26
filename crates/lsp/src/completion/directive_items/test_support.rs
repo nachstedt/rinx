@@ -88,6 +88,8 @@ pub(super) fn items_styled(context: &DirectiveContext, style: ItemStyle) -> Vec<
         domain: Domain::Py,
         schema: &schema,
         index: &index,
+        format: SourceFormat::Rst,
+        files: &|_| vec!["a.png".to_string()],
     };
     directive_items(
         context,

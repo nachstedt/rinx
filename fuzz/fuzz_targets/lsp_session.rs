@@ -5,26 +5,44 @@
 
 #![no_main]
 
+use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
+
 use arbitrary::Arbitrary;
 use libfuzzer_sys::fuzz_target;
 use lsp_server::{Connection, Message, Notification, Request, RequestId, Response};
 use serde_json::{Value, json};
 
-const URIS: [&str; 2] = ["file:///docs/index.rst", "untitled:Untitled-1"];
+/// The documents a session has, by the name of their file in [`project`]. The
+/// last is in none.
+const FILES: [(&str, &str); 3] = [
+    ("index.rst", "restructuredtext"),
+    ("page.md", "markdown"),
+    ("", "restructuredtext"),
+];
+
+/// The characters whose typing asks for a completion.
+const TRIGGERS: &str = "`</.: {(#";
 
 #[derive(Arbitrary, Debug)]
 enum Step {
     Open {
-        document: bool,
+        document: u8,
         text: String,
     },
     Change {
-        document: bool,
+        document: u8,
         version: i32,
         text: String,
     },
     Close {
-        document: bool,
+        document: u8,
+    },
+    Complete {
+        document: u8,
+        line: u8,
+        character: u8,
+        trigger: Option<u8>,
     },
     Request {
         method: String,
@@ -50,8 +68,41 @@ fn json_or_string(text: String) -> Value {
     serde_json::from_str(&text).unwrap_or(Value::String(text))
 }
 
-fn uri(document: bool) -> &'static str {
-    URIS[usize::from(document)]
+/// The file and the language of the document `document` stands for.
+fn document_of(document: u8) -> (&'static str, &'static str) {
+    FILES[usize::from(document) % FILES.len()]
+}
+
+fn uri(document: u8) -> String {
+    match document_of(document).0 {
+        "" => "untitled:Untitled-1".to_string(),
+        file => format!("file://{}/{file}", project().display()),
+    }
+}
+
+/// A project of both formats on the disk, written once: only a document in one
+/// has an index to be completed from.
+fn project() -> &'static Path {
+    static PROJECT: OnceLock<PathBuf> = OnceLock::new();
+    PROJECT.get_or_init(|| {
+        let folder = std::env::temp_dir().join("rinx-lsp-session");
+        std::fs::create_dir_all(&folder).expect("a temporary directory");
+        let conf = "extensions = ['myst_parser']\nmyst_heading_anchors = 3\n\
+                    myst_enable_extensions = ['colon_fence', 'substitution', 'dollarmath']\n\
+                    myst_substitutions = {'name': 'value'}\n";
+        let files = [
+            ("conf.py", conf),
+            (
+                "index.rst",
+                ".. _label:\n\nTitle\n=====\n\n.. py:function:: run()\n",
+            ),
+            ("page.md", "(target)=\n# Title\n\n## Part\n"),
+        ];
+        for (name, text) in files {
+            std::fs::write(folder.join(name), text).expect("a file");
+        }
+        folder
+    })
 }
 
 fn message(step: Step, id: i32) -> Option<Message> {
@@ -61,7 +112,7 @@ fn message(step: Step, id: i32) -> Option<Message> {
         Step::Open { document, text } => notification(
             "textDocument/didOpen",
             json!({ "textDocument": {
-                "uri": uri(document), "languageId": "restructuredtext",
+                "uri": uri(document), "languageId": document_of(document).1,
                 "version": 1, "text": text,
             }}),
         ),
@@ -80,6 +131,25 @@ fn message(step: Step, id: i32) -> Option<Message> {
             "textDocument/didClose",
             json!({ "textDocument": { "uri": uri(document) } }),
         ),
+        Step::Complete {
+            document,
+            line,
+            character,
+            trigger,
+        } => {
+            let typed = trigger.and_then(|at| TRIGGERS.chars().nth(usize::from(at)));
+            let context = typed.map_or_else(
+                || json!({ "triggerKind": 1 }),
+                |typed| json!({ "triggerKind": 2, "triggerCharacter": typed }),
+            );
+            let params = json!({
+                "textDocument": { "uri": uri(document) },
+                "position": { "line": line, "character": character },
+                "context": context,
+            });
+            let method = "textDocument/completion".to_string();
+            Some(Request::new(RequestId::from(id), method, params).into())
+        }
         // `shutdown` and `exit` end the session, which the end of the input
         // does; `exit` without `shutdown` is a failure by design.
         Step::Request { method, .. } if method == "shutdown" => None,
@@ -100,7 +170,17 @@ fuzz_target!(|session: Session| {
     } else {
         json!(["utf-16"])
     };
-    let initialize = json!({ "capabilities": { "general": { "positionEncodings": encodings } } });
+    // Scanning a project takes most of a session, and only a completion needs one.
+    let completes = |step: &Step| matches!(step, Step::Complete { .. });
+    let folders = if session.steps.iter().any(completes) {
+        json!([{ "uri": format!("file://{}", project().display()), "name": "project" }])
+    } else {
+        json!([])
+    };
+    let initialize = json!({
+        "capabilities": { "general": { "positionEncodings": encodings } },
+        "workspaceFolders": folders,
+    });
     let send = |message: Message| {
         client
             .sender

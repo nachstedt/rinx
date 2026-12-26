@@ -21,9 +21,11 @@
 
 mod bazel_manifests;
 mod check;
+mod completions;
 mod conf_runs;
 mod handlers;
 mod inventories;
+mod markdown_completions;
 mod missed_changes;
 mod projects;
 mod renames;
@@ -39,6 +41,8 @@ mod bazel_manifest_tests;
 mod code_action_tests;
 #[cfg(test)]
 mod completion_tests;
+#[cfg(test)]
+mod markdown_completion_tests;
 #[cfg(test)]
 mod markdown_link_tests;
 #[cfg(test)]

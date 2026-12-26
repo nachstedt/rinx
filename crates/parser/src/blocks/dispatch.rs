@@ -38,6 +38,7 @@ use super::splice::parse_spliced;
 use super::table::try_parse_grid_table;
 use super::target::try_parse_target;
 use super::transition::try_parse_transition;
+use crate::parser_config::MystConfig;
 
 /// Parses a document into a [`Document`], beside the [`rinx_ast::SourceMap`] of
 /// where its markup was written. The suffix of `path` says its format: `.md` is
@@ -147,12 +148,16 @@ pub struct Parsed {
     pub source_map: rinx_ast::SourceMap,
 }
 
-/// A document's beginning, parsed: the document [`parse_prefix`] read, and
-/// the roles in force where the text ends.
+/// A document's beginning, parsed: the document [`parse_prefix`] read, where
+/// its markup was written, and what is in force where the text ends.
 #[derive(Debug)]
 pub struct PrefixParse {
     pub document: Document,
+    pub source_map: rinx_ast::SourceMap,
     pub roles: RolesInForce,
+    /// How a page in Markdown is read that has settings of its own in its front
+    /// matter, or `None` for one read as its library says.
+    pub page_myst: Option<MystConfig>,
 }
 
 /// What [`read_document`] read: the parse, and the roles in force at its
@@ -160,6 +165,7 @@ pub struct PrefixParse {
 struct DocumentParse {
     parsed: Parsed,
     roles: RolesInForce,
+    page_myst: Option<MystConfig>,
 }
 
 /// Parses `input` as the beginning of a document, up to some point of it, as
@@ -172,10 +178,16 @@ struct DocumentParse {
 /// ones in force there.
 #[must_use]
 pub fn parse_prefix(path: &str, input: &str, ctx: &ParseCtx<'_>) -> PrefixParse {
-    let DocumentParse { parsed, roles } = read_document(path, input, ctx, Epilog::Left);
+    let DocumentParse {
+        parsed,
+        roles,
+        page_myst,
+    } = read_document(path, input, ctx, Epilog::Left);
     PrefixParse {
         document: parsed.document,
+        source_map: parsed.source_map,
         roles,
+        page_myst,
     }
 }
 
@@ -263,6 +275,7 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
             source_map,
         },
         roles: document_roles.in_force(),
+        page_myst: markdown.into_page_config(),
     }
 }
 
@@ -797,4 +810,24 @@ mod tests {
     }
 
     // --- try_parse_comment unit tests ---
+
+    #[test]
+    fn test_a_prefix_says_where_its_markup_is_and_how_the_page_is_read() {
+        // Given
+        let text = "---\nmyst:\n  substitutions:\n    a: b\n---\n\n{ref}`x`\n";
+
+        // When
+        let own = parse_prefix("a.md", text, &ParseCtx::default());
+        let plain = parse_prefix("a.md", "text\n", &ParseCtx::default());
+
+        // Then
+        let names: Vec<&String> = own
+            .page_myst
+            .iter()
+            .flat_map(|it| it.substitutions.keys())
+            .collect();
+        assert_eq!(names, ["a"]);
+        assert_eq!(own.source_map.syntax.tokens.len(), 2);
+        assert_eq!(plain.page_myst, None);
+    }
 }

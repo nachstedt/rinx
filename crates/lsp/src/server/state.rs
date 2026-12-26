@@ -42,10 +42,9 @@
 use lsp_server::{Message, Request, RequestId, Response};
 use lsp_types::request::{RegisterCapability, Request as _};
 use lsp_types::{
-    CodeAction, CodeActionKind, CompletionList, CompletionResponse,
-    DidChangeWatchedFilesRegistrationOptions, FileChangeType, FileEvent, FileSystemWatcher,
-    FoldingRange, GlobPattern, GotoDefinitionResponse, Hover, Range, Registration,
-    RegistrationParams, SemanticTokens, Uri,
+    CodeAction, CodeActionKind, DidChangeWatchedFilesRegistrationOptions, FileChangeType,
+    FileEvent, FileSystemWatcher, FoldingRange, GlobPattern, GotoDefinitionResponse, Hover, Range,
+    Registration, RegistrationParams, SemanticTokens, Uri,
 };
 use rinx_ast::{DiagnosticCode, EntityId, SourceFormat, TargetName, find_docname};
 use rinx_index::DefinitionKey;
@@ -68,16 +67,11 @@ use super::renames::EditShape;
 use super::scan::ScanEvent;
 use crate::code_action::{MIGRATE_KIND, NoqaFix, dependency_fixes, migrate_action, noqa_fixes};
 use crate::completion::{
-    DirectiveContext, DirectiveVocabulary, ItemStyle, PLACEHOLDER, RoleContext, RoleVocabulary,
-    TargetQuestion, TextFormat, WrittenRole, directive_at, directive_items, identity_marker_line,
-    is_scoped, on_option_marker, probe_text, relation_target_at, role_at, role_name_at,
-    role_name_items, target_items,
+    DirectiveContext, DirectiveVocabulary, ItemStyle, TextFormat, directive_at,
+    identity_marker_line, relation_target_at,
 };
 use crate::definition::{line_link, reference_definition, site_location, target_location};
-use crate::diagnostics::{
-    ParsedSource, Placement, diagnose_source, parse_prefix, parse_source, shown_findings,
-    text_through_line,
-};
+use crate::diagnostics::{ParsedSource, Placement, diagnose_source, parse_source, shown_findings};
 use crate::document_symbol::{DocumentSymbols, FlatSymbol, OutlineShape, document_symbols};
 use crate::documents::DocumentStore;
 use crate::entity_at::entity_marked_at;
@@ -86,7 +80,7 @@ use crate::folding_range::folding_ranges;
 use crate::hover::{location_markdown, markdown_hover, reference_hover, targets_hover};
 use crate::includes::IncludeGraph;
 use crate::migration::{MigrationOptions, plan_migration};
-use crate::position::{PositionEncoding, char_index_of, to_lsp_position, to_lsp_range};
+use crate::position::{PositionEncoding, char_index_of, line_range, to_lsp_range};
 use crate::preview::{
     PreviewRefusal, PreviewSettings, ResourceRoot, render_preview, render_preview_alone,
 };
@@ -119,7 +113,7 @@ pub struct ServerState {
     pub(super) shown: HashSet<Uri>,
     /// The latest parse of every document the graph diagnoses, and what
     /// rendering it found.
-    tracked: HashMap<Uri, TrackedDocument>,
+    pub(super) tracked: HashMap<Uri, TrackedDocument>,
     /// How many parses the server has recorded, which orders them.
     parses: u64,
     /// The root of every workspace folder.
@@ -149,7 +143,7 @@ pub struct ServerState {
     folding_limit: Option<usize>,
     /// How the client takes a completion item: its text's format, and
     /// whether it reopens completion when an item says to.
-    completion: ItemStyle,
+    pub(super) completion: ItemStyle,
     /// Whether the client watches files for the server when asked to.
     watched_files: bool,
     /// Whether changes made before the client watched are still to be found.
@@ -169,8 +163,8 @@ pub struct ServerState {
 /// A document the graph diagnoses: its latest parse, and what rendering it
 /// found, if it has been rendered since.
 #[derive(Debug)]
-struct TrackedDocument {
-    parsed: ParsedSource,
+pub(super) struct TrackedDocument {
+    pub(super) parsed: ParsedSource,
     /// The project the document is in, whose index it renders against —
     /// `None` for one in no project, which is never rendered.
     project: Option<ProjectId>,
@@ -537,198 +531,6 @@ impl ServerState {
         messages
     }
 
-    /// The completion at `position` in the open document `uri`: of the
-    /// reference role the cursor is in, from its project's index, or else of
-    /// the directive name, option or option value it is typing, from the
-    /// parser's specs — or `None` when it is in neither, or the document is
-    /// not open or is in no project.
-    ///
-    /// The list is incomplete while the workspace scan runs, so the client
-    /// asks again rather than filtering a list missing most documents.
-    ///
-    /// `trigger` is the character whose typing asked, if one did. A space
-    /// asks only where an option's value starts: anywhere else — a role's
-    /// title among them — it would pop a list up at every word.
-    pub(super) fn complete(
-        &mut self,
-        uri: &Uri,
-        position: lsp_types::Position,
-        trigger: Option<&str>,
-    ) -> Option<CompletionResponse> {
-        let text = &self.documents.get(uri)?.text;
-        let lines: Vec<&str> = text.lines().collect();
-        let line_index = position.line as usize;
-        let line = lines.get(line_index).copied().unwrap_or_default();
-        let (project, doc_path) = self.locate(&file_path(uri)?)?;
-        // The document's own library's settings, as the parser reads it: a
-        // Bazel site's libraries may declare different schemas and domains.
-        let settings = self
-            .projects
-            .get(&project)?
-            .model()
-            .parse_settings(Some(&doc_path));
-        let schema = Arc::clone(&settings.schema);
-        let domain = settings.domain;
-        let cursor = char_index_of(line, position.character, self.encoding);
-        let encoding = self.encoding;
-        let at = |index: usize| {
-            let column = u32::try_from(index + 1).unwrap_or(u32::MAX);
-            to_lsp_position(
-                rinx_ast::Position::new(position.line + 1, column),
-                line,
-                encoding,
-            )
-        };
-        let scanning = self.scan.is_some();
-        if trigger == Some(" ")
-            && !matches!(
-                directive_at(&lines, line_index, cursor),
-                Some(DirectiveContext::Value(_))
-            )
-        {
-            return None;
-        }
-        let (items, incomplete) = if let Some(context) = role_at(line, cursor) {
-            let range = lsp_types::Range::new(at(context.replace.start), at(context.replace.end));
-            self.complete_target(uri, project, &doc_path, line_index, &context, range)?
-        } else if let Some(context) = directive_at(&lines, line_index, cursor) {
-            let style = self.completion;
-            let index = self.projects.get_mut(&project)?.project_index();
-            let vocabulary = DirectiveVocabulary {
-                domain,
-                schema: &schema,
-                index,
-            };
-            directive_items(&context, &vocabulary, &at, style)
-        } else if on_option_marker(&lines, line_index, cursor) {
-            return None;
-        } else {
-            let context = role_name_at(line, cursor)?;
-            let range = lsp_types::Range::new(at(context.replace.start), at(context.replace.end));
-            let source_root = &self.projects.get(&project)?.model().source_root;
-            let in_force = parse_prefix(
-                uri,
-                Some(&doc_path),
-                Some(source_root),
-                // A templated document is probed whole: a cut could split a
-                // `{% … %}` block, and then nothing below it would render.
-                if settings.jinja.is_some() {
-                    text
-                } else {
-                    text_through_line(text, line_index)
-                },
-                settings,
-                &self.documents,
-            )
-            .roles;
-            let vocabulary = RoleVocabulary {
-                domain,
-                schema: &schema,
-                in_force: &in_force,
-            };
-            (
-                role_name_items(&context, &vocabulary, range, self.completion.format),
-                false,
-            )
-        };
-        Some(CompletionResponse::List(CompletionList {
-            is_incomplete: scanning || incomplete,
-            items,
-        }))
-    }
-
-    /// The completion of the role target `context` describes, on the line
-    /// `line_index` of the open document `uri`, each item written over
-    /// `range` — and whether it is incomplete — or `None` when the role names
-    /// no target the index resolves.
-    ///
-    /// The role is what the parser reads it as. A role resolved in the scope
-    /// it is written in, and a bare one read as the default role, are learnt
-    /// from a probe: the text above the cursor parsed with this target
-    /// closed, which holds the `.. default-role::`, the module, class and
-    /// program in force there. Each candidate is then resolved as the page
-    /// would resolve it, from that document.
-    fn complete_target(
-        &mut self,
-        uri: &Uri,
-        project: ProjectId,
-        doc_path: &str,
-        line_index: usize,
-        context: &RoleContext,
-        range: lsp_types::Range,
-    ) -> Option<(Vec<lsp_types::CompletionItem>, bool)> {
-        let text = &self.documents.get(uri)?.text;
-        let line = text.lines().nth(line_index).unwrap_or_default();
-        let model = self.projects.get(&project)?.model();
-        let settings = model.parse_settings(Some(doc_path));
-        let schema = Arc::clone(&settings.schema);
-        let named = match &context.role {
-            WrittenRole::Named(name) => Some(rinx_parser::read_role(
-                name,
-                PLACEHOLDER,
-                &rinx_parser::ParseCtx::with_domain(settings.domain).with_schema(&schema),
-            )?),
-            WrittenRole::Default => None,
-        };
-        // A bare backtick is a title reference unless a default role says
-        // otherwise: the library's, or a `.. default-role::` the probe would
-        // find. Prose holds many, so the probe is spared when neither can.
-        if named.is_none()
-            && settings.default_role.role_name().is_none()
-            && !text.contains("default-role::")
-            && !settings
-                .prolog
-                .as_ref()
-                .is_some_and(|prolog| prolog.text.contains("default-role::"))
-        {
-            return None;
-        }
-        let probe = match &named {
-            Some(reference) if !is_scoped(reference) => None,
-            _ => Some(parse_prefix(
-                uri,
-                Some(doc_path),
-                Some(&model.source_root),
-                &probe_text(
-                    text,
-                    line_index,
-                    &context.closed_line(line, PLACEHOLDER),
-                    settings.jinja.is_some(),
-                ),
-                settings,
-                &self.documents,
-            )),
-        };
-        let probed = match &probe {
-            Some(probe) => {
-                let start = u32::try_from(context.replace.start + 1).ok()?;
-                let at = rinx_ast::Position::new(u32::try_from(line_index + 1).ok()?, start);
-                Some((&probe.document, reference_at(&probe.document, at)?))
-            }
-            None => None,
-        };
-        let latest = &self.tracked.get(uri)?.parsed.document;
-        let (document, reference) = match (&probed, &named) {
-            (Some((document, reference)), _) => (*document, *reference),
-            (None, Some(reference)) => (latest, reference),
-            (None, None) => return None,
-        };
-        let project = self.projects.get_mut(&project)?;
-        let config = project.site_config();
-        let (index, definitions) = project.index_and_definitions();
-        let resolver = ReferenceResolver::new(document, index, &config, &schema);
-        Some(target_items(&TargetQuestion {
-            reference,
-            resolver: &resolver,
-            index,
-            definitions,
-            schema: &schema,
-            doc_path,
-            typed: &context.typed,
-            range,
-        }))
-    }
-
     /// The hover for the reference at `position` in the open document `uri`
     /// — or the id written in a relation option there (see
     /// [`Self::relation_id_at`]): where the built page would link it, from
@@ -814,6 +616,8 @@ impl ServerState {
             domain,
             schema: &schema,
             index,
+            format: rinx_ast::SourceFormat::Rst,
+            files: &|_| Vec::new(),
         };
         let (characters, entity) = relation_target_at(&value, &vocabulary)?;
         let record = index.entities.get(&entity)?;
@@ -1970,23 +1774,4 @@ pub(super) fn file_text<'d>(documents: &'d DocumentStore, path: &Path) -> Option
 fn text_on_disk(path: &Path) -> Option<String> {
     let text = std::fs::read_to_string(path).ok()?;
     Some(rinx_parser::without_byte_order_mark(&text).to_string())
-}
-
-/// The protocol range of the characters `characters` on the 0-based line
-/// `line_number`, whose text is `line`.
-fn line_range(
-    line: &str,
-    line_number: u32,
-    characters: std::ops::Range<usize>,
-    encoding: PositionEncoding,
-) -> Range {
-    let at = |index: usize| {
-        let column = u32::try_from(index + 1).unwrap_or(u32::MAX);
-        to_lsp_position(
-            rinx_ast::Position::new(line_number + 1, column),
-            line,
-            encoding,
-        )
-    };
-    Range::new(at(characters.start), at(characters.end))
 }

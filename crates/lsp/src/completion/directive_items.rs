@@ -30,10 +30,11 @@ use rinx_parser::{
 };
 
 use super::directive_context::{
-    DirectiveContext, NameContext, OptionContext, ValueContext, WrittenDirective, list_item_at,
-    value_item_at,
+    DirectiveContext, FenceNameContext, FenceRest, NameContext, OptionContext, ValueContext,
+    WrittenDirective, list_item_at, value_item_at,
 };
 use super::entity_id_items::{TargetTypes, entity_id_items};
+use super::file_items::file_items;
 
 /// What a document's directives are resolved against: its project's default
 /// domain, entity schema and index.
@@ -44,6 +45,12 @@ pub struct DirectiveVocabulary<'a> {
     pub schema: &'a EntitySchema,
     /// The entities an `.. entity-update::` may match.
     pub index: &'a ProjectIndex,
+    /// What the text at the cursor is written in: a few options are taken in
+    /// one format only.
+    pub format: SourceFormat,
+    /// The files and directories in the directory a path names, as a document
+    /// writes it (see [`super::file_items`]).
+    pub files: &'a dyn Fn(&str) -> Vec<String>,
 }
 
 /// How a client takes a completion's text.
@@ -95,12 +102,25 @@ pub fn directive_items(
     match context {
         DirectiveContext::Name(name) => (
             name_items(
+                vocabulary.domain,
+                &entity_specs,
+                range(&name.replace),
+                &|written, spec| name_insertion(written, spec, name, style.format),
+            ),
+            false,
+        ),
+        DirectiveContext::Fence(name) => (
+            fence_name_items(
                 name,
                 vocabulary.domain,
                 &entity_specs,
                 range(&name.replace),
                 style.format,
             ),
+            false,
+        ),
+        DirectiveContext::Argument(argument) => (
+            file_items(&argument.typed, range(&argument.replace), vocabulary.files),
             false,
         ),
         DirectiveContext::Option(option) => {
@@ -112,7 +132,7 @@ pub fn directive_items(
                 &spec,
                 &update_fields(&option.directive, &spec, vocabulary, &entity_specs),
                 range(&option.replace),
-                style.reopens,
+                (vocabulary.format, style.reopens),
             );
             (items, false)
         }
@@ -120,6 +140,11 @@ pub fn directive_items(
             with_value_option(value, vocabulary, |option, accepted| match option.value {
                 OptionValue::EntityIds(_) => {
                     entity_id_items(value, accepted, vocabulary.index, vocabulary.schema, &range)
+                }
+                OptionValue::Path => {
+                    let typed: String = value.value.chars().take(value.cursor).collect();
+                    let (replace, _) = value_item_at(value, false);
+                    (file_items(&typed, range(&replace), vocabulary.files), false)
                 }
                 other => (value_items(value, other, &range), false),
             })
@@ -214,13 +239,12 @@ fn resolve<'s>(
 /// One item per name a directive is written as where `domain` is the
 /// default domain: every directive of the table, every domain directive by
 /// its bare name where that resolves to it and by its qualified one, and
-/// every entity type.
+/// every entity type. Choosing one writes what `insertion` says.
 fn name_items(
-    context: &NameContext,
     domain: Domain,
     entity_specs: &[EntitySpec<'_>],
     range: lsp_types::Range,
-    format: TextFormat,
+    insertion: &dyn Fn(&str, &DirectiveSpec<'_>) -> (String, InsertTextFormat),
 ) -> Vec<CompletionItem> {
     let mut named: Vec<(String, DirectiveSpec<'_>)> = Vec::new();
     for spec in directive_specs() {
@@ -241,19 +265,91 @@ fn name_items(
     named
         .into_iter()
         .map(|(name, spec)| {
-            let (new_text, written_as) = name_insertion(&name, &spec, context, format);
-            CompletionItem {
-                label: name,
-                kind: Some(CompletionItemKind::KEYWORD),
-                detail: Some(spec.doc.to_string()),
-                insert_text_format: Some(written_as),
-                insert_text_mode: (written_as == InsertTextFormat::SNIPPET)
-                    .then_some(InsertTextMode::ADJUST_INDENTATION),
-                text_edit: Some(CompletionTextEdit::Edit(TextEdit { range, new_text })),
-                ..CompletionItem::default()
-            }
+            let insertion = insertion(&name, &spec);
+            name_item(name, spec.doc, insertion, range)
         })
         .collect()
+}
+
+/// The item completing the directive name `name`, which is `doc`, over `range`
+/// by writing `insertion`.
+fn name_item(
+    name: String,
+    doc: &str,
+    (new_text, written_as): (String, InsertTextFormat),
+    range: lsp_types::Range,
+) -> CompletionItem {
+    CompletionItem {
+        label: name,
+        kind: Some(CompletionItemKind::KEYWORD),
+        detail: Some(doc.to_string()),
+        insert_text_format: Some(written_as),
+        insert_text_mode: (written_as == InsertTextFormat::SNIPPET)
+            .then_some(InsertTextMode::ADJUST_INDENTATION),
+        text_edit: Some(CompletionTextEdit::Edit(TextEdit { range, new_text })),
+        ..CompletionItem::default()
+    }
+}
+
+/// The items completing a directive name behind a fence: those of
+/// [`name_items`], and `eval-rst`, which is no directive, but between colons.
+fn fence_name_items(
+    context: &FenceNameContext,
+    domain: Domain,
+    entity_specs: &[EntitySpec<'_>],
+    range: lsp_types::Range,
+    format: TextFormat,
+) -> Vec<CompletionItem> {
+    let mut items = name_items(domain, entity_specs, range, &|name, spec| {
+        let takes_argument = spec.arguments.takes_any();
+        fence_insertion(name, takes_argument, spec.takes_content, context, format)
+    });
+    if !context.fence.starts_with(':') {
+        let insertion = fence_insertion(EVAL_RST, false, true, context, format);
+        items.push(name_item(
+            EVAL_RST.to_string(),
+            "reStructuredText.",
+            insertion,
+            range,
+        ));
+    }
+    items
+}
+
+/// The name behind a fence whose content is reStructuredText.
+pub(super) const EVAL_RST: &str = "eval-rst";
+
+/// What completing the directive name `name` behind a fence writes: the name,
+/// then its `}` unless it is written already, and, as a snippet, a tab stop for
+/// the argument and the content, and the closing fence.
+fn fence_insertion(
+    name: &str,
+    takes_argument: bool,
+    takes_content: bool,
+    context: &FenceNameContext,
+    format: TextFormat,
+) -> (String, InsertTextFormat) {
+    let plain = InsertTextFormat::PLAIN_TEXT;
+    match (context.rest, format) {
+        (FenceRest::Closed, _) => return (name.to_string(), plain),
+        (FenceRest::Argument, _) => return (format!("{name}}}"), plain),
+        (FenceRest::Nothing, TextFormat::Plain) => {
+            let after = if takes_argument { " " } else { "" };
+            return (format!("{name}}}{after}"), plain);
+        }
+        (FenceRest::Nothing, TextFormat::Snippet) => {}
+    }
+    let FenceNameContext { fence, margin, .. } = context;
+    let argument = if takes_argument { " $1" } else { "" };
+    let below = if takes_content {
+        format!("\n{margin}$0\n{margin}{fence}")
+    } else {
+        format!("\n{margin}{fence}$0")
+    };
+    (
+        format!("{name}}}{argument}{below}"),
+        InsertTextFormat::SNIPPET,
+    )
 }
 
 /// What completing the name `name` of `spec` writes: the name, then the
@@ -369,18 +465,17 @@ fn update_fields<'s>(
 /// One item per option `spec` takes and the block does not already hold —
 /// after a mode sign only an `.. entity-update::`'s list fields, which are
 /// the ones a sign applies to — each reopening completion when `reopens` and
-/// its values complete.
+/// its values complete. `format` is what the block is written in.
 fn option_items(
     context: &OptionContext,
     spec: &DirectiveSpec<'_>,
     fields: &[UpdateField<'_>],
     range: lsp_types::Range,
-    reopens: bool,
+    (format, reopens): (SourceFormat, bool),
 ) -> Vec<CompletionItem> {
-    // Only reStructuredText is completed.
     let listed = spec
         .option_specs()
-        .filter(|option| context.mode.is_none() && option.is_taken_in(SourceFormat::Rst));
+        .filter(|option| context.mode.is_none() && option.is_taken_in(format));
     let most = fields.first().map_or(0, |field| field.declared_by);
     let further = fields
         .iter()
@@ -418,8 +513,8 @@ fn takes_mode_sign(value: OptionValue<'_>) -> bool {
     value.is_list() || matches!(value, OptionValue::EntityIds(_))
 }
 
-/// Whether an option's `value` completes: a choice of words, or a relation's
-/// entity ids.
+/// Whether an option's `value` completes: a choice of words, a relation's
+/// entity ids, or the path of a file.
 fn completes_values(value: OptionValue<'_>) -> bool {
     matches!(
         value,
@@ -427,6 +522,7 @@ fn completes_values(value: OptionValue<'_>) -> bool {
             | OptionValue::Declared(_)
             | OptionValue::DeclaredList(_)
             | OptionValue::EntityIds(_)
+            | OptionValue::Path
     )
 }
 
