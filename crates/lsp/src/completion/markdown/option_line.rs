@@ -2,10 +2,9 @@
 //! between dashes.
 
 use rinx_ast::{Position, SyntaxTable, SyntaxToken, TokenKind};
-use rinx_parser::PrefixParse;
 
 use crate::completion::directive_context::{
-    DirectiveContext, Field, WrittenDirective, field_from, option_line_context,
+    DirectiveContext, Field, ValueContext, WrittenDirective, field_from, option_line_context,
 };
 
 /// A line that may be an option, and what is typed of it.
@@ -77,23 +76,20 @@ fn is_below_dashes(lines: &[&str], line: usize) -> bool {
 }
 
 impl OptionLine {
-    /// What it completes in the directive whose option it is by `parsed`, a text
-    /// ending in the finished line, which is line `line` of `lines` — or `None`
-    /// when it is none.
+    /// What it is in the directive whose option it is by `syntax`, which the parse
+    /// of a text recorded that has the option, or the finished line, as line
+    /// `line` of `lines` — or `None` when it is none.
     #[must_use]
     pub fn context(
         self,
-        parsed: &PrefixParse,
+        syntax: &SyntaxTable,
         lines: &[&str],
         line: usize,
     ) -> Option<DirectiveContext> {
-        let syntax = &parsed.source_map.syntax;
         let number = |at: usize| u32::try_from(at + 1).unwrap_or(u32::MAX);
         let here = Position::new(number(line), number(self.start));
         own_tokens(syntax, TokenKind::Option).find(|token| token.span.start == here)?;
-        let marker = own_tokens(syntax, TokenKind::Directive)
-            .filter(|token| token.span.start < here)
-            .max_by_key(|token| token.span.start)?;
+        let marker = marker_above(syntax, here)?;
         let opening = marker.span.start.line;
         let above = own_tokens(syntax, TokenKind::Option)
             .filter(|token| (opening + 1..here.line).contains(&token.span.start.line))
@@ -119,6 +115,48 @@ impl OptionLine {
 fn own_tokens(syntax: &SyntaxTable, kind: TokenKind) -> impl Iterator<Item = &SyntaxToken> {
     let tokens = syntax.tokens.iter();
     tokens.filter(move |token| token.kind == kind && token.span.file.is_none())
+}
+
+/// The name of the directive whose option stands at `here`.
+fn marker_above(syntax: &SyntaxTable, here: Position) -> Option<&SyntaxToken> {
+    own_tokens(syntax, TokenKind::Directive)
+        .filter(|token| token.span.start < here)
+        .max_by_key(|token| token.span.start)
+}
+
+/// The value written on line `line` of `lines`, the text that `syntax` was
+/// recorded in, with the cursor at character index `cursor`, when an option
+/// stands there.
+#[must_use]
+pub fn written_value(
+    lines: &[&str],
+    syntax: &SyntaxTable,
+    line: usize,
+    cursor: usize,
+) -> Option<ValueContext> {
+    match option_line(lines, line, cursor)?.context(syntax, lines, line)? {
+        DirectiveContext::Value(value) => Some(value),
+        _ => None,
+    }
+}
+
+/// The line with the name of the directive whose identity line `line` of `lines`
+/// states: that line itself, or the `id` among the options of one.
+#[must_use]
+pub fn identity_line(lines: &[&str], syntax: &SyntaxTable, line: usize) -> Option<usize> {
+    let number = u32::try_from(line + 1).ok()?;
+    let is_here = |token: &&SyntaxToken| token.span.start.line == number;
+    if own_tokens(syntax, TokenKind::Directive).any(|token| is_here(&token)) {
+        return Some(line);
+    }
+    let option = own_tokens(syntax, TokenKind::Option).find(is_here)?;
+    let text = lines.get(line)?;
+    let states_id = [false, true]
+        .into_iter()
+        .filter_map(|is_yaml| option_of(text, is_yaml))
+        .any(|(name, _)| name.eq_ignore_ascii_case("id"));
+    let marker = marker_above(syntax, option.span.start).filter(|_| states_id)?;
+    Some(marker.span.start.line.checked_sub(1)? as usize)
 }
 
 /// The directive whose name is `marker`, with its argument.
@@ -167,7 +205,7 @@ mod tests {
         let mut above: Vec<&str> = lines[..line].to_vec();
         above.push(&option.finished_line);
         let parsed = parse_prefix("a.md", &above.join("\n"), &ParseCtx::default());
-        option.context(&parsed, &lines, line)
+        option.context(&parsed.source_map.syntax, &lines, line)
     }
 
     #[test]
@@ -247,5 +285,30 @@ mod tests {
             assert_eq!(at(marked), None, "{marked}");
         }
         assert!(at(cases[6]).is_some());
+    }
+
+    #[test]
+    fn test_a_written_value_and_the_line_with_the_identity_are_found_in_either_block() {
+        // Given
+        let colons = "> ```{note} T\n> :id: R_1\n> :name: x\n>\n> a\n> ```\n";
+        let yaml = "- ```{note} T\n  ---\n  id: R_1\n  name: x\n  ---\n  a\n  ```\n";
+
+        for (text, id_line) in [(colons, 1), (yaml, 2)] {
+            let lines: Vec<&str> = text.lines().collect();
+            let parsed = parse_prefix("a.md", text, &ParseCtx::default());
+            let syntax = &parsed.source_map.syntax;
+
+            // When
+            let end = lines[id_line].chars().count();
+            let value = written_value(&lines, syntax, id_line, end);
+
+            // Then
+            let value = value.map(|value| (value.option, value.value));
+            assert_eq!(value, Some(("id".to_string(), "R_1".to_string())), "{text}");
+            assert_eq!(identity_line(&lines, syntax, 0), Some(0));
+            assert_eq!(identity_line(&lines, syntax, id_line), Some(0));
+            assert_eq!(identity_line(&lines, syntax, id_line + 1), None);
+            assert_eq!(identity_line(&lines, syntax, lines.len() - 2), None);
+        }
     }
 }

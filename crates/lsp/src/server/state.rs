@@ -62,14 +62,12 @@ use super::conf_runs::{ConfExecution, ConfRunEvent, ConfRuns};
 use super::handlers::publish_diagnostics;
 use super::inventories::InventoryFetches;
 use super::missed_changes::WatchStart;
+use super::option_values::entity_line;
 use super::projects::ProjectId;
 use super::renames::EditShape;
 use super::scan::ScanEvent;
 use crate::code_action::{MIGRATE_KIND, NoqaFix, dependency_fixes, migrate_action, noqa_fixes};
-use crate::completion::{
-    DirectiveContext, DirectiveVocabulary, ItemStyle, TextFormat, directive_at,
-    identity_marker_line, relation_target_at,
-};
+use crate::completion::{DirectiveVocabulary, ItemStyle, TextFormat, relation_target_at};
 use crate::definition::{line_link, reference_definition, site_location, target_location};
 use crate::diagnostics::{ParsedSource, Placement, diagnose_source, parse_source, shown_findings};
 use crate::document_symbol::{DocumentSymbols, FlatSymbol, OutlineShape, document_symbols};
@@ -133,7 +131,7 @@ pub struct ServerState {
     /// Whether the client accepts `$/progress` reports.
     progress_supported: bool,
     /// Whether the client takes a definition as a link from the reference.
-    definition_links: bool,
+    pub(super) definition_links: bool,
     /// How the client takes a workspace edit.
     pub(super) edit_shape: EditShape,
     /// How the client takes a document's outline.
@@ -167,7 +165,7 @@ pub(super) struct TrackedDocument {
     pub(super) parsed: ParsedSource,
     /// The project the document is in, whose index it renders against —
     /// `None` for one in no project, which is never rendered.
-    project: Option<ProjectId>,
+    pub(super) project: Option<ProjectId>,
     /// Which parse this is, counted over every document.
     parse: u64,
     rendered: Option<Rendered>,
@@ -536,7 +534,8 @@ impl ServerState {
     /// [`Self::relation_id_at`]): where the built page would link it, from
     /// its project's index. Else the hover of a `.. toctree::` entry
     /// ([`Self::toc_entry_hover`]) or of an entity's own directive
-    /// ([`Self::entity_marker_hover`]), or `None` when the cursor is on none
+    /// ([`Self::entity_marker_hover`]), or of a value a substitution names
+    /// ([`Self::substitution_hover`]), or `None` when the cursor is on none
     /// of these, the reference would be drawn broken, or the document is not
     /// open or is in no project.
     pub(super) fn hover(&mut self, uri: &Uri, position: lsp_types::Position) -> Option<Hover> {
@@ -546,7 +545,8 @@ impl ServerState {
         else {
             return self
                 .toc_entry_hover(uri, position)
-                .or_else(|| self.entity_marker_hover(uri, position));
+                .or_else(|| self.entity_marker_hover(uri, position))
+                .or_else(|| self.substitution_hover(uri, position));
         };
         let located = written_at(
             &target,
@@ -597,13 +597,9 @@ impl ServerState {
         position: lsp_types::Position,
     ) -> Option<(Range, ReferenceTarget, ProjectId)> {
         let text = &self.documents.get(uri)?.text;
-        let lines: Vec<&str> = text.lines().collect();
-        let line_index = position.line as usize;
-        let line = *lines.get(line_index)?;
+        let line = text.lines().nth(position.line as usize)?;
         let cursor = char_index_of(line, position.character, self.encoding);
-        let Some(DirectiveContext::Value(value)) = directive_at(&lines, line_index, cursor) else {
-            return None;
-        };
+        let (value, format) = self.option_value_at(uri, position.line, cursor)?;
         let tracked = self.tracked.get(uri)?;
         let id = tracked.project?;
         let project = self.projects.get_mut(&id)?;
@@ -616,7 +612,7 @@ impl ServerState {
             domain,
             schema: &schema,
             index,
-            format: rinx_ast::SourceFormat::Rst,
+            format,
             files: &|_| Vec::new(),
         };
         let (characters, entity) = relation_target_at(&value, &vocabulary)?;
@@ -650,7 +646,7 @@ impl ServerState {
                 .parse_settings(Some(&tracked.parsed.document.path))
                 .schema,
         );
-        let marker = identity_marker_line(&lines, line_index)?;
+        let marker = entity_line(&tracked.parsed, &lines, line_index)?;
         let entity = entity_marked_at(&tracked.parsed.document, u32::try_from(marker + 1).ok()?)?;
         let text = declared_entity_markdown(entity, project.project_index(), &schema);
         let indent = line.chars().take_while(|c| c.is_whitespace()).count();
@@ -910,7 +906,10 @@ impl ServerState {
             .or_else(|| self.relation_id_at(uri, position))
         {
             Some((range, target, project)) => (range, vec![target], project),
-            None => self.toc_entry_targets_at(uri, position)?,
+            None => match self.toc_entry_targets_at(uri, position) {
+                Some(found) => found,
+                None => return self.substitution_definition(uri, position),
+            },
         };
         let project = self.projects.get(&project)?;
         let locations = targets
@@ -933,7 +932,9 @@ impl ServerState {
         position: lsp_types::Position,
         include_declaration: bool,
     ) -> Option<Vec<lsp_types::Location>> {
-        let (targets, project) = self.use_targets_at(uri, position)?;
+        let Some((targets, project)) = self.use_targets_at(uri, position) else {
+            return self.substitution_references(uri, position, include_declaration);
+        };
         let project = self.projects.get_mut(&project)?;
         let mut texts: HashMap<PathBuf, Option<Cow<'_, str>>> = HashMap::new();
         let mut locations = Vec::new();
@@ -1012,12 +1013,8 @@ impl ServerState {
         position: lsp_types::Position,
     ) -> Option<(Vec<UseTarget>, ProjectId)> {
         let text = &self.documents.get(uri)?.text;
-        let lines: Vec<&str> = text.lines().collect();
-        let line_index = position.line as usize;
-        let end = lines.get(line_index)?.chars().count();
-        let Some(DirectiveContext::Value(value)) = directive_at(&lines, line_index, end) else {
-            return None;
-        };
+        let end = text.lines().nth(position.line as usize)?.chars().count();
+        let (value, _) = self.option_value_at(uri, position.line, end)?;
         let tracked = self.tracked.get(uri)?;
         let id = tracked.project?;
         let doc_path = tracked.parsed.document.path.clone();

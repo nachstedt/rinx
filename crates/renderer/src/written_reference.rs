@@ -35,6 +35,9 @@ pub enum WrittenUse {
         /// domain role, `:option:` or `:any:` — and `None` for every other.
         scope: Option<Scope>,
         span: Span,
+        /// Where a link of Markdown has its destination, which can be in a link
+        /// definition elsewhere.
+        destination: Option<Span>,
     },
     /// An entry of a `.. toctree::`.
     TocEntry { entry: TocEntry, span: Span },
@@ -148,7 +151,7 @@ pub fn written_uses(doc: &Document, source_map: &SourceMap) -> Vec<WrittenUse> {
                             span: (*span)?,
                         })
                     }
-                    _ => written_reference(inline, &scopes),
+                    _ => written_reference(inline, &scopes, source_map),
                 }));
             }
         });
@@ -157,7 +160,11 @@ pub fn written_uses(doc: &Document, source_map: &SourceMap) -> Vec<WrittenUse> {
 }
 
 /// `inline` as a use, when it is a cross-reference with a span.
-fn written_reference(inline: &InlineNode, scopes: &DocumentScopes<'_>) -> Option<WrittenUse> {
+fn written_reference(
+    inline: &InlineNode,
+    scopes: &DocumentScopes<'_>,
+    source_map: &SourceMap,
+) -> Option<WrittenUse> {
     let scope = match inline {
         InlineNode::DomainObjectReference { .. }
         | InlineNode::OptionReference { .. }
@@ -171,10 +178,12 @@ fn written_reference(inline: &InlineNode, scopes: &DocumentScopes<'_>) -> Option
         InlineNode::MarkdownLink(link) if !matches!(link.target, MarkdownTarget::File(_)) => None,
         _ => return None,
     };
+    let span = inline.span()?;
     Some(WrittenUse::Reference {
         node: inline.clone(),
         scope,
-        span: inline.span()?,
+        span,
+        destination: source_map.link_destination(span),
     })
 }
 
@@ -208,6 +217,12 @@ impl<'a> UseResolver<'a> {
         }
     }
 
+    /// Where the reference `node`, which is resolved in no scope, leads.
+    #[must_use]
+    pub fn target_of(&self, node: &InlineNode) -> Option<ReferenceTarget> {
+        crate::inline::reference_target(node, &self.resolver)
+    }
+
     /// Where `written` leads: what [`ReferenceResolver::resolve`] answers for
     /// a reference — nothing for a broken one — and what
     /// [`ReferenceResolver::toc_entry_targets`] answers for an entry.
@@ -223,9 +238,7 @@ impl<'a> UseResolver<'a> {
                 .collect(),
             WrittenUse::Reference {
                 node, scope: None, ..
-            } => crate::inline::reference_target(node, &self.resolver)
-                .into_iter()
-                .collect(),
+            } => self.target_of(node).into_iter().collect(),
             WrittenUse::TocEntry { entry, .. } => self.resolver.toc_entry_targets(entry),
             WrittenUse::NamedReference { chain, .. }
             | WrittenUse::AnonymousReference { chain, .. } => {

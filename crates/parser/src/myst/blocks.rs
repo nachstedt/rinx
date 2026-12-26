@@ -5,11 +5,11 @@ use std::ops::Range;
 
 use rinx_ast::{
     BlockKind as SyntaxBlockKind, Diagnostic, DiagnosticCode, InlineNode, MAX_INLINE_NESTING, Node,
-    Span, TokenKind, TokenModifier, TokenModifiers,
+    Position, Span, TokenKind, TokenModifier, TokenModifiers,
 };
 use rinx_markdown::{
     Block, BlockKind, Document, Feature, Fence, FenceCharacter, Inlines, LinkDefinitions, Options,
-    Text, ZeroBasedPosition,
+    Text, ZeroBasedPosition, ZeroBasedSpan,
 };
 
 use super::block_attributes::lines_with_attributes;
@@ -81,7 +81,8 @@ pub(crate) fn parse_markdown_blocks(
             TokenModifiers::NONE.with(TokenModifier::Declaration),
             span(definition.label_span, ctx),
         );
-        if let Some(repeated) = state.enter(definition) {
+        let destination = span(definition.destination_span, ctx);
+        if let Some(repeated) = state.enter(definition, destination) {
             // A substitution used twice defines the same twice.
             let counts = state.definitions();
             let is_same = counts.get(&repeated.label).is_some_and(|counted| {
@@ -204,6 +205,24 @@ pub(super) struct Lowering<'t, 'd> {
     pub(super) diagnostics: &'d mut Diagnostics,
 }
 
+/// Whether an editor may fold `block` without there being another name for it.
+fn is_region(block: &Block) -> bool {
+    match &block.kind {
+        BlockKind::Fence(fence) => fence.character == FenceCharacter::Colon,
+        BlockKind::FrontMatter(_)
+        | BlockKind::BlockQuote(_)
+        | BlockKind::Alert(_)
+        | BlockKind::Html(_) => true,
+        _ => false,
+    }
+}
+
+/// Where the first character of `block` stands.
+fn first_character(block: &Block, ctx: &ParseCtx<'_>) -> Option<Position> {
+    let start = block.start();
+    Some(span(ZeroBasedSpan { start, end: start }, ctx)?.start)
+}
+
 impl Lowering<'_, '_> {
     /// `blocks`, which stand directly below each other in a container that
     /// ends before line `end`.
@@ -216,7 +235,8 @@ impl Lowering<'_, '_> {
             if let BlockKind::Attributes(group) = &block.kind {
                 if attributes.is_empty() {
                     let lines = lines_with_attributes(&blocks[index..]);
-                    noqa.resolve(lines.start, lines.len(), self.diagnostics, ctx);
+                    let first = first_character(block, ctx);
+                    noqa.resolve_from(first, lines, self.diagnostics, ctx);
                 }
                 attributes.extend(group);
                 continue;
@@ -226,14 +246,23 @@ impl Lowering<'_, '_> {
                 self.read_noqa(text, &mut noqa, ctx);
                 let next = blocks.get(index + 1).map_or(end, |next| next.lines.start);
                 self.resolve_onto_definition(block.lines.end..next, &mut noqa, ctx);
-            } else if !matches!(block.kind, BlockKind::BlockBreak(_)) {
-                noqa.resolve(block.lines.start, block.lines.len(), self.diagnostics, ctx);
+            } else if !matches!(block.kind, BlockKind::BlockBreak(_))
+                // Nothing goes between a block and the attributes above it.
+                && (attributes.is_empty() || !noqa.is_empty())
+            {
+                let first = first_character(block, ctx);
+                noqa.resolve_from(first, block.lines.clone(), self.diagnostics, ctx);
             }
             if matches!(block.kind, BlockKind::ThematicBreak) {
                 let is_last = index + 1 == blocks.len();
                 self.check_transition(block, nodes.last(), is_last, ctx);
             }
-            let mut own = if let Some((fence, marker)) = directive_of(block, ctx) {
+            let directive = directive_of(block, ctx);
+            if directive.is_none() && is_region(block) {
+                let extent = self.lines.extent(block.start(), block.lines.end, ctx);
+                ctx.record_block(SyntaxBlockKind::Region, extent);
+            }
+            let mut own = if let Some((fence, marker)) = directive {
                 let options = if marker.is_braced {
                     Vec::new()
                 } else {
@@ -295,7 +324,7 @@ impl Lowering<'_, '_> {
         let mut definitions = self.definition_lines.range(lines.clone()).copied();
         if let Some(start) = definitions.next() {
             let end = definitions.next().unwrap_or(lines.end);
-            noqa.resolve(start, end - start, self.diagnostics, ctx);
+            noqa.resolve_from(None, start..end, self.diagnostics, ctx);
         }
     }
 

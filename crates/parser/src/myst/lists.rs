@@ -1,6 +1,8 @@
 //! Lists: with bullets, numbered, of tasks and of definitions.
 
-use rinx_ast::{Checkbox, DefinitionListItem, Enumerator, EnumeratorFormat, Node};
+use rinx_ast::{
+    BlockKind as SyntaxBlockKind, Checkbox, DefinitionListItem, Enumerator, EnumeratorFormat, Node,
+};
 use rinx_markdown::{DefinedTerm, DefinitionList, Delimiter, List, ListItem, ListKind};
 
 use super::blocks::Lowering;
@@ -38,6 +40,7 @@ impl Lowering<'_, '_> {
         });
         let nodes = self.contained(&item.blocks, item.lines.end, ctx);
         let extent = self.lines.extent(item.marker.start(), item.lines.end, ctx);
+        ctx.record_block(SyntaxBlockKind::Region, extent);
         rinx_ast::ListItem {
             checkbox,
             nodes,

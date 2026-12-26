@@ -32,7 +32,7 @@ mod targets;
 
 pub use context::{RoleContext, WrittenRole, role_at};
 pub use directive_context::{
-    DirectiveContext, FenceRest, directive_at, identity_marker_line, on_option_marker,
+    DirectiveContext, FenceRest, ValueContext, directive_at, identity_marker_line, on_option_marker,
 };
 pub use directive_items::{
     DirectiveVocabulary, ItemStyle, TextFormat, directive_items, relation_target_at,
@@ -40,9 +40,9 @@ pub use directive_items::{
 pub use file_items::file_items;
 pub use markdown::{
     Destination, DestinationContext, Opened, ProbedLink, embedded_rst, front_matter_at,
-    front_matter_items, is_fence_closed, language_items, longer_fences_around,
+    front_matter_items, identity_line, is_fence_closed, language_items, longer_fences_around,
     markdown_role_insertion, openings, option_line, probed_link, scheme_items, substitution_items,
-    written_destination,
+    written_destination, written_value,
 };
 pub use noqa_codes::{noqa_code_at, noqa_code_items};
 pub use role_name_context::{RoleNameContext, role_name_at};

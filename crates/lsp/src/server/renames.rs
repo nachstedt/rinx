@@ -16,14 +16,20 @@ use lsp_types::{
     DocumentChangeOperation, DocumentChanges, OneOf, OptionalVersionedTextDocumentIdentifier,
     PrepareRenameResponse, TextDocumentEdit, TextEdit, Uri, WorkspaceEdit,
 };
+use rinx_analyzer::DocumentAnalysis;
 use rinx_ast::{Position, Span, TargetName};
 use rinx_index::{NameRange, ProjectIndex};
+use rinx_parser::PrefixParse;
 
 use super::projects::ProjectId;
 use super::state::{ServerState, file_text};
+use crate::diagnostics::parse_prefix;
 use crate::position::to_lsp_range;
-use crate::project::{DefinitionLocation, UseForm};
-use crate::rename::{NamePlace, RenameRefusal, Renamed, definition_name_place, use_name_place};
+use crate::project::{DefinitionLocation, UseForm, UseSite, UseTarget};
+use crate::rename::{
+    NamePlace, RenameRefusal, Renamed, definition_name_place, reads_as_before, use_name_place,
+    with_new_name,
+};
 use crate::uri::file_uri;
 
 /// How a client takes a workspace edit: as versioned document changes, when
@@ -40,6 +46,10 @@ pub enum EditShape {
 /// Every place a rename would rewrite, found and checked.
 struct RenamePlan {
     renamed: Renamed,
+    /// The same, as the uses lead to it.
+    target: UseTarget,
+    /// The file that defines it.
+    definition: PathBuf,
     project: ProjectId,
     places: Vec<Placed>,
     /// The one of `places` the cursor is on, in the cursor's document.
@@ -122,6 +132,7 @@ impl ServerState {
             return Ok(None);
         };
         let schema = std::sync::Arc::clone(&project.model().settings.parse.schema);
+        let source_root = project.model().source_root.clone();
         let index = project.project_index();
         check_free(index, &plan.renamed, &new, &new_name)?;
         if let (Renamed::Entity(old), Renamed::Entity(new)) = (&plan.renamed, &new)
@@ -138,21 +149,54 @@ impl ServerState {
                     pattern: mismatch.pattern,
                 })?;
         }
-        let mut edits: BTreeMap<PathBuf, Vec<TextEdit>> = BTreeMap::new();
+        if new != plan.renamed && project.is_name_of_another(&plan.target, &new_name) {
+            return Err(RenameRefusal::Taken { name: new_name });
+        }
+        let project = &*project;
+        let mut places: BTreeMap<&Path, Vec<&NamePlace>> = BTreeMap::new();
         for placed in &plan.places {
-            let Some(text) = file_text(&self.documents, &placed.path) else {
+            places.entry(&placed.path).or_default().push(&placed.place);
+        }
+        let mut edits: BTreeMap<PathBuf, Vec<TextEdit>> = BTreeMap::new();
+        for (path, places) in places {
+            let Some(text) = file_text(&self.documents, path) else {
                 return Err(RenameRefusal::Unreadable {
-                    path: placed.path.clone(),
+                    path: path.to_path_buf(),
                 });
             };
-            let span = Span::new(placed.place.start, placed.place.end);
-            edits
-                .entry(placed.path.clone())
-                .or_default()
-                .push(TextEdit::new(
+            let defines = path == plan.definition;
+            let parsed = |text: &str| {
+                let doc_path = project.doc_path_of(path);
+                let settings = project.model().parse_settings(doc_path.as_deref());
+                let uri = file_uri(path)?;
+                let root = Some(source_root.as_path());
+                let open = &self.documents;
+                Some(parse_prefix(
+                    &uri,
+                    doc_path.as_deref(),
+                    root,
+                    text,
+                    settings,
+                    open,
+                ))
+            };
+            let renamed_text = with_new_name(&text, &places, &new_name);
+            if let (Some(before), Some(after)) = (parsed(&text), parsed(&renamed_text))
+                && !is_read_back(&before, &after, defines.then_some((&plan.renamed, &new)))
+            {
+                return Err(RenameRefusal::Unwritable {
+                    path: path.to_path_buf(),
+                    name: new_name,
+                });
+            }
+            let file_edits = places.iter().map(|place| {
+                let span = Span::new(place.start, place.end);
+                TextEdit::new(
                     to_lsp_range(span, &text, self.encoding),
-                    placed.place.replacement(&new_name),
-                ));
+                    place.replacement(&new_name),
+                )
+            });
+            edits.insert(path.to_path_buf(), file_edits.collect());
         }
         Ok(Some(self.workspace_edit(edits)))
     }
@@ -232,14 +276,15 @@ impl ServerState {
             .then(|| defined.place.clone());
         let mut places = vec![defined];
         for use_site in project.uses_of(target) {
-            let Some(path) = use_site.path else {
+            let Some(path) = use_site.path.clone() else {
                 return Err(RenameRefusal::InPrologOrEpilog {
                     name: renamed.name().to_string(),
                 });
             };
             let on_use = cursor.is_in(&path, use_site.start, use_site.end);
+            let (path, start, end) = holder_of_name(&use_site, path);
             let text = text_of(&path)?;
-            let place = use_name_place(&use_site.form, &text, use_site.start, use_site.end);
+            let place = place_in_use(&renamed, &use_site.form, &text, (start, end));
             let written = place.as_ref().map(|place| place.written.as_str());
             if goes_through_an_alias(&use_site.form, written, &renamed, &aliases) {
                 if on_use {
@@ -249,10 +294,10 @@ impl ServerState {
                 }
                 continue;
             }
-            let used = checked(&renamed, path, place, (use_site.start, use_site.end))?;
+            let used = checked(&renamed, path, place, (start, end))?;
             // A use may stand within the definition, as in its title.
             if on_use {
-                under_cursor = Some(used.place.clone());
+                under_cursor = Some(shown_in_use(&use_site, &used.place));
             }
             places.push(used);
         }
@@ -265,6 +310,8 @@ impl ServerState {
         places.dedup_by(|a, b| a.path == b.path && a.place == b.place);
         Ok(Some(RenamePlan {
             renamed,
+            target: target.clone(),
+            definition: site.path,
             project: project_id,
             places,
             under_cursor,
@@ -313,6 +360,42 @@ impl ServerState {
             ..WorkspaceEdit::default()
         }
     }
+}
+
+/// The file and the range that have the name used at `use_site`, in the file at
+/// `path`: the use itself, or for a link its destination, which stands in a link
+/// definition if it names one. The range is empty where the place is not known.
+fn holder_of_name(use_site: &UseSite, path: PathBuf) -> (PathBuf, Position, Position) {
+    match &use_site.form {
+        UseForm::Link(Some(at)) => (at.path.clone(), at.start, at.end),
+        UseForm::Link(None) => (path, use_site.start, use_site.start),
+        _ => (path, use_site.start, use_site.end),
+    }
+}
+
+/// Where `renamed` is named in a use written as `form` from `start` to `end` of
+/// `text`. A link that has its id in place of its name names it too.
+fn place_in_use(
+    renamed: &Renamed,
+    form: &UseForm,
+    text: &str,
+    (start, end): (Position, Position),
+) -> Option<NamePlace> {
+    let mut place = use_name_place(form, text, start, end)?;
+    if matches!(form, UseForm::Link(_)) && renamed.has_id(&place.written) {
+        place.written = renamed.name().to_string();
+    }
+    Some(place)
+}
+
+/// `place`, the name used at `use_site`, as it is shown to someone whose cursor
+/// is there: over the whole use, when the name stands elsewhere.
+fn shown_in_use(use_site: &UseSite, place: &NamePlace) -> NamePlace {
+    let mut shown = place.clone();
+    if place.start < use_site.start || use_site.end < place.end {
+        (shown.start, shown.end) = (use_site.start, use_site.end);
+    }
+    shown
 }
 
 /// `place`, found in the file at `path` for a construct from `start` to `end`,
@@ -364,11 +447,28 @@ fn goes_through_an_alias(
     match form {
         UseForm::Named(name) => !renamed.is_named_by(name.as_str()),
         UseForm::Anonymous => true,
-        UseForm::Role => written.is_some_and(|written| {
+        UseForm::Role | UseForm::Link(_) => written.is_some_and(|written| {
             !renamed.is_named_by(written) && aliases.contains(&TargetName::new(written))
         }),
         UseForm::TocEntry | UseForm::RelationId(_) | UseForm::Name => false,
     }
+}
+
+/// Whether `after`, the parse of a file with the new name in it, has the markup
+/// of `before` and, for the file defining the old name, defines the new one
+/// instead: `definition` holds the two. A fragment that only its includer
+/// reads as it is meant defines neither.
+fn is_read_back(
+    before: &PrefixParse,
+    after: &PrefixParse,
+    definition: Option<(&Renamed, &Renamed)>,
+) -> bool {
+    let defines = |parsed: &PrefixParse, name: &Renamed| {
+        let analysis = DocumentAnalysis::of(&parsed.document, Some(&parsed.source_map));
+        analysis.definition_sites().get(&name.key()).is_some()
+    };
+    reads_as_before(&before.source_map.syntax, &after.source_map.syntax)
+        && definition.is_none_or(|(old, new)| !defines(before, old) || defines(after, new))
 }
 
 /// Whether two documents define `renamed`, which therefore leads nowhere.
@@ -426,6 +526,7 @@ fn check_free(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::project::LinkDestination;
 
     #[test]
     fn test_goes_through_an_alias_tells_a_use_writing_an_alias_s_name_or_none() {
@@ -445,6 +546,48 @@ mod tests {
         assert!(!through(&UseForm::Role, Some("Install")));
         // Neither the label's name nor an alias: a stale place, not a detour.
         assert!(!through(&UseForm::Role, Some("other")));
+    }
+
+    /// A link on line 1 whose destination stands at `destination`.
+    fn link(destination: Option<(u32, u32, u32)>) -> UseSite {
+        let path = PathBuf::from("/project/a.md");
+        UseSite {
+            path: Some(path.clone()),
+            start: Position::new(1, 1),
+            end: Position::new(1, 12),
+            form: UseForm::Link(destination.map(|(line, from, to)| LinkDestination {
+                path,
+                start: Position::new(line, from),
+                end: Position::new(line, to),
+            })),
+        }
+    }
+
+    #[test]
+    fn test_the_name_of_a_link_stands_in_its_destination() {
+        // Given
+        let path = PathBuf::from("/project/a.md");
+        let install = Renamed::Label(TargetName::new("in stall"));
+        let text = "[t][r]\n\n[r]: #in-stall\n";
+        let known = link(Some((3, 6, 15)));
+
+        // When
+        let (_, start, end) = holder_of_name(&known, path.clone());
+        let place = place_in_use(&install, &known.form, text, (start, end)).expect("a place");
+
+        // Then
+        assert_eq!(place.written, "in stall");
+        assert_eq!(
+            (place.start, place.end),
+            (Position::new(3, 7), Position::new(3, 15))
+        );
+        let shown = shown_in_use(&known, &place);
+        assert_eq!(
+            (shown.start, shown.end),
+            (Position::new(1, 1), Position::new(1, 12))
+        );
+        let (_, start, end) = holder_of_name(&link(None), path);
+        assert_eq!(start, end);
     }
 
     #[test]
@@ -487,7 +630,7 @@ mod tests {
                 start: Position::new(1, 1),
                 end: Position::new(1, 2),
                 written: "a".to_string(),
-                bare_reference: false,
+                form: crate::rename::NameForm::Plain,
             },
         };
 

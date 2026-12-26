@@ -18,6 +18,7 @@ use serde::{Deserialize, Serialize};
 use crate::diagnostic::Diagnostic;
 use crate::diagnostic_code::DiagnosticCode;
 use crate::diagnostic_subject::DiagnosticSubject;
+use crate::source_format::SourceFormat;
 use crate::span::{FileId, Span};
 
 /// Something a phase reported that a `.. noqa:` may silence: a parse
@@ -196,6 +197,9 @@ pub struct SuppressionSite {
     /// block, which a further code may be added to — `None` when there is
     /// none, or only a bare `.. noqa`.
     pub comment: Option<Span>,
+    /// The format the block is written in, and so the comment: `% noqa:` in
+    /// Markdown.
+    pub format: SourceFormat,
 }
 
 impl SuppressionSite {
@@ -542,6 +546,7 @@ mod tests {
         SuppressionSite {
             block: Span::new(Position::new(10, 4), Position::new(12, 8)).with_file(file),
             comment: None,
+            format: SourceFormat::Rst,
         }
     }
 

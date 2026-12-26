@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 
 use rinx_ast::{BlockKind, Node, Span, SuppressionSite, TokenKind};
 
-use crate::{ParseCtx, parse, parse_placed};
+use crate::{ParseCtx, load_parser_config, parse, parse_placed};
 
 fn lines(span: Span) -> (u32, u32, u32, u32) {
     (
@@ -106,8 +106,40 @@ fn test_the_destinations_of_links_are_recorded() {
             reference((3, 2, 3, 3)),
         ]
     );
-    let sites: &[SuppressionSite] = map.suppression_sites();
-    assert!(sites.is_empty(), "no editor writes `%` yet: {sites:?}");
+}
+
+#[test]
+fn test_a_comment_can_be_written_before_the_first_character_of_each_block() {
+    // Given
+    let source = "a\n\n- b\n\n  c\n\n> d\n\n```{note}\ne\n```\n\n{.x}\nf\n";
+    let config =
+        load_parser_config("[myst]\nenable_extensions = [\"attrs_block\"]\n").expect("a config");
+    let ctx = ParseCtx::default().with_parser_config(&config);
+
+    // When
+    let map = crate::parse("a.md", source, &ctx).source_map;
+
+    // Then — nothing of a block that has attributes but their own line
+    let mut sites: Vec<_> = map
+        .suppression_sites()
+        .iter()
+        .map(|site: &SuppressionSite| (site.block.start.line, site.block.start.column))
+        .collect();
+    sites.sort_unstable();
+    assert_eq!(
+        sites,
+        [
+            (1, 1),
+            (3, 1),
+            (3, 3),
+            (5, 3),
+            (7, 1),
+            (7, 3),
+            (9, 1),
+            (10, 1),
+            (13, 1)
+        ]
+    );
 }
 
 /// Every Markdown file of the repository.

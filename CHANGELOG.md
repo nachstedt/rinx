@@ -66,6 +66,10 @@ incompatible ways.
   substitutions, front matter and the languages of code. In both formats it now
   completes the path of a file, such as that of `.. image::`, and the codes of a
   `noqa` comment.
+- The language server renames labels, equations and entities in Markdown, writes
+  `% noqa:` as a quick fix, folds Markdown's blocks and follows `{{ name }}` to its
+  value in the front matter. In both formats a label may be renamed to a name with
+  a colon, and a rename that would make the text read differently is refused.
 - `language` in `rinx.toml`, Sphinx's setting of that name: the `lang` of every
   page, also given to templates, and the language whose word forms the search
   knows. `rinx init --from-sphinx` and the language server take it from

@@ -1,7 +1,7 @@
 //! What the destination of a link means, as far as its text says.
 
 use rinx_ast::{FragmentedPath, InventoryFilter, LinkAddress, MarkdownTarget};
-use rinx_markdown::{normalize_link, normalize_link_text};
+use rinx_markdown::{normalize_link, normalize_link_text, unescape_all};
 
 use crate::parser_config::AddressConversion;
 
@@ -54,6 +54,17 @@ pub(super) fn project_target(destination: &str, is_autolink: bool) -> Option<Mar
     Some(target)
 }
 
+/// What the destination `written` in a link or a link definition, in angle
+/// brackets or not, names in the project, for a library without `url_schemes` of
+/// its own.
+#[must_use]
+pub fn written_link_target(written: &str) -> Option<MarkdownTarget> {
+    let angled = written
+        .strip_prefix('<')
+        .and_then(|it| it.strip_suffix('>'));
+    project_target(&unescape_all(angled.unwrap_or(written)), false)
+}
+
 /// `destination` with its percent-encoding undone, as the names of pages and
 /// labels are written — but not where that would make it one no link may lead
 /// to, `java%73cript:`.
@@ -70,6 +81,21 @@ fn readable(destination: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_a_written_destination_is_read_without_brackets_escapes_and_encoding() {
+        // Given
+        let name = |name: &str| Some(MarkdownTarget::Name(name.to_string()));
+
+        // When / Then
+        assert_eq!(written_link_target("#a%20b"), name("a b"));
+        assert_eq!(written_link_target("<project:#a b>"), name("a b"));
+        assert_eq!(written_link_target("#a\\_b&amp;c"), name("a_b&c"));
+        assert_eq!(
+            written_link_target("b.md#c"),
+            Some(MarkdownTarget::Path(FragmentedPath::new("b.md#c")))
+        );
+    }
 
     #[test]
     fn test_project_target_tells_what_a_destination_names() {

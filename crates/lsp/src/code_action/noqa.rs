@@ -1,4 +1,4 @@
-//! The quick fix writing a `.. noqa:` (roadmap #35): one click silences any
+//! The quick fix writing a `.. noqa:`, `% noqa:` in Markdown (roadmap #35): one click silences any
 //! finding the editor shows that a comment can silence.
 //!
 //! Where the comment goes is not decided here. The parser records each block
@@ -13,9 +13,14 @@
 //! would take the quote for its own body; the list, or the blocks inside the
 //! quote, are written before instead. A `.. noqa:` already listing codes
 //! before the block is extended rather than joined by a second one.
+//!
+//! In Markdown the comment needs no blank line below it, which a quote would
+//! have to mark, and stands behind the `>` of the quotes that the block is in.
 
 use lsp_types::{Range, TextEdit, Uri};
-use rinx_ast::{DiagnosticCode, FileId, Position, Span, SuppressionCodes, SuppressionSite};
+use rinx_ast::{
+    DiagnosticCode, FileId, Position, SourceFormat, Span, SuppressionCodes, SuppressionSite,
+};
 
 use crate::diagnostics::{Placed, to_lsp_diagnostic};
 use crate::position::{PositionEncoding, to_lsp_position};
@@ -60,8 +65,8 @@ pub(crate) fn noqa_fixes<'t>(
             continue;
         };
         let code = found.diagnostic.code;
-        let Some(edit) = innermost_site(sites, code, span, text)
-            .and_then(|site| suppression_edit(site, code, text, encoding))
+        let Some((site, edit)) = innermost_site(sites, code, span, text)
+            .and_then(|site| Some((site, suppression_edit(site, code, text, encoding)?)))
         else {
             continue;
         };
@@ -71,12 +76,20 @@ pub(crate) fn noqa_fixes<'t>(
             None => fixes.push(NoqaFix {
                 uri: file,
                 edit,
-                title: format!("Suppress {} with .. noqa:", code.as_str()),
+                title: format!("Suppress {} with {}", code.as_str(), spelling(site.format)),
                 diagnostics: vec![diagnostic],
             }),
         }
     }
     fixes
+}
+
+/// How a comment that silences codes starts in `format`.
+const fn spelling(format: SourceFormat) -> &'static str {
+    match format {
+        SourceFormat::Rst => ".. noqa:",
+        SourceFormat::Markdown => "% noqa:",
+    }
 }
 
 /// The innermost of `sites` a comment naming `code` can be written for that
@@ -103,18 +116,20 @@ fn innermost_site<'s>(
 
 /// Whether a comment can be written before `site`'s block: on its first line
 /// of `text`, only spaces and tabs stand before the block's column, and the
-/// block starts there.
+/// block starts there. In Markdown, what stands before it may mark quotes too, and
+/// the block may be indented further, which means nothing there.
 fn is_written_before(site: &SuppressionSite, text: &str) -> bool {
     let Some(line) = line_of(text, site.block.start.line) else {
         return false;
     };
     let indent = column_index(site.block.start.column);
+    let is_markdown = site.format == SourceFormat::Markdown;
     let mut characters = line.chars();
     characters
         .by_ref()
         .take(indent)
-        .all(|c| c == ' ' || c == '\t')
-        && characters.next().is_some_and(|c| !c.is_whitespace())
+        .all(|c| c == ' ' || c == '\t' || (is_markdown && c == '>'))
+        && (is_markdown || characters.next().is_some_and(|c| !c.is_whitespace()))
 }
 
 /// The edit making a comment before `site`'s block name `code`: adding it to
@@ -139,13 +154,17 @@ fn suppression_edit(
         ));
     }
     let at = lsp_types::Position::new(site.block.start.line.checked_sub(1)?, 0);
+    let end = match site.format {
+        SourceFormat::Rst => "\n\n",
+        SourceFormat::Markdown => "\n",
+    };
     let indent: String = line_of(text, site.block.start.line)?
         .chars()
         .take(column_index(site.block.start.column))
         .collect();
     Some(TextEdit::new(
         Range::new(at, at),
-        format!("{indent}.. noqa: {}\n\n", code.as_str()),
+        format!("{indent}{} {}{end}", spelling(site.format), code.as_str()),
     ))
 }
 
@@ -450,15 +469,23 @@ mod tests {
     #[test]
     fn test_is_written_before_needs_only_blanks_before_the_block() {
         // Given
-        let site = |column| SuppressionSite {
+        let site = |column, format| SuppressionSite {
             block: Span::new(Position::new(1, column), Position::new(1, column)),
             comment: None,
+            format,
         };
 
+        let rst = |column| site(column, SourceFormat::Rst);
+        let markdown = |column| site(column, SourceFormat::Markdown);
+
         // When / Then
-        assert!(is_written_before(&site(3), "  Text."));
-        assert!(is_written_before(&site(2), "\tText."));
-        assert!(!is_written_before(&site(3), "- Text."));
-        assert!(!is_written_before(&site(1), "   Quoted."));
+        assert!(is_written_before(&rst(3), "  Text."));
+        assert!(is_written_before(&rst(2), "\tText."));
+        assert!(!is_written_before(&rst(3), "- Text."));
+        assert!(!is_written_before(&rst(1), "   Quoted."));
+        assert!(!is_written_before(&rst(3), "> Text."));
+        assert!(is_written_before(&markdown(3), "> Text."));
+        assert!(is_written_before(&markdown(1), "   Text."));
+        assert!(!is_written_before(&markdown(3), "- Text."));
     }
 }

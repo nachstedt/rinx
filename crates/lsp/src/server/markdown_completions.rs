@@ -97,7 +97,7 @@ impl ServerState {
         }
         if let Some(option) = option_line(&lines, line, cursor) {
             let parsed = self.probe(&place, &text, &option.finished_line)?;
-            if let Some(context) = option.context(&parsed, &lines, line) {
+            if let Some(context) = option.context(&parsed.source_map.syntax, &lines, line) {
                 let is_value = matches!(context, DirectiveContext::Value(_));
                 return (trigger != Some(" ") || is_value)
                     .then(|| self.markdown_directive_items(&place, &context))?;

@@ -487,8 +487,8 @@ fn test_rename_refuses_a_name_already_defined_or_unwritable() {
         Err("'Setup' is already defined in this project".to_string())
     );
     assert_eq!(
-        rename_at(&mut state, notes.clone(), 4, 12, "py:mod").map(|_| ()),
-        Err("'py:mod': a label cannot hold a backquote, an angle bracket or a colon".to_string())
+        rename_at(&mut state, notes.clone(), 4, 12, "a`b").map(|_| ()),
+        Err("'a`b': a label cannot hold a backquote, an angle bracket or a backslash".to_string())
     );
     // Its own name, cased differently, is no other definition.
     assert!(rename_at(&mut state, notes, 4, 12, "INSTALL").is_ok());

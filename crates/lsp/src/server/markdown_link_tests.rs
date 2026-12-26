@@ -120,18 +120,6 @@ fn test_an_id_given_by_attributes_is_found_as_a_label_is() {
 }
 
 #[test]
-fn test_a_label_that_a_markdown_link_names_is_not_renamed() {
-    // Given — no edit is known for the link, which a rename would break
-    let (workspace, mut state) = server("markdown_link_rename");
-
-    // When
-    let edit = rename_at(&mut state, workspace.uri("guide.md"), 5, 8, "setup");
-
-    // Then
-    assert!(!matches!(edit, Ok(Some(_))), "{edit:?}");
-}
-
-#[test]
 fn test_rename_says_that_it_does_not_edit_html_or_a_substitution() {
     // Given — uses of `install`, and a definition of `ins` with one
     let head = "---\nmyst:\n  enable_extensions: [html_admonition, substitution, attrs_inline]\n  \

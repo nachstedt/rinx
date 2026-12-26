@@ -23,6 +23,15 @@ pub(in crate::directives) struct DirectiveContent<'c> {
 }
 
 impl DirectiveContent<'_> {
+    /// The same content, before whose blocks no `.. noqa:` can be written: only
+    /// one before the directive covers them.
+    pub(in crate::directives) fn without_suppression_sites(self) -> Self {
+        Self {
+            ctx: self.ctx.without_suppression_sites(),
+            ..self
+        }
+    }
+
     /// Parses the content as body elements, under its own context.
     pub(in crate::directives) fn parse(
         &self,
@@ -120,6 +129,22 @@ mod tests {
         DirectiveContent {
             lines: lines.iter().map(ToString::to_string).collect(),
             ctx: ParseCtx::default().for_document(path),
+        }
+    }
+
+    #[test]
+    fn test_no_comment_is_written_into_a_list_table() {
+        for (path, source) in [
+            ("a.rst", ".. list-table::\n\n   * - a\n"),
+            ("a.md", "```{list-table}\n* - a\n```\n"),
+        ] {
+            // Given / When
+            let (_, map) = crate::parse_placed(path, source);
+
+            // Then
+            let sites = map.suppression_sites().iter();
+            let lines: Vec<u32> = sites.map(|site| site.block.start.line).collect();
+            assert_eq!(lines, [1], "{path}");
         }
     }
 

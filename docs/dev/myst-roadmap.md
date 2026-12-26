@@ -367,14 +367,19 @@ are the index's `linked_files`.
   this is a file
 - A Markdown file outside every project, such as a README, gets no diagnostics
 
-### 22. Language server: features reading the text 🔶
+### 22. Language server: features reading the text ✅
 
 - Completion of all that completes in reStructuredText, and of links,
   substitutions, front matter and languages: done. `completion/markdown/` finds what
   the characters before the cursor may open, and a parse of the text above with
   that markup finished says whether it is that
-- To do: rename, hover, folding, semantic tokens; the `% noqa:` quick fix. That for
-  a missing dependency works since step 13
+- Rename writes a name as its place spells it, a link's address included, whose
+  place the source map keeps, and parses each changed file again before it
+  offers the edit
+- The `% noqa:` quick fix; the sites are recorded by the parser as in RST
+- Folds, outline and colours come from the same recorded places in both formats;
+  `BlockKind::Region` is what only Markdown folds
+- `{{ name }}` shows its value and leads to the front matter
 
 ### 23. VS Code, Neovim, Emacs and Helix
 

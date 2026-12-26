@@ -28,6 +28,9 @@ pub enum BlockKind {
     LiteralBlock,
     /// A grid or simple table, or one in Markdown.
     Table,
+    /// Another block of Markdown: the front matter, an item of a list, a quote, a
+    /// container without a directive, or raw HTML.
+    Region,
 }
 
 impl BlockKind {
@@ -38,7 +41,9 @@ impl BlockKind {
         match self {
             Self::Heading { level } => Some(level.saturating_sub(1)),
             Self::SectionEnd { level } => Some(level),
-            Self::Directive | Self::Comment | Self::LiteralBlock | Self::Table => None,
+            Self::Directive | Self::Comment | Self::LiteralBlock | Self::Table | Self::Region => {
+                None
+            }
         }
     }
 }
