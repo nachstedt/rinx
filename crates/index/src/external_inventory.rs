@@ -3,7 +3,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use rinx_ast::TargetName;
+use rinx_ast::{InventoryFilter, InventoryMatcher, TargetName};
 use rinx_inventory::{EntryType, Inventory, InventoryName};
 use serde::{Deserialize, Serialize};
 
@@ -123,6 +123,36 @@ impl ExternalInventory {
             None => relative,
         }
     }
+
+    /// What `matcher` matches here, each with its type, in the order of the
+    /// types and names. A name without a wildcard is looked up, not compared
+    /// with every listing.
+    pub fn matches<'a>(
+        &'a self,
+        matcher: &'a InventoryMatcher,
+    ) -> impl Iterator<Item = (&'a EntryType, &'a ExternalTarget)> {
+        self.targets
+            .iter()
+            .filter(|(entry_type, _)| {
+                matcher.matches_inventory(self.name.as_str())
+                    && matcher.matches_type(entry_type.as_str())
+            })
+            .flat_map(|(entry_type, targets)| {
+                let named = matcher
+                    .literal_name()
+                    .map(|name| lookup_key(entry_type, name));
+                let (one, all) = match named {
+                    Some(key) => (targets.get(&key), None),
+                    None => (None, Some(targets.values())),
+                };
+                one.into_iter()
+                    .chain(all.into_iter().flatten())
+                    .flatten()
+                    .filter(|target| matcher.matches_name(&target.name))
+                    .map(move |target| (entry_type, target))
+            })
+    }
+
     /// Keeps only the targets some reference could resolve to, given every
     /// target a document of the site writes — so the index every render action
     /// loads carries what the site links to rather than the whole of every
@@ -132,15 +162,25 @@ impl ExternalInventory {
     /// target as written, the part after a `name:` prefix, and — for an option —
     /// the target qualified by a program, never a scope-qualified name. So a
     /// target no written reference names can never be found, and dropping it
-    /// changes no link. The language server, whose next edit may name any
-    /// target, keeps its inventories whole instead.
-    pub fn retain_referenced(&mut self, written: &BTreeSet<String>) {
+    /// changes no link. What one of `filters`, those of the `inv:` links, matches
+    /// is kept whole, since several matches make a link lead nowhere. The language
+    /// server, whose next edit may name any target, keeps its inventories whole
+    /// instead.
+    pub fn retain_referenced(
+        &mut self,
+        written: &BTreeSet<String>,
+        filters: &BTreeSet<InventoryFilter>,
+    ) {
+        let matched = self.matched_keys(filters);
         let normalized: BTreeSet<String> = written
             .iter()
             .map(|name| TargetName::new(name).as_str().to_string())
             .collect();
         for (entry_type, targets) in &mut self.targets {
+            let matched = matched.get(entry_type);
+            let is_matched = |key: &String| matched.is_some_and(|keys| keys.contains(key));
             targets.retain(|key, listed| match entry_type.as_str() {
+                _ if is_matched(key) => true,
                 "std:label" | "std:term" => normalized.contains(key),
                 // `program.option`, reached from an `:option:` written bare
                 // under that program's `.. program::`.
@@ -154,6 +194,23 @@ impl ExternalInventory {
             });
         }
         self.targets.retain(|_, targets| !targets.is_empty());
+    }
+
+    /// The keys of what any of `filters` matches, by type.
+    fn matched_keys(
+        &self,
+        filters: &BTreeSet<InventoryFilter>,
+    ) -> BTreeMap<EntryType, BTreeSet<String>> {
+        let mut matched: BTreeMap<EntryType, BTreeSet<String>> = BTreeMap::new();
+        for matcher in filters.iter().map(InventoryFilter::matcher) {
+            for (entry_type, target) in self.matches(&matcher) {
+                matched
+                    .entry(entry_type.clone())
+                    .or_default()
+                    .insert(lookup_key(entry_type, &target.name));
+            }
+        }
+        matched
     }
 }
 
@@ -305,7 +362,7 @@ mod tests {
         let mut inventory = python("https://docs.python.org/3/");
 
         // When
-        inventory.retain_referenced(&written(&["dict"]));
+        inventory.retain_referenced(&written(&["dict"]), &BTreeSet::new());
 
         // Then
         assert!(inventory.lookup("py:class", "dict").is_some());
@@ -318,7 +375,7 @@ mod tests {
         let mut inventory = python("https://docs.python.org/3/");
 
         // When
-        inventory.retain_referenced(&written(&["TUT-INTRO"]));
+        inventory.retain_referenced(&written(&["TUT-INTRO"]), &BTreeSet::new());
 
         // Then
         assert!(inventory.lookup("std:label", "tut-intro").is_some());
@@ -337,11 +394,75 @@ mod tests {
         );
 
         // When
-        inventory.retain_referenced(&written(&["-X"]));
+        inventory.retain_referenced(&written(&["-X"]), &BTreeSet::new());
 
         // Then
         assert!(inventory.lookup("std:cmdoption", "python.-X").is_some());
         assert!(inventory.lookup("std:cmdoption", "python.-O").is_none());
+    }
+
+    /// The names `filter`, written as `parts#name`, matches in `inventory`.
+    fn matched(inventory: &ExternalInventory, parts: &str, name: &str) -> Vec<String> {
+        inventory
+            .matches(&InventoryFilter::new(parts, name).matcher())
+            .map(|(entry_type, target)| format!("{}#{}", entry_type.as_str(), target.name))
+            .collect()
+    }
+
+    /// An inventory `python` with one name listed under several types.
+    fn overlapping() -> ExternalInventory {
+        ExternalInventory::new(
+            InventoryName::new("python").unwrap(),
+            String::new(),
+            inventory(&[
+                ("open", "py:function", "functions.html#open", None),
+                ("open", "std:label", "io.html#open", Some("Opening")),
+                ("OPEN", "std:label", "io.html#open-2", Some("Opening 2")),
+                ("opener", "std:term", "glossary.html#opener", None),
+            ]),
+        )
+    }
+
+    #[test]
+    fn test_matches_compares_the_inventory_the_type_and_the_name() {
+        // Given
+        let inventory = overlapping();
+        let cases: [(&str, &str, &[&str]); 7] = [
+            ("", "open", &["py:function#open", "std:label#open"]),
+            ("python:std", "open", &["std:label#open"]),
+            ("other", "open", &[]),
+            ("*:std:label", "o*", &["std:label#open"]),
+            (
+                "*:std",
+                "*",
+                &["std:label#open", "std:label#OPEN", "std:term#opener"],
+            ),
+            ("python:std:term", "Opener", &[]),
+            ("python:*:label", "OPEN", &["std:label#OPEN"]),
+        ];
+
+        // When / Then
+        for (parts, name, expected) in cases {
+            assert_eq!(matched(&inventory, parts, name), expected, "{parts}#{name}");
+        }
+    }
+
+    #[test]
+    fn test_retain_referenced_keeps_all_that_a_filter_matches() {
+        // Given
+        let (mut literal, mut wildcard) = (overlapping(), overlapping());
+        let filter = |parts, name| BTreeSet::from([InventoryFilter::new(parts, name)]);
+
+        // When
+        literal.retain_referenced(&BTreeSet::new(), &filter("python", "open"));
+        wildcard.retain_referenced(&BTreeSet::new(), &filter("*:std:t*", "*"));
+
+        // Then — a label is kept with its other spellings
+        assert_eq!(
+            matched(&literal, "", "*"),
+            ["py:function#open", "std:label#open", "std:label#OPEN"]
+        );
+        assert_eq!(matched(&wildcard, "", "*"), ["std:term#opener"]);
     }
 
     #[test]
@@ -350,7 +471,7 @@ mod tests {
         let mut inventory = python("https://docs.python.org/3/");
 
         // When
-        inventory.retain_referenced(&written(&[]));
+        inventory.retain_referenced(&written(&[]), &BTreeSet::new());
 
         // Then
         assert!(inventory.targets.is_empty());

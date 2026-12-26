@@ -2,8 +2,8 @@ use crate::ambiguous_definitions::{AmbiguousDefinitions, merge_claims};
 use crate::{
     AliasedTarget, DefinitionKey, DocumentNumbers, DocumentOutline, DocumentToctree, DomainIndex,
     ElementNumbers, EntityFieldHistory, EntityRecord, EntityUpdateRecord, EquationLocation,
-    ExternalInventory, GenIndexEntry, GenIndexRedirect, ModuleEntry, NumberingStep, NumrefTarget,
-    TermLocation,
+    ExternalInventory, GenIndexEntry, GenIndexRedirect, LinkedHeading, ModuleEntry, NumberingStep,
+    NumrefTarget, TermLocation,
 };
 use rinx_ast::{
     AttributeValue, EntityId, ObjectName, ObjectType, SectnumOptions, TargetName, TermName,
@@ -102,6 +102,22 @@ pub struct ProjectIndex {
     /// it merges — see [`DocumentOutline`].
     #[serde(default)]
     pub document_outlines: BTreeMap<String, DocumentOutline>,
+    /// The headings of each Markdown document by their slugs, for a link such
+    /// as `[](page.md#slug)`. Only documents that have any are here, so a site
+    /// without Markdown keeps its bytes. Per-document data, so it merges.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub heading_slugs: BTreeMap<String, BTreeMap<String, LinkedHeading>>,
+    /// The heading that is the title of a whole document, and so no section of
+    /// its outline. A project's index has it only of a document that a Markdown
+    /// link names together with a place in it. Which those are takes the whole
+    /// project, so it is recomputed rather than merged.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub title_headings: BTreeMap<String, LinkedHeading>,
+    /// The files the site serves for download that a path in a Markdown link
+    /// names, from the source root. A build input as far as the files go, so it
+    /// is set once the index is built, and never merged.
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub linked_files: BTreeSet<String>,
     /// Where each glossary term is defined, by its name as its glossary
     /// spells it: Sphinx's inventory, general index and first lookup keep the
     /// case. A `:term:` may be written in another, so look one up through
@@ -405,6 +421,7 @@ impl ProjectIndex {
         self.documents.extend(other.documents);
         self.no_search_documents.extend(other.no_search_documents);
         self.document_outlines.extend(other.document_outlines);
+        self.heading_slugs.extend(other.heading_slugs);
         self.toctrees.extend(other.toctrees);
         self.genindex_entries.extend(other.genindex_entries);
         self.genindex_redirects.extend(other.genindex_redirects);
@@ -414,10 +431,10 @@ impl ProjectIndex {
         // job, not this merge's.
         self.entity_updates.extend(other.entity_updates);
         // root_documents, page_order, section_numbers, element_numbers,
-        // entity_backlinks and entity_update_history are built globally from the whole graph, so
-        // they are recomputed rather than merged; external_inventories,
-        // domain_indices and search are build inputs no document contributes to, so
-        // they are kept as they are
+        // entity_backlinks, entity_update_history and title_headings are built globally
+        // from the whole graph, so they are recomputed rather than merged;
+        // external_inventories, domain_indices, search and linked_files depend on
+        // build inputs no document contributes to, so they are kept as they are
     }
 
     /// [`Self::merge`]'s step for domain objects, whose definitions are keyed
@@ -554,6 +571,47 @@ mod tests {
         assert!(stale.toctrees.contains_key("index.rst"));
         assert!(stale.toctrees.contains_key("guide.rst"));
         assert_eq!(stale.document_outlines["guide.rst"].sections.len(), 1);
+    }
+
+    #[test]
+    fn test_merge_carries_slugs_but_no_title_headings_or_linked_files() {
+        // Given
+        let heading = LinkedHeading {
+            id: "setup".to_string(),
+            title: "Setup".to_string(),
+        };
+        let mut fresh = ProjectIndex::default();
+        fresh.heading_slugs.insert(
+            "guide.md".to_string(),
+            [("setup".to_string(), heading.clone())].into(),
+        );
+        fresh
+            .title_headings
+            .insert("guide.md".to_string(), heading.clone());
+        fresh.linked_files.insert("notes.txt".to_string());
+        let mut index = ProjectIndex::default();
+
+        // When
+        index.merge(fresh);
+
+        // Then
+        assert_eq!(index.heading_slugs["guide.md"]["setup"], heading);
+        assert!(index.title_headings.is_empty());
+        assert!(index.linked_files.is_empty());
+    }
+
+    #[test]
+    fn test_an_index_without_markdown_holds_nothing_for_its_links() {
+        // Given
+        let index = ProjectIndex::default();
+
+        // When
+        let json = serde_json::to_string(&index).unwrap();
+
+        // Then
+        for field in ["heading_slugs", "title_headings", "linked_files"] {
+            assert!(!json.contains(field), "{field}");
+        }
     }
 
     #[test]

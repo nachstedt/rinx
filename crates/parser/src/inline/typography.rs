@@ -81,6 +81,7 @@ fn typeset_node(node: &mut InlineNode, before: char) {
             // An address, not prose: see `shows_uri`.
             HyperlinkTarget::Autolink { .. } => {}
         },
+        InlineNode::MarkdownLink(link) => typeset_nodes_after(&mut link.text, before),
         InlineNode::AnonymousHyperlink { text, target, .. } if !shows_uri(text, target) => {
             typeset(text, before);
         }

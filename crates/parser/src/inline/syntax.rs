@@ -111,6 +111,7 @@ const fn leads_somewhere(node: &InlineNode) -> bool {
         node,
         InlineNode::Reference { .. }
             | InlineNode::Hyperlink { .. }
+            | InlineNode::MarkdownLink(_)
             | InlineNode::AnonymousReference { .. }
             | InlineNode::AnonymousHyperlink { .. }
             | InlineNode::TermReference { .. }

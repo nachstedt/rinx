@@ -21,7 +21,7 @@ use rinx_renderer::{EmbeddedAssets, EntityTemplates};
 use super::ast_round_trip::{corpus, parse_from_disk, repository_root};
 
 /// How many kinds of [`InlineNode`] there are, the last [`kind`] and one.
-const KINDS: usize = 32;
+const KINDS: usize = 33;
 
 /// A number for each kind of inline node. A kind added later does not compile
 /// here: number it, raise [`KINDS`] and write it in [`SAMPLES`].
@@ -59,6 +59,7 @@ const fn kind(node: &InlineNode) -> usize {
         InlineNode::InlineImage(_) => 29,
         InlineNode::RawHtml(_) => 30,
         InlineNode::LineBreak => 31,
+        InlineNode::MarkdownLink(_) => 32,
     }
 }
 
@@ -292,7 +293,7 @@ fn test_every_kind_of_inline_node_in_a_link_leaves_the_one_link() {
     // Then — all but those reStructuredText has no markup for or the parser
     // replaces, which `test_what_no_markup_gives_…` covers
     let missing: Vec<usize> = (0..KINDS).filter(|kind| !kinds.contains(kind)).collect();
-    assert_eq!(missing, [18, 28, 30, 31]);
+    assert_eq!(missing, [18, 28, 30, 31, 32]);
 }
 
 #[test]

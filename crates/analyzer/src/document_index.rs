@@ -17,6 +17,7 @@ use super::domain_object_index::index_domain_object;
 use super::entity_update_index::index_entity_updates;
 use super::equation_numbering::number_equations;
 use super::label_aliases::index_label_aliases;
+use super::linked_headings::headings_by_slug;
 use super::numbering_steps::collect_numbering;
 use super::outline::build_document_outline;
 
@@ -75,6 +76,13 @@ pub(crate) fn analyze_with_definitions<'m>(
         index
             .document_outlines
             .insert(doc.path.clone(), analysis.outline);
+    }
+    if let Some(title) = analysis.title {
+        index.title_headings.insert(doc.path.clone(), title);
+    }
+    let slugs = headings_by_slug(&doc.nodes, &anchors);
+    if !slugs.is_empty() {
+        index.heading_slugs.insert(doc.path.clone(), slugs);
     }
 
     // Each toctree is paired with the section it was written inside, which the

@@ -15,6 +15,7 @@ use super::artifact_json::read_artifact;
 use super::cli_args::{flag_groups, flag_value, flag_value_opt, flag_values, read_domain_indices};
 use super::diagnostics::{WarningOrigin, format_diagnostic, format_error_diagnostic};
 use super::entity_schema::load_entity_schema;
+use super::written_references::{written_inventory_filters, written_reference_targets};
 
 /// The serialized index, plus the warnings the caller should print.
 pub(super) struct IndexedProject {
@@ -33,6 +34,8 @@ pub(super) struct SiteInputs {
     pub domain_indices: BTreeSet<DomainIndex>,
     /// Whether the site has a search.
     pub search: bool,
+    /// The files the site serves for download, from the source root.
+    pub downloads: BTreeSet<String>,
 }
 
 /// `settings` carries the configured root document (without its `.rst`
@@ -51,14 +54,16 @@ pub(super) fn process_index(
 
     let mut build = analyzer::build_project_index_reporting(&docs, settings, schema);
     refuse_failures(&build.failures)?;
+    build.link_files(|path| site.downloads.contains(path));
     let written = written_reference_targets(ast_jsons)?;
+    let filters = written_inventory_filters(&docs);
     build.index.domain_indices = site.domain_indices;
     build.index.search = site.search;
     build.index.external_inventories = site
         .external_inventories
         .into_iter()
         .map(|mut inventory| {
-            inventory.retain_referenced(&written);
+            inventory.retain_referenced(&written, &filters);
             inventory
         })
         .collect();
@@ -175,6 +180,10 @@ pub(crate) fn cmd_index(args: &[String]) -> Result<()> {
             external_inventories,
             domain_indices: read_domain_indices(args)?,
             search: args.iter().any(|arg| arg == "--search"),
+            downloads: flag_groups(args, "--download", 1)?
+                .into_iter()
+                .flatten()
+                .collect(),
         },
     )?;
     for warning in &indexed.warnings {
@@ -229,56 +238,6 @@ pub(super) fn read_external_inventories(
         inventories.push(ExternalInventory::new(name, base_url, read.inventory));
     }
     Ok((inventories, warnings))
-}
-
-/// Every target a cross-reference role in any document names, as an external
-/// lookup would search for it: as written, and — for a `name:`-prefixed one —
-/// without the prefix too.
-///
-/// Read off each AST's JSON rather than its typed tree on purpose. Inline
-/// content lives in paragraphs, headings, table cells, captions, list terms
-/// and more, and no walker over all of them exists; a generic walk over the
-/// serialized form reaches every one by construction, so a container added
-/// later cannot silently hide its references from the inventory pruning.
-fn written_reference_targets(ast_jsons: &[String]) -> Result<BTreeSet<String>> {
-    fn collect(value: &serde_json::Value, written: &mut BTreeSet<String>) {
-        match value {
-            serde_json::Value::Object(fields) => {
-                for (key, inner) in fields {
-                    let target_field = match key.as_str() {
-                        "Reference" | "OptionReference" | "AnyReference" | "DocReference" => {
-                            Some("target")
-                        }
-                        "TermReference" => Some("term"),
-                        "DomainObjectReference" => Some("name"),
-                        _ => None,
-                    };
-                    if let Some(target) = target_field
-                        .and_then(|field| inner.get(field))
-                        .and_then(serde_json::Value::as_str)
-                    {
-                        written.insert(target.to_string());
-                        if let Some((_, rest)) = target.split_once(':') {
-                            written.insert(rest.to_string());
-                        }
-                    }
-                    collect(inner, written);
-                }
-            }
-            serde_json::Value::Array(items) => {
-                for item in items {
-                    collect(item, written);
-                }
-            }
-            _ => {}
-        }
-    }
-    let mut written = BTreeSet::new();
-    for json in ast_jsons {
-        let value: serde_json::Value = read_artifact(json, "AST")?;
-        collect(&value, &mut written);
-    }
-    Ok(written)
 }
 
 /// The warning for one inventory line Sphinx would have skipped, in the
@@ -595,6 +554,74 @@ mod tests {
         );
     }
 
+    /// The document `a.md` linking to `targets`, each as JSON.
+    fn linking_json(targets: &[&str]) -> String {
+        let links: Vec<String> = targets
+            .iter()
+            .map(|target| format!(r#"{{"MarkdownLink":{{"text":[],"target":{target}}}}}"#))
+            .collect();
+        ast_json(
+            "a.md",
+            &format!(r#"{{"Paragraph":{{"content":[{}]}}}}"#, links.join(",")),
+        )
+    }
+
+    /// The index of `docs` in a site with `site`.
+    fn index_with(docs: &[String], site: SiteInputs) -> rinx_index::ProjectIndex {
+        let settings = analyzer::IndexSettings::new("index");
+        let indexed = process_index(docs, &settings, &EntitySchema::empty(), site).unwrap();
+        serde_json::from_str(&indexed.json).unwrap()
+    }
+
+    #[test]
+    fn test_process_index_stores_the_downloads_a_markdown_link_names() {
+        // Given
+        let doc = linking_json(&[
+            r#"{"path":{"path":"linked.txt"}}"#,
+            r#"{"path":{"path":"undeclared.txt"}}"#,
+        ]);
+        let downloads = ["linked.txt", "other.txt"].map(String::from).into();
+
+        // When
+        let index = index_with(
+            &[doc],
+            SiteInputs {
+                downloads,
+                ..SiteInputs::default()
+            },
+        );
+
+        // Then
+        assert_eq!(index.linked_files, ["linked.txt".to_string()].into());
+    }
+
+    #[test]
+    fn test_process_index_keeps_what_a_markdown_link_may_find_in_an_inventory() {
+        // Given
+        let targets = [
+            r#"{"name":"dict"}"#,
+            r#"{"path":{"path":"dict"}}"#,
+            r#"{"inventory":{"inventory":"python","name":"di*"}}"#,
+        ];
+
+        for target in targets {
+            let (inventories, _) = read_external_inventories(vec![declared("python")]).unwrap();
+
+            // When
+            let index = index_with(
+                &[linking_json(&[target])],
+                SiteInputs {
+                    external_inventories: inventories,
+                    ..SiteInputs::default()
+                },
+            );
+
+            // Then
+            let kept = index.external_inventories[0].lookup("py:class", "dict");
+            assert!(kept.is_some(), "{target}");
+        }
+    }
+
     #[test]
     fn test_process_index_stores_whether_the_site_has_search() {
         // Given / When
@@ -612,41 +639,6 @@ mod tests {
         // Then
         let index: rinx_index::ProjectIndex = serde_json::from_str(&indexed.json).unwrap();
         assert!(index.search);
-    }
-
-    #[test]
-    fn test_written_reference_targets_finds_every_role_however_deeply_nested() {
-        // Given — a `:ref:` inside a bullet list, a `:term:`, an `:option:`,
-        // a domain role, an `:any:` and a `:doc:`, each as the parser
-        // serializes it
-        let doc = r#"{"path":"a.rst","nodes":[
-            {"BulletList":{"bullet":"*","items":[{"nodes":[
-                {"Paragraph":{"content":[{"Reference":{"target":"python:tut-intro"}}]}}]}]}},
-            {"Paragraph":{"content":[
-                {"TermReference":{"display":"b","term":"bytecode"}},
-                {"OptionReference":{"display":"-O","target":"-O"}},
-                {"DomainObjectReference":{"object_type":"py:class","name":"dict","display":"dict","link":true}},
-                {"AnyReference":{"target":"list","link":true}},
-                {"DocReference":{"target":"tutorial/index","link":true}}
-            ]}}]}"#;
-
-        // When
-        let written = written_reference_targets(&[doc.to_string()]).unwrap();
-
-        // Then — the prefixed target also yields its unprefixed part
-        let expected: BTreeSet<String> = [
-            "python:tut-intro",
-            "tut-intro",
-            "bytecode",
-            "-O",
-            "dict",
-            "list",
-            "tutorial/index",
-        ]
-        .iter()
-        .map(|name| (*name).to_string())
-        .collect();
-        assert_eq!(written, expected);
     }
 
     #[test]

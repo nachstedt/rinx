@@ -9,6 +9,7 @@ use super::entity_index::{
     collect_entity_diagnostics, collect_schema_mismatches, derive_entity_backlinks,
 };
 use super::entity_update_apply::apply_entity_updates;
+use super::markdown_links::{linked_title_headings, maybe_linked_files};
 use super::page_order::collect_page_order;
 use super::section_numbering::assign_section_numbers;
 use rinx_toctree::expand_toctree;
@@ -72,6 +73,25 @@ pub struct ProjectIndexBuild {
     /// both whatever a `.. noqa:` says, which could not keep one page from
     /// overwriting the other.
     pub failures: Vec<super::DocumentDiagnostics>,
+    /// The paths Markdown links name that are no document.
+    maybe_files: BTreeSet<String>,
+}
+
+impl ProjectIndexBuild {
+    /// Records in the index which of the files that Markdown links name the
+    /// site serves for download, as `is_served` says of a path from the source
+    /// root.
+    ///
+    /// The index holds no other file, so declaring one that nothing links to
+    /// renders no page again.
+    pub fn link_files(&mut self, is_served: impl Fn(&str) -> bool) {
+        self.index.linked_files = self
+            .maybe_files
+            .iter()
+            .filter(|path| is_served(path))
+            .cloned()
+            .collect();
+    }
 }
 
 /// [`build_project_index`], also returning the diagnostics it found.
@@ -123,6 +143,8 @@ pub fn build_project_index_from_analyses(
     // function of the merged toctrees.
     index.entity_backlinks = derive_entity_backlinks(&index, schema);
 
+    index.title_headings = linked_title_headings(analyses);
+
     let schema_hashes: Vec<(&str, Option<&str>)> = analyses
         .iter()
         .map(|(path, analysis)| (path.as_str(), analysis.entity_schema_hash.as_deref()))
@@ -135,6 +157,7 @@ pub fn build_project_index_from_analyses(
     diagnostics.extend(update_diagnostics);
     diagnostics.extend(collect_entity_diagnostics(&index, schema));
     ProjectIndexBuild {
+        maybe_files: maybe_linked_files(analyses, &index),
         index,
         diagnostics,
         failures: collect_duplicate_docname_failures(&universe),
@@ -208,6 +231,51 @@ mod tests {
     /// The paths of `docs`, as the root-finding phase receives them.
     fn universe_of(docs: &[Document]) -> BTreeSet<String> {
         docs.iter().map(|doc| doc.path.clone()).collect()
+    }
+
+    #[test]
+    fn test_link_files_records_the_files_served_among_those_named() {
+        // Given
+        let link = |path: &str| {
+            rinx_ast::InlineNode::MarkdownLink(Box::new(rinx_ast::MarkdownLink {
+                text: Vec::new(),
+                target: rinx_ast::MarkdownTarget::Path(rinx_ast::FragmentedPath::new(path)),
+                title: None,
+                span: None,
+            }))
+        };
+        let text = vec![link("a.md"), link("b.txt"), link("c.txt")];
+        let docs = [Document::new(
+            "a.md".to_string(),
+            vec![rinx_ast::Node::paragraph(text)],
+        )];
+        let settings = IndexSettings::new("index");
+        let mut build = build_project_index_reporting(&docs, &settings, &EntitySchema::empty());
+
+        // When
+        build.link_files(|path| path != "c.txt");
+
+        // Then
+        assert_eq!(build.index.linked_files, ["b.txt".to_string()].into());
+    }
+
+    #[test]
+    fn test_an_index_without_markdown_links_has_no_title_headings() {
+        // Given
+        let heading = rinx_ast::Node::Heading {
+            slug: None,
+            name: None,
+            level: 1,
+            text: vec![rinx_ast::InlineNode::Text("Title".to_string())],
+            block: None,
+        };
+        let docs = [Document::new("a.rst".to_string(), vec![heading])];
+
+        // When
+        let index = build_project_index(&docs, "a", &EntitySchema::empty());
+
+        // Then
+        assert!(index.title_headings.is_empty());
     }
 
     #[test]

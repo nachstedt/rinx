@@ -13,7 +13,7 @@
 //! content — it is neither given an id nor listed in an outline.
 
 use rinx_ast::{DocumentAnchors, Node, SectionId, collect_toctrees, inline_plain_text};
-use rinx_index::{DocumentOutline, OutlineSection};
+use rinx_index::{DocumentOutline, LinkedHeading, OutlineSection};
 
 /// Builds the outline of `nodes`, a document's top-level node list.
 ///
@@ -86,13 +86,14 @@ pub(super) fn build_document_outline(
     // A toctree written under the lone title heading is written under the
     // *document*, since that heading is not itself a section here.
     let title_id = lone_title_id(&sections, ids, nodes);
-    if let Some(title_id) = title_id {
+    if let Some(title_id) = &title_id {
         for placement in &mut toctree_sections {
-            if placement.as_ref() == Some(&title_id) {
+            if placement.as_ref() == Some(title_id) {
                 *placement = None;
             }
         }
     }
+    let title = title_id.and_then(|id| title_heading(nodes, &id));
 
     let title_section = first_level_one_id(nodes, ids)
         .filter(|id| sections.iter().any(|section| section.id == **id))
@@ -103,7 +104,19 @@ pub(super) fn build_document_outline(
             title_section,
         },
         toctree_sections,
+        title,
     }
+}
+
+/// The first heading of `nodes`, which has the id `id`, as a link reaches it.
+fn title_heading(nodes: &[Node], id: &SectionId) -> Option<LinkedHeading> {
+    nodes.iter().find_map(|node| match node {
+        Node::Heading { text, .. } => Some(LinkedHeading {
+            id: id.as_str().to_string(),
+            title: inline_plain_text(text),
+        }),
+        _ => None,
+    })
 }
 
 /// One document's structural analysis: its section outline, and where each of
@@ -118,6 +131,8 @@ pub(super) struct DocumentAnalysis {
     /// written inside — `None` when it was written before the first section,
     /// or directly under a lone title heading.
     pub toctree_sections: Vec<Option<SectionId>>,
+    /// The lone title heading, which is no section of `outline`.
+    pub title: Option<LinkedHeading>,
 }
 
 /// The id of the first level-1 heading, whose text is the document's title.
@@ -283,6 +298,45 @@ mod tests {
             analysis.toctree_sections,
             vec![Some(rinx_ast::SectionId::from_title("Tuning"))]
         );
+    }
+
+    #[test]
+    fn test_only_a_lone_title_heading_is_the_title_of_the_document() {
+        // Given
+        let cases = [
+            (
+                vec![heading(1, "My guide"), heading(2, "Install")],
+                Some(("my-guide", "My guide")),
+            ),
+            (vec![heading(1, "One"), heading(1, "Two")], None),
+            (vec![toctree_node()], None),
+        ];
+
+        for (nodes, expected) in cases {
+            // When
+            let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
+
+            // Then
+            let title = analysis.title.as_ref();
+            assert_eq!(
+                title.map(|title| (title.id.as_str(), title.title.as_str())),
+                expected
+            );
+        }
+    }
+
+    #[test]
+    fn test_title_heading_is_the_first_heading() {
+        // Given
+        let nodes = [paragraph("Before"), heading(2, "One"), heading(1, "Two")];
+        let id = SectionId::from_title("One");
+
+        // When
+        let title = title_heading(&nodes, &id);
+
+        // Then
+        assert_eq!(title.map(|title| title.title), Some("One".to_string()));
+        assert_eq!(title_heading(&nodes[..1], &id), None);
     }
 
     #[test]

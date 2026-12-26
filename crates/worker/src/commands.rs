@@ -47,6 +47,7 @@ mod search_symbols;
 mod site_targets;
 mod validate_assets;
 mod validate_toctree;
+mod written_references;
 
 pub(crate) use diagnostic_codes_rst::cmd_diagnostic_codes_rst;
 pub(crate) use embed_assets::cmd_embed_assets;
