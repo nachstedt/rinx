@@ -188,20 +188,6 @@
       "target": "env.config.version",
       "classification": "out-of-scope",
       "comment": "conf.py is not read when a page is built, and this value is computed there (docs/features/markdown/extensions.md)."
-    },
-    {
-      "kind": "toctree.orphan-document",
-      "target": "myst_parser/docs/faq/snippets/include-md.md",
-      "classification": "rst-too",
-      "issue": 839,
-      "comment": "Sphinx leaves out what `{include}` reads."
-    },
-    {
-      "kind": "toctree.orphan-document",
-      "target": "myst_parser/docs/faq/snippets/include-rst.rst",
-      "classification": "rst-too",
-      "issue": 839,
-      "comment": "Sphinx leaves out what `{include}` reads."
     }
   ]
 }

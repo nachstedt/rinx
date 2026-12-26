@@ -1274,7 +1274,8 @@ toctree.orphan-document
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 A document no toctree reaches, so a reader can only arrive at it by following a
-cross-reference. Suppress with a leading ``:orphan:`` field.
+cross-reference. One that another document includes is not reported. Suppress
+with a leading ``:orphan:`` field.
 
 toctree.undeclared-dependency
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
