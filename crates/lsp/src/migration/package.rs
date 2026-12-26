@@ -15,9 +15,9 @@ const BUILD_FILES: [&str; 2] = ["BUILD", "BUILD.bazel"];
 /// What `glob` sees of a package's directory.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub(crate) struct PackageListing {
-    /// Every `.rst` file `glob(["**/*.rst"])` matches, relative and
+    /// Every file a glob for the suffix of a format matches, relative and
     /// `/`-separated.
-    pub rst_files: BTreeSet<String>,
+    pub source_files: BTreeSet<String>,
     /// Every directory below that is a package of its own, which no glob of
     /// this one enters.
     pub subpackages: BTreeSet<String>,
@@ -67,17 +67,10 @@ fn walk(directory: &Path, relative: &str, listing: &mut PackageListing) {
             } else {
                 walk(&path, &child, listing);
             }
-        } else if is_rst(Path::new(&name)) {
-            listing.rst_files.insert(child);
+        } else if SourceFormat::of_path(&name).is_some() {
+            listing.source_files.insert(child);
         }
     }
-}
-
-/// Whether `path` is a `.rst` file to `glob` and `srcs` alike — whose
-/// matching is case-sensitive, so `.RST` is not.
-#[must_use]
-pub(crate) fn is_rst(path: &Path) -> bool {
-    path.to_str().and_then(SourceFormat::of_path) == Some(SourceFormat::Rst)
 }
 
 /// The `MODULE.bazel` of the Bazel workspace holding `directory`: the
@@ -117,13 +110,16 @@ mod tests {
     }
 
     #[test]
-    fn test_list_package_lists_the_rst_files_and_stops_at_a_subpackage() {
+    fn test_list_package_lists_the_files_of_both_formats_and_stops_at_a_subpackage() {
         // Given
         let root = temp_tree(
             "listing",
             &[
                 "index.rst",
                 "logo.png",
+                "README.md",
+                "loud.RST",
+                "notes.txt",
                 ".hidden/a.rst",
                 "guide/setup.rst",
                 "tools/BUILD.bazel",
@@ -136,8 +132,9 @@ mod tests {
 
         // Then
         assert_eq!(
-            listing.rst_files,
+            listing.source_files,
             BTreeSet::from([
+                "README.md".to_string(),
                 ".hidden/a.rst".to_string(),
                 "guide/setup.rst".to_string(),
                 "index.rst".to_string(),
@@ -163,15 +160,7 @@ mod tests {
             listing.linked_directories,
             BTreeSet::from(["link".to_string()])
         );
-        assert!(!listing.rst_files.contains("link/a.rst"));
-    }
-
-    #[test]
-    fn test_is_rst_matches_the_suffix_as_bazel_does() {
-        // When / Then
-        assert!(is_rst(Path::new("guide/a.rst")));
-        assert!(!is_rst(Path::new("a.RST")));
-        assert!(!is_rst(Path::new("a.txt")));
+        assert!(!listing.source_files.contains("link/a.rst"));
     }
 
     #[test]

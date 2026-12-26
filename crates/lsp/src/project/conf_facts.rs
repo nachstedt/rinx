@@ -14,12 +14,10 @@
 use std::collections::BTreeMap;
 
 use rinx_entity::needs_conf::ReportEntry;
-use rinx_parser::myst_setting_names;
 use rinx_pyconf::{BoundValue, ModuleReading, Value, ValueKind};
-use rinx_renderer::config::{PepBaseUrl, RfcBaseUrl, SiteLanguage};
+use rinx_renderer::config::{PepBaseUrl, RfcBaseUrl};
 
 use super::conf_eval::ExecutedValue;
-use super::myst_conf::conf_name;
 
 /// The settings only a migration reads, which a run is asked for too.
 pub(crate) const MIGRATION_SETTINGS: &[&str] = &[
@@ -30,28 +28,6 @@ pub(crate) const MIGRATION_SETTINGS: &[&str] = &[
     "pep_base_url",
     "rfc_base_url",
     "modindex_common_prefix",
-];
-
-/// The settings the server reads that a migration carries into the files it
-/// writes, beyond [`MIGRATION_SETTINGS`]: one bound to a value reading could
-/// not take is left at its default there too, so it is named in
-/// [`ConfFacts::unread`]. So is `language`, which [`FactReader::check_language`]
-/// checks further.
-const CARRIED_SETTINGS: &[&str] = &[
-    "root_doc",
-    "master_doc",
-    "source_suffix",
-    "exclude_patterns",
-    "include_patterns",
-    "primary_domain",
-    "default_role",
-    "rst_prolog",
-    "rst_epilog",
-    "smartquotes",
-    "add_function_parentheses",
-    "numfig",
-    "numfig_secnum_depth",
-    "highlight_language",
 ];
 
 /// The Python module index, as `html_domain_indices` lists it.
@@ -81,9 +57,6 @@ pub struct ConfFacts {
     /// The project's sphinx-needs configuration, converted into an entity
     /// schema — when `extensions` declares sphinx-needs.
     pub needs: Option<ConvertedNeeds>,
-    /// What rinx refuses of the `myst_*` settings, a sentence for each that
-    /// starts with its name. The rest is in the parse settings.
-    pub refused_myst: Vec<String>,
 }
 
 /// A sphinx-needs configuration as a migration writes it.
@@ -100,13 +73,11 @@ pub enum ConvertedNeeds {
 }
 
 /// What `module`, a `conf.py` read without running it, binds for a
-/// migration — or, when it ran, what `executed` holds. The settings of
-/// MyST-Parser count only in a project that `reads_markdown`.
+/// migration — or, when it ran, what `executed` holds.
 #[must_use]
 pub(crate) fn read_conf_facts(
     module: &ModuleReading,
     executed: Option<&BTreeMap<String, ExecutedValue>>,
-    reads_markdown: bool,
 ) -> ConfFacts {
     let mut reader = FactReader {
         module,
@@ -120,13 +91,6 @@ pub(crate) fn read_conf_facts(
     let pep_base_url = reader.url("pep_base_url", PepBaseUrl::parse);
     let rfc_base_url = reader.url("rfc_base_url", RfcBaseUrl::parse);
     let modindex_common_prefix = reader.strings("modindex_common_prefix");
-    for name in CARRIED_SETTINGS {
-        reader.literal(name);
-    }
-    for name in myst_setting_names().filter(|_| reads_markdown) {
-        reader.literal(&conf_name(name));
-    }
-    reader.check_language();
     ConfFacts {
         project,
         version: release.or(version),
@@ -136,7 +100,6 @@ pub(crate) fn read_conf_facts(
         modindex_common_prefix,
         unread: reader.unread,
         needs: None,
-        refused_myst: Vec::new(),
     }
 }
 
@@ -171,22 +134,6 @@ impl<'a> FactReader<'a> {
 
     fn unread(&mut self, name: &str) {
         self.unread.push(name.to_string());
-    }
-
-    /// Records a `language` the server has to leave at its default, too:
-    /// unlike the other settings it reads, one of the right type may still
-    /// name none, such as `german`.
-    fn check_language(&mut self) {
-        let Some(value) = self.literal("language") else {
-            return;
-        };
-        let is_usable = value.kind == ValueKind::None
-            || value
-                .as_str()
-                .is_some_and(|code| SiteLanguage::parse(code).is_ok());
-        if !is_usable {
-            self.unread("language");
-        }
     }
 
     fn string(&mut self, name: &str) -> Option<String> {
@@ -248,7 +195,7 @@ mod tests {
     use rinx_pyconf::read_module;
 
     fn facts(text: &str) -> ConfFacts {
-        read_conf_facts(&read_module(text), None, true)
+        read_conf_facts(&read_module(text), None)
     }
 
     #[test]
@@ -343,33 +290,6 @@ mod tests {
     }
 
     #[test]
-    fn test_read_conf_facts_names_a_computed_setting_the_server_reads_too() {
-        // Given — an epilog built from the version, as CPython's is
-        let text = "rst_epilog = f'.. |v| replace:: {version}'\nnumfig = True\n";
-
-        // When
-        let found = facts(text);
-
-        // Then
-        assert_eq!(found.unread, ["rst_epilog"]);
-    }
-
-    #[test]
-    fn test_read_conf_facts_names_a_language_no_site_can_have_as_unread() {
-        // When / Then
-        for text in [
-            "language = 'german'\n",
-            "language = 3\n",
-            "language = find()\n",
-        ] {
-            assert_eq!(facts(text).unread, ["language"], "{text}");
-        }
-        for text in ["language = 'pt_BR'\n", "language = None\n", ""] {
-            assert!(facts(text).unread.is_empty(), "{text}");
-        }
-    }
-
-    #[test]
     fn test_read_conf_facts_takes_what_a_run_found() {
         // Given — conf.py computes a version that running it reveals
         let module = read_module("version = get_version()\n");
@@ -385,7 +305,7 @@ mod tests {
         ]);
 
         // When
-        let found = read_conf_facts(&module, Some(&executed), false);
+        let found = read_conf_facts(&module, Some(&executed));
 
         // Then
         assert_eq!(found.version.as_deref(), Some("3.14.2"));

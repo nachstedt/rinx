@@ -30,8 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1 to #20. Phases A to E are complete.
-- **Next: #21**, the language server: `rinx init` is left.
+- **Done:** #1 to #21. Phases A to E are complete.
+- **Next: #22**, the features of the language server that read the text.
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -343,11 +343,11 @@ The lowering and what follows it:
 
 ## F. Editors
 
-### 21. Language server: projects 🔶
+### 21. Language server: projects ✅
 
-Done: everything about the server and the extension's list. Open: `rinx init`, with
-`migration/finding.rs`. The settings of `conf.py` are in the project's parse
-configuration, and `MystConfig::to_table` writes them.
+The settings of `conf.py` are in the project's parse configuration, and
+`MystConfig::to_table` writes them for `rinx init`. The files that plain links lead to
+are the index's `linked_files`.
 
 - `.md` documents in discovery, `lsp_manifest.json` and `lsp_parity.rs`
 - Each suffix in `source_suffix` maps to a format, and a document gets that

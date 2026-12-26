@@ -4,21 +4,43 @@
 //! `include_patterns` and `source_suffix`; Bazel by a glob over the package.
 //! Translating one pattern language into the other is lossy (Bazel's glob
 //! has no `[...]`, and Sphinx's patterns exclude whole directories), so the
-//! glob is not translated but *measured*: it matches every `.rst` file of
-//! the package, and excludes exactly those the project does not take as
+//! glob is not translated but *measured*: it matches every file of the package
+//! in a format the documents are written in, and excludes exactly those the project does not take as
 //! documents — a directory holding nothing but such files as one `dir/**`.
 
 use std::collections::BTreeSet;
 
 use rinx_ast::SourceFormat;
 
-/// The pattern a migrated library's `srcs` globs for.
+/// The formats of `documents`, each a path, in the order of their suffixes:
+/// reStructuredText when there is none.
+///
+/// Bazel refuses a pattern that matches nothing, so a format without a document
+/// has none.
 #[must_use]
-pub(crate) fn srcs_pattern() -> String {
-    format!("**/*{}", SourceFormat::Rst.suffix())
+pub(crate) fn formats_of(documents: &BTreeSet<String>) -> Vec<SourceFormat> {
+    let mut formats: Vec<SourceFormat> = [SourceFormat::Markdown, SourceFormat::Rst]
+        .into_iter()
+        .filter(|format| {
+            documents
+                .iter()
+                .any(|document| SourceFormat::of_path(document) == Some(*format))
+        })
+        .collect();
+    if formats.is_empty() {
+        formats.push(SourceFormat::Rst);
+    }
+    formats
 }
 
-/// What `glob([srcs_pattern()], exclude = …)` must exclude so that, of the
+/// The pattern a migrated library's `srcs` globs for the documents in `format`
+/// with.
+#[must_use]
+pub(crate) fn srcs_pattern(format: SourceFormat) -> String {
+    format!("**/*{}", format.suffix())
+}
+
+/// What the `glob` over the [`srcs_pattern`]s must exclude so that, of the
 /// `candidates` it would match, exactly the `documents` are left — each a
 /// `/`-separated path relative to the package.
 ///
@@ -67,9 +89,22 @@ mod tests {
     }
 
     #[test]
+    fn test_formats_of_names_only_the_formats_there_are() {
+        // Given
+        let (rst, markdown) = (SourceFormat::Rst, SourceFormat::Markdown);
+
+        // When / Then
+        assert_eq!(formats_of(&set(&["a.rst"])), [rst]);
+        assert_eq!(formats_of(&set(&["a.md"])), [markdown]);
+        assert_eq!(formats_of(&set(&["b.rst", "z.md"])), [markdown, rst]);
+        assert_eq!(formats_of(&set(&[])), [rst]);
+    }
+
+    #[test]
     fn test_srcs_pattern_matches_every_document_below_the_package() {
         // When / Then
-        assert_eq!(srcs_pattern(), "**/*.rst");
+        assert_eq!(srcs_pattern(SourceFormat::Rst), "**/*.rst");
+        assert_eq!(srcs_pattern(SourceFormat::Markdown), "**/*.md");
     }
 
     #[test]

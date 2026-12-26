@@ -7,6 +7,8 @@
 
 use std::fmt::Write as _;
 
+use rinx_ast::SourceFormat;
+
 use super::srcs::srcs_pattern;
 
 /// The library's target name.
@@ -18,6 +20,8 @@ pub(crate) const SITE_NAME: &str = "site";
 /// package and `/`-separated.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub(crate) struct BuildFile {
+    /// The formats `srcs`' glob matches the files of.
+    pub formats: Vec<SourceFormat>,
     /// What `srcs`' glob excludes.
     pub srcs_excludes: Vec<String>,
     pub parse_data: Vec<String>,
@@ -56,7 +60,7 @@ impl BuildFile {
     #[must_use]
     pub(crate) fn render(&self) -> String {
         let mut library = Call::new("rinx_library", LIBRARY_NAME);
-        library.raw("srcs", &srcs_glob(&self.srcs_excludes));
+        library.raw("srcs", &srcs_glob(&self.formats, &self.srcs_excludes));
         library.list("parse_data", &self.parse_data);
         library.list("images", &self.images);
         library.list("downloads", &self.downloads);
@@ -89,14 +93,19 @@ impl BuildFile {
     }
 }
 
-/// `srcs`' value: every `.rst` file of the package but `excludes`.
-fn srcs_glob(excludes: &[String]) -> String {
-    let pattern = starlark_string(&srcs_pattern());
+/// `srcs`' value: every file of the package in one of `formats` but
+/// `excludes`.
+fn srcs_glob(formats: &[SourceFormat], excludes: &[String]) -> String {
+    let patterns: Vec<String> = formats
+        .iter()
+        .map(|format| starlark_string(&srcs_pattern(*format)))
+        .collect();
+    let patterns = patterns.join(", ");
     if excludes.is_empty() {
-        return format!("glob([{pattern}])");
+        return format!("glob([{patterns}])");
     }
     format!(
-        "glob(\n        [{pattern}],\n        exclude = {},\n    )",
+        "glob(\n        [{patterns}],\n        exclude = {},\n    )",
         list_value(excludes, 2)
     )
 }
@@ -184,6 +193,7 @@ mod tests {
     fn test_render_writes_a_plain_project_with_the_rules_defaults_left_out() {
         // Given
         let build = BuildFile {
+            formats: vec![SourceFormat::Rst],
             config: "rinx.toml".to_string(),
             ..BuildFile::default()
         };
@@ -205,6 +215,7 @@ mod tests {
     fn test_render_writes_every_attribute_a_project_needs() {
         // Given
         let build = BuildFile {
+            formats: vec![SourceFormat::Markdown, SourceFormat::Rst],
             srcs_excludes: strings(&["README.rst", "includes/**"]),
             parse_data: strings(&["includes/a.rst"]),
             images: strings(&["_static/logo.png"]),
@@ -227,7 +238,7 @@ mod tests {
 
         // Then
         for line in [
-            "    srcs = glob(\n        [\"**/*.rst\"],\n        exclude = [\n            \"README.rst\",\n            \"includes/**\",\n        ],\n    ),\n",
+            "    srcs = glob(\n        [\"**/*.md\", \"**/*.rst\"],\n        exclude = [\n            \"README.rst\",\n            \"includes/**\",\n        ],\n    ),\n",
             "    parse_data = [\"includes/a.rst\"],\n",
             "    images = [\"_static/logo.png\"],\n",
             "    downloads = [\"data/a.csv\"],\n",

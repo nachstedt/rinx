@@ -383,8 +383,8 @@ impl ProjectModel {
         if !self.settings.exclusion.considers_file(&relative) {
             return None;
         }
-        let (stem, format) = self.split_suffix(file)?;
-        Some(format.path_of(&if directory.is_empty() {
+        let (stem, suffix) = self.split_suffix(file)?;
+        Some(suffix.format.path_of(&if directory.is_empty() {
             stem.to_string()
         } else {
             format!("{directory}/{stem}")
@@ -419,13 +419,20 @@ impl ProjectModel {
     }
 
     /// The file name `file` without the first source suffix it ends with,
-    /// as Sphinx's `Project.path2doc` tries them, and the suffix's format;
-    /// `None` without one.
-    fn split_suffix<'a>(&self, file: &'a str) -> Option<(&'a str, SourceFormat)> {
+    /// as Sphinx's `Project.path2doc` tries them, and that suffix; `None`
+    /// without one.
+    fn split_suffix<'a>(&self, file: &'a str) -> Option<(&'a str, &SourceSuffix)> {
         let mut suffixes = self.settings.source_suffixes.iter();
         suffixes
-            .find_map(|it| Some((file.strip_suffix(it.suffix.as_str())?, it.format)))
+            .find_map(|it| Some((file.strip_suffix(it.suffix.as_str())?, it)))
             .filter(|(stem, _)| !stem.is_empty())
+    }
+
+    /// The source suffix that makes the file at `path` a document.
+    #[must_use]
+    pub fn source_suffix_of(&self, path: &Path) -> Option<&SourceSuffix> {
+        let (_, suffix) = self.split_suffix(path.file_name()?.to_str()?)?;
+        Some(suffix)
     }
 
     /// The other files that are the same document as the one at `path`: beside
@@ -570,6 +577,27 @@ mod tests {
     use super::*;
     use crate::project::declarations::BundledFiles;
     use rinx_toctree::DeclaredDocuments;
+
+    #[test]
+    fn test_source_suffix_of_is_the_one_the_file_ends_with() {
+        // Given
+        let mut model = ProjectModel::folder(PathBuf::from("/work"));
+        model.settings.source_suffixes = vec![SourceSuffix {
+            suffix: ".txt".to_string(),
+            format: SourceFormat::Markdown,
+        }];
+
+        // When
+        let suffix = |path| {
+            model
+                .source_suffix_of(Path::new(path))
+                .map(|it| &*it.suffix)
+        };
+
+        // Then
+        assert_eq!(suffix("/work/guide/a.txt"), Some(".txt"));
+        assert_eq!(suffix("/work/a.md"), None);
+    }
 
     #[test]
     fn test_serves_download_asks_the_disk_only_without_a_build() {

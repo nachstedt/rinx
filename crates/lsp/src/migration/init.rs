@@ -86,51 +86,8 @@ pub fn init_from_sphinx(directory: &Path, options: &InitOptions) -> Result<Migra
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::migration::plan::{PlannedContent, PlannedFile};
-    use std::fs;
-
-    /// A fresh directory holding `files`, each a relative path and its text.
-    fn temp_tree(name: &str, files: &[(&str, &str)]) -> PathBuf {
-        let root = std::env::temp_dir().join(format!("rinx_lsp_init_{name}"));
-        let _ = fs::remove_dir_all(&root);
-        for (file, text) in files {
-            let path = root.join(file);
-            fs::create_dir_all(path.parent().unwrap()).unwrap();
-            fs::write(&path, text).unwrap();
-        }
-        root
-    }
-
-    /// The text the plan creates at `file`, relative to `root`.
-    fn created<'a>(plan: &'a MigrationPlan, root: &Path, file: &str) -> &'a str {
-        match plan
-            .files
-            .iter()
-            .find(|planned| planned.path == root.join(file))
-        {
-            Some(PlannedFile {
-                content: PlannedContent::Create(text),
-                ..
-            }) => text,
-            other => panic!("{file} is not created: {other:?}"),
-        }
-    }
-
-    fn written(plan: &MigrationPlan, root: &Path) -> Vec<String> {
-        let mut names: Vec<String> = plan
-            .files
-            .iter()
-            .map(|file| {
-                file.path
-                    .strip_prefix(root)
-                    .unwrap()
-                    .to_string_lossy()
-                    .into_owned()
-            })
-            .collect();
-        names.sort();
-        names
-    }
+    use crate::migration::plan::PlannedContent;
+    use crate::migration::test_support::{created, temp_tree, written};
 
     const INDEX: &str = "Home\n====\n\n.. toctree::\n\n   guide\n\n\
         .. include:: includes/snippet.rst\n\n\
@@ -373,10 +330,13 @@ mod tests {
             plan.findings,
             [
                 MigrationFinding::UnreadSetting {
-                    setting: "version".to_string()
+                    setting: "version".to_string(),
+                    path: root.join("conf.py"),
+                    line: Some(3),
                 },
                 MigrationFinding::Inventory {
-                    name: "python".to_string()
+                    name: "python".to_string(),
+                    base_url: "https://docs.python.org/3".to_string(),
                 },
                 MigrationFinding::OutsideSourceRoot {
                     path: outside.join("shared.txt"),
