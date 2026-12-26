@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What we count — Megacorp Documentation</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">Megacorp Documentation</h2>
+        <p class="project-version">v2.0-beta</p>
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../team_a/index.html">Team A: Logging in</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../team_b/index.html">Team B: Keeping it running</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Team C: Counting what happens</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Team C: Counting what happens"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2 current has-children">
+            <a href="analytics.html">What we count</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle What we count"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="analytics.html#the-numbers">The numbers</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="analytics.html#the-log">The log</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="analytics.html#what-we-do-not-count">What we do not count</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="report.html">The weekly report</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="metrics.html">Our metrics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tally.html">The tally module</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="glossary.html">Words we use</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; Team C: Counting what happens</a>
+        <a class="next" href="report.html">The weekly report &rarr;</a>
+      </nav>
+      
+      <h1 id="what-we-count">What we count</h1>
+<p>Every login leaves a line in a log. We read the log once a night, and what we find goes
+into the <a class="reference internal" href="report.html">weekly report</a>. The figure shows a usual week:</p>
+<figure id="usual-week" class="align-center">
+<img src="../../_images/examples/team_c/images/week.svg" alt="Between 49 and 64 people a day, most of them on Thursday" style="width: 400px" />
+<figcaption>
+<p><span class="caption-number">Fig. 1 </span>People who logged in, <em>by day</em></p>
+<div class="legend">
+<p>The maintenance of <a class="reference internal" href="../team_b/maintenance.html"><span class="doc">Team B</span></a> is on a Monday, which
+is why the week starts low.</p>
+</div>
+</figcaption>
+</figure>
+<p>As <a class="reference internal" href="analytics.html#usual-week"><span class="std std-numref">Fig. 1</span></a> shows, Friday is a good day to break things.</p>
+<h2 id="the-numbers">The numbers</h2>
+<a id="what-we-count-1"></a>
+<table class="list-table">
+<caption><span class="caption-number">Table 3 </span>What we count, and from what</caption>
+<colgroup>
+<col style="width: 25.00%" />
+<col style="width: 45.00%" />
+<col style="width: 30.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Number</p>
+</th>
+<th><p>Meaning</p>
+</th>
+<th><p>Source</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><a class="reference internal" href="glossary.html#term-active-person"><span class="xref std std-term">Active people</span></a></p>
+</td>
+<td><p>Who logged in at least once on a day</p>
+</td>
+<td><p>The <a class="reference internal" href="#the-log">log</a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="glossary.html#term-slow-login"><span class="xref std std-term">Slow logins</span></a></p>
+</td>
+<td><p>The share of logins that took more than a second</p>
+</td>
+<td><p>The <a class="reference internal" href="#the-log">log</a></p>
+</td>
+</tr>
+<tr>
+<td><p>Load</p>
+</td>
+<td><p>How busy a machine is</p>
+</td>
+<td><p>The <a class="reference internal" href="../team_b/checks/index.html#the-load">checks of Team B</a></p>
+</td>
+</tr>
+</tbody>
+</table>
+<details class="admonition admonition tip dropdown">
+  <summary class="admonition-title">One person, many logins</summary>
+<p>Someone who logs in five times is one active person. <a class="reference internal" href="../team_a/index.html#c:function:login"><code class="xref c function docutils literal">login()</code></a> writes five lines
+all the same, so do not count the lines of the log.</p>
+</details>
+<h2 id="the-log">The log</h2>
+<p>A line has the day, the name and the time that the login took:</p>
+<a id="first-days"></a>
+<table class="csv-table">
+<caption><span class="caption-number">Table 4 </span>The first days of March</caption>
+<thead>
+<tr>
+<th><p>day</p>
+</th>
+<th><p>name</p>
+</th>
+<th><p>seconds</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Monday</p>
+</td>
+<td><p>ada</p>
+</td>
+<td><p>0.4</p>
+</td>
+</tr>
+<tr>
+<td><p>Monday</p>
+</td>
+<td><p>ben</p>
+</td>
+<td><p>0.7</p>
+</td>
+</tr>
+<tr>
+<td><p>Monday</p>
+</td>
+<td><p>ada</p>
+</td>
+<td><p>0.5</p>
+</td>
+</tr>
+<tr>
+<td><p>Tuesday</p>
+</td>
+<td><p>ben</p>
+</td>
+<td><p>1.9</p>
+</td>
+</tr>
+<tr>
+<td><p>Tuesday</p>
+</td>
+<td><p>cleo</p>
+</td>
+<td><p>0.6</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Take <a class="reference download internal" download="" href="../../_downloads/examples/team_c/data/logins.csv"><code class="xref download docutils literal notranslate"><span class="pre">the</span> <span class="pre">file</span></code></a> home if you want to try something with it.
+Its lines are kept for 7 days.</p>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>A log may be cut off in the middle of a line. <a class="reference internal" href="tally.html#py:function:tally.read"><code class="xref py function docutils literal">tally.read()</code></a> fails then, and the
+report has <em>no</em> number for that day rather than a wrong one.</p>
+</div>
+<h2 id="what-we-do-not-count">What we do not count</h2>
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<p>We count people, we do not watch them:</p>
+<ol class="arabic period">
+<li><p>A name leaves the log after a week.</p>
+</li>
+<li><p>No report has a group of fewer than five people.</p>
+</li>
+</ol>
+</div>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p><a href="../team_a/index.html#before-you-call">Before you call</a>, if a login fails instead of being slow.</p>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; Team C: Counting what happens</a>
+        <a class="next" href="report.html">The weekly report &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
