@@ -129,7 +129,6 @@ pub(super) fn parse_entity_bar(
     let argument = invocation.argument(0);
     let directive_span = invocation.span;
     let ctx = &invocation.ctx;
-    let unindented_lines = &invocation.lines;
     let option_lines = &invocation.options;
     let body_start = invocation.content_start;
 
@@ -140,17 +139,10 @@ pub(super) fn parse_entity_bar(
     };
     let mut layout = Layout::default();
 
-    read_options(
-        &mut bar,
-        &mut layout,
-        option_lines,
-        unindented_lines,
-        diagnostics,
-        ctx,
-    );
+    read_options(&mut bar, &mut layout, option_lines, diagnostics, ctx);
 
     let body = BodyLines {
-        lines: unindented_lines,
+        lines: &invocation.lines,
         start: body_start,
     };
     bar.grid = read_grid(&layout, body, directive, directive_span, diagnostics, ctx);
@@ -212,7 +204,6 @@ fn read_options<'a>(
     bar: &mut EntityBar,
     layout: &mut Layout<'a>,
     option_lines: &'a [OptionLine],
-    unindented_lines: &[String],
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) {
@@ -223,15 +214,7 @@ fn read_options<'a>(
     {
         match option {
             EntityBarOption::Filter => {
-                let source_line = unindented_lines.get(line.line_index).map(String::as_str);
-                bar.filter = read_filter_option(
-                    line,
-                    source_line,
-                    directive,
-                    FILTER_CODES,
-                    diagnostics,
-                    ctx,
-                );
+                bar.filter = read_filter_option(line, directive, FILTER_CODES, diagnostics, ctx);
             }
             EntityBarOption::Legend => bar.legend = true,
             EntityBarOption::Stacked => bar.arrangement = BarArrangement::Stacked,
@@ -493,9 +476,8 @@ fn read_cell(
     ChartValue::Filter(read_filter_text(
         cell.text,
         FilterSite {
-            line_index: row.line_index,
-            column: Some(cell.column),
-            raw: row.raw,
+            start: Some((row.line_index, cell.column)),
+            line: ctx.line_span(row.line_index, row.raw),
         },
         FilterOwner {
             directive,
@@ -531,7 +513,7 @@ fn check_label_count(
             labels.len(),
             plural(labels.len(), "y", "ies"),
         ),
-        ctx.line_span(line.line_index, &line.raw),
+        line.span(ctx),
     ));
 }
 

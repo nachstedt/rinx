@@ -105,6 +105,7 @@ mod tests {
             name: name.to_string(),
             argument: String::new(),
             body: body.to_string(),
+            source: String::new(),
         })
     }
 

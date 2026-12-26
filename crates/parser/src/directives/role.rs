@@ -261,7 +261,7 @@ fn read_classes(
                 diagnostics.push(Diagnostic::at(
                     DiagnosticCode::RoleInvalidClass,
                     format!("{DIRECTIVE}: '{written}' cannot be made into a class name"),
-                    ctx.line_span(line.line_index, &line.raw),
+                    line.span(ctx),
                 ));
             }
             normalized
@@ -291,7 +291,7 @@ mod tests {
         let base = ParseCtx::with_domain(Domain::Py).with_schema(schema);
         let ctx = base.with_document_roles(&roles);
         let mut diagnostics = Diagnostics::default();
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "role",
             &SPEC,
             argument,
@@ -629,13 +629,7 @@ mod tests {
     #[test]
     fn test_read_classes_normalizes_each_name() {
         // Given
-        let line = OptionLine {
-            name: "class".to_string(),
-            value: "A_b  C".to_string(),
-            raw: ":class: A_b  C".to_string(),
-            line_index: 0,
-            value_lines: vec!["A_b  C".to_string()],
-        };
+        let line = crate::directives::rst_block::option_line("class", "A_b  C");
         let mut diagnostics = Diagnostics::default();
 
         // When

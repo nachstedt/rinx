@@ -9,7 +9,7 @@ use rinx_ast::{CodeBlock, CodeBlockSource, DiagnosticCode, Directive, Domain};
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::directives::reader::{test_invocation, written_after_blank};
+use crate::directives::rst_block::{test_invocation, written_after_blank};
 
 use super::block::{CODE_BLOCK_SPEC, parse_code_block};
 use super::highlight::{HIGHLIGHT_SPEC, parse_highlight};

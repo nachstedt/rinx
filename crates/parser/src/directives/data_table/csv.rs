@@ -15,9 +15,7 @@ use crate::context::ParseCtx;
 use crate::directives::body::join_body_lines;
 use crate::directives::error_node::malformed_node;
 use crate::directives::option_value::MultilineText;
-use crate::directives::options::{
-    DirectiveOptions, OptionLine, classify_options, directive_options, scan_option_lines,
-};
+use crate::directives::options::{DirectiveOptions, classify_options, directive_options};
 use crate::directives::table_options::TableOption;
 use crate::directives::table_widths::widths_for_columns;
 use crate::headings::Adornment;
@@ -101,16 +99,11 @@ pub(in crate::directives) fn interpret_csv_table(
 
 /// Parses a `.. csv-table::` directive: a table whose rows are CSV data,
 /// either inline in the directive body or in the file named by `:file:`.
-/// `body_lines` is the raw, still-indented body collected by
-/// `collect_directive_body`, exactly as every other content-bearing directive
-/// parser receives it.
 pub(in crate::directives) fn parse_csv_table(
     invocation: &DirectiveInvocation<'_, '_>,
     adornment_order: &mut Vec<Adornment>,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
-    let argument = invocation.argument(0);
-    let body_lines = invocation.source_body;
     let ctx = &invocation.ctx;
     let title = parse_title_argument(invocation);
 
@@ -125,7 +118,7 @@ pub(in crate::directives) fn parse_csv_table(
         match option {
             CsvTableOption::Source(option) => {
                 if matches!(option, CsvSourceOption::Header(_)) {
-                    header_line = Some(line.line_index);
+                    header_line = Some(line);
                 }
                 source.read_option(option);
             }
@@ -147,10 +140,10 @@ pub(in crate::directives) fn parse_csv_table(
     // fields.
     if dialect.delimiter == b'\t' {
         for (index, line) in content.lines.iter_mut().enumerate() {
-            *line = content.ctx.text_with_tabs(index, line);
+            *line = content.ctx.text_with_tabs(index, 0, line);
         }
-        if let Some(line_index) = header_line {
-            source.header = option_value_with_tabs(invocation, line_index);
+        if let Some(line) = header_line {
+            source.header = Some(line.multiline_value_with_tabs(ctx));
         }
     }
     let inline_data = join_body_lines(
@@ -168,7 +161,7 @@ pub(in crate::directives) fn parse_csv_table(
     let table_span = invocation.content_span();
 
     let Some(data) = resolve_csv_data(&inline_data, &source, ctx, diagnostics, table_span) else {
-        return malformed_csv_table(argument, body_lines);
+        return malformed_csv_table(invocation);
     };
 
     let Some(rows) = collect_csv_rows(
@@ -178,7 +171,7 @@ pub(in crate::directives) fn parse_csv_table(
         diagnostics,
         table_span,
     ) else {
-        return malformed_csv_table(argument, body_lines);
+        return malformed_csv_table(invocation);
     };
     let header_rows = source.header.as_deref().map_or(0, |header| {
         parse_csv_rows(header, &dialect).map_or(0, |rows| rows.len())
@@ -196,25 +189,7 @@ pub(in crate::directives) fn parse_csv_table(
         ctx,
         table_span,
     )
-    .unwrap_or_else(|| malformed_csv_table(argument, body_lines))
-}
-
-/// The value of the option starting on the block line `line_index`, with the
-/// tabs and line breaks it was written with.
-fn option_value_with_tabs(
-    invocation: &DirectiveInvocation<'_, '_>,
-    line_index: usize,
-) -> Option<String> {
-    let lines: Vec<String> = invocation
-        .lines
-        .iter()
-        .enumerate()
-        .skip(line_index)
-        .take_while(|(index, _)| invocation.option_lines.contains(index))
-        .map(|(index, line)| invocation.ctx.text_with_tabs(index, line))
-        .collect();
-    let (options, _) = scan_option_lines(&lines);
-    options.first().map(OptionLine::multiline_value)
+    .unwrap_or_else(|| malformed_csv_table(invocation))
 }
 
 /// Obtains the CSV text, from the directive body or from `:file:`.
@@ -420,7 +395,7 @@ fn build_csv_table(
 
     let widths = options
         .widths
-        .and_then(|widths| widths_for_columns(widths, ncols, DIRECTIVE, diagnostics, ctx));
+        .and_then(|widths| widths_for_columns(widths, ncols, DIRECTIVE, diagnostics));
 
     let rows = field_rows
         .into_iter()
@@ -476,11 +451,9 @@ fn parse_cell_content(
 /// it (`resolve_csv_data`, `collect_csv_rows`, `build_csv_table`) — see
 /// [`malformed_node`]'s doc comment for why that means this states the outcome
 /// rather than restating the cause.
-fn malformed_csv_table(argument: &str, body_lines: &[&str]) -> Directive {
+fn malformed_csv_table(invocation: &DirectiveInvocation<'_, '_>) -> Directive {
     malformed_node(
-        DIRECTIVE,
-        argument,
-        body_lines,
+        invocation,
         format!("{DIRECTIVE}: this data could not be read as a table"),
     )
 }
@@ -544,8 +517,8 @@ mod tests {
     fn parse_with(body_lines: &[&str], ctx: &ParseCtx<'_>) -> (Directive, Diagnostics) {
         let mut adornment_order = Vec::new();
         let mut diagnostics = Diagnostics::default();
-        let written = crate::directives::reader::written_after_blank(body_lines);
-        let invocation = crate::directives::reader::test_invocation(
+        let written = crate::directives::rst_block::written_after_blank(body_lines);
+        let invocation = crate::directives::rst_block::test_invocation(
             "csv-table",
             &CSV_TABLE_SPEC,
             "",
@@ -626,8 +599,8 @@ mod tests {
 
         // When
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let written = crate::directives::reader::written_after_blank(&body_lines);
-        let invocation = crate::directives::reader::test_invocation(
+        let written = crate::directives::rst_block::written_after_blank(&body_lines);
+        let invocation = crate::directives::rst_block::test_invocation(
             "csv-table",
             &CSV_TABLE_SPEC,
             "Popular Fruits",
@@ -1226,10 +1199,19 @@ mod tests {
     #[test]
     fn test_malformed_csv_table_carries_argument_and_body() {
         // Given
-        let body_lines = vec!["   Apple, Red"];
+        let body_lines = ["", "   Apple, Red"];
+        let ctx = ParseCtx::with_domain(Domain::Py);
+        let invocation = crate::directives::rst_block::test_invocation(
+            "csv-table",
+            &CSV_TABLE_SPEC,
+            "My Title",
+            &body_lines,
+            &mut Diagnostics::default(),
+            &ctx,
+        );
 
         // When
-        let directive = malformed_csv_table("My Title", &body_lines);
+        let directive = malformed_csv_table(&invocation);
 
         // Then
         assert_eq!(
@@ -1237,7 +1219,8 @@ mod tests {
             Directive::Malformed {
                 name: "csv-table".to_string(),
                 argument: "My Title".to_string(),
-                body: "Apple, Red".to_string(),
+                body: "\nApple, Red".to_string(),
+                source: ".. csv-table:: My Title\n\n   Apple, Red".to_string(),
                 message: "csv-table: this data could not be read as a table".to_string(),
             }
         );

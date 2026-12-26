@@ -61,7 +61,7 @@ impl CsvDialect {
         diagnostics: &mut Diagnostics,
         ctx: &ParseCtx<'_>,
     ) {
-        let span = ctx.line_span(line.line_index, &line.raw);
+        let span = line.span(ctx);
         match *option {
             CsvDialectOption::Delim => {
                 if let Some(byte) =
@@ -277,13 +277,7 @@ mod tests {
     use rinx_ast::Domain;
 
     fn option(name: &str, value: &str) -> OptionLine {
-        OptionLine {
-            name: name.to_string(),
-            value: value.to_string(),
-            raw: format!(":{name}: {value}"),
-            line_index: 0,
-            value_lines: vec![value.to_string()],
-        }
+        crate::directives::rst_block::option_line(name, value)
     }
 
     fn rows(data: &str, dialect: &CsvDialect) -> Vec<Vec<String>> {

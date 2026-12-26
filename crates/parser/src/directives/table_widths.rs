@@ -38,7 +38,6 @@ pub(in crate::directives) fn widths_for_columns(
     ncols: usize,
     directive: &str,
     diagnostics: &mut Diagnostics,
-    ctx: &ParseCtx<'_>,
 ) -> Option<TableWidths> {
     if let TableWidths::Explicit(values) = &widths.value
         && values.len() != ncols
@@ -49,7 +48,7 @@ pub(in crate::directives) fn widths_for_columns(
                 "{directive}: :widths: gives {} value(s), but the table has {ncols} column(s)",
                 values.len()
             ),
-            widths.span(ctx),
+            widths.span(),
         ));
         return None;
     }
@@ -63,13 +62,7 @@ mod tests {
 
     /// A `:widths:` line written `value`.
     fn widths(value: &str) -> OptionLine {
-        OptionLine {
-            name: "widths".to_string(),
-            value: value.to_string(),
-            raw: format!(":widths: {value}"),
-            line_index: 0,
-            value_lines: vec![value.to_string()],
-        }
+        crate::directives::rst_block::option_line("widths", value)
     }
 
     fn read(value: &str) -> Result<TableWidths, String> {
@@ -106,7 +99,7 @@ mod tests {
         let line = widths(value);
         let located = Located::read(&line, &ctx).expect("reads");
         let mut diagnostics = Diagnostics::default();
-        let resolved = widths_for_columns(located, ncols, "list-table", &mut diagnostics, &ctx);
+        let resolved = widths_for_columns(located, ncols, "list-table", &mut diagnostics);
         (resolved, diagnostics)
     }
 

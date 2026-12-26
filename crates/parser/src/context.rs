@@ -654,13 +654,22 @@ impl<'a> ParseCtx<'a> {
         }
     }
 
-    /// `text`, the whole of `local_line`, with the tabs it was written with.
+    /// `text`, which starts at `local_column` of `local_line`, with the tabs it
+    /// was written with.
     ///
     /// For a directive reading its content as data in which a tab means
     /// something other than the whitespace it is expanded to.
     #[must_use]
-    pub(crate) fn text_with_tabs(&self, local_line: usize, text: &str) -> String {
-        match (self.tab_columns, self.parsed_position(local_line, 0)) {
+    pub(crate) fn text_with_tabs(
+        &self,
+        local_line: usize,
+        local_column: usize,
+        text: &str,
+    ) -> String {
+        match (
+            self.tab_columns,
+            self.parsed_position(local_line, local_column),
+        ) {
             (Some(columns), Some(start)) => columns.with_tabs(start.line, start.column, text),
             _ => text.to_string(),
         }
@@ -1128,9 +1137,20 @@ mod tests {
         let ctx = base.with_tab_columns(&expansion.columns).nested(0, 2);
 
         // When / Then
-        assert_eq!(ctx.text_with_tabs(0, "a     b"), "a\tb");
-        assert_eq!(ctx.synthetic().text_with_tabs(0, "a     b"), "a     b");
-        assert_eq!(base.text_with_tabs(0, "a     b"), "a     b");
+        assert_eq!(ctx.text_with_tabs(0, 0, "a     b"), "a\tb");
+        assert_eq!(ctx.synthetic().text_with_tabs(0, 0, "a     b"), "a     b");
+        assert_eq!(base.text_with_tabs(0, 0, "a     b"), "a     b");
+    }
+
+    #[test]
+    fn test_text_with_tabs_restores_the_tabs_of_a_text_within_a_line() {
+        // Given the expanded ":x:\ta\tb", whose value starts at column 8
+        let expansion = expand_tabs(":x:\ta\tb", TabWidth::DEFAULT);
+        let base = ParseCtx::with_domain(Domain::Py);
+        let ctx = base.with_tab_columns(&expansion.columns);
+
+        // When / Then
+        assert_eq!(ctx.text_with_tabs(0, 8, "a       b"), "a\tb");
     }
 
     #[test]

@@ -92,7 +92,7 @@ pub(super) fn scan_options(
         trim: DocTestTrim::Unset,
     };
     let directive = kind.as_name();
-    let span = |line: &OptionLine| ctx.line_span(line.line_index, &line.raw);
+    let span = |line: &OptionLine| line.span(ctx);
     match kind {
         DocTestDirectiveKind::Doctest | DocTestDirectiveKind::TestOutput => {
             for (option, line) in

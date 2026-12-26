@@ -125,7 +125,7 @@ mod tests {
     use super::*;
     use crate::directives::options::{DirectiveOptions, OptionRead};
 
-    use crate::directives::options::scan_option_lines;
+    use crate::directives::rst_block::scan_option_lines;
     use rinx_ast::Domain;
 
     /// The shared options read off `option_lines` as a list table reads

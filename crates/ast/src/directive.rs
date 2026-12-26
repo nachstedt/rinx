@@ -424,6 +424,11 @@ pub enum Directive {
         name: String,
         argument: String,
         body: String,
+        /// The whole directive as its author wrote it, for the error block to
+        /// quote. Without the indentation its place in the document gives it,
+        /// so moving the directive up or down does not change it. Tabs are
+        /// expanded by column.
+        source: String,
     },
     /// A directive whose *name* this build recognizes but whose content it
     /// could not accept — a `.. figure::` with no URI, a `.. table::` holding
@@ -437,6 +442,8 @@ pub enum Directive {
         name: String,
         argument: String,
         body: String,
+        /// The whole directive as written, as in [`Self::Unknown`].
+        source: String,
         message: String,
     },
     /// A `.. |name| replace::`/`unicode::`/`image::` substitution definition.

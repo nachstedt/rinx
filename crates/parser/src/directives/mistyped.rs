@@ -6,7 +6,7 @@
 //! `code_block`, `note-` and `py: function` — while a wrong,
 //! missing or swapped letter is not: prose ending in `::` must not come near
 //! a directive by accident. A name differing in letter case alone is no
-//! mistake but that directive (see [`super::marker::directive_spelling`]),
+//! mistake but that directive (see [`super::dispatch::directive_spelling`]),
 //! unless a schema declares several names differing so.
 
 use std::sync::LazyLock;
@@ -15,7 +15,7 @@ use rinx_ast::NamesByLetters;
 
 use crate::context::ParseCtx;
 
-use super::marker::is_known_directive;
+use super::dispatch::is_known_directive;
 use super::spec::{directive_specs, domain_directive_specs};
 
 /// Every name a directive of this build may be written with in some document:

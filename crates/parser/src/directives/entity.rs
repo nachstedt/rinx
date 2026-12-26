@@ -28,38 +28,31 @@ use super::options::OptionLine;
 use crate::blocks::parse_blocks;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::directives::invocation::DirectiveInvocation;
+use crate::directives::invocation::{DirectiveInvocation, ParseState};
 use crate::headings::Adornment;
 
-/// Parses `.. <type>:: <argument>` into an [`EntityBody`].
+/// Parses a directive of `entity_type`, split by the type's [`EntitySpec`],
+/// into an [`EntityBody`].
 ///
-/// `discriminator` distinguishes this entity from others of its type in the
-/// same document; the caller passes the source line, which makes a generated
-/// id unique within the document without depending on the entity's content.
-pub(in crate::directives) struct EntityDirective<'a> {
-    /// The type the directive's name resolved to.
-    pub entity_type: &'a EntityType,
-    /// The directive as written, split by the type's [`EntitySpec`].
-    ///
-    /// [`EntitySpec`]: super::entity_spec::EntitySpec
-    pub invocation: &'a DirectiveInvocation<'a, 'a>,
-    /// What distinguishes this entity from others of its type in the document.
-    pub discriminator: u32,
-    /// The document being parsed, for a generated id.
-    pub doc_path: &'a str,
-}
-
+/// What tells it from others of its type in the same document is the source
+/// line it stands on, which makes a generated id unique within the document
+/// without depending on the entity's content.
+///
+/// An entity's content takes no section titles, as sphinx-needs parses a
+/// need's content with `match_titles=False` — the invocation's default.
+///
+/// [`EntitySpec`]: super::entity_spec::EntitySpec
 pub(in crate::directives) fn parse_entity(
-    directive: &EntityDirective<'_>,
-    adornment_order: &mut Vec<Adornment>,
-    diagnostics: &mut Diagnostics,
+    entity_type: &EntityType,
+    invocation: &DirectiveInvocation<'_, '_>,
+    state: &mut ParseState<'_>,
 ) -> Directive {
-    let &EntityDirective {
-        entity_type,
-        invocation,
-        discriminator,
-        doc_path,
-    } = directive;
+    let ParseState {
+        adornment_order,
+        diagnostics,
+    } = state;
+    let discriminator = invocation.span.map_or(0, |span| span.start.line);
+    let doc_path = invocation.ctx.doc_path;
     let argument = invocation.argument(0);
     let directive_span = invocation.span;
     let ctx = &invocation.ctx;
@@ -91,9 +84,7 @@ pub(in crate::directives) fn parse_entity(
     // An explicit id is pointed at where it was written; a composed or
     // generated one exists only as the directive, so that is what is named.
     let id_line = option_lines.iter().find(|line| line.name == ID_OPTION);
-    let id_span = id_line.map_or(directive_span, |line| {
-        ctx.line_span(line.line_index, &line.raw)
-    });
+    let id_span = id_line.map_or(directive_span, |line| line.span(ctx));
     report_id_pattern(entity_type, &id, id_span, diagnostics);
     // Only an id written as the `:id:` value has characters of its own; one
     // the line failed to give is composed or generated, as the others are.
@@ -167,7 +158,7 @@ fn collect_options(
     let mut relation_spans: BTreeMap<String, Span> = BTreeMap::new();
 
     for line in option_lines {
-        let span = ctx.line_span(line.line_index, &line.raw);
+        let span = line.span(ctx);
         if line.name == ID_OPTION {
             // Read separately by `determine_id`, which needs it before the
             // attributes it may be derived from are complete.

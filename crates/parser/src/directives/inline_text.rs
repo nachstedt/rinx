@@ -7,19 +7,19 @@ use rinx_ast::InlineNode;
 use crate::context::ParseCtx;
 use crate::inline::{SourceMap, parse_inline_text_mapped, parse_titling_inline_text};
 
-use super::body::MarkerText;
 use super::invocation::DirectiveInvocation;
-use super::options::OptionLine;
+use super::options::{OptionLine, ValueLine};
+use super::placed_text::PlacedText;
 
 /// Parses `lines` as one text with inline markup, or `None` when they hold
 /// nothing but blanks.
 ///
 /// Each line comes with its index in the space `ctx` positions, and
-/// [`MarkerText::column`] is the column its text starts at. The lines are
+/// [`PlacedText::column`] is the column its text starts at. The lines are
 /// joined by the newlines docutils' `inline_text` receives them with, without
 /// the blanks around each.
 pub(in crate::directives) fn parse_inline_lines<'t>(
-    lines: impl IntoIterator<Item = (usize, MarkerText<'t>)>,
+    lines: impl IntoIterator<Item = (usize, PlacedText<'t>)>,
     ctx: &ParseCtx<'_>,
 ) -> Option<Vec<InlineNode>> {
     let (text, map) = joined_lines(lines)?;
@@ -34,7 +34,7 @@ pub(in crate::directives) fn parse_inline_lines<'t>(
 /// `lines` joined as [`parse_inline_lines`] parses them, with where each was
 /// written, or `None` when they hold nothing but blanks.
 fn joined_lines<'t>(
-    lines: impl IntoIterator<Item = (usize, MarkerText<'t>)>,
+    lines: impl IntoIterator<Item = (usize, PlacedText<'t>)>,
 ) -> Option<(String, SourceMap)> {
     let mut text = String::new();
     let mut map = SourceMap::none();
@@ -80,10 +80,10 @@ pub(in crate::directives) fn parse_naming_title_argument(
 /// The lines of the argument of `invocation`, each with its index.
 fn argument_lines<'i>(
     invocation: &'i DirectiveInvocation<'_, '_>,
-) -> impl Iterator<Item = (usize, MarkerText<'i>)> {
+) -> impl Iterator<Item = (usize, PlacedText<'i>)> {
     invocation.argument_lines.clone().map(|index| {
         let text = invocation.lines[index].as_str();
-        (index, MarkerText { text, column: 0 })
+        (index, PlacedText { text, column: 0 })
     })
 }
 
@@ -93,13 +93,19 @@ pub(in crate::directives) fn parse_option_text(
     option: &OptionLine,
     ctx: &ParseCtx<'_>,
 ) -> Option<Vec<InlineNode>> {
-    let lines = option.value_lines.iter().enumerate().map(|(offset, text)| {
-        let column = if offset == 0 {
-            option.value_column()
-        } else {
-            0
-        };
-        (option.line_index + offset, MarkerText { text, column })
+    let lines = option.value_lines.iter().map(|line| {
+        let ValueLine {
+            text,
+            line_index,
+            column,
+        } = line;
+        (
+            *line_index,
+            PlacedText {
+                text,
+                column: *column,
+            },
+        )
     });
     parse_inline_lines(lines, ctx)
 }
@@ -108,8 +114,8 @@ pub(in crate::directives) fn parse_option_text(
 mod tests {
     use super::*;
     use crate::diagnostics::Diagnostics;
-    use crate::directives::options::scan_option_lines;
-    use crate::directives::reader::test_invocation;
+    use crate::directives::rst_block::scan_option_lines;
+    use crate::directives::rst_block::test_invocation;
     use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
     use rinx_ast::Position;
 
@@ -125,8 +131,8 @@ mod tests {
     };
 
     /// `text` as a line starting at column 0.
-    const fn line(text: &str) -> MarkerText<'_> {
-        MarkerText { text, column: 0 }
+    const fn line(text: &str) -> PlacedText<'_> {
+        PlacedText { text, column: 0 }
     }
 
     /// The start of the first node with a span.

@@ -121,7 +121,6 @@ pub(in crate::directives) fn parse_literal_include(
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     let argument = invocation.argument(0);
-    let body_lines = invocation.source_body;
     let ctx = &invocation.ctx;
     let span = invocation.span;
 
@@ -129,9 +128,7 @@ pub(in crate::directives) fn parse_literal_include(
     if path.is_empty() {
         // The reader has reported the missing argument.
         return malformed_node(
-            DIRECTIVE,
-            argument,
-            body_lines,
+            invocation,
             format!("{DIRECTIVE}: needs the path of a file to show"),
         );
     }
@@ -140,24 +137,21 @@ pub(in crate::directives) fn parse_literal_include(
 
     if own.pyobject.is_some() {
         return malformed_directive(
-            DIRECTIVE,
-            argument,
-            body_lines,
+            invocation,
             DiagnosticCode::LiteralIncludePyObjectUnsupported,
             format!(
                 "{DIRECTIVE}: :pyobject: is unsupported; select the object's lines with \
                  :start-after:/:end-before: or :lines: instead"
             ),
-            span,
             diagnostics,
         );
     }
     if !check_encoding(own.encoding.as_deref(), DIRECTIVE, diagnostics, span) {
-        return showed_nothing(argument, body_lines);
+        return showed_nothing(invocation);
     }
 
     let Some(read) = read_content(path, &own, diagnostics, ctx, span) else {
-        return showed_nothing(argument, body_lines);
+        return showed_nothing(invocation);
     };
 
     let lineno_start = resolve_lineno_start(&own, &read, shared.lineno_start, diagnostics, span);
@@ -174,7 +168,6 @@ pub(in crate::directives) fn parse_literal_include(
         line_count,
         DIRECTIVE,
         diagnostics,
-        ctx,
     );
 
     Directive::CodeBlock(CodeBlock {
@@ -417,12 +410,13 @@ fn splice(options: &LiteralIncludeOptions, content: String) -> String {
 /// (`check_encoding`, `read_content`) has already reported — see
 /// [`malformed_node`]'s doc comment for why that means this states the outcome
 /// rather than restating the cause.
-fn showed_nothing(argument: &str, body_lines: &[&str]) -> Directive {
+fn showed_nothing(invocation: &DirectiveInvocation<'_, '_>) -> Directive {
     malformed_node(
-        DIRECTIVE,
-        argument,
-        body_lines,
-        format!("{DIRECTIVE}: '{}' could not be shown", argument.trim()),
+        invocation,
+        format!(
+            "{DIRECTIVE}: '{}' could not be shown",
+            invocation.argument(0).trim()
+        ),
     )
 }
 
@@ -475,7 +469,7 @@ mod tests {
         let loader = FakeFiles::with(files);
         let ctx = ParseCtx::new(Domain::Py, &loader);
         let mut diagnostics = Diagnostics::default();
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "literalinclude",
             &LITERAL_INCLUDE_SPEC,
             argument,

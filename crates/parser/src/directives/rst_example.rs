@@ -121,7 +121,6 @@ fn parse_rst_example(
         written.lines().count(),
         invocation.name,
         diagnostics,
-        ctx,
     );
 
     Directive::RstExample(Box::new(RstExample {

@@ -143,12 +143,10 @@ pub(in crate::directives) fn parse_needimport(
     adornment_order: &mut Vec<Adornment>,
     diagnostics: &mut Diagnostics,
 ) -> Vec<Node> {
-    let argument = invocation.argument(0);
-    let body_lines = invocation.source_body;
     let directive_span = invocation.span;
     let content = invocation.content_with_enclosing_titles();
     let ctx = &content.ctx;
-    let path = match resolve_argument(argument, body_lines, directive_span, diagnostics, ctx) {
+    let path = match resolve_argument(invocation, diagnostics, ctx) {
         Ok(path) => path,
         Err(refusal) => return vec![*refusal],
     };
@@ -158,14 +156,7 @@ pub(in crate::directives) fn parse_needimport(
     let file = match load_needs_file(path, ctx) {
         Ok(file) => file,
         Err((code, message)) => {
-            return vec![refuse(
-                argument,
-                body_lines,
-                code,
-                message,
-                directive_span,
-                diagnostics,
-            )];
+            return vec![refuse(invocation, code, message, diagnostics)];
         }
     };
 
@@ -173,11 +164,9 @@ pub(in crate::directives) fn parse_needimport(
         Ok((_, version)) => version,
         Err(error) => {
             return vec![refuse(
-                argument,
-                body_lines,
+                invocation,
                 DiagnosticCode::NeedImportUnknownVersion,
                 format!("{DIRECTIVE}: '{}': {error}", file.id),
-                directive_span,
                 diagnostics,
             )];
         }
@@ -265,13 +254,11 @@ fn load_needs_file(
 /// argument?* — and because the order matters: the import-key lookup runs
 /// first, so every check below it sees a path.
 fn resolve_argument<'a>(
-    argument: &'a str,
-    body_lines: &[&str],
-    directive_span: Option<Span>,
+    invocation: &'a DirectiveInvocation<'_, '_>,
     diagnostics: &mut Diagnostics,
     ctx: &'a ParseCtx<'_>,
 ) -> Result<&'a str, Box<Node>> {
-    let written = argument.trim();
+    let written = invocation.argument(0).trim();
     // Looked up *before* every other check on the argument, which is the order
     // sphinx-needs itself resolves in: a key may legally be spelled with a
     // `.json` suffix, and it then wins over a file of that name.
@@ -282,38 +269,32 @@ fn resolve_argument<'a>(
     if path.is_empty() {
         // The reader has reported the missing argument.
         return Err(Box::new(Node::directive(malformed_node(
-            DIRECTIVE,
-            argument,
-            body_lines,
+            invocation,
             format!("{DIRECTIVE}: needs the path of a needs.json to import"),
         ))));
     }
     if is_url(path) {
         return Err(Box::new(refuse(
-            argument,
-            body_lines,
+            invocation,
             DiagnosticCode::NeedImportRemoteSource,
             format!(
                 "{DIRECTIVE}: '{path}' is a URL, and nothing is fetched while building — \
                  save the file next to the document and declare it in the library's \
                  parse_data attribute"
             ),
-            directive_span,
             diagnostics,
         )));
     }
 
     if !names_a_json_file(path) {
         return Err(Box::new(refuse(
-            argument,
-            body_lines,
+            invocation,
             DiagnosticCode::NeedImportUnsupportedImportKey,
             format!(
                 "{DIRECTIVE}: '{path}' is neither a path to a .json file nor a name the \
                  schema's [import_keys] table declares{}",
                 describe_declared_keys(ctx)
             ),
-            directive_span,
             diagnostics,
         )));
     }
@@ -349,22 +330,12 @@ fn names_a_json_file(path: &str) -> bool {
 /// Reports why the import could not happen and builds the node that says so on
 /// the page.
 fn refuse(
-    argument: &str,
-    body_lines: &[&str],
+    invocation: &DirectiveInvocation<'_, '_>,
     code: DiagnosticCode,
     message: String,
-    span: Option<Span>,
     diagnostics: &mut Diagnostics,
 ) -> Node {
-    Node::directive(malformed_directive(
-        DIRECTIVE,
-        argument,
-        body_lines,
-        code,
-        message,
-        span,
-        diagnostics,
-    ))
+    Node::directive(malformed_directive(invocation, code, message, diagnostics))
 }
 
 /// The advice for the options choosing how imported needs are drawn: every
@@ -420,7 +391,6 @@ fn parse_options(
             NeedImportOption::Filter => {
                 options.filter = read_filter_option(
                     line,
-                    None,
                     DIRECTIVE,
                     FilterCodes {
                         invalid: DiagnosticCode::NeedImportInvalidFilter,

@@ -88,7 +88,6 @@ pub(in crate::directives) fn parse_code_block(
         line_count,
         directive,
         diagnostics,
-        ctx,
     );
 
     Directive::CodeBlock(CodeBlock {

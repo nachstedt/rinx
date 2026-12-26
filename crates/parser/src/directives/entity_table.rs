@@ -107,7 +107,6 @@ pub(super) fn parse_entity_table(
     let directive = source.as_str();
     let directive_span = invocation.span;
     let ctx = &invocation.ctx;
-    let unindented_lines = &invocation.lines;
     let option_lines = &invocation.options;
     let mut common = CommonTableOptions::empty();
     let mut table = EntityTable {
@@ -121,8 +120,7 @@ pub(super) fn parse_entity_table(
     {
         match option {
             EntityTableOption::Filter => {
-                let source_line = unindented_lines.get(line.line_index).map(String::as_str);
-                table.filter = read_filter(line, source_line, directive, diagnostics, ctx);
+                table.filter = read_filter(line, directive, diagnostics, ctx);
             }
             EntityTableOption::Columns => {
                 if let Some(columns) = read_columns(line, directive, diagnostics, ctx) {
@@ -150,7 +148,6 @@ pub(super) fn parse_entity_table(
         table.columns.len(),
         directive,
         diagnostics,
-        ctx,
     );
 
     Directive::EntityTable(Box::new(table))
@@ -166,12 +163,11 @@ pub(super) fn parse_entity_table(
 /// was reaching for.
 fn read_filter(
     line: &OptionLine,
-    source_line: Option<&str>,
     directive: &str,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<rinx_filter::Expr> {
-    read_filter_option(line, source_line, directive, FILTER_CODES, diagnostics, ctx)
+    read_filter_option(line, directive, FILTER_CODES, diagnostics, ctx)
 }
 
 /// The codes a table reports its filter's failures under.
@@ -203,7 +199,7 @@ fn read_columns(
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::EntityTableInvalidValue,
             format!("{directive}: :columns: names no column"),
-            ctx.line_span(line.line_index, &line.raw),
+            line.span(ctx),
         ));
         return None;
     }
@@ -222,7 +218,7 @@ fn read_sort(
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::EntityTableInvalidValue,
             format!("{directive}: :sort: takes one field, not a list: '{written}'"),
-            ctx.line_span(line.line_index, &line.raw),
+            line.span(ctx),
         ));
         return None;
     }
@@ -243,7 +239,7 @@ fn read_field(
             diagnostics.push(Diagnostic::at(
                 DiagnosticCode::EntityTableUnknownField,
                 format!("{directive}: :{}: {error}", line.name),
-                ctx.line_span(line.line_index, &line.raw),
+                line.span(ctx),
             ));
             return None;
         }
@@ -272,7 +268,6 @@ fn read_widths(
     columns: usize,
     directive: &str,
     diagnostics: &mut Diagnostics,
-    ctx: &ParseCtx<'_>,
 ) -> Option<TableWidths> {
     let widths = match (widths, colwidths) {
         (Some(_), Some(colwidths)) => {
@@ -281,14 +276,14 @@ fn read_widths(
                 format!(
                     "{directive}: :widths: and :colwidths: are two spellings of one option; give only one"
                 ),
-                colwidths.span(ctx),
+                colwidths.span(),
             ));
             return None;
         }
         (Some(widths), None) | (None, Some(widths)) => widths,
         (None, None) => return None,
     };
-    widths_for_columns(widths, columns, directive, diagnostics, ctx)
+    widths_for_columns(widths, columns, directive, diagnostics)
 }
 
 /// A `:style:`: only [`SUPPORTED_STYLE`] reads, the static table this build

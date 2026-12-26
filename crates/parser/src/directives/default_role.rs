@@ -105,7 +105,7 @@ mod tests {
         let base = ParseCtx::with_domain(Domain::Py);
         let ctx = base.with_document_roles(roles);
         let mut diagnostics = Diagnostics::default();
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "default-role",
             &SPEC,
             argument,

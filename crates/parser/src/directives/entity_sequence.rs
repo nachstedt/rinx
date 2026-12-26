@@ -149,9 +149,7 @@ pub(super) fn parse_entity_sequence(
     let directive = source.as_str();
     let argument = invocation.argument(0);
     let directive_span = invocation.span;
-    let body_lines = invocation.source_body;
     let ctx = &invocation.ctx;
-    let unindented_lines = &invocation.lines;
     let option_lines = &invocation.options;
 
     let mut read = ReadOptions {
@@ -160,21 +158,12 @@ pub(super) fn parse_entity_sequence(
             .map(str::to_string),
         ..ReadOptions::default()
     };
-    read_options(
-        &mut read,
-        directive,
-        option_lines,
-        unindented_lines,
-        diagnostics,
-        ctx,
-    );
+    read_options(&mut read, directive, option_lines, diagnostics, ctx);
 
     let walk = mandatory_walk(&read, directive, directive_span, diagnostics, ctx);
     let Some((start, relations)) = walk else {
         return malformed_node(
-            directive,
-            argument,
-            body_lines,
+            invocation,
             format!(
                 "{directive}: needs both :start: and :relations: to know where to walk, so \
                  nothing was drawn"
@@ -244,7 +233,6 @@ fn read_options(
     read: &mut ReadOptions,
     directive: &str,
     option_lines: &[OptionLine],
-    unindented_lines: &[String],
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) {
@@ -259,15 +247,7 @@ fn read_options(
                 read.relations = read_relations(line, directive, diagnostics, ctx);
             }
             EntitySequenceOption::Filter => {
-                let source_line = unindented_lines.get(line.line_index).map(String::as_str);
-                read.filter = read_filter_option(
-                    line,
-                    source_line,
-                    directive,
-                    FILTER_CODES,
-                    diagnostics,
-                    ctx,
-                );
+                read.filter = read_filter_option(line, directive, FILTER_CODES, diagnostics, ctx);
             }
             EntitySequenceOption::MaxItems(limit) => read.max_items = limit.0,
             EntitySequenceOption::Config(config) => read.config = Some(config.0),
@@ -318,7 +298,7 @@ fn read_start(
             Err(problem) => diagnostics.push(Diagnostic::at(
                 DiagnosticCode::EntitySequenceInvalidStart,
                 format!("{directive}: :start: '{id}' is not an entity id: {problem}"),
-                ctx.line_span(line.line_index, &line.raw),
+                line.span(ctx),
             )),
         }
     }
@@ -356,7 +336,7 @@ fn read_relations(
                     line.name,
                     declared_relations(ctx)
                 ),
-                ctx.line_span(line.line_index, &line.raw),
+                line.span(ctx),
             ));
         }
     }
@@ -405,7 +385,7 @@ fn report_unusable_scale(
         .iter()
         .rev()
         .find(|line| line.name == "scale")
-        .and_then(|line| ctx.line_span(line.line_index, &line.raw));
+        .and_then(|line| line.span(ctx));
     diagnostics.push(Diagnostic::at(
         DiagnosticCode::EntitySequenceUnusableScale,
         format!(

@@ -113,15 +113,12 @@ pub(super) fn parse_entity_update(
     let directive = source.as_str();
     let argument = invocation.argument(0);
     let directive_span = invocation.span;
-    let body_lines = invocation.source_body;
     let ctx = &invocation.ctx;
     let option_lines = &invocation.options;
     let Some(target) = read_update_argument(argument, directive_span, directive, diagnostics)
     else {
         return malformed_node(
-            directive,
-            argument,
-            body_lines,
+            invocation,
             format!("{directive}: needs a target — an entity id or a filter"),
         );
     };
@@ -159,7 +156,7 @@ fn read_field_mutation(
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<FieldMutation> {
-    let span = ctx.line_span(line.line_index, &line.raw);
+    let span = line.span(ctx);
     let (field, mode) = split_mode(&line.name, &line.value);
     let field = declared_spelling(&field, ctx);
 

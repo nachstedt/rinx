@@ -41,7 +41,7 @@ default domain: `OBJECT_DIRECTIVES` and `SCOPE_DIRECTIVES`.
 
 ### Reading the syntax is one reader; interpreting is one function per directive
 
-`directives/reader.rs` reads a reStructuredText block into an invocation by
+`directives/rst_block/reader.rs` reads a reStructuredText block into an invocation by
 docutils' own rule (`RSTState.parse_directive_block`,
 `parse_directive_arguments`, docutils 0.21.2): the text after the `::` and the
 indented lines below it form the block; when the directive takes arguments or
@@ -98,7 +98,7 @@ option block.
 ### Options are an enum per directive, generated from one table
 
 Each directive declares its options with `directive_options!`
-(`directives/options.rs`), one row per option: its variant, its spellings —
+(`directives/options/declare.rs`), one row per option: its variant, its spellings —
 the canonical one first, an alias beside it (`link_types`, `link-types`) — what
 its value is (`OptionValue`: a flag, text, a length, a choice computed from the
 enum the value is read into, …) and what it does in one sentence. The macro

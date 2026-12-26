@@ -2,9 +2,9 @@
 //! arguments, options and content the way docutils splits it.
 //!
 //! The split belongs to the syntax a directive is written in — for
-//! reStructuredText, [`super::reader`] — and the [`DirectiveInvocation`] it
+//! reStructuredText, [`super::rst_block`] — and the [`DirectiveInvocation`] it
 //! yields is what every `interpret_*` reads, so one signature serves them all
-//! and no directive splits its own block.
+//! and no directive splits its own block, or looks at how it is spelled.
 
 use std::ops::Range;
 
@@ -12,23 +12,54 @@ use crate::context::{ParseCtx, SectionTitles};
 use crate::diagnostics::Diagnostics;
 use crate::document_head::DocumentHead;
 use crate::headings::Adornment;
+use crate::indent::{indent_width, strip_indent};
 use rinx_ast::{Directive, Node, Span};
 
 use super::body::DirectiveContent;
 use super::error_node::unknown_directive;
 use super::options::OptionLine;
 
+/// The lines a directive was written on, from the one its name stands on.
+///
+/// Lent by the reader and copied only where a node quotes them, which few do.
+#[derive(Debug, Clone, Copy)]
+pub(in crate::directives) struct DirectiveSource<'a>(&'a [&'a str]);
+
+impl<'a> DirectiveSource<'a> {
+    /// The source on `lines`, which may end with blank ones.
+    pub(in crate::directives) const fn new(lines: &'a [&'a str]) -> Self {
+        Self(lines)
+    }
+
+    /// The directive as its author wrote it, but without what its place in the
+    /// document adds: the indentation of its first line, taken off every line,
+    /// and blanks at the end of lines and of the whole. So moving the directive
+    /// up or down does not change it. Indenting it otherwise can: tabs
+    /// are expanded by column before it is read.
+    pub(in crate::directives) fn quoted(self) -> String {
+        let indent = self.0.first().map_or(0, |line| indent_width(line));
+        let mut quoted = String::new();
+        for line in self.0 {
+            let line = line.trim_end();
+            quoted.push_str(strip_indent(line, indent.min(indent_width(line))));
+            quoted.push('\n');
+        }
+        quoted.truncate(quoted.trim_end().len());
+        quoted
+    }
+}
+
 /// One directive as written, split by its spec's shape.
 ///
-/// Its lines are the *block*: index 0 is the text after the marker's `::`,
-/// index `i` the `i`-th line below the marker, unindented — docutils'
-/// `indented` block. [`Self::options`] and every position read off
+/// Its lines are the *block*: index 0 is the text beside the directive's name,
+/// index `i` the `i`-th line below that, unindented — docutils' `indented`
+/// block. [`Self::options`] and every position read off
 /// [`Self::lines`] are in that index space, positioned by [`Self::ctx`].
 pub(in crate::directives) struct DirectiveInvocation<'a, 'c> {
-    /// The directive's name: as written before the `::`, but in the letter case
+    /// The directive's name: as written, but in the letter case
     /// its spec lists it in.
     pub(in crate::directives) name: &'a str,
-    /// The whole marker line, for a diagnostic about the directive itself.
+    /// The whole line the directive opens on, for a diagnostic about the directive itself.
     pub(in crate::directives) span: Option<Span>,
     /// The arguments, as many as were written and the shape accepts; a
     /// missing one has been reported and is absent.
@@ -52,9 +83,8 @@ pub(in crate::directives) struct DirectiveInvocation<'a, 'c> {
     pub(in crate::directives) enclosing_titles: SectionTitles,
     /// The head of the document, when the directive stands at it.
     pub(in crate::directives) enclosing_head: Option<&'c DocumentHead>,
-    /// The body as written below the marker, for a node that quotes its
-    /// source back.
-    pub(in crate::directives) source_body: &'a [&'a str],
+    /// The directive as written, for a node that quotes it back.
+    pub(in crate::directives) source: DirectiveSource<'a>,
 }
 
 impl<'c> DirectiveInvocation<'_, 'c> {
@@ -74,6 +104,20 @@ impl<'c> DirectiveInvocation<'_, 'c> {
     /// The argument at `index`, or the empty string when it was not written.
     pub(in crate::directives) fn argument(&self, index: usize) -> &str {
         self.arguments.get(index).map_or("", String::as_str)
+    }
+
+    /// Everything written as arguments, as one text.
+    pub(in crate::directives) fn argument_text(&self) -> String {
+        self.arguments.join(" ")
+    }
+
+    /// Every line below the directive's name, options included, as one text.
+    /// Of the blank lines above the first written one, one is kept: it is the
+    /// sign that no option block follows.
+    pub(in crate::directives) fn body_text(&self) -> String {
+        let below = self.lines.get(1..).unwrap_or_default();
+        let blank = below.iter().take_while(|line| line.is_empty()).count();
+        below[blank.saturating_sub(1)..].join("\n")
     }
 
     /// The content: the block's lines from its first content line on, with
@@ -143,12 +187,55 @@ pub(in crate::directives) fn unknown(
     invocation: &DirectiveInvocation<'_, '_>,
     state: &mut ParseState<'_>,
 ) -> Vec<Node> {
-    single(unknown_directive(
-        invocation.name.to_string(),
-        &[],
-        invocation.arguments.join(" "),
-        invocation.source_body,
-        invocation.span,
-        state.diagnostics,
-    ))
+    single(unknown_directive(invocation, &[], state.diagnostics))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::directives::rst_block::test_invocation;
+    use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
+    use rinx_ast::Domain;
+
+    #[test]
+    fn test_quoted_leaves_out_only_what_the_place_adds() {
+        // Given — a directive indented in its slice, and less indented text
+        let lines = ["  .. x:: a", "", "      b  ", "        c", " d", "", ""];
+
+        // When
+        let quoted = DirectiveSource::new(&lines).quoted();
+
+        // Then
+        assert_eq!(quoted, ".. x:: a\n\n    b\n      c\nd");
+        assert_eq!(DirectiveSource::new(&[]).quoted(), "");
+    }
+
+    #[test]
+    fn test_body_text_keeps_options_indentation_and_one_blank_line_above() {
+        // Given
+        let spec = DirectiveSpec {
+            names: &["x"],
+            doc: "A test directive.",
+            arguments: Arguments::OPTIONAL_TEXT,
+            takes_content: true,
+            content_hint: None,
+            options: OptionSet::NONE,
+            accepts_further: true,
+        };
+        for (body, text) in [
+            (&["   :a: b", "", "     c", ""][..], ":a: b\n\n  c"),
+            (&["", "", "   c"], "\nc"),
+            (&[], ""),
+        ] {
+            let ctx = ParseCtx::with_domain(Domain::Py);
+
+            // When
+            let invocation =
+                test_invocation("x", &spec, "a  b", body, &mut Diagnostics::default(), &ctx);
+
+            // Then
+            assert_eq!(invocation.body_text(), text);
+            assert_eq!(invocation.argument_text(), "a  b");
+        }
+    }
 }

@@ -10,7 +10,6 @@ use std::num::NonZeroU32;
 
 use rinx_ast::{Diagnostic, DiagnosticCode};
 
-use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::option_value::Located;
 
@@ -23,13 +22,12 @@ pub(in crate::directives) fn resolve_emphasize_lines(
     line_count: usize,
     directive: &str,
     diagnostics: &mut Diagnostics,
-    ctx: &ParseCtx<'_>,
 ) -> Vec<NonZeroU32> {
     let Some(written) = raw else {
         return Vec::new();
     };
     let value = &written.value;
-    let span = written.span(ctx);
+    let span = written.span();
 
     let mut report = |message: String| {
         diagnostics.push(Diagnostic::at(

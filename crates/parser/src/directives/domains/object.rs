@@ -109,8 +109,8 @@ mod tests {
 
         // When
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let written = crate::directives::reader::written_after_blank(&body_lines);
-        let invocation = crate::directives::reader::test_invocation(
+        let written = crate::directives::rst_block::written_after_blank(&body_lines);
+        let invocation = crate::directives::rst_block::test_invocation(
             "function",
             super::super::object_type::object_spec(object_type),
             &signature,
@@ -155,8 +155,8 @@ mod tests {
 
         // When
         let ctx = ParseCtx::with_domain(Domain::C);
-        let written = crate::directives::reader::written_after_blank(&body_lines);
-        let invocation = crate::directives::reader::test_invocation(
+        let written = crate::directives::rst_block::written_after_blank(&body_lines);
+        let invocation = crate::directives::rst_block::test_invocation(
             "c:function",
             super::super::object_type::object_spec(object_type),
             &signature,
@@ -190,8 +190,8 @@ mod tests {
 
         // When
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let written = crate::directives::reader::written_after_blank(&body_lines);
-        let invocation = crate::directives::reader::test_invocation(
+        let written = crate::directives::rst_block::written_after_blank(&body_lines);
+        let invocation = crate::directives::rst_block::test_invocation(
             "function",
             super::super::object_type::object_spec(object_type),
             &signature,
@@ -224,8 +224,8 @@ mod tests {
 
         // When
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let written = crate::directives::reader::written_after_blank(&body_lines);
-        let invocation = crate::directives::reader::test_invocation(
+        let written = crate::directives::rst_block::written_after_blank(&body_lines);
+        let invocation = crate::directives::rst_block::test_invocation(
             "function",
             super::super::object_type::object_spec(object_type),
             &signature,
@@ -270,8 +270,8 @@ mod tests {
 
         // When parsing the domain object body
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let written = crate::directives::reader::written_after_blank(&body_lines);
-        let invocation = crate::directives::reader::test_invocation(
+        let written = crate::directives::rst_block::written_after_blank(&body_lines);
+        let invocation = crate::directives::rst_block::test_invocation(
             "function",
             super::super::object_type::object_spec(object_type),
             &signature,

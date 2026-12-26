@@ -51,8 +51,6 @@ pub(in crate::directives) fn parse_table_directive(
     adornment_order: &mut Vec<Adornment>,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
-    let argument = invocation.argument(0);
-    let body_lines = invocation.source_body;
     let ctx = &invocation.ctx;
     let title = parse_title_argument(invocation);
 
@@ -69,7 +67,6 @@ pub(in crate::directives) fn parse_table_directive(
     // content's own context does.
     let body_nodes = invocation.content().parse(adornment_order, diagnostics);
 
-    let span = invocation.span;
     let node_count = body_nodes.len();
     let [
         Node::Table {
@@ -79,7 +76,7 @@ pub(in crate::directives) fn parse_table_directive(
         },
     ] = body_nodes.as_slice()
     else {
-        return malformed_table_directive(node_count, argument, body_lines, diagnostics, span);
+        return malformed_table_directive(node_count, invocation, diagnostics);
     };
 
     let ncols = body_rows
@@ -88,7 +85,7 @@ pub(in crate::directives) fn parse_table_directive(
         .map_or(0, |row| row.cells.len());
     let widths = options
         .widths
-        .and_then(|widths| widths_for_columns(widths, ncols, DIRECTIVE, diagnostics, ctx));
+        .and_then(|widths| widths_for_columns(widths, ncols, DIRECTIVE, diagnostics));
 
     Directive::Table {
         title,
@@ -110,10 +107,8 @@ pub(in crate::directives) fn parse_table_directive(
 /// the rendered error block cannot disagree about the reason.
 fn malformed_table_directive(
     node_count: usize,
-    argument: &str,
-    body_lines: &[&str],
+    invocation: &DirectiveInvocation<'_, '_>,
     diagnostics: &mut Diagnostics,
-    span: Option<rinx_ast::Span>,
 ) -> Directive {
     let (code, message) = match node_count {
         0 => (
@@ -131,15 +126,7 @@ fn malformed_table_directive(
             ),
         ),
     };
-    malformed_directive(
-        DIRECTIVE,
-        argument,
-        body_lines,
-        code,
-        message,
-        span,
-        diagnostics,
-    )
+    malformed_directive(invocation, code, message, diagnostics)
 }
 
 #[cfg(test)]
@@ -181,8 +168,8 @@ mod tests {
         let mut adornment_order = Vec::new();
         let mut diagnostics = Diagnostics::default();
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let written = crate::directives::reader::written_after_blank(body_lines);
-        let invocation = crate::directives::reader::test_invocation(
+        let written = crate::directives::rst_block::written_after_blank(body_lines);
+        let invocation = crate::directives::rst_block::test_invocation(
             "table",
             &SPEC,
             argument,
@@ -492,12 +479,20 @@ mod tests {
     #[test]
     fn test_malformed_table_directive_carries_argument_body_and_reason() {
         // Given
-        let body_lines = vec!["   Just a paragraph."];
+        let body_lines = ["", "   Just a paragraph."];
+        let ctx = ParseCtx::with_domain(Domain::Py);
+        let invocation = crate::directives::rst_block::test_invocation(
+            "table",
+            &SPEC,
+            "My Title",
+            &body_lines,
+            &mut Diagnostics::default(),
+            &ctx,
+        );
         let mut diagnostics = Diagnostics::default();
 
         // When
-        let directive =
-            malformed_table_directive(1, "My Title", &body_lines, &mut diagnostics, None);
+        let directive = malformed_table_directive(1, &invocation, &mut diagnostics);
 
         // Then
         assert_eq!(
@@ -505,7 +500,8 @@ mod tests {
             Directive::Malformed {
                 name: "table".to_string(),
                 argument: "My Title".to_string(),
-                body: "Just a paragraph.".to_string(),
+                body: "\nJust a paragraph.".to_string(),
+                source: ".. table:: My Title\n\n   Just a paragraph.".to_string(),
                 message: "table: directive content must be a single grid or simple table"
                     .to_string(),
             }

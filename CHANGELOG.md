@@ -121,6 +121,9 @@ incompatible ways.
   documents). A paragraph with many roles glued to other markup
   (``*x*:sup:`2` ``) is no longer searched to its end at each of them: 500 lines
   of them take 16 ms instead of 1.4 s.
+- The error block of a directive rinx does not know or cannot read quotes it as
+  written, with its own indentation and spacing, instead of rebuilding it with
+  three spaces.
 
 ### Removed
 
@@ -134,6 +137,11 @@ incompatible ways.
   dependency check. Before, only its own list was shown.
 - `:local:` on a `.. contents::` inside another block lists the section around
   it instead of the whole page.
+- A `:filter:` of `.. needimport::` that cannot be read is reported at the
+  character it breaks at, as for the other directives, not at the whole option.
+- A diagnostic about an option whose value runs on over several lines underlines
+  the option to its end in the editor, instead of stopping at a column past
+  the end of its first line.
 - The `:linenothreshold:` of `.. highlight::` also numbers the lines of `::`
   literal blocks and of the doctest directives, as in Sphinx.
 - A quoted `.. csv-table::` cell after a space, as in `Quince, "one, two"`, is

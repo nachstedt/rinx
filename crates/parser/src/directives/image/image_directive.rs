@@ -72,9 +72,7 @@ pub(in crate::directives) fn parse_image_directive(
     let Some(uri) = image_uri(invocation) else {
         // The reader has reported the missing argument.
         return malformed_node(
-            DIRECTIVE,
-            "",
-            invocation.source_body,
+            invocation,
             "image: the directive needs an image path or URL as its argument".to_string(),
         );
     };
@@ -134,7 +132,7 @@ fn option_line_span(name: &str, option_lines: &[OptionLine], ctx: &ParseCtx<'_>)
         .iter()
         .rev()
         .find(|line| line.name == name)
-        .and_then(|line| ctx.line_span(line.line_index, &line.raw))
+        .and_then(|line| line.span(ctx))
 }
 
 /// Reports a `:scale:` that has no `:width:` or `:height:` to apply to.
@@ -168,7 +166,7 @@ mod tests {
     fn parse(argument: &str, body: &[&str]) -> (Directive, Diagnostics) {
         let mut diagnostics = Diagnostics::default();
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "image",
             &IMAGE_SPEC,
             argument,

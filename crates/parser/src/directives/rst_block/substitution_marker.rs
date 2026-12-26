@@ -12,29 +12,10 @@
 use std::ops::Range;
 
 use crate::blocks::explicit_markup_text;
+use crate::directives::substitution::{EmbeddableDirective, normalized_substitution_name};
 use crate::inline::{EscapedText, is_escaped_at, is_simple_reference_name};
 
-/// A directive a substitution definition may embed. docutils' `date` and
-/// `raw` are deliberately left out — see [`rinx_ast::SubstitutionDefinition`].
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum EmbeddableDirective {
-    Image,
-    Replace,
-    Unicode,
-}
-
-impl EmbeddableDirective {
-    /// The directive written as `name`, in any letter case, if a definition
-    /// may embed it.
-    pub(super) fn named(name: &str) -> Option<Self> {
-        match name.to_lowercase().as_str() {
-            "image" => Some(Self::Image),
-            "replace" => Some(Self::Replace),
-            "unicode" => Some(Self::Unicode),
-            _ => None,
-        }
-    }
-}
+use super::marker::is_blank_or_end;
 
 /// Where the parts of a substitution definition stand, as byte ranges of its
 /// text.
@@ -52,7 +33,7 @@ pub(super) struct SubstitutionMarker {
 
 /// Whether `line` opens a substitution definition, well-formed or not: a `|`
 /// that no blank follows. `.. | text` is a comment.
-pub(in crate::directives) fn opens_substitution_definition(line: &str) -> bool {
+pub(super) fn opens_substitution_definition(line: &str) -> bool {
     name_start(line).is_some()
 }
 
@@ -195,17 +176,6 @@ fn read_embedded_directive(block: &str, from: usize) -> Result<EmbeddedDirective
 /// `text` up to its first line break.
 fn first_line(text: &str) -> &str {
     text.split('\n').next().unwrap_or(text)
-}
-
-/// Whether `rest` is empty or opens with a blank.
-fn is_blank_or_end(rest: &str) -> bool {
-    rest.chars().next().is_none_or(char::is_whitespace)
-}
-
-/// `name` with every run of blanks, line breaks included, as one space:
-/// docutils' `whitespace_normalize_name`.
-pub(crate) fn normalized_substitution_name(name: &str) -> String {
-    name.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
 #[cfg(test)]
@@ -379,28 +349,9 @@ mod tests {
     }
 
     #[test]
-    fn test_embeddable_directive_knows_the_modelled_names_only() {
-        // Given / When / Then
-        assert_eq!(
-            EmbeddableDirective::named("unicode"),
-            Some(EmbeddableDirective::Unicode)
-        );
-        assert_eq!(EmbeddableDirective::named("date"), None);
-    }
-
-    #[test]
-    fn test_first_line_and_is_blank_or_end_read_line_breaks() {
+    fn test_first_line_stops_at_a_line_break() {
         // Given / When / Then
         assert_eq!(first_line("a\nb"), "a");
         assert_eq!(first_line(""), "");
-        assert!(is_blank_or_end("\nb"));
-        assert!(is_blank_or_end(""));
-        assert!(!is_blank_or_end("b"));
-    }
-
-    #[test]
-    fn test_normalized_substitution_name_joins_blanks() {
-        // Given / When / Then
-        assert_eq!(normalized_substitution_name("a  b\n   c"), "a b c");
     }
 }

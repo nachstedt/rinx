@@ -118,9 +118,7 @@ pub(in crate::directives) fn parse_if_builder(
     if builder.is_empty() {
         // The reader has reported the missing argument.
         return vec![Node::directive(malformed_node(
-            DIRECTIVE,
-            argument,
-            invocation.source_body,
+            invocation,
             format!("{DIRECTIVE}: needs the name of a builder, such as '{BUILDER_NAME}'"),
         ))];
     }

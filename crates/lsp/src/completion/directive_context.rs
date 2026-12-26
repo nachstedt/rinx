@@ -3,7 +3,7 @@
 //!
 //! As for a role, the parse is no help: a directive being typed is not one
 //! yet. The lines are read the way the reader splits a block instead
-//! (`rinx_parser`'s `directives/reader.rs`): a marker is `.. name::` at the
+//! (`rinx_parser`'s `directives/rst_block/reader.rs`): a marker is `.. name::` at the
 //! start of a line, and its option block is the lines indented below it,
 //! up to the first blank line. A line there opening with a field marker,
 //! `:name:`, is an option, and the text after it the option's value.

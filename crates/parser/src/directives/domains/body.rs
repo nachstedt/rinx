@@ -5,11 +5,9 @@
 //! siblings) once, on `ObjectDescription`, so they are one group,
 //! [`DescriptionOption`], that every type's option enum includes; what a type
 //! adds of its own (`py:method`'s `:async:`, `py:data`'s `:type:`) arrives
-//! through its [`ObjectOptions`]. Reading the whole block
-//! with the shared [`scan_option_lines`] — rather than letting each type stop
-//! at the first line it does not know — is what keeps an option a type does
-//! not take from leaking into its content as text, and having one place
-//! slice the options off is what keeps every position below them right.
+//! through its [`ObjectOptions`]. The options arrive split
+//! off the content, so one a type does not take is reported instead of leaking
+//! into the content as text.
 
 use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
@@ -108,7 +106,7 @@ pub(super) fn parse_object_body<O: ObjectOptions>(
 #[cfg(test)]
 pub(super) mod test_support {
     use super::ObjectOptions;
-    use crate::directives::options::scan_option_lines;
+    use crate::directives::rst_block::scan_option_lines;
     use rinx_ast::DescriptionFlags;
 
     /// What `body` — an object's body lines, already unindented — reads as:

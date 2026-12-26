@@ -45,8 +45,8 @@ pub(in crate::directives) fn record_directive_block(
 
 #[cfg(test)]
 mod tests {
+    use super::super::marker::read_directive_marker;
     use super::*;
-    use crate::directives::marker::read_directive_marker;
     use crate::syntax_recorder::SyntaxRecorder;
     use rinx_ast::{Domain, Position, Span, SyntaxBlock, SyntaxToken};
 

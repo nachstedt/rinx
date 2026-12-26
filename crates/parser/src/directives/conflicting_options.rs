@@ -60,13 +60,13 @@ fn report_conflict(
     diagnostics.push(Diagnostic::at(
         DiagnosticCode::IncludeConflictingOptions,
         format!("{directive}: cannot use both :{kept}: and :{ignored}:, so :{ignored}: is ignored"),
-        ctx.line_span(line.line_index, &line.raw),
+        line.span(ctx),
     ));
 }
 
 #[cfg(test)]
 mod tests {
-    use super::super::options::scan_option_lines;
+    use super::super::rst_block::scan_option_lines;
     use super::*;
     use rinx_ast::Domain;
 

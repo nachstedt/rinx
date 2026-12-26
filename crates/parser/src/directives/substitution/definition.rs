@@ -1,226 +1,109 @@
-//! `.. |name| replace::`/`unicode::`/`image::` — reading a substitution
-//! definition.
+//! What a substitution definition defines, whatever syntax it is written in:
+//! `replace`, `unicode` and `image`, read from the invocation of the directive
+//! it embeds.
 //!
-//! What is particular to each of the three modelled directives is parsed
-//! below, from the block `directives::reader` split; `date` and `raw` are
-//! deliberately unmodelled (see [`rinx_ast::SubstitutionDefinition`]) and so
-//! become [`Directive::Unknown`] like any other unrecognized directive name.
+//! `date` and `raw` are deliberately unmodelled (see
+//! [`rinx_ast::SubstitutionDefinition`]) and so become
+//! [`Directive::Unknown`] like any other unrecognized directive name.
 //!
-//! Resolving a reference against the definitions collected here is a
-//! separate, later concern — a whole-document pass
+//! Resolving a reference against the definitions is a separate, later concern
+//! — a whole-document pass
 //! (`crate::blocks::substitutions::resolve_substitutions`) that runs once
 //! parsing finishes, since a `|name|` may be written before its definition.
 
-use rinx_ast::{
-    Diagnostic, DiagnosticCode, Directive, InlineNode, SubstitutionDefinition, SubstitutionKind,
-    TokenKind, TokenModifier, TokenModifiers,
-};
+use rinx_ast::{Diagnostic, DiagnosticCode, Directive, InlineNode, SubstitutionKind};
 
-use crate::blocks::span_in_block;
-use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::directives::body::{MarkerLine, MarkerText, collect_directive_body};
-use crate::directives::error_node::{malformed_directive, malformed_node, unknown_directive};
+use crate::directives::error_node::{malformed_directive, malformed_node};
 use crate::directives::image::{
     SubstitutionImageOption, image_uri, parse_substitution_image_options, report_option_conflicts,
 };
 use crate::directives::invocation::DirectiveInvocation;
-use crate::directives::marker_syntax::record_directive_block;
 use crate::directives::options::{DirectiveOptions, OptionLine, report_unknown_options};
-use crate::directives::reader::read_directive_block;
 use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
-use crate::indent::indent_width;
 use crate::inline::{SourceMap, parse_inline_text_mapped};
 
-use super::marker::{
-    EmbeddableDirective, SubstitutionMarker, normalized_substitution_name, read_substitution_marker,
-};
 use super::unicode::{UNICODE_SPEC, parse_unicode_kind};
 
-/// Parses the substitution definition at `lines[i]`, returning the lines it
-/// takes and the directive it yields; `None` when none starts there.
-///
-/// One docutils refuses is reported, and stays on the page as an error block
-/// quoting it.
-pub(in crate::directives) fn try_parse_substitution_definition(
-    lines: &[&str],
-    i: usize,
-    diagnostics: &mut Diagnostics,
-    ctx: &ParseCtx<'_>,
-) -> Option<(usize, Directive)> {
-    let line = lines[i].trim_end();
-    let below = collect_directive_body(lines, i + 1, indent_width(line));
-    let text = joined_block(line, below.first_line_offset, &below.lines);
-    let read = read_substitution_marker(&text)?;
+/// A directive a substitution definition may embed. docutils' `date` and
+/// `raw` are deliberately left out — see [`rinx_ast::SubstitutionDefinition`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(in crate::directives) enum EmbeddableDirective {
+    Image,
+    Replace,
+    Unicode,
+}
 
-    record_directive_block(line, i, &below, ctx);
-    let consumed = 1 + below.consumed;
-    let marker = match read {
-        Ok(marker) => marker,
-        Err(message) => {
-            diagnostics.push(Diagnostic::at(
-                DiagnosticCode::SubstitutionMalformed,
-                message.clone(),
-                ctx.line_span(i, line),
-            ));
-            let source = text.trim_start().to_string();
-            return Some((consumed, Directive::RefusedSource { source, message }));
+impl EmbeddableDirective {
+    /// The directive written as `name`, in any letter case, if a definition
+    /// may embed it.
+    pub(in crate::directives) fn named(name: &str) -> Option<Self> {
+        match name.to_lowercase().as_str() {
+            "image" => Some(Self::Image),
+            "replace" => Some(Self::Replace),
+            "unicode" => Some(Self::Unicode),
+            _ => None,
         }
-    };
-    record_marker_tokens(&text, &marker, ctx, i);
-    if let Some(fault) = &marker.fault {
-        diagnostics.push(Diagnostic::at(
-            DiagnosticCode::SubstitutionMalformed,
-            fault.clone(),
-            ctx.line_span(i, line),
-        ));
     }
-    let site = DefinitionSite {
-        lines,
-        index: i,
-        text: &text,
-        marker: &marker,
-    };
-    Some((consumed, parse_definition(&site, diagnostics, ctx)))
-}
 
-/// The definition's text: `line`, then `blank` empty lines, then `below`,
-/// joined by line breaks.
-fn joined_block(line: &str, blank: usize, below: &[&str]) -> String {
-    let mut text = line.to_string();
-    text.extend(std::iter::repeat_n('\n', blank));
-    for below_line in below {
-        text.push('\n');
-        text.push_str(below_line);
-    }
-    text
-}
-
-/// Records the name `marker` defines, bars included, and the directive it
-/// embeds, `text` being the definition's lines from the `i`th on.
-fn record_marker_tokens(text: &str, marker: &SubstitutionMarker, ctx: &ParseCtx<'_>, i: usize) {
-    let bars = marker.name.start - "|".len()..marker.name.end + "|".len();
-    ctx.record_token(
-        TokenKind::Substitution,
-        TokenModifiers::NONE.with(TokenModifier::Declaration),
-        span_in_block(text, bars, ctx, i),
-    );
-    ctx.record_token(
-        TokenKind::Directive,
-        TokenModifiers::NONE,
-        span_in_block(text, marker.directive.start..marker.end, ctx, i),
-    );
-}
-
-/// A definition whose marker was read, and where it stands.
-struct DefinitionSite<'a> {
-    /// The lines it was found in.
-    lines: &'a [&'a str],
-    /// The index of its first line within them.
-    index: usize,
-    /// Its own lines, joined by line breaks.
-    text: &'a str,
-    marker: &'a SubstitutionMarker,
-}
-
-/// Parses the directive a definition embeds: into the definition, or into the
-/// error block of a directive a definition cannot embed or that lacks what it
-/// is to define.
-fn parse_definition(
-    site: &DefinitionSite<'_>,
-    diagnostics: &mut Diagnostics,
-    ctx: &ParseCtx<'_>,
-) -> Directive {
-    let &DefinitionSite {
-        lines,
-        index,
-        text,
-        marker,
-    } = site;
-    let name = normalized_substitution_name(&text[marker.name.clone()]);
-    let inner = &text[marker.directive.clone()];
-    let span = ctx.line_span(index, lines[index].trim_end());
-
-    // The embedded directive may stand below the line the definition starts
-    // on; its own arguments, options and content follow from there.
-    let directive_index = index + text[..marker.end].matches('\n').count();
-    let line_start = text[..marker.end].rfind('\n').map_or(0, |end| end + 1);
-    let directive_line = lines[directive_index].trim_end();
-    let written = &directive_line[marker.end - line_start..];
-    let leading = written.len() - written.trim_start().len();
-    let argument = MarkerText {
-        text: written.trim(),
-        column: directive_line[..marker.end - line_start + leading]
-            .chars()
-            .count(),
-    };
-    let body = collect_directive_body(lines, directive_index + 1, indent_width(lines[index]));
-    let (body_lines, _) = body.for_directive();
-
-    let Some(directive) = EmbeddableDirective::named(inner) else {
-        return unknown_directive(
-            format!("|{name}| {inner}"),
-            &[],
-            argument.text.to_string(),
-            &body_lines,
-            span,
-            diagnostics,
-        );
-    };
-    let spec = embedded_spec(directive);
-    let invocation = read_directive_block(
-        spec.names[0],
-        spec,
-        &MarkerLine {
-            index: directive_index,
-            span,
-            argument,
-        },
-        &body,
-        &body_lines,
-        diagnostics,
-        ctx,
-    );
-    let kind = match directive {
-        EmbeddableDirective::Replace => parse_replace_kind(&invocation, diagnostics),
-        EmbeddableDirective::Unicode => parse_unicode_kind(&invocation, diagnostics),
-        EmbeddableDirective::Image => parse_image_kind(&name, &invocation, diagnostics),
-    };
-    let marker_name = format!("|{name}| {inner}");
-    match kind {
-        Ok(kind) => Directive::SubstitutionDefinition(SubstitutionDefinition { name, kind, span }),
-        // The reader has reported the missing argument.
-        Err(Lacking::Argument(message)) => {
-            malformed_node(&marker_name, "", &body_lines, message.to_string())
+    /// Its shape inside a substitution definition.
+    pub(in crate::directives) fn spec(self) -> &'static DirectiveSpec<'static> {
+        match self {
+            Self::Image => &SUBSTITUTION_IMAGE_SPEC,
+            Self::Replace => &REPLACE_SPEC,
+            Self::Unicode => &UNICODE_SPEC,
         }
-        Err(Lacking::Content(message)) => malformed_directive(
-            &marker_name,
-            "",
-            &body_lines,
-            DiagnosticCode::SubstitutionMalformed,
-            message.to_string(),
-            span,
-            diagnostics,
-        ),
+    }
+}
+
+/// `name` with every run of blanks, line breaks included, as one space:
+/// docutils' `whitespace_normalize_name`.
+pub(crate) fn normalized_substitution_name(name: &str) -> String {
+    name.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// What `directive`, invoked as `invocation`, defines the substitution `name`
+/// as.
+pub(in crate::directives) fn interpret_definition(
+    directive: EmbeddableDirective,
+    name: &str,
+    invocation: &DirectiveInvocation<'_, '_>,
+    diagnostics: &mut Diagnostics,
+) -> Result<SubstitutionKind, Lacking> {
+    match directive {
+        EmbeddableDirective::Replace => parse_replace_kind(invocation, diagnostics),
+        EmbeddableDirective::Unicode => parse_unicode_kind(invocation, diagnostics),
+        EmbeddableDirective::Image => parse_image_kind(name, invocation, diagnostics),
     }
 }
 
 /// What a definition's directive lacks, so that it defines nothing, and the
 /// message saying so.
 #[derive(Debug, PartialEq, Eq)]
-pub(super) enum Lacking {
+pub(in crate::directives) enum Lacking {
     /// Its argument, which the reader has reported.
     Argument(&'static str),
     /// Its content, not reported yet.
     Content(&'static str),
 }
 
-/// The shape of `directive` inside a substitution definition.
-fn embedded_spec(directive: EmbeddableDirective) -> &'static DirectiveSpec<'static> {
-    match directive {
-        EmbeddableDirective::Image => &SUBSTITUTION_IMAGE_SPEC,
-        EmbeddableDirective::Replace => &REPLACE_SPEC,
-        EmbeddableDirective::Unicode => &UNICODE_SPEC,
+impl Lacking {
+    /// The error block of `definition`, reporting what it lacks unless its
+    /// reader has.
+    pub(in crate::directives) fn error_node(
+        self,
+        definition: &DirectiveInvocation<'_, '_>,
+        diagnostics: &mut Diagnostics,
+    ) -> Directive {
+        match self {
+            Self::Argument(message) => malformed_node(definition, message.to_string()),
+            Self::Content(message) => malformed_directive(
+                definition,
+                DiagnosticCode::SubstitutionMalformed,
+                message.to_string(),
+                diagnostics,
+            ),
+        }
     }
 }
 
@@ -345,27 +228,10 @@ fn parse_image_kind(
 
 #[cfg(test)]
 mod tests {
-    use super::super::test_support::{codes, dispatch, parsed};
+    use super::super::test_support::{codes, dispatch};
     use super::*;
     use crate::directives::spec::{OptionSupport, OptionValue, substitution_directive_spec};
-    use rinx_ast::{AssetUri, Domain, ImageAlign};
-
-    #[test]
-    fn test_try_parse_substitution_definition_keeps_an_unmodelled_directive_unknown() {
-        // Given — `date` is deliberately unmodelled, see the module doc
-        let (directive, diagnostics) = dispatch("|today| date", "%Y", &[]);
-
-        // Then
-        assert_eq!(
-            directive,
-            Directive::Unknown {
-                name: "|today| date".to_string(),
-                argument: "%Y".to_string(),
-                body: String::new(),
-            }
-        );
-        assert_eq!(codes(&diagnostics), [DiagnosticCode::DirectiveUnknown]);
-    }
+    use rinx_ast::{AssetUri, ImageAlign, SubstitutionDefinition};
 
     #[test]
     fn test_an_image_without_alternative_text_has_the_name_as_one() {
@@ -384,119 +250,11 @@ mod tests {
     }
 
     #[test]
-    fn test_try_parse_substitution_definition_quotes_a_malformed_one() {
-        // Given
-        let lines = [".. |a| text", "", "     more", "   end"];
-
-        // When
-        let (directive, diagnostics) = parsed(&lines);
-
-        // Then
-        let Directive::RefusedSource { source, message } = directive else {
-            panic!("expected a malformed definition, got {directive:?}");
-        };
-        assert_eq!(source, lines.join("\n"));
-        assert_eq!(codes(&diagnostics), [DiagnosticCode::SubstitutionMalformed]);
-        assert_eq!(diagnostics.entries()[0].message, message);
-    }
-
-    #[test]
-    fn test_try_parse_substitution_definition_leaves_other_lines() {
-        // Given
-        let ctx = ParseCtx::with_domain(Domain::Py);
-
-        // When / Then
-        for line in [".. note::", ".. | a|", "|a| x"] {
-            let found =
-                try_parse_substitution_definition(&[line], 0, &mut Diagnostics::default(), &ctx);
-            assert_eq!(found, None, "{line}");
-        }
-    }
-
-    #[test]
-    fn test_try_parse_substitution_definition_reads_a_directive_below_the_name() {
-        // Given — the options stand at the directive's own indent
-        let (directive, diagnostics) =
-            parsed(&[".. |a", "   b|", "   image:: x.png", "   :alt: A"]);
-
-        // Then
-        let Directive::SubstitutionDefinition(definition) = directive else {
-            panic!("expected a substitution definition");
-        };
-        assert_eq!(definition.name, "a b");
-        let SubstitutionKind::Image(image) = definition.kind else {
-            panic!("expected Image");
-        };
-        assert_eq!(image.uri, AssetUri::new("x.png"));
-        assert_eq!(image.alt.as_deref(), Some("A"));
-        assert_eq!(codes(&diagnostics), []);
-    }
-
-    #[test]
-    fn test_try_parse_substitution_definition_reports_a_fault_and_defines() {
-        // Given / When
-        let (directive, diagnostics) = parsed(&[".. |a|replace:: x"]);
-
-        // Then
-        assert!(matches!(directive, Directive::SubstitutionDefinition(_)));
-        assert_eq!(codes(&diagnostics), [DiagnosticCode::SubstitutionMalformed]);
-    }
-
-    #[test]
-    fn test_try_parse_substitution_definition_refuses_a_directive_without_its_text() {
-        // Given / When / Then
-        for (inner, code) in [
-            ("replace", DiagnosticCode::SubstitutionMalformed),
-            ("unicode", DiagnosticCode::DirectiveMissingArgument),
-            ("image", DiagnosticCode::DirectiveMissingArgument),
-        ] {
-            let (directive, diagnostics) = dispatch(&format!("|a| {inner}"), "", &[]);
-            assert!(
-                matches!(&directive, Directive::Malformed { name, .. }
-                    if *name == format!("|a| {inner}")),
-                "{directive:?}"
-            );
-            assert_eq!(codes(&diagnostics), [code], "{inner}");
-        }
-    }
-
-    #[test]
-    fn test_joined_block_keeps_every_line() {
-        // Given / When / Then
-        assert_eq!(joined_block("a", 0, &[]), "a");
-        assert_eq!(joined_block("a", 1, &[" b", "", " c"]), "a\n\n b\n\n c");
-    }
-
-    #[test]
-    fn test_record_marker_tokens_splits_a_definition() {
-        // Given / When
-        let map = crate::blocks::parse_source_map("test.rst", ".. |name| replace:: text\n");
-
-        // Then
-        let tokens: Vec<_> = map
-            .syntax
-            .tokens
-            .iter()
-            .map(|token| {
-                let span = token.span;
-                (token.kind, span.start.column, span.end.column)
-            })
-            .collect();
-        assert_eq!(
-            tokens,
-            [
-                (TokenKind::Substitution, 4, 10),
-                (TokenKind::Directive, 11, 20)
-            ]
-        );
-    }
-
-    #[test]
-    fn test_embedded_spec_is_the_named_directives() {
+    fn test_spec_is_the_embedded_directives_own() {
         // Given / When / Then
         for name in ["image", "replace", "unicode"] {
             let directive = EmbeddableDirective::named(name).unwrap();
-            assert_eq!(embedded_spec(directive).names, [name]);
+            assert_eq!(directive.spec().names, [name]);
         }
     }
 
@@ -738,5 +496,21 @@ mod tests {
             ]
         );
         assert!(!flatten_internal_targets(&mut inlines));
+    }
+
+    #[test]
+    fn test_embeddable_directive_knows_the_modelled_names_only() {
+        // Given / When / Then
+        assert_eq!(
+            EmbeddableDirective::named("unicode"),
+            Some(EmbeddableDirective::Unicode)
+        );
+        assert_eq!(EmbeddableDirective::named("date"), None);
+    }
+
+    #[test]
+    fn test_normalized_substitution_name_joins_blanks() {
+        // Given / When / Then
+        assert_eq!(normalized_substitution_name("a  b\n   c"), "a b c");
     }
 }

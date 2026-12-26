@@ -312,7 +312,7 @@ fn report_invalid_align(
     diagnostics.push(Diagnostic::at(
         DiagnosticCode::ImageInvalidAlign,
         message,
-        ctx.line_span(line.line_index, &line.raw),
+        line.span(ctx),
     ));
 }
 
@@ -331,14 +331,15 @@ fn report_name_not_allowed(
             "{directive}: :name: cannot be used on an image inside a substitution definition, \
              since a substitution may be referenced more than once but a name must be unique"
         ),
-        ctx.line_span(line.line_index, &line.raw),
+        line.span(ctx),
     ));
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::directives::options::{classify_options, scan_option_lines};
+    use crate::directives::options::classify_options;
+    use crate::directives::rst_block::scan_option_lines;
     use crate::directives::spec::OptionValue;
     use rinx_ast::Domain;
 

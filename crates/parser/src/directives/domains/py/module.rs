@@ -88,7 +88,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
 mod tests {
     use super::*;
     use crate::directives::options::OptionLine;
-    use crate::directives::options::scan_option_lines;
+    use crate::directives::rst_block::scan_option_lines;
     use crate::parse_document;
     use rinx_ast::{DiagnosticCode, Directive, Node};
 

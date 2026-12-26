@@ -29,9 +29,7 @@ pub(super) fn parse_scope_directive(
             namespace: parse_c_namespace_argument(argument),
         },
         ScopeDirective::NamespacePush if argument.is_empty() => malformed_node(
-            invocation.name,
-            argument,
-            invocation.source_body,
+            invocation,
             format!(
                 "{}: the directive needs a scope name as its argument",
                 invocation.name

@@ -442,7 +442,7 @@ mod tests {
 
         // When
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "index",
             &INDEX_SPEC,
             argument,
@@ -472,7 +472,7 @@ mod tests {
 
         // When
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "index",
             &INDEX_SPEC,
             argument,
@@ -501,7 +501,7 @@ mod tests {
 
         // When
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "index",
             &INDEX_SPEC,
             argument,
@@ -533,7 +533,7 @@ mod tests {
 
         // When
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "index",
             &INDEX_SPEC,
             argument,
@@ -573,7 +573,7 @@ mod tests {
 
         // When
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "index",
             &INDEX_SPEC,
             argument,
@@ -606,7 +606,7 @@ mod tests {
 
         // When
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "index",
             &INDEX_SPEC,
             argument,
@@ -634,7 +634,7 @@ mod tests {
 
         // When
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "index",
             &INDEX_SPEC,
             argument,
@@ -710,7 +710,7 @@ mod tests {
 
         // When
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "index",
             &INDEX_SPEC,
             "",

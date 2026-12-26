@@ -1,6 +1,5 @@
 //! `.. list-table::` — a table whose rows are a nested bullet list.
 
-use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::inline_text::parse_title_argument;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
@@ -41,16 +40,12 @@ pub(in crate::directives) fn interpret_list_table(
 
 /// Parses a `.. list-table::` directive: a table specified as a nested
 /// bullet list (outer list = rows, each row's own bullet list = cells)
-/// rather than character-art. `body_lines` is the raw, still-indented body
-/// collected by `collect_directive_body`, exactly as every other
-/// content-bearing directive parser receives it.
+/// rather than character-art.
 pub(in crate::directives) fn parse_list_table(
     invocation: &DirectiveInvocation<'_, '_>,
     adornment_order: &mut Vec<Adornment>,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
-    let argument = invocation.argument(0);
-    let body_lines = invocation.source_body;
     let ctx = &invocation.ctx;
     let title = parse_title_argument(invocation);
 
@@ -64,14 +59,14 @@ pub(in crate::directives) fn parse_list_table(
         },
     ] = body_nodes.as_slice()
     else {
-        return malformed_list_table(argument, body_lines, diagnostics, invocation.span);
+        return malformed_list_table(invocation, diagnostics);
     };
 
     // Rows are lowered from already-parsed nodes, which carry no position of
     // their own, so every row-level diagnostic points at the table's first line.
     let table_span = invocation.content_span();
     let (rows, ncols) = lower_list_table_rows(row_items, diagnostics, table_span);
-    build_list_table(title, options, rows, ncols, diagnostics, ctx)
+    build_list_table(title, options, rows, ncols, diagnostics)
 }
 
 /// Assembles the parsed pieces into the AST node, resolving `:widths:` (which
@@ -88,11 +83,10 @@ fn build_list_table(
     rows: Vec<TableRow>,
     ncols: usize,
     diagnostics: &mut Diagnostics,
-    ctx: &ParseCtx<'_>,
 ) -> Directive {
     let widths: Option<TableWidths> = options
         .widths
-        .and_then(|widths| widths_for_columns(widths, ncols, "list-table", diagnostics, ctx));
+        .and_then(|widths| widths_for_columns(widths, ncols, "list-table", diagnostics));
 
     Directive::DataTable {
         source: TableSource::List,
@@ -165,18 +159,13 @@ fn lower_list_table_rows(
 /// Degrades a `.. list-table::` whose body is not the single bullet list of
 /// rows it must be, reporting why.
 fn malformed_list_table(
-    argument: &str,
-    body_lines: &[&str],
+    invocation: &DirectiveInvocation<'_, '_>,
     diagnostics: &mut Diagnostics,
-    span: Option<Span>,
 ) -> Directive {
     malformed_directive(
-        TableSource::List.as_str(),
-        argument,
-        body_lines,
+        invocation,
         DiagnosticCode::TableDataNotABulletList,
         "list-table: directive body must be a single bullet list of rows".to_string(),
-        span,
         diagnostics,
     )
 }
@@ -216,8 +205,8 @@ mod tests {
         let mut adornment_order = Vec::new();
         let mut diagnostics = Diagnostics::default();
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let written = crate::directives::reader::written_after_blank(body_lines);
-        let invocation = crate::directives::reader::test_invocation(
+        let written = crate::directives::rst_block::written_after_blank(body_lines);
+        let invocation = crate::directives::rst_block::test_invocation(
             "list-table",
             &LIST_TABLE_SPEC,
             "",
@@ -270,8 +259,8 @@ mod tests {
 
         // When
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let written = crate::directives::reader::written_after_blank(&body_lines);
-        let invocation = crate::directives::reader::test_invocation(
+        let written = crate::directives::rst_block::written_after_blank(&body_lines);
+        let invocation = crate::directives::rst_block::test_invocation(
             "list-table",
             &LIST_TABLE_SPEC,
             "My Title",
@@ -611,11 +600,20 @@ mod tests {
     #[test]
     fn test_malformed_list_table_carries_argument_body_and_reason() {
         // Given
-        let body_lines = vec!["   not a list"];
+        let body_lines = ["", "   not a list"];
+        let ctx = ParseCtx::with_domain(Domain::Py);
+        let invocation = crate::directives::rst_block::test_invocation(
+            "list-table",
+            &LIST_TABLE_SPEC,
+            "My Title",
+            &body_lines,
+            &mut Diagnostics::default(),
+            &ctx,
+        );
         let mut diagnostics = Diagnostics::default();
 
         // When
-        let directive = malformed_list_table("My Title", &body_lines, &mut diagnostics, None);
+        let directive = malformed_list_table(&invocation, &mut diagnostics);
 
         // Then
         assert_eq!(
@@ -623,7 +621,8 @@ mod tests {
             Directive::Malformed {
                 name: "list-table".to_string(),
                 argument: "My Title".to_string(),
-                body: "not a list".to_string(),
+                body: "\nnot a list".to_string(),
+                source: ".. list-table:: My Title\n\n   not a list".to_string(),
                 message: "list-table: directive body must be a single bullet list of rows"
                     .to_string(),
             }

@@ -50,18 +50,17 @@ pub(in crate::directives) struct FilterCodes {
 
 /// Where a filter was written, for its diagnostics to point at.
 #[derive(Debug, Clone, Copy)]
-pub(in crate::directives) struct FilterSite<'a> {
-    /// The filter's line, indexed within the directive body.
-    pub line_index: usize,
-    /// The column the filter text starts at, when an exact one exists.
+pub(in crate::directives) struct FilterSite {
+    /// The line and the column of it the filter's text starts at, when an
+    /// exact place exists.
     ///
-    /// `None` for a value joined from continuation lines: an offset into the
-    /// joined text no longer names a column in any of them, so the whole line
-    /// is reported instead. Reporting the line is right exactly where
-    /// reporting a column would be wrong.
-    pub column: Option<usize>,
-    /// The whole line, for the span used when there is no exact column.
-    pub raw: &'a str,
+    /// `None` for a value joined from several lines: an offset into the joined
+    /// text no longer names a column in any of them, so [`Self::line`] is
+    /// reported instead. Reporting the line is right exactly where reporting a
+    /// column would be wrong.
+    pub start: Option<(usize, usize)>,
+    /// The whole line, or option, the filter is written on.
+    pub line: Option<Span>,
 }
 
 /// Which construct a filter diagnostic names, and under which codes.
@@ -95,7 +94,7 @@ impl FilterOwner<'_> {
 /// the author was reaching for.
 pub(in crate::directives) fn read_filter_text(
     text: &str,
-    site: FilterSite<'_>,
+    site: FilterSite,
     owner: FilterOwner<'_>,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
@@ -166,7 +165,6 @@ pub(in crate::directives) fn read_update_argument(
 /// Reads a `:filter:` option, deriving its site from the option line.
 pub(in crate::directives) fn read_filter_option(
     line: &OptionLine,
-    source_line: Option<&str>,
     directive: &str,
     codes: FilterCodes,
     diagnostics: &mut Diagnostics,
@@ -174,7 +172,10 @@ pub(in crate::directives) fn read_filter_option(
 ) -> Option<Expr> {
     read_filter_text(
         &line.value,
-        option_site(line, source_line),
+        FilterSite {
+            start: line.value_start(),
+            line: line.span(ctx),
+        },
         FilterOwner {
             directive,
             option: Some("filter"),
@@ -183,21 +184,6 @@ pub(in crate::directives) fn read_filter_option(
         diagnostics,
         ctx,
     )
-}
-
-/// Where an option's value sits, and whether an exact column survives.
-///
-/// A joined value is recognised by comparing against the *source* line rather
-/// than by looking at the value: continuations are appended to `raw` and
-/// `value` alike, so `raw` still ends with `value` and only the original text
-/// can tell the two cases apart.
-fn option_site<'a>(line: &'a OptionLine, source_line: Option<&str>) -> FilterSite<'a> {
-    let written_on_one_line = source_line.is_some_and(|source| source.trim() == line.raw);
-    FilterSite {
-        line_index: line.line_index,
-        column: written_on_one_line.then(|| line.raw.chars().count() - line.value.chars().count()),
-        raw: &line.raw,
-    }
 }
 
 /// Reports a field no entity type declares, offering the whole vocabulary.
@@ -216,9 +202,8 @@ pub(in crate::directives) fn report_unknown_field(
     report_unknown_field_at(
         name,
         FilterSite {
-            line_index: line.line_index,
-            column: None,
-            raw: &line.raw,
+            start: None,
+            line: line.span(ctx),
         },
         FilterOwner {
             directive,
@@ -240,7 +225,7 @@ pub(in crate::directives) fn report_unknown_field(
 /// operand sat.
 fn report_unknown_field_at(
     name: &FieldName,
-    site: FilterSite<'_>,
+    site: FilterSite,
     owner: FilterOwner<'_>,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
@@ -252,24 +237,20 @@ fn report_unknown_field_at(
             owner.prefix(),
             ctx.schema.field_names().join(", ")
         ),
-        ctx.line_span(site.line_index, site.raw),
+        site.line,
     ));
 }
 
 /// The span a filter error points at.
 ///
 /// A filter with an exact column gets the exact characters that broke; one
-/// without gets its whole line — see [`FilterSite::column`].
-fn filter_error_span(
-    site: FilterSite<'_>,
-    error: &FilterError,
-    ctx: &ParseCtx<'_>,
-) -> Option<Span> {
-    let Some(column) = site.column else {
-        return ctx.line_span(site.line_index, site.raw);
+/// without gets its whole line — see [`FilterSite::start`].
+fn filter_error_span(site: FilterSite, error: &FilterError, ctx: &ParseCtx<'_>) -> Option<Span> {
+    let Some((line_index, column)) = site.start else {
+        return site.line;
     };
-    let start = ctx.position(site.line_index, column + error.offset)?;
-    let end = ctx.position(site.line_index, column + error.offset + error.length)?;
+    let start = ctx.position(line_index, column + error.offset)?;
+    let end = ctx.position(line_index, column + error.offset + error.length)?;
     Some(start.to(end))
 }
 

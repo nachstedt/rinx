@@ -260,7 +260,7 @@ fn read_extra(uml: &mut Uml, line: &OptionLine, diagnostics: &mut Diagnostics, c
                     "{}: :extra: expects comma-separated 'name: value' pairs, found '{pair}'",
                     uml.source.as_str()
                 ),
-                ctx.line_span(line.line_index, &line.raw),
+                line.span(ctx),
             )),
         }
     }
@@ -281,7 +281,7 @@ fn report_unusable_scale(
         .iter()
         .rev()
         .find(|line| line.name == "scale")
-        .and_then(|line| ctx.line_span(line.line_index, &line.raw));
+        .and_then(|line| line.span(ctx));
     diagnostics.push(Diagnostic::at(
         DiagnosticCode::UmlUnusableScale,
         format!(

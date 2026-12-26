@@ -5,7 +5,7 @@
 //! but `.. admonition::` takes an argument in docutils' sense — a version
 //! change's version aside — so docutils reads the text after the `::` as the
 //! first line of the content, and lines indented below it continue it. The
-//! reader (`super::reader`) splits every block that way from the shape in
+//! reader (`super::rst_block`) splits every block that way from the shape in
 //! each module's directive table entry; the parsers below only read the
 //! options and parse the content they are handed.
 
