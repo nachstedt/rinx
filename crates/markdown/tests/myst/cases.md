@@ -1047,7 +1047,7 @@ Footnotes of the plugin: Indented by 4 spaces
 code 0-3 "[^1]\n\n[^1]: footnote"
 .
 
-Footnotes of the plugin: Indented by 4 spaces, DISABLE-CODEBLOCKS
+Footnotes of the plugin: Indented by 4 spaces
 .
     [^1]
 

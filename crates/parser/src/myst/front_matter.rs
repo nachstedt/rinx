@@ -12,40 +12,40 @@ use rinx_markdown::{Block, FrontMatter, Text, ZeroBasedPosition};
 
 use super::blocks::Lowering;
 use super::inlines::read_markdown_text;
+use super::page_head::SETTINGS_KEY;
 use super::refused::delimited;
+use super::title_heading::TITLE_KEY;
 use crate::blocks::{is_displayed, unsupported_in_markdown};
 use crate::context::ParseCtx;
 use crate::document_head::DocumentHead;
 use crate::expansion_budget::ExpansionBudget;
 use crate::front_matter::{
-    NoText, YamlError, YamlMapping, YamlNode, YamlValue, excerpt, field_text, read_yaml,
+    Measured, NoText, YamlError, YamlMapping, YamlNode, YamlValue, excerpt, scalar_text,
 };
 use crate::inline::{SourceMap, shown_nodes};
 
-/// The keys that set up MyST-Parser rather than say something about the
-/// document, and that this build does not know what to do with yet.
-const UNSUPPORTED_KEYS: &[&str] = &["myst", "substitutions", "html_meta"];
+/// The keys that set up MyST-Parser as those below `myst` do, and that this
+/// build does not know what to do with yet.
+const UNSUPPORTED_KEYS: &[&str] = &["substitutions", "html_meta"];
 
-/// The key that sets up `MyST-NB`, which MyST-Parser passes over as well.
-const PASSED_OVER_KEY: &str = "mystnb";
-
-/// The most values a field may hold (`_FM_FIELD_MAX_LENGTH`), each alias
-/// counting as what it stands for.
-const MAX_ITEMS: usize = 100_000;
+/// The keys that say nothing about the document: the settings of MyST-Parser,
+/// which are read before the text is, and those of `MyST-NB`.
+const PASSED_OVER_KEYS: &[&str] = &[SETTINGS_KEY, "mystnb"];
 
 impl Lowering<'_, '_> {
     /// Reads `front_matter`, which is `block`, into `head`. The nodes are those
     /// of what the page shows: an abstract, a dedication and what is refused.
-    pub(super) fn front_matter(
+    pub(super) fn read_front_matter(
         &mut self,
         block: &Block,
         front_matter: &FrontMatter,
         head: &DocumentHead,
         ctx: &ParseCtx<'_>,
     ) -> Vec<Node> {
-        if head.is_discarding() {
+        // Nothing was read of an included file's, which is left out.
+        let Some(yaml) = self.front_matter.take() else {
             return Vec::new();
-        }
+        };
         let content = &front_matter.content;
         let mut reader = FieldReader {
             content,
@@ -65,16 +65,22 @@ impl Lowering<'_, '_> {
             let node = self.refusal(refusal, source, quoted, ctx);
             reader.nodes.push(node);
         }
-        let (code, message, at) = match read_yaml(&content.joined()) {
+        let (code, message, at) = match yaml {
             Ok(YamlNode {
                 value: YamlValue::Mapping(mapping),
                 ..
             }) => {
                 let fields = self.fields(&mapping, &mut reader, ctx);
+                let is_heading = ctx.myst_config().title_to_header;
+                let title = fields.get(TITLE_KEY).filter(|_| is_heading).cloned();
                 if !fields.is_empty() {
                     head.end_with_fields(fields);
                 }
-                return reader.nodes;
+                let mut nodes = reader.nodes;
+                if let Some(title) = title {
+                    nodes.extend(self.title_heading(&title, &mapping, content, ctx));
+                }
+                return nodes;
             }
             Ok(YamlNode {
                 value: YamlValue::Null,
@@ -137,7 +143,7 @@ impl Lowering<'_, '_> {
         let mut fields = BTreeMap::new();
         for (key, value) in mapping.pairs() {
             let name = field_name(&key.value);
-            if name == PASSED_OVER_KEY {
+            if PASSED_OVER_KEYS.contains(&name.as_str()) {
                 continue;
             }
             let read = if UNSUPPORTED_KEYS.contains(&name.as_str()) {
@@ -191,7 +197,8 @@ impl Lowering<'_, '_> {
         self.placed(node, lines, ctx)
     }
 
-    fn report(&mut self, refusal: Refusal, ctx: &ParseCtx<'_>) {
+    /// Reports `refusal` in the text being lowered.
+    pub(super) fn report(&mut self, refusal: Refusal, ctx: &ParseCtx<'_>) {
         let Refusal { code, message, at } = refusal;
         let line = self.lines.rest_of_line(at, ctx);
         self.diagnostics.push(Diagnostic::at(code, message, line));
@@ -211,11 +218,11 @@ impl Lowering<'_, '_> {
 }
 
 /// Why a piece of front matter has no effect.
-struct Refusal {
-    code: DiagnosticCode,
-    message: String,
+pub(super) struct Refusal {
+    pub(super) code: DiagnosticCode,
+    pub(super) message: String,
     /// Where in the text being lowered.
-    at: ZeroBasedPosition,
+    pub(super) at: ZeroBasedPosition,
 }
 
 /// What reading the fields of one front matter goes by and makes.
@@ -253,7 +260,7 @@ fn front_matter_source(front_matter: &FrontMatter) -> String {
 
 /// Where `position` of the YAML `content` is in the text it stands in: at the
 /// end of the YAML, for one behind it. `None` when there are no lines.
-fn place_in(content: &Text, position: ZeroBasedPosition) -> Option<ZeroBasedPosition> {
+pub(super) fn place_in(content: &Text, position: ZeroBasedPosition) -> Option<ZeroBasedPosition> {
     let lines = content.lines();
     if let Some(line) = lines.get(position.line) {
         let start = line.slice.start();
@@ -275,11 +282,10 @@ fn read_field(
     value: &YamlValue,
     budget: &mut ExpansionBudget,
 ) -> Result<String, String> {
-    let extent = value.extent();
-    if extent.items > MAX_ITEMS || !budget.spend(extent.bytes) {
+    let Some(value) = Measured::new(value, budget) else {
         return Err(dropped_field_message(name, "is too large"));
-    }
-    field_text(value).map_err(|reason| {
+    };
+    value.text().map_err(|reason| {
         let reason = match reason {
             NoText::HoldsItself => "holds itself",
             NoText::DateAsKey => "has a date as the name of a value",
@@ -295,11 +301,11 @@ fn dropped_field_message(name: &str, reason: &str) -> String {
 }
 
 /// The name of the field with this `key`: what Python's `str()` makes of it.
-fn field_name(key: &YamlValue) -> String {
+pub(super) fn field_name(key: &YamlValue) -> String {
     match key {
         YamlValue::Null => "None".to_string(),
-        // Only what cannot be a key has no text.
-        _ => field_text(key).unwrap_or_default(),
+        // Nothing that holds others can be a key.
+        _ => scalar_text(key).unwrap_or_default(),
     }
 }
 
@@ -368,6 +374,7 @@ mod tests {
     use rinx_markdown::{BlockKind, Document, Options};
 
     use super::*;
+    use crate::front_matter::read_yaml;
 
     const fn at(line: usize, column: usize) -> ZeroBasedPosition {
         ZeroBasedPosition { line, column }
@@ -501,7 +508,7 @@ mod tests {
                 panic!("a mapping");
             };
             let (_, value) = &mapping.pairs()[0];
-            let value_text = field_text(&value.value).expect("a text");
+            let value_text = scalar_text(&value.value).expect("a text");
 
             // When
             let places = value_places(&value_text, value.start, &found.content);

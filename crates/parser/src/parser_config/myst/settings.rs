@@ -1,0 +1,256 @@
+//! Reading the settings of a library or a page.
+
+use super::names::{read_extensions, read_languages, read_rules};
+use super::refused::{SETTINGS, refusal};
+use super::setting::{Setting, SettingValue};
+use super::{AnchorDepth, MystConfig};
+use crate::SlugPreset;
+
+/// What is wrong in a file with settings.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct Fault<P> {
+    /// The place of the value or key that is wrong.
+    pub(crate) place: P,
+    /// What is wrong with it, naming the key.
+    pub(crate) message: String,
+}
+
+/// Whose settings are read.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Scope {
+    /// Those of a library's documents.
+    Library,
+    /// Those of one page, which cannot say how other pages are linked to.
+    Page,
+}
+
+/// Sets in `config` what `settings` say, each a key, its place and its value.
+/// What was set there is replaced, a list as a whole.
+///
+/// What is wrong is returned and leaves its setting as it was, or its item out
+/// of a list.
+pub(crate) fn read_settings<'k, P: Copy>(
+    settings: impl Iterator<Item = (&'k str, P, Setting<P>)>,
+    scope: Scope,
+    config: &mut MystConfig,
+) -> Vec<Fault<P>> {
+    let mut faults = Vec::new();
+    for (key, key_place, setting) in settings {
+        let place = setting.place;
+        let mut report = |place: P, message: String| {
+            let message = format!("`myst.{key}` {message}");
+            faults.push(Fault { place, message });
+        };
+        if scope == Scope::Page && key == "heading_slug_func" {
+            let reason = "is the same for all pages, so front matter cannot set it";
+            report(key_place, reason.to_string());
+            continue;
+        }
+        match key {
+            "enable_extensions" => read_extensions(&setting, &mut report),
+            "disable_syntax" => {
+                if let Some(rules) = read_rules(&setting, &mut report) {
+                    config.disabled_syntax = rules;
+                }
+            }
+            "number_code_blocks" => {
+                if let Some(languages) = read_languages(&setting, &mut report) {
+                    config.number_code_blocks = languages;
+                }
+            }
+            _ => match set_value(key, &setting, config) {
+                Some(Ok(())) => {}
+                Some(Err(message)) => report(place, message),
+                None => report(key_place, unknown_key(key)),
+            },
+        }
+    }
+    faults
+}
+
+/// Sets what `key` names in `config` to a single value, or says what is wrong
+/// with it. `None` for a key that is none of rinx's.
+fn set_value<P>(
+    key: &str,
+    setting: &Setting<P>,
+    config: &mut MystConfig,
+) -> Option<Result<(), String>> {
+    /// Puts what was read into `slot`.
+    fn set<T>(slot: &mut T, read: Result<T, String>) -> Result<(), String> {
+        read.map(|value| *slot = value)
+    }
+    Some(match key {
+        "heading_anchors" => set(&mut config.heading_anchors, read_depth(setting)),
+        "heading_slug_func" => set(&mut config.heading_slug_func, read_preset(setting)),
+        "heading_anchors_html_ids" => set(&mut config.heading_anchors_html_ids, read_flag(setting)),
+        "all_links_external" => set(&mut config.all_links_external, read_flag(setting)),
+        "title_to_header" => set(&mut config.title_to_header, read_flag(setting)),
+        _ => return None,
+    })
+}
+
+/// What a file is told that sets `key`, which is none of rinx's.
+fn unknown_key(key: &str) -> String {
+    refusal(SETTINGS, key).unwrap_or_else(|| "is no setting of MyST-Parser".to_string())
+}
+
+fn read_flag<P>(setting: &Setting<P>) -> Result<bool, String> {
+    let flag = setting.flag();
+    flag.ok_or_else(|| "takes `true` or `false`".to_string())
+}
+
+fn read_depth<P>(setting: &Setting<P>) -> Result<AnchorDepth, String> {
+    let depth = match &setting.value {
+        // None, as `null` has it, is the same as 0.
+        SettingValue::Null => AnchorDepth::new(0),
+        SettingValue::Number(levels) => levels.parse().ok().and_then(AnchorDepth::new),
+        _ => None,
+    };
+    depth.ok_or_else(|| format!("takes a number from 0 to {}", AnchorDepth::MAX))
+}
+
+fn read_preset<P>(setting: &Setting<P>) -> Result<SlugPreset, String> {
+    let text = setting.text();
+    if let Some(preset) = text.and_then(SlugPreset::from_name) {
+        return Ok(preset);
+    }
+    let names = SlugPreset::ALL.map(|preset| format!("\"{}\"", preset.name()));
+    let reason = if text.is_some_and(|name| name.contains('.')) {
+        ", since rinx runs no Python"
+    } else {
+        ""
+    };
+    Err(format!("takes one of {}{reason}", names.join(", ")))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const fn setting(value: SettingValue<u8>) -> Setting<u8> {
+        Setting { value, place: 2 }
+    }
+
+    /// What is wrong with `key` set to `value` for `scope`, in a file with the
+    /// key at 1 and the value at 2, and the configuration after it.
+    fn read(key: &str, value: SettingValue<u8>, scope: Scope) -> (Vec<Fault<u8>>, MystConfig) {
+        let mut config = MystConfig {
+            all_links_external: true,
+            ..MystConfig::default()
+        };
+        let settings = [(key, 1, setting(value))];
+        let faults = read_settings(settings.into_iter(), scope, &mut config);
+        (faults, config)
+    }
+
+    #[test]
+    fn test_a_setting_replaces_what_was_set() {
+        // Given / When
+        let (faults, config) = read("all_links_external", SettingValue::Flag(false), Scope::Page);
+
+        // Then
+        assert_eq!((faults, config), (vec![], MystConfig::default()));
+    }
+
+    #[test]
+    fn test_a_fault_is_at_the_value_or_the_key_that_is_wrong() {
+        // Given
+        let cases = [
+            ("all_links_external", 2, "takes `true` or `false`"),
+            (
+                "heading_slug_func",
+                1,
+                "is the same for all pages, so front matter cannot set it",
+            ),
+            (
+                "words_per_minute",
+                1,
+                "is not supported by rinx: rinx counts no words",
+            ),
+            ("a", 1, "is no setting of MyST-Parser"),
+        ];
+
+        for (key, place, message) in cases {
+            // When
+            let (faults, config) = read(key, SettingValue::Other, Scope::Page);
+
+            // Then
+            let message = format!("`myst.{key}` {message}");
+            assert_eq!(faults, [Fault { place, message }]);
+            assert!(config.all_links_external, "nothing is changed");
+        }
+    }
+
+    #[test]
+    fn test_only_a_library_sets_how_slugs_are_made() {
+        // Given
+        let value = || SettingValue::Text("gitlab".to_string());
+
+        // When
+        let (none, library) = read("heading_slug_func", value(), Scope::Library);
+        let (one, page) = read("heading_slug_func", value(), Scope::Page);
+
+        // Then
+        assert_eq!((none.len(), one.len()), (0, 1));
+        assert_eq!(library.heading_slug_func, SlugPreset::Gitlab);
+        assert_eq!(page.heading_slug_func, SlugPreset::Github);
+    }
+
+    #[test]
+    fn test_unknown_key_tells_a_setting_of_myst_parser_from_none() {
+        assert!(unknown_key("substitutions").contains("yet"));
+        assert_eq!(unknown_key("substitution"), "is no setting of MyST-Parser");
+    }
+
+    #[test]
+    fn test_read_flag_takes_no_other_kind() {
+        assert_eq!(read_flag(&setting(SettingValue::Flag(true))), Ok(true));
+        assert!(read_flag(&setting(SettingValue::Number("1".to_string()))).is_err());
+        assert!(read_flag(&setting(SettingValue::Null)).is_err());
+    }
+
+    #[test]
+    fn test_read_depth_takes_none_for_0() {
+        // Given
+        let depth = |value| read_depth(&setting(value)).ok();
+        let number = |text: &str| SettingValue::Number(text.to_string());
+
+        // When / Then
+        assert_eq!(depth(SettingValue::Null), AnchorDepth::new(0));
+        assert_eq!(depth(number("7")), AnchorDepth::new(7));
+        for text in ["8", "-1", "300", "99999999999999999999999"] {
+            assert_eq!(depth(number(text)), None, "{text}");
+        }
+        assert_eq!(depth(SettingValue::Text("2".to_string())), None);
+    }
+
+    #[test]
+    fn test_read_preset_says_that_no_python_runs() {
+        // Given
+        let preset = |name: &str| read_preset(&setting(SettingValue::Text(name.to_string())));
+
+        // When / Then
+        assert_eq!(preset("docutils"), Ok(SlugPreset::Docutils));
+        assert!(preset("a.b").is_err_and(|message| message.contains("Python")));
+        assert!(preset("GitHub").is_err_and(|message| !message.contains("Python")));
+        assert!(read_preset(&setting(SettingValue::Null)).is_err());
+    }
+
+    #[test]
+    fn test_set_value_knows_no_other_key() {
+        // Given
+        let mut config = MystConfig::default();
+
+        // When
+        let set = set_value(
+            "title_to_header",
+            &setting(SettingValue::Flag(true)),
+            &mut config,
+        );
+        let unknown = set_value("a", &setting(SettingValue::Null), &mut config);
+
+        // Then
+        assert_eq!((set, unknown), (Some(Ok(())), None));
+        assert!(config.title_to_header);
+    }
+}

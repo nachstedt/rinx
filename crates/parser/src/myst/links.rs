@@ -137,7 +137,7 @@ impl InlineText<'_> {
     /// Where `destination` leads: to its [`project_target`], unless the library
     /// says that every link leads to its address as written.
     fn destination(&self, destination: &str, is_autolink: bool) -> Destination {
-        let is_external = self.ctx.parser_config().myst.all_links_external;
+        let is_external = self.ctx.myst_config().all_links_external;
         let target = (!is_external).then(|| project_target(destination, is_autolink));
         target
             .flatten()

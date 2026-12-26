@@ -1,7 +1,7 @@
 //! The same for the markup within a text.
 
 use rinx_markdown::{
-    Inline, InlineKind, Link, LinkTarget, Options, ReferenceForm, Text, ZeroBasedPosition,
+    Feature, Inline, InlineKind, Link, LinkTarget, Options, ReferenceForm, Text, ZeroBasedPosition,
     ZeroBasedSpan, parse_inline,
 };
 
@@ -128,7 +128,9 @@ impl Source<'_> {
                     rest.trim_matches(' ').is_empty() || rest == "\\",
                     "{node:?}"
                 );
-                assert_eq!(is_hard, rest.len() >= 2 || rest == "\\");
+                let may_be_hard = rest.len() >= 2 || rest == "\\";
+                let reads_spaces = self.syntax.has(Feature::LineEnding);
+                assert!(is_hard == may_be_hard || !is_hard && !reads_spaces);
                 assert_eq!(span.end.line, span.start.line + 1);
             }
         }

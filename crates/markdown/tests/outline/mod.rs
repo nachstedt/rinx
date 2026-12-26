@@ -1,32 +1,35 @@
 //! The blocks of a document as text, in the form in which
-//! `tests/spec/blocks.txt` and `tests/myst/cases.md` have what markdown-it-py
+//! `tests/spec/blocks.txt` and `tests/myst/` have what markdown-it-py
 //! reads.
 
 mod markup;
 
 use markup::Markup;
 use rinx_markdown::{
-    Alignment, Block, BlockKind, Document, LinkDefinitions, List, ListKind, Table, TableRow, Text,
-    normalize_link,
+    Alignment, Block, BlockKind, Document, LinkDefinitions, List, ListKind, Syntax, Table,
+    TableRow, Text, normalize_link,
 };
 
 /// One line per block of `document`, indented below the block around it, and
-/// one per link definition. If `with_markup`, the markup within each text is
+/// one per link definition. With the syntax of `markup`, that within each text is
 /// on a line of its own, and destinations are written as in a page.
-pub fn outline(document: &Document, with_markup: bool) -> Vec<String> {
+pub fn outline(document: &Document, markup: Option<Syntax>) -> Vec<String> {
     let mut definitions = LinkDefinitions::default();
     for found in &document.definitions {
         definitions.enter(found.clone());
     }
     let mut outline = Outline {
-        markup: with_markup.then_some(Markup { definitions }),
+        markup: markup.map(|syntax| Markup {
+            definitions,
+            syntax,
+        }),
         lines: Vec::new(),
     };
     outline.add_blocks(&document.blocks, false, 0);
     let mut lines = outline.lines;
     for found in &document.definitions {
         let title = found.title.as_ref().map_or("", |title| &title.text);
-        let destination = if with_markup {
+        let destination = if markup.is_some() {
             normalize_link(&found.destination)
         } else {
             found.destination.clone()

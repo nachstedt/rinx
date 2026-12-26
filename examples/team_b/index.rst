@@ -8,6 +8,7 @@ We look after the machines.
 .. toctree::
 
    maintenance
+   handover
 
 .. include:: snippets/when_slow.rst
 

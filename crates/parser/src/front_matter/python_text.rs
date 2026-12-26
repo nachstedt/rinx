@@ -4,6 +4,47 @@
 use std::fmt::Write as _;
 
 use super::value::{YamlMapping, YamlValue};
+use crate::expansion_budget::ExpansionBudget;
+
+/// The most values a field may hold (`_FM_FIELD_MAX_LENGTH`), each alias
+/// counting as what it stands for.
+const MAX_ITEMS: usize = 100_000;
+
+/// The most bytes JSON puts around one value: two quotes and `, `.
+const BYTES_AROUND_ITEM: usize = 4;
+
+/// A value that is not too large with all of its aliases written out.
+///
+/// A few lines of YAML may stand for more than fits in memory, so a value has
+/// no text but this one's.
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct Measured<'v>(&'v YamlValue);
+
+impl<'v> Measured<'v> {
+    /// `value`, unless it is more than a document may hold, `budget` being what
+    /// its other values have left.
+    pub(crate) fn new(value: &'v YamlValue, budget: &mut ExpansionBudget) -> Option<Self> {
+        let extent = value.extent();
+        let around = extent.items.saturating_mul(BYTES_AROUND_ITEM);
+        let is_small = extent.items <= MAX_ITEMS;
+        (is_small && budget.spend(extent.bytes.saturating_add(around))).then_some(Self(value))
+    }
+
+    /// The value itself.
+    pub(crate) const fn value(self) -> &'v YamlValue {
+        self.0
+    }
+
+    /// The text of a field with this value, or why it has none.
+    pub(crate) fn text(self) -> Result<String, NoText> {
+        if let Some(text) = scalar_text(self.0) {
+            return Ok(text);
+        }
+        let mut json = String::new();
+        write_json(self.0, &mut json)?;
+        Ok(json)
+    }
+}
 
 /// Why a value has no text.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -14,9 +55,9 @@ pub(crate) enum NoText {
     DateAsKey,
 }
 
-/// The text of a field with this `value`, or why it has none.
-pub(crate) fn field_text(value: &YamlValue) -> Result<String, NoText> {
-    Ok(match value {
+/// Python's `str(value)`, for one that holds no others and is not `None`.
+pub(crate) fn scalar_text(value: &YamlValue) -> Option<String> {
+    Some(match value {
         YamlValue::Text(text) => text.to_string(),
         YamlValue::Int(digits) => digits.clone(),
         YamlValue::Bool(true) => "True".to_string(),
@@ -24,11 +65,11 @@ pub(crate) fn field_text(value: &YamlValue) -> Result<String, NoText> {
         YamlValue::Float(number) => float_text(*number),
         YamlValue::Date(date) => date.to_string(),
         YamlValue::DateTime(time) => time.iso_format(' '),
-        _ => {
-            let mut json = String::new();
-            write_json(value, &mut json)?;
-            json
-        }
+        YamlValue::Null
+        | YamlValue::List(_)
+        | YamlValue::Set(_)
+        | YamlValue::Mapping(_)
+        | YamlValue::Recursive => return None,
     })
 }
 
@@ -155,11 +196,61 @@ mod tests {
 
     /// The text of the field whose YAML is `yaml`.
     fn field(yaml: &str) -> Result<String, NoText> {
-        field_text(&read_yaml(yaml).expect("YAML").value)
+        let value = read_yaml(yaml).expect("YAML").value;
+        let mut budget = ExpansionBudget::default();
+        Measured::new(&value, &mut budget)
+            .expect("a small value")
+            .text()
     }
 
     #[test]
-    fn test_field_text_is_that_of_python() {
+    fn test_only_a_value_that_is_small_with_its_aliases_is_measured() {
+        // Given — a list, and one of a hundred times a thousand empty texts
+        let small = read_yaml("[a, &a [b], *a]").expect("YAML").value;
+        let bomb = format!("[&a [{}], {}]", "'', ".repeat(1000), "*a, ".repeat(99));
+        let bomb = read_yaml(&bomb).expect("YAML").value;
+        let mut budget = ExpansionBudget::default();
+
+        // When / Then
+        let measured = Measured::new(&small, &mut budget).expect("a small value");
+        assert_eq!(measured.value(), &small);
+        assert!(Measured::new(&bomb, &mut budget).is_none());
+    }
+
+    #[test]
+    fn test_measuring_counts_what_is_written_around_empty_values() {
+        // Given
+        let empty = format!("[{}]", "'', ".repeat(90_000));
+        let empty = read_yaml(&empty).expect("YAML").value;
+        let mut budget = ExpansionBudget::default();
+
+        // When
+        let texts = (0..100).map_while(|_| Measured::new(&empty, &mut budget));
+        let lengths: Vec<_> = texts.map(|it| it.text().expect("a text").len()).collect();
+
+        // Then
+        assert_eq!(lengths.len(), 46);
+        assert!(lengths.iter().sum::<usize>() <= 16 * 1024 * 1024);
+    }
+
+    #[test]
+    fn test_scalar_text_is_none_for_what_has_no_text_of_its_own() {
+        for (yaml, expected) in [
+            ("a", Some("a")),
+            ("true", Some("True")),
+            ("~", None),
+            ("[a]", None),
+        ] {
+            // Given
+            let value = read_yaml(yaml).expect("YAML").value;
+
+            // When / Then
+            assert_eq!(scalar_text(&value).as_deref(), expected);
+        }
+    }
+
+    #[test]
+    fn test_text_is_that_of_python() {
         // Given — what MyST-Parser 5.2.1 makes of each
         let cases = [
             ("a *b*", "a *b*"),
@@ -192,7 +283,7 @@ mod tests {
     }
 
     #[test]
-    fn test_field_text_says_why_json_cannot_say_a_value() {
+    fn test_text_says_why_json_cannot_say_a_value() {
         // Given
         let cases = [
             ("{2020-01-02: a}", NoText::DateAsKey),

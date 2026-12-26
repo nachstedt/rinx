@@ -25,6 +25,8 @@ pub(crate) struct MarkdownState {
     link_costs: RefCell<BTreeMap<LinkLabel, usize>>,
     cells: RefCell<ExpansionBudget>,
     slugs: RefCell<SlugNumbers>,
+    /// The language the last `{highlight}` names, as written.
+    highlighted: RefCell<Option<String>>,
     reports: RefCell<Vec<Diagnostic>>,
     /// What was reported so far, and where.
     reported: RefCell<HashSet<ReportKey>>,
@@ -87,6 +89,18 @@ impl MarkdownState {
     /// has the same.
     pub(super) fn number_slug(&self, slug: String) -> String {
         self.slugs.borrow_mut().number(slug)
+    }
+
+    /// Takes `language` for that of the code below that names none.
+    pub(crate) fn highlight(&self, language: &str) {
+        self.highlighted.replace(Some(language.to_string()));
+    }
+
+    /// The language of code that names none: that of the last `{highlight}`, or
+    /// what Sphinx calls the one of a project that sets none.
+    pub(super) fn highlighted(&self) -> String {
+        let highlighted = self.highlighted.borrow();
+        highlighted.as_deref().unwrap_or("default").to_string()
     }
 
     /// Records a problem found in inline text, which is read where no
@@ -193,6 +207,23 @@ mod tests {
         let after = state.definitions();
         assert_eq!(after.get(&a).expect("the first").destination, "/1");
         assert_eq!(state.link_costs.borrow()[&a], "/1".len());
+    }
+
+    #[test]
+    fn test_the_language_is_that_of_the_last_highlight() {
+        // Given
+        let state = MarkdownState::default();
+        let before = state.highlighted();
+
+        // When
+        state.highlight("c");
+        state.highlight("Python");
+
+        // Then
+        assert_eq!(
+            (before.as_str(), state.highlighted().as_str()),
+            ("default", "Python")
+        );
     }
 
     #[test]

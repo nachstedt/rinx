@@ -373,8 +373,7 @@ diagnostic_codes! {
 
     // --- Markdown ----------------------------------------------------------
     /// Markdown markup this build knows but does not implement yet: the front
-    /// matter keys `myst`, `substitutions` and `html_meta`. It is shown as
-    /// written.
+    /// matter keys `substitutions` and `html_meta`. It is shown as written.
     MarkdownUnsupported => "markdown.unsupported",
     /// The front matter of a Markdown document is not valid YAML, so none of
     /// its fields count. It is shown as written. Some YAML that Sphinx reads is
@@ -389,6 +388,12 @@ diagnostic_codes! {
     /// name of a value in it, the text beside the dashes above the front
     /// matter, or front matter in a list item.
     FrontMatterDropped => "front-matter.dropped",
+    /// A setting under `myst:` in the front matter of a Markdown document that
+    /// has no effect: a name that is none of MyST-Parser's or that this build
+    /// does not support, one only a whole library can set, or a value it does
+    /// not take. Everything else that is set applies, but nothing in the front
+    /// matter of an included file.
+    FrontMatterInvalidSetting => "front-matter.invalid-setting",
     /// A footnote, or a reference to one, which this build does not implement.
     /// It is shown as written.
     FootnoteUnsupported => "footnote.unsupported",

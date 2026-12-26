@@ -32,7 +32,7 @@ use crate::line_shifts::LineShifts;
 use crate::markdown_inclusion::MarkdownInclusion;
 use crate::myst::MarkdownState;
 use crate::nesting::MAX_NESTING;
-use crate::parser_config::ParserConfig;
+use crate::parser_config::{MystConfig, ParserConfig};
 use crate::syntax_recorder::SyntaxRecorder;
 use crate::tab_expansion::TabColumns;
 use crate::templating::TemplateMap;
@@ -119,6 +119,9 @@ struct Origin {
     /// line, after the `::`, while the rest is indented beneath it. See
     /// [`ParseCtx::hanging`].
     first_line_column: Option<u32>,
+    /// Whether all of the text is said to be at this one place. See
+    /// [`ParseCtx::pinned`].
+    is_pinned: bool,
 }
 
 impl Origin {
@@ -127,6 +130,7 @@ impl Origin {
         line: 1,
         column: 1,
         first_line_column: None,
+        is_pinned: false,
     };
 }
 
@@ -259,6 +263,9 @@ pub struct ParseCtx<'a> {
     /// The library's `rinx_parser.toml`: the roles it ignores, and whether
     /// its prose is set in smart typography.
     config: &'a ParserConfig,
+    /// How the Markdown of this page is read, when its front matter changes what
+    /// the library's configuration says.
+    page_myst: Option<&'a MystConfig>,
     /// The role a bare `` `text` `` is read as until a `.. default-role::`
     /// says otherwise: the library's `default_role`, Sphinx's `conf.py`
     /// setting of the same name. `title-reference` unless one is given.
@@ -396,6 +403,7 @@ impl<'a> ParseCtx<'a> {
             in_grid_row: false,
             import_keys: empty_import_keys(),
             config: ParserConfig::empty_ref(),
+            page_myst: None,
             configured_default_role: &DefaultRole::TITLE_REFERENCE,
             document_roles: None,
             document_head: None,
@@ -434,9 +442,21 @@ impl<'a> ParseCtx<'a> {
     }
 
     /// The same context, its lines written in `format`.
+    ///
+    /// What a page's front matter says of its Markdown does not reach through
+    /// reStructuredText: MyST-Parser reads a file included there on its own.
     #[must_use]
     pub(crate) fn with_format(&self, format: SourceFormat) -> Self {
-        Self { format, ..*self }
+        Self {
+            format,
+            page_myst: self.page_myst_in(format),
+            ..*self
+        }
+    }
+
+    /// What is left of the page's own settings in a text written in `format`.
+    fn page_myst_in(&self, format: SourceFormat) -> Option<&'a MystConfig> {
+        self.page_myst.filter(|_| format == SourceFormat::Markdown)
     }
 
     /// How the Markdown this context reads fits the page.
@@ -610,6 +630,22 @@ impl<'a> ParseCtx<'a> {
         self.config
     }
 
+    /// The same context, its Markdown read as `config` says, which the page
+    /// chose. Borrows as [`Self::with_document_roles`] does.
+    #[must_use]
+    pub(crate) fn with_page_myst<'b>(&'b self, config: &'b MystConfig) -> ParseCtx<'b> {
+        ParseCtx {
+            page_myst: Some(config),
+            ..*self
+        }
+    }
+
+    /// How Markdown is read here.
+    #[must_use]
+    pub(crate) fn myst_config(&self) -> &'a MystConfig {
+        self.page_myst.unwrap_or(&self.config.myst)
+    }
+
     /// Whether prose is set in smart typography.
     #[must_use]
     pub(crate) const fn smartquotes(&self) -> bool {
@@ -761,6 +797,9 @@ impl<'a> ParseCtx<'a> {
         local_column: usize,
         text: &str,
     ) -> String {
+        if self.origin.is_some_and(|origin| origin.is_pinned) {
+            return text.to_string();
+        }
         match (
             self.tab_columns,
             self.parsed_position(local_line, local_column),
@@ -897,6 +936,9 @@ impl<'a> ParseCtx<'a> {
     pub(crate) fn nested(&self, line_offset: usize, column_offset: usize) -> Self {
         Self {
             origin: self.origin.map(|origin| {
+                if origin.is_pinned {
+                    return origin;
+                }
                 let column_offset = u32::try_from(column_offset).unwrap_or(0);
                 Origin {
                     line: origin.line + u32::try_from(line_offset).unwrap_or(0),
@@ -907,6 +949,7 @@ impl<'a> ParseCtx<'a> {
                         .first_line_column
                         .filter(|_| line_offset == 0)
                         .map(|column| column + column_offset),
+                    is_pinned: false,
                 }
             }),
             ..*self
@@ -963,6 +1006,24 @@ impl<'a> ParseCtx<'a> {
         }
     }
 
+    /// The context for a nested parse over a text written otherwise than it
+    /// reads, such as with escapes: all of it is reported at `local_column` of
+    /// `local_line`, where it starts.
+    #[must_use]
+    pub(crate) fn pinned(&self, local_line: usize, local_column: usize) -> Self {
+        let place = self.parsed_position(local_line, local_column);
+        Self {
+            origin: place.map(|Position { line, column }| Origin {
+                line,
+                column,
+                first_line_column: None,
+                is_pinned: true,
+            }),
+            line_shifts: None,
+            ..*self
+        }
+    }
+
     /// The context for parsing a prolog or epilog whose spans name `file`:
     /// positions start again at line 1 column 1 of that text.
     ///
@@ -995,6 +1056,7 @@ impl<'a> ParseCtx<'a> {
     ) -> ParseCtx<'b> {
         ParseCtx {
             format,
+            page_myst: self.page_myst_in(format),
             origin: Some(Origin::START),
             template_map: None,
             tab_columns: Some(columns),
@@ -1026,6 +1088,7 @@ impl<'a> ParseCtx<'a> {
             // The text of a file is read as that of the page naming it, unless
             // the include names a parser: see [`Self::with_format`].
             format: self.format,
+            page_myst: self.page_myst,
             markdown: self.markdown,
             markdown_inclusion: self.markdown_inclusion,
             jinja: self.jinja,
@@ -1110,6 +1173,9 @@ impl<'a> ParseCtx<'a> {
     /// pass and the expansion of its tabs may have changed from the file.
     fn parsed_position(&self, local_line: usize, local_column: usize) -> Option<Position> {
         let origin = self.origin?;
+        if origin.is_pinned {
+            return Some(Position::new(origin.line, origin.column));
+        }
         let line = origin.line + u32::try_from(local_line).unwrap_or(0);
         let first_column = origin
             .first_line_column
@@ -1204,6 +1270,28 @@ mod tests {
 
         // Then
         assert_eq!(ctx.default_role().role_name(), Some("sub"));
+    }
+
+    #[test]
+    fn test_the_settings_of_a_page_do_not_reach_through_restructured_text() {
+        // Given
+        let config = MystConfig {
+            title_to_header: true,
+            ..MystConfig::default()
+        };
+        let ctx = ParseCtx::default();
+        let page = ctx.with_page_myst(&config);
+
+        // When
+        let markdown = page.with_format(SourceFormat::Markdown);
+        let through_rst = page
+            .with_format(SourceFormat::Rst)
+            .with_format(SourceFormat::Markdown);
+
+        // Then
+        assert!(!ctx.myst_config().title_to_header);
+        assert!(markdown.myst_config().title_to_header);
+        assert!(!through_rst.myst_config().title_to_header);
     }
 
     #[test]
@@ -1453,6 +1541,29 @@ mod tests {
 
         // Then
         assert_eq!(hanging.position(0, 0), None);
+    }
+
+    #[test]
+    fn test_all_of_a_pinned_text_is_at_one_place() {
+        // Given
+        let expansion = expand_tabs("a\n\tb\tc", TabWidth::DEFAULT);
+        let ctx = ParseCtx::with_domain(Domain::Py);
+        let ctx = ctx.with_tab_columns(&expansion.columns);
+
+        // When
+        let pinned = ctx.nested(1, 0).pinned(0, 8);
+
+        // Then
+        let place = Some(Position::new(2, 2));
+        for ctx in [
+            pinned.nested(0, 0),
+            pinned.nested(3, 4),
+            pinned.hanging(1, 5, 3),
+        ] {
+            assert_eq!(ctx.position(2, 7).map(|point| point.position), place);
+            assert_eq!(ctx.text_with_tabs(0, 0, "b       c"), "b       c");
+        }
+        assert_eq!(ctx.synthetic().pinned(0, 0).position(0, 0), None);
     }
 
     #[test]

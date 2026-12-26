@@ -1,4 +1,4 @@
-# The syntax that MyST always reads
+# The syntax of MyST
 
 `tables.md` is from
 [markdown-it-py](https://github.com/executablebooks/markdown-it-py) 4.4.0
@@ -18,18 +18,22 @@ in it. The texts under "Footnotes of the plugin" and "Front matter of the
 plugin" are from mdit-py-plugins as well (`footnote.md`, `front_matter.md`);
 the others were written for rinx.
 
+`options.md` is the same with other settings, which its titles end with:
+`(+deflist -code)` turns an extension on and a rule off.
+
 After adding a case, with anything for its outline, save the script below
 outside the repository to write all outlines again:
 
 ```bash
 uv run --no-project --with myst-parser==5.2.1 --with markdown-it-py==4.4.0 \
-    --with mdit-py-plugins==0.8.0 python outline.py cases.md
+    --with mdit-py-plugins==0.8.0 python outline.py cases.md   # or options.md
 ```
 
 ```python
 """Writes what MyST-Parser reads, in the form tests/outline/mod.rs has."""
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -43,6 +47,7 @@ BLOCKS = {
     "html_block": "html",
     "myst_line_comment": "comment",
 }
+EXTENSIONS = {"colon_fence", "deflist", "tasklist", "strikethrough", "alert"}
 NAMES = {"myst_block_break": "break", "myst_target": "target"}
 
 
@@ -58,7 +63,8 @@ def markup(tokens):
     for token in tokens:
         kind = token.type
         if kind == "text" or (kind == "text_special" and token.content == token.markup):
-            text += token.content
+            # Without the rule "newline", the spaces around one are kept.
+            text += re.sub(" *\n[ \t]*", "\n", token.content)
             continue
         if kind == "text_special":
             name = "escaped" if token.info == "escape" else "entity"
@@ -93,8 +99,22 @@ def markup(tokens):
     return " ".join(pieces)
 
 
-def outline(text, max_nesting=1000):
-    md = create_md_parser(MdParserConfig(), RendererHTML)
+def config(title):
+    """The settings that `title` ends with: `(+table -code)` for example."""
+    settings = {"disable_syntax": [], "enable_extensions": set()}
+    if title.endswith(")"):
+        for change in title[:-1].rsplit("(", 1)[-1].split():
+            if change[0] == "-":
+                settings["disable_syntax"].append(change[1:])
+            elif change[1:] in EXTENSIONS:
+                settings["enable_extensions"].add(change[1:])
+            elif change[0] == "+":
+                settings[change[1:]] = True
+    return MdParserConfig(**settings)
+
+
+def outline(text, title="", max_nesting=1000):
+    md = create_md_parser(config(title), RendererHTML)
     md.options["maxNesting"] = max_nesting
     # Which text was written with an escape or entity shows only before this.
     md.core.ruler.disable("text_join")
@@ -172,6 +192,7 @@ if __name__ == "__main__":
     path = Path(sys.argv[1])
     parts = path.read_text(encoding="utf-8").split("\n.\n")
     for at in range(0, len(parts) - 1, 3):
-        parts[at + 2] = "\n".join(outline(parts[at + 1] + "\n"))
+        title = parts[at].strip()
+        parts[at + 2] = "\n".join(outline(parts[at + 1] + "\n", title))
     path.write_text("\n.\n".join(parts), encoding="utf-8")
 ```

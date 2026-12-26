@@ -5,8 +5,8 @@ mod slices;
 
 use proptest::prelude::*;
 use rinx_markdown::{
-    Block, BlockKind, Inline, InlineKind, LinkDefinitions, Options, Syntax, Text, normalize, parse,
-    parse_inline,
+    Block, BlockKind, Feature, Inline, InlineKind, LinkDefinitions, Options, Syntax, Text,
+    normalize, parse, parse_inline,
 };
 
 /// Text made of the pieces the grammar reacts to.
@@ -80,9 +80,14 @@ fn inline_like() -> impl Strategy<Value = String> {
         .prop_map(|pieces| pieces.concat() + "\n\n[a]: /a\n[b]: <> 'b'\n[^\\]]: /c\n")
 }
 
-/// Either all syntax there is or `CommonMark` alone.
+/// `CommonMark` alone, that of `MyST`, or any part of all there is.
 fn any_syntax() -> impl Strategy<Value = Syntax> {
-    prop::sample::select(vec![Syntax::COMMONMARK, Syntax::MYST])
+    let any = prop::sample::subsequence(Feature::ALL.to_vec(), 0..=Feature::ALL.len());
+    prop_oneof![
+        Just(Syntax::COMMONMARK),
+        Just(Syntax::MYST),
+        any.prop_map(Syntax::from_iter),
+    ]
 }
 
 /// The text of the first paragraph in `blocks`.

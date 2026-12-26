@@ -1,12 +1,16 @@
 //! Line endings.
 
 use super::state::{State, Token, TokenKind};
+use crate::options::Feature;
 
 /// Reads the line ending at `state.at`, with the spaces before it and the
 /// spaces and tabs after it.
+///
+/// Where that is turned off, no spaces make a hard break. markdown-it keeps
+/// them in the text then, which looks the same on a page.
 pub(super) fn read(state: &mut State) {
     let spaces = state.trim_spaces();
-    let kind = if spaces >= 2 {
+    let kind = if spaces >= 2 && state.syntax.has(Feature::LineEnding) {
         TokenKind::HardBreak
     } else {
         TokenKind::SoftBreak
@@ -37,6 +41,21 @@ mod tests {
         assert_eq!(outline("a \t\nb"), "a \t{soft}b");
         assert_eq!(outline("*a*  \nb"), "{em a}{hard}b");
         assert_eq!(outline("[  \nb"), "[{hard}b");
+    }
+
+    #[test]
+    fn test_read_makes_no_hard_break_when_told_so() {
+        // Given
+        let definitions = crate::LinkDefinitions::default();
+        let syntax = crate::Syntax::MYST.without(Feature::LineEnding);
+        let mut state = State::new("a  \n b", &definitions, syntax);
+
+        // When
+        crate::inlines::tokenize::tokenize(&mut state);
+
+        // Then
+        assert_eq!(state.tokens[1].kind, TokenKind::SoftBreak);
+        assert_eq!(state.tokens[1].range, 1..5);
     }
 
     #[test]

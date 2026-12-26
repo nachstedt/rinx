@@ -984,7 +984,10 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
      - - Its fields are what a field list at the head of a reStructuredText
          document is: ``orphan: true`` or ``no-search: true`` works.
        - An ``abstract`` and a ``dedication`` stay on the page, as their text.
-       - The keys ``myst``, ``substitutions`` and ``html_meta`` are reported.
+       - Under ``myst`` are the settings of the page: see
+         :ref:`parser-config`. Of a list with a wrong name, the others apply.
+         Sphinx reports it and ignores the whole list.
+       - The keys ``substitutions`` and ``html_meta`` are reported.
        - Front matter that is no valid YAML is shown as you wrote it. Sphinx
          leaves it out.
        - The YAML is read as YAML 1.2, with the values of YAML 1.1. A few things
@@ -1018,6 +1021,10 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
    * - Footnotes
      - ❌
      - - Not in reStructuredText either.
+   * - The settings of MyST-Parser (``myst_…`` in ``conf.py``)
+     - 🔶
+     - - Those in the :ref:`rinx_parser.toml <parser-config>`. Any other is refused
+         with the reason.
    * - The optional syntax of MyST-Parser (``myst_enable_extensions``)
      - ❌
      -

@@ -1,12 +1,11 @@
-//! The syntax that `MyST` always reads, compared with what markdown-it-py and
-//! its plugins make of it. `tests/myst/README.md` says where the files come
-//! from.
+//! The syntax of `MyST`, compared with what markdown-it-py and its plugins make
+//! of it. `tests/myst/README.md` says where the files come from.
 
 mod html;
 mod outline;
 mod slices;
 
-use rinx_markdown::{Options, Syntax, normalize, parse};
+use rinx_markdown::{Feature, Options, Syntax, normalize, parse};
 
 /// The cases in `file`: the title, text and expectation of each.
 ///
@@ -22,20 +21,44 @@ fn cases(file: &str) -> Vec<(&str, String, &str)> {
         .collect()
 }
 
+/// The syntax of `MyST` as `title` changes it: `(+table -code)` at its end
+/// turns the first rule on and the second off.
+fn syntax_of(title: &str) -> Syntax {
+    let changes = title.strip_suffix(')').and_then(|it| it.rsplit_once('('));
+    let changes = changes.map_or("", |(_, changes)| changes).split(' ');
+    changes.fold(Syntax::MYST, |syntax, change| {
+        let name = change.get(1..).unwrap_or_default();
+        match (Feature::from_rule_name(name), change.as_bytes().first()) {
+            (Some(feature), Some(b'+')) => syntax.with(feature),
+            (Some(feature), Some(b'-')) => syntax.without(feature),
+            _ if title.ends_with("DISABLE-CODEBLOCKS") => syntax.without(Feature::IndentedCode),
+            _ => syntax,
+        }
+    })
+}
+
 #[test]
 fn test_the_blocks_and_markup_are_those_of_myst_parser() {
     // Given
-    let cases = cases(include_str!("myst/cases.md"));
+    let files = [
+        include_str!("myst/cases.md"),
+        include_str!("myst/options.md"),
+    ];
 
-    for (title, source, expected) in cases {
+    for (title, source, expected) in files.iter().flat_map(|file| cases(file)) {
         // When
         let source = normalize(&source);
-        let document = parse(&source, &Options::myst(32));
+        let syntax = syntax_of(title);
+        let options = Options {
+            nesting_left: 32,
+            syntax,
+        };
+        let document = parse(&source, &options);
 
         // Then
-        let outline = outline::outline(&document, true).join("\n");
+        let outline = outline::outline(&document, Some(syntax)).join("\n");
         assert_eq!(outline, expected.trim(), "{title}");
-        slices::assert_stands_in(&source, &document, Syntax::MYST);
+        slices::assert_stands_in(&source, &document, syntax);
     }
 }
 
@@ -50,18 +73,17 @@ fn test_the_html_is_that_of_the_plugins() {
     let mut compared = 0;
 
     for (title, source, expected) in files.iter().flat_map(|file| cases(file)) {
-        // There is no way yet to turn off a rule of `CommonMark`.
-        if title.contains("DISABLE-CODEBLOCKS") {
-            continue;
-        }
-
         // When
-        let html = html::html(&source, Options::myst(1000));
+        let options = Options {
+            nesting_left: 1000,
+            syntax: syntax_of(title),
+        };
+        let html = html::html(&source, options);
 
         // Then
         let html = html.replace(" />", ">");
         assert_eq!(html.trim_end(), expected.trim_end(), "{title}");
         compared += 1;
     }
-    assert_eq!(compared, 73);
+    assert_eq!(compared, 74);
 }

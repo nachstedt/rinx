@@ -399,3 +399,35 @@ fn test_a_message_about_a_file_is_spelled_in_its_format() {
     assert!(source(&in_rst).contains("```{unknown}"));
     assert!(source(&in_markdown).contains(".. unknown::"));
 }
+
+#[test]
+fn test_the_settings_of_a_page_apply_to_the_markdown_in_it() {
+    // Given a page that sets them, and files it reaches in several ways
+    let files = [
+        (
+            "part.md",
+            "---\nmyst: {disable_syntax: [backticks]}\n---\n*a* `b`\n",
+        ),
+        ("part.rst", ".. include:: part.md\n   :parser: myst\n"),
+    ];
+    let settings = "---\nmyst:\n  disable_syntax: [emphasis]\n---\n";
+    let page = |body: &str| parse_markdown(&files, &format!("{settings}{body}"));
+
+    // When
+    let included = page("```{include} part.md\n```\n");
+    let through_rst = page("```{include} part.rst\n:parser: rst\n```\n");
+    let embedded = page("```{eval-rst}\n.. include:: part.md\n   :parser: myst\n```\n");
+
+    // Then — not what the file sets, which is reported, and only the library's behind RST
+    let has_emphasis = |document: &rinx_ast::Document| {
+        assert_eq!(codes(document), [DiagnosticCode::FrontMatterInvalidSetting]);
+        assert!(inlines(document).contains(&&InlineNode::Literal("b".to_string())));
+        inlines(document)
+            .iter()
+            .any(|node| matches!(node, InlineNode::Emphasis(_)))
+    };
+    assert_eq!(
+        [&included, &through_rst, &embedded].map(has_emphasis),
+        [false, true, true]
+    );
+}

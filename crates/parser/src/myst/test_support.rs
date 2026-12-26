@@ -1,6 +1,6 @@
 //! What the tests of the lowering read documents with.
 
-use rinx_ast::{InlineNode, Node, for_each_inline_node_mut};
+use rinx_ast::{InlineNode, Node, Position, for_each_inline_node_mut};
 
 use crate::parse_document;
 
@@ -46,5 +46,15 @@ pub(super) fn reported(text: &str) -> Vec<(&'static str, u32, u32)> {
             let start = diagnostic.span.expect("a diagnostic has a place").start;
             (diagnostic.code.as_str(), start.line, start.column)
         })
+        .collect()
+}
+
+/// The code of each diagnostic of `text`, a Markdown document, and where it is
+/// reported.
+pub(super) fn reported_with(text: &str) -> Vec<(&'static str, Option<Position>)> {
+    let document = parse_document("a.md", text);
+    let diagnostics = document.diagnostics.iter();
+    diagnostics
+        .map(|found| (found.code.as_str(), found.span.map(|span| span.start)))
         .collect()
 }

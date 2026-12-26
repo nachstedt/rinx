@@ -7,7 +7,7 @@ use super::{
 };
 use crate::definitions::LinkDefinitions;
 use crate::inline_tree::Inlines;
-use crate::options::Options;
+use crate::options::{Feature, Options};
 use crate::text::Text;
 
 /// Reads the markup within `text`, which is that of a paragraph or heading.
@@ -56,25 +56,20 @@ pub(super) fn tokenize(state: &mut State) {
 /// [`starts_markup`] as well. Where several start with one character, they are
 /// tried in markdown-it's order.
 pub(super) fn read_token(state: &mut State, byte: u8) {
+    let syntax = state.syntax;
     match byte {
         b'\n' => newline::read(state),
-        b'\\' => escape::read(state),
-        b'{' => {
-            if !myst_role::read(state) {
-                state.push_text(1);
-            }
-        }
-        b'`' => backticks::read(state),
-        b'*' | b'_' => emphasis::read(state),
+        b'\\' if syntax.has(Feature::Escape) => escape::read(state),
+        b'{' if syntax.has(Feature::Role) && myst_role::read(state) => {}
+        b'`' if syntax.has(Feature::Code) => backticks::read(state),
+        b'*' | b'_' if syntax.has(Feature::Emphasis) => emphasis::read(state),
         b'[' | b'!' => link::open(state),
         b']' => link::close(state),
-        b'<' => {
-            if !autolink::read(state) && !html_inline::read(state) {
-                state.push_text(1);
-            }
-        }
-        b'&' => entity::read(state),
-        _ => state.push_text(text_length(state.rest())),
+        b'<' if syntax.has(Feature::Autolink) && autolink::read(state) => {}
+        b'<' if syntax.has(Feature::InlineHtml) && html_inline::read(state) => {}
+        b'&' if syntax.has(Feature::Entity) => entity::read(state),
+        // Whatever starts no markup here is one character of text.
+        _ => state.push_text(text_length(state.rest()).max(1)),
     }
 }
 
@@ -109,7 +104,7 @@ fn text_length(rest: &str) -> usize {
 mod tests {
     use super::*;
     use crate::inlines::test_support::{abc, outline, read, text, tokens};
-    use crate::parse;
+    use crate::{Syntax, parse};
 
     #[test]
     fn test_parse_inline_reads_every_kind_of_markup() {
@@ -128,6 +123,58 @@ mod tests {
              {auto hh:i}{\\!}{&&}{html <j>}"
         );
         assert_eq!(inlines, 15);
+    }
+
+    #[test]
+    fn test_read_token_takes_what_is_not_read_for_text() {
+        // Given
+        let source = "a *b* `d` [e](/f) ![g][a]\n<hh:i> \\!&amp;<j> [^k] {l}`m`";
+        let all = outline_without(source, Syntax::NONE);
+        let cases = [
+            (Feature::Escape, "{\\!}", "\\!"),
+            (Feature::Role, "{role l m}", "{l}{code m}"),
+            (Feature::Code, "{code d}", "`d`"),
+            (Feature::Emphasis, "{em b}", "*b*"),
+            (Feature::Link, "{link e|/f}", "[e](/f)"),
+            (Feature::Image, "{image g|/a Full}", "!{link g|/a Full}"),
+            (Feature::Autolink, "{auto hh:i}", "<hh:i>"),
+            (Feature::InlineHtml, "{html <j>}", "<j>"),
+            (Feature::Entity, "{&&}", "&amp;"),
+            (Feature::FootnoteReference, "{footnote k}", "[^k]"),
+        ];
+
+        for (feature, read, text) in cases {
+            // When
+            let found = outline_without(source, Syntax::NONE.with(feature));
+
+            // Then
+            assert!(all.contains(read), "{all}");
+            assert_eq!(found, all.replace(read, text), "{feature:?}");
+        }
+    }
+
+    /// The outline of `source`, read as `MyST` without `left_out`.
+    fn outline_without(source: &str, left_out: Syntax) -> String {
+        let options = Options {
+            nesting_left: 20,
+            syntax: Syntax::MYST.without_all(left_out),
+        };
+        outline(&parse_inline(&text(source), &abc(), &options))
+    }
+
+    #[test]
+    fn test_parse_inline_reads_nothing_but_lines_without_syntax() {
+        // Given
+        let source = "a *b* `d` [e](/f) ![a]\\\n<hh:i>  \n \\!&amp;<j> [^k] {l}`m`";
+
+        // When
+        let found = outline_without(source, Syntax::MYST);
+
+        // Then
+        assert_eq!(
+            found,
+            source.replace("  \n ", "{soft}").replace('\n', "{soft}")
+        );
     }
 
     #[test]

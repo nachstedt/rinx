@@ -30,7 +30,7 @@ const DIFFERENT: &[(&str, &str)] = &[
         "Front Matter Bad Yaml:",
         "shown as written, so that nothing is lost",
     ),
-    ("Front Matter HTML Meta", "step 14"),
+    ("Front Matter HTML Meta", "rinx writes no `<meta>` elements"),
 ];
 
 /// Those of `docutil_directives.md`.

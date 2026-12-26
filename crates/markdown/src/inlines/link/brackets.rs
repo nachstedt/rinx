@@ -8,6 +8,7 @@ use crate::definitions::LinkLabel;
 use crate::inline_tree::ReferenceForm;
 use crate::inlines::footnote_ref;
 use crate::inlines::state::{LinkKind, State, Token, TokenKind};
+use crate::options::Feature;
 
 /// An opening bracket.
 #[derive(Debug, Clone, Copy)]
@@ -18,8 +19,9 @@ pub(super) struct Bracket {
     pub(super) content: usize,
     /// Whether a `!` stands before it.
     pub(super) follows_bang: bool,
-    /// Whether a link stands behind it, other than in an image.
-    pub(super) holds_link: bool,
+    /// Whether it can start no link, but an image: when a link stands behind it,
+    /// other than in an image, or none is read at all.
+    pub(super) bars_link: bool,
     /// Whether another pair of brackets stands behind it.
     pub(super) holds_brackets: bool,
     /// The byte of the `]` ending the footnote it starts, if it makes no link.
@@ -46,7 +48,7 @@ pub(crate) struct Opener {
 
 impl Bracket {
     /// What the pair it opens may become, if anything: an image, or a link
-    /// unless there is one inside.
+    /// unless there can be none.
     const fn allowed_kind(self) -> Option<LinkKind> {
         if self.follows_bang {
             Some(LinkKind::Image)
@@ -58,7 +60,7 @@ impl Bracket {
     /// Like [`allowed_kind`](Self::allowed_kind), for a pair that cannot be an
     /// image: the `!` is text then.
     const fn allowed_link(self) -> Option<LinkKind> {
-        if self.holds_link {
+        if self.bars_link {
             None
         } else {
             Some(LinkKind::Link)
@@ -75,7 +77,7 @@ impl Pair {
 
 /// Reads the `[` or `!` at `state.at`.
 pub(crate) fn open(state: &mut State) {
-    let follows_bang = state.rest().starts_with("![");
+    let follows_bang = state.syntax.has(Feature::Image) && state.rest().starts_with("![");
     if follows_bang || state.rest().starts_with('!') {
         state.push_text(1);
     }
@@ -99,7 +101,7 @@ fn push_opener(state: &mut State, follows_bang: bool, label_of: Option<Pair>) {
         token,
         content: state.at,
         follows_bang,
-        holds_link: false,
+        bars_link: !state.syntax.has(Feature::Link),
         holds_brackets: false,
         footnote_end,
     };
@@ -217,7 +219,7 @@ fn make_link(state: &mut State, pair: Pair, kind: LinkKind, target: Target) {
     let close = pair.close..state.at;
     replace_brackets(state, pair, kind, target, close);
     if let (LinkKind::Link, Some(outer)) = (kind, state.openers.last_mut()) {
-        outer.bracket.holds_link = true;
+        outer.bracket.bars_link = true;
     }
 }
 
@@ -249,7 +251,7 @@ fn replace_brackets(
 /// Tells the brackets around `pair`, which is no link, of a link in it.
 fn leave_as_text(state: &mut State, pair: Pair) {
     if let Some(outer) = state.openers.last_mut() {
-        outer.bracket.holds_link |= pair.open.holds_link;
+        outer.bracket.bars_link |= pair.open.bars_link;
     }
 }
 
@@ -292,12 +294,12 @@ mod tests {
     use crate::definitions::LinkDefinitions;
     use crate::inlines::test_support::{abc, definitions, read as outline};
 
-    fn bracket(follows_bang: bool, holds_link: bool) -> Bracket {
+    fn bracket(follows_bang: bool, bars_link: bool) -> Bracket {
         Bracket {
             token: 0,
             content: 1,
             follows_bang,
-            holds_link,
+            bars_link,
             holds_brackets: false,
             footnote_end: None,
         }
@@ -493,14 +495,14 @@ mod tests {
         leave_as_text(&mut state, pair);
 
         // Then
-        assert!(state.openers[0].bracket.holds_link);
+        assert!(state.openers[0].bracket.bars_link);
     }
 
     #[test]
     fn test_allowed_kind_depends_on_the_bang_and_a_link_inside() {
         // Given
-        let kinds = |follows_bang, holds_link| {
-            let bracket = bracket(follows_bang, holds_link);
+        let kinds = |follows_bang, bars_link| {
+            let bracket = bracket(follows_bang, bars_link);
             (bracket.allowed_kind(), bracket.allowed_link())
         };
 

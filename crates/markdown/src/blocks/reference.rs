@@ -133,7 +133,8 @@ impl<'s, 'a> DefinitionLines<'s, 'a> {
         let state = self.state;
         let ends = self.next >= state.line_end
             || state.is_blank(self.next)
-            || !state.is_lazy(self.next) && state.ends(Interrupted::Reference, self.next);
+            || !state.continues_definition(self.next)
+                && state.ends(Interrupted::Reference, self.next);
         if !ends {
             self.push_next();
         }

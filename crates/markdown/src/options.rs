@@ -16,7 +16,7 @@ pub struct Options {
     /// around the text would allow too many. Nor is there an upper limit: with
     /// hundreds of thousands, a text that nests as deep overflows the stack.
     pub nesting_left: usize,
-    /// What is read beside the syntax of `CommonMark`.
+    /// What is read.
     pub syntax: Syntax,
 }
 
@@ -40,9 +40,46 @@ impl Options {
     }
 }
 
-/// A piece of syntax that `CommonMark` lacks.
+/// A piece of syntax that can be turned on or off by itself.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Extension {
+pub enum Feature {
+    /// Code by its indentation. Without it, any other block may be indented as
+    /// far.
+    IndentedCode,
+    /// Code between ```` ``` ```` or `~~~`.
+    Fence,
+    /// `> quote`.
+    BlockQuote,
+    /// `***`.
+    ThematicBreak,
+    /// `- item` and `1. item`.
+    List,
+    /// `[label]: destination`.
+    LinkDefinition,
+    /// Raw HTML as a block.
+    HtmlBlock,
+    /// `# Heading`.
+    Heading,
+    /// A heading by the line below it.
+    UnderlinedHeading,
+    /// A hard line break by two spaces at the end of a line.
+    LineEnding,
+    /// `\*`.
+    Escape,
+    /// Code between backticks.
+    Code,
+    /// `*emphasis*` and `**strong emphasis**`.
+    Emphasis,
+    /// `[text](destination)` and `[text][label]`.
+    Link,
+    /// `![description](destination)`.
+    Image,
+    /// `<https://example.org>`.
+    Autolink,
+    /// Raw HTML within a text.
+    InlineHtml,
+    /// `&amp;`.
+    Entity,
     /// Metadata between `---` lines at the start of the text. The content of a
     /// directive may start with `---` as well, so it is read without this.
     FrontMatter,
@@ -56,54 +93,166 @@ pub enum Extension {
     Target,
     /// `` {name}`content` ``.
     Role,
-    /// `[^label]` and `[^label]: text`.
+    /// `[^label]: text`.
     Footnote,
+    /// `[^label]`.
+    FootnoteReference,
 }
 
-/// The [`Extension`]s that are read.
-///
-/// None of them changes how the rules of `CommonMark` read a text, other than
-/// by taking what is theirs first.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub struct Syntax(u64);
+impl Feature {
+    /// Every feature.
+    pub const ALL: [Self; 26] = [
+        Self::IndentedCode,
+        Self::Fence,
+        Self::BlockQuote,
+        Self::ThematicBreak,
+        Self::List,
+        Self::LinkDefinition,
+        Self::HtmlBlock,
+        Self::Heading,
+        Self::UnderlinedHeading,
+        Self::LineEnding,
+        Self::Escape,
+        Self::Code,
+        Self::Emphasis,
+        Self::Link,
+        Self::Image,
+        Self::Autolink,
+        Self::InlineHtml,
+        Self::Entity,
+        Self::FrontMatter,
+        Self::Table,
+        Self::LineComment,
+        Self::BlockBreak,
+        Self::Target,
+        Self::Role,
+        Self::Footnote,
+        Self::FootnoteReference,
+    ];
 
-impl Syntax {
-    /// `CommonMark` alone.
-    pub const COMMONMARK: Self = Self(0);
-
-    /// What MyST-Parser always reads.
-    pub const MYST: Self = Self::COMMONMARK
-        .with(Extension::FrontMatter)
-        .with(Extension::Table)
-        .with(Extension::LineComment)
-        .with(Extension::BlockBreak)
-        .with(Extension::Target)
-        .with(Extension::Role)
-        .with(Extension::Footnote);
-
-    /// This syntax and `extension`.
+    /// The one that markdown-it's rule `name` reads. There is none for a rule
+    /// that reads nothing by itself, such as `text`.
     #[must_use]
-    pub const fn with(self, extension: Extension) -> Self {
-        Self(self.0 | extension.bit())
+    pub fn from_rule_name(name: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|it| it.rule_name() == name)
     }
 
-    /// This syntax without `extension`.
+    /// The name of the rule that reads it.
     #[must_use]
-    pub const fn without(self, extension: Extension) -> Self {
-        Self(self.0 & !extension.bit())
+    pub const fn rule_name(self) -> &'static str {
+        match self {
+            Self::IndentedCode => "code",
+            Self::Fence => "fence",
+            Self::BlockQuote => "blockquote",
+            Self::ThematicBreak => "hr",
+            Self::List => "list",
+            Self::LinkDefinition => "reference",
+            Self::HtmlBlock => "html_block",
+            Self::Heading => "heading",
+            Self::UnderlinedHeading => "lheading",
+            Self::LineEnding => "newline",
+            Self::Escape => "escape",
+            Self::Code => "backticks",
+            Self::Emphasis => "emphasis",
+            Self::Link => "link",
+            Self::Image => "image",
+            Self::Autolink => "autolink",
+            Self::InlineHtml => "html_inline",
+            Self::Entity => "entity",
+            Self::FrontMatter => "front_matter",
+            Self::Table => "table",
+            Self::LineComment => "myst_line_comment",
+            Self::BlockBreak => "myst_block_break",
+            Self::Target => "myst_target",
+            Self::Role => "myst_role",
+            Self::Footnote => "footnote_def",
+            Self::FootnoteReference => "footnote_ref",
+        }
     }
 
-    /// Whether `extension` is read.
-    #[must_use]
-    pub const fn has(self, extension: Extension) -> bool {
-        self.0 & extension.bit() != 0
-    }
-}
-
-impl Extension {
     /// Its place in a [`Syntax`].
     const fn bit(self) -> u64 {
         1 << self as u32
+    }
+}
+
+/// The [`Feature`]s that are read. By default, those of `CommonMark`.
+///
+/// None that `CommonMark` lacks changes how its own rules read a text, other
+/// than by taking what is theirs first.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Syntax(u64);
+
+impl Syntax {
+    /// Nothing but paragraphs of text.
+    pub const NONE: Self = Self(0);
+
+    /// `CommonMark` alone.
+    pub const COMMONMARK: Self = Self::NONE
+        .with(Feature::IndentedCode)
+        .with(Feature::Fence)
+        .with(Feature::BlockQuote)
+        .with(Feature::ThematicBreak)
+        .with(Feature::List)
+        .with(Feature::LinkDefinition)
+        .with(Feature::HtmlBlock)
+        .with(Feature::Heading)
+        .with(Feature::UnderlinedHeading)
+        .with(Feature::LineEnding)
+        .with(Feature::Escape)
+        .with(Feature::Code)
+        .with(Feature::Emphasis)
+        .with(Feature::Link)
+        .with(Feature::Image)
+        .with(Feature::Autolink)
+        .with(Feature::InlineHtml)
+        .with(Feature::Entity);
+
+    /// What MyST-Parser reads unless it is told otherwise.
+    pub const MYST: Self = Self::COMMONMARK
+        .with(Feature::FrontMatter)
+        .with(Feature::Table)
+        .with(Feature::LineComment)
+        .with(Feature::BlockBreak)
+        .with(Feature::Target)
+        .with(Feature::Role)
+        .with(Feature::Footnote)
+        .with(Feature::FootnoteReference);
+
+    /// This syntax and `feature`.
+    #[must_use]
+    pub const fn with(self, feature: Feature) -> Self {
+        Self(self.0 | feature.bit())
+    }
+
+    /// This syntax without `feature`.
+    #[must_use]
+    pub const fn without(self, feature: Feature) -> Self {
+        Self(self.0 & !feature.bit())
+    }
+
+    /// This syntax without all that `other` has.
+    #[must_use]
+    pub const fn without_all(self, other: Self) -> Self {
+        Self(self.0 & !other.0)
+    }
+
+    /// Whether `feature` is read.
+    #[must_use]
+    pub const fn has(self, feature: Feature) -> bool {
+        self.0 & feature.bit() != 0
+    }
+}
+
+impl FromIterator<Feature> for Syntax {
+    fn from_iter<I: IntoIterator<Item = Feature>>(features: I) -> Self {
+        features.into_iter().fold(Self::NONE, Self::with)
+    }
+}
+
+impl Default for Syntax {
+    fn default() -> Self {
+        Self::COMMONMARK
     }
 }
 
@@ -111,18 +260,16 @@ impl Extension {
 mod tests {
     use super::*;
 
-    const ALL: [Extension; 7] = [
-        Extension::FrontMatter,
-        Extension::Table,
-        Extension::LineComment,
-        Extension::BlockBreak,
-        Extension::Target,
-        Extension::Role,
-        Extension::Footnote,
-    ];
+    /// How many of [`Feature::ALL`] `syntax` has.
+    fn count(syntax: Syntax) -> usize {
+        Feature::ALL
+            .into_iter()
+            .filter(|&it| syntax.has(it))
+            .count()
+    }
 
     #[test]
-    fn test_commonmark_has_no_extension_and_myst_has_these() {
+    fn test_options_have_the_syntax_they_are_named_after() {
         // Given
         let commonmark = Options::commonmark(3);
         let myst = Options::myst(4);
@@ -130,32 +277,41 @@ mod tests {
         // When / Then
         assert_eq!((commonmark.nesting_left, myst.nesting_left), (3, 4));
         assert_eq!(commonmark.syntax, Syntax::default());
-        assert!(!ALL.into_iter().any(|it| commonmark.syntax.has(it)));
-        assert!(ALL.into_iter().all(|it| myst.syntax.has(it)));
+        assert_eq!(
+            [Syntax::NONE, commonmark.syntax, myst.syntax].map(count),
+            [0, 18, 26]
+        );
+        assert!(!commonmark.syntax.has(Feature::Table) && myst.syntax.has(Feature::Emphasis));
     }
 
     #[test]
-    fn test_with_and_without_change_one_extension() {
+    fn test_with_and_without_change_one_feature() {
         // Given
-        for extension in ALL {
+        for feature in Feature::ALL {
             // When
-            let alone = Syntax::COMMONMARK.with(extension);
-            let others = Syntax::MYST.without(extension);
+            let alone = Syntax::NONE.with(feature);
+            let others = Syntax::from_iter(Feature::ALL).without(feature);
 
             // Then
-            for other in ALL {
-                assert_eq!(alone.has(other), other == extension);
-                assert_eq!(others.has(other), other != extension);
+            assert_eq!(Syntax::from_iter([feature]), alone);
+            assert_eq!(others, Syntax::from_iter(Feature::ALL).without_all(alone));
+            for other in Feature::ALL {
+                assert_eq!(alone.has(other), other == feature);
+                assert_eq!(others.has(other), other != feature);
             }
         }
     }
 
     #[test]
-    fn test_each_extension_has_a_bit_of_its_own() {
-        // Given / When
-        let bits = ALL.map(Extension::bit);
+    fn test_each_feature_has_a_bit_and_a_rule_of_its_own() {
+        for feature in Feature::ALL {
+            // Given
+            let is_its_bit = |other: &Feature| other.bit() == feature.bit();
 
-        // Then
-        assert_eq!(bits.into_iter().sum::<u64>().count_ones(), 7);
+            // When / Then
+            assert_eq!(Feature::ALL.iter().filter(|it| is_its_bit(it)).count(), 1);
+            assert_eq!(Feature::from_rule_name(feature.rule_name()), Some(feature));
+        }
+        assert_eq!(Feature::from_rule_name("text"), None);
     }
 }

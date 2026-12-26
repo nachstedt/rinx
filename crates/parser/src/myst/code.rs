@@ -12,20 +12,31 @@ impl Lowering<'_, '_> {
     /// The code between two fences.
     pub(super) fn fence(&self, block: &Block, fence: &Fence, ctx: &ParseCtx<'_>) -> Node {
         let language = language_name(fence.info.text);
-        self.code(block, CodeLanguage::parse(language), &fence.content, ctx)
+        let numbered = &ctx.myst_config().number_code_blocks;
+        // What no name was written for counts by the language it gets.
+        let is_numbered = !numbered.is_empty()
+            && if language.is_empty() {
+                numbered.contains(&self.state.highlighted())
+            } else {
+                numbered.contains(language)
+            };
+        let language = CodeLanguage::parse(language);
+        self.code(block, language, is_numbered, &fence.content, ctx)
     }
 
     /// Indented code. No language can be written for it, and MyST-Parser does
     /// not take that of `highlight_language`, as RST does after a `::`.
     pub(super) fn indented_code(&self, block: &Block, content: &Text, ctx: &ParseCtx<'_>) -> Node {
-        self.code(block, CodeLanguage::None, content, ctx)
+        self.code(block, CodeLanguage::None, false, content, ctx)
     }
 
-    /// The code `content`, written as `block`.
+    /// The code `content`, written as `block`. Its lines have numbers if
+    /// `linenos`.
     fn code(
         &self,
         block: &Block,
         language: CodeLanguage,
+        linenos: bool,
         content: &Text,
         ctx: &ParseCtx<'_>,
     ) -> Node {
@@ -38,7 +49,7 @@ impl Lowering<'_, '_> {
             caption: None,
             name: None,
             classes: Vec::new(),
-            linenos: false,
+            linenos,
             lineno_start: None,
             emphasize_lines: Vec::new(),
             force: false,
@@ -105,6 +116,31 @@ mod tests {
         assert_eq!(block.content, "\na\tb \n  c\n");
         assert_eq!(code("\ta\n\t\tb\n").1, "a\n\tb");
         assert_eq!(code("```\n```\n").1, "");
+    }
+
+    #[test]
+    fn test_the_lines_of_a_chosen_language_have_numbers() {
+        // Given — the language as written, and that in force where none is
+        let config = "myst: {number_code_blocks: [py, C]}";
+        let fences = "```py\n```\n```PY\n```\n```\n```\n```{highlight} C\n```\n~~~\n~~~\n    a\n";
+
+        // When
+        let nodes = markdown(&format!("---\n{config}\n---\n{fences}"));
+        let other = markdown("---\nmyst: {number_code_blocks: [default]}\n---\n```\n```\n");
+
+        // Then
+        let numbered = |nodes: &[Node]| {
+            let blocks = nodes.iter().filter_map(|node| match node {
+                Node::Directive {
+                    directive: Directive::CodeBlock(block),
+                    ..
+                } => Some(block.linenos),
+                _ => None,
+            });
+            blocks.collect::<Vec<_>>()
+        };
+        assert_eq!(numbered(&nodes), [true, false, false, true, false]);
+        assert_eq!(numbered(&other), [true]);
     }
 
     #[test]

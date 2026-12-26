@@ -2,7 +2,6 @@
 
 use super::backticks::{run_length, runs};
 use super::state::{State, TokenKind};
-use crate::options::Extension;
 
 /// Reads the role that the `{` at `state.at` starts, and tells whether there is
 /// one.
@@ -11,9 +10,6 @@ use crate::options::Extension;
 /// more follow, unlike that of code. No role is empty: in ``` {a}`` ``` the
 /// backticks are the start of a content.
 pub(super) fn read(state: &mut State) -> bool {
-    if !state.syntax.has(Extension::Role) {
-        return false;
-    }
     let after = &state.rest()[1..];
     let name = after.bytes().take_while(|&byte| is_in_name(byte)).count();
     if name == 0 || !after[name..].starts_with('}') {

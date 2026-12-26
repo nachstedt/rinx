@@ -40,7 +40,7 @@ fn test_the_blocks_of_the_specification_are_those_of_markdown_it() {
         // Then
         let number = index + 1;
         assert_eq!(
-            &outline::outline(&document, false),
+            &outline::outline(&document, None),
             expected,
             "example {number}"
         );
