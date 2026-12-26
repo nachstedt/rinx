@@ -5,27 +5,44 @@ use std::time::{Duration, Instant};
 
 use rinx_markdown::{BlockKind, Feature, LinkDefinitions, Options, Syntax, parse, parse_inline};
 
-/// The longer text is this many times as long as the shorter one.
-const FACTOR: u32 = 8;
+/// How long the shorter text is: read in a fraction of the time that a busy
+/// machine gives a thread at once, so the shortest time is that of the work alone.
+const SHORT: usize = 1000;
 
-/// The longer text may take this many times as long as the shorter one: far
-/// from `FACTOR` and from its square.
-const LIMIT: u32 = FACTOR * 3;
+/// The longer text is this many times as long as the shorter one.
+const FACTOR: u32 = 64;
+
+/// The longer text may take this many times as long as the shorter one: five
+/// times what the length alone explains, since a load interrupts it, and far from
+/// the square of `FACTOR`.
+const LIMIT: u32 = FACTOR * 5;
+
+/// How often the shorter text is read for each time that the longer one is, which
+/// takes next to no time.
+const OFTEN: usize = 20;
 
 /// The shortest time `read` took for each of `texts` in a few rounds. The
-/// rounds take the texts in turn, so that a load on the machine meets both.
-/// While the second text takes `limit` times as long as the first there are
-/// more rounds: a load passes, and a parser that is too slow stays it.
-fn shortest_times(texts: &[String; 2], limit: u32, read: impl Fn(&str)) -> [Duration; 2] {
+/// rounds take the texts in turn, the first one `often`, so that a load on the
+/// machine meets both. While the second text takes `limit` times as long as the
+/// first there are more rounds: a load passes, and a parser that is too slow stays
+/// it.
+fn shortest_times(
+    texts: &[String; 2],
+    often: usize,
+    limit: u32,
+    read: impl Fn(&str),
+) -> [Duration; 2] {
     let mut shortest = [Duration::MAX; 2];
     for round in 0..50 {
-        if round >= 5 && shortest[1] < shortest[0] * limit {
+        if round >= 2 && shortest[1] < shortest[0] * limit {
             break;
         }
-        for (text, shortest) in texts.iter().zip(&mut shortest) {
-            let start = Instant::now();
-            read(text);
-            *shortest = start.elapsed().min(*shortest);
+        for ((text, times), shortest) in texts.iter().zip([often, 1]).zip(&mut shortest) {
+            for _ in 0..times {
+                let start = Instant::now();
+                read(text);
+                *shortest = start.elapsed().min(*shortest);
+            }
         }
     }
     shortest
@@ -94,14 +111,14 @@ fn find_all_positions(text: &str) {
 /// a time in proportion to the length of the text.
 fn assert_blocks_grow_with_length(name: &str, start: &str, repeated: &str) {
     // Given
-    let length = 2000 / repeated.len();
+    let length = SHORT.div_ceil(repeated.len());
     let texts =
         [length, length * FACTOR as usize].map(|times| start.to_string() + &repeated.repeat(times));
 
     // When
-    let [short, long] = shortest_times(&texts, LIMIT, read_blocks);
+    let [short, long] = shortest_times(&texts, OFTEN, LIMIT, read_blocks);
 
-    // Then — 64 times as long if every line cost the lines after it
+    // Then — 4,096 times as long if every line cost the lines after it
     assert!(
         long < short * LIMIT,
         "{name}: {short:?}, and {long:?} for {FACTOR} times the text"
@@ -253,7 +270,7 @@ fn test_time_hardly_grows_with_the_depth_of_a_quote() {
             let texts = [2, 32].map(|depth| quotes(depth) + &line.repeat(4000));
 
             // When
-            let [shallow, deep] = shortest_times(&texts, LIMIT, read_blocks);
+            let [shallow, deep] = shortest_times(&texts, 3, LIMIT, read_blocks);
 
             // Then — 16 times as long if every quote looked at every line
             assert!(
@@ -267,24 +284,23 @@ fn test_time_hardly_grows_with_the_depth_of_a_quote() {
 #[test]
 fn test_time_to_find_positions_grows_with_the_length_of_a_line() {
     // Given
-    let texts = [2000, 2000 * FACTOR as usize].map(|times| "é".repeat(times));
+    let texts = [SHORT, SHORT * FACTOR as usize].map(|times| "é".repeat(times));
 
     // When
-    let [short, long] = shortest_times(&texts, LIMIT, find_all_positions);
+    let [short, long] = shortest_times(&texts, OFTEN, LIMIT, find_all_positions);
 
-    // Then — 64 times as long if each were counted from the start of the line
+    // Then — 4,096 times as long if each were counted from the start of the line
     assert!(long < short * LIMIT, "{short:?}, and {long:?}");
 }
 
 /// Asserts that `read` takes time in proportion to the length of the text that
 /// `write` gives for a length.
 fn assert_inlines_grow_with_length(name: &str, write: impl Fn(usize) -> String) {
-    const LENGTH: usize = 2000;
     // Given — an `x` in front keeps the text from being another block
-    let texts = [LENGTH, LENGTH * FACTOR as usize].map(|length| "x".to_string() + &write(length));
+    let texts = [SHORT, SHORT * FACTOR as usize].map(|length| "x".to_string() + &write(length));
 
     // When
-    let [short, long] = shortest_times(&texts, LIMIT, read_inlines);
+    let [short, long] = shortest_times(&texts, OFTEN, LIMIT, read_inlines);
 
     // Then
     assert!(
@@ -529,7 +545,7 @@ fn test_time_to_read_open_roles_grows_with_their_number() {
     let texts = [4000, 4000 * FACTOR].map(write);
 
     // When
-    let [short, long] = shortest_times(&texts, LIMIT, read_inlines);
+    let [short, long] = shortest_times(&texts, 3, LIMIT, read_inlines);
 
     // Then
     assert!(
