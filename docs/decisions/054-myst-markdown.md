@@ -590,7 +590,7 @@ The number is the roadmap step that adds the field.
 | `disable_syntax` | 14; the names of the ported rules |
 | `all_links_external` | 12 |
 | `links_external_new_tab` | 17 |
-| `url_schemes` | 17; the default schemes from 12 |
+| `url_schemes` | 17; the default schemes from 12. `javascript`, `vbscript`, `data` and `file` are refused also when listed, in any case |
 | `fence_as_directive` | 17 |
 | `number_code_blocks` | 14 |
 | `title_to_header` | 14 |
@@ -888,6 +888,18 @@ the MiniJinja that renders templates, and the parser does the rest
     count, which MyST-Parser leaves out. An empty title is "Note", as no title is.
 69. What an admonition in HTML holds is written otherwise than it is read, so all
     reports about it point at its opening tag.
+70. `url_schemes` takes no `javascript`, `vbscript`, `data` or `file`, in whatever
+    case, and says so. In MyST-Parser listing one does nothing, as markdown-it
+    takes no link to it, but a template such as `{{path}}` leads to one after all:
+    `<ab:javascript:…>`. Here what a template gives is a `LinkAddress` like any
+    other, encoded first and then judged, so no way of writing it gets past. Such
+    a link is reported (`link.refused-destination`) and shown as written.
+    Pictures in `data:` stay allowed, as without the setting.
+71. Something under `url_schemes` that is no scheme, or a key other than `url`,
+    `title` and `classes`, is reported. TOML has no `null`; `{}` says the same.
+72. What the templates of `url_schemes` give counts towards what the links of a
+    document may repeat (section 5), since each may take in a long address many
+    times. Beyond it a link is reported and shown as written.
 
 ## Alternatives considered
 

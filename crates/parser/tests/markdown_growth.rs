@@ -55,10 +55,12 @@ impl ParseFileLoader for Files {
 /// the texts in turn, so that a load on the machine meets both. While the second
 /// takes too long there are more: a load passes, a slow parser stays slow.
 fn shortest_times(texts: &[String; 2]) -> [Duration; 2] {
-    let config = "[myst]\nheading_anchors = 7\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \
+    let config = "[myst]\nheading_anchors = 7\nlinks_external_new_tab = true\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \
                   \"deflist\", \"dollarmath\", \"gfm_autolink\", \"html_admonition\", \"html_image\", \"linkify\", \
                   \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
                   \"tasklist\"]\n\
+                  [myst.url_schemes]\nhttps = {}\n\
+                  wiki = { url = \"https://{{path}}#{{ x\", title = \"{{uri}}\", classes = [\"w\"] }\n\
                   [myst.substitutions]\na = \"b *c*\"\ne = \"{{ a }} {{ f }}\"\n\
                   n = \"```{note} \\n```\"\n";
     let config = load_parser_config(config).expect("valid");
@@ -117,6 +119,8 @@ fn test_time_grows_with_the_length_of_the_text() {
             "[a]: javascript:b\n\n",
         ),
         ("links on one line", "", "[é](https://b.org) "),
+        ("converted addresses", "", "[](wiki:a;b#c) <wiki:d> "),
+        ("a long converted address", "<wiki:", "a;/%20"),
         (
             "references to one definition",
             "[a]: https://b.org\n\n",

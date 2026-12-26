@@ -1031,6 +1031,8 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
      - 🔶
      - - Those in the :ref:`rinx_parser.toml <parser-config>`. Any other is refused
          with the reason.
+       - ``myst_url_schemes`` takes no ``javascript``, ``vbscript``, ``data`` or
+         ``file``, and a link that a template leads there is reported.
    * - The optional syntax of MyST-Parser (``myst_enable_extensions``)
      - 🔶
      - - ``alert``, ``amsmath``, ``attrs_block``, ``attrs_image``, ``attrs_inline``,

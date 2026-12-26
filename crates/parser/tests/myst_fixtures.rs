@@ -41,10 +41,16 @@ const DIFFERENT_EXTENSIONS: &[(&str, &str)] = &[(
 )];
 
 /// Those of `settings.md`.
-const DIFFERENT_SETTINGS: &[(&str, &str)] = &[(
-    "[attrs_image] --myst-enable-extensions=attrs_image",
-    "it is what the documentation says to be superseded, not each page",
-)];
+const DIFFERENT_SETTINGS: &[(&str, &str)] = &[
+    (
+        "[attrs_image] --myst-enable-extensions=attrs_image",
+        "it is what the documentation says to be superseded, not each page",
+    ),
+    (
+        "[url_schemes_list] --myst-url-schemes=ab",
+        "`http:c` then names a path, which the index looks for and reports",
+    ),
+];
 
 /// Those of `docutil_directives.md`.
 const DIFFERENT_DOCUTILS_DIRECTIVES: &[(&str, &str)] = &[
@@ -722,6 +728,12 @@ fn test_the_nodes_of_the_extensions_are_those_of_myst_parser() {
     );
 }
 
+/// The dictionary `written`, in quotation marks, as TOML has it.
+fn inline_table(written: &str) -> String {
+    let table = written.trim_matches('"');
+    table.replace("':", "' =").replace("null", "{}")
+}
+
 /// The configuration that the title of a case in `settings.md` asks for, as
 /// the options of MyST-Parser's own command have it.
 fn configuration_of(title: &str) -> ParserConfig {
@@ -735,6 +747,8 @@ fn configuration_of(title: &str) -> ParserConfig {
                 "{name} = {names:?}
 "
             ),
+            "url_schemes" if value.contains('{') => format!("{name} = {}\n", inline_table(value)),
+            "url_schemes" => format!("{name} = {names:?}\n"),
             _ => format!(
                 "{name} = {}
 ",
