@@ -46,6 +46,6 @@ pub use lexer::{Tokenized, tokenize};
 pub use literal::read_literal;
 pub use module::read_module;
 pub use position::{Position, Span};
-pub use reading::{Binding, BoundValue, ModuleReading};
+pub use reading::{Binding, BoundValue, EntryValue, ModuleReading};
 pub use token::{SyntaxError, SyntaxErrorKind, Token, TokenKind};
 pub use value::{Value, ValueKind};

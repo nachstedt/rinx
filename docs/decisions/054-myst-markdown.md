@@ -646,7 +646,17 @@ Sphinx project without `myst_parser`. A README is written for another reader. An
 `.rst` file is checked in any case.
 
 `rinx init` and the language server read `myst_*` from `conf.py`. There a
-refused field is reported and left out rather than failing.
+refused field is reported and left out rather than failing, unless it has
+MyST-Parser's default, where nothing is lost. A `rinx_parser.toml` beside it
+decides instead, and nothing is said of these settings any more.
+
+`myst_nb` counts as MyST-Parser, which it extends: it reads `.md` files as MyST
+Markdown with the same settings. That rinx runs no code cells and reads no
+notebooks is one finding on `extensions`.
+
+A project may add `myst_parser` to `extensions` in code that rinx does not run.
+Its Markdown is then not read, which is reported: rinx does not guess that the
+code runs.
 
 **Substitutions.** `{{ … }}` is an expression, whose value the parser reads as
 Markdown in its place. `rinx_template` evaluates it (`ExpressionEvaluator`), with

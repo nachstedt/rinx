@@ -428,6 +428,18 @@ impl ProjectModel {
             .filter(|(stem, _)| !stem.is_empty())
     }
 
+    /// Whether the file at `path` is Markdown that this Sphinx project does not
+    /// exclude, but reads no Markdown.
+    #[must_use]
+    pub fn leaves_markdown_unread(&self, path: &Path) -> bool {
+        let is_markdown = |suffix: &SourceSuffix| suffix.format == SourceFormat::Markdown;
+        matches!(self.source, ProjectSource::SphinxConf { .. })
+            && !self.settings.source_suffixes.iter().any(is_markdown)
+            && path.extension().is_some_and(|extension| extension == "md")
+            && relative_names(&self.source_root, path)
+                .is_some_and(|names| self.settings.exclusion.considers_file(&names.join("/")))
+    }
+
     /// The source suffix that makes the file at `path` a document.
     #[must_use]
     pub fn source_suffix_of(&self, path: &Path) -> Option<&SourceSuffix> {

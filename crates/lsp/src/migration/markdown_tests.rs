@@ -142,7 +142,7 @@ fn test_what_conf_py_says_in_vain_is_named_with_its_line() {
         "conf.py:2: `myst_gfm_only` is not supported by rinx: ",
         "conf.py:3: `myst_heading_anchors` is not a literal",
         "conf.py:4: ",
-        "conf.py:6: rinx reads reStructuredText and MyST Markdown only, so `.ipynb`",
+        "conf.py:6: rinx reads no notebooks, so `.ipynb`",
         "conf.py:7: ",
         "conf.py:5: the substitution `a` has a value TOML cannot hold",
     ]) {
@@ -220,4 +220,104 @@ fn test_of_two_files_for_one_document_the_first_is_taken() {
     let build = created(&plan, &root, "BUILD.bazel");
     assert!(build.contains("            \"a/page.rst\",\n"), "{build}");
     assert!(!build.contains("page.md"), "{build}");
+}
+
+#[test]
+fn test_a_library_without_documents_is_not_written_in_silence() {
+    // Given
+    let page = ("index.md", "# Home\n");
+    let empty = "has no document for the library, so its `srcs` match nothing, which Bazel refuses";
+    let cases: [(&str, &str, &[&str]); 4] = [
+        (
+            "empty_appended",
+            "extensions = []\nextensions.append('myst_parser')\n",
+            &["changed here", "1 `.md` file is not read", empty],
+        ),
+        (
+            "empty_added",
+            "extensions = base + ['myst_parser']\n",
+            &["is not a literal", "1 `.md` file is not read", empty],
+        ),
+        (
+            "empty_without",
+            "extensions = ['sphinx.ext.math']\n",
+            &["1 `.md` file is not read", empty],
+        ),
+        (
+            "empty_nothing",
+            "project = 'P'\n",
+            &["its `.md` files are left out"],
+        ),
+    ];
+
+    for (name, conf, expected) in cases {
+        // When
+        let root = temp_tree(name, &[("conf.py", conf), page]);
+        let messages = messages(&plan(&root), &root);
+
+        // Then
+        assert_eq!(messages.len(), expected.len(), "{messages:#?}");
+        for part in expected {
+            assert!(
+                messages.iter().any(|it| it.contains(part)),
+                "{part}: {messages:#?}"
+            );
+        }
+    }
+}
+
+#[test]
+fn test_myst_nb_is_migrated_and_named_for_what_is_missing() {
+    // Given
+    let root = temp_tree(
+        "myst_nb",
+        &[
+            (
+                "conf.py",
+                "extensions = ['myst_nb']\nmyst_heading_anchors = 2\n",
+            ),
+            ("index.md", "# Home\n"),
+            ("b.rst", "B\n=\n"),
+            ("c.ipynb", "{}"),
+        ],
+    );
+
+    // When
+    let plan = plan(&root);
+
+    // Then
+    let messages = messages(&plan, &root);
+    assert_eq!(messages.len(), 1, "{messages:#?}");
+    assert!(messages[0].contains("reads no notebooks"));
+    assert!(created(&plan, &root, "BUILD.bazel").contains("[\"**/*.md\", \"**/*.rst\"]"));
+    assert!(created(&plan, &root, "rinx_parser.toml").contains("heading_anchors = 2"));
+}
+
+#[test]
+fn test_the_dropped_file_of_a_pair_declares_nothing() {
+    // Given
+    let root = temp_tree(
+        "dropped_file",
+        &[
+            ("conf.py", "extensions = ['myst_parser']\n"),
+            ("index.md", "# Home\n\n![](_static/logo.png)\n"),
+            (
+                "index.rst",
+                "Home\n====\n\n.. image:: gone.png\n\n.. image:: other.png\n",
+            ),
+            ("other.png", "png"),
+            PNG,
+        ],
+    );
+
+    // When
+    let plan = plan(&root);
+
+    // Then
+    assert_eq!(messages(&plan, &root).len(), 1);
+    let build = created(&plan, &root, "BUILD.bazel");
+    assert!(
+        build.contains("logo.png") && !build.contains("other.png"),
+        "{build}"
+    );
 }

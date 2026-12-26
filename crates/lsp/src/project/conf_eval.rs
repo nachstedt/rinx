@@ -19,11 +19,11 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use rinx_parser::{myst_setting_names, refused_myst_setting_names};
-use rinx_pyconf::{BoundValue, Value, read_module};
+use rinx_pyconf::{BoundValue, EntryValue, Value, read_module};
 use serde::Deserialize;
 
 use super::conf_facts::MIGRATION_SETTINGS;
-use super::myst_conf::conf_name;
+use super::myst_conf::{SUPPRESSED_WARNINGS, conf_name};
 use super::needs::conf_setting_names;
 
 /// The script a run executes: `python -c <script> <conf.py> <names>`.
@@ -38,8 +38,7 @@ pub const CONF_RUN_TIMEOUT: Duration = Duration::from_secs(20);
 const POLL_INTERVAL: Duration = Duration::from_millis(20);
 
 /// The settings the server reads from `conf.py` besides those of sphinx-needs
-/// and MyST-Parser — the
-/// ones [`super::sphinx_conf`]'s reader asks for.
+/// and MyST-Parser — the ones [`super::sphinx_conf`]'s reader asks for.
 const READ_SETTINGS: &[&str] = &[
     "root_doc",
     "master_doc",
@@ -85,6 +84,7 @@ pub fn served_settings() -> Vec<String> {
 pub fn conf_settings() -> Vec<String> {
     let mut names = served_settings();
     names.extend(refused_myst_setting_names().map(conf_name));
+    names.push(SUPPRESSED_WARNINGS.to_string());
     names.extend(MIGRATION_SETTINGS.iter().map(|name| (*name).to_string()));
     names
 }
@@ -277,6 +277,22 @@ pub(super) fn executed_value_for_tests(spelling: &str) -> ExecutedValue {
     executed_value(spelling)
 }
 
+/// The entries of the dict that `spelling`, a `repr` no literal spells, is of, as
+/// far as each can be read, or `None` for anything else.
+pub(super) fn executed_entries(spelling: &str) -> Option<Vec<(Value, EntryValue)>> {
+    let mut module = read_module(&format!("value = {spelling}\n"));
+    let is_one_value = module.error.is_none() && module.bindings.len() == 1;
+    match module
+        .bindings
+        .remove("value")
+        .filter(|_| is_one_value)?
+        .value
+    {
+        BoundValue::Dict { entries, .. } => Some(entries),
+        BoundValue::Literal(_) | BoundValue::Unread(_) => None,
+    }
+}
+
 /// The value `spelling`, a `repr`, spells — read as `conf.py`'s own literals
 /// are.
 fn executed_value(spelling: &str) -> ExecutedValue {
@@ -296,6 +312,26 @@ mod tests {
     use super::*;
     use rinx_pyconf::ValueKind;
     use std::fs;
+
+    #[test]
+    fn test_executed_entries_are_those_of_a_dict() {
+        // When
+        let entries = executed_entries("{'a': <object at 0x1>, 'b': 1}").expect("entries");
+        let calls = executed_entries("{'a': datetime.date(2026, 1, 2)}");
+
+        // Then
+        assert!(matches!(
+            &entries[..],
+            [(_, EntryValue::Unread), (_, EntryValue::Literal(_))]
+        ));
+        assert!(matches!(
+            calls.as_deref(),
+            Some([(_, EntryValue::Call { .. })])
+        ));
+        for spelling in ["<object>", "[nan]", "{}", "{'a': nan}\nx = 1"] {
+            assert_eq!(executed_entries(spelling), None, "{spelling}");
+        }
+    }
 
     #[test]
     fn test_conf_settings_asks_for_each_setting_once() {

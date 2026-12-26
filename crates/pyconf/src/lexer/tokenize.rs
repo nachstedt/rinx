@@ -35,7 +35,8 @@ pub struct Tokenized {
 #[must_use]
 pub fn tokenize(source: &str) -> Tokenized {
     let mut lexer = Lexer {
-        cursor: Cursor::new(source),
+        // Python takes the mark that some editors put at the start of a file.
+        cursor: Cursor::new(source.strip_prefix('\u{feff}').unwrap_or(source)),
         tokens: Vec::new(),
         indents: vec![0],
         brackets: Vec::new(),

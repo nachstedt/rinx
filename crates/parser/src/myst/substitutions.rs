@@ -91,14 +91,21 @@ type Evaluated = Result<Rc<EvaluatedExpression>, Refused>;
 
 /// Why a substitution is shown as written.
 #[derive(Debug, Clone)]
-struct Refused {
-    code: DiagnosticCode,
-    message: String,
+enum Refused {
+    /// Something is wrong, which is reported.
+    Reported {
+        code: DiagnosticCode,
+        message: String,
+    },
+    /// It uses a value that the settings have and rinx could not read
+    /// ([`MystConfig::unread_substitutions`](crate::MystConfig)), so nothing is
+    /// known to be wrong with the page.
+    Unread,
 }
 
 impl Refused {
     fn new(code: DiagnosticCode, reason: &str) -> Self {
-        Self {
+        Self::Reported {
             code,
             message: format!("{reason}; the substitution is shown as written"),
         }
@@ -152,10 +159,19 @@ impl Substitutions {
             let evaluator = ExpressionEvaluator::new(&ctx.myst_config().substitutions, &page);
             Rc::new(evaluator)
         }));
-        let evaluated = evaluator
-            .evaluate(expression)
-            .map(Rc::new)
-            .map_err(Refused::invalid);
+        let evaluated = evaluator.evaluate(expression).map(Rc::new);
+        let evaluated = evaluated.map_err(|error| {
+            let config = ctx.myst_config();
+            let unread = config.unread_substitutions.iter().map(String::as_str);
+            let unread = unread
+                .filter(|name| !config.substitutions.contains_key(*name))
+                .collect();
+            if evaluator.uses_any(expression, &unread) {
+                Refused::Unread
+            } else {
+                Refused::invalid(error)
+            }
+        });
         let cost = evaluated.as_ref().map_or(COST_OF_FAILURE, |evaluated| {
             evaluated.text.len() + COST_OF_EVALUATION
         });
@@ -240,8 +256,13 @@ impl Lowering<'_, '_> {
             ..start
         };
         self.substituted(content.text, ZeroBasedSpan { start, end }, ctx)
-            .unwrap_or_else(|Refused { code, message }| {
-                let mut node = self.refused(block, written, code, message, ctx);
+            .unwrap_or_else(|refused| {
+                let mut node = match refused {
+                    Refused::Reported { code, message } => {
+                        self.refused(block, written, code, message, ctx)
+                    }
+                    Refused::Unread => Node::paragraph(vec![InlineNode::Text(written)]),
+                };
                 if let Some(slot) = node.block_mut() {
                     *slot = ctx.record_block_lines(span(ZeroBasedSpan { start, end }, ctx));
                 }
@@ -328,11 +349,12 @@ impl Lowering<'_, '_> {
         (!content.is_empty()).then(|| Node::paragraph(content))
     }
 
-    /// Reports `refused`, which is written at `written`.
+    /// Reports `refused`, which is written at `written`, if it is a mistake.
     fn report_refused(&mut self, refused: Refused, written: ZeroBasedSpan, ctx: &ParseCtx<'_>) {
-        let Refused { code, message } = refused;
-        self.diagnostics
-            .push(Diagnostic::at(code, message, span(written, ctx)));
+        if let Refused::Reported { code, message } = refused {
+            self.diagnostics
+                .push(Diagnostic::at(code, message, span(written, ctx)));
+        }
     }
 }
 
@@ -359,9 +381,11 @@ impl InlineText<'_> {
     pub(super) fn substitution(&self, expression: &str, written: ZeroBasedSpan) -> Vec<InlineNode> {
         let substitutions = &self.state.substitutions;
         record(self.span(written), self.ctx);
-        let refused = |Refused { code, message }| {
-            let place = self.span(written);
-            self.state.report(Diagnostic::at(code, message, place));
+        let refused = |refused| {
+            if let Refused::Reported { code, message } = refused {
+                let place = self.span(written);
+                self.state.report(Diagnostic::at(code, message, place));
+            }
             vec![InlineNode::Text(self.source(written))]
         };
         if substitutions.is_directive(expression, self.ctx) {
@@ -403,11 +427,19 @@ mod tests {
         config.expect("a valid configuration")
     }
 
+    /// The code and the message that `refused` is reported with.
+    fn told(refused: &Refused) -> (&'static str, &str) {
+        match refused {
+            Refused::Reported { code, message } => (code.as_str(), message),
+            Refused::Unread => ("", ""),
+        }
+    }
+
     /// The text that `found` holds, or the code it is refused with.
     fn text_or_code(found: Evaluated) -> Result<String, String> {
         found
             .map(|evaluated| evaluated.text.clone())
-            .map_err(|refused| refused.code.as_str().to_string())
+            .map_err(|refused| told(&refused).0.to_string())
     }
 
     #[test]
@@ -594,15 +626,15 @@ mod tests {
             ),
         ] {
             // Given / When / Then
-            assert_eq!(Refused::invalid(error).code.as_str(), code);
+            assert_eq!(told(&Refused::invalid(error)).0, code);
         }
     }
 
     #[test]
     fn test_a_refusal_says_that_the_page_has_what_was_written() {
         assert!(
-            too_deep()
-                .message
+            told(&too_deep())
+                .1
                 .ends_with("; the substitution is shown as written")
         );
     }

@@ -125,8 +125,8 @@ documents actually use:
 
 - ``BUILD.bazel``, with one ``rinx_library`` holding every document Sphinx
   would build, in reStructuredText and, with MyST-Parser, in Markdown — the
-  files ``exclude_patterns`` leaves out are excluded from its ``srcs`` glob — and the ``rinx_site`` rendering it. The
-  library declares exactly the files the documents read (``parse_data``),
+  files ``exclude_patterns`` leaves out are excluded from its ``srcs`` glob —
+  and the ``rinx_site`` rendering it. The library declares exactly the files the documents read (``parse_data``),
   show (``images``) and link (``downloads``), and ``diagrams = True`` when one
   draws a diagram.
 - ``rinx.toml``, with the project's name, version, root document and the
@@ -146,8 +146,9 @@ documents actually use:
 It never overwrites a file, and prints as JSON what it wrote and what it
 left out: a setting ``conf.py`` computes rather than spells or whose value
 rinx does not take, with its line, documents that end in neither ``.rst`` nor
-``.md`` (rename them), an ``intersphinx_mapping`` entry (declare it as a ``rinx_inventory``), or a
-file a document reads from outside the directory. ``--python <exe>`` runs
+``.md`` (rename them), ``.md`` files that are not read, an
+``intersphinx_mapping`` entry (declare it as a ``rinx_inventory``), or a file
+a document reads from outside the directory. ``--python <exe>`` runs
 ``conf.py`` for the settings it computes, ``--jinja`` renders every document
 as a Jinja template first (what a ``source-read`` hook does, which reading
 ``conf.py`` cannot see), and ``--dry-run`` only reports. In VS Code, the

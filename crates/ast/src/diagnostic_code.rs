@@ -1448,7 +1448,8 @@ diagnostic_codes! {
     /// A setting the language server reads from `conf.py` whose value is not
     /// a literal — computed, imported, or bound only inside an `if` — so the
     /// editor uses the setting's default. The server reads `conf.py` without
-    /// running it.
+    /// running it. Also Markdown files that are not read because `myst_parser`
+    /// may be added to `extensions` that way.
     ConfUnreadSetting => "conf.unread-setting",
     /// A statement changing a setting after its literal value — `+=`,
     /// `.append(…)`, an assignment inside an `if` — which the editor does
@@ -1456,8 +1457,10 @@ diagnostic_codes! {
     ConfModifiedSetting => "conf.modified-setting",
     /// A setting whose literal value is not one the setting takes, or not
     /// one rinx supports: the wrong type, a role or a domain rinx does not
-    /// know, a source suffix read by a parser other than reStructuredText's.
-    /// The editor uses the setting's default, or leaves the entry out.
+    /// know, a source suffix read by a parser rinx does not have. The editor
+    /// uses the setting's default, or leaves the entry out. Also `extensions`
+    /// without `myst_parser` in a project that has nothing but Markdown, and with
+    /// `myst_nb`, whose notebooks and code cells rinx does not have.
     ConfInvalidValue => "conf.invalid-value",
     /// A `from … import *` in `conf.py`, which may set any setting without
     /// the editor seeing it.

@@ -2436,6 +2436,8 @@ conf.unread-setting
 A setting the language server reads from ``conf.py`` whose value is not a
 literal — computed, imported, or bound only inside an ``if`` — so the editor
 uses the setting's default. The server reads ``conf.py`` without running it.
+Also Markdown files that are not read because ``myst_parser`` may be added to
+``extensions`` that way.
 
 conf.modified-setting
 ~~~~~~~~~~~~~~~~~~~~~
@@ -2449,8 +2451,10 @@ conf.invalid-value
 
 A setting whose literal value is not one the setting takes, or not one rinx
 supports: the wrong type, a role or a domain rinx does not know, a source
-suffix read by a parser other than reStructuredText's. The editor uses the
-setting's default, or leaves the entry out.
+suffix read by a parser rinx does not have. The editor uses the setting's
+default, or leaves the entry out. Also ``extensions`` without ``myst_parser``
+in a project that has nothing but Markdown, and with ``myst_nb``, whose
+notebooks and code cells rinx does not have.
 
 conf.wildcard-import
 ~~~~~~~~~~~~~~~~~~~~

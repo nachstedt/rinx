@@ -41,6 +41,21 @@ pub struct Binding {
     pub modifications: Vec<Span>,
 }
 
+/// The value of an entry of a dict display.
+#[derive(Debug, Clone, PartialEq)]
+pub enum EntryValue {
+    /// A literal, read.
+    Literal(Value),
+    /// A call with nothing but literals, by position: `datetime.date(2026, 1, 2)`.
+    Call {
+        /// The name that is called, with its dots.
+        name: String,
+        arguments: Vec<Value>,
+    },
+    /// Anything else.
+    Unread,
+}
+
 /// What a name is bound to.
 #[derive(Debug, Clone, PartialEq)]
 pub enum BoundValue {
@@ -49,7 +64,10 @@ pub enum BoundValue {
     /// A dict display whose keys are literals while not every value is —
     /// `{"source": (SOURCE_URI, "%s")}` — over the source range that binds
     /// it: its keys are known, its value is not.
-    Dict { keys: Vec<Value>, span: Span },
+    Dict {
+        entries: Vec<(Value, EntryValue)>,
+        span: Span,
+    },
     /// Anything else — a computed value, an import, a function, a value
     /// bound only on some paths — over the source range that binds it.
     Unread(Span),

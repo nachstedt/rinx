@@ -2,6 +2,8 @@
 //!
 //! This is the one place that says so, each with the reason why it stays so.
 
+use super::setting::SettingValue;
+
 /// What needs Sphinx's own part of MyST-Parser gone.
 const WITHOUT_SPHINX: &str = "MyST-Parser reads it only where Sphinx does not run";
 
@@ -35,6 +37,26 @@ pub(super) const SETTINGS: &[(&str, &str)] = &[
     ("highlight_code_blocks", WITHOUT_SPHINX),
     ("inventories", WITHOUT_SPHINX),
 ];
+
+/// Whether `value` is the default that MyST-Parser has for `name`, one of
+/// [`SETTINGS`].
+pub(super) fn is_default<P>(name: &str, value: &SettingValue<P>) -> bool {
+    match (name, value) {
+        ("commonmark_only" | "gfm_only", SettingValue::Flag(on)) => !on,
+        (
+            "footnote_sort" | "footnote_transition" | "update_mathjax" | "highlight_code_blocks",
+            SettingValue::Flag(on),
+        ) => *on,
+        ("ref_domains", SettingValue::Null) => true,
+        ("html_meta" | "inventories", SettingValue::Mapping(pairs)) => pairs.is_empty(),
+        ("suppress_warnings", SettingValue::List(items)) => items.is_empty(),
+        ("words_per_minute", SettingValue::Number(number)) => number == "200",
+        ("mathjax_classes", SettingValue::Text(classes)) => {
+            classes == "tex2jax_process|mathjax_process|math|output_area"
+        }
+        _ => false,
+    }
+}
 
 /// The extensions, those of `enable_extensions`.
 pub(super) const EXTENSIONS: &[(&str, &str)] = &[
@@ -86,6 +108,40 @@ mod tests {
             Some("is not supported by rinx: rinx counts no words")
         );
         assert_eq!(refused("heading_anchors"), None);
+    }
+
+    #[test]
+    fn test_is_default_knows_the_values_of_myst_parser() {
+        // Given — `MdParserConfig`
+        let text = |text: &str| SettingValue::Text(text.to_string());
+        let number = |number: &str| SettingValue::Number(number.to_string());
+        let classes = text("tex2jax_process|mathjax_process|math|output_area");
+        let defaults: [(&str, SettingValue<()>); 12] = [
+            ("commonmark_only", SettingValue::Flag(false)),
+            ("gfm_only", SettingValue::Flag(false)),
+            ("ref_domains", SettingValue::Null),
+            ("html_meta", SettingValue::Mapping(Vec::new())),
+            ("footnote_sort", SettingValue::Flag(true)),
+            ("footnote_transition", SettingValue::Flag(true)),
+            ("words_per_minute", number("200")),
+            ("update_mathjax", SettingValue::Flag(true)),
+            ("mathjax_classes", classes),
+            ("suppress_warnings", SettingValue::List(Vec::new())),
+            ("highlight_code_blocks", SettingValue::Flag(true)),
+            ("inventories", SettingValue::Mapping(Vec::new())),
+        ];
+        assert_eq!(defaults.len(), SETTINGS.len());
+
+        for (name, default) in &defaults {
+            // When / Then
+            assert!(is_default(name, default), "{name}");
+            for other in [
+                SettingValue::Other,
+                SettingValue::Flag(*name != "commonmark_only" && *name != "gfm_only"),
+            ] {
+                assert!(*default == other || !is_default(name, &other), "{name}");
+            }
+        }
     }
 
     #[test]
