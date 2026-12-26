@@ -1,34 +1,28 @@
 """The two Markdown documentations `benchmark_myst.py` builds, and their Bazel projects.
 
-rinx reads neither project's own configuration: MyST-Parser's is a Sphinx
-`conf.py`, which `rinx init --from-sphinx` converts for reStructuredText
-only so far (docs/dev/myst-roadmap.md, step 21), and mystmd's is a `myst.yml`.
-So this module makes a `Project` out of each, which says how it is built, and
-`write_project` writes that down for Bazel. Once `rinx init` reads Markdown
-projects, `myst_parser_project` and `write_project` make way for it.
+MyST-Parser's is a Sphinx project, which `rinx init --from-sphinx` migrates, as
+a user's is; `migrate_project` adds what no migration can know. mystmd's has a
+`myst.yml`, which rinx does not read: `mystmd_project` makes a `Project` of it,
+and `write_project` writes that down for Bazel.
 
 A `Project` also holds `notes`: whatever its build does differently from the
 documentation's own, for the report. A setting, a page or a directive must
 never be left out or replaced without one.
 """
 
-import ast
 import json
 import re
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, TypeAlias
 
 import benchmark_common
-
-# A value of a `[myst]` table. `None`, which TOML does not have, is a scheme of
-# `url_schemes` whose addresses stay as they are.
-Setting: TypeAlias = "bool | int | str | Sequence[Setting] | Mapping[str, Setting] | None"
+from benchmark_common import Migration, WarningEntry
 
 # The directory of both repositories that holds their documentation, and the
-# file in it that rinx reads the settings from.
+# files in it that rinx reads the settings of the site and the pages from.
 DOCS = "docs"
+SITE_CONFIG = "rinx.toml"
 PARSER_CONFIG = "rinx_parser.toml"
 
 # Where the copies of other sites' inventories are, relative to the root of
@@ -39,25 +33,12 @@ INVENTORY_PACKAGE = "inventories"
 IMAGE_SUFFIXES = ("gif", "jpeg", "jpg", "mp4", "png", "svg", "webp")
 
 
-@dataclass(frozen=True)
-class Inventory:
-    """Another site the documentation links into: its name in links, and where it is."""
-
-    name: str
-    base_url: str
-
-
 @dataclass
 class Project:
     """How one documentation is built by rinx."""
 
-    # The `[myst]` table of its rinx_parser.toml.
-    settings: dict[str, Setting]
     # Its pages, relative to its `docs` directory.
     documents: list[str]
-    inventories: tuple[Inventory, ...] = ()
-    # The files beside `docs` that its pages read.
-    outside: tuple[str, ...] = ()
     # What is built differently from the documentation's own build.
     notes: list[str] = field(default_factory=list)
 
@@ -75,6 +56,10 @@ class Corpus:
     revision: str
     # Makes the clone's `docs` directory a project.
     prepare: Callable[[Path], Project]
+    # Writes its build with the rinx binary, in a run called by the text, and
+    # gives a warning for each setting rinx refuses. After `prepare`, which
+    # changes the pages.
+    write: Callable[["Corpus", Project, Path, Path, str], list[WarningEntry]]
     # The page that is edited to measure what a build after an edit takes.
     edited: str
     # Whether its Markdown is another dialect than the one rinx reads, so that
@@ -97,38 +82,6 @@ class Corpus:
 
 
 # ── MyST-Parser: a Sphinx project ─────────────────────────────────────────────
-
-# The settings of a conf.py that `myst_parser_project` makes something of.
-USED_SPHINX_SETTINGS = frozenset({"extensions", "intersphinx_mapping", "project"})
-
-# The files beside `docs` that MyST-Parser's pages include.
-MYST_PARSER_OUTSIDE = ("CHANGELOG.md", "example-include.md")
-
-# The inventories of its `intersphinx_mapping` that its pages link into, which
-# lie in INVENTORIES: the sites change with every release of theirs, and one
-# that does not answer must not fail the benchmark.
-MYST_PARSER_INVENTORIES = ("sphinx", "markdown_it")
-
-
-def read_conf(text: str) -> tuple[dict[str, Any], list[str]]:
-    """The settings of a `conf.py` written as literals, and the names of the others.
-
-    The file is read, not run: running it would need the project's Python
-    packages.
-    """
-    values: dict[str, Any] = {}
-    computed = []
-    for statement in ast.parse(text).body:
-        if not isinstance(statement, ast.Assign):
-            continue
-        for target in statement.targets:
-            if not isinstance(target, ast.Name):
-                continue
-            try:
-                values[target.id] = ast.literal_eval(statement.value)
-            except ValueError:
-                computed.append(target.id)
-    return values, computed
 
 
 def rewrite_pages(docs: Path, documents: Iterable[str], pattern: str, replacement: str) -> int:
@@ -203,52 +156,120 @@ sphinx-autodoc2 writes this page from the source code. rinx does not run it.
 
 
 def myst_parser_project(docs: Path) -> Project:
-    """MyST-Parser's documentation, its settings taken from its `conf.py`."""
-    values, computed = read_conf((docs / "conf.py").read_text())
-    prefix = "myst_"
-    settings = {
-        name.removeprefix(prefix): value
-        for name, value in values.items()
-        if name.startswith(prefix)
-    }
+    """MyST-Parser's documentation, whose settings `rinx init` takes from its `conf.py`."""
     api_note = write_api_page(docs)
-    pages = [docs / API_PAGE, *docs.rglob("*.md")]
+    pages = [*docs.rglob("*.rst"), *docs.rglob("*.md")]
     documents = sorted(str(page.relative_to(docs)) for page in pages)
-    others = [
-        name
-        for name in [*values, *computed]
-        if not name.startswith(prefix) and name not in USED_SPHINX_SETTINGS
-    ]
-    extensions = values.get("extensions")
-    mapping = values.get("intersphinx_mapping")
-    notes = [
-        rename_directive(docs, documents, "syntax-example", EXAMPLE),
-        api_note,
-        make_root_paths_relative(docs, documents),
-        f"Settings of conf.py that are not translated: {', '.join(sorted(others))}.",
-    ]
-    if isinstance(extensions, list):
-        names = ", ".join(name for name in extensions if name != "myst_parser")
-        notes.append(f"Extensions of conf.py, none of which is run: {names}.")
-    inventories = []
-    if isinstance(mapping, dict):
-        known = MYST_PARSER_INVENTORIES
-        inventories = [Inventory(name, mapping[name][0]) for name in known if name in mapping]
-        unused = ", ".join(name for name in mapping if name not in known)
-        notes.append(f"Inventories of conf.py that no page links into, left out: {unused}.")
     return Project(
-        settings=settings,
         documents=documents,
-        inventories=tuple(inventories),
-        outside=MYST_PARSER_OUTSIDE,
-        notes=notes,
+        notes=[
+            rename_directive(docs, documents, "syntax-example", EXAMPLE),
+            api_note,
+            make_root_paths_relative(docs, documents),
+            "The theme and the other extensions of conf.py are not used.",
+        ],
+    )
+
+
+# What `rinx init` says about a setting that rinx knows and does not support.
+REFUSED = re.compile(
+    r"`myst_(?P<key>\w+)` (names `(?P<entry>\w+)`, which )?is not supported by rinx"
+)
+
+# What a migration reports about a setting of conf.py, about another site and
+# about a file beside the documentation.
+CONFIGURATION = "configuration"
+INVENTORY = "inventory"
+OUTSIDE = "outside-source-root"
+
+
+# The image that a page shows by including a file beside `docs`. rinx init counts
+# that file's paths from `docs`, but the build from the root of the workspace, so
+# it says that there is no such image.
+IMAGE_BY_INCLUDE = "_static/logo-wide.svg"
+
+
+def refused_settings(migration: Migration) -> list[WarningEntry]:
+    """A warning for each setting of `conf.py` that rinx does not support."""
+    warnings: list[WarningEntry] = []
+    for finding in migration.of_kind(CONFIGURATION):
+        if refused := REFUSED.search(finding["message"]):
+            key, entry = refused["key"], refused["entry"]
+            warnings.append({"kind": "setting", "target": f"{key}: {entry}" if entry else key})
+    return warnings
+
+
+def replace_once(text: str, old: str, new: str) -> str:
+    """`text` with `new` for its only `old`; an error when `old` is not there once."""
+    if text.count(old) != 1:
+        message = f"The build that rinx init wrote does not hold this once: {old!r}"
+        raise ValueError(message)
+    return text.replace(old, new)
+
+
+def migrate_project(
+    corpus: Corpus, project: Project, workspace: Path, binary: Path, run: str
+) -> list[WarningEntry]:
+    """Migrates `corpus` with `rinx init`, and adds what that leaves to its user.
+
+    That is the inventories, of which the pages need those that lie in
+    INVENTORIES (the sites change with every release of theirs, and one that
+    does not answer must not fail the benchmark), and the files beside `docs`
+    that pages include. For `run` see `write_project`.
+    """
+    docs = corpus.docs(workspace).resolve()
+    migration = benchmark_common.migrate_corpus(binary, docs)
+    if migration is None:
+        message = f"rinx init did not migrate {corpus.title}."
+        raise SystemExit(message)
+    outside = sorted(
+        str(Path(finding["path"]).relative_to(docs.parent))
+        for finding in migration.of_kind(OUTSIDE)
+    )
+    (docs.parent / "BUILD.bazel").write_text(f"exports_files({json.dumps(outside)})\n")
+    sites = {it["name"]: it["base_url"] for it in migration.of_kind(INVENTORY)}
+    copies = workspace / INVENTORY_PACKAGE
+    known = [name for name in sites if (copies / f"{name}.inv").is_file()]
+    build = (docs / "BUILD.bazel").read_text()
+    # A load is needed for the one rule that a migration does not use.
+    build = replace_once(build, '"rinx_library", ', '"rinx_inventory", "rinx_library", ')
+    labels = json.dumps([f"//{corpus.directory}:{name}" for name in outside])
+    build = replace_once(build, "    parse_data = [", f"    parse_data = {labels} + [")
+    images = f"    images = {json.dumps([IMAGE_BY_INCLUDE])} + ["
+    build = replace_once(build, "    images = [", images)
+    names = json.dumps([f":{name}" for name in known])
+    deps = '    deps = [":docs"],'
+    build = replace_once(build, deps, f"    inventories = {names},\n{deps}")
+    rules = [inventory_rule(name, sites[name]) for name in known]
+    (docs / "BUILD.bazel").write_text("\n".join([build, *rules]))
+    for config in (docs / SITE_CONFIG, docs / PARSER_CONFIG):
+        config.write_text(f"# Run {run}\n{config.read_text()}")
+    unused = ", ".join(name for name in sites if name not in known)
+    project.notes.append(f"Inventories of conf.py that no page links into, left out: {unused}.")
+    project.notes.extend(
+        f"Left out by rinx init: {finding['message']}".replace(f"{docs}/", "")
+        for finding in migration.findings
+        if finding["kind"] not in {CONFIGURATION, INVENTORY, OUTSIDE}
+        and IMAGE_BY_INCLUDE not in finding["message"]
+    )
+    return refused_settings(migration)
+
+
+def inventory_rule(name: str, base_url: str) -> str:
+    """The rule for the inventory `name`, a copy in INVENTORIES of that of `base_url`."""
+    return (
+        "rinx_inventory(\n"
+        f'    name = "{name}",\n'
+        f'    src = "//{INVENTORY_PACKAGE}:{name}.inv",\n'
+        f"    base_url = {json.dumps(base_url.rstrip('/') + '/')},\n"
+        ")\n"
     )
 
 
 # ── mystmd: a project with a myst.yml ─────────────────────────────────────────
 
 # What of MyST-Parser's syntax mystmd reads without being asked for it.
-MYSTMD_SETTINGS: dict[str, Setting] = {
+MYSTMD_SETTINGS: dict[str, bool | int | list[str]] = {
     "enable_extensions": [
         "amsmath",
         "attrs_inline",
@@ -391,7 +412,6 @@ def mystmd_project(docs: Path) -> Project:
     missing = sorted(set(files_of(toc)) - set(documents))
     outside_toc = sorted({page.name for page in docs.glob("*.md")} - set(documents))
     return Project(
-        settings=MYSTMD_SETTINGS,
         documents=documents,
         notes=[
             rename_directive(docs, documents, "myst", EXAMPLE),
@@ -406,6 +426,53 @@ def mystmd_project(docs: Path) -> Project:
     )
 
 
+def write_project(
+    corpus: Corpus, project: Project, workspace: Path, _binary: Path, run: str
+) -> list[WarningEntry]:
+    """Writes the build of `corpus`, mystmd's, into its clone in `workspace`.
+
+    `run`, another text in each run, goes into both configuration files as a
+    comment. Every page is parsed with the one and rendered with the other, so
+    Bazel does both anew. Otherwise a build "from nothing" would copy the pages
+    from the disk cache that CI keeps between runs. Doing without that cache is no
+    way out: Bazel would compile rinx again, which it took from there.
+    """
+    docs = corpus.docs(workspace)
+    # Without the front page's name, each page outside the navigation would be
+    # taken for another one, and not reported.
+    front = f"{corpus.package}/index"
+    (docs / SITE_CONFIG).write_text(
+        f"# Run {run}\nproject = {json.dumps(corpus.title)}\nroot_doc = {json.dumps(front)}\n"
+    )
+    # TOML's booleans, numbers, basic strings and lists are JSON's.
+    settings = "".join(f"{name} = {json.dumps(it)}\n" for name, it in MYSTMD_SETTINGS.items())
+    (docs / PARSER_CONFIG).write_text(f"# Run {run}\n[myst]\n{settings}")
+    images = [f"**/*.{suffix}" for suffix in IMAGE_SUFFIXES]
+    rules = [
+        'load("@rinx//:defs.bzl", "rinx_library", "rinx_site")',
+        # Every file a page may read, or offer for download.
+        (
+            "FILES = glob(\n"
+            '    ["**/*"],\n'
+            f"    exclude = {json.dumps([*images, 'BUILD.bazel', SITE_CONFIG, PARSER_CONFIG])},\n"
+            ")"
+        ),
+        (
+            "rinx_library(\n"
+            '    name = "docs",\n'
+            f"    srcs = {json.dumps(project.documents, indent=4)},\n"
+            "    downloads = FILES,\n"
+            f"    images = glob({json.dumps(images)}, allow_empty = True),\n"
+            f'    parse_config = "{PARSER_CONFIG}",\n'
+            "    parse_data = FILES,\n"
+            ")"
+        ),
+        ('rinx_site(\n    name = "site",\n    config = "rinx.toml",\n    deps = [":docs"],\n)'),
+    ]
+    (docs / "BUILD.bazel").write_text("\n\n".join(rules) + "\n")
+    return []
+
+
 CORPORA = (
     Corpus(
         key="myst-parser",
@@ -415,6 +482,7 @@ CORPORA = (
         # Tag v5.2.1, the version rinx takes as its reference.
         revision="5b70dbfbbff3afaae0823621f65e322076e55ec8",
         prepare=myst_parser_project,
+        write=migrate_project,
         edited="syntax/tables.md",
         is_other_dialect=False,
     ),
@@ -425,90 +493,8 @@ CORPORA = (
         repo_url="https://github.com/jupyter-book/mystmd.git",
         revision="171a7ff3aad0f7ae78b635f64b779edf15639c88",
         prepare=mystmd_project,
+        write=write_project,
         edited="analytics.md",
         is_other_dialect=True,
     ),
 )
-
-
-# ── Written down for Bazel ────────────────────────────────────────────────────
-
-
-def toml_value(value: Setting) -> str:
-    """`value` as TOML writes it."""
-    if value is None:
-        return "{}"
-    if isinstance(value, bool | int | str):
-        # TOML's booleans, numbers and basic strings are JSON's.
-        return json.dumps(value, ensure_ascii=False)
-    if isinstance(value, Mapping):
-        pairs = (f"{json.dumps(key)} = {toml_value(item)}" for key, item in value.items())
-        return f"{{{', '.join(pairs)}}}"
-    return f"[{', '.join(toml_value(item) for item in value)}]"
-
-
-def parser_config(settings: Mapping[str, Setting]) -> str:
-    """The `rinx_parser.toml` with `settings` in its `[myst]` table."""
-    lines = (f"{name} = {toml_value(value)}" for name, value in settings.items())
-    return "\n".join(["[myst]", *lines]) + "\n"
-
-
-def write_project(corpus: Corpus, project: Project, workspace: Path, run: str) -> None:
-    """Writes the build of `corpus` into its clone in `workspace`.
-
-    `run`, another text in each run, goes into both configuration files as a
-    comment. Every page is parsed with the one and rendered with the other, so
-    Bazel does both anew. Otherwise a build "from nothing" would copy the pages
-    from the disk cache that CI keeps between runs. Doing without that cache is no
-    way out: Bazel would compile rinx again, which it took from there.
-    """
-    docs = corpus.docs(workspace)
-    exported = json.dumps(list(project.outside))
-    (docs.parent / "BUILD.bazel").write_text(f"exports_files({exported})\n")
-    # Without the front page's name, each page outside the navigation would be
-    # taken for another one, and not reported.
-    front = f"{corpus.package}/index"
-    (docs / "rinx.toml").write_text(
-        f"# Run {run}\nproject = {json.dumps(corpus.title)}\nroot_doc = {json.dumps(front)}\n"
-    )
-    (docs / PARSER_CONFIG).write_text(f"# Run {run}\n{parser_config(project.settings)}")
-    outside = [f"//{corpus.directory}:{name}" for name in project.outside]
-    images = [f"**/*.{suffix}" for suffix in IMAGE_SUFFIXES]
-    names = [inventory.name for inventory in project.inventories]
-    rules = [
-        'load("@rinx//:defs.bzl", "rinx_inventory", "rinx_library", "rinx_site")',
-        # Every file a page may read, or offer for download.
-        (
-            "FILES = glob(\n"
-            '    ["**/*"],\n'
-            f"    exclude = {json.dumps([*images, 'BUILD.bazel', 'rinx.toml', PARSER_CONFIG])},\n"
-            ")"
-        ),
-        *(
-            "rinx_inventory(\n"
-            f'    name = "{inventory.name}",\n'
-            f'    src = "//{INVENTORY_PACKAGE}:{inventory.name}.inv",\n'
-            f"    base_url = {json.dumps(inventory.base_url.rstrip('/') + '/')},\n"
-            ")"
-            for inventory in project.inventories
-        ),
-        (
-            "rinx_library(\n"
-            '    name = "docs",\n'
-            f"    srcs = {json.dumps(project.documents, indent=4)},\n"
-            "    downloads = FILES,\n"
-            f"    images = glob({json.dumps(images)}, allow_empty = True),\n"
-            f'    parse_config = "{PARSER_CONFIG}",\n'
-            f"    parse_data = FILES + {json.dumps(outside)},\n"
-            ")"
-        ),
-        (
-            "rinx_site(\n"
-            '    name = "site",\n'
-            '    config = "rinx.toml",\n'
-            f"    inventories = {json.dumps([f':{name}' for name in names])},\n"
-            '    deps = [":docs"],\n'
-            ")"
-        ),
-    ]
-    (docs / "BUILD.bazel").write_text("\n\n".join(rules) + "\n")
