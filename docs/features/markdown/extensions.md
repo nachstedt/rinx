@@ -215,6 +215,7 @@ Next to a name and classes, these options exist:
   project has that name.
 - `attrs_image`, the older extension for images alone, works too.
 
+(markdown-attrs-block)=
 ## attrs_block
 
 A line of its own in such braces is about the block below it:

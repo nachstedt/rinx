@@ -44,8 +44,16 @@ pub(crate) fn corpus(root: &Path) -> Vec<PathBuf> {
 /// Reads a file a directive names from beside the document, or beside the
 /// fragment that named it, as the parse action's loader does — so a document
 /// with `.. include::`s round-trips with its included files' table filled.
-struct DiskFiles {
+pub(crate) struct DiskFiles {
     document: String,
+}
+
+impl DiskFiles {
+    pub(crate) fn beside(document: &Path) -> Self {
+        Self {
+            document: document.to_string_lossy().into_owned(),
+        }
+    }
 }
 
 impl ParseFileLoader for DiskFiles {
@@ -70,9 +78,7 @@ enable_extensions = [
 /// `document` parsed as the build's parse action parses it.
 pub(crate) fn parse_from_disk(document: &Path) -> Parsed {
     let text = std::fs::read_to_string(document).expect("a readable document");
-    let files = DiskFiles {
-        document: document.to_string_lossy().into_owned(),
-    };
+    let files = DiskFiles::beside(document);
     let ctx = ParseCtx::new(Domain::Py, &files);
     rinx_parser::parse(&files.document, &text, &ctx)
 }

@@ -6,13 +6,22 @@ Single backquotes
 Text in single backquotes, with no role, gets the *default role*. That is the
 title of a book or another work, unless you choose another one.
 
-.. rst-example::
+In Markdown, single backquotes stand for :ref:`code <inline-markup>`, so there is no
+default role. Name the role instead:
 
-   `The Apple Grower` is on the shelf.
+.. markup-example::
 
-``:title-reference:``, ``:title:`` and ``:t:`` are names for the same role.
+   .. rst-example::
 
-The role may also stand after the text:
+      `The Apple Grower` is on the shelf.
+
+   .. myst-example::
+
+      {title}`The Apple Grower` is on the shelf.
+
+``title-reference``, ``title`` and ``t`` are names for the same role.
+
+In reStructuredText, the role may also stand after the text:
 
 .. rst-example::
 
@@ -21,9 +30,10 @@ The role may also stand after the text:
 Another default for a page
 --------------------------
 
-``.. default-role::`` takes the name of any role, even one :ref:`of your own
+The ``default-role`` directive takes the name of any role, even one :ref:`of your own
 <roles>`. It holds for the rest of the page. Without a name, it goes back to the
-title of a work. A name that no role has is reported, and changes nothing:
+title of a work. A name that no role has is reported, and changes nothing.
+In Markdown, the directive has no effect.
 
 .. rst-example::
 

@@ -3,16 +3,18 @@
 Quotations and line blocks
 ==========================
 
-Quote somebody by indenting the text. Keep the line breaks of a poem or an
-address with a bar before each line.
+Quote somebody by indenting the text, or in Markdown with a ``>`` before each line.
+Keep the line breaks of a poem or an address with a bar before each line.
 
 .. _block-quotes:
 
 Quotations
 ----------
 
-Indented text is a quotation. A last paragraph that starts with ``--`` says who
-said it:
+In reStructuredText, indented text is a quotation. In Markdown, four spaces would
+make it code. A last paragraph that starts with ``--`` says who
+said it. In Markdown, that takes the extension
+:ref:`attrs_block <markdown-attrs-block>`.
 
 .. rst-example::
 
@@ -25,28 +27,41 @@ said it:
 
 A quotation can contain lists, notes and other quotations:
 
-.. rst-example::
+.. markup-example::
 
-   From the cellar book:
+   .. rst-example::
 
-      Two things make good cider:
+      From the cellar book:
 
-      - apples,
-      - patience.
+         Two things make good cider:
 
-         Patience above all.
+         - apples,
+         - patience.
 
-      -- Uncle Albert
+            Patience above all.
 
-A list that you indent for looks becomes a quotation as well, so start lists at
-the left.
+   .. myst-example::
+
+      From the cellar book:
+
+      > Two things make good cider:
+      >
+      > - apples,
+      > - patience.
+      >
+      >   > Patience above all.
+
+In reStructuredText, a list that you indent for looks becomes a quotation as
+well, so start lists at the left.
 
 .. _line-blocks:
 
 Lines that keep their breaks
 ----------------------------
 
-A ``|`` before each line keeps the lines apart, as in a poem or an address:
+A ``|`` before each line keeps the lines apart, as in a poem or an address.
+Markdown has no such block. A backslash at the end of a line keeps the break there
+(see :ref:`markdown-text`).
 
 .. rst-example::
 

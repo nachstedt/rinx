@@ -5,33 +5,62 @@ Lists
 
 A line that starts with a bullet or a number is an item of a list.
 
-.. rst-example::
+.. markup-example::
 
-   - Apples
+   .. rst-example::
 
-     - Braeburn
-     - Topaz
+      - Apples
 
-   - Pears
+        - Braeburn
+        - Topaz
 
-   1. Pick.
-   2. Press.
-   3. Wait.
+      - Pears
 
-A list needs a blank line above and below. Between its items, blank lines are up
-to you. Everything that belongs to an item lines up with the item's text, be it
+      1. Pick.
+      2. Press.
+      3. Wait.
+
+   .. myst-example::
+
+      - Apples
+        - Braeburn
+        - Topaz
+      - Pears
+
+      1. Pick.
+      2. Press.
+      3. Wait.
+
+In reStructuredText, a list needs a blank line above and below, also one inside
+another list. In Markdown, a nested list needs none. Between the items, blank lines
+are up to you. Everything that belongs to an item lines up with the item's text, be it
 a second paragraph, a note, a table or a list of its own:
 
-.. rst-example::
+.. markup-example::
 
-   1. Pick the apples.
+   .. rst-example::
 
-      Leave those with wasps in them.
+      1. Pick the apples.
 
-      .. tip:: Go early in the morning.
+         Leave those with wasps in them.
 
-   2. Press them, all on
-      the same day.
+         .. tip:: Go early in the morning.
+
+      2. Press them, all on
+         the same day.
+
+   .. myst-example::
+
+      1. Pick the apples.
+
+         Leave those with wasps in them.
+
+         ```{tip}
+         Go early in the morning.
+         ```
+
+      2. Press them, all on
+         the same day.
 
 Bullets
 -------
@@ -43,7 +72,10 @@ Numbers
 -------
 
 A list can be numbered with digits, letters or Roman numerals. The number may
-end in a full stop or a parenthesis, or stand between two:
+end in a full stop or a parenthesis, or stand between two. Markdown has only
+digits, with a full stop or a parenthesis behind them. For letters and Roman
+numerals, it needs the extension :ref:`attrs_block
+<markdown-attrs-block>`.
 
 .. rst-example::
 
@@ -59,34 +91,59 @@ end in a full stop or a parenthesis, or stand between two:
    A. Cellar
    B. Barn
 
-``#.`` counts for you. To start with another number, write it at the first
-item. The build then warns, in case it was a mistake:
+``#.`` counts for you. In Markdown, only the first number matters, so you can
+write ``1.`` each time. To start with another number, write it at the first item.
+In reStructuredText the build then warns, in case it was a mistake:
 
-.. rst-example::
+.. markup-example::
 
-   #. Pick
-   #. Press
-   #. Wait
+   .. rst-example::
 
-   .. noqa: list.enumerated-start-not-one
+      #. Pick
+      #. Press
+      #. Wait
 
-   7. Bottle
-   #. Drink
+      After a month:
 
-A line of text that happens to start with a number or an initial is no list if
-the next line goes on without indentation:
+      .. noqa: list.enumerated-start-not-one
 
-.. rst-example::
+      7. Bottle
+      #. Drink
 
-   A. Smith planted the first tree.
-   It still stands.
+   .. myst-example::
 
-If there is no next line, write ``\A. Smith``.
+      1. Pick
+      1. Press
+      1. Wait
+
+      After a month:
+
+      7. Bottle
+      8. Drink
+
+In reStructuredText, a line of text that happens to start with a number or an
+initial is no list if the next line goes on without indentation:
+
+.. markup-example::
+
+   .. rst-example::
+
+      A. Smith planted the first tree.
+      It still stands.
+
+   .. myst-example::
+
+      A. Smith planted the first tree.
+      It still stands.
+
+If there is no next line, write ``\A. Smith``. In Markdown, a letter never starts a
+list, but a number does, whatever the next line is: write ``7\. June``.
 
 Definitions
 -----------
 
-A term, and below it, indented, what it means:
+A term, and below it, indented, what it means. Markdown needs the extension
+``deflist`` for this (see :ref:`markdown-extensions`).
 
 .. rst-example::
 
@@ -107,7 +164,7 @@ Command-line options
 --------------------
 
 Options and their descriptions, at least two spaces apart. A description may
-also start on the next line, indented:
+also start on the next line, indented. Markdown has no such list.
 
 .. rst-example::
 
@@ -123,8 +180,8 @@ also start on the next line, indented:
 
        And then some more.
 
-To document a program with options that you can link to, use ``.. option::`` (see
-:doc:`../domains/command_options`).
+To document a program with options that you can link to, use the ``option``
+directive (see :doc:`../domains/command_options`).
 
 Differences from Sphinx
 -----------------------

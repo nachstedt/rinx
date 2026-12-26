@@ -133,7 +133,7 @@ details of a single construct belong in its ADR.
 ## Build, examples and documentation
 
 - Give every new feature a page under `docs/features/` with an example of each variant, and a row in the overview of supported features.
-- Show an example's source beside its result.
+- Show an example's source beside its result, in reStructuredText and in Markdown wherever both can express it.
 - Recommend the construct made for a purpose, not a workaround; where rinx lacks it, prefer adding it.
 - Take over the name an established Sphinx extension already uses for a directive.
 - Derive a target's inputs from the targets it depends on rather than repeating them; give data a target reads its own attribute, named after when the build reads it.
