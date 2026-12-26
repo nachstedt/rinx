@@ -92,14 +92,13 @@ fn test_term_ids_depend_on_the_terms_of_the_page_alone() {
 #[test]
 fn test_equation_ids_depend_on_the_equations_of_the_page_alone() {
     // Given — a section and a label written first, two equations asking
-    // for one id, one of them defined again, and one written without id
+    // for one id, one of them defined again
     let nodes = vec![
         heading("Equation 0"),
         label("equation a b"),
         equation("a_b", false),
         equation("a b", false),
         equation("a_b", false),
-        equation("raw", true),
     ];
 
     // When
@@ -110,7 +109,6 @@ fn test_equation_ids_depend_on_the_equations_of_the_page_alone() {
     let id = |label: &str| equation(label).map(|equation| equation.id.as_str());
     assert_eq!(id("a_b"), Some("equation-a-b"));
     assert_eq!(id("a b"), Some("equation-0"));
-    assert_eq!(id("raw"), None);
     assert_eq!(section_ids(&nodes), ["equation-0-1"]);
     assert_eq!(target_id(&nodes, "equation a b"), "equation-a-b-1");
 }
@@ -125,17 +123,17 @@ fn test_a_label_gives_way_to_a_definition_of_a_predictable_id() {
 }
 
 #[test]
-fn test_a_nowrap_equation_takes_no_id() {
-    // Given — it is written without one.
+fn test_a_nowrap_equation_takes_its_id() {
+    // Given
     let nodes = vec![heading("Equation euler"), equation("euler", true)];
 
     // When / Then
-    assert_eq!(section_ids(&nodes), ["equation-euler"]);
+    assert_eq!(section_ids(&nodes), ["equation-euler-1"]);
 }
 
 #[test]
 fn test_equations_are_numbered_in_document_order() {
-    // Given — one in a note, one defined again, and some without a number
+    // Given — one in a note, one defined again, and one without a number
     let note = Node::directive(Directive::Admonition {
         kind: AdmonitionKind::Note,
         title: None,
@@ -159,7 +157,10 @@ fn test_equations_are_numbered_in_document_order() {
         .equations()
         .map(|(label, equation)| (label.as_str(), equation.number))
         .collect();
-    assert_eq!(numbers, [("first", 1), ("last", 4), ("nested", 2)]);
+    assert_eq!(
+        numbers,
+        [("first", 1), ("last", 5), ("nested", 2), ("raw", 3)]
+    );
 }
 
 #[test]

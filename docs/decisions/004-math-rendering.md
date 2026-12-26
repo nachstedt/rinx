@@ -78,12 +78,18 @@ equations (`a_b` and `a b` ask for one id), so a link cannot derive it from the
 label.
 
 One visible edge follows from converting each block independently: under
-`:nowrap:`, a self-numbering environment such as `align` restarts its own count
-in every directive. Sphinx's MathJax would continue it across the page.
+`:nowrap:` without a label, a self-numbering environment such as `align` restarts
+its own count in every directive. Sphinx's MathJax would continue it across the
+page.
+
+An equation of which rinx writes the number is converted with
+`TaggingStrategy::None`, which leaves out the number `math-core` would add for an
+environment in it. That holds for a labelled `:nowrap:` equation too: Sphinx
+counts it and `:eq:` links it, but its page shows no number beside it, so that
+nobody could tell which equation `(3)` is. rinx shows it.
 
 An environment that Markdown writes without a directive (`amsmath`, ADR-054) has a
-number from rinx though it has no label, so it is converted with
-`TaggingStrategy::None`, which leaves out the number `math-core` would add. The
+number from rinx though it has no label. The
 `.ast` says so with `is_numbered`. No label means that nothing outside the page can
 name it, so its number is not in the index: the page asks `DocumentAnchors` again.
 

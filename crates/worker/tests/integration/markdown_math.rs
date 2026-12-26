@@ -90,6 +90,31 @@ fn test_equations_are_linked_from_and_to_either_format() {
 }
 
 #[test]
+fn test_a_labelled_equation_with_its_own_environment_is_numbered_in_either_format() {
+    // Given
+    let body = ":label: raw\n:nowrap:\n\n\\begin{align}\na\n\\end{align}\n";
+    let markdown = format!("```{{math}}\n{body}```\n\n$$b$$ (last)\n\n{{eq}}`raw` [](#raw)\n");
+    let rst = format!(
+        ".. math::\n   {}\n\n.. math:: b\n   :label: last\n\n:eq:`raw` :any:`raw`\n",
+        body.trim_end().replace('\n', "\n   ")
+    );
+
+    for (path, source) in [("a.md", markdown), ("a.rst", rst)] {
+        // When
+        let (pages, found) = site(&[(path, &source)]);
+
+        // Then — the environment writes no number of its own
+        assert_eq!(found, Vec::<String>::new());
+        let texts = links(&pages[0]).into_iter().map(|(_, text)| text);
+        assert_eq!(texts.collect::<Vec<_>>(), ["(1)", "(1)"], "{path}");
+        assert!(pages[0].contains("id=\"equation-raw\""), "{}", pages[0]);
+        let number = "<span class=\"eqno\">(2)<a class=\"headerlink\" href=\"#equation-last\"";
+        assert!(pages[0].contains(number), "{}", pages[0]);
+        assert_eq!(pages[0].matches("(1)").count(), 3, "{}", pages[0]);
+    }
+}
+
+#[test]
 fn test_a_link_to_an_equation_shows_the_text_of_its_own() {
     // Given / When
     let (pages, found) = site(&[("a.md", "$$x$$ (one)\n\n[that *one*](#one)\n")]);

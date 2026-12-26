@@ -319,12 +319,10 @@ pub enum Directive {
         /// with no extra conversion.
         label: Option<Named<TargetName>>,
         /// `:nowrap:` — the author supplies their own LaTeX environment, so
-        /// nothing may be wrapped around the body. Suppresses equation
-        /// numbering too, matching Sphinx.
+        /// nothing may be wrapped around the body.
         nowrap: bool,
         /// Whether it has a number without having a label, as `\begin{align}`
-        /// has in Markdown. A labelled one but for a `:nowrap:` one has a
-        /// number too: see [`DocumentAnchors::equation`](crate::DocumentAnchors::equation).
+        /// has in Markdown. A labelled one has a number too: see [`DocumentAnchors::equation`](crate::DocumentAnchors::equation).
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         is_numbered: bool,
         /// `:class:` — space-separated class names, already split.
