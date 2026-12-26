@@ -13,7 +13,7 @@ use crate::support::{Files, for_each_directive, schema};
 
 /// What a text becomes.
 struct Outcome {
-    /// Its nodes, without what differs between twins.
+    /// Its metadata and nodes, without what differs between twins.
     nodes: String,
     /// The codes of its diagnostics, and whether a comment silences each.
     codes: Vec<(&'static str, bool)>,
@@ -25,7 +25,7 @@ struct Outcome {
 fn outcome(path: &str, text: &str, schema: &EntitySchema) -> Outcome {
     let ctx = ParseCtx::new(Domain::Py, &Files).with_schema(schema);
     let document = parse(path, text, &ctx).document;
-    let mut nodes = serde_json::to_value(&document.nodes).expect("the nodes serialize");
+    let mut nodes = serde_json::json!([document.metadata, document.nodes]);
     strip(&mut nodes);
     // Only what is quoted from RST: a page quotes in its own format.
     if SourceFormat::of_path(path) == Some(SourceFormat::Rst) {

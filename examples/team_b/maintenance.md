@@ -41,7 +41,8 @@ too, which reStructuredText does not allow, and in a table:
 
 % noqa: link.broken-ref
 
-The minutes of the last time are {ref}`not written yet <maintenance-minutes>`.
+The minutes of the last time are {ref}`not written yet <maintenance-minutes>`,
+those of the time before {doc}`are <maintenance_minutes>`.
 
 ````{dropdown} What we do meanwhile
 :color: info

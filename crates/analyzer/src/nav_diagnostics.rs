@@ -13,7 +13,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use rinx_ast::{Diagnostic, DiagnosticCode};
+use rinx_ast::{Diagnostic, DiagnosticCode, SourceFormat};
 use rinx_index::ProjectIndex;
 
 use super::document_analysis::DocumentAnalysis;
@@ -102,11 +102,7 @@ pub(super) fn collect_nav_diagnostics(
                 .or_default()
                 .push(Diagnostic::at(
                     DiagnosticCode::ToctreeOrphanDocument,
-                    format!(
-                        "Document '{path}' is not included in any toctree, so it is unreachable \
-                         from the navigation. Add it to one, or write ':orphan:' at the top \
-                         of the file."
-                    ),
+                    orphan_message(path),
                     // The problem is the *absence* of a line, in a different
                     // file, so there is no position to point at. Reporting none
                     // is better than inventing one.
@@ -122,6 +118,18 @@ pub(super) fn collect_nav_diagnostics(
             diagnostics,
         })
         .collect()
+}
+
+/// What is said about the unreachable document at `path`, in terms of its format.
+fn orphan_message(path: &str) -> String {
+    let remedy = match SourceFormat::of_path(path) {
+        Some(SourceFormat::Markdown) => "'orphan: true' in the front matter",
+        _ => "':orphan:' at the top",
+    };
+    format!(
+        "Document '{path}' is not included in any toctree, so it is unreachable from the \
+         navigation. Add it to one, or write {remedy} of the file."
+    )
 }
 
 /// Whether `doc` should be reported as unreachable.
@@ -174,6 +182,16 @@ mod tests {
             .iter()
             .flat_map(|entry| entry.diagnostics.iter().map(|d| d.code))
             .collect()
+    }
+
+    #[test]
+    fn test_orphan_message_gives_the_remedy_of_the_format() {
+        // Given / When / Then
+        assert!(orphan_message("a.rst").ends_with("write ':orphan:' at the top of the file."));
+        assert!(
+            orphan_message("a.md")
+                .ends_with("write 'orphan: true' in the front matter of the file.")
+        );
     }
 
     #[test]

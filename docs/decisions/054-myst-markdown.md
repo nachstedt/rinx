@@ -192,6 +192,29 @@ there are any.
 | `![alt](file)` | `InlineNode::InlineImage`, in its paragraph |
 | Front matter | the document's metadata, as a leading field list is |
 
+**Front matter.** `render_front_matter` makes a field list of the YAML, which
+docutils and Sphinx then read as any other. rinx has the metadata of a document
+as texts, so each value becomes the text it has there: `str()` of a scalar,
+`json.dumps()` of anything else. The types are those of PyYAML, which reads YAML
+1.1: `yes` is `True`, `1.50` is `1.5` and `1:30` is `90`. `front_matter/` keeps
+them, and where each value stands, for the settings that will be read from it.
+
+- An abstract and a dedication stay on the page, as in RST, and their text is
+  Markdown.
+- The keys `myst`, `substitutions` and `html_meta` set up MyST-Parser. Until a
+  step reads them they are `markdown.unsupported`, with their lines shown.
+  `mystnb` is passed over, as by MyST-Parser.
+- YAML with a mistake is reported where the mistake is
+  (`front-matter.invalid-yaml`) and shown in full; the page below it is read.
+- A value may stand for at most 100,000 others, MyST-Parser's own limit, and
+  all of them together for 16 MB, since a few aliases can stand for billions.
+  An alias shares the value it names, whose size is known without writing it out.
+  Lists and mappings may nest 100 deep. The names of values may have 1 MB more
+  than the text, since an alias or a `<<` repeats a long one.
+- The front matter of an included file is dropped. It is about that file alone.
+- An `{eval-rst}` at the head of the document may start with the field list
+  instead, as with Sphinx.
+
 ### 3. `ParseCtx` knows the format of the lines being read
 
 `ParseCtx` gains a `format: SourceFormat` (its field `syntax` is already taken
@@ -621,6 +644,19 @@ refused field is reported and left out rather than failing.
 22. The content of a directive may start with `---`, below a blank line or the
     options. MyST-Parser takes that for front matter and drops all up to the next
     `---` without a word.
+23. Front matter that is no YAML or no mapping is shown on the page, and so is a
+    field that is too large. MyST-Parser leaves them out. Text beside the `---`
+    above it, which it drops without a word, is shown and reported.
+24. What only YAML 1.2 allows is read, such as `...` on the first line or a tab
+    between two values. Sphinx reports a malformed document. The tags `!!binary`,
+    `!!omap` and `!!pairs` are refused: a text is all a field can hold.
+    The other way round, YAML 1.2 and `saphyr-parser` refuse some of what PyYAML
+    reads: a quoted text, list or mapping that goes on at the start of a line
+    (indenting the line helps), a comment right behind a `]` or `}` (`[a]#c`), an
+    emoji written as two escapes (`"\ud83d\ude00"`), and a `?` with no name
+    behind it. The page says so and shows the front matter.
+25. The text of an `Abstract` is Markdown as that of an `abstract` is. MyST-Parser
+    compares the names by case and docutils does not, so there it is code.
 
 ## Alternatives considered
 
@@ -652,6 +688,26 @@ works, for a tree that says little (section 1).
 would read the directory, and a page's `.ast` would change when another file is
 added.
 
+**A YAML crate that gives values** (checked 2026-12-24). What reads front matter
+has to give the types of YAML 1.1, the place of every value for a diagnostic,
+and an alias without a copy of what it names.
+
+- **`saphyr-parser` 0.4.1** (MIT or Apache-2.0, released November 2026) gives
+  events with their places and leaves types and aliases to us. It does not
+  recurse, and limits how deep `[` may nest. It is the one used: the types are
+  a few hundred lines ported from PyYAML, and only the syntax can differ. It is
+  young, with a dozen releases since October 2026, three of them breaking, so
+  only `front_matter/compose.rs` uses it.
+- **`saphyr`** and **`serde-saphyr`** give values with types of their own choice,
+  after YAML 1.2, where `yes` is a text. An alias is copied out.
+- **`granit-parser`**, beneath `serde-saphyr`, gives events as well, but is three
+  times the code.
+- **`yaml-rust2`**, which `saphyr` was forked from, says where an event starts
+  but not where it ends, and gains nothing over the fork.
+- **`serde_yaml`** is deprecated, and `serde_yaml_ng` had no release since 2024.
+- **The reader of directive options** (`fence_block/yaml`) knows one level of
+  `name: value`, no lists. MyST-Parser has two readers as well.
+
 ## Consequences
 
 - Every directive and role works in `.md` when it works in `.rst`. A new one
@@ -659,11 +715,8 @@ added.
 - The `.ast` of an RST document does not change for nested inline content, and
   neither does its HTML: content that is one text, all that RST writes in
   emphasis or a link, is stored as a string, and only other content as a list.
-- A YAML reader is needed for front matter. `serde_yaml` is deprecated;
-  `saphyr` and `serde-saphyr` are maintained under MIT or Apache-2.0. PyYAML
-  reads YAML 1.1, where `yes` is a boolean, and aliases can expand
-  exponentially, so step 11 compares the crates on both points and records its
-  choice here.
+- The parser depends on `saphyr-parser` for front matter (see above), which
+  brings `arraydeque`; `thiserror` was there.
 - A project mixing formats can move one page at a time.
 - MyST-Parser's `{figure-md}` directive and `{sub-ref}` role are not in the
   registries rinx has, and are reported as unknown until the parity audit

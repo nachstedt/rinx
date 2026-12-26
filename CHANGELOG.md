@@ -18,8 +18,9 @@ incompatible ways.
   its options as `:name: value` or in a YAML block, and `{eval-rst}` holds
   reStructuredText. So does every role, as `` {ref}`name` ``, and a
   `% noqa: code` comment suppresses diagnostics as `.. noqa: code` does. Front
-  matter, targets and links to other pages do not work yet: they are reported as
-  `markdown.unsupported` and shown as written.
+  matter holds the settings of a page, such as `orphan: true`. Targets and links
+  to other pages do not work yet: they are reported as `markdown.unsupported` and
+  shown as written.
 - Every site has a search, as Sphinx sites do. `Ctrl+K` or `/` opens it on any
   page, and `search.html` lists all results. It finds pages, sections, glossary
   terms, API names, options, entities and index entries by name, and pages by

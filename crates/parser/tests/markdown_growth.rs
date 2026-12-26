@@ -82,6 +82,7 @@ fn test_time_grows_with_the_length_of_the_text() {
         ("paragraphs", "", "a\n\n"),
         ("headings", "", "# a\n\n### b\n\n"),
         ("breaks", "", "***\n\n"),
+        ("front matter without an end", "---\n", "a#: b\n"),
         ("items with blank lines", "", "- a\n\n\n"),
         ("quotes with blank lines", "", "> a\n>\n>\n\n"),
         (
@@ -136,14 +137,78 @@ fn test_time_grows_with_the_length_of_the_text() {
     ];
 
     for (name, before, repeated) in cases {
-        let length = 1500 / repeated.len();
-        let texts = [length, length * FACTOR as usize]
-            .map(|count| format!("{before}{}", numbered(repeated, count)));
-
-        // When
-        let [short, long] = shortest_times(&texts);
-
-        // Then
-        assert!(long < short * LIMIT, "{name}: {short:?} and {long:?}");
+        assert_linear(name, |count| {
+            format!("{before}{}", numbered(repeated, count / repeated.len()))
+        });
     }
+}
+
+#[test]
+fn test_time_grows_with_the_length_of_front_matter() {
+    // Given — what is repeated, and what stands once before and behind it
+    let cases = [
+        ("fields", "", "a#: b\n", ""),
+        ("refused fields", "", "a#: &a# [*a#]\n", ""),
+        ("refused fields on one line", "{", "a#: &a# [*a#], ", "}"),
+        ("a list", "a: [", "b, ", "]"),
+        ("mappings in a list", "a:\n", "- b: c\n", ""),
+        ("lists without an end", "a: ", "[", ""),
+        ("mappings without an end", "", "{a: ", ""),
+        ("mappings without a value", "a: ", "? ", ""),
+        ("lists in one line", "", "- ", ""),
+        ("a long text", "abstract: |\n", "  b *c*\n", ""),
+        ("a folded text", "abstract: >\n", "  b *c*\n", ""),
+        ("a long line", "abstract: ", "b {c}`d` ", ""),
+        ("a quoted text", "a: \"", "\\n\\\n ", "\""),
+        ("a quoted text without an end", "a: '", "''\n ", ""),
+        ("a plain text on many lines", "a:\n", "  b\n", ""),
+        ("comments", "", "# a\n", "a: b\n"),
+        ("blank lines", "a: b\n", "\n", "c: d\n"),
+        ("anchors", "a: b\n", "a#: &b [*b]\n", ""),
+        ("aliases", "a: &a {b: c}\n", "a#: *a\n", ""),
+        ("merged mappings", "a: &a {b: c}\n", "a#: {<<: *a}\n", ""),
+        ("equal names", "", "a: b\n", ""),
+        ("tags", "a:\n", "- !!str b\n", ""),
+        ("digits", "a: ", "9", ""),
+        ("documents", "", "a: b\n--- \n", ""),
+    ];
+
+    // A long name, and how it is used again.
+    let long_names = [
+        ("aliases of a long name", "{&a ", ": 1, ", "*a : 2, ", "}"),
+        (
+            "merging a long name",
+            "m: &m {",
+            ": 1}\ny: {<<: [",
+            "*m, ",
+            "]}",
+        ),
+    ];
+
+    for (name, before, behind_name, repeated, behind) in long_names {
+        assert_linear(name, |count| {
+            let long = "K".repeat(count / 2);
+            let repeated = repeated.repeat(count / 2 / repeated.len());
+            format!("---\n{before}{long}{behind_name}{repeated}{behind}\n---\n\nx\n")
+        });
+    }
+    for (name, before, repeated, behind) in cases {
+        assert_linear(name, |count| {
+            let repeated = numbered(repeated, count / repeated.len());
+            format!("---\n{before}{repeated}{behind}\n...\n\nx\n")
+        });
+    }
+}
+
+/// Checks that the time of a text of a length, which `text` makes, grows with
+/// it.
+fn assert_linear(name: &str, text: impl Fn(usize) -> String) {
+    // Given
+    let texts = [1500, 1500 * FACTOR as usize].map(text);
+
+    // When
+    let [short, long] = shortest_times(&texts);
+
+    // Then
+    assert!(long < short * LIMIT, "{name}: {short:?} and {long:?}");
 }

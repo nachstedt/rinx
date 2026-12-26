@@ -362,10 +362,24 @@ diagnostic_codes! {
     InlineDepthExceeded => "inline.depth-exceeded",
 
     // --- Markdown ----------------------------------------------------------
-    /// Markdown markup this build knows but does not implement yet: front
-    /// matter, a `(label)=` target or a link to anything but a web or mail
-    /// address. It is shown as written.
+    /// Markdown markup this build knows but does not implement yet: a
+    /// `(label)=` target, a link to anything but a web or mail address, or the
+    /// front matter keys `myst`, `substitutions` and `html_meta`. It is shown as
+    /// written.
     MarkdownUnsupported => "markdown.unsupported",
+    /// The front matter of a Markdown document is not valid YAML, so none of
+    /// its fields count. It is shown as written. Some YAML that Sphinx reads is
+    /// refused as well: indent the lines on which a quoted text, a list or a
+    /// mapping goes on, and put a blank before a comment.
+    FrontMatterInvalidYaml => "front-matter.invalid-yaml",
+    /// The front matter of a Markdown document is no mapping of names to
+    /// values, such as `orphan: true`, or is empty. It has no effect.
+    FrontMatterNotAMapping => "front-matter.not-a-mapping",
+    /// A part of a Markdown document's front matter that is left out and shown
+    /// as written: a value that is too large, holds itself or has a date as the
+    /// name of a value in it, the text beside the dashes above the front
+    /// matter, or front matter in a list item.
+    FrontMatterDropped => "front-matter.dropped",
     /// A footnote, or a reference to one, which this build does not implement.
     /// It is shown as written.
     FootnoteUnsupported => "footnote.unsupported",

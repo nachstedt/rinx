@@ -48,7 +48,8 @@ impl Slice<'_> {
     }
 
     /// The slice without the ASCII whitespace at its start.
-    fn trimmed_start(self) -> Self {
+    #[must_use]
+    pub fn trimmed_start(self) -> Self {
         let text = self.text.trim_start_matches(ASCII_TRIM);
         Self {
             // ASCII only, so bytes are characters.

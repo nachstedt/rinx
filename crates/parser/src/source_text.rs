@@ -62,6 +62,7 @@ mod tests {
         // Given
         let texts = [
             ("a.rst", ":orphan:\n\nTitle :nope:`x`\n================\n"),
+            ("a.md", "---\norphan: true\nb: *c\n---\n\n# T\n"),
             ("a.md", "# Title [a][] <!-- b -->\n\n~~~{nope}\n~~~\n"),
         ];
 

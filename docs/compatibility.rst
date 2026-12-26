@@ -902,9 +902,8 @@ MyST Markdown
 A document whose name ends in ``.md`` is read as `MyST Markdown
 <https://myst-parser.readthedocs.io/>`__, as MyST-Parser reads it for Sphinx. It
 can stand beside ``.rst`` documents, in the same library and in the same toctree.
-This is new, and front matter, targets and Markdown links between pages do not
-work yet. What is
-missing is reported, and shown on the page as you wrote it.
+This is new, and targets and Markdown links between pages do not work yet. What
+is missing is reported, and shown on the page as you wrote it.
 
 .. list-table::
    :header-rows: 1
@@ -965,8 +964,18 @@ missing is reported, and shown on the page as you wrote it.
      - ✅
      - - An addition of rinx. An HTML comment suppresses nothing.
    * - Front matter
-     - ❌
-     -
+     - 🔶
+     - - Its fields are what a field list at the head of a reStructuredText
+         document is: ``orphan: true`` or ``no-search: true`` works.
+       - An ``abstract`` and a ``dedication`` stay on the page, as their text.
+       - The keys ``myst``, ``substitutions`` and ``html_meta`` are reported.
+       - Front matter that is no valid YAML is shown as you wrote it. Sphinx
+         leaves it out.
+       - The YAML is read as YAML 1.2, with the values of YAML 1.1. A few things
+         only Sphinx reads are reported: a quoted text, list or mapping that goes
+         on at the start of a line (indent that line), ``[a]#comment``, and an
+         emoji written as two ``\u`` escapes. A few things only YAML 1.2 allows
+         are read, such as a tab between two values.
    * - Targets (``(name)=``) and links to pages, headings and files
      - ❌
      -

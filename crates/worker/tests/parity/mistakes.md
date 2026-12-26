@@ -1,3 +1,12 @@
+--- # a note beside the dashes
+title: Mistakes
+myst:
+  enable_extensions: [dollarmath]
+own: &own [*own]
+abstract: |
+  An abstract with ä before {nonesuch}`a role`
+---
+
 # Mistakes in Markdown
 
 ### A level left out

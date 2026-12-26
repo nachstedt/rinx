@@ -30,8 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9, #10.
-- **Next: #11, roles, comments and `noqa`.**
+- **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11.
+- **Next: #12, links and targets.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -129,7 +129,7 @@ in linear time.
 
 From here on, inserting lines above a document's text must change nothing in
 its `.ast` but the positions allowed there. Until step 12, markup that is not
-lowered yet (roles, front matter, `(label)=`, links to pages) is shown as
+lowered yet (`(label)=`, links to pages) is shown as
 written and reported, never dropped.
 
 ### 9. Plain Markdown pages, end to end ✅ (PR #750, PR #751, PR #755, PR #756, PR #757)
@@ -191,7 +191,7 @@ The lowering and what follows it:
   and why. Each later step shortens the list and adds the files about its syntax
 - The CPython benchmark shows RST is no slower
 
-### 10. Directives ✅
+### 10. Directives ✅ (PR #762 and PR #763)
 
 - Backtick and tilde fences; `:option:` lines and `---` blocks, ported from
   `options.py`; nesting; `{eval-rst}`, whose positions are right with tabs
@@ -206,7 +206,7 @@ The lowering and what follows it:
 - MyST-Parser's fixtures for directives and options run in
   `crates/parser/tests/myst_fixtures.rs` and `fence_block/fixture_tests.rs`
 
-### 11. Roles, comments and `noqa`
+### 11. Roles, comments, `noqa` and front matter ✅
 
 - All roles, through the twin test
 - A role's name follows MyST's grammar, `[a-zA-Z0-9_\-+:]+`: `resolve_role`
@@ -214,7 +214,10 @@ The lowering and what follows it:
 - The lowering records a role's tokens and the ignored roles itself:
   `record_inline_syntax` reads them off the RST markup
 - `% noqa: code`
-- Front matter as document metadata (`orphan`, …), and the YAML reader
+- Front matter as document metadata (`orphan`, …), and the YAML reader:
+  `front_matter::read_yaml` keeps the type and the place of each value, for the
+  overrides of step 14 and the substitutions of step 16. Until then the keys
+  `myst`, `substitutions` and `html_meta` are `markdown.unsupported`
 
 ### 12. Links and targets
 

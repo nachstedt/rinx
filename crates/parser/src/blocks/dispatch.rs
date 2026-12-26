@@ -328,8 +328,8 @@ fn read_rst(
 ///
 /// It is read as a document of its own whose titles lie below the section open
 /// in `section_levels`, but has the roles, substitutions and targets of the
-/// document around it. A default role it sets ends with it, as docutils has
-/// one for each text.
+/// document around it, whose metadata it may start with. A default role it sets
+/// ends with it, as docutils has one for each text.
 pub(crate) fn parse_embedded_rst(
     input: &str,
     written: &EmbeddedText<'_>,
@@ -338,7 +338,9 @@ pub(crate) fn parse_embedded_rst(
     ctx: &ParseCtx<'_>,
 ) -> Vec<Node> {
     let expansion = expand_tabs(input, TabWidth::DEFAULT);
-    let ctx = ctx.with_document_head(None);
+    // An included file's metadata is no document's.
+    let head = ctx.document_head().filter(|head| !head.is_discarding());
+    let ctx = ctx.with_document_head(head);
     let ctx = ctx.embedded(SourceFormat::Rst, &expansion.columns, written);
     let input = vertical_whitespace_as_spaces(&expansion.text);
     let lines: Vec<&str> = input.lines().collect();

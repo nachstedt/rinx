@@ -1,0 +1,79 @@
+What a document says about itself at its head.
+
+%%% settings for one page
+:orphan: True
+:tocdepth: 2
+:nosearch: True
+:no-search:
+
+Text
+%%%
+---
+orphan: true
+tocdepth: 2
+nosearch: yes
+no-search: ""
+---
+
+Text
+
+%%% texts and other types
+:title: A *title*: with "quotes"
+:version: 1.5
+:date: 2024-02-29
+:updated: 2024-02-29 08:00:00+02:00
+:tags: ["a", 1, null, true]
+:map: {"a": {"b": 0.1}}
+:a key: b
+        c
+
+=======
+Heading
+=======
+%%%
+---
+title: 'A *title*: with "quotes"'
+version: 1.50
+date: 2024-02-29
+updated: 2024-02-29T08:00:00+02:00
+tags: [a, 0x1, ~, on]
+map:
+  a: {b: .1}
+a key: |-
+  b
+  c
+---
+
+# Heading
+
+%%% what stays on the page
+:abstract: What *this* is -- see :ref:`a`.
+:Dedication: To "you"
+:author: Me
+
+Text
+%%%
+---
+abstract: What *this* is -- see {ref}`a`.
+Dedication: To "you"
+author: Me
+---
+
+Text
+
+%%% fields in embedded reStructuredText below a comment
+.. a comment
+
+:orphan:
+:abstract: *8*\ s
+
+Text
+%%%
+% a comment
+
+```{eval-rst}
+:orphan:
+:abstract: *8*\ s
+```
+
+Text

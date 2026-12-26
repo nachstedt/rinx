@@ -2,28 +2,13 @@
 //! error block, and reported.
 
 use rinx_ast::{Diagnostic, DiagnosticCode, Directive, Node};
-use rinx_markdown::{Block, Fence, FrontMatter, Slice, Text};
+use rinx_markdown::{Block, Fence, Slice, Text};
 
 use super::blocks::Lowering;
 use crate::blocks::{UNSUPPORTED_FOOTNOTE, unsupported_in_markdown};
 use crate::context::ParseCtx;
 
 impl Lowering<'_, '_> {
-    /// The document's metadata.
-    pub(super) fn front_matter(
-        &mut self,
-        block: &Block,
-        front_matter: &FrontMatter,
-        ctx: &ParseCtx<'_>,
-    ) -> Node {
-        let source = delimited(
-            [front_matter.opening, front_matter.after_opening],
-            &front_matter.content,
-            front_matter.closing.as_ref(),
-        );
-        self.unsupported(block, source, "front matter is", ctx)
-    }
-
     /// `(label)=`.
     pub(super) fn target(&mut self, block: &Block, label: Slice, ctx: &ParseCtx<'_>) -> Node {
         let source = format!("({})=", label.text);
@@ -63,7 +48,7 @@ impl Lowering<'_, '_> {
 
     /// `block`, whose text is `source`, shown as written and reported at its
     /// first line.
-    fn refused(
+    pub(super) fn refused(
         &mut self,
         block: &Block,
         source: String,
@@ -89,7 +74,7 @@ pub(crate) fn fence_source(fence: &Fence) -> String {
 
 /// A block between two delimiters as it was written, without the indentation
 /// or the quote it stands in.
-fn delimited(opening: [Slice; 2], content: &Text, closing: Option<&Slice>) -> String {
+pub(super) fn delimited(opening: [Slice; 2], content: &Text, closing: Option<&Slice>) -> String {
     let mut source = opening.map(|slice| slice.text).concat();
     source.truncate(source.trim_end().len());
     if !content.lines().is_empty() {
@@ -124,18 +109,11 @@ mod tests {
     #[test]
     fn test_what_is_not_implemented_is_quoted_and_reported() {
         // Given
-        let unsupported = ["---\ntitle: a\n---\n", "--- x\na\n...\n", "(a b)=\n"];
+        let text = "(a b)=\n";
 
-        for text in unsupported {
-            // When
-            let source = quoted(text);
-
-            // Then
-            assert_eq!(source, text.trim_end(), "{text}");
-            let reported = reported(text);
-            assert_eq!(reported.len(), 1, "{text}");
-            assert_eq!(reported[0].0, "markdown.unsupported", "{text}");
-        }
+        // When / Then
+        assert_eq!(quoted(text), "(a b)=");
+        assert_eq!(reported(text), [("markdown.unsupported", 1, 1)]);
     }
 
     #[test]

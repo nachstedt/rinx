@@ -70,6 +70,7 @@ pub(crate) use dispatch::{parse_blocks, parse_embedded_rst, refuse_deep_source, 
 pub(crate) use dispatch::{
     parse_document, parse_placed, parse_source_map, placed_heading, unplaced, unplaced_node,
 };
+pub(crate) use docinfo::is_displayed;
 pub(crate) use explicit_markup::{explicit_markup_text, span_in_block};
 pub(crate) use pending_noqa::PendingNoqa;
 pub(crate) use refused_roles::{UNSUPPORTED_FOOTNOTE, refusal_diagnostic, unsupported_in_markdown};

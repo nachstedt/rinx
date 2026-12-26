@@ -20,9 +20,29 @@ use rinx_ast::{Directive, DocTestBlock, DomainObjectBody, Node};
 pub(crate) struct DocumentHead {
     fields: RefCell<BTreeMap<String, String>>,
     ended: Cell<bool>,
+    discards: bool,
 }
 
 impl DocumentHead {
+    /// The head of a Markdown file another document includes, whose front
+    /// matter is about the file on its own: it is read, to be left out.
+    pub(crate) fn discarding() -> Self {
+        Self {
+            discards: true,
+            ..Self::default()
+        }
+    }
+
+    /// Whether the metadata read here is that of no document.
+    pub(crate) const fn is_discarding(&self) -> bool {
+        self.discards
+    }
+
+    /// Whether the metadata was read already.
+    pub(crate) fn has_fields(&self) -> bool {
+        !self.fields.borrow().is_empty()
+    }
+
     /// Whether a field list read now is the document's metadata.
     pub(crate) fn is_open(&self) -> bool {
         !self.ended.get()
@@ -147,6 +167,29 @@ mod tests {
         // Then
         assert!(!head.is_open());
         assert_eq!(head.into_fields(), fields);
+    }
+
+    #[test]
+    fn test_has_fields_once_there_are_some() {
+        // Given
+        let head = DocumentHead::default();
+        assert!(!head.has_fields());
+
+        // When
+        head.end_with_fields(BTreeMap::from([("a".to_string(), String::new())]));
+
+        // Then
+        assert!(head.has_fields());
+    }
+
+    #[test]
+    fn test_a_discarding_head_is_open_as_any_other() {
+        // Given
+        let head = DocumentHead::discarding();
+
+        // When / Then
+        assert!(head.is_open() && head.is_discarding());
+        assert!(!DocumentHead::default().is_discarding());
     }
 
     #[test]
