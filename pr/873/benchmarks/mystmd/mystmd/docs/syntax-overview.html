@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyST Syntax Overview — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle MyST Syntax Overview"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="syntax-overview.html#directives-roles">Directives &amp; Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="syntax-overview.html#nesting-content-blocks-in-markdown">Nesting content blocks in Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="commonmark.html">&larr; CommonMark</a>
+        <a class="next" href="directives.html">Directives &rarr;</a>
+      </nav>
+      
+      <h1 id="myst-syntax-overview">MyST Syntax Overview</h1>
+<p>MyST (Markedly Structured Text) is designed to create publication-quality documents written entirely in Markdown. The extensions and design of MyST is inspired by the <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a href="https://docutils.sourceforge.io/rst.html">reStructuredText</a> (RST) ecosystems.</p>
+<p>MyST is a superset of <a class="reference internal" href="commonmark.html">CommonMark</a>, the standard form of Markdown, and allows you to directly create “directives” and “roles” that extend Markdown to support technical and scientific documents. <code>directives</code> are block-level extension points, like <a class="reference internal" href="admonitions.html">callout panels</a>, <a class="reference internal" href="dropdowns-cards-and-tabs.html">tabs</a>, <a class="reference internal" href="figures.html">figures</a> or <a class="reference download internal" download="" href="../../_downloads/mystmd/docs/interactive-notebooks.ipynb">embedded charts</a>; and roles are inline extension points, for components like <a class="reference internal" href="cross-references.html">cross-references</a>, <a class="reference internal" href="external-references.html">external references</a>, <a class="reference internal" href="citations.html">citations</a>, or <a class="reference internal" href="math.html">inline math</a>.</p>
+<a id="directives--roles"></a>
+<h2 id="directives-roles">Directives &amp; Roles</h2>
+<p>Roles and directives are two of the most powerful parts of MyST. They are kind of like functions, but written in a markup language. They both serve a similar purpose, but roles are written in one line whereas directives span many lines. They both accept different kinds of inputs, and what they do with those inputs depends on the specific role or directive being used.</p>
+<a id="syntax-directives"></a>
+<h3 id="directives">Directives</h3>
+<p>Directives are multi-line containers that include an identifier, arguments, options, and content. Examples include <a class="reference internal" href="admonitions.html">admonitions</a>, <a class="reference internal" href="figures.html">figures</a>, and <a class="reference internal" href="math.html">equations</a> (visit this page for the <a href="#directives_list" class="broken-link">full list of directives</a>). At its simplest, you can use directives using a “fence” (either back-ticks or colons[^colon-or-fence]) and the name of the directive enclosed in braces (<code>{name}</code>):</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^colon-or-fence]: Which fence type, colon or backtick, is up to you, and either will work. The colon-fence has better fallback when the contents of the directive includes Markdown in non-MyST renderers (like GitHub). The backtick-fence should be used when the contents of the directive is code-like (e.g. a diagram or math!).</pre>
+</div>
+<a id="example-fence"></a>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'tab-set'</p>
+<pre class="directive-error-source">``````{tab-set}
+````{tab-item} Colon Fence
+Use a colon fence (`:::`) when the contents of the directive is Markdown, such as [callouts](./admonitions.md) or  [theorems](./proofs-and-theorems.md) this will improve the processing in renderers that do not support MyST:
+
+```{myst-example}
+
+:::{note}
+Here is a note!
+:::
+```
+````
+`````{tab-item} Backtick Fence
+Use a backtick fence (`` ``` ``) when the contents of the directive is code-like, such as [math](./math.md) or a [diagrams](./diagrams.md), this will ensure any sort of auto-formatting will not attempt to reformat these sections:
+````{myst-example}
+```{math}
+\mathbf{u} \times \mathbf{v}=\left|\begin{array}{ll}u_{2} &amp; u_{3} \\ v_{2} &amp; v_{3}\end{array}\right| \mathbf{i}+\left|\begin{array}{ll}u_{3} &amp; u_{1} \\ v_{3} &amp; v_{1}\end{array}\right| \mathbf{j}+\left|\begin{array}{ll}u_{1} &amp; u_{2} \\ v_{1} &amp; v_{2}\end{array}\right| \mathbf{k}
+```
+````
+`````
+``````</pre>
+</div>
+<p>The {myst:directive}`note` directive above doesn’t take any arguments, and we didn’t add any options. In addition to the directive name and the directive content, directives allow two other configuration points:</p>
+<p>1) <strong>directive arguments</strong> - a list of words that come just after the <code>{directivename}</code>.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'tab-set'</p>
+<pre class="directive-error-source">``````{tab-set}
+````{tab-item} Colon Fence
+```markdown
+:::{directivename} arg1 arg2
+My directive content.
+:::
+```
+````
+`````{tab-item} Backtick Fence
+````markdown
+```{directivename} arg1 arg2
+My directive content.
+```
+````
+`````
+``````</pre>
+</div>
+<p>2) <strong>directive options</strong> - a collection of flags or key/value pairs that come just underneath <code>{directivename}</code>.</p>
+<p>There are three ways to write directive options: as <code>:key: value</code>, as a YAML block, or directly inline.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'tab-set'</p>
+<pre class="directive-error-source">``````{tab-set}
+`````{tab-item} Key value pairs
+Options can be included as `:key: val` pairs, which is the default way to include options.
+````markdown
+```{directivename}
+:key1: metadata1
+:key2: metadata2
+
+My directive content.
+```
+````
+`````
+`````{tab-item} YAML
+Options can also be included as `key: val` pairs enclosed by `---` lines, similar to document frontmatter.
+This is parsed as YAML, and may be easier for listing many options.
+
+
+````markdown
+```{directivename}
+---
+key1: metadata1
+key2: metadata2
+---
+
+My directive content.
+```
+````
+`````
+`````{tab-item} Inline Options
+Options can be included inline. See [](./inline-options.md) for more information.
+````markdown
+```{directivename .class-name #label key="value"}
+My directive content.
+```
+````
+`````
+``````</pre>
+</div>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>Specifying directive keywords with <code>:key:</code> or <code>---</code> will make no difference. Use the <code>:key: val</code> syntax as a shorthand for just one or two keywords. Use the <code>---</code> syntax if you have many keywords you wish to specify, or if some values will span multiple lines.</p>
+</div>
+<h3 id="roles">Roles</h3>
+<p>Roles are very similar to directives, but they are written entirely in one line. The syntax of a role is:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Some content {rolename}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>and here is my role&#39;s content!<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+<p>Of course, roles will only work if <code>rolename</code> is a valid role name! The <code>abbr</code> role creates inline abbreviations, for example, <code>{abbr}`MyST (Markedly Structured Text)`</code> will become {abbr}`MyST (Markedly Structured Text)`! When you hover over[^1] the abbreviation you will see the <code>title</code> appear!</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^1]: Abbreviations are also great structured data for screen-readers!</pre>
+</div>
+<p>Roles are defined inline, with an identifier and input. There are a number of roles included in MyST, including abbreviations, subscript, and superscript, as well as inline <a class="reference internal" href="math.html"><span class="doc">Math and Equations</span></a>. Unknown roles will still be parsed as well:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Here is an {abc}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>unknown role<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>Here is an {abc}`unknown role`.</p>
+</div>
+</div>
+<p>Options for roles can be included inline. See <a class="reference internal" href="inline-options.html"><span class="doc">Inline Options</span></a> for more information.</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Here is my {span #label .class-name key=&quot;value&quot;}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>custom span<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>.</span></span></pre></div>
+</div>
+<a id="nesting-content"></a>
+<h2 id="nesting-content-blocks-in-markdown">Nesting content blocks in Markdown</h2>
+<p>If you’d like to nest content blocks inside one another in Markdown (for example, to put a <code>{note}</code> inside of a <code>{margin}</code>), you may do so by adding extra backticks (<code>`</code>)[^colon] to the outer-most block.
+For example, two <a class="reference internal" href="admonitions.html">admonitions</a> nested in side of each other:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">````</span>{important}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">```{note}</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">Here&#39;s my `important`, highly nested note! 🪆</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">```</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">````</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Here’s my <code>important</code>, highly nested note! 🪆</p>
+</div>
+</div>
+</div>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^colon]: You can also use this same technique and add colons to the initial directive or fence. See an [example](#example-fence) of when to use each syntax.</pre>
+</div>
+<p>This works for literal code blocks as well. For example, to show triple-backticks on this page we are using following syntax:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">````</span></span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">```</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">```</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">````</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python">```</span>
+<span class="hl-source hl-python">```</span></pre></div>
+</div>
+</div>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="commonmark.html">&larr; CommonMark</a>
+        <a class="next" href="directives.html">Directives &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

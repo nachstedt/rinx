@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What to write on the notice board — Megacorp Documentation</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">Megacorp Documentation</h2>
+        <p class="project-version">v2.0-beta</p>
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../team_a/index.html">Team A: Logging in</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Team B: Keeping it running</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Team B: Keeping it running"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="index.html#when-something-is-slow">When something is slow</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="index.html#not-the-network">Not the network</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="maintenance.html">Planned maintenance</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="handover.html">Handing over a shift</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="spare_parts.html">How many spare parts we keep</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="notice_board.html">What to write on the notice board</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle What to write on the notice board"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="notice_board.html#what-the-page-says-again-and-again">What the page says again and again</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="safety_signs.html">Safety signs</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../team_c/index.html">Team C: Counting what happens</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="spare_parts.html">&larr; How many spare parts we keep</a>
+        <a class="next" href="safety_signs.html">Safety signs &rarr;</a>
+      </nav>
+      
+      <h1 id="what-to-write-on-the-notice-board">What to write on the notice board</h1>
+<p>Signs that are not on a keyboard are written with a few characters: © 2026
+Team B™, a part weighs 5 kg ± 100 g, and so on… A notice that shouts!!!
+or asks too much??? is calmed down.</p>
+<p>Quotes are paired, “one within ‘another’ too”, and an apostrophe isn’t one.
+Nothing changes in code, <code>(c) "Team B"</code>, behind a backslash, (c), or in a
+formula, <span class="math notranslate nohighlight"><math><semantics><mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(c)</annotation></semantics></math></span>.</p>
+<p>An address needs no brackets: <a href="https://example.org/parts?id=1">https://example.org/parts?id=1</a>, <a href="http://example.org/parts">example.org/parts</a>,
+<a href="http://www.example.org">www.example.org</a>, <a href="//example.org">//example.org</a> or <a href="mailto:team-b@example.org">team-b@example.org</a>. The period behind it is not
+part of it. Again, <code>example.org</code> in code stays as it is, and in a link,
+<a class="reference internal" href="handover.html">example.org</a> is only its text.</p>
+<h2 id="what-the-page-says-again-and-again">What the page says again and again</h2>
+<p>A name in double braces stands for a value. A value alone on a line may be any
+blocks and use other values:</p>
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<p>Ada clears the board <em>beside the lathe</em> on the first Monday of a month.</p>
+</div>
+<p>Keep what you need before that.</p>
+<p>Within a sentence it is a part of it: <strong>Team B</strong> looks after the board <em>beside the lathe</em>. A value
+may have parts, as in “room 12”, and an expression makes something
+of it: 3 shifts (early, late, night), last cleared on
+02 March 2026, on the page notice_board.</p>
+<table>
+<thead>
+<tr>
+<th><p>Shift</p>
+</th>
+<th><p>Looks at</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>early</p>
+</td>
+<td><p>the board <em>beside the lathe</em></p>
+</td>
+</tr>
+<tr>
+<td><p>night</p>
+</td>
+<td><p>nothing, it is closed</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>In code, <code>{{ team }}</code>, and behind a backslash, {{ team }}, the braces stay.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="spare_parts.html">&larr; How many spare parts we keep</a>
+        <a class="next" href="safety_signs.html">Safety signs &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

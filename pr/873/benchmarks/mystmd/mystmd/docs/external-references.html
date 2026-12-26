@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>External References — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="external-references.html">External References</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle External References"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="external-references.html#external-myst-projects">External MyST projects</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="external-references.html#sphinx-documentation">Sphinx documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="external-references.html#wikipedia-links">Wikipedia Links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="external-references.html#github">GitHub</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="external-references.html#linking-dois">Linking DOIs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="external-references.html#research-resource-identifiers">Research Resource Identifiers</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="external-references.html#research-organization-registry">Research Organization Registry</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="cross-references.html">&larr; Cross-references</a>
+        <a class="next" href="embed.html">Embed &amp; Include Content &rarr;</a>
+      </nav>
+      
+      <h1 id="external-references">External References</h1>
+<p>MyST Markdown allows you to connect your <a href="wiki:documents">wiki:documents</a> to external <a href="wiki:Hyperlink" class="broken-link">linked</a> content like <a href="wiki:Wikipedia">wiki:Wikipedia</a>, which allow for <a href="wiki:Hovercraft" class="broken-link">hover</a>-references with external content.
+External references are references to structured content or documents that are outside of your project.
+MyST supports referencing rich content in a growing number of formats, including:</p>
+<ol class="arabic period">
+<li><p>other <code>mystmd</code> projects, with rich cross-linking of content</p>
+</li>
+<li><p>integrating directly with <strong>Wikipedia</strong> articles to show tooltips,</p>
+</li>
+<li><p>linking to other <strong>Sphinx</strong> documentation using intersphinx,</p>
+</li>
+<li><p>link to files on <strong>GitHub</strong> and show inline previews,</p>
+</li>
+<li><p>showing structured content from scholarly sources like <strong>DOIs</strong> or <strong>RRIDs</strong>.</p>
+</li>
+</ol>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p><a class="reference internal" href="cross-references.html"><span class="doc">Cross-references</span></a> for referencing content in your project and <a class="reference internal" href="citations.html"><span class="doc">Citations and Bibliography</span></a> to cite scholarly work and create bibliographies.</p>
+</div>
+<a id="myst-xref"></a>
+<h2 id="external-myst-projects">External MyST projects</h2>
+<p>When using the HTML renderer for MyST, an API is provided for the deployed site.
+This provides pre-parsed, structured content as an AST that can be included in other projects and rendered in a tooltip.</p>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>Add <code>.json</code> to any MyST URL to access the structured data
+All MyST pages come with a structured data representation that provides authors, license information,
+as well as the full content in a parsed form that can be used for an inline reference on external pages.
+Try adding <code>.json</code> at the end of the URL on this page.</p>
+</div>
+<p>In your project configuration, include the <code>references</code> object with links out to the external MyST projects that you will reference in your project. The keys in this object have no special meaning; they are just used within your project to look up the external project. The example below shows how you would load cross-references that are pulled from the MyST Specification documentation.</p>
+<div class="highlight-yaml notranslate">
+<div class="code-block-caption"><span class="caption-text">Add <code>references</code> to your project configuration in your <code>myst.yml</code>, MyST will then provide access to all of content on those pages in links and embeds.</span></div>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">references</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">spec</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">https://mystmd.org/spec</span></span></pre></div>
+</div>
+<p>When you specify these in your project configuration, MyST will load the cross-references and provide access to all of the pages and reference targets in that project.
+References are cached to disk locally in the <code>_build</code> folder, eliminating duplicate web requests on subsequent builds.
+To delete the cache and manually re-load the references, run <code>myst clean --cache</code>.</p>
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<p class="rubric" id="myst-cross-reference-examples">MyST Cross Reference Examples</p>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>MyST Syntax</p>
+</th>
+<th><p>Rendered</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dl class="simple myst">
+<dt><code>[](xref:spec)</code></dt>
+<dd><p>A reference to the first page of the MyST Spec.</p>
+</dd>
+</dl>
+</td>
+<td><p><a href="xref:spec" class="broken-link">xref:spec</a></p>
+</td>
+</tr>
+<tr>
+<td><dl class="simple myst">
+<dt><code>[](xref:spec#paragraph)</code></dt>
+<dd><p>A reference to the node “paragraph” target in the MyST Spec.</p>
+</dd>
+</dl>
+</td>
+<td><p><a href="xref:spec#paragraph" class="broken-link">xref:spec#paragraph</a></p>
+</td>
+</tr>
+<tr>
+<td><dl class="simple myst">
+<dt><code>&lt;xref:spec/tables#example&gt;</code></dt>
+<dd><p>Alternate link syntax that references a heading on a specific page of the spec documentation.</p>
+</dd>
+</dl>
+</td>
+<td><p><a href="xref:spec/tables#example">xref:spec/tables#example</a></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To reference content in the linked MyST project, use the <code>xref:</code> protocol in a link, followed by the corresponding external project <code>key</code> you defined under <code>references</code>, the url path and the target.
+For example, <code>&lt;xref:spec/tables#example&gt;</code> renders to:<br />
+“<a href="xref:spec/tables#example">xref:spec/tables#example</a>”<br />
+and is made of a <code>protocol</code> (“xref”), external project <code>key</code> (“spec”), <code>path</code> (“/tables”) and <code>target</code> (“#example”).</p>
+<dl class="simple myst">
+<dt>protocol</dt>
+<dd><p>The protocol for this type of link is <code>xref:</code>, and is what selects for cross-project referencing.</p>
+</dd>
+<dt>key</dt>
+<dd><p>the external project <code>key</code> above is “spec” which is defined in your local <a href="#myst-xref-config" class="broken-link">project configuration</a> above.</p>
+</dd>
+<dt>path</dt>
+<dd><p>the <code>path</code> is everything that follows the external project key before the <code>#</code>. It corresponds directly to the URL path in the MyST site. In the example above, path is <code>/tables</code>.</p>
+</dd>
+<dd><p>Path is <strong>optional</strong> in most cases; the <code>target</code> can be resolved against the entire project without the path. An exception to this is headings without an explicit label in the source markdown — these will require path. Note that these references may not be intended to be persistent by the source author, so use caution in linking to them!</p>
+</dd>
+<dt>target</dt>
+<dd><p>The target is everything that follows the <code>#</code> and is a named reference in the project. In the example above it is “syntax”.</p>
+</dd>
+<dd><p>Target is also optional - if not provided, the cross reference will simply link to a page in the external MyST project. However, without the target, there will not be a rendered tooltip.</p>
+</dd>
+<dd><p>When creating a cross reference, you can determine <code>path</code> and <code>target</code> by simply navigating to your target content in the external MyST project and copying the path and fragment from the URL.</p>
+</dd>
+</dl>
+<p>If no link text is provided, e.g. <code>[](xref:...)</code>, text will be generated from the external project at build-time. You may override this behavior by providing you own text, <code>[text](xref:...)</code>.</p>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>References are stored in a <a class="reference internal" href="website-metadata.html#myst-xref-json"><code>myst.xref.json</code></a> file</p>
+<p>All MyST sites published to the web expose a <a class="reference internal" href="website-metadata.html#myst-xref-json"><code>myst.xref.json</code></a> file that contains all of the cross-references information about a MyST site.
+This file is what MyST pulls when you point to an external MyST site for cross-referencing.
+It is also a machine-readable record that can be used for analyzing the cross-referencing behavior of MyST projects.</p>
+</details>
+<a id="intersphinx"></a>
+<h2 id="sphinx-documentation">Sphinx documentation</h2>
+<p>MyST can integrate directly with other Sphinx documentation, which is used in many Python projects including the <a href="https://docs.python.org/">standard library</a>.
+This re-uses the reference specification defined by <a href="https://www.sphinx-doc.org/en/master/usage/extensions/intersphinx.html">the intersphinx plugin for Sphinx</a>.</p>
+<p>Similar to <a class="reference internal" href="#myst-xref">MyST cross references</a>, use the <code>references</code> object to list Sphinx projects. For example, in the demonstration below we will load the Python 3.13 documentation and Jupyter Book V1 docs, both of which use sphinx and expose cross references through an <code>objects.inv</code> file.</p>
+<a id="intersphinx-config"></a>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">references</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">python</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">https://docs.python.org/3.13/</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">jupyterbook</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">https://jupyterbook.org/en/stable/</span></span></pre></div>
+</div>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>In your <code>references</code> object, you may freely mix MyST and Sphinx projects. MyST will decipher which to use, based on the presence of <code>myst.xref.json</code> or <code>objects.inv</code> files at the specified URL.</p>
+</div>
+<p>The behavior of these entries is identical to MyST cross references: the remote <code>objects.inv</code> file, which contains all available project references, is downloaded and cached in the <code>_build</code> folder.</p>
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<p class="rubric" id="sphinx-examples">Sphinx Examples</p>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>MyST Syntax</p>
+</th>
+<th><p>Rendered</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dl class="simple myst">
+<dt><code>[](xref:python#zipapp-specifying-the-interpreter)</code></dt>
+<dd><p>A reference to the reference documentation in Python.</p>
+</dd>
+</dl>
+</td>
+<td><p><a href="xref:python#zipapp-specifying-the-interpreter" class="broken-link">xref:python#zipapp-specifying-the-interpreter</a></p>
+</td>
+</tr>
+<tr>
+<td><dl class="simple myst">
+<dt><code>[](xref:jupyterbook#content:references)</code></dt>
+<dd><p>A reference to the Jupyter Book documentation, that brings you directly to the reference,
+as well as fills in the label text.</p>
+</dd>
+</dl>
+</td>
+<td><p><a href="xref:jupyterbook#content:references" class="broken-link">xref:jupyterbook#content:references</a></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To reference a function, class or label in the linked documentation, use the <code>xref:</code> protocol in a link followed by the project <code>key</code> and the target.
+For example, <code>&lt;xref:python#library/abc&gt;</code> renders to:<br />
+“<a href="xref:python#library/abc">xref:python#library/abc</a>”<br />
+and is made of a <code>protocol</code> (“xref”), <code>key</code> (“python”) and <code>target</code> (“#library/abc”).</p>
+<dl class="simple myst">
+<dt>protocol</dt>
+<dd><p>The protocol for this type of link is <code>xref:</code>, and is what selects for cross-project referencing.</p>
+</dd>
+<dt>key</dt>
+<dd><p>the external project <code>key</code> above is “python” which is defined in your local <a class="reference internal" href="#intersphinx-config">project configuration</a> above.</p>
+</dd>
+<dt>target</dt>
+<dd><p>The target is everything that follows the <code>#</code> and is a named reference in the project.</p>
+</dd>
+<dd><p>In the example above it is “library/abc”.</p>
+</dd>
+</dl>
+<p>As with any link, the text can be overridden using markdown link syntax <code>[text](xref:...)</code>.</p>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p class="rubric" id="how-to-find-the-sphinx-target">How to find the Sphinx target?</p>
+<p>The HTML IDs that are part of the documentation are not always the targets that are used in the documentation. The easiest way to find the target to use is to look at the source documentation in RST or MyST.</p>
+<p>Look for the <code>(target)=</code> syntax or <code>:label:</code> on a directive.</p>
+<p>MyST will warn you in the console if your target is not found.</p>
+<p>You can also use the <a href="https://www.npmjs.com/package/intersphinx">intersphinx</a> package, for example, <code>list</code>, or <code>parse</code> an intersphinx inventory:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;&gt;</span> intersphinx <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">list</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> https://docs.python.org/3.13<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>domain</span> std:doc<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>includes</span> abc<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>limit</span> 5</span></span>
+<span class="hl-source hl-shell hl-bash"></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">std:doc</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> Abstract Base Classes (library/abc</span><span class="hl-meta hl-function-call hl-shell"></span>)</span>
+<span class="hl-source hl-shell hl-bash">  <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">https://docs.python.org/3.13/library/abc.html</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">std:doc</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> Abstract Base Classes for Containers (library/collections.abc</span><span class="hl-meta hl-function-call hl-shell"></span>)</span>
+<span class="hl-source hl-shell hl-bash">  <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">https://docs.python.org/3.13/library/collections.abc.html</span></span></span></pre></div>
+</div>
+<p>Use the target in the parenthesis, which would be <code>xref:python#library/abc</code> above.</p>
+</details>
+<h2 id="wikipedia-links">Wikipedia Links</h2>
+<p>MyST Markdown can directly integrate with <a href="wiki:Wikipedia">wiki:Wikipedia</a> to create hover-card information directly integrated into your myst documents. The syntax follows standard markdown links, under the <code>wiki:</code> protocol followed by the page title[^1]. As with any other link, you can either follow a <code>[text](wiki:Page_Title)</code> or <code>&lt;wiki:Page_Title&gt;</code>, which if no text is provided for the links will be replaced with the page title.</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^1]: Replace any spaces in the page title with underscores.</pre>
+</div>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Primordial <span class="hl-meta hl-tag hl-other hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-entity hl-name hl-tag hl-other hl-html">wiki:gravitational_waves</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span> are hypothesized to arise from <span class="hl-meta hl-tag hl-other hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-entity hl-name hl-tag hl-other hl-html">wiki:cosmic_inflation</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>, a faster-than-light expansion just after the <span class="hl-meta hl-tag hl-other hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-entity hl-name hl-tag hl-other hl-html">wiki:big_bang</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>Primordial <a href="wiki:gravitational_waves">wiki:gravitational_waves</a> are hypothesized to arise from <a href="wiki:cosmic_inflation">wiki:cosmic_inflation</a>, a faster-than-light expansion just after the <a href="wiki:big_bang">wiki:big_bang</a>.</p>
+</div>
+</div>
+<p>The links will take you to Wikipedia, as well as provide a tooltip and description directly on the page.</p>
+<p>To show different text you can use a similar technique to references:<br />
+<code>[my **bold** text](wiki:reference)</code></p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">*</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"> <span class="hl-meta hl-paragraph hl-list hl-markdown"><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">big bang</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">wiki:The_Big_Bang_Theory</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">*</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">wiki:big_bang</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<ul>
+<li><p><a href="wiki:The_Big_Bang_Theory" class="broken-link">big bang</a></p>
+</li>
+<li><p><a href="wiki:big_bang" class="broken-link">wiki:big_bang</a></p>
+</li>
+</ul>
+</div>
+</div>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p class="rubric" id="finding-and-formatting-the-page-title">Finding and formatting the page title</p>
+<p>To find the page title, browse Wikipedia and copy the last part of the URL, for example:<br />
+<code>Page_Title</code> in <code>https://wikipedia.org/wiki/Page_Title</code>. If you do not supply text for the link specifically, then the case of the link will be preserved and shown without the underscores.</p>
+<p>Usually the page titles resolve properly, so just try guessing when you are writing and then you can check them with the live hover preview.</p>
+<p>Note that if the page title has spaces in it, simply replace them with underscores.</p>
+</details>
+<details class="admonition important dropdown">
+  <summary class="admonition-title">Important</summary>
+<p class="rubric" id="different-languages-or-wikis">Different languages or wikis</p>
+<p>There are many different official and unofficial wikis that use the same <a href="wiki:Wikimedia_Foundation" class="broken-link">Wikimedia</a> technology, including subdomains in various languages.</p>
+<p>Wikipedia links, like <code>https://fr.wikipedia.org/wiki/Croissant_(viennoiserie)</code> will work fine out of the box, and point to <a href="https://fr.wikipedia.org/wiki/Croissant_(viennoiserie)"></a> with the popup still working!</p>
+</details>
+<h2 id="github">GitHub</h2>
+<h3 id="issues-and-pull-requests">Issues and Pull Requests</h3>
+<p>MyST Markdown can directly link and show preview of GitHub issues and Pull Requests, for example, <a href="https://github.com/jupyter-book/mystmd/issues/336">#336</a> and <a href="https://github.com/jupyter-book/myst-theme/pull/87">#87</a>. To enable this, just use a normal link to your</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">#87</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">https://github.com/jupyter-book/myst-theme/pull/87</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+<p>If you do not include children for the link, then the default text will become <code>owner/repo#123</code>.</p>
+<h3 id="linking-to-code">Linking to Code</h3>
+<p>MyST Markdown can directly integrate with links to GitHub to create hover-card information directly integrated into your MyST documents. For example, a link to the <a href="https://github.com/jupyter-book/mystmd/blob/78d16ee1a/packages/myst-transforms/src/links/plugin.ts#L12-L28">linkTransforms</a> plugin code shows a preview of the code. The code preview works for both multiple line numbers and highlighting <a href="https://github.com/jupyter-book/mystmd/blob/78d16ee1a/packages/myst-transforms/src/links/plugin.ts#L30">single lines</a>, which shows the surrounding ten lines, with the referenced line highlighted. If you reference the <a href="https://github.com/jupyter-book/mystmd/blob/78d16ee1a/packages/myst-transforms/src/links/plugin.ts">full file</a> then the first ten lines of the file are shown in the preview.</p>
+<details class="admonition important dropdown">
+  <summary class="admonition-title">Important</summary>
+<p class="rubric" id="creating-github-links-to-code">Creating GitHub links to code</p>
+<p>GitHub links to code can be generated on the GitHub web application when browsing code and click on the line numbers, then copy the URL. To select multiple lines, click your first line then shift-click to select multiple lines, the URL will be updated to end with <code>#L4-L6</code>. The structure of the link should look like:</p>
+<div class="highlight-none notranslate">
+<div class="highlight hl-code"><pre>
+https://github.com/{{org}}/{{repo}}/blob/{{reference}}/file.py#L4-L6</pre></div>
+</div>
+<p>Any git <code>reference</code> will work, however, picking a branch like <code>main</code> may mean that your code line numbers will change, instead, you may want to go to navigate to a specific git commit or tag, which will show up in the URL.</p>
+</details>
+<h2 id="linking-dois">Linking DOIs</h2>
+<p>It is possible to include DOIs as external content, and they are also added as citations to your project and show up in the references section at the bottom of a document. See <a class="reference internal" href="citations.html"><span class="doc">Citations and Bibliography</span></a> for more details, specifically <a class="reference internal" href="citations.html#doi-links">Simple Referencing with a DOI Link</a>, which explains linking DOIs with the <code>&lt;doi:10.5281/zenodo.6476040&gt;</code> or <code>[](doi:10.5281/zenodo.6476040)</code> to create a citation, for example (<a href="doi:10.5281/zenodo.6476040">doi:10.5281/zenodo.6476040</a>).</p>
+<h2 id="research-resource-identifiers">Research Resource Identifiers</h2>
+<p>{abbr}`RRID (Research Resource Identifiers)`s are persistent, unique identifiers for referencing a research resource, such as an antibody, plasmid, organism, or scientific tool. These are helpful for ensuring reproducibility and exact communication in scientific studies. See the <a href="https://scicrunch.org/resources">RRID website</a> for more information.</p>
+<p>MyST Markdown allows you to directly integrate with the RRID database to pull information and validate the links are correct as you are writing documents. The metadata is passed to subsequent systems (e.g. PDF documents, compatible journals and preprint servers) and helps keep your science reproducible.</p>
+<p>To create an RRID link, use the <code>rrid:</code> protocol followed by the resource identifier, for example:</p>
+<ul>
+<li><p><code>[](rrid:SCR_008394)</code> becomes <a href="rrid:SCR_008394" class="broken-link">rrid:SCR_008394</a></p>
+</li>
+<li><p><code>&lt;rrid:SCR_008394&gt;</code> becomes <a href="rrid:SCR_008394">rrid:SCR_008394</a></p>
+</li>
+</ul>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p class="rubric" id="example-methods-section">Example Methods Section</p>
+<p>An edited excerpt from <em>Impaired speed encoding and grid cell periodicity in a mouse model of tauopathy</em>
+{cite:p}`10.7554/eLife.59045`. The authors used Matlab (<a href="rrid:SCR_001622">rrid:SCR_001622</a>) in their analysis.</p>
+<p>Click on one of the RRIDs below to see additional metadata!</p>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>Resource type</p>
+</th>
+<th><p>Designation</p>
+</th>
+<th><p>Source</p>
+</th>
+<th><p>Identifiers</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Strain (M. musculus)</p>
+</td>
+<td><p>rTg4510, Tg(Camk2a-tTA)</p>
+</td>
+<td><p>ENVIGO</p>
+</td>
+<td><p><a href="rrid:MGI:4819951">rrid:MGI:4819951</a></p>
+</td>
+</tr>
+<tr>
+<td><p>Software, algorithm</p>
+</td>
+<td><p>Klusta suite</p>
+</td>
+<td><p>{cite}`10.1038/nn.4268`</p>
+</td>
+<td><p><a href="rrid:SCR_014480">rrid:SCR_014480</a></p>
+</td>
+</tr>
+<tr>
+<td><p>Software, algorithm</p>
+</td>
+<td><p>MATLAB R2019b</p>
+</td>
+<td><p><a href="https://uk.mathworks.com/">Mathworks</a></p>
+</td>
+<td><p><a href="rrid:SCR_001622">rrid:SCR_001622</a><br />
+<a href="rrid:SCR_005547">rrid:SCR_005547</a></p>
+</td>
+</tr>
+<tr>
+<td><p>Software, algorithm</p>
+</td>
+<td><p>OriginPro 2019b</p>
+</td>
+<td><p><a href="https://www.originlab.com/">OriginLab</a></p>
+</td>
+<td><p><a href="rrid:SCR_014212">rrid:SCR_014212</a></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="research-organization-registry">Research Organization Registry</h2>
+<p>The Research Organization Registry (ROR) is a global, community-led registry of open persistent identifiers for research organizations. You can add these to your MyST frontmatter or use the links directly in your documents.</p>
+<p>To create an ROR link, use the <code>ror:</code> protocol followed by the identifier, for example:</p>
+<ul>
+<li><p><code>[](ror:03rmrcq20)</code> becomes <a href="ror:03rmrcq20" class="broken-link">ror:03rmrcq20</a></p>
+</li>
+<li><p><code>&lt;ror:03rmrcq20&gt;</code> becomes <a href="ror:03rmrcq20">ror:03rmrcq20</a></p>
+</li>
+</ul>
+<p>You may also use a URL similar to <code>https://ror.org/03rmrcq20</code>. To find your organization use the search provided at <a href="https://ror.org">ror.org</a></p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="cross-references.html">&larr; Cross-references</a>
+        <a class="next" href="embed.html">Embed &amp; Include Content &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>40. rst_prolog and rst_epilog — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 40. Prolog and epilog"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="040-rst-prolog.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="040-rst-prolog.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="040-rst-prolog.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="040-rst-prolog.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="040-rst-prolog.html#alternatives-considered">Alternatives considered</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="039-duplicate-definitions.html">&larr; 39. A definition claimed twice defines nothing</a>
+        <a class="next" href="041-dependency-quick-fix.html">41. A quick fix adding the missing deps entry &rarr;</a>
+      </nav>
+      
+      <h1 id="rst-prolog-and-rst-epilog">40. <code>rst_prolog</code> and <code>rst_epilog</code></h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>A Sphinx project can set <code>rst_prolog</code> and <code>rst_epilog</code> in <code>conf.py</code>: two
+strings of reStructuredText that Sphinx adds to the start and the end of every
+document. Legacy projects mostly use them for substitutions, <code>.. role::</code>
+definitions and link targets that every page shares. rinx supported neither,
+so every <code>|name|</code> defined there was a <code>substitution.undefined</code>, in the build
+and in the editor (ADR-038’s open question).</p>
+<p>What Sphinx 9.1 does (<code>sphinx.util.rst.prepend_prolog</code>/<code>append_epilog</code>,
+called from <code>RSTParser.decorate</code>):</p>
+<ul>
+<li><p><strong>The prolog goes after the docinfo.</strong> The leading lines matching a field
+(<code>:orphan:</code>, <code>:tocdepth: 2</code>) stay first, so they are still metadata. A blank
+line is inserted after the docinfo and after the prolog. Fields below a
+comment do not count as leading here: the prolog goes above the comment, and
+the fields are metadata only if the prolog shows nothing.</p>
+</li>
+<li><p><strong>The epilog goes after the last line</strong>, after a blank line.</p>
+</li>
+<li><p><strong>Positions name the text, not the document.</strong> The inserted lines carry the
+source <code>&lt;rst_prolog&gt;</code> or <code>&lt;rst_epilog&gt;</code> and their line within the text, so a
+warning in them reads <code>&lt;rst_prolog&gt;:2: …</code>.</p>
+</li>
+<li><p><strong>Only documents get them.</strong> <code>decorate</code> runs once per document parse, so the
+text an <code>.. include::</code> splices in is not decorated again.</p>
+</li>
+<li><p><strong>After <code>source-read</code>.</strong> A Jinja hook on <code>source-read</code> has rendered the
+document before the prolog is added, so the prolog is not rendered.</p>
+</li>
+</ul>
+<h2 id="decision">Decision</h2>
+<h3 id="parsed-as-segments-not-pasted-into-the-text">Parsed as segments, not pasted into the text</h3>
+<p><code>parse</code> parses three line slices in turn: the prolog, the document’s
+own lines (after its metadata), and the epilog. All three share the document’s
+adornment order, <code>Diagnostics</code> and <code>DocumentRoles</code> table, and every pass after
+the block parse (index ids, substitutions, refused roles) runs over all of
+them.</p>
+<p>This gives the tree pasting would give. Sphinx puts a blank line at each seam,
+and a blank line ends every block that could otherwise run across it. A
+<code>.. role::</code> or <code>.. default-role::</code> in the prolog still applies to the
+document, because the shared role table is filled in order. What it saves is
+the line arithmetic: the document’s own lines are never moved, so none of its
+positions needs rebasing. The Jinja <code>TemplateMap</code> keeps working for the same
+reason. The splice lives in <code>parser/blocks/splice.rs</code>.</p>
+<h3 id="a-segment-is-named-by-a-fileid">A segment is named by a <code>FileId</code></h3>
+<p>Each non-empty segment interns a name in the document’s <code>source_files</code> table,
+and its spans carry that <code>FileId</code>, with lines counted from 1 in the text. That
+is the mechanism an <code>.. include::</code>d fragment already uses. A warning therefore
+names the text at its own line, and a <code>.. noqa:</code> written in a prolog applies
+only there. The context for it is <code>ParseCtx::spliced</code>, not <code>included</code>: an
+<code>.. include::</code> written in a prolog resolves against the document, because the
+text is part of the document, as it is in Sphinx.</p>
+<h3 id="files-in-the-build-strings-in-conf-py">Files in the build, strings in <code>conf.py</code></h3>
+<p>The build takes the texts as files: <code>rinx_library(rst_prolog = "prolog.rst", rst_epilog = "epilog.rst")</code>, passed to <code>parse</code> and <code>preview</code> as
+<code>--rst-prolog</code>/<code>--rst-epilog</code> and declared as inputs of every parse action.
+A file can be opened and highlighted as reStructuredText, and a diagnostic in
+it names a real file and line: the build warns
+<code>docs/prolog.rst:2:1 (included from docs/guide.rst): …</code>. A string attribute
+would have meant multi-line Starlark strings and a <code>&lt;rst_prolog&gt;</code> that no
+editor can open.</p>
+<p>They are library attributes, not <code>rinx.toml</code> settings, for the reason
+<code>default_role</code> is (ADR-037): they change the <code>.ast</code>, so they are parse inputs.
+Editing one re-parses every document of the library.</p>
+<p>The language server reads the strings from <code>conf.py</code>, through
+<code>rinx_pyconf</code>, and names them as Sphinx does: <code>&lt;rst_prolog&gt;</code> and
+<code>&lt;rst_epilog&gt;</code>. Those names are no path, so the editor places a diagnostic in
+them at the start of the document it was parsed with, through the fallback
+every unnameable file already gets.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>A project’s shared substitutions, roles and targets work in both front ends.</p>
+</li>
+<li><p>Every document’s <code>.ast</code> grows by the prolog’s and the epilog’s nodes, and
+its <code>source_files</code> by their names. That is what Sphinx’s doctree holds too.</p>
+</li>
+<li><p>The language server reads only literal strings. CPython’s <code>rst_epilog</code> is an
+f-string over an imported <code>version</code>, extended by <code>+=</code> inside an <code>if</code>, so it
+is reported as <code>conf.unread-setting</code> and its substitutions stay undefined.
+Running <code>conf.py</code> (roadmap #16) is what would read it.</p>
+</li>
+<li><p>A mistake in a prolog is reported once per document, as in Sphinx.</p>
+</li>
+</ul>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<ul>
+<li><p><strong>Pasting the text into the document’s lines.</strong> This is what Sphinx does,
+but every position below the prolog would then need an offset, and a
+per-line source map like Jinja’s for the prolog’s own lines. Segments give
+the same tree without either.</p>
+</li>
+<li><p><strong>Positionless (<code>ctx.synthetic()</code>) segments.</strong> This would be simpler, but a
+mistake in a prolog would then point at no line of anything.</p>
+</li>
+<li><p><strong>String attributes on <code>rinx_library</code>.</strong> These are closer to <code>conf.py</code>, but
+rejected for the reasons under “Files in the build, strings in <code>conf.py</code>”.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="039-duplicate-definitions.html">&larr; 39. A definition claimed twice defines nothing</a>
+        <a class="next" href="041-dependency-quick-fix.html">41. A quick fix adding the missing deps entry &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
