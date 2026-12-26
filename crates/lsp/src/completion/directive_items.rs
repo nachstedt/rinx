@@ -30,8 +30,8 @@ use rinx_parser::{
 };
 
 use super::directive_context::{
-    DirectiveContext, NameContext, OptionContext, ValueContext, WrittenDirective, list_item_at,
-    value_item_at,
+    DirectiveContext, FenceNameContext, FenceRest, NameContext, OptionContext, ValueContext,
+    WrittenDirective, list_item_at, value_item_at,
 };
 use super::entity_id_items::{TargetTypes, entity_id_items};
 use super::file_items::file_items;
@@ -106,6 +106,16 @@ pub fn directive_items(
                 &entity_specs,
                 range(&name.replace),
                 &|written, spec| name_insertion(written, spec, name, style.format),
+            ),
+            false,
+        ),
+        DirectiveContext::Fence(name) => (
+            fence_name_items(
+                name,
+                vocabulary.domain,
+                &entity_specs,
+                range(&name.replace),
+                style.format,
             ),
             false,
         ),
@@ -279,6 +289,67 @@ fn name_item(
         text_edit: Some(CompletionTextEdit::Edit(TextEdit { range, new_text })),
         ..CompletionItem::default()
     }
+}
+
+/// The items completing a directive name behind a fence: those of
+/// [`name_items`], and `eval-rst`, which is no directive, but between colons.
+fn fence_name_items(
+    context: &FenceNameContext,
+    domain: Domain,
+    entity_specs: &[EntitySpec<'_>],
+    range: lsp_types::Range,
+    format: TextFormat,
+) -> Vec<CompletionItem> {
+    let mut items = name_items(domain, entity_specs, range, &|name, spec| {
+        let takes_argument = spec.arguments.takes_any();
+        fence_insertion(name, takes_argument, spec.takes_content, context, format)
+    });
+    if !context.fence.starts_with(':') {
+        let insertion = fence_insertion(EVAL_RST, false, true, context, format);
+        items.push(name_item(
+            EVAL_RST.to_string(),
+            "reStructuredText.",
+            insertion,
+            range,
+        ));
+    }
+    items
+}
+
+/// The name behind a fence whose content is reStructuredText.
+pub(super) const EVAL_RST: &str = "eval-rst";
+
+/// What completing the directive name `name` behind a fence writes: the name,
+/// then its `}` unless it is written already, and, as a snippet, a tab stop for
+/// the argument and the content, and the closing fence.
+fn fence_insertion(
+    name: &str,
+    takes_argument: bool,
+    takes_content: bool,
+    context: &FenceNameContext,
+    format: TextFormat,
+) -> (String, InsertTextFormat) {
+    let plain = InsertTextFormat::PLAIN_TEXT;
+    match (context.rest, format) {
+        (FenceRest::Closed, _) => return (name.to_string(), plain),
+        (FenceRest::Argument, _) => return (format!("{name}}}"), plain),
+        (FenceRest::Nothing, TextFormat::Plain) => {
+            let after = if takes_argument { " " } else { "" };
+            return (format!("{name}}}{after}"), plain);
+        }
+        (FenceRest::Nothing, TextFormat::Snippet) => {}
+    }
+    let FenceNameContext { fence, margin, .. } = context;
+    let argument = if takes_argument { " $1" } else { "" };
+    let below = if takes_content {
+        format!("\n{margin}$0\n{margin}{fence}")
+    } else {
+        format!("\n{margin}{fence}$0")
+    };
+    (
+        format!("{name}}}{argument}{below}"),
+        InsertTextFormat::SNIPPET,
+    )
 }
 
 /// What completing the name `name` of `spec` writes: the name, then the

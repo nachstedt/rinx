@@ -96,3 +96,54 @@ fn test_name_insertion_as_a_snippet_stops_at_the_argument_and_the_content() {
         Some(InsertTextFormat::SNIPPET)
     );
 }
+
+/// The names offered behind `fence`, and what `image` and `glossary` write.
+fn behind(fence: &str, rest: FenceRest, format: TextFormat) -> (Vec<String>, [String; 2]) {
+    let context = DirectiveContext::Fence(FenceNameContext {
+        typed: String::new(),
+        replace: 4..4,
+        rest,
+        fence: fence.to_string(),
+        margin: "> ".to_string(),
+    });
+    let items = items(&context, format);
+    let written = ["image", "glossary"].map(|name| new_text(named(&items, name)).to_string());
+    (items.into_iter().map(|item| item.label).collect(), written)
+}
+
+#[test]
+fn test_a_fence_is_offered_every_directive_and_embedded_rst() {
+    // Given
+    let mut directives = labels(&name_context(false, false));
+
+    // When
+    let (colons, _) = behind(":::", FenceRest::Nothing, TextFormat::Plain);
+    let (backticks, _) = behind("```", FenceRest::Nothing, TextFormat::Plain);
+
+    // Then
+    assert_eq!(colons, directives);
+    directives.push(EVAL_RST.to_string());
+    assert_eq!(backticks, directives);
+}
+
+#[test]
+fn test_a_name_behind_a_fence_writes_what_is_missing() {
+    // Given
+    let snippet = TextFormat::Snippet;
+    let whole = ["image} $1\n> ````$0", "glossary}\n> $0\n> ````"];
+    let cases = [
+        (FenceRest::Nothing, snippet, whole),
+        (
+            FenceRest::Nothing,
+            TextFormat::Plain,
+            ["image} ", "glossary}"],
+        ),
+        (FenceRest::Argument, snippet, ["image}", "glossary}"]),
+        (FenceRest::Closed, snippet, ["image", "glossary"]),
+    ];
+
+    for (rest, format, expected) in cases {
+        // When / Then
+        assert_eq!(behind("````", rest, format).1, expected);
+    }
+}

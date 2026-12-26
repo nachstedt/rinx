@@ -1,5 +1,6 @@
 //! The completion a request asks for: which project's index, settings and files
-//! answer it.
+//! answer it, for a document in reStructuredText. [`super::markdown_completions`]
+//! has one in Markdown, but for the lines it holds in an `{eval-rst}`.
 
 use std::path::Path;
 use std::sync::Arc;
@@ -12,14 +13,17 @@ use super::projects::ProjectId;
 use super::state::ServerState;
 use crate::completion::{
     DirectiveContext, DirectiveVocabulary, PLACEHOLDER, RoleContext, RoleVocabulary,
-    TargetQuestion, WrittenRole, directive_at, directive_items, is_scoped, noqa_code_at,
-    noqa_code_items, on_option_marker, probe_text, role_at, role_name_at, role_name_insertion,
-    role_name_items, target_items,
+    TargetQuestion, WrittenRole, directive_at, directive_items, embedded_rst, is_scoped,
+    noqa_code_at, noqa_code_items, on_option_marker, probe_text, role_at, role_name_at,
+    role_name_insertion, role_name_items, target_items,
 };
 use crate::diagnostics::{parse_prefix, text_through_line};
 use crate::position::{char_index_of, to_lsp_position};
 use crate::reference_at::reference_at;
 use crate::uri::file_path;
+
+/// The characters whose typing opens something in Markdown alone.
+pub(super) const MARKDOWN_TRIGGERS: [&str; 1] = ["{"];
 
 /// How many names of files one answer holds at most.
 const MOST_FILES: usize = 1000;
@@ -70,7 +74,22 @@ impl ServerState {
         let (project, doc_path) = self.locate(&file_path(uri)?)?;
         let line_index = position.line as usize;
         let text = &self.documents.get(uri)?.text;
-        let lines: Vec<&str> = text.lines().collect();
+        let mut lines: Vec<&str> = text.lines().collect();
+        let embedded;
+        if SourceFormat::of_path(&doc_path) == Some(SourceFormat::Markdown) {
+            let syntax = &self.tracked.get(uri)?.parsed.source_map.syntax;
+            let Some(rst) = embedded_rst(&lines, syntax, line_index) else {
+                let (items, incomplete) =
+                    self.complete_markdown(uri, project, &doc_path, position, trigger)?;
+                return Some(self.completion_list(items, incomplete));
+            };
+            embedded = rst;
+            lines = embedded.iter().map(String::as_str).collect();
+        }
+        // The other characters that ask are Markdown's.
+        if trigger.is_some_and(|it| MARKDOWN_TRIGGERS.contains(&it)) {
+            return None;
+        }
         let line = lines.get(line_index).copied().unwrap_or_default();
         // The document's own library's settings, as the parser reads it: a
         // Bazel site's libraries may declare different schemas and domains.

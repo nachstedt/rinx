@@ -14,8 +14,9 @@
 //! parser's role table, the schema's roles and the document's own into the
 //! items for it.
 //!
-//! [`noqa_codes`] has the codes of a `.. noqa:`, and [`file_items`] the paths of
-//! files.
+//! All that is for reStructuredText. [`markdown`] reads the same contexts where
+//! Markdown writes them, for the same items. [`noqa_codes`] and [`file_items`]
+//! serve both.
 
 mod context;
 mod directive_context;
@@ -23,6 +24,7 @@ mod directive_items;
 mod doc_name;
 mod entity_id_items;
 mod file_items;
+mod markdown;
 mod noqa_codes;
 mod role_name_context;
 mod role_name_items;
@@ -30,10 +32,13 @@ mod targets;
 
 pub use context::{RoleContext, WrittenRole, role_at};
 pub use directive_context::{
-    DirectiveContext, directive_at, identity_marker_line, on_option_marker,
+    DirectiveContext, FenceRest, directive_at, identity_marker_line, on_option_marker,
 };
 pub use directive_items::{
     DirectiveVocabulary, ItemStyle, TextFormat, directive_items, relation_target_at,
+};
+pub use markdown::{
+    Opened, embedded_rst, is_fence_closed, longer_fences_around, openings, option_line,
 };
 pub use noqa_codes::{noqa_code_at, noqa_code_items};
 pub use role_name_context::role_name_at;

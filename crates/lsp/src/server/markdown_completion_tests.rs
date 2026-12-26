@@ -1,0 +1,408 @@
+//! What is completed in Markdown, beside the same place in reStructuredText.
+
+use super::bazel_manifest_tests::{bazel_workspace, granted, library, manifest};
+use super::test_support::*;
+use crate::completion::TextFormat;
+use lsp_types::{CompletionItem, CompletionTextEdit};
+
+/// A label above a title, a heading, a term, a class and a picture beside it.
+const GUIDE: &str = "(install)=\n# Installing\n\n## First steps\n\n\
+    ```{glossary}\nbread\n  Food.\n```\n\n\
+    ```{py:class} Oven\n```\n";
+
+/// The configuration of the library: the extensions some places need.
+const CONFIG: &str = "[myst]\nheading_anchors = 2\n\
+    enable_extensions = [\"colon_fence\", \"substitution\", \"dollarmath\"]\n\
+    [myst.substitutions]\nproduct = \"rinx\"\n";
+
+/// A server over the documents `guide.md`, `sub/a.md` and `sub/b.rst`.
+fn server(name: &str) -> (Workspace, ServerState) {
+    let sources = ["guide.md", "sub/a.md", "sub/b.rst"];
+    let library = library(
+        "//:docs",
+        &sources,
+        &serde_json::json!({"parse_config": {"source": "parser.toml"}}),
+    );
+    let manifest = manifest("//:site", vec![library]);
+    let files = [
+        ("guide.md", GUIDE),
+        ("sub/a.md", "# A\n"),
+        ("sub/b.rst", "B\n=\n"),
+        ("sub/my pic.png", ""),
+        ("parser.toml", CONFIG),
+        ("site.lsp_manifest.json", &manifest),
+    ];
+    let workspace = bazel_workspace(name, &files);
+    let state = granted(&workspace).with_completion_format(TextFormat::Snippet);
+    (workspace, state)
+}
+
+/// The items at the `¦` of `marked`, the text of `file`, when `trigger` was typed.
+fn items_in(
+    (workspace, state): &mut (Workspace, ServerState),
+    file: &str,
+    marked: &str,
+    trigger: Option<&str>,
+) -> Vec<CompletionItem> {
+    let (before, _) = marked.split_once('¦').expect("a cursor");
+    let line = before.matches('\n').count();
+    let units = before
+        .rsplit('\n')
+        .next()
+        .unwrap_or_default()
+        .encode_utf16();
+    let at = lsp_types::Position::new(line.try_into().unwrap(), units.count().try_into().unwrap());
+    let text = marked.replacen('¦', "", 1);
+    handle_notification(state, workspace.open(file, &text));
+    match state.complete(&workspace.uri(file), at, trigger) {
+        Some(lsp_types::CompletionResponse::List(list)) => list.items,
+        _ => Vec::new(),
+    }
+}
+
+/// `marked` once the item labelled `label` is chosen at its `¦`, its tab stops
+/// left in, or `None` when none is offered.
+fn chosen(
+    server: &mut (Workspace, ServerState),
+    file: &str,
+    marked: &str,
+    label: &str,
+) -> Option<String> {
+    let items = items_in(server, file, marked, None);
+    let item = items.into_iter().find(|item| item.label == label)?;
+    let Some(CompletionTextEdit::Edit(edit)) = item.text_edit else {
+        panic!("no plain edit");
+    };
+    let mut edits = item.additional_text_edits.unwrap_or_default();
+    edits.push(edit);
+    edits.sort_by_key(|edit| std::cmp::Reverse(edit.range.start));
+    let text = marked.replacen('¦', "", 1);
+    let mut lines: Vec<String> = text.split('\n').map(str::to_string).collect();
+    for edit in edits {
+        let line = &mut lines[edit.range.start.line as usize];
+        let units: Vec<u16> = line.encode_utf16().collect();
+        let part = |units: &[u16]| String::from_utf16(units).expect("whole characters");
+        let start = part(&units[..edit.range.start.character as usize]);
+        let end = part(&units[edit.range.end.character as usize..]);
+        *line = start + &edit.new_text + &end;
+    }
+    Some(lines.join("\n"))
+}
+
+/// A place that both formats complete, the text in each once `label` is chosen.
+struct Twin {
+    label: &'static str,
+    rst: (&'static str, &'static str),
+    markdown: (&'static str, &'static str),
+}
+
+const TWINS: &[Twin] = &[
+    Twin {
+        label: "note",
+        rst: (".. no¦", ".. note::\n\n   $0"),
+        markdown: ("```{no¦", "```{note}\n$0\n```"),
+    },
+    Twin {
+        label: "image",
+        rst: (".. ¦", ".. image:: $1$0"),
+        markdown: ("```{¦}", "```{image} $1\n```$0"),
+    },
+    Twin {
+        label: "align",
+        rst: (".. image:: a.png\n   :al¦", ".. image:: a.png\n   :align: "),
+        markdown: (
+            "```{image} a.png\n:al¦\n```",
+            "```{image} a.png\n:align: \n```",
+        ),
+    },
+    Twin {
+        label: "center",
+        rst: (
+            ".. image:: a.png\n   :align: ce¦",
+            ".. image:: a.png\n   :align: center",
+        ),
+        markdown: (
+            "```{image} a.png\n:align: ce¦\n```",
+            "```{image} a.png\n:align: center\n```",
+        ),
+    },
+    Twin {
+        label: "my pic.png",
+        rst: (".. image:: my¦", ".. image:: my pic.png"),
+        markdown: ("```{image} my¦\n```", "```{image} my pic.png\n```"),
+    },
+    Twin {
+        label: "toctree.missing-document",
+        rst: (".. noqa: to¦", ".. noqa: toctree.missing-document"),
+        markdown: ("% noqa: to¦", "% noqa: toctree.missing-document"),
+    },
+];
+
+#[test]
+fn test_what_completes_in_rst_completes_in_markdown_in_its_spelling() {
+    // Given
+    let mut server = server("markdown_twins");
+
+    for twin in TWINS {
+        for (file, (marked, expected)) in [("sub/b.rst", twin.rst), ("sub/a.md", twin.markdown)] {
+            // When
+            let completed = chosen(&mut server, file, marked, twin.label);
+
+            // Then
+            assert_eq!(completed.as_deref(), Some(expected), "{marked:?}");
+        }
+    }
+}
+
+#[test]
+fn test_no_spelling_completes_in_the_other_format() {
+    // Given
+    let mut server = server("markdown_no_twins");
+
+    for twin in TWINS {
+        for (file, (marked, _)) in [("sub/a.md", twin.rst), ("sub/b.rst", twin.markdown)] {
+            // An option's line in Markdown starts as a role's name does in RST.
+            if file == "sub/b.rst" && marked.contains("\n:") {
+                continue;
+            }
+            for trigger in [None, Some("{"), Some("`"), Some(":"), Some(" ")] {
+                // When
+                let items = items_in(&mut server, file, marked, trigger);
+
+                // Then
+                assert_eq!(items, [], "{file}: {marked:?}");
+            }
+        }
+    }
+}
+
+#[test]
+fn test_markdown_completes_what_only_it_has() {
+    // Given
+    let mut server = server("markdown_only");
+    let cases = [
+        // Fences that hold another become longer, and quotes and lists go on.
+        (
+            "```{note}\n```{ti¦\n```",
+            "tip",
+            "````{note}\n```{tip}\n$0\n```\n````",
+        ),
+        ("> - ~~~{ti¦", "tip", "> - ~~~{tip}\n>   $0\n>   ~~~"),
+        (":::{ti¦", "tip", ":::{tip}\n$0\n:::"),
+        ("```{ev¦", "eval-rst", "```{eval-rst}\n$0\n```"),
+        ("```{no¦te} T\n```", "tip", "```{tip} T\n```"),
+        (
+            "```{include} a\n:hea¦\n```",
+            "heading-offset",
+            "```{include} a\n:heading-offset: \n```",
+        ),
+        (
+            "```{image} a\n---\nal¦\n---\n```",
+            "align",
+            "```{image} a\n---\nalign: \n---\n```",
+        ),
+        (
+            "```{image} a\n---\nalign: ¦\n---\n```",
+            "left",
+            "```{image} a\n---\nalign: left\n---\n```",
+        ),
+        (
+            "> ```{eval-rst}\n> :re¦\n> ```",
+            "ref",
+            "> ```{eval-rst}\n> :ref:`$1`$0\n> ```",
+        ),
+        (
+            "```{eval-rst}\n:ref:`in¦\n```",
+            "install",
+            "```{eval-rst}\n:ref:`install\n```",
+        ),
+        (
+            "```{eval-rst}\n.. image:: a\n   :al¦\n```",
+            "align",
+            "```{eval-rst}\n.. image:: a\n   :align: \n```",
+        ),
+    ];
+
+    for (marked, label, expected) in cases {
+        // When
+        let completed = chosen(&mut server, "sub/a.md", marked, label);
+
+        // Then
+        assert_eq!(completed.as_deref(), Some(expected), "{marked:?}");
+    }
+}
+
+#[test]
+fn test_nothing_pops_up_in_prose_or_where_markdown_reads_no_markup() {
+    // Given
+    let mut server = server("markdown_prose");
+    let cases = [
+        ("```¦", "`"),
+        ("a `¦", "`"),
+        ("a <¦", "<"),
+        ("a < ¦", " "),
+        ("Note:¦", ":"),
+        (":¦", ":"),
+        (":::¦", ":"),
+        ("and/¦", "/"),
+        ("end.¦", "."),
+        ("(¦", "("),
+        ("#¦", "#"),
+        ("a word ¦", " "),
+        ("```{note} ¦", " "),
+        ("```python\n{¦", "{"),
+        ("```{eval-rst}\n{¦\n```", "{"),
+        ("$a_{¦$", "{"),
+        ("% {¦", "{"),
+        ("$$\n{¦\n$$", "{"),
+        ("---\ntitle: ¦\n---", " "),
+    ];
+
+    for (marked, trigger) in cases {
+        // When
+        let items = items_in(&mut server, "sub/a.md", marked, Some(trigger));
+
+        // Then
+        assert_eq!(items, [], "{marked:?}");
+    }
+}
+
+#[test]
+fn test_a_trigger_opens_the_list_where_something_may_follow() {
+    // Given
+    let mut server = server("markdown_triggers");
+    let cases = [
+        ("```{¦", "{"),
+        ("```{image} ¦", " "),
+        ("```{image} a\n:¦", ":"),
+        ("```{image} a\n:align: ¦", " "),
+        ("% noqa: ¦", " "),
+    ];
+
+    for (marked, trigger) in cases {
+        // When
+        let items = items_in(&mut server, "sub/a.md", marked, Some(trigger));
+
+        // Then
+        assert!(!items.is_empty(), "{marked:?}");
+    }
+}
+
+/// The labels of `items`, sorted.
+fn labels(items: Vec<CompletionItem>) -> Vec<String> {
+    let mut labels: Vec<String> = items.into_iter().map(|item| item.label).collect();
+    labels.sort();
+    labels
+}
+
+/// Whatever a table of the parser gains completes in both formats, or this fails.
+#[test]
+fn test_every_name_option_and_value_completes_in_both_formats() {
+    // Given
+    let mut server = server("markdown_generated_twins");
+    let mut both = |rst: &str, markdown: &str| {
+        let rst = labels(items_in(&mut server, "sub/b.rst", rst, None));
+        (
+            rst,
+            labels(items_in(&mut server, "sub/a.md", markdown, None)),
+        )
+    };
+
+    // When / Then
+    let (rst, mut markdown) = both(".. ¦", "```{¦");
+    markdown.retain(|name| name != "eval-rst");
+    assert_eq!(rst, markdown);
+    for spec in rinx_parser::directive_specs() {
+        let name = spec.names[0];
+        let (rst, markdown) = both(
+            &format!(".. {name}:: a\n   :¦"),
+            &format!("```{{{name}}} a\n:¦\n```"),
+        );
+        let in_both = |option: &&rinx_parser::OptionSpec<'_>| {
+            option.is_taken_in(rinx_ast::SourceFormat::Rst)
+                && option.is_taken_in(rinx_ast::SourceFormat::Markdown)
+        };
+        for option in spec.option_specs().filter(in_both) {
+            let named = option.name.to_string();
+            assert!(
+                rst.contains(&named) && markdown.contains(&named),
+                "{name}: {named}"
+            );
+            let (rst, markdown) = both(
+                &format!(".. {name}:: a\n   :{named}: ¦"),
+                &format!("```{{{name}}} a\n---\n{named}: ¦\n---\n```"),
+            );
+            assert_eq!(rst, markdown, "{name}: {named}");
+        }
+    }
+}
+
+/// Every Markdown file of this repository's documentation and examples.
+fn repository_files() -> Vec<std::path::PathBuf> {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let mut directories = vec![root.join("docs"), root.join("examples")];
+    let mut files = Vec::new();
+    while let Some(directory) = directories.pop() {
+        for entry in std::fs::read_dir(directory).expect("a directory") {
+            let path = entry.expect("an entry").path();
+            if path.is_dir() {
+                directories.push(path);
+            } else if path.extension().is_some_and(|suffix| suffix == "md") {
+                files.push(path);
+            }
+        }
+    }
+    files.sort();
+    files
+}
+
+#[test]
+fn test_no_cursor_in_the_repositorys_markdown_asks_for_many_parses() {
+    // Given
+    let files = repository_files();
+    assert!(files.len() > 20);
+
+    for file in files {
+        let text = std::fs::read_to_string(&file).expect("a text");
+        for line in text.lines() {
+            for cursor in 0..=line.chars().count() {
+                // When — each opening costs a parse
+                let found = crate::completion::openings(line, cursor, false);
+
+                // Then
+                assert!(found.len() <= 4, "{}: {line}", file.display());
+            }
+        }
+    }
+}
+
+#[test]
+fn test_completion_answers_all_over_the_repositorys_markdown() {
+    // Given
+    let (workspace, mut state) = server("markdown_repository");
+
+    for (seed, file) in repository_files().into_iter().enumerate() {
+        let text = std::fs::read_to_string(&file).expect("a text");
+        // What costs no parse is asked above; a long page would take minutes.
+        let places: Vec<lsp_types::Position> = text
+            .lines()
+            .zip(0..)
+            .flat_map(|(line, number)| {
+                let opens = |&(_, c): &(u32, char)| "{`(<[:%#".contains(c);
+                let units = line.chars().scan(0, |at, c| {
+                    *at += u32::try_from(c.len_utf16()).unwrap_or(1);
+                    Some((*at, c))
+                });
+                units
+                    .filter(opens)
+                    .map(move |(at, _)| lsp_types::Position::new(number, at))
+            })
+            .collect();
+        handle_notification(&mut state, workspace.open("sub/a.md", &text));
+        let step = (places.len() / 20).max(1);
+        for at in places.into_iter().skip(seed % step).step_by(step) {
+            // When — the test is that this neither panics nor hangs
+            let _ = state.complete(&workspace.uri("sub/a.md"), at, None);
+        }
+    }
+}

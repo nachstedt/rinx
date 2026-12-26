@@ -17,6 +17,8 @@ use rinx_parser::indent_columns;
 pub enum DirectiveContext {
     /// A directive's name, after a line's `..`.
     Name(NameContext),
+    /// A directive's name in Markdown, after the `{` behind a fence.
+    Fence(FenceNameContext),
     /// A directive's argument that names a file.
     Argument(ArgumentContext),
     /// An option's name, after the `:` opening an option line.
@@ -38,6 +40,36 @@ pub struct NameContext {
     pub needs_space: bool,
     /// Whether the `::` is already written after the name.
     pub closed: bool,
+}
+
+/// A directive name being typed behind a fence.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FenceNameContext {
+    /// The name typed so far, after its `{` and up to the cursor.
+    pub typed: String,
+    /// The characters a completion replaces, as 0-based character indices on
+    /// the line: the whole name written, and the `}` behind it if a completion
+    /// writes what is to follow it.
+    pub replace: Range<usize>,
+    /// How much of the directive is written already.
+    pub rest: FenceRest,
+    /// The characters that open the fence, and close it.
+    pub fence: String,
+    /// What the lines below start with to stand in the same quotes and lists:
+    /// `>` and blanks, but for the indentation of the opening line, which an
+    /// editor adds.
+    pub margin: String,
+}
+
+/// What stands behind a directive name being typed.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FenceRest {
+    /// Nothing, or the `}` that the editor put there: the directive is to come.
+    Nothing,
+    /// An argument, but no `}`.
+    Argument,
+    /// The `}`, and an argument or a content.
+    Closed,
 }
 
 /// The name of a file being typed as a directive's argument.
