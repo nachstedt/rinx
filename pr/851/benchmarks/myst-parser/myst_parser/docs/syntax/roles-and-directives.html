@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roles and Directives — MyST-Parser 5.2.1</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">MyST-Parser 5.2.1</h2>
+        
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../intro.html">🚀 Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../live-preview.html">⚡ Live Preview</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">✏️ Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="images_and_figures.html">Images and figures</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code_and_apis.html">Source code and APIs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-referencing.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and equations</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📚 Guides</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../configuration.html">Configuration</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="organising_content.html">Organising content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="optional.html">Syntax Extensions</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="roles-and-directives.html">Roles and Directives</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Roles and Directives"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="roles-and-directives.html#syntax">Syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="roles-and-directives.html#myst-only-roles">MyST only roles</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../docutils.html">Single Page Builds</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../faq/index.html">FAQ</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📖 Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../develop/_changelog.html">Changelog</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/index.html">Contribute</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reference.html">Syntax tokens</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/background.html">Background</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../apidocs/index.html">API reference</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="optional.html">&larr; Syntax Extensions</a>
+        <a class="next" href="../docutils.html">Single Page Builds &rarr;</a>
+      </nav>
+      
+      <a id="roles-directives"></a>
+<h1 id="roles-and-directives">Roles and Directives</h1>
+<p>Roles and directives provide a way to extend the syntax of MyST in an unbound manner,
+by interpreting a chuck of text as a specific type of markup, according to its name.</p>
+<p>Mostly all
+<a href="https://docutils.sourceforge.io/docs/ref/rst/roles.html">docutils roles</a>,
+<a href="https://docutils.sourceforge.io/docs/ref/rst/directives.html">docutils directives</a>,
+<a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/roles.html" title="(in Sphinx v9.3.0)">Sphinx roles</a>, or
+<a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html" title="(in Sphinx v9.3.0)">Sphinx directives</a>
+can be used in MyST.</p>
+<h2 id="syntax">Syntax</h2>
+<a id="syntax-directives"></a>
+<h3 id="directives-a-block-level-extension-point">Directives - a block-level extension point</h3>
+<p>Directives syntax is defined with triple-backticks and curly-brackets.
+It is effectively a Markdown code fence with curly brackets around the language, and a directive name in place of a language name.
+Here is the basic structure:</p>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>MyST</p>
+</th>
+<th><p>reStructuredText</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{directivename} arguments</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:key1: val1</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:key2: val2</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">This is</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">directive content</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+</td>
+<td><div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> directivename<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> arguments</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>key1<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> val1</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>key2<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> val2</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   This is</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   directive content</span></span></pre></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p>For example:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{admonition} This is my admonition</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">This is my note</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition admonition">
+  <p class="admonition-title">This is my admonition</p>
+<p>This is my note</p>
+</div>
+</div>
+</div>
+<h4 id="parameterizing-directives-options">Parameterizing directives (options)</h4>
+<p>Many directives can take key/value pairs, in an optional <em>option block</em> at the start of the directive.</p>
+<p>The option block starts on the first line of the directive body and is defined by a set of lines prefixed with <code>:</code>.</p>
+<p>The block then follows a YAML-like mapping syntax, where the key (string) and value (string) are separated by a colon (<code>:</code>):</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{code-block} python</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:lineno-start: 10</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:emphasize-lines: 1, 3</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">a = 2</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">print(&#39;my 1st line&#39;)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">print(f&#39;my {a}nd line&#39;)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hll"><span class="linenos">10</span><span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span>
+</span><span class="linenos">11</span><span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">my 1st line<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+<span class="hll"><span class="linenos">12</span><span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-single hl-python">my </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python">nd line<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+</span></pre></div>
+</div>
+</div>
+</div>
+<p>The values can be enclosed in quotes (<code>"</code> or <code>'</code>) and span multiple lines.
+Newline behaviour can be controlled by starting the value with <code>|</code> (preserve newlines) or <code>&gt;</code> (collapse newlines):</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{code-block} python</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:lineno-start: 10</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:emphasize-lines: &quot;1, 3&quot;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:caption: |</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:     This is my</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:     multi-line caption. It is *pretty nifty* ;-)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">a = 2</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">print(&#39;my 1st line&#39;)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">print(f&#39;my {a}nd line&#39;)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight-python notranslate">
+<div class="code-block-caption"><span class="caption-text">This is my
+multi-line caption. It is <em>pretty nifty</em> ;-)</span></div>
+<div class="highlight hl-code"><pre>
+<span class="hll"><span class="linenos">10</span><span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span>
+</span><span class="linenos">11</span><span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">my 1st line<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+<span class="hll"><span class="linenos">12</span><span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-single hl-python">my </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python">nd line<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+</span></pre></div>
+</div>
+</div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Old-style options block</span>
+<span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/></svg></span>
+</summary>
+<div class="sd-summary-content sd-card-body">
+<p class="sd-card-text">Option blocks can also be enclosed by <code>---</code>, with no <code>:</code> prefix, for example:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{code-block} python</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">---</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">lineno-start: 10</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">emphasize-lines: 1, 3</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">caption: |</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">    This is my</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">    multi-line caption. It is *pretty nifty* ;-)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">---</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">a = 2</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">print(&#39;my 1st line&#39;)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">print(f&#39;my {a}nd line&#39;)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight-python notranslate">
+<div class="code-block-caption"><span class="caption-text">This is my
+multi-line caption. It is <em>pretty nifty</em> ;-)</span></div>
+<div class="highlight hl-code"><pre>
+<span class="hll"><span class="linenos">10</span><span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span>
+</span><span class="linenos">11</span><span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">my 1st line<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+<span class="hll"><span class="linenos">12</span><span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-single hl-python">my </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python">nd line<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+</span></pre></div>
+</div>
+</div>
+</div>
+</div>
+</details>
+<a id="syntax-directives-parsing"></a>
+<h4 id="how-directives-parse-content">How directives parse content</h4>
+<p>Some directives parse the content that is in their content block.
+MyST parses this content <strong>as Markdown</strong>.</p>
+<p>This means that MyST markdown can be written in the content areas of any directives written in MyST markdown. For example:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{admonition} My markdown link</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">Here is [markdown link syntax](https://jupyter.org)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition admonition">
+  <p class="admonition-title">My markdown link</p>
+<p>Here is <a href="https://jupyter.org">markdown link syntax</a></p>
+</div>
+</div>
+</div>
+<p>As a short-hand for directives that require no arguments, and when no parameter options are used (see below),
+you may start the content directly after the directive name.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{note} Notes require **no** arguments, so content can start here.</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Notes require <strong>no</strong> arguments, so content can start here.</p>
+</div>
+</div>
+</div>
+<p>For special cases, MySt also offers the <code>eval-rst</code> directive.
+This will parse the content <strong>as ReStructuredText</strong>:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{eval-rst}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">.. figure:: img/fun-fish.png</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">  :width: 100px</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">  :name: rst-fun-fish</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">  Party time!</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">A reference from inside: :ref:`rst-fun-fish`</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">A reference from outside: :ref:`syntax/directives/parsing`</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<figure id="rst-fun-fish">
+<img src="../../../_images/myst_parser/docs/syntax/img/fun-fish.png" alt="img/fun-fish.png" style="width: 100px" />
+<figcaption>
+<p>Party time!</p>
+</figcaption>
+</figure>
+<p>A reference from inside: <a href="roles-and-directives.html#rst-fun-fish">Party time!</a></p>
+<p>A reference from outside: <a href="roles-and-directives.html#syntax-directives-parsing">How directives parse content</a></p>
+</div>
+</div>
+<p>Note how the text is integrated into the rest of the document, so we can also reference <a class="reference internal" href="#rst-fun-fish">party fish</a> anywhere else in the documentation.</p>
+<h4 id="nesting-directives">Nesting directives</h4>
+<p>You can nest directives by ensuring that the tick-lines corresponding to the
+outermost directive are longer than the tick-lines for the inner directives.
+For example, nest a warning inside a note block like so:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">````</span>{note}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">The next info should be nested</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">```{warning}</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">Here&#39;s my warning</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">```</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">````</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>The next info should be nested</p>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>Here’s my warning</p>
+</div>
+</div>
+</div>
+</div>
+<p>You can indent inner-code fences, so long as they aren’t indented by more than 3 spaces.
+Otherwise, they will be rendered as “raw code” blocks:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">````</span>{note}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">The warning block will be properly-parsed</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">   ```{warning}</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">   Here&#39;s my warning</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">   ```</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">But the next block will be parsed as raw text</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">    ```{warning}</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">    Here&#39;s my raw text warning that isn&#39;t parsed...</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">    ```</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">````</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>The warning block will be properly-parsed</p>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>Here’s my warning</p>
+</div>
+<p>But the next block will be parsed as raw text</p>
+<div class="highlight-none notranslate">
+<div class="highlight hl-code"><pre>
+```{warning}
+Here's my raw text warning that isn't parsed...
+```</pre></div>
+</div>
+</div>
+</div>
+</div>
+<p>This can really be abused if you’d like ;-)</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">``````</span>{note}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">The next info should be nested</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">`````{warning}</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">Here&#39;s my warning</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">````{admonition} Yep another admonition</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">```python</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"># All this fuss was about this boring python?!</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">print(&#39;yep!&#39;)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">```</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">````</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">`````</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">``````</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>The next info should be nested</p>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>Here’s my warning</p>
+<div class="admonition admonition">
+  <p class="admonition-title">Yep another admonition</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> All this fuss was about this boring python?!</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">yep!<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>You can also use different fence characters for adjacent levels. For example,
+use tildes for the outer directive and backticks for the inner one. Both fences
+can then use three characters, and the inner fence may still be indented by up
+to three spaces:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">~~~</span>{note}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">Check the configuration first.</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">   ```{warning}</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">   Restart the application after changing the configuration.</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">   ```</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">~~~</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Check the configuration first.</p>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>Restart the application after changing the configuration.</p>
+</div>
+</div>
+</div>
+</div>
+<h4 id="markdown-friendly-directives">Markdown-friendly directives</h4>
+<p>Want to use syntax that renders correctly in standard Markdown editors?
+See <a class="reference internal" href="optional.html#syntax-colon-fence">the extended syntax option</a>.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{note}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This text is <span class="hl-markup hl-bold hl-markdown"><span class="hl-punctuation hl-definition hl-bold hl-begin hl-markdown">**</span>standard<span class="hl-punctuation hl-definition hl-bold hl-end hl-markdown">**</span></span> <span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>Markdown<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>This text is <strong>standard</strong> <em>Markdown</em></p>
+</div>
+</div>
+</div>
+<a id="syntax-roles"></a>
+<h3 id="roles-an-in-line-extension-point">Roles - an in-line extension point</h3>
+<p>Roles are similar to directives - they allow you to define arbitrary new functionality, but they are used <em>in-line</em>.
+To define an in-line role, use the following form:</p>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>MyST</p>
+</th>
+<th><p>reStructuredText</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{role-name}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>role content<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+</td>
+<td><div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">:role-name:<span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>role content<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p>For example:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Since Pythagoras, we know that {math}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>a^2 + b^2 = c^2<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>Since Pythagoras, we know that <span class="math notranslate nohighlight"><math><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a^2 + b^2 = c^2</annotation></semantics></math></span></p>
+</div>
+</div>
+<p>You can use roles to do things like reference equations and other items in
+your book. For example:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{math} e^{i\pi} + 1 = 0</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:label: euler</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Euler&#39;s identity, equation {math:numref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>euler<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>, was elected one of the</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">most beautiful mathematical formulas.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="math notranslate nohighlight" id="equation-euler">
+<span class="eqno">(1)<a class="headerlink" href="#equation-euler" title="Permalink to this equation">¶</a></span><math display="block"><semantics><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e^{i\pi} + 1 = 0</annotation></semantics></math>
+</div>
+<p>Euler’s identity, equation {math:numref}`euler`, was elected one of the
+most beautiful mathematical formulas.</p>
+</div>
+</div>
+<h4 id="how-roles-parse-content">How roles parse content</h4>
+<p>The content of roles is parsed differently depending on the role that you’ve used.
+Some roles expect inputs that will be used to change functionality. For example,
+the <code>ref</code> role will assume that input content is a reference to some other part of the
+site. However, other roles may use the MyST parser to parse the input as content.</p>
+<p>Some roles also <strong>extend their functionality</strong> depending on the content that you pass.
+For example, following the <code>ref</code> example above, if you pass a string like this:
+<code>Content to display &lt;myref&gt;</code>, then the <code>ref</code> will display <code>Content to display</code> and use
+<code>myref</code> as the reference to look up.</p>
+<p>How roles parse this content depends on the author that created the role.</p>
+<a id="syntax-roles-special"></a>
+<h2 id="myst-only-roles">MyST only roles</h2>
+<p>This section contains information about special roles and directives that come bundled with the MyST Parser Sphinx extension.</p>
+<h3 id="insert-the-date-and-reading-time">Insert the date and reading time</h3>
+<div class="versionadded">
+  <p class="versionmodified added"><span class="versionmodified-label">New in version 0.14.0:</span></p>
+<p>The <code>sub-ref</code> role and word counting.</p>
+</div>
+<p>You may insert the “last updated” date and estimated reading time into your document via substitution definitions, which can be accessed <em>via</em> the <code>sub-ref</code> role.</p>
+<p>For example:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-quote hl-markdown"><span class="hl-punctuation hl-definition hl-blockquote hl-markdown">&gt;</span> {sub-ref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>today<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span> | {sub-ref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>wordcount-words<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span> words | {sub-ref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>wordcount-minutes<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span> min read</span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<blockquote>
+<p>{sub-ref}`today` | {sub-ref}`wordcount-words` words | {sub-ref}`wordcount-minutes` min read</p>
+</blockquote>
+</div>
+</div>
+<p><code>today</code> is replaced by either the date on which the document is parsed, with the format set by <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-today_fmt" title="(in Sphinx v9.3.0)"><code class="xref any docutils literal">today_fmt</code></a>, or the <code>today</code> variable if set in the configuration file.</p>
+<p>The reading speed is computed using the <code>myst_words_per_minute</code> configuration (see the <a class="reference internal" href="../configuration.html#sphinx-config-options">Sphinx configuration options</a>).</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="optional.html">&larr; Syntax Extensions</a>
+        <a class="next" href="../docutils.html">Single Page Builds &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

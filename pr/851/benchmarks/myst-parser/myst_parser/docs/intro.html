@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🚀 Get Started — MyST-Parser 5.2.1</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">MyST-Parser 5.2.1</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 current has-children">
+            <a href="intro.html">🚀 Get Started</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 🚀 Get Started"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="intro.html#installation">Installation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="intro.html#write-a-markdown-document">Write a Markdown document</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="intro.html#extend-markdown-with-myst-syntax">Extend Markdown with MyST syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="intro.html#cross-referencing">Cross-referencing</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="intro.html#enable-myst-in-sphinx">Enable MyST in Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="intro.html#configuring-myst-parser">Configuring MyST-Parser</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="intro.html#extending-sphinx">Extending Sphinx</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="live-preview.html">⚡ Live Preview</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">✏️ Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="syntax/typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/admonitions.html">Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/images_and_figures.html">Images and figures</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/code_and_apis.html">Source code and APIs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/cross-referencing.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/math.html">Math and equations</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📚 Guides</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/organising_content.html">Organising content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/optional.html">Syntax Extensions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/roles-and-directives.html">Roles and Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="docutils.html">Single Page Builds</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="faq/index.html">FAQ</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📖 Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="develop/_changelog.html">Changelog</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="develop/index.html">Contribute</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/reference.html">Syntax tokens</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="develop/background.html">Background</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="apidocs/index.html">API reference</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; 🔎 Overview</a>
+        <a class="next" href="live-preview.html">⚡ Live Preview &rarr;</a>
+      </nav>
+      
+      <a id="intro-get-started"></a>
+<a id="-get-started"></a>
+<h1 id="get-started">🚀 Get Started</h1>
+<p>This page gives a quick overview of how to get started with MyST Markdown, and how to use it within Docutils and Sphinx.</p>
+<h2 id="installation">Installation</h2>
+<p><a href="https://pypi.org/project/myst-parser"><img src="https://img.shields.io/pypi/v/myst-parser.svg" alt="PyPI" /></a>
+<a href="https://anaconda.org/conda-forge/myst-parser"><img src="https://anaconda.org/conda-forge/myst-parser/badges/version.svg" alt="Conda" /></a></p>
+<p>To install myst-parser use <a href="https://pip.pypa.io">pip</a>:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">pip</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> install myst-parser</span></span></pre></div>
+</div>
+<p>or <a href="https://docs.conda.io">Conda</a>:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">conda</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> install<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>c</span> conda-forge myst-parser</span></span></pre></div>
+</div>
+<a id="intro-writing"></a>
+<h2 id="write-a-markdown-document">Write a Markdown document</h2>
+<p>To start off, create an empty file called <code>example.md</code> and give it a Markdown title and text.
+We can now use the <code>myst-docutils-demo</code> <a class="reference internal" href="docutils.html">CLI tool</a>, from the installed package, to parse this file to HTML:</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'myst-to-html'</p>
+<pre class="directive-error-source">:::{myst-to-html}
+# My nifty title
+
+Some **text**!
+:::</pre>
+</div>
+<h2 id="extend-markdown-with-myst-syntax">Extend Markdown with MyST syntax</h2>
+<p>MyST is an extension of <a href="https://commonmark.org/">CommonMark Markdown</a>,
+that includes a rich <a class="reference internal" href="syntax/typography.html">additional syntax</a> for technical authoring,
+and can integrate with Docutils and Sphinx.</p>
+<p>For example, MyST includes <a class="reference internal" href="syntax/roles-and-directives.html#syntax-roles">role</a> and <a class="reference internal" href="syntax/roles-and-directives.html#syntax-directives">directive</a> extensions points, to allow for richer features, such as <a class="reference internal" href="syntax/admonitions.html">admonitions</a> and <a class="reference internal" href="syntax/images_and_figures.html">figures</a>.</p>
+<p>Lets add an <code>admonition</code> directive and <code>sup</code> role to your Markdown page, like so:</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'myst-to-html'</p>
+<pre class="directive-error-source">::::{myst-to-html}
+:extensions: colon_fence
+
+# My nifty title
+
+Some **text**!
+
+:::{admonition} Here's my title
+:class: tip
+
+Here's my admonition content.{sup}`1`
+:::
+
+::::</pre>
+</div>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>MyST works with just about all Docutils and Sphinx roles and directives.</p>
+<p>Note, Sphinx provides a superset of the Docutils roles and directives, so some may not work in the Docutils CLI.</p>
+</div>
+<a id="intro-reference"></a>
+<h2 id="cross-referencing">Cross-referencing</h2>
+<p>MyST-Parser offers powerful <a class="reference internal" href="syntax/cross-referencing.html">cross-referencing features</a>, to link to documents, headers, figures and more.</p>
+<p>For example, to add a section <em>reference target</em>, and reference it:</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'myst-to-html'</p>
+<pre class="directive-error-source">::::{myst-to-html}
+(header-label)=
+# A header
+
+[My reference](#header-label)
+::::</pre>
+</div>
+<a id="intro-sphinx"></a>
+<h2 id="enable-myst-in-sphinx">Enable MyST in Sphinx</h2>
+<p>To get started with Sphinx, see their <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/quickstart.html" title="(in Sphinx v9.3.0)">quick-start guide</a>.</p>
+<p>To use the MyST parser in Sphinx, simply add the following to your <code>conf.py</code> <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/configuration.html" title="(in Sphinx v9.3.0)">configuration file</a>:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">extensions</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">myst_parser<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
+</div>
+<p>This will activate the MyST Parser extension, causing all documents with the <code>.md</code> extension to be parsed as MyST.</p>
+<p>Our <code>example.md</code> file can now be added as the <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/index.html" title="(in Sphinx v9.3.0)">index page</a>,
+or see the <a class="reference internal" href="syntax/organising_content.html#syntax-toctree">organising content section</a> about creating <code>toctree</code> directives, to add <code>example.md</code> to.</p>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>There are a range of great HTML themes that work well with MyST, such as <a href="https://github.com/executablebooks/sphinx-book-theme">sphinx-book-theme</a> (used here),
+<a href="https://github.com/pydata/pydata-sphinx-theme/">pydata-sphinx-theme</a> and
+<a href="https://github.com/pradyunsg/furo">furo</a></p>
+</div>
+<h2 id="configuring-myst-parser">Configuring MyST-Parser</h2>
+<p>The <a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a> section contains a complete list of configuration options for the MyST-Parser.</p>
+<p>These can be applied globally, e.g. in the sphinx <code>conf.py</code>:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst_enable_extensions</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">colon_fence<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
+</div>
+<p>Or they can be applied to specific documents, at the top of the document, in frontmatter:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">myst</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">enable_extensions</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-meta hl-flow-sequence hl-yaml"><span class="hl-punctuation hl-definition hl-sequence hl-begin hl-yaml">[</span><span class="hl-string hl-quoted hl-double hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&quot;</span>colon_fence<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&quot;</span></span><span class="hl-punctuation hl-definition hl-sequence hl-end hl-yaml">]</span></span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<h2 id="extending-sphinx">Extending Sphinx</h2>
+<p>The other way to extend MyST in Sphinx is to install Sphinx extensions that define new roles, directives, etc.</p>
+<p>For example, let’s install the <a href="https://github.com/executablebooks/sphinx-design">sphinx-design</a> extension, which will allow us to create beautiful, screen-size responsive web-components.</p>
+<p>First, install <code>sphinx-design</code>:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">pip</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> install sphinx-design</span></span></pre></div>
+</div>
+<p>Next, add it to your list of extensions in <code>conf.py</code>:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">extensions</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python">    <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">myst_parser<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python">    <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">sphinx_design<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
+</div>
+<p>Now, we can use the <code>design</code> directive to add a web-component to our Markdown file!</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{card} Card Title</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Header</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">^^^</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Card content</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">+++</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Footer</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'card'</p>
+<pre class="directive-error-source">:::{card} Card Title
+Header
+^^^
+Card content
++++
+Footer
+:::</pre>
+</div>
+</div>
+</div>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">::::{tab-set}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{tab-item} Label1</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Content 1</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{tab-item} Label2</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Content 2</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">::::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'tab-set'</p>
+<pre class="directive-error-source">::::{tab-set}
+
+:::{tab-item} Label1
+Content 1
+:::
+
+:::{tab-item} Label2
+Content 2
+:::
+
+::::</pre>
+</div>
+</div>
+</div>
+<p>There are many other great Sphinx extensions that work with MyST, such as the ones used in this documentation:</p>
+<p>:sphinx-design: Add beautiful, responsive web-components to your documentation
+:sphinx-copybutton: Add a copy button to your code blocks
+:sphinxext-rediraffe: Add redirects to your documentation
+:sphinxext-opengraph: Add OpenGraph metadata to your documentation
+:sphinx-pyscript: Execute Python code in your documentation, <a href="https://github.com/sphinx-extensions2/sphinx-pyscript">see here</a>
+:sphinx-tippy: Add tooltips to your documentation, <a href="https://github.com/sphinx-extensions2/sphinx-tippy">see here</a>
+:sphinx-autodoc2: Generate documentation from docstrings, <a href="https://github.com/sphinx-extensions2/sphinx-autodoc2">see here</a>
+:sphinx-togglebutton: Add collapsible content to your documentation
+:sphinxcontrib.mermaid: Generate <a href="https://mermaid-js.github.io/mermaid/#/">Mermaid diagrams</a></p>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p><a href="https://sphinx-extensions.readthedocs.io/en/latest/">sphinx-extensions</a>,
+for a curated and opinionated list of Sphinx extensions.</p>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; 🔎 Overview</a>
+        <a class="next" href="live-preview.html">⚡ Live Preview &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

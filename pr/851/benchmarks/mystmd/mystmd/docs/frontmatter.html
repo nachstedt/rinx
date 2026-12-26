@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Content frontmatter options — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Content frontmatter options"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="frontmatter.html#where-to-put-these-fields">Where to put these fields</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="frontmatter.html#all-available-frontmatter-fields">All available frontmatter fields</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="frontmatter.html#titles">Titles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="frontmatter.html#thumbnail-banner">Thumbnail &amp; Banner</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="frontmatter.html#authors">Authors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="frontmatter.html#date">Date</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="frontmatter.html#exports">Exports</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="frontmatter.html#downloads">Downloads</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="frontmatter.html#licenses">Licenses</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="frontmatter.html#funding">Funding</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="frontmatter.html#venue">Venue</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="frontmatter.html#publication-metadata">Publication Metadata</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="configuration.html">&larr; Configuration and content frontmatter</a>
+        <a class="next" href="settings.html">Project settings &rarr;</a>
+      </nav>
+      
+      <h1 id="content-frontmatter-options">Content frontmatter options</h1>
+<p>The following table lists the available frontmatter fields. If a field has sub-fields, see the relevant description on the page below.</p>
+<h2 id="where-to-put-these-fields">Where to put these fields</h2>
+<p>Placement depends on the <strong>Field Behavior</strong> column below:</p>
+<ul>
+<li><p><strong>page &amp; project</strong>: valid in both page frontmatter and <code>project</code> in <code>myst.yml</code></p>
+</li>
+<li><p><strong>page only</strong>: valid only in page frontmatter</p>
+</li>
+<li><p><strong>project only</strong>: valid only under <code>project</code> in <code>myst.yml</code></p>
+</li>
+<li><p><strong>page can override project</strong>: valid in both, with page values taking precedence</p>
+</li>
+</ul>
+<p><strong>In page frontmatter</strong>: fields are top-level. For example:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-separator hl-thematic-break hl-markdown"><span class="hl-punctuation hl-definition hl-thematic-break hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">edit_url: null</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-heading hl-2 hl-setext hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-setext hl-markdown">---</span></span></span></span></pre></div>
+</div>
+<p><strong>In project-wide configuration</strong>: fields are nested under the <code>project</code> key. For example:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">edit_url</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-language hl-null hl-yaml">null</span></span></pre></div>
+</div>
+<h2 id="all-available-frontmatter-fields">All available frontmatter fields</h2>
+<table class="list-table">
+<caption>A list of available frontmatter fields and their behavior across projects and pages</caption>
+<thead>
+<tr>
+<th><p>Field</p>
+</th>
+<th><p>Description</p>
+</th>
+<th><p>Field Behavior</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>title</code></p>
+</td>
+<td><p>a string (max 500 chars, see <a class="reference internal" href="#titles">Titles</a>)</p>
+</td>
+<td><p>page &amp; project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>subtitle</code></p>
+</td>
+<td><p>a string (max 500 chars, see <a class="reference internal" href="#titles">Titles</a>)</p>
+</td>
+<td><p>page &amp; project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>short_title</code></p>
+</td>
+<td><p>a string (max 40 chars, see <a class="reference internal" href="#titles">Titles</a>)</p>
+</td>
+<td><p>page &amp; project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>description</code></p>
+</td>
+<td><p>a string (max 500 chars)</p>
+</td>
+<td><p>page &amp; project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>exports</code></p>
+</td>
+<td><p>an export object, see <a class="reference internal" href="documents-exports.html"><span class="doc">Exporting overview</span></a></p>
+</td>
+<td><p>page &amp; project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>downloads</code></p>
+</td>
+<td><p>a download object, see <a class="reference internal" href="website-downloads.html"><span class="doc">Downloads, Links and Static Files</span></a></p>
+</td>
+<td><p>page &amp; project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>label</code></p>
+</td>
+<td><p>a string (max 500 chars) to identify the page in cross-references</p>
+</td>
+<td><p>page only</p>
+</td>
+</tr>
+<tr>
+<td><p><code>tags</code></p>
+</td>
+<td><p>a list of strings. Use to categorize posts/articles or the project to make it easier for readers to find related content within your site.</p>
+</td>
+<td><p>page &amp; project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>thumbnail</code></p>
+</td>
+<td><p>a link to a local or remote image</p>
+</td>
+<td><p>page &amp; project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>banner</code></p>
+</td>
+<td><p>a link to a local or remote image</p>
+</td>
+<td><p>page &amp; project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>parts</code></p>
+</td>
+<td><p>a dictionary of arbitrary content parts, not part of the main article, for example <code>abstract</code>, <code>data_availability</code> see <a class="reference internal" href="document-parts.html"><span class="doc">Document Parts</span></a>.</p>
+</td>
+<td><p>page &amp; project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>bibliography</code></p>
+</td>
+<td><p>a list of strings specifying file paths to bibliography files (see <a class="reference internal" href="citations.html"><span class="doc">Citations and Bibliography</span></a>)</p>
+</td>
+<td><p>project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>date</code></p>
+</td>
+<td><p>a valid date formatted string</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>keywords</code></p>
+</td>
+<td><p>a list of strings. Use in articles to highlight key concepts and facilitate indexing in scientific databases.</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>authors</code></p>
+</td>
+<td><p>a list of author objects, see <a class="reference internal" href="#frontmatter-authors">Authors</a></p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>reviewers</code></p>
+</td>
+<td><p>a list of author objects or string ids, see <a class="reference internal" href="authorship.html#other-contributors">Reviewers, Editors, Funding Recipients</a></p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>editors</code></p>
+</td>
+<td><p>a list of author objects or string ids, see <a class="reference internal" href="authorship.html#other-contributors">Reviewers, Editors, Funding Recipients</a></p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>affiliations</code></p>
+</td>
+<td><p>a list of affiliation objects, see <a class="reference internal" href="#affiliations">Affiliations</a></p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>doi</code></p>
+</td>
+<td><p>a valid DOI, either URL or id</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>arxiv</code></p>
+</td>
+<td><p>a valid arXiv reference, either URL or id</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>pmid</code></p>
+</td>
+<td><p>a valid PubMed ID, an integer</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>pmcid</code></p>
+</td>
+<td><p>a valid PubMed Central ID, a string ‘PMC’ followed by numeric digits</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>open_access</code></p>
+</td>
+<td><p>boolean (true/false)</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>license</code></p>
+</td>
+<td><p>a license object or a string, see <a class="reference internal" href="#licenses">Licenses</a></p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>copyright</code></p>
+</td>
+<td><p>a string</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>funding</code></p>
+</td>
+<td><p>a funding object, see <a class="reference internal" href="#frontmatter-funding">Funding</a></p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>github</code></p>
+</td>
+<td><p>a valid GitHub URL or <code>owner/reponame</code></p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>edit_url</code></p>
+</td>
+<td><p>URL to edit the page source. If this value is unset but <code>github</code> is specified, MyST will attempt to compute the specific GitHub URL for the page. You may disable this behavior by explicitly setting <code>edit_url</code> to <code>null</code>.</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>source_url</code></p>
+</td>
+<td><p>URL to view the page source. If this value is unset but <code>github</code> is specified, MyST will attempt to compute the specific GitHub URL for the page. You may disable this behavior by explicitly setting <code>source_url</code> to <code>null</code>.</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>binder</code></p>
+</td>
+<td><p>any valid URL</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>subject</code></p>
+</td>
+<td><p>a string (max 40 chars)</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>venue</code></p>
+</td>
+<td><p>a venue object with journal and conference metadata fields</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>volume</code></p>
+</td>
+<td><p>information about the journal volume, see <a class="reference internal" href="#publication-metadata">Publication Metadata</a></p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>issue</code></p>
+</td>
+<td><p>information about the journal issue, see <a class="reference internal" href="#publication-metadata">Publication Metadata</a></p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>first_page</code></p>
+</td>
+<td><p>first page of the project or article, for published works</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>last_page</code></p>
+</td>
+<td><p>last page of the project or article, for published works</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>math</code></p>
+</td>
+<td><p>a dictionary of math macros (see <a class="reference internal" href="math.html#math-macros">Math Macros</a>)</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>abbreviations</code></p>
+</td>
+<td><p>a dictionary of abbreviations in the project (see <a class="reference internal" href="glossaries-and-terms.html#abbreviations">Abbreviations</a>)</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>numbering</code></p>
+</td>
+<td><p>object for customizing content numbering (see <a class="reference internal" href="cross-references.html#numbering">Numbering</a>)</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>options</code></p>
+</td>
+<td><p>a dictionary of arbitrary options validated and consumed by templates, for example, during site or PDF build</p>
+</td>
+<td><p>page can override project</p>
+</td>
+</tr>
+<tr>
+<td><p><code>id</code></p>
+</td>
+<td><p>id for the project, intended as a unique identifier as the project is used across different contexts</p>
+</td>
+<td><p>project only</p>
+</td>
+</tr>
+<tr>
+<td><p><code>references</code></p>
+</td>
+<td><p>configuration for intersphinx references (see <a class="reference internal" href="external-references.html#intersphinx">Sphinx documentation</a>)</p>
+</td>
+<td><p>project only</p>
+</td>
+</tr>
+<tr>
+<td><p><code>requirements</code></p>
+</td>
+<td><p>files required for reproducing the executional environment, included in the MECA bundle to enable portable execution</p>
+</td>
+<td><p>project only</p>
+</td>
+</tr>
+<tr>
+<td><p><code>resources</code></p>
+</td>
+<td><p>other resources associated with your project, distributed in the MECA bundle</p>
+</td>
+<td><p>project only</p>
+</td>
+</tr>
+<tr>
+<td><p><code>social</code></p>
+</td>
+<td><p>social links (see <a class="reference internal" href="#social-links">Social Links</a>)</p>
+</td>
+<td><p>project only</p>
+</td>
+</tr>
+<tr>
+<td><p><code>jupyter</code> or <code>thebe</code></p>
+</td>
+<td><p>configuration for Jupyter execution (see <a class="reference internal" href="in-page-execution.html"><span class="doc">In-Page Execution</span></a>)</p>
+</td>
+<td><p>project only</p>
+</td>
+</tr>
+<tr>
+<td><p><code>kernelspec</code></p>
+</td>
+<td><p>configuration for the kernel (see <a class="reference internal" href="notebooks-with-markdown.html#kernel-specification">Kernel specification</a>)</p>
+</td>
+<td><p>page only</p>
+</td>
+</tr>
+<tr>
+<td><p><code>execute</code></p>
+</td>
+<td><p>configuration for build-time execution of a particular document (see <a class="reference internal" href="notebooks-with-markdown.html#execute-config">Control of execution</a>)</p>
+</td>
+<td><p>page only</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="titles">Titles</h2>
+<p>There are several fields to title MyST projects and pages. Primary page and project titles can be specified simply as <code>title</code>. Pages and projects also both have <code>short_title</code>; this should provide a summarized title in less than 40 characters. It is used where space is limited, for example a site navigation panel, running-head titles in an static export, etc. You may specify <code>subtitle</code>; this conveys complementary information to the title and may be displayed below the title.</p>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Defining Page Title in Markdown</p>
+<p>If <code>title</code> is not defined in the frontmatter, it will be pulled from the a heading at the top of the markdown instead. In this case, the heading will be removed from the content to the frontmatter for usage in a MyST site header or exported document title page.</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-separator hl-thematic-break hl-markdown"><span class="hl-punctuation hl-definition hl-thematic-break hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">author: Marissa Myst</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-heading hl-2 hl-setext hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-setext hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-1 hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">#</span> </span><span class="hl-markup hl-heading hl-1 hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">My MyST Title</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-2 hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">##</span> </span><span class="hl-markup hl-heading hl-2 hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">Introduction</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">For this page, &quot;My MyST Title&quot; is the title!</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">...</span></span></pre></div>
+</div>
+<p>If removing the title causes unexpected problems with the page formatting, you may set <code>title: null</code> in the frontmatter to prevent heading removal. The first heading will <em>still</em> be copied as a placeholder title, but it will not be removed from the markdown. However, in these cases, it is probably easiest to simply define a title in frontmatter!</p>
+</div>
+<a id="thumbnail-and-banner"></a>
+<a id="thumbnail--banner"></a>
+<h2 id="thumbnail-banner">Thumbnail &amp; Banner</h2>
+<p>The thumbnail is used in previews for your site in applications like Twitter, Slack, or any other link preview service. This should, by convention, be included in a <code>thumbnails</code> folder next to your content. You can also explicitly set this field to any other image on your local file system or a remote URL to an image. This image will get copied over to your public folder and optimized when you build your project.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">thumbnail</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">thumbnails/myThumbnail.png</span></span></pre></div>
+</div>
+<p>If you do not specify an image the first image in the content of a page will be selected. If you explicitly do not want an image, set <code>thumbnail</code> to <code>null</code>.</p>
+<p>You can also set a banner image which will show up in certain themes, for example, the <code>article-theme</code>:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">banner</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">banner.png</span></span></pre></div>
+</div>
+<figure>
+<img src="../../_images/mystmd/docs/images/article-theme.png" alt="./images/article-theme.png" />
+<figcaption>
+<p>Example of a banner in a site using the <code>article-theme</code>.</p>
+</figcaption>
+</figure>
+<a id="frontmatter-authors"></a>
+<h2 id="authors">Authors</h2>
+<p>The <code>authors</code> field is a list of <code>author</code> objects. Available fields in the author object are:</p>
+<table class="list-table">
+<caption>Frontmatter information for authors</caption>
+<thead>
+<tr>
+<th><p>Field</p>
+</th>
+<th><p>Description</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>name</code></p>
+</td>
+<td><p>a string OR CSL-JSON author object - the author’s full name; if a string, this will be parsed automatically. Otherwise, the object may contain <code>given</code>, <code>surname</code>, <code>non_dropping_particle</code>, <code>dropping_particle</code>, <code>suffix</code>, and full name <code>literal</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>id</code></p>
+</td>
+<td><p>a string - a local identifier that can be used to reference a repeated author</p>
+</td>
+</tr>
+<tr>
+<td><p><code>orcid</code></p>
+</td>
+<td><p>a string - a valid ORCID identifier with or without the URL</p>
+</td>
+</tr>
+<tr>
+<td><p><code>corresponding</code></p>
+</td>
+<td><p>boolean (true/false) - flags any corresponding authors, you must include an <code>email</code> if true.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>email</code></p>
+</td>
+<td><p>a string - email of the author. Only displayed in the rendered output when <code>corresponding</code> is <code>true</code>. See <a class="reference internal" href="authorship.html#author-email">Display author emails</a></p>
+</td>
+</tr>
+<tr>
+<td><p><code>roles</code></p>
+</td>
+<td><p>a list of strings - must be valid <a href="https://credit.niso.org/">CRediT Contributor Roles</a>. See <a class="reference internal" href="authorship.html#credit-roles">CRediT Contributor Roles</a> for more information.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">authors</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Penny Crediton</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">roles</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Conceptualization</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Data curation</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Validation</span></span></pre></div>
+</div>
+<details class="admonition note dropdown">
+  <summary class="admonition-title">Note</summary>
+<p>CRediT Roles</p>
+<p>There are 14 official contributor roles that are in the NISO CRediT Role standard.
+In addition to British english, incorrect case or punctuation, there are also a number of aliases that can be used for various roles.</p>
+<table>
+<thead>
+<tr>
+<th><p>Official CRediT Role</p>
+</th>
+<th><p>Alias</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><a href="https://credit.niso.org/contributor-roles/conceptualization/">Conceptualization</a></p>
+</td>
+<td><p><code>conceptualisation</code></p>
+</td>
+</tr>
+<tr>
+<td><p><a href="https://credit.niso.org/contributor-roles/data-curation/">Data curation</a></p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a href="https://credit.niso.org/contributor-roles/formal-analysis/">Formal analysis</a></p>
+</td>
+<td><p><code>analysis</code></p>
+</td>
+</tr>
+<tr>
+<td><p><a href="https://credit.niso.org/contributor-roles/funding-acquisition/">Funding acquisition</a></p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a href="https://credit.niso.org/contributor-roles/investigation/">Investigation</a></p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a href="https://credit.niso.org/contributor-roles/methodology/">Methodology</a></p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a href="https://credit.niso.org/contributor-roles/project-administration/">Project administration</a></p>
+</td>
+<td><p><code>administration</code></p>
+</td>
+</tr>
+<tr>
+<td><p><a href="https://credit.niso.org/contributor-roles/resources/">Resources</a></p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a href="https://credit.niso.org/contributor-roles/software/">Software</a></p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a href="https://credit.niso.org/contributor-roles/supervision/">Supervision</a></p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a href="https://credit.niso.org/contributor-roles/validation/">Validation</a></p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a href="https://credit.niso.org/contributor-roles/visualization/">Visualization</a></p>
+</td>
+<td><p><code>visualisation</code></p>
+</td>
+</tr>
+<tr>
+<td><p><a href="https://credit.niso.org/contributor-roles/writing-original-draft/">Writing – original draft</a></p>
+</td>
+<td><p><code>writing</code></p>
+</td>
+</tr>
+<tr>
+<td><p><a href="https://credit.niso.org/contributor-roles/writing-review-editing/">Writing – review &amp; editing</a></p>
+</td>
+<td><p><code>editing</code>, <code>review</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+</details>
+</td>
+</tr>
+<tr>
+<td><p><code>affiliations</code></p>
+</td>
+<td><p>a list of strings that identify or create an affiliation or a full <code>Affiliation</code> object, for example:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">authors</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Marissa Myst</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">affiliations</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">id</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">ubc</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">institution</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">University of British Columbia</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">ror</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">03rmrcq20</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">department</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Earth, Ocean and Atmospheric Sciences</span></span>
+<span class="hl-source hl-yaml">  	  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">ACME Inc</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Miles Mysterson</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">affiliation</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">ubc</span></span></pre></div>
+</div>
+<p>See <a class="reference internal" href="#affiliations">Affiliations</a> for more information on how to concisely write affiliations.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>equal_contributor</code></p>
+</td>
+<td><p>a boolean (true/false), indicates that the author is an equal contributor</p>
+</td>
+</tr>
+<tr>
+<td><p><code>deceased</code></p>
+</td>
+<td><p>a boolean (true/false), indicates that the author is deceased</p>
+</td>
+</tr>
+<tr>
+<td><p><code>note</code></p>
+</td>
+<td><p>a string, a freeform field to indicate additional information about the author, for example, acknowledgments or specific correspondence information.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>phone</code></p>
+</td>
+<td><p>a phone number, e.g. <code>(301) 754-5766</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>fax</code></p>
+</td>
+<td><p>for people who still use these machines, beep, boop, beeeep! 📠🎶</p>
+</td>
+</tr>
+<tr>
+<td><p><code>url</code>, <code>github</code>, and other social links</p>
+</td>
+<td><p>See @table-frontmatter-social-links for all social profile links for the author</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="social-links">Social Links</h3>
+<p>Contributors and affiliations can also have social links and URLs.</p>
+<table class="list-table">
+<caption>Social Links for contributors and affiliations.</caption>
+<thead>
+<tr>
+<th><p>Field</p>
+</th>
+<th><p>Description</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>url</code></p>
+</td>
+<td><p>a string - website or homepage of the author</p>
+</td>
+</tr>
+<tr>
+<td><p><code>bluesky</code></p>
+</td>
+<td><p>a Bluesky username or URL</p>
+</td>
+</tr>
+<tr>
+<td><p><code>mastodon</code></p>
+</td>
+<td><p>a Mastodon webfinger account (<code>@user@example.com</code>)</p>
+</td>
+</tr>
+<tr>
+<td><p><code>threads</code></p>
+</td>
+<td><p>a Threads/Instagram username</p>
+</td>
+</tr>
+<tr>
+<td><p><code>linkedin</code></p>
+</td>
+<td><p>a LinkedIn URL</p>
+</td>
+</tr>
+<tr>
+<td><p><code>twitter</code> (or <code>x</code>)</p>
+</td>
+<td><p>an x/Twitter username (<code>user</code> or <code>@user</code>) or URL</p>
+</td>
+</tr>
+<tr>
+<td><p><code>facebook</code></p>
+</td>
+<td><p>a Facebook URL</p>
+</td>
+</tr>
+<tr>
+<td><p><code>discord</code></p>
+</td>
+<td><p>a Discord URL</p>
+</td>
+</tr>
+<tr>
+<td><p><code>youtube</code></p>
+</td>
+<td><p>a YouTube handle (<code>@handle</code>) or URL</p>
+</td>
+</tr>
+<tr>
+<td><p><code>discourse</code></p>
+</td>
+<td><p>a Discourse URL</p>
+</td>
+</tr>
+<tr>
+<td><p><code>slack</code></p>
+</td>
+<td><p>a Slack URL</p>
+</td>
+</tr>
+<tr>
+<td><p><code>github</code></p>
+</td>
+<td><p>a GitHub username (<code>@user</code> or <code>user</code>), repository (<code>ORG/REPO</code>) or organization URL (<code>https://github.com/orgs/ORG</code>)</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="affiliations">Affiliations</h3>
+<p>Below are all the possible fields for frontmatter affiliations.</p>
+<table class="list-table">
+<caption>Frontmatter information for affiliations</caption>
+<thead>
+<tr>
+<th><p>Field</p>
+</th>
+<th><p>Description</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>id</code></p>
+</td>
+<td><p>a string - a local identifier that can be used to reference a repeated affiliation</p>
+</td>
+</tr>
+<tr>
+<td><p><code>name</code></p>
+</td>
+<td><p>a string - the affiliation name. Either <code>name</code> or <code>institution</code> is required</p>
+</td>
+</tr>
+<tr>
+<td><p><code>institution</code></p>
+</td>
+<td><p>a string - Name of an institution or organization (for example, a university or corporation)</p>
+<p>If your research group has a name, you can use both <code>name</code> and <code>institution</code>,
+however, at least one of these is required.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>department</code></p>
+</td>
+<td><p>a string - the affiliation department (e.g. Chemistry 🧪)</p>
+</td>
+</tr>
+<tr>
+<td><p><code>doi</code>, <code>ror</code>, <code>isni</code>, <code>ringgold</code></p>
+</td>
+<td><p>Identifiers for the affiliation (DOI, ROR, ISNI, and Ringgold).</p>
+<p>We suggest using https://ror.org if possible to search for your institution.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">affiliations</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Boston University</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">ringgold</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">1846</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">isni</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">0000 0004 1936 7558</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">ror</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">05qwgg493</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">doi</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">10.13039/100018578</span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p><code>email</code></p>
+</td>
+<td><p>a string - email of the affiliation, required if <code>corresponding</code> is <code>true</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>address</code>, <code>city</code>, <code>state</code>, <code>postal_code</code>, and <code>country</code></p>
+</td>
+<td><p>affiliation address information. In place of <code>state</code> you can use <code>province</code> or <code>region</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>url</code>, <code>github</code>, and other social links</p>
+</td>
+<td><p>See @table-frontmatter-social-links for all social profile links for the affiliation</p>
+</td>
+</tr>
+<tr>
+<td><p><code>phone</code></p>
+</td>
+<td><p>a phone number, e.g. <code>(301) 754-5766</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>fax</code></p>
+</td>
+<td><p>A fax number for the affiliation</p>
+</td>
+</tr>
+<tr>
+<td><p><code>collaboration</code></p>
+</td>
+<td><p>a boolean - Indicate that this affiliation is a collaboration, for example, <code>"MyST Contributors"</code> can be both an affiliation and a listed author. This is used in certain templates as well as in <a href="https://jats.nlm.nih.gov/archiving/tag-library/1.3/element/collab.html">JATS</a>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="date">Date</h2>
+<p>The date field is a string and should conform to a well-defined calendar date.
+It should be quoted most of the time for notebook frontmatter to avoid parsing issues on the Jupyter side.
+Examples of acceptable date formats are:</p>
+<ul>
+<li><p><code>"2022-12-14"</code> - <code>YYYY-MM-DD</code></p>
+</li>
+<li><p><code>"01 Jan 2000"</code> - <code>DD? MON YYYY</code></p>
+</li>
+<li><p><code>Sat, 1 Jan 2000</code> - <code>DAY, DD? MON YYYY</code></p>
+</li>
+</ul>
+<p>These dates correspond to two main formats:</p>
+<ul>
+<li><p>A strict (full, extended) calendar date defined by <a href="https://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a> (see also <a href="https://datatracker.ietf.org/doc/html/rfc3339">RFC 3339</a>)</p>
+</li>
+<li><p>A date-only variant of <a href="https://datatracker.ietf.org/doc/html/rfc2822">RFC 2822</a>, built using the RFC gammar rules.</p>
+</li>
+</ul>
+<a id="frontmatter-exports"></a>
+<h2 id="exports">Exports</h2>
+<p>Exports allow you to generate static versions of your MyST documents, often through intermediary build engines like Latex.
+For usage information, see <a class="reference internal" href="documents-exports.html"><span class="doc">Exporting overview</span></a>.</p>
+<table class="list-table">
+<caption>Frontmatter export definitions</caption>
+<thead>
+<tr>
+<th><p>Field</p>
+</th>
+<th><p>Description</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>id</code></p>
+</td>
+<td><p>a string - a local identifier that can be used to reference the export</p>
+</td>
+</tr>
+<tr>
+<td><p><code>format</code></p>
+</td>
+<td><p>one of <code>pdf</code> (built with <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> or Typst, depending on the template), <code>tex</code> (raw <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> files), <code>pdf+tex</code> (both PDF and raw <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> files) <code>typst</code> (raw Typst files and built PDF file), <code>docx</code>, <code>md</code>, <code>jats</code>, or <code>meca</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>template</code></p>
+</td>
+<td><p>a string - name of an existing <a href="https://github.com/myst-templates">MyST template</a> or a local path to a template folder. Templates are only available for <code>pdf</code>, <code>tex</code>, <code>typst</code>, and <code>docx</code> formats.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>output</code></p>
+</td>
+<td><p>a string - export output filename with a valid extension or destination folder</p>
+</td>
+</tr>
+<tr>
+<td><p><code>zip</code></p>
+</td>
+<td><p>a boolean - if <code>true</code>, zip the output - only applies for multi-file exports <code>tex</code>, <code>pdf+tex</code> and <code>typst</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>articles</code></p>
+</td>
+<td><p>a list of strings - path(s) to articles to include in your export - this is required for exports defined in project frontmatter; for page frontmatter, the default article will be the page itself. Not all exports currently support multiple articles.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>toc</code></p>
+</td>
+<td><p>a string - path to jupyterbook <code>_toc.yml</code> file - may be used as an alternative to listing <code>articles</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>sub_articles</code></p>
+</td>
+<td><p>a list of strings - path(s) to sub-articles for <code>jats</code> export</p>
+</td>
+</tr>
+</tbody>
+</table>
+<a id="frontmatter-downloads"></a>
+<h2 id="downloads">Downloads</h2>
+<p>Downloads allow you to include downloadable files with a MyST website.
+They are specified in either:</p>
+<p>In <strong>project configuration</strong>:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">downloads</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-float hl-decimal hl-yaml"><span class="hl-punctuation hl-separator hl-decimal hl-yaml">.</span>..</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">id</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-float hl-decimal hl-yaml"><span class="hl-punctuation hl-separator hl-decimal hl-yaml">.</span>..</span></span></pre></div>
+</div>
+<p>In <strong>page frontmatter</strong>:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">downloads</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-float hl-decimal hl-yaml"><span class="hl-punctuation hl-separator hl-decimal hl-yaml">.</span>..</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">id</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-float hl-decimal hl-yaml"><span class="hl-punctuation hl-separator hl-decimal hl-yaml">.</span>..</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<p>See <a class="reference internal" href="website-downloads.html"><span class="doc">Downloads, Links and Static Files</span></a> information about how to use this feature.
+Below is a list of all possible downloads configuration.</p>
+<table class="list-table">
+<caption>Frontmatter download definitions</caption>
+<thead>
+<tr>
+<th><p>Field</p>
+</th>
+<th><p>Description</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>id</code></p>
+</td>
+<td><p>a string - reference to an existing <code>export</code> identifier. The referenced export may be defined in a different file. If <code>id</code> is defined, <code>file</code>/<code>url</code> are not allowed.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>file</code></p>
+</td>
+<td><p>a string - a path to a local file. If <code>file</code> is defined, <code>id</code>/<code>url</code> are not allowed.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>url</code></p>
+</td>
+<td><p>a string - either a full URL or a relative URL of a page in your MyST project. If <code>url</code> is defined, <code>id</code>/<code>file</code> are not allowed.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>title</code></p>
+</td>
+<td><p>a string - title of the <code>downloads</code> entry. This will show up as text on the link in your MyST site. <code>title</code> is recommended for all downloads, but only required for <code>url</code> values; files will default to <code>filename</code> title</p>
+</td>
+</tr>
+<tr>
+<td><p><code>filename</code></p>
+</td>
+<td><p>a string - name of the file upon download. By default, this will match the original filename. <code>url</code> values do no require a <code>filename</code>; if provided, the <code>url</code> will be treated as a download link rather than page navigation.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>static</code></p>
+</td>
+<td><p>a boolean - this is automatically set to <code>true</code> for local files and <code>false</code> otherwise. You may also explicitly set this to <code>false</code>; this will bypass any attempt to find the file locally and will keep the value for <code>url</code> exactly as it is provided.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="licenses">Licenses</h2>
+<p>This field can be set to a string value directly or to a License object.</p>
+<p>Available fields in the License object are <code>content</code> and <code>code</code> allowing licenses to be set separately for these two forms of content, as often different subsets of licenses are applicable to each. If you only wish to apply a single license to your page or project use the string form rather than an object.</p>
+<p>If selecting a license from the <a href="https://spdx.org/licenses/">SPDX License List</a>, you may simply use the “Identifier” string; MyST will expand these identifiers into objects with <code>name</code>, <code>url</code>, and additional metadata related to open access (<a href="https://opensource.org/licenses">OSI-approved</a>, <a href="https://www.gnu.org/licenses/license-list.en.html">FSF free</a>, and <a href="https://creativecommons.org/">CC</a>). Identifiers for well-known licenses are easily recognizable (e.g. <code>MIT</code> or <code>BSD</code>) and MyST will attempt to infer the specific identifier if an ambiguous license is specified (e.g. <code>GPL</code> will be interpreted as <code>GPL-3.0+</code> and a warning raised letting you know of this interpretation). Some common licenses are:</p>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>Common Content Licenses</p>
+</th>
+<th><p>Common Code Licenses</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ul>
+<li><p><code>CC-BY-4.0</code></p>
+</li>
+<li><p><code>CC-BY-SA-4.0</code></p>
+</li>
+<li><p><code>CC-BY-NC-SA-4.0</code></p>
+</li>
+<li><p><code>CC0-1.0</code></p>
+</li>
+</ul>
+</td>
+<td><ul>
+<li><p><code>MIT</code></p>
+</li>
+<li><p><code>BSD</code></p>
+</li>
+<li><p><code>GPL-3.0+</code></p>
+</li>
+<li><p><code>Apache-2.0</code></p>
+</li>
+<li><p><code>LGPL-3.0-or-later</code></p>
+</li>
+<li><p><code>AGPL</code></p>
+</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p>By using the correct SPDX Identifier, your website will automatically use the appropriate icon for the license and link to the license definition. The simplest and most common example is something like:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">license</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">CC-BY-4.0</span></span></pre></div>
+</div>
+<h3 id="nonstandard-licenses">Nonstandard licenses</h3>
+<p>Although not recommended, you may specify nonstandard licenses not found on the SPDX License List. For these, you may provide an object where available fields are <code>id</code>, <code>name</code>, <code>url</code>, and <code>note</code>. You can also extend the default SPDX Licenses by providing modified values for these fields. Here is a more complex example where content and code have different licenses; content uses an SPDX License with an additional note, and code uses a totally custom license.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">license</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">content</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">id</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">CC-BY-4.0</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">note</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">When attributing this content, please indicate the Source was MyST Documentation.</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">code</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">I Am Not A Lawyer License</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">url</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">https://example.com/i-am-not-a-lawyer</span></span></pre></div>
+</div>
+<a id="frontmatter-funding"></a>
+<h2 id="funding">Funding</h2>
+<p>Funding frontmatter is able to contain multiple funding and open access statements, as well as award info.</p>
+<p>It may be as simple as a single funding statement:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">funding</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">This work was supported by University.</span></span></pre></div>
+</div>
+<p>Funding may also specify award id, name, sources (<a class="reference internal" href="#affiliations">affiliation object or reference</a>), investigators (<a class="reference internal" href="authorship.html#other-contributors">contributor objects or references</a>), and recipients (<a class="reference internal" href="authorship.html#other-contributors">contributor objects or references</a>).</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">authors</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">id</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">auth0</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Jane Doe</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">funding</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">statement</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">This work was supported by University.</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">id</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">award-id-000</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">My Award</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">sources</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">University</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">investigators</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">John Doe</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">recipients</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">auth0</span></span></pre></div>
+</div>
+<p>Multiple funding objects with multiple awards are also possible:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">authors</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">id</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">auth0</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Jane Doe</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">funding</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">statement</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">This work was supported by University.</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">awards</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">id</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">award-id-000</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">My First Award</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">sources</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">          <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">University</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">investigators</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">          <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">John Doe</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">recipients</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">          <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">auth0</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">id</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">award-id-001</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">My Second Award</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">sources</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">          <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">University</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">investigators</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">          <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">John Doe</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">recipients</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">          <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">auth0</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">statement</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Open access was supported by Consortium.</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">open_access</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Users are allowed to reproduce without prior permission</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">awards</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">id</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">open-award-999</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">sources</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">          <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Consortium</span></span></pre></div>
+</div>
+<h2 id="venue">Venue</h2>
+<p>The term <code>venue</code> is borrowed from the <a href="https://docs.openalex.org/about-the-data/venue">OpenAlex</a> API definition:</p>
+<blockquote>
+<p>Venues are where works are hosted.</p>
+</blockquote>
+<p>For MyST frontmatter, the <code>venue</code> object holds metadata for journals and conferences where a work may be presented.</p>
+<table class="list-table">
+<caption>Available Venue fields</caption>
+<thead>
+<tr>
+<th><p>Field</p>
+</th>
+<th><p>Description</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>title</code></p>
+</td>
+<td><p>full title of the venue</p>
+</td>
+</tr>
+<tr>
+<td><p><code>short_title</code></p>
+</td>
+<td><p>short title of the venue; often journals have a standard abbreviation that should be defined here</p>
+</td>
+</tr>
+<tr>
+<td><p><code>url</code></p>
+</td>
+<td><p>URL of the venue</p>
+</td>
+</tr>
+<tr>
+<td><p><code>doi</code></p>
+</td>
+<td><p>the <em>venue</em> DOI</p>
+</td>
+</tr>
+<tr>
+<td><p><code>number</code></p>
+</td>
+<td><p>number of the venue in a series, for example the “18th Python in Science Conference”</p>
+</td>
+</tr>
+<tr>
+<td><p><code>location</code></p>
+</td>
+<td><p>physical location of a conference</p>
+</td>
+</tr>
+<tr>
+<td><p><code>date</code></p>
+</td>
+<td><p>date associated with the venue, for example the dates of a conference. This field is a string, not a timestamp, so it may be a date range.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>series</code></p>
+</td>
+<td><p>title of a series that this venue or work is part of. Examples include a conference proceedings series, where each year a new conference-specific proceedings journal is created, or a category of articles across multiple issues, such as colloquium papers.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>issn</code></p>
+</td>
+<td><p>ISSN for the publication</p>
+</td>
+</tr>
+<tr>
+<td><p><code>publisher</code></p>
+</td>
+<td><p>publisher of the journal</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Some typical <code>venue</code> values may be:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">venue</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Journal of Geophysics</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">short_title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">J. Geophys</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">url</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">https://journal.geophysicsjournal.com</span></span></pre></div>
+</div>
+<p>or</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">venue</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">EuroSciPy 2022</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">url</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">https://www.euroscipy.org/2022</span></span></pre></div>
+</div>
+<h2 id="publication-metadata">Publication Metadata</h2>
+<p>MyST includes several fields to maintain bibliographic metadata for journal publications. First, it has <code>first_page</code> and <code>last_page</code> - these are page numbers for the article in its printed form. Also, <code>volume</code> and <code>issue</code> are available to describe the journal volume/issue containing the article. Each of these properties has the same fields available, described in @table-frontmatter-biblio.</p>
+<table class="list-table">
+<caption>Available Volume and Issue fields</caption>
+<thead>
+<tr>
+<th><p>Field</p>
+</th>
+<th><p>Description</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>number</code></p>
+</td>
+<td><p>a string or a number to identify journal volume/issue</p>
+</td>
+</tr>
+<tr>
+<td><p><code>title</code></p>
+</td>
+<td><p>title of the volume/issue, if provided separately from number</p>
+</td>
+</tr>
+<tr>
+<td><p><code>subject</code></p>
+</td>
+<td><p>description of the subject of the volume/issue</p>
+</td>
+</tr>
+<tr>
+<td><p><code>doi</code></p>
+</td>
+<td><p>the volume/issue DOI</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>An example of publication metadata for an article may be:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">first_page</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">1500</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">last_page</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">1503</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">volume</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">number</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">12</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">issue</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Winter</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">description</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Special issue on software documentation</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">doi</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">10.62329/MYISSUE</span></span></pre></div>
+</div>
+<p>These fields provide a more complete superset of publication metadata than the <a href="https://docs.openalex.org/api-entities/works/work-object#biblio">“biblio” object defined by OpenAlex API</a>:</p>
+<blockquote>
+<p>Old-timey bibliographic info for this work. This is mostly useful only in citation/reference contexts. These are all strings because sometimes you’ll get fun values like “Spring” and “Inside cover.”</p>
+</blockquote>
+<p>If MyST frontmatter includes an OpenAlex <code>biblio</code> object, it will be coerced to valid publication metadata.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="configuration.html">&larr; Configuration and content frontmatter</a>
+        <a class="next" href="settings.html">Project settings &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

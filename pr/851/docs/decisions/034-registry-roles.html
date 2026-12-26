@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>34. The :rfc:, :cve: and :cwe: roles — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 34. Registry roles"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="034-registry-roles.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="034-registry-roles.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="034-registry-roles.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="034-registry-roles.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="033-pep-reference-role.html">&larr; 33. docutils’ :pep-reference: role</a>
+        <a class="next" href="035-index-role.html">35. The :index: role, and see&#x2f;seealso in the general index &rarr;</a>
+      </nav>
+      
+      <h1 id="the-rfc-cve-and-cwe-roles">34. The <code>:rfc:</code>, <code>:cve:</code> and <code>:cwe:</code> roles</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>ADR-030 implemented Sphinx’s <code>:pep:</code> and expected <code>:rfc:</code> to reuse it.
+Sphinx 9.1 has three more roles of exactly that shape — <code>RFC</code>, <code>CVE</code> and
+<code>CWE</code>, all <code>ReferenceRole</code>s — and docutils has <code>:rfc-reference:</code> beside
+<code>:pep-reference:</code>. Until now all four fell through to the catch-all role
+pattern and rendered as their source text.</p>
+<p>Each of Sphinx’s roles yields the same three nodes <code>:pep:</code> does: a
+general-index entry, an <code>index-N</code> anchor from the per-document counter, and
+<code>&lt;a class="… reference external"&gt;&lt;strong&gt;…&lt;/strong&gt;&lt;/a&gt;</code>, an explicit title
+replacing the text. They differ in five places:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><p><code>:pep:</code></p>
+</th>
+<th><p><code>:rfc:</code></p>
+</th>
+<th><p><code>:cve:</code></p>
+</th>
+<th><p><code>:cwe:</code></p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Index group</p>
+</td>
+<td><p>Python Enhancement Proposals</p>
+</td>
+<td><p>RFC</p>
+</td>
+<td><p>Common Vulnerabilities and Exposures</p>
+</td>
+<td><p>Common Weakness Enumeration</p>
+</td>
+</tr>
+<tr>
+<td><p>Text and subentry</p>
+</td>
+<td><p><code>PEP &lt;target&gt;</code></p>
+</td>
+<td><p><code>RFC &lt;target&gt;</code>, or <code>RFC 2324 Section 2.3</code> for a <code>section-</code>/<code>appendix-</code>/<code>page-</code> anchor (<code>_format_rfc_target</code>)</p>
+</td>
+<td><p><code>CVE &lt;target&gt;</code></p>
+</td>
+<td><p><code>CWE &lt;target&gt;</code></p>
+</td>
+</tr>
+<tr>
+<td><p>URL</p>
+</td>
+<td><p><code>pep_base_url</code> + <code>pep-%04d/</code></p>
+</td>
+<td><p><code>rfc_base_url</code> + <code>rfc%d.html</code></p>
+</td>
+<td><p><code>https://www.cve.org/CVERecord?id=CVE-</code> + target</p>
+</td>
+<td><p><code>https://cwe.mitre.org/data/definitions/</code> + <code>%d.html</code></p>
+</td>
+</tr>
+<tr>
+<td><p>Refused when</p>
+</td>
+<td><p><code>int()</code> fails</p>
+</td>
+<td><p><code>int()</code> fails</p>
+</td>
+<td><p>never</p>
+</td>
+<td><p><code>int()</code> fails</p>
+</td>
+</tr>
+<tr>
+<td><p>Class</p>
+</td>
+<td><p><code>pep</code></p>
+</td>
+<td><p><code>rfc</code></p>
+</td>
+<td><p><code>cve</code></p>
+</td>
+<td><p><code>cwe</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Any <code>#fragment</code> is appended to the URL. Sphinx’s <code>rfc_base_url</code> default is
+<code>https://datatracker.ietf.org/doc/html/</code>, replacing docutils’.</p>
+<p>docutils’ <code>:rfc-reference:</code> differs from <code>:pep-reference:</code> in letting a
+<code>#section</code> through to the URL; its number must be at least 1, and it shows
+<code>RFC </code> and the number as <code>int()</code> reads it, never the section.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="one-node-for-the-four-registries">One node for the four registries</h3>
+<p><code>InlineNode::PepReference</code> became <code>InlineNode::RegistryReference</code>, holding a
+<code>RegistryTarget</code> — an enum over <code>PepTarget</code>, <code>RfcTarget</code>, <code>CveTarget</code> and
+<code>CweTarget</code> — beside the title, the anchor and the span. ADR-033 rejected
+folding <code>:pep-reference:</code> into <code>:pep:</code>’s node because most of its fields
+would mean nothing for it; here every field means the same for all four
+roles, and only the target differs. As four sibling nodes, the anchor pass,
+the analyzer, the renderer’s dispatch, <code>inline_plain_text</code>, <code>span</code>,
+<code>with_span</code>, <code>renders_as_link</code> and the unescaping pass would each grow four
+identical arms; as one, each grew none.</p>
+<p><code>RegistryTarget</code> answers what the rest of the build asks: its <code>Registry</code>
+(whose <code>role_name</code>, <code>label</code> and <code>index_group</code> are Sphinx’s), <code>display_text</code>
+(the link text and the index subentry, which Sphinx makes equal) and
+<code>page_path</code> (relative to the registry’s base). <code>PepTarget</code>, <code>RfcTarget</code> and
+<code>CweTarget</code> share one number-and-fragment reader, so they cannot disagree
+about what a number is; ADR-030’s ASCII-only deviation carries over to all
+three, and to <code>:rfc-reference:</code>.</p>
+<p>The parser matches the four with one pattern, <code>:(pep|rfc|cve|cwe):</code>, and one
+handler. The <code>.ast</code> format changed with the node: a target serializes as
+<code>{"rfc": "2324"}</code>.</p>
+<h3 id="a-refusal-names-its-registry-a-code-names-the-construct">A refusal names its registry; a code names the construct</h3>
+<p><code>RoleRefusal::PepTarget</code> became <code>RoleRefusal::RegistryTarget { registry, target }</code>, and the refusal pass maps the registry to its own code —
+<code>pep.invalid-number</code>, <code>rfc.invalid-number</code>, <code>cve.invalid-id</code>,
+<code>cwe.invalid-number</code> — because each role has its own rule. All four word
+their message from one <code>InvalidRegistryTarget</code>, opening with Sphinx’s
+“invalid … number”.</p>
+<h3 id="cve-is-validated-where-sphinx-validates-nothing"><code>:cve:</code> is validated, where Sphinx validates nothing</h3>
+<p>Sphinx’s <code>CVE</code> role never refuses: it appends any target to <code>…?id=CVE-</code>.
+The commonest mistake, writing the identifier in full — <code>:cve:</code>CVE-2024-3094``
+— therefore links <code>id=CVE-CVE-2024-3094</code> and shows “CVE CVE-2024-3094”
+without a word. Here a target must be the identifier’s year (four ASCII
+digits), a <code>-</code> and a sequence number (at least four ASCII digits), with an
+optional <code>#</code> and anchor, and anything else is <code>cve.invalid-id</code>. A target
+beginning <code>CVE-</code>, in any case, gets its own message telling the author to
+drop the prefix.</p>
+<p>The price is that a document Sphinx builds without a warning can warn here.
+That is the deviation this project prefers: the refused text was a broken
+link in Sphinx too, only a silent one, and a <code>.. noqa: cve.invalid-id</code>
+accepts it deliberately.</p>
+<h3 id="two-base-urls-two-fixed-addresses">Two base URLs, two fixed addresses</h3>
+<p><code>rfc_base_url</code> joins <code>pep_base_url</code> in <code>rinx.toml</code>, for the reason ADR-030
+gave: a URL the browser follows, read while rendering, so pointing a site at a
+mirror re-parses nothing. Both are one <code>RegistryBaseUrl&lt;S&gt;</code>, told apart by a
+marker type naming the setting’s key, default and what is appended to it, so
+one index cannot be passed where the other is expected and each error names
+its own key. CVE’s and CWE’s addresses are constants in the renderer, as
+Sphinx hard-codes them; making them settings is left until a project needs
+it.</p>
+<h3 id="rfc-reference-is-a-sibling-node-as-pep-reference-is"><code>:rfc-reference:</code> is a sibling node, as <code>:pep-reference:</code> is</h3>
+<p><code>InlineNode::DocutilsRfcReference</code> holding a <code>DocutilsRfcNumber</code>, for
+ADR-033’s reasons: no anchor, no index entry, no title, so it never meets the
+anchor pass or the analyzer. It shares <code>rfc_base_url</code>, the digit reader and
+the refusal pass (<code>rfc-reference.invalid-number</code>, in docutils’ wording).</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p><code>rfc</code>, <code>cve</code>, <code>cwe</code> and <code>rfc-reference</code> are fixed role names, so a
+<code>.. role::</code> cannot claim them.</p>
+</li>
+<li><p>All four registries number their anchors after the document’s <code>.. index::</code>
+anchors, as ADR-030 recorded for <code>:pep:</code>.</p>
+</li>
+<li><p>docutils’ <code>rfc_references</code> setting, which turns bare “RFC 2822” text into
+links and which Sphinx leaves off, is not supported.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="033-pep-reference-role.html">&larr; 33. docutils’ :pep-reference: role</a>
+        <a class="next" href="035-index-role.html">35. The :index: role, and see&#x2f;seealso in the general index &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADR-006: Syntax Highlighting — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 6. Syntax highlighting"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="006-syntax-highlighting.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="006-syntax-highlighting.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="006-syntax-highlighting.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="005-toctree-model.html">&larr; ADR-005: The Toctree Model</a>
+        <a class="next" href="007-image-assets.html">007 — Image assets: declaration, layout, and embedding &rarr;</a>
+      </nav>
+      
+      <h1 id="adr-006-syntax-highlighting">ADR-006: Syntax Highlighting</h1>
+<p><strong>Status:</strong> Accepted
+<strong>Date:</strong> 2026-09-04</p>
+<h2 id="context">Context</h2>
+<p><code>.. code-block::</code> was rinx’s most conspicuous half-implementation. The
+parser read the language argument and nothing else: it never called
+<code>scan_option_lines</code>, so an author writing <code>:linenos:</code> or <code>:caption:</code> got those
+lines <strong>rendered as code text</strong>, with no diagnostic. The renderer emitted
+<code>&lt;pre&gt;&lt;code class="language-python"&gt;</code> and left highlighting to a client-side
+library that no shipped template ever loaded, so every code block on a built
+site was monochrome.</p>
+<p>That second half contradicted what ADR-004 had just settled for math: convert
+during the build, so a page is self-contained and malformed input becomes a
+build diagnostic rather than a silent failure in a reader’s browser. A code
+block is the same shape of problem.</p>
+<h2 id="decision">Decision</h2>
+<p>Highlight <strong>at render time</strong>, with <a href="https://crates.io/crates/syntect"><code>syntect</code></a>
+over <a href="https://crates.io/crates/two-face"><code>two-face</code></a>’s grammar set, emitting
+<strong>classed</strong> HTML whose stylesheet is generated from a syntect theme.</p>
+<h3 id="why-this-backend">Why this backend</h3>
+<p>The deciding constraint was not highlighting quality but the build. The
+dependency graph was 76 crates and 100% pure Rust — no <code>cc</code>, no <code>bindgen</code>, no
+<code>*-sys</code> crate anywhere — and <code>MODULE.bazel</code> pins three platform triples that
+<code>crate_universe</code> must resolve for.</p>
+<ul>
+<li><p><strong><code>tree-sitter</code></strong> means one crate per language, each with a <code>build.rs</code>
+compiling a generated <code>parser.c</code> (often megabytes, sometimes a C++ scanner)
+through the <code>cc</code> crate. Fifty languages is fifty C-compiling build scripts,
+across three triples, under <code>crate_universe</code>. It would have introduced the
+first C toolchain dependency in the project, hurt remote-cache hit rates, and
+turned a seconds-long build into a minutes-long one. <code>inkjet</code> is the same
+cost with ~70 grammars vendored and a maintainer who last shipped in 2024.</p>
+</li>
+<li><p><strong><code>synoptic</code></strong> is pure Rust but emits no HTML and has no context stacks, so
+nested strings, heredocs and embedded languages are simply wrong.</p>
+</li>
+<li><p><strong><code>syntect</code></strong> with <code>default-features = false</code> and the <code>regex-fancy</code> backend
+avoids oniguruma entirely. Its grammars are compiled into the rlib as
+compressed dumps, so nothing is read from disk at run time and a render
+action stays hermetic and deterministic. <code>two-face</code> extends the set to bat’s
+213 syntaxes on the same embedded-asset model.</p>
+</li>
+</ul>
+<p>The 21 crates this added are all pure Rust.</p>
+<h3 id="why-render-time-not-parse-time">Why render time, not parse time</h3>
+<p>Two reasons, both structural:</p>
+<ul>
+<li><p><code>--config</code> is an input to the <code>render</code> action, not the <code>parse</code> action. Baking
+a config-derived default language into the <code>.ast</code> would leave every parse
+action stale-but-valid after a config change.</p>
+</li>
+<li><p><code>.. highlight::</code> is document-order state, and the renderer is the phase that
+walks nodes in order.</p>
+</li>
+</ul>
+<p>So <code>.ast</code> files stay backend-free, exactly as ADR-004 requires of LaTeX, and
+<code>crates/renderer/src/highlight.rs</code> is the only module that names <code>syntect</code> —
+the same containment <code>math.rs</code> gives <code>math-core</code>.</p>
+<h3 id="why-scope-classes-rather-than-pygments-token-names">Why scope classes rather than Pygments token names</h3>
+<p>The alternative was a hand-maintained table mapping syntect’s Sublime scope
+names (<code>keyword.control</code>) onto Pygments’ short classes (<code>k</code>), which would have
+made any existing Sphinx <code>pygments.css</code> drop in unchanged.</p>
+<p>Rejected because the mapping is a second source of truth that drifts. Emitting
+syntect’s own scope names under an <code>hl-</code> prefix lets the stylesheet be
+<em>generated</em> by <code>css_for_theme_with_class_style</code> <strong>using the same <code>ClassStyle</code>
+the renderer emits with</strong>, so the two cannot disagree about what a token is
+called. The cost is real and accepted: no third-party Sphinx theme’s stylesheet
+applies to a rinx site’s code blocks.</p>
+<h2 id="consequences">Consequences</h2>
+<h3 id="the-language-became-a-type-not-a-string">The language became a type, not a string</h3>
+<p><code>Node::LiteralBlock</code>’s <code>language: Option&lt;String&gt;</code> could not distinguish
+<em>unspecified</em> (inherit from <code>.. highlight::</code>) from <em>explicitly unhighlighted</em>
+(<code>.. code-block:: none</code>), and Sphinx treats those differently. It is now
+<code>CodeLanguage</code> (<code>Inherit</code> | <code>None</code> | <code>Default</code> | <code>Named(LanguageName)</code>), with
+<code>ResolvedLanguage</code> — the same minus <code>Inherit</code> — for what survives inheritance.
+A renderer that forgot to resolve one is a compile error rather than a bug.</p>
+<p><code>LanguageName</code> is opaque, trimmed and lowercased by its smart constructor, so
+<code>Python</code> and <code>python </code> cannot become two keys. The concrete name stays an open
+string deliberately: enumerating all 213 languages would put backend knowledge
+in <code>rinx_ast</code>, inverting the crate dependency direction, and write the
+backend’s vocabulary into every serialized <code>.ast</code>.</p>
+<p><code>none</code>, <code>text</code> and <code>plain</code> all parse to <code>None</code>. The latter two are Pygments’
+aliases for its do-nothing lexer and Sphinx documents are full of them; treating
+them as grammars to look up would have made every such block report an unknown
+language.</p>
+<h3 id="lines-are-highlighted-one-at-a-time-and-rebalanced">Lines are highlighted one at a time, and rebalanced</h3>
+<p><code>:linenos:</code> needs a number cell before each line and <code>:emphasize-lines:</code> needs a
+wrapper around whole lines, so the caller must be able to address a line alone.
+syntect’s <code>ClassedHTMLGenerator</code> emits one flat stream with no line structure,
+so <code>ParseState</code> + <code>line_tokens_to_classed_spans</code> are driven directly.</p>
+<p>That surfaces a subtlety worth knowing before touching <code>highlight.rs</code>: a <code>&lt;span&gt;</code>
+syntect opens on one line may not close until several lines later (a docstring, a
+block comment), and interleaving per-line markup would nest those tags illegally.
+Every line is therefore <strong>balanced on its own</strong> — scopes still open at a line’s
+end are closed there and reopened at the start of the next, with the same class
+list. The rendered colours are identical; only the tag nesting differs, in the
+direction that keeps the HTML well-formed.</p>
+<p>Reopening needs a scope’s class list, and syntect’s <code>scope_to_classes</code> is
+private, so <code>push_open_tag</code> restates it. A test pins the two together, because a
+reopened tag whose classes differed would style the continuation of a string
+differently from its first line.</p>
+<h3 id="failure-degrades-and-says-so">Failure degrades, and says so</h3>
+<p>An unknown language or a grammar the <code>regex-fancy</code> backend cannot compile leaves
+the block as escaped plain text and reports <code>code-block.unknown-language</code> or
+<code>code-block.highlight-failed</code> against the block’s span — which is why
+<code>Directive::CodeBlock</code> carries one, joining <code>Directive::Math</code> as the second
+variant to do so. <code>:force:</code> suppresses the report, which is what the option means
+in Sphinx. The reader never loses the code either way.</p>
+<p><code>ResolvedLanguage::Default</code> (Sphinx’s <code>default</code>) tolerates failure silently by
+design: it means “Python if it fits”.</p>
+<h3 id="the-stylesheet-is-generated-but-checked-in">The stylesheet is generated but checked in</h3>
+<p><code>rules/site.bzl</code> can copy exactly one stylesheet, so the token colours live in
+<code>assets/default.css</code> between marker comments, with a test that regenerates them
+and fails if they have gone stale. Changing the palette means changing <code>THEME</code>
+in <code>highlight.rs</code> and copying the test’s expected output back.</p>
+<p>Base16 Ocean Dark was chosen over the other bundled dark themes for size: it
+emits roughly a fifth of the CSS Nord does, and a stylesheet every page loads is
+not the place to spend 16 KB on colours a reader cannot tell apart.</p>
+<p>The <code>&lt;div class="highlight hl-code"&gt;</code> wrapper carries <code>hl-code</code> because that is
+the class the generated stylesheet puts the theme’s own foreground and background
+on. Without it, tokens the theme colours would sit on its palette while tokens it
+leaves alone kept the page’s, and the two would visibly disagree.</p>
+<p>One accessibility note, left as the theme’s own choice rather than overridden:
+body text reaches 7.6:1 against the code background and every syntax colour
+clears WCAG AA except <strong>comments, at 2.71:1</strong>. Base16 de-emphasises comments
+deliberately, as most editor themes do. Overriding it is a one-line rule after
+the generated block if that trade is not wanted.</p>
+<h3 id="pycon-is-unavailable"><code>pycon</code> is unavailable</h3>
+<p>Sphinx highlights <code>.. doctest::</code> blocks and bare <code>&gt;&gt;&gt;</code> blocks with Pygments’
+<code>pycon</code> console-session lexer. The bundled Sublime grammars have no equivalent,
+so those blocks render unhighlighted. The renderer asks for <code>pycon</code> anyway —
+stating the intent, and starting to work by itself should the grammar set ever
+gain one — and suppresses the diagnostic, because the language was this crate’s
+choice rather than an author’s and no document could act on the warning.</p>
+<p><code>.. testcode::</code> blocks are plain Python and highlight normally.</p>
+<h3 id="the-corpus-set-the-diagnostic-s-threshold">The corpus set the diagnostic’s threshold</h3>
+<p><code>guidelines.md</code> requires measuring an invented diagnostic against the benchmark
+corpus before keeping it unnarrowed, and the first measurement was damning: 245
+<code>code-block.unknown-language</code> warnings across CPython’s documentation. They fell
+into three groups, and only one was a real report.</p>
+<ul>
+<li><p><strong>Aliases Pygments knows and Sublime does not</strong> — <code>python3</code>, <code>shell</code> and the
+batch spellings, 35 blocks. <code>resolve_alias</code> maps them onto the grammar the
+bundled set actually carries.</p>
+</li>
+<li><p><strong>Session and traceback lexers</strong> — <code>shell-session</code>, <code>console</code>, <code>pycon</code>,
+<code>doscon</code>, <code>ps1con</code>, <code>pytb</code>, ~200 blocks. Every one is a correctly spelled
+language describing a transcript rather than a syntax, and the grammar set has
+no equivalent for any of them. <code>is_unhighlightable</code> renders them plain and
+says nothing: reporting them would be blaming an author for our own gap, and
+200 unactionable warnings is how a diagnostic teaches people to ignore it.</p>
+</li>
+<li><p><strong>A genuine gap</strong> — <code>powershell</code>, 5 blocks. No grammar, not a session lexer.
+Still reported, deliberately.</p>
+</li>
+</ul>
+<p>245 warnings became 5, and the residual is kept rather than tuned away.</p>
+<p>The reason is that catching a <strong>typo</strong> is the only thing this diagnostic uniquely
+does, and from inside the renderer <code>powershell</code> and <code>pythn</code> are the same event:
+a name with no grammar behind it. Silencing every unmatched name would buy zero
+warnings at the price of never reporting a misspelled language again. The
+session lexers could be silenced safely precisely because they are not
+susceptible to that argument — a transcript lexer is a category the Sublime
+grammar model has no answer to, so no entry on that list can ever be a typo.</p>
+<p>Five warnings across ~2,000 code blocks is also well inside the threshold the
+200 crossed; they are printed to stderr, feed neither <code>--strict-links</code> nor the
+warnings sidecar, and fail no build. An author who does not care writes
+<code>:force:</code>. So <code>is_unhighlightable</code> must stay a list of <em>categorically</em>
+undrawable lexers, never a dumping ground for languages this bundle happens to
+lack — that distinction is what keeps the diagnostic meaning anything.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="005-toctree-model.html">&larr; ADR-005: The Toctree Model</a>
+        <a class="next" href="007-image-assets.html">007 — Image assets: declaration, layout, and embedding &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
