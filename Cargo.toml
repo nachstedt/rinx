@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/cdecl", "crates/filter", "crates/inventory", "crates/pyconf", "crates/template", "crates/ast", "crates/scope",
+members = ["crates/cdecl", "crates/filter", "crates/inventory", "crates/markdown", "crates/pyconf", "crates/template", "crates/ast", "crates/scope",
     "crates/toctree", "crates/entity", "crates/index", "crates/parser", "crates/analyzer", "crates/uml", "crates/renderer", "crates/lsp", "crates/worker"]
 # Fuzzing needs nightly, so its crate keeps a workspace of its own.
 exclude = ["fuzz"]
@@ -27,6 +27,7 @@ rinx_filter = { path = "crates/filter", version = "0.2.1" }
 rinx_index = { path = "crates/index", version = "0.2.1" }
 rinx_inventory = { path = "crates/inventory", version = "0.2.1" }
 rinx_lsp = { path = "crates/lsp", version = "0.2.1" }
+rinx_markdown = { path = "crates/markdown", version = "0.2.1" }
 rinx_parser = { path = "crates/parser", version = "0.2.1" }
 rinx_pyconf = { path = "crates/pyconf", version = "0.2.1" }
 rinx_renderer = { path = "crates/renderer", version = "0.2.1" }

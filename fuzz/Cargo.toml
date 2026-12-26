@@ -22,6 +22,7 @@ arbitrary = { version = "1", features = ["derive"] }
 libfuzzer-sys = "0.4"
 lsp-server = "0.10"
 rinx_lsp = { path = "../crates/lsp" }
+rinx_markdown = { path = "../crates/markdown" }
 rinx_parser = { path = "../crates/parser" }
 rinx_pyconf = { path = "../crates/pyconf" }
 serde_json = "1"
@@ -51,6 +52,13 @@ doc = false
 bench = false
 
 [[bin]]
+name = "markdown"
+path = "fuzz_targets/markdown.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
 name = "pyconf"
 path = "fuzz_targets/pyconf.rs"
 test = false
@@ -60,7 +68,7 @@ bench = false
 # frizbee's SIMD matchers are generic, so they compile inside rinx_lsp; under
 # cargo-fuzz's sanitizer and coverage instrumentation, LLVM takes some eleven
 # minutes over them at full optimization, and well under one at none. That
-# costs lsp_session some 30% of its executions per second; parse and
-# pyconf do not run this crate's code.
+# costs lsp_session some 30% of its executions per second; the other
+# targets do not run this crate's code.
 [profile.release.package.rinx_lsp]
 opt-level = 0

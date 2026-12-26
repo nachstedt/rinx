@@ -1126,6 +1126,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "rinx_markdown"
+version = "0.2.1"
+dependencies = [
+ "proptest",
+ "regex",
+]
+
+[[package]]
 name = "rinx_parser"
 version = "0.2.1"
 dependencies = [

@@ -1,0 +1,22 @@
+[package]
+name = "rinx_markdown"
+description = "The CommonMark grammar of rinx: Markdown text to a syntax tree with source positions. Internal to rinx; no stability guarantees."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords.workspace = true
+
+[dependencies]
+regex = "1.10"
+
+[dev-dependencies]
+# Without the default `fork`/`timeout` features, which spawn a process per case
+# and are not needed for tests that cannot hang.
+proptest = { version = "1", default-features = false, features = ["std"] }
+
+[lints]
+workspace = true

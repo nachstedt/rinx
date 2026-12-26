@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `rinx` is a Rust re-implementation of (a subset of) the Sphinx documentation generator, designed to be fast and to integrate natively with Bazel as a first-class, cache-friendly build step (not a wrapped external tool). It parses reStructuredText into HTML sites with cross-file references, toctree navigation and PlantUML diagrams, and ships a language server with a VS Code extension.
 
-The code is a Cargo workspace under `crates/`. `docs/dev/requirements.md` and `docs/dev/architecture.md` are the original, aspirational design (they predate most crates). The rationale for each feature is an ADR in `docs/decisions/` — read the relevant one before changing a feature's design. Crates with non-obvious internals have their own `CLAUDE.md` (`crates/{ast,parser,renderer,lsp,uml,entity}/`, `rules/`), loaded when working under them; read it yourself before a change that reaches into that crate from elsewhere.
+The code is a Cargo workspace under `crates/`. `docs/dev/requirements.md` and `docs/dev/architecture.md` are the original, aspirational design (they predate most crates). The rationale for each feature is an ADR in `docs/decisions/` — read the relevant one before changing a feature's design. Crates with non-obvious internals have their own `CLAUDE.md` (`crates/{ast,parser,renderer,lsp,uml,entity,markdown}/`, `rules/`), loaded when working under them; read it yourself before a change that reaches into that crate from elsewhere.
 
 ## Commands
 
@@ -20,7 +20,7 @@ cargo clippy --workspace --tests  # must be warning-free before finishing any ch
 cargo fmt
 cargo run -p rinx -- diagnostic_codes_rst > docs/diagnostics.rst  # after adding a DiagnosticCode or editing its doc comment; a test compares
 cargo llvm-cov --workspace        # CI enforces coverage floors for the workspace and rinx_lsp
-fuzz/run.sh parse 60              # fuzz a target (also lsp_session, pyconf); fuzz/ is its own nightly crate
+fuzz/run.sh parse 60              # fuzz a target (also lsp_session, pyconf, markdown); fuzz/ is its own nightly crate
 
 bazel build //:rinx
 bazel build //examples:site       # the example multi-team site end-to-end
@@ -53,7 +53,7 @@ Bazel builds the Cargo workspace with rules_rs, which resolves crates from `Carg
 
 The CLI (`crates/worker/src/main.rs`) has one subcommand per pipeline phase, because Bazel caches each phase as a separate action: `parse` (RST → serialized `.ast`), `validate_toctree`, `index` (all documents' analyses merged into one `ProjectIndex`), `render` (one `.ast` + the index → HTML, also writing diagram sources), PlantUML compile, `search_symbols`, `search_page`, Pagefind and `validate_assets` at the site level, plus `lsp` (the language server) and `init --from-sphinx` (migration). Each subcommand pairs a pure `process_*` function with a thin file-I/O `cmd_*` wrapper in one file under `commands/`; keep new subcommands to that split.
 
-Dependencies between crates flow one way: from `ast` (and the leaf crates beneath it) through `entity`, `parser`, `scope`, `index` and `toctree` to `analyzer`, `uml` and `renderer`, then `lsp`, then `worker` (the `rinx` binary) — never add an edge backwards. Small leaf crates (`cdecl`, `filter`, `inventory`, `pyconf`, `template`, `toctree`) exist so that phases which may not depend on each other can share one implementation — when two phases need the same logic, lift it into such a crate rather than duplicating it.
+Dependencies between crates flow one way: from `ast` (and the leaf crates beneath it) through `entity`, `parser`, `scope`, `index` and `toctree` to `analyzer`, `uml` and `renderer`, then `lsp`, then `worker` (the `rinx` binary) — never add an edge backwards. Small leaf crates (`cdecl`, `filter`, `inventory`, `pyconf`, `template`, `toctree`) exist so that phases which may not depend on each other can share one implementation — when two phases need the same logic, lift it into such a crate rather than duplicating it. `markdown` is a leaf for another reason: it is the Markdown grammar alone, a tree with positions that only the parser is to read (ADR-054).
 
 Invariants that span crates:
 
