@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>41. A quick fix adding the missing deps entry — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 41. Dependency quick fix"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="041-dependency-quick-fix.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="041-dependency-quick-fix.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="041-dependency-quick-fix.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="041-dependency-quick-fix.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="041-dependency-quick-fix.html#alternatives-considered">Alternatives considered</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="040-rst-prolog.html">&larr; 40. rst_prolog and rst_epilog</a>
+        <a class="next" href="042-preview-diagrams.html">42. The preview draws diagrams with PlantUML’s JavaScript build &rarr;</a>
+      </nav>
+      
+      <h1 id="a-quick-fix-adding-the-missing-deps-entry">41. A quick fix adding the missing <code>deps</code> entry</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>In a Bazel build a toctree is a dependency. An entry may name a document of
+its own library or of a library in its <code>deps</code>, and the build fails on any
+other (<code>toctree.undeclared-dependency</code>, <code>toctree.glob-matches-no-dependency</code>).
+Since roadmap #19 the language server underlines such an entry exactly as the
+build fails on it. The author still had to work out which <code>rinx_library</code>
+lists the document and edit <code>BUILD.bazel</code> by hand. Roadmap #21 offers the edit
+as a quick fix.</p>
+<p>The fix needs three answers:</p>
+<ol class="arabic period">
+<li><p><strong>Which library to add.</strong> The site’s <code>lsp_manifest</code> (ADR-038 §2) lists
+every library the site collects, and which documents each one lists. A
+site collects its libraries through <code>deps</code>, though. A library nobody in the
+site depends on yet, which is the usual reason for the mistake, is in no
+manifest. Removing <code>team_b</code> from <code>//examples:root_docs</code> shows this: the site
+then no longer knows <code>//examples/team_b:docs</code> at all.</p>
+</li>
+<li><p><strong>Where to write it.</strong> The build file of the library writing the entry,
+and the place in its <code>deps</code> list.</p>
+</li>
+<li><p><strong>How to apply it.</strong> The server never runs Bazel, and the edit should work
+in every editor and be undoable.</p>
+</li>
+</ol>
+<h2 id="decision">Decision</h2>
+<h3 id="the-edit-is-computed-in-rust-from-the-build-file-s-text">The edit is computed in Rust from the build file’s text</h3>
+<p>The server computes the edit itself and returns it as an ordinary
+<code>WorkspaceEdit</code> on the build file. It does not run buildozer. A build file is
+Starlark, which is lexically Python, so <code>rinx_pyconf::tokenize</code> splits it.
+<code>rinx_lsp</code>’s <code>project/build_file/</code> reads two things on top of the tokens: the
+calls written at the top level, with their keyword arguments, and list
+literals of strings.</p>
+<ul>
+<li><p><strong>The call</strong> is the one whose <code>name = "…"</code> argument is the library’s name,
+whatever function it calls, since <code>load</code> may rename <code>rinx_library</code>.</p>
+</li>
+<li><p><strong>The edit</strong> depends on how <code>deps</code> is written:</p>
+<table>
+<thead>
+<tr>
+<th><p><code>deps</code> is…</p>
+</th>
+<th><p>Edit</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>a multi-line list</p>
+</td>
+<td><p>one line per label, at the items’ indentation</p>
+</td>
+</tr>
+<tr>
+<td><p>a single-line list</p>
+</td>
+<td><p>rewritten one item per line once it holds two</p>
+</td>
+</tr>
+<tr>
+<td><p><code>[]</code></p>
+</td>
+<td><p>the label, inline</p>
+</td>
+</tr>
+<tr>
+<td><p>absent</p>
+</td>
+<td><p><code>deps = […]</code> after the last argument</p>
+</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p><strong>Order and spelling.</strong> A label goes where buildifier’s order puts it when
+the list is already in that order, and at its end otherwise. It is written
+<code>:name</code> in the library’s own package.</p>
+</li>
+<li><p><strong>Comments</strong> are no tokens, so every edit inserts text beside them. The one
+rewrite is of a single-line list, which cannot hold a comment.</p>
+</li>
+<li><p><strong>Refused:</strong> whatever cannot be read as written — a computed <code>name</code>,
+<code>deps = COMMON + […]</code>, a <code>select</code>, two calls of the same name. The fix
+would otherwise be a guess.</p>
+</li>
+</ul>
+<h3 id="the-library-comes-from-the-manifest-else-from-its-package-s-build-file">The library comes from the manifest, else from its package’s build file</h3>
+<p>For a document entry, the server takes the library of the site listing the
+document. When the site lists it nowhere, it reads the build file of the
+document’s package: the nearest directory holding a <code>BUILD.bazel</code> or <code>BUILD</code>,
+as Bazel defines packages. There it takes the <code>rinx_library</code> whose <code>srcs</code>
+holds the file. A <code>srcs</code> is evaluated when it is a list of strings, a
+<code>glob(…)</code> of them with an <code>exclude</code>, or a <code>+</code> of those. The fallback is
+limited in three ways:</p>
+<ul>
+<li><p>It checks the function name: a <code>filegroup</code> listing the same files must not
+be mistaken for a library.</p>
+</li>
+<li><p>It serves document entries only. A glob entry’s matches are found among the
+site’s documents.</p>
+</li>
+<li><p>It skips the cycle check. A library from the site is refused when it already
+depends, through its <code>deps</code>, on the library writing the entry. A library
+from the fallback has no <code>deps</code> the server knows, so the build reports a
+cycle it would close.</p>
+</li>
+</ul>
+<h3 id="the-edit-comes-with-the-action">The edit comes with the action</h3>
+<p>An action is offered only when its edit can be made. So the edit is computed
+in <code>textDocument/codeAction</code> itself rather than on <code>codeAction/resolve</code>. An
+editor asks for actions as the cursor moves, so the build file is read just
+before the click. A client that cannot resolve an action gets the edit too.
+The edit uses <code>changes</code>, which every client supports.</p>
+<h3 id="check-lists-the-fixes"><code>--check</code> lists the fixes</h3>
+<p><code>rinx lsp --check</code> prints each document’s quick fixes beside what it shows
+(<code>quick_fixes</code>, left out when empty). <code>tests/test_dependency_quick_fix.sh</code>
+uses this to check the whole loop against a real build. It removes <code>team_b</code>
+from <code>examples/BUILD.bazel</code>, applies the fix <code>--check</code> offers, and requires
+the file to be the original again and the site to build.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>One click fixes the mistake. The build file is left modified and unsaved,
+and saving it is what makes the extension rebuild the manifests, which
+clears the diagnostic.</p>
+</li>
+<li><p>The server never sees a build file’s unsaved buffer, since the extension
+syncs only reStructuredText. The edit is computed from the disk.</p>
+</li>
+<li><p><code>visibility</code> is not checked, since the manifest does not record it. A
+library its package keeps private fails the next build with Bazel’s own
+message.</p>
+</li>
+<li><p>A library declared by a macro gets no fix. Its call carries no
+<code>name = "…"</code> the reader can trust, and its <code>srcs</code> may be anything.</p>
+</li>
+<li><p>The same reader serves the build’s other declarations. <code>images</code>,
+<code>downloads</code> and <code>diagrams = True</code> could be fixed the same way.</p>
+</li>
+</ul>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<ul>
+<li><p><strong>Buildozer.</strong> It handles macros and formatting, but the server would have
+to find and run a second external binary. That binary is not installed by
+default, and it writes the file itself, so the change cannot be undone in
+the editor.</p>
+</li>
+<li><p><strong>Asking the extension to run <code>bazel query</code></strong> for the library listing a
+file. That is exact, macros included. But it is VS Code only, takes a
+second or two per lookup, and gives nothing in Neovim, Emacs or <code>--check</code>.</p>
+</li>
+<li><p><strong>The manifest alone.</strong> No fix would be offered in the most common case: a
+library the site does not collect yet.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="040-rst-prolog.html">&larr; 40. rst_prolog and rst_epilog</a>
+        <a class="next" href="042-preview-diagrams.html">42. The preview draws diagrams with PlantUML’s JavaScript build &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
