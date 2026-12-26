@@ -236,7 +236,11 @@ call("fire brigade")
 {attribution="Anna, *gardener*"}
 > Pick before the wasps do.
 
-In an [emergency](#emergency), run.
+{.glossary}
+early apple
+: An apple that is ripe in July.
+
+In an [emergency](#emergency), run. No {term}`early apple` keeps until winter.
 `````
 
 Names and classes are for paragraphs, headings, lists, quotes, tables, code and fences of
@@ -247,6 +251,9 @@ colons without a directive. These options exist:
 | Code | `lineno-start`, the number of the first line, and `emphasize-lines` |
 | A numbered list | `start`, and `style`: `decimal`, `lower-alpha`, `upper-alpha`, `lower-roman` or `upper-roman` |
 | A quote | `attribution`, who said it |
+
+Under the class `glossary`, the list of definitions that [`deflist`](#deflist) reads is a
+[glossary](../links/glossary.rst), as `{glossary}` makes one.
 
 A directive has its own options, such as `:name:` and `:class:`. In `{table}` and `{figure}`,
 a name above the table or the caption is that of the whole. An attribute that has no effect is
