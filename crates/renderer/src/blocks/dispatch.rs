@@ -205,7 +205,8 @@ pub(crate) fn render_nodes_with_paragraph_class(
                 let _ = writeln!(html, "<hr />");
             }
             Node::RawHtml { html: raw, .. } => {
-                let _ = writeln!(html, "{raw}");
+                crate::raw_markup::write_raw_html(html, raw, ctx);
+                html.push('\n');
             }
             Node::Directive { directive, .. } => {
                 render_directive(html, directive, ctx);

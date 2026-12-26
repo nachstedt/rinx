@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [parse, lsp_session, pyconf, markdown]
+        target: [parse, lsp_session, pyconf, markdown, parse_markdown]
     defaults:
       run:
         working-directory: fuzz

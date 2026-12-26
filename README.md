@@ -42,6 +42,8 @@ action. So:
 - reStructuredText: sections, lists, tables (grid, simple, `list-table`,
   `csv-table`), admonitions, substitutions,
   `.. include::`, `.. literalinclude::`, images and figures.
+- MyST Markdown, beside reStructuredText in one site: plain Markdown so far, see
+  [what works](https://nachstedt.github.io/rinx/latest/docs/compatibility.html#compatibility-myst).
 - Sphinx: `toctree`, `:ref:`/`:doc:`/`:term:`, glossaries, the Python, C and
   standard domains, the general index, `objects.inv` output and
   [intersphinx](https://nachstedt.github.io/rinx/latest/docs/intersphinx.html) linking between sites.

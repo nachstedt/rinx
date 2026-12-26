@@ -410,8 +410,10 @@ impl ProjectModel {
             .filter(|stem| !stem.is_empty())
     }
 
-    /// Where the document named `doc_path` would be with the first source
-    /// suffix, as Sphinx's `doc2path` places a document it has not found.
+    /// Where the document named `doc_path` would be: with the first source
+    /// suffix, as Sphinx's `doc2path` places a document it has not found, or
+    /// as its name says when that names another format than
+    /// reStructuredText's, the only one of `source_suffixes`.
     #[must_use]
     pub fn source_path(&self, doc_path: &str) -> PathBuf {
         if let Membership::Listed(listing) = &self.settings.membership
@@ -420,11 +422,14 @@ impl ProjectModel {
             return listed.path.clone();
         }
         let stem = SourceFormat::docname(doc_path);
-        let suffix = self
-            .settings
-            .source_suffixes
-            .first()
-            .map_or(SourceFormat::Rst.suffix(), String::as_str);
+        let suffix = match SourceFormat::of_path(doc_path) {
+            Some(SourceFormat::Markdown) => SourceFormat::Markdown.suffix(),
+            Some(SourceFormat::Rst) | None => self
+                .settings
+                .source_suffixes
+                .first()
+                .map_or(SourceFormat::Rst.suffix(), String::as_str),
+        };
         let named = format!("{stem}{suffix}");
         named
             .split('/')
@@ -667,6 +672,18 @@ mod tests {
         assert_eq!(
             ProjectModel::folder(PathBuf::from("/w")).source_path("a/b.rst"),
             PathBuf::from("/w/a/b.rst")
+        );
+    }
+
+    #[test]
+    fn test_source_path_keeps_the_format_of_a_markdown_document() {
+        // Given
+        let model = sphinx(&[".txt", ".rst"], &[]);
+
+        // When / Then
+        assert_eq!(
+            model.source_path("guide/setup.md"),
+            PathBuf::from("/work/docs/guide/setup.md")
         );
     }
 

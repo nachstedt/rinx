@@ -8,7 +8,7 @@
 //! aborts the test process, naming the thread after the construct.
 //!
 //! Emphasis and links nest as well, inside the deepest block. Only Markdown
-//! can write that, so those trees are made by hand.
+//! can write that, so those trees are made by hand for the constructs of RST.
 
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Document, Domain, HyperlinkTarget, InlineNode, MAX_INLINE_NESTING,
@@ -133,6 +133,28 @@ const CONSTRUCTS: &[(&str, Nest)] = &[
     }),
 ];
 
+/// Every construct of Markdown whose content is blocks.
+const MARKDOWN_CONSTRUCTS: &[(&str, Nest)] = &[
+    ("Markdown bullet list", |text| beside("- ", text)),
+    ("Markdown enumerated list", |text| beside("1. ", text)),
+    ("Markdown quote", |text| {
+        let lines = text.lines().map(|line| format!("> {line}\n"));
+        lines.collect()
+    }),
+];
+
+/// The constructs of both formats, with the name of a document in it.
+fn constructs() -> impl Iterator<Item = (&'static str, &'static str, Nest)> {
+    let rst = CONSTRUCTS
+        .iter()
+        .map(|(name, nest)| ("deep.rst", name, nest));
+    let markdown = MARKDOWN_CONSTRUCTS
+        .iter()
+        .map(|(name, nest)| ("deep.md", name, nest));
+    rst.chain(markdown)
+        .map(|(path, name, nest)| (path, *name, *nest))
+}
+
 /// The schema the entity constructs above are read with.
 fn schema() -> EntitySchema {
     load_schema(
@@ -176,11 +198,11 @@ struct Built {
     json_nesting: usize,
 }
 
-/// `text` parsed with the test schema.
-fn parse(text: &str) -> Parsed {
+/// `text`, of the document at `path`, parsed with the test schema.
+fn parse(path: &str, text: &str) -> Parsed {
     let schema = schema();
     let ctx = ParseCtx::with_domain(Domain::Py).with_schema(&schema);
-    rinx_parser::parse("deep.rst", text, &ctx)
+    rinx_parser::parse(path, text, &ctx)
 }
 
 /// What was parsed taken through every later phase of a build that walks a
@@ -229,11 +251,11 @@ fn json_nesting(json: &str) -> usize {
 #[test]
 fn test_every_construct_nested_without_end_builds_to_a_page_showing_an_error() {
     // Given
-    for (name, nest) in CONSTRUCTS {
-        let text = nested(*nest, LEVELS);
+    for (path, name, nest) in constructs() {
+        let text = nested(nest, LEVELS);
 
         // When
-        let built = on_a_small_stack(name, move || build(parse(&text)));
+        let built = on_a_small_stack(name, move || build(parse(path, &text)));
 
         // Then
         let too_deep: Vec<_> = built
@@ -285,17 +307,17 @@ fn nested_inline(core: Vec<InlineNode>, levels: usize) -> Vec<InlineNode> {
 
 /// As many levels of the construct `nest` writes as the parser follows, the
 /// text in the innermost one nested as deeply as inline content may be.
-fn deepest(nest: Nest) -> Parsed {
+fn deepest(path: &str, nest: Nest) -> Parsed {
     let (mut followed, mut cut_off) = (0, LEVELS);
     while cut_off - followed > 1 {
         let levels = usize::midpoint(followed, cut_off);
-        if is_cut_off(&parse(&nested(nest, levels))) {
+        if is_cut_off(&parse(path, &nested(nest, levels))) {
             cut_off = levels;
         } else {
             followed = levels;
         }
     }
-    let mut parsed = parse(&nested(nest, followed));
+    let mut parsed = parse(path, &nested(nest, followed));
     let mut deepened = 0;
     for_each_inline_list_mut(&mut parsed.document.nodes, &mut |inlines| {
         if inline_plain_text(inlines) == "innermost" {
@@ -310,9 +332,9 @@ fn deepest(nest: Nest) -> Parsed {
 #[test]
 fn test_the_deepest_text_in_the_deepest_block_builds_to_a_page() {
     // Given
-    for (name, nest) in CONSTRUCTS {
+    for (path, name, nest) in constructs() {
         // When
-        let built = on_a_small_stack(name, move || build(deepest(*nest)));
+        let built = on_a_small_stack(name, move || build(deepest(path, nest)));
 
         // Then — the outermost link alone is left of them
         assert!(built.html.contains("<em>innermost</em>"), "{name}");
@@ -323,6 +345,25 @@ fn test_the_deepest_text_in_the_deepest_block_builds_to_a_page() {
             built.json_nesting
         );
     }
+}
+
+#[test]
+fn test_markup_in_markdown_nested_without_end_builds_to_a_page() {
+    // Given
+    let opening: String = (0..LEVELS).map(|_| "*a **b ").collect();
+    let text = format!("{opening}core{}\n", "***".repeat(LEVELS));
+
+    // When
+    let built = on_a_small_stack("Markdown emphasis", move || build(parse("deep.md", &text)));
+
+    // Then
+    assert!(
+        built.html.contains("<em>a <strong>b <em>a"),
+        "{}",
+        built.html
+    );
+    assert!(built.html.contains("core"));
+    assert!(built.json_nesting < MAX_JSON_NESTING);
 }
 
 #[test]

@@ -11,6 +11,9 @@
 # What tests/test_init_from_sphinx.sh migrates, should it be interrupted
 /tests/sphinx_project_migrated/
 
+# The site tests/test_markdown.sh writes, should it be interrupted
+/tests/markdown_site/
+
 # Benchmark run output
 /benchmark_result.txt
 /benchmark_entities_result.txt

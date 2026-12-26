@@ -30,8 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1, #2, #3, #4, #5, #6, #7, #8.
-- **In progress: #9, plain Markdown pages, end to end.**
+- **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9.
+- **Next: #10, directives.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -132,7 +132,7 @@ its `.ast` but the positions allowed there. Until step 12, markup that is not
 lowered yet (roles, front matter, `(label)=`, links to pages) is shown as
 written and reported, never dropped.
 
-### 9. Plain Markdown pages, end to end 🔶
+### 9. Plain Markdown pages, end to end ✅ (PR #750, PR #751 and the three after them)
 
 Five pull requests:
 
@@ -154,7 +154,11 @@ Five pull requests:
   is not implemented yet is `markdown.unsupported`, footnotes for good
   `footnote.unsupported`. `scan_inline_text` reads Markdown already, for the
   directives of step 10
-- **`.md` files accepted, fifth**
+- **`.md` files accepted, fifth:** by `rinx_library`, the search, the tests over
+  this repository's documents and the `parse_markdown` fuzz target. What an
+  author's raw HTML says to Pagefind is taken out of the file it reads
+  (ADR-053 §5). `crates/parser/tests/myst_fixtures.rs` lists the fixtures of
+  MyST-Parser that differ
 
 The lowering and what follows it:
 
@@ -184,7 +188,7 @@ The lowering and what follows it:
 - `ProjectModel::source_path` keeps a document's format: today it gives an
   unlisted `a.md` the project's first suffix
 - MyST-Parser's fixtures run in a test, with a list of those that do not pass
-  and why. Each later step shortens the list
+  and why. Each later step shortens the list and adds the files about its syntax
 - The CPython benchmark shows RST is no slower
 
 ### 10. Directives

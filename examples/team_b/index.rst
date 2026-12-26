@@ -5,6 +5,10 @@ Team B: Keeping it running
 
 We look after the machines.
 
+.. toctree::
+
+   maintenance
+
 When something is slow
 ----------------------
 

@@ -198,6 +198,9 @@ jobs:
     - name: Fuzz the Markdown grammar
       run: ./run.sh markdown 60
 
+    - name: Fuzz the parser with Markdown
+      run: ./run.sh parse_markdown 60
+
     - name: Upload the crashing inputs
       if: failure()
       uses: actions/upload-artifact@v7
@@ -287,6 +290,9 @@ jobs:
 
     - name: Run download data test
       run: ./tests/test_download_data.sh
+
+    - name: Run Markdown test
+      run: ./tests/test_markdown.sh
 
     - name: Run Jinja templating test
       run: ./tests/test_jinja.sh

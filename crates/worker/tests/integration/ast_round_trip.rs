@@ -19,14 +19,17 @@ pub(crate) fn repository_root() -> PathBuf {
         .expect("the repository root exists")
 }
 
-/// Every reStructuredText document under `examples/` and `docs/`, sorted.
+/// Every document, in either format, under `examples/` and `docs/`, sorted.
 pub(crate) fn corpus(root: &Path) -> Vec<PathBuf> {
     fn collect(directory: &Path, found: &mut Vec<PathBuf>) {
         for entry in std::fs::read_dir(directory).expect("a readable directory") {
             let path = entry.expect("a directory entry").path();
             if path.is_dir() {
                 collect(&path, found);
-            } else if path.extension().is_some_and(|extension| extension == "rst") {
+            } else if path
+                .extension()
+                .is_some_and(|extension| extension == "rst" || extension == "md")
+            {
                 found.push(path);
             }
         }

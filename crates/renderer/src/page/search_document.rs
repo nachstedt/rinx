@@ -17,6 +17,7 @@ use rinx_ast::Document;
 use super::page_title;
 use crate::RenderOutput;
 use crate::config::SiteLanguage;
+use crate::raw_markup::with_marked_quieted;
 
 /// The body `output` of `document` as a page for Pagefind, without what a
 /// search is not to find. Pagefind skips a file with no outer `<html>`.
@@ -55,14 +56,22 @@ fn search_page(head: &str, body: &str, language: &SiteLanguage) -> String {
     format!("<!DOCTYPE html>\n<html lang=\"{language}\">{head}<body>\n{body}</body></html>\n")
 }
 
-/// The body of `output` without the parts left unsearched.
+/// The body of `output` without the parts left unsearched, and without what an
+/// author's raw HTML would say to the search.
 fn searched_html(output: &RenderOutput) -> String {
     let mut parts: Vec<&str> = output.unsearched.iter().map(String::as_str).collect();
     // A list of links holds numbers that are parts themselves.
     parts.sort_by_key(|part| Reverse(part.len()));
-    let html = parts
-        .into_iter()
-        .fold(output.html.clone(), |html, part| html.replace(part, ""));
+    let without_parts = |html: &str| {
+        parts
+            .iter()
+            .fold(html.to_string(), |html, part| html.replace(part, ""))
+    };
+    let html = match &output.marked_html {
+        // The parts have their marks as well.
+        Some(marked) => with_marked_quieted(&without_parts(marked)),
+        None => without_parts(&output.html),
+    };
     searched_markup(html)
 }
 
@@ -187,6 +196,23 @@ mod tests {
             html,
             "<!DOCTYPE html>\n<html lang=\"en\"><body>\n</body></html>\n"
         );
+    }
+
+    #[test]
+    fn test_raw_html_does_not_speak_to_the_search() {
+        // Given
+        let json = r#"{"path":"a.md","nodes":[
+            {"RawHtml":{"html":"<div data-pagefind-body></body>"}},
+            {"Paragraph":{"content":[{"RawHtml":"</html>"},
+                {"Literal":"</body> data-pagefind-body"}]}}]}"#;
+
+        // When
+        let html = search_document(json, &searched_index());
+
+        // Then
+        let body = "<div data-pagefind&#45;body></x-body>\n\
+                    <p></x-html><code>&lt;/body&gt; data-pagefind-body</code></p>\n</body></html>\n";
+        assert!(html.ends_with(body), "{html}");
     }
 
     #[test]

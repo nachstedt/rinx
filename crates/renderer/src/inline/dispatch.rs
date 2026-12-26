@@ -117,7 +117,7 @@ pub(crate) fn render_inline(
         rinx_ast::InlineNode::InlineImage(options) => {
             render_inline_image(html, options, ctx);
         }
-        rinx_ast::InlineNode::RawHtml(raw) => ctx.links.write_raw_html(html, raw),
+        rinx_ast::InlineNode::RawHtml(raw) => crate::raw_markup::write_raw_html(html, raw, ctx),
         rinx_ast::InlineNode::LineBreak => html.push_str("<br />\n"),
         // A file, not something a document defines: its href follows from the
         // page's path alone, so it cannot be broken while rendering — the

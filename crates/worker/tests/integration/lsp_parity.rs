@@ -40,7 +40,7 @@ fn repository_root() -> PathBuf {
         .expect("the repository root exists")
 }
 
-/// Every reStructuredText document under `examples/` and `docs/`, plus this
+/// Every document, in either format, under `examples/` and `docs/`, plus this
 /// test's own fixtures (`crates/worker/tests/parity/`), sorted. The fixtures
 /// hold the mistakes a published page must not: the corpus alone has none
 /// inside an included fragment, so without them that path would pass for
@@ -51,7 +51,10 @@ fn corpus(root: &Path) -> Vec<PathBuf> {
             let path = entry.expect("a directory entry").path();
             if path.is_dir() {
                 collect(&path, found);
-            } else if path.extension().is_some_and(|extension| extension == "rst") {
+            } else if path
+                .extension()
+                .is_some_and(|extension| extension == "rst" || extension == "md")
+            {
                 found.push(path);
             }
         }
