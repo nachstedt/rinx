@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How many spare parts we keep — Megacorp Documentation</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">Megacorp Documentation</h2>
+        <p class="project-version">v2.0-beta</p>
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../team_a/index.html">Team A: Logging in</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Team B: Keeping it running</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Team B: Keeping it running"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="index.html#when-something-is-slow">When something is slow</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="index.html#not-the-network">Not the network</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="maintenance.html">Planned maintenance</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="handover.html">Handing over a shift</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current">
+            <a href="spare_parts.html">How many spare parts we keep</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="notice_board.html">What to write on the notice board</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="safety_signs.html">Safety signs</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="handover.html">&larr; Handing over a shift</a>
+        <a class="next" href="notice_board.html">What to write on the notice board &rarr;</a>
+      </nav>
+      
+      <h1 id="how-many-spare-parts-we-keep">How many spare parts we keep</h1>
+<p>A part costs between $5 and $10, and half of all parts last for a time <span class="math notranslate nohighlight"><math><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math></span>.
+Of <span class="math notranslate nohighlight"><math><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></span> parts, as many as this are left after a time <span class="math notranslate nohighlight"><math><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></span>:</p>
+<div class="math notranslate nohighlight" id="equation-parts-left">
+<span class="eqno">(1)<a class="headerlink" href="#equation-parts-left" title="Permalink to this equation">¶</a></span><math display="block"><semantics><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>n</mi><mo lspace="0.2222em" rspace="0.2222em">⋅</mo><msup><mn>2</mn><mrow><mo lspace="0" rspace="0">−</mo><mi>t</mi><mo lspace="0" rspace="0">/</mo><mi>T</mi></mrow></msup></mrow><annotation encoding="application/x-tex">n(t) = n \cdot 2^{-t / T}</annotation></semantics></math>
+</div>
+<p>That is <span class="math notranslate nohighlight"><math display="block"><semantics><mfrac><mi>n</mi><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac{n}{2}</annotation></semantics></math></span> of them for <span class="math notranslate nohighlight"><math><semantics><mrow><mi>t</mi><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">t = T</annotation></semantics></math></span>.</p>
+<p>With <a class="reference internal" href="spare_parts.html#equation-parts-left"><span class="eqno">(1)</span></a>, we know how many break in a month <span class="math notranslate nohighlight"><math><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math></span>. A name behind the
+formula gives it a number, and the number leads back to it, as in <a class="reference internal" href="#equation-parts-left"><span class="eqno">(1)</span></a>
+or in <a class="reference internal" href="#equation-parts-left">the formula above</a>. Lines are set below each other at their
+<code>&amp;</code>, and need no dollar signs:</p>
+<div class="math notranslate nohighlight amsmath" id="equation-0">
+<span class="eqno">(2)<a class="headerlink" href="#equation-0" title="Permalink to this equation">¶</a></span><math display="block"><semantics><mtable displaystyle="true" scriptlevel="0" style="width: 100%"><mtr><mtd style="width: 50%"></mtd><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mi>b</mi></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><mi>n</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>−</mo><mi>n</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mtd><mtd style="width: 50%"></mtd></mtr><mtr><mtd style="width: 50%"></mtd><mtd style="text-align: right;justify-items: end;padding-right: 0;"></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><mi>n</mi><mo lspace="0.2222em" rspace="0.2222em">⋅</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mn>2</mn><mrow><mo lspace="0" rspace="0">−</mo><mi>m</mi><mo lspace="0" rspace="0">/</mo><mi>T</mi></mrow></msup><mo stretchy="false">)</mo></mtd><mtd style="width: 50%"></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align}
+b &amp;= n(0) - n(m) \\
+  &amp;= n \cdot (1 - 2^{-m / T})
+\end{align}</annotation></semantics></math>
+</div>
+<p>That has a number too, but no name. With a star it has neither:</p>
+<div class="math notranslate nohighlight amsmath">
+<math display="block"><semantics><mtable displaystyle="true" scriptlevel="0" style="width: 100%"><mtr><mtd style="width: 50%"></mtd><mtd><mi>T</mi><mo>=</mo><mn>24</mn><mspace width="0.16666667em"/><mi>m</mi></mtd><mtd style="width: 50%"></mtd></mtr><mtr><mtd style="width: 50%"></mtd><mtd><mi>n</mi><mo>=</mo><mn>100</mn></mtd><mtd style="width: 50%"></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{gather*}
+T = 24 \, m \\
+n = 100
+\end{gather*}</annotation></semantics></math>
+</div>
+<blockquote>
+<p>The directive does the same, and has options:</p>
+<div class="math notranslate nohighlight result" id="equation-parts-to-buy">
+<span class="eqno">(3)<a class="headerlink" href="#equation-parts-to-buy" title="Permalink to this equation">¶</a></span><math display="block"><semantics><mrow><mi>b</mi><mo>=</mo><mn>100</mn><mo lspace="0.2222em" rspace="0.2222em">⋅</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mn>2</mn><mrow><mo lspace="0" rspace="0">−</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>24</mn></mrow></msup><mo stretchy="false">)</mo><mo>≈</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">b = 100 \cdot (1 - 2^{-1 / 24}) \approx 3</annotation></semantics></math>
+</div>
+</blockquote>
+<p>So <a class="reference internal" href="spare_parts.html#equation-parts-to-buy"><span class="eqno">(3)</span></a> says to buy three parts a month, for $30 at most.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="handover.html">&larr; Handing over a shift</a>
+        <a class="next" href="notice_board.html">What to write on the notice board &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
