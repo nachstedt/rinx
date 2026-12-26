@@ -69,8 +69,6 @@ pub(super) const EXTENSIONS: &[(&str, Refusal)] = &[
         "fieldlist",
         Refusal::Never("rinx reads no field list but the one at the head of a document"),
     ),
-    ("html_admonition", Refusal::Step(17)),
-    ("html_image", Refusal::Step(17)),
     (
         "section_ref",
         Refusal::Never("rinx reads no `§1.2` as a link to a section"),

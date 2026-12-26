@@ -47,6 +47,7 @@
 //! `:label:`/`:nowrap:`/`:class:` off the same scan).
 
 mod admonitions;
+pub(crate) use admonitions::folded_by_class;
 mod body;
 mod button_link;
 mod chart_options;

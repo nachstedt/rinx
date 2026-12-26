@@ -93,7 +93,7 @@ fn test_empty_front_matter_is_only_reported() {
 #[test]
 fn test_keys_that_set_up_the_parser_are_no_metadata() {
     // Given
-    let source = "---\norphan: true\nmyst:\n  enable_extensions: [html_image]\n\
+    let source = "---\norphan: true\nmyst:\n  enable_extensions: [fieldlist]\n\
                   # more\nhtml_meta: {a: b}\nmystnb: {x: y}\n---\na\n";
 
     // When / Then

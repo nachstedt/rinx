@@ -16,6 +16,7 @@ mod containers;
 mod directives;
 mod front_matter;
 mod headings;
+mod html;
 mod inlines;
 mod links;
 mod lists;

@@ -272,7 +272,7 @@ fn parse(path: &str, text: &str) -> Parsed {
 fn parse_with(values: &str, path: &str, text: &str) -> Parsed {
     let schema = schema();
     let extensions = "[myst]\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \"deflist\", \
-                      \"dollarmath\", \"gfm_autolink\", \"linkify\", \
+                      \"dollarmath\", \"gfm_autolink\", \"html_admonition\", \"html_image\", \"linkify\", \
                       \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
                       \"tasklist\"]\n[myst.substitutions]\n";
     let config = rinx_parser::load_parser_config(&format!("{extensions}{values}"))

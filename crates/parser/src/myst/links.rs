@@ -207,23 +207,36 @@ impl InlineText<'_> {
             return Lowered::Node(self.refused(written, RoleRefusal::LinkTotalExceeded));
         }
         self.record_destination(&link.target);
-        self.attributed(&link.attributes, |mut attributes| {
+        self.attributed(&link.attributes, |attributes| {
             let options = ImageOptions {
                 alt: Some(self.description(link)),
-                title: title(&mut attributes, || advisory_title(&link.target)),
-                width: attributes.read(&["width", "w"], WIDTH, |width| {
-                    LengthOrPercentage::new(width).ok()
-                }),
-                height: attributes
-                    .read(&["height", "h"], HEIGHT, |height| Length::new(height).ok()),
-                align: attributes.read(&["align", "a"], ALIGN, ImageAlign::parse),
-                classes: std::mem::take(&mut attributes.classes),
                 span: self.span(written),
-                ..ImageOptions::new(self.image_uri(destination))
+                ..self.image_options(destination, advisory_title(&link.target), attributes)
             };
-            attributes.finish("an image");
             Lowered::Node(InlineNode::InlineImage(Box::new(options)))
         })
+    }
+
+    /// The image of the picture at `destination` that `attributes` say more of,
+    /// among it a `title` other than the one given.
+    pub(super) fn image_options(
+        &self,
+        destination: &str,
+        written_title: Option<AdvisoryTitle>,
+        mut attributes: Attributes<'_>,
+    ) -> ImageOptions {
+        let options = ImageOptions {
+            title: title(&mut attributes, || written_title),
+            width: attributes.read(&["width", "w"], WIDTH, |width| {
+                LengthOrPercentage::new(width).ok()
+            }),
+            height: attributes.read(&["height", "h"], HEIGHT, |height| Length::new(height).ok()),
+            align: attributes.read(&["align", "a"], ALIGN, ImageAlign::parse),
+            classes: std::mem::take(&mut attributes.classes),
+            ..ImageOptions::new(self.image_uri(destination))
+        };
+        attributes.finish("an image");
+        options
     }
 
     /// The text of an image's description, on one line, as an attribute has no
@@ -261,14 +274,19 @@ impl InlineText<'_> {
     /// Whether what `target` copies out of a link definition, and the directory
     /// an included file puts in front of its path, still fit in the document.
     fn can_afford(&self, target: &LinkTarget) -> bool {
-        let added = self.ctx.markdown_inclusion().added_length();
-        if added > 0 && !self.state.spend_on_path(added) {
+        if !self.can_afford_path() {
             return false;
         }
         match target {
             LinkTarget::Inline { .. } => true,
             LinkTarget::Reference { definition, .. } => self.state.spend_on_link(definition),
         }
+    }
+
+    /// Whether the directory an included file puts in front of a path still fits.
+    pub(super) fn can_afford_path(&self) -> bool {
+        let added = self.ctx.markdown_inclusion().added_length();
+        added == 0 || self.state.spend_on_path(added)
     }
 
     /// Records where `target` names its destination, for an editor colouring

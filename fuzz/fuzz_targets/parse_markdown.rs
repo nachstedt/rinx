@@ -22,7 +22,7 @@ static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
                       dmath_double_inline = true\n\
                       title_to_header = true\n\
                       enable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \"deflist\", \
-                      \"dollarmath\", \"gfm_autolink\", \"linkify\", \
+                      \"dollarmath\", \"gfm_autolink\", \"html_admonition\", \"html_image\", \"linkify\", \
                       \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
                       \"tasklist\"]\n\
                       [myst.substitutions]\na = \"b *c* {{ e }}\"\ne = \"{{ a }} [d]\"\n\

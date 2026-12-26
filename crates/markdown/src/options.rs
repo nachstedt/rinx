@@ -185,11 +185,16 @@ pub enum Feature {
     ImageAttributes,
     /// `{.class}` alone on a line, about the block below.
     BlockAttributes,
+    /// An `<img>` is an image like any other. The grammar gives it as HTML, of
+    /// which [`html_tokens`](crate::html_tokens) makes tags.
+    HtmlImage,
+    /// A `<div class="admonition">` is an admonition. So is this one.
+    HtmlAdmonition,
 }
 
 impl Feature {
     /// Every feature.
-    pub const ALL: [Self; 53] = [
+    pub const ALL: [Self; 55] = [
         Self::IndentedCode,
         Self::Fence,
         Self::BlockQuote,
@@ -243,6 +248,8 @@ impl Feature {
         Self::InlineAttributes,
         Self::ImageAttributes,
         Self::BlockAttributes,
+        Self::HtmlImage,
+        Self::HtmlAdmonition,
     ];
 
     /// The one with this [`name`](Self::name).
@@ -285,6 +292,8 @@ impl Feature {
                 | Self::InlineAttributes
                 | Self::ImageAttributes
                 | Self::BlockAttributes
+                | Self::HtmlImage
+                | Self::HtmlAdmonition
         )
     }
 
@@ -346,6 +355,8 @@ impl Feature {
             Self::InlineAttributes => "attrs_inline",
             Self::ImageAttributes => "attrs_image",
             Self::BlockAttributes => "attrs_block",
+            Self::HtmlImage => "html_image",
+            Self::HtmlAdmonition => "html_admonition",
         }
     }
 

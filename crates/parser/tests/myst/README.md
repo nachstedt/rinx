@@ -14,6 +14,9 @@ about attributes. `amsmath.md`, `attributes.md`, `containers.md`, `definition_li
 that differ with the reason. A step that adds syntax takes its cases off the list,
 and adds the fixture files about it.
 
+`html_to_nodes.md`, from `tests/test_html/`, is about images and admonitions
+written in HTML. `src/myst/html/fixture_tests.rs` runs it.
+
 `directive_parsing.txt` says what a fence is split into, and the two `.yaml` files
 what a block of options holds. `src/directives/fence_block/fixture_tests.rs` runs
 them.

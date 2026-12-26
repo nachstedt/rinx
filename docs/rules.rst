@@ -289,6 +289,14 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
       ``https://example.org``, ``me@example.org`` and those starting with ``mailto:``
       or ``xmpp:``. It ends at the next space or before punctuation at its end.
       Before it stands a space, ``(``, ``*``, ``_`` or ``~``.
+   ``html_admonition``
+      ``<div class="admonition">`` is an admonition, and Markdown is read in it. A
+      ``<p class="title">`` that comes first is its title. No blank line may stand
+      before the ``</div>``.
+   ``html_image``
+      ``<img src="a.png">`` is an image like ``![](a.png)``, which the build checks
+      and copies. ``alt``, ``title``, ``width``, ``height``, ``align``, ``class`` and
+      ``name`` or ``id`` count.
    ``linkify``
       The same for more addresses, and next to most punctuation: also ``ftp:``,
       ``//example.org`` and, without any scheme, ``example.org/page``. The last

@@ -108,7 +108,7 @@ const UNKNOWN: &[&str] = &[
 /// A configuration with the extensions of the files for them.
 static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
     let text = "[myst]\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \"deflist\", \"dollarmath\", \
-                \"gfm_autolink\", \"linkify\", \
+                \"gfm_autolink\", \"html_admonition\", \"html_image\", \"linkify\", \
                 \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
                 \"tasklist\"]\nstrikethrough_single_tilde = true\n";
     load_parser_config(text).expect("a valid configuration")

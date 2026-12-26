@@ -47,7 +47,7 @@ impl Callout {
 /// Whether the text of a callout with `classes` is folded, and then whether it
 /// starts unfolded. The classes are those of the extension sphinx-togglebutton,
 /// which many pages fold a callout with.
-fn folded_by_class(classes: &[String]) -> Option<bool> {
+pub(crate) fn folded_by_class(classes: &[String]) -> Option<bool> {
     let has = |name: &str| classes.iter().any(|class| class == name);
     has("dropdown").then(|| has("toggle-shown"))
 }
