@@ -47,6 +47,15 @@ fn test_is_named_by_normalizes_a_label_and_reads_an_entity_as_its_label_too() {
 }
 
 #[test]
+fn test_has_id_knows_what_a_page_calls_a_label_or_an_entity() {
+    // When / Then
+    assert!(label("My Label").has_id("my-label"));
+    assert!(!label("My Label").has_id("my label"));
+    assert!(entity("REQ_1").has_id(&rinx_ast::entity_anchor("REQ_1")));
+    assert!(!entity("REQ_1").has_id("REQ_1"));
+}
+
+#[test]
 fn test_check_new_name_trims_and_keys_the_new_name() {
     // When
     let checked = label("install").check_new_name("  Setup Guide ");
@@ -64,7 +73,7 @@ fn test_check_new_name_trims_and_keys_the_new_name() {
 #[test]
 fn test_check_new_name_refuses_what_cannot_stand_where_the_name_does() {
     // When / Then
-    for refused in ["", "a`b", "a <b>", "py:mod", "two\nlines"] {
+    for refused in ["", "a`b", "a <b>", "a\\b", "~a", "!a", "two\nlines"] {
         assert!(
             matches!(
                 label("install").check_new_name(refused),
@@ -238,4 +247,70 @@ fn test_refusals_say_what_to_do() {
         "'install' is in what line 3 of /w/a.md writes in HTML or inserts by a substitution, \
          which a rename does not edit; change it there by hand first"
     );
+}
+
+/// The name in the destination `written` of a link, and what it is replaced by
+/// when it is renamed to `new`.
+fn in_destination(written: &str, new: &str) -> Option<(String, String)> {
+    let end = u32::try_from(written.chars().count() + 1).expect("a column");
+    let place = use_name_place(&UseForm::Link(None), written, at(1, 1), at(1, end))?;
+    let replaced = with_new_name(written, &[&place], new);
+    Some((place.written, replaced))
+}
+
+#[test]
+fn test_use_name_place_finds_the_name_in_a_link_s_destination() {
+    // Given — each destination with the name in it, and with `a b)` for that
+    let cases = [
+        ("#install", "install", "#a%20b%29"),
+        ("<#in stall>", "in stall", "<#a b)>"),
+        ("project:#in%20stall", "in stall", "project:#a%20b%29"),
+        ("b.md#in\\_stall", "in_stall", "b.md#a%20b%29"),
+        ("install", "install", "#a%20b%29"),
+        ("<install>", "install", "<#a b)>"),
+    ];
+
+    for (written, name, renamed) in cases {
+        // When / Then
+        let expected = Some((name.to_string(), renamed.to_string()));
+        assert_eq!(in_destination(written, "a b)"), expected, "{written}");
+    }
+    assert_eq!(in_destination("inv:#a", "b"), None);
+}
+
+#[test]
+fn test_with_new_name_replaces_names_on_several_lines() {
+    // Given — two names on the second line, behind characters of several bytes
+    let text = "a\n\u{1f600}\u{e9} x_ :ref:`x`\n";
+    let bare = use_name_place(
+        &UseForm::Named(TargetName::new("x")),
+        text,
+        at(2, 4),
+        at(2, 6),
+    );
+    let role = use_name_place(&UseForm::Role, text, at(2, 7), at(2, 15));
+    let (bare, role) = (bare.expect("a name"), role.expect("a name"));
+
+    // When
+    let renamed = with_new_name(text, &[&bare, &role], "y z");
+
+    // Then
+    assert_eq!(renamed, "a\n\u{1f600}\u{e9} `y z`_ :ref:`y z`\n");
+}
+
+#[test]
+fn test_reads_as_before_compares_the_markup_that_was_found() {
+    // Given
+    let syntax = |text: &str| {
+        let ctx = rinx_parser::ParseCtx::with_domain(rinx_ast::Domain::Py);
+        rinx_parser::parse("a.md", text, &ctx).source_map.syntax
+    };
+    let before = syntax("{ref}`a` and {ref}`b`");
+
+    // When / Then
+    assert!(reads_as_before(
+        &before,
+        &syntax("{ref}`a b` and\n{ref}`b`")
+    ));
+    assert!(!reads_as_before(&before, &syntax("{ref}`a`` and {ref}`b`")));
 }

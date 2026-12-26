@@ -179,6 +179,13 @@ impl<'a> LinkPlaces<'a> {
         Some(LinkPlace::of_heading(doc_path, id, title))
     }
 
+    /// The label of the document at `doc_path` whose id is `id`.
+    pub(crate) fn label_with_id(&self, doc_path: &str, id: &str) -> Option<&'a TargetName> {
+        let labels = self.labels.get_or_init(|| labels_by_document(self.index));
+        let mut labels = labels.get(doc_path)?.iter().copied();
+        labels.find(|name| self.index.target_anchor(name) == id)
+    }
+
     /// The ids the index knows of the document at `doc_path`.
     fn ids_of(&self, doc_path: &str) -> Rc<TitlesById> {
         let mut documents = self.ids.borrow_mut();
@@ -312,6 +319,19 @@ mod tests {
             labels,
             BTreeMap::from([("a.md", vec![&one]), ("b.md", vec![&two])])
         );
+    }
+
+    #[test]
+    fn test_label_with_id_finds_a_label_of_the_document() {
+        // Given
+        let index = index();
+        let places = LinkPlaces::new(&index, None);
+
+        // When / Then
+        let two = TargetName::new("Two B");
+        assert_eq!(places.label_with_id("b.md", "two-b"), Some(&two));
+        assert_eq!(places.label_with_id("a.md", "two-b"), None);
+        assert_eq!(places.label_with_id("b.md", "s-1"), None);
     }
 
     #[test]

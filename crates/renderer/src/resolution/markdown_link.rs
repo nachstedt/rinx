@@ -109,6 +109,31 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
         }))
     }
 
+    /// The label that `target` reached `place` by, when that was its id: what a
+    /// renamed label takes along.
+    pub(crate) fn label_reached(
+        &self,
+        target: &MarkdownTarget,
+        place: &LinkPlace,
+    ) -> Option<AnyHit<'a>> {
+        let written = match target {
+            MarkdownTarget::Name(name) => name,
+            MarkdownTarget::Document(path) | MarkdownTarget::Path(path) => {
+                path.fragment.as_ref()?
+            }
+            MarkdownTarget::File(_) | MarkdownTarget::Inventory(_) => return None,
+        };
+        if *written != place.id || self.places.slug(&place.doc_path, written).is_some() {
+            return None;
+        }
+        let name = self.places.label_with_id(&place.doc_path, written)?;
+        self.label(&place.doc_path, name.as_str())
+            .and_then(|found| match found {
+                LinkedThing::Named(hit) => Some(hit),
+                _ => None,
+            })
+    }
+
     /// The document that `path` names and the place in it, if there is such a
     /// document. `page.md#` is the document itself, as in MyST-Parser.
     fn document(&self, path: &FragmentedPath) -> Option<Result<LinkedThing<'a>, BrokenLinkKind>> {
@@ -182,16 +207,12 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
                 .pop()
                 .map(LinkedThing::Named)
                 .ok_or(BrokenLinkKind::Link),
-            AnyResolution::Local(hits) => {
-                let format =
-                    SourceFormat::of_path(self.written_in).unwrap_or(SourceFormat::Markdown);
-                Err(BrokenLinkKind::AmbiguousLink {
-                    candidates: hits
-                        .iter()
-                        .map(|hit| hit.disambiguating_role(name, format))
-                        .collect(),
-                })
-            }
+            AnyResolution::Local(hits) => Err(BrokenLinkKind::AmbiguousLink {
+                candidates: hits
+                    .iter()
+                    .map(|hit| hit.disambiguating_role(name, SourceFormat::Markdown))
+                    .collect(),
+            }),
             AnyResolution::Contested(documents) => {
                 Err(BrokenLinkKind::AmbiguousTarget { documents })
             }

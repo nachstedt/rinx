@@ -1,0 +1,290 @@
+//! Renaming what Markdown names: labels, equations and entities, in documents
+//! of both formats at once. Each edit is applied and the project read again.
+
+use std::collections::BTreeMap;
+
+use super::test_support::*;
+use lsp_types::{PrepareRenameResponse, TextEdit};
+
+/// A document in reStructuredText that uses `install`.
+const RST: &str = "See :ref:`install` or :ref:`it <install>`.\n";
+
+/// A server over `files`, a `conf.py` project, all of them open.
+fn server(name: &str, files: &[(&str, &str)]) -> (Workspace, ServerState) {
+    let conf = "extensions = ['myst_parser']\nmyst_enable_extensions = ['dollarmath', \
+                'attrs_inline', 'attrs_block', 'colon_fence']\n";
+    let mut all = vec![("conf.py", conf)];
+    all.extend(files);
+    let (workspace, mut state) = scanned(name, &all);
+    for (file, text) in files {
+        handle_notification(&mut state, workspace.open(file, text));
+    }
+    (workspace, state)
+}
+
+/// The texts of `files` after renaming what stands at `at`, a text of the first
+/// one, to `new`.
+fn renamed(name: &str, files: &[(&str, &str)], at: &str, new: &str) -> Result<Vec<String>, String> {
+    let (workspace, mut state) = server(name, files);
+    let (file, text) = files[0];
+    let (line, column) = place(text, at);
+    let edit = rename_at(&mut state, workspace.uri(file), line, column, new)?;
+    let changes = edit.expect("an edit").changes.expect("changes");
+    let mut by_uri: BTreeMap<String, Vec<TextEdit>> = changes
+        .into_iter()
+        .map(|(uri, edits)| (uri.as_str().to_string(), edits))
+        .collect();
+    let mut texts = Vec::new();
+    for (file, text) in files {
+        let edits = by_uri.remove(workspace.uri(file).as_str());
+        texts.push(edited(text, edits.unwrap_or_default()));
+    }
+    assert!(by_uri.is_empty(), "{by_uri:?}");
+    Ok(texts)
+}
+
+/// The line and the UTF-16 column of the first `at` in `text`.
+fn place(text: &str, at: &str) -> (u32, u32) {
+    let offset = text.find(at).expect("the place");
+    let line = text[..offset].matches('\n').count();
+    let start = text[..offset].rfind('\n').map_or(0, |found| found + 1);
+    let column = text[start..offset].encode_utf16().count();
+    (
+        u32::try_from(line).expect("a line"),
+        u32::try_from(column).expect("a column"),
+    )
+}
+
+/// The uses of what stands at `at` in the first of `files`, and the diagnostics
+/// of all of them.
+fn uses_and_problems(name: &str, files: &[(&str, &str)], at: &str) -> (usize, Vec<String>) {
+    let (workspace, mut state) = server(name, files);
+    let (line, column) = place(files[0].1, at);
+    let uses = references_at(&mut state, workspace.uri(files[0].0), line, column, true);
+    let published = render_all(&mut state);
+    let codes = files
+        .iter()
+        .flat_map(|(file, _)| workspace.codes_for(&published, file).unwrap_or_default());
+    (uses.map_or(0, |uses| uses.len()), codes.collect())
+}
+
+/// Every way to use a label, `install`, after text that is not ASCII.
+const USES: &str = "# Uses\n\n\u{1f600}\u{e9} [](#install) [a](#install) [b](<#install>) \
+    <project:#install> {ref}`install` {ref}`c <install>` [d](guide.md#install) \
+    [e](project:guide.md#install) [f][r] [r] [g](install)\n\n\
+    > ```{note} [](#install)\n> - [](#install)\n> ```\n\n| a |\n|---|\n| {ref}`install` |\n\n\
+    [r]: #install \"title\"\n";
+
+/// Each way to define `install`, above the uses in the other files.
+const DEFINITIONS: [(&str, &str); 6] = [
+    ("label", "(install)=\n# Guide\n"),
+    ("quote", "# G\n\n> (install)=\n>\n> a\n"),
+    ("inline", "# G\n\nThe [\u{1f600}]{#install} end.\n"),
+    ("block", "# G\n\n{#install}\na\n"),
+    (
+        "option",
+        "# G\n\n```{figure} a.png\n:name: install\n\nA caption\n```\n",
+    ),
+    (
+        "yaml",
+        "# G\n\n```{figure} a.png\n---\nname: install\n---\nA caption\n```\n",
+    ),
+];
+
+#[test]
+fn test_rename_rewrites_a_label_and_its_uses_in_both_formats() {
+    for (name, guide) in DEFINITIONS {
+        for new in ["set-up", "Set up", "set (up)", "a:b", "a&b"] {
+            // Given
+            let files = [("guide.md", guide), ("uses.md", USES), ("index.rst", RST)];
+            let case = format!("md_rename_{name}");
+            let (uses, problems) = uses_and_problems(&case, &files, "install");
+            assert_eq!(uses, 17, "{name}: {problems:?}");
+
+            // When
+            let texts = match renamed(&case, &files, "install", new) {
+                Ok(texts) => texts,
+                Err(refusal) => {
+                    // Then — an id in braces has no spaces
+                    assert!(
+                        matches!(name, "inline" | "block"),
+                        "{name} {new}: {refusal}"
+                    );
+                    assert!(refusal.contains("would not be read"), "{refusal}");
+                    continue;
+                }
+            };
+
+            // Then
+            let after: Vec<(&str, &str)> = files
+                .iter()
+                .zip(&texts)
+                .map(|((file, _), text)| (*file, text.as_str()))
+                .collect();
+            assert!(!texts.concat().contains("install"), "{texts:?}");
+            let found = uses_and_problems(&case, &after, new);
+            assert_eq!(found, (uses, problems), "{name} {new}: {texts:?}");
+        }
+    }
+}
+
+#[test]
+fn test_rename_writes_a_name_as_each_link_needs_it() {
+    // Given
+    let guide = "(install)=\n# Guide\n";
+    let uses =
+        "[a](#install) [b](<#install>) <project:#install> [r] [c](install)\n\n[r]: #install\n";
+    let files = [("guide.md", guide), ("uses.md", uses)];
+
+    // When
+    let texts = renamed("md_rename_written", &files, "install", "a (b)");
+
+    // Then
+    assert_eq!(
+        texts.map(|texts| texts[1].clone()),
+        Ok(
+            "[a](#a%20%28b%29) [b](<#a (b)>) <project:#a%20%28b%29> [r] [c](#a%20%28b%29)\n\n\
+             [r]: #a%20%28b%29\n"
+                .to_string()
+        )
+    );
+}
+
+#[test]
+fn test_rename_rewrites_a_link_that_has_the_id_of_the_label() {
+    // Given
+    let uses = "[](guide.md#in-stall) [](guide.md#in%20stall)\n";
+    let files = [("guide.md", "# G\n\n(in stall)=\na\n"), ("uses.md", uses)];
+
+    // When
+    let texts = renamed("md_rename_id", &files, "in stall", "set up").expect("a rename");
+
+    // Then
+    assert_eq!(texts[1], "[](guide.md#set%20up) [](guide.md#set%20up)\n");
+}
+
+#[test]
+fn test_rename_of_an_equation_writes_only_what_its_label_can_be() {
+    // Given
+    let math = "# M\n\n$$\na\n$$ (euler)\n\n```{math}\n:label: gauss\n\nb\n```\n\n{eq}`euler` {eq}`gauss`\n";
+    let rst = ":eq:`euler` :eq:`gauss`\n";
+    let files = [("math.md", math), ("index.rst", rst)];
+
+    for old in ["euler", "gauss"] {
+        // When
+        let texts = renamed("md_rename_equation", &files, old, "new-one").expect("a rename");
+
+        // Then
+        assert_eq!(texts[0], math.replace(old, "new-one"));
+        assert_eq!(texts[1], rst.replace(old, "new-one"));
+    }
+    for unwritable in ["a)b", "two words"] {
+        let refused = renamed("md_rename_equation", &files, "euler", unwritable);
+        let refusal = refused.expect_err("a refusal");
+        assert!(refusal.contains("would not be read as a name"), "{refusal}");
+    }
+}
+
+#[test]
+fn test_rename_refuses_the_slug_of_a_heading_and_a_name_that_is_one() {
+    // Given
+    let guide = "# Guide\n\n(install)=\n## Installing\n\n## Other\n";
+    let uses = "[](#install) [](guide.md#installing) [](#other)\n\n## Other\n";
+    let files = [("uses.md", uses), ("guide.md", guide)];
+
+    // When / Then — a slug is made of the title
+    let slug = renamed("md_rename_slug", &files, "installing", "setup");
+    let refusal = slug.expect_err("a refusal");
+    assert!(refusal.contains("give it a label"), "{refusal}");
+    // `#other` leads to a heading of the page that has the link
+    let taken = renamed("md_rename_slug", &files, "install", "other");
+    assert_eq!(
+        taken,
+        Err("'other' is already defined in this project".to_string())
+    );
+    // but the label's own heading may have its name.
+    let own = renamed("md_rename_slug", &files, "install", "installing");
+    assert!(own.is_ok(), "{own:?}");
+}
+
+#[test]
+fn test_prepare_rename_shows_the_name_of_a_link_through_a_definition() {
+    // Given
+    let uses = "[t][r] [](#in%20stall)\n\n[r]: #in%20stall\n";
+    let files = [("uses.md", uses), ("guide.md", "(in stall)=\n# Guide\n")];
+    let (workspace, mut state) = server("md_rename_prepare", &files);
+
+    for (column, start, end) in [(1, 0, 6), (13, 11, 21)] {
+        // When
+        let prepared = prepare_rename_at(&mut state, workspace.uri("uses.md"), 0, column);
+
+        // Then
+        let Ok(Some(PrepareRenameResponse::RangeWithPlaceholder { range, placeholder })) = prepared
+        else {
+            panic!("a name: {prepared:?}");
+        };
+        assert_eq!(placeholder, "in stall");
+        assert_eq!((range.start.character, range.end.character), (start, end));
+    }
+}
+
+/// Entities in both ways to write options, in an `{eval-rst}`, and their uses.
+const ENTITIES: &str = "# Needs\n\n```{req} Brakes\n:id: R_1\n:priority: high\n```\n\n\
+    > ```{spec} Pads\n> ---\n> id: S_1\n> implements: R_1\n> ---\n> a\n> ```\n\n\
+    ```{spec} Discs\n:id: S_2\n:implements: S_1, R_1\n```\n\n\
+    ```{eval-rst}\n.. spec:: Oil\n   :id: S_3\n   :implements: R_1\n```\n\n\
+    {need}`R_1` [](#R_1) [](needs.md#R_1)\n";
+
+/// A server over [`ENTITIES`] and a document in the other format.
+fn entity_files() -> [(&'static str, &'static str); 2] {
+    [("needs.md", ENTITIES), ("index.rst", "See :need:`R_1`.\n")]
+}
+
+/// `files` below the configuration of a sphinx-needs project, all open.
+fn needs_server(name: &str, files: &[(&str, &str)]) -> (Workspace, ServerState) {
+    let conf = CONF.replace("extensions = [", "extensions = ['myst_parser', ");
+    let mut all = vec![("conf.py", conf.as_str()), ("ubproject.toml", UBPROJECT)];
+    all.extend(files);
+    let (workspace, mut state) = scanned(name, &all);
+    for (file, text) in files {
+        handle_notification(&mut state, workspace.open(file, text));
+    }
+    (workspace, state)
+}
+
+#[test]
+fn test_an_entity_is_hovered_and_renamed_at_every_place_it_is_written() {
+    // Given
+    let files = entity_files();
+    let (workspace, mut state) = needs_server("md_rename_entity", &files);
+    let uri = workspace.uri("needs.md");
+    let places: Vec<(u32, u32)> = ENTITIES
+        .match_indices("R_1")
+        .map(|(at, _)| {
+            let line = ENTITIES[..at].matches('\n').count();
+            let start = ENTITIES[..at].rfind('\n').map_or(0, |found| found + 1);
+            let number = |it: usize| u32::try_from(it).expect("few");
+            (number(line), number(at - start))
+        })
+        .collect();
+    assert_eq!(places.len(), 7);
+
+    for (line, column) in places {
+        // When
+        let shown = hover_markdown(&mut state, uri.clone(), line, column + 1);
+        let edit = rename_at(&mut state, uri.clone(), line, column + 1, "REQ_9");
+
+        // Then
+        let shown = shown.expect("a hover");
+        assert!(
+            shown.starts_with("**Requirement** R\\_1"),
+            "{line}: {shown}"
+        );
+        let changes = edit.expect("a rename").expect("an edit").changes;
+        let mut changes = changes.expect("changes");
+        for (file, text) in files {
+            let edits = changes.remove(&workspace.uri(file)).expect("edits");
+            assert_eq!(edited(text, edits), text.replace("R_1", "REQ_9"), "{line}");
+        }
+    }
+}

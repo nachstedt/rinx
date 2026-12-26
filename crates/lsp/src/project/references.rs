@@ -16,8 +16,8 @@
 use std::path::{Path, PathBuf};
 
 use rinx_ast::{
-    Directive, Document, EntityId, FieldMutationMode, Node, Position, SourceMap, Span, TargetName,
-    walk_nodes,
+    Directive, Document, EntityId, FieldMutationMode, InlineNode, Node, Position, SourceMap, Span,
+    TargetName, walk_nodes,
 };
 use rinx_entity::EntitySchema;
 use rinx_index::{DefinitionKey, ProjectIndex};
@@ -197,12 +197,34 @@ pub enum UseForm {
     RelationId(EntityId),
     /// Exactly the name: an `.. entity-update::`'s argument.
     Name,
+    /// A link of Markdown, whose destination ends in the name.
+    Link(Option<LinkDestination>),
+}
+
+/// Where the destination of a link is written: in the link, or in the link
+/// definition that it names.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LinkDestination {
+    pub path: PathBuf,
+    pub start: Position,
+    pub end: Position,
 }
 
 impl UseForm {
-    /// How `written` was written.
-    fn of(written: &WrittenUse) -> Self {
+    /// How `written` was written, `file_of` giving the file a span is in.
+    fn of(written: &WrittenUse, file_of: impl Fn(Span) -> Option<PathBuf>) -> Self {
         match written {
+            WrittenUse::Reference {
+                node: InlineNode::MarkdownLink(_),
+                destination,
+                ..
+            } => Self::Link(destination.and_then(|span| {
+                Some(LinkDestination {
+                    path: file_of(span)?,
+                    start: span.start,
+                    end: span.end,
+                })
+            })),
             WrittenUse::Reference { .. } => Self::Role,
             WrittenUse::TocEntry { .. } => Self::TocEntry,
             WrittenUse::NamedReference { chain, .. } => Self::Named(chain.first().clone()),
@@ -234,6 +256,10 @@ pub(super) fn resolve_uses(
         resolution.config,
         resolution.schema,
     );
+    let file_of = |span: Span| match span_path(span, path, uses, resolution.source_root) {
+        SpanFile::File(path) => Some(path),
+        SpanFile::Setting | SpanFile::Unlisted => None,
+    };
     let site_of = |span: Span, form: UseForm| {
         let path = match span_path(span, path, uses, resolution.source_root) {
             SpanFile::File(path) => Some(path),
@@ -255,7 +281,12 @@ pub(super) fn resolve_uses(
                 .targets(written)
                 .iter()
                 .filter_map(UseTarget::of)
-                .filter_map(|target| Some((target, site_of(written.span(), UseForm::of(written))?)))
+                .filter_map(|target| {
+                    Some((
+                        target,
+                        site_of(written.span(), UseForm::of(written, file_of))?,
+                    ))
+                })
                 .collect::<Vec<_>>()
         })
         .collect();
@@ -320,17 +351,21 @@ fn span_path(span: Span, path: &Path, uses: &DocumentUses, source_root: &Path) -
 }
 
 /// The characters `id` takes on the relation option `line` — `:links: A, B`,
-/// `:+links: B` — as a range of character indices, or `None` when the line
+/// `:+links: B`, or `links: A, B` in a block of YAML — as a range of character indices, or `None` when the line
 /// lists no such id.
 #[must_use]
 pub fn relation_id_columns(line: &str, id: &EntityId) -> Option<std::ops::Range<usize>> {
     let chars: Vec<char> = line.chars().collect();
-    let marker = chars.iter().position(|&c| c == ':')?;
-    let value_start = marker + 1 + chars[marker + 1..].iter().position(|&c| c == ':')? + 1;
+    let is_margin = |c: &&char| c.is_whitespace() || **c == '>';
+    let start = chars.iter().take_while(is_margin).count();
+    // Past the colon in front of a field's name, which YAML has not.
+    let name = start + usize::from(chars.get(start) == Some(&':'));
+    let value_start = name + chars[name..].iter().position(|&c| c == ':')? + 1;
     let mut start = value_start;
     for item in chars[value_start..].split(|&c| c == ',') {
-        let leading = item.iter().take_while(|c| c.is_whitespace()).count();
-        let trailing = item.iter().rev().take_while(|c| c.is_whitespace()).count();
+        let is_around = |c: &&char| c.is_whitespace() || matches!(c, '"' | '\'');
+        let leading = item.iter().take_while(is_around).count();
+        let trailing = item.iter().rev().take_while(is_around).count();
         let trimmed = &item[leading..item.len().saturating_sub(trailing).max(leading)];
         if trimmed.iter().copied().eq(id.as_str().chars()) {
             return Some(start + leading..start + leading + trimmed.len());

@@ -1,7 +1,9 @@
 //! The `.. noqa:` comments, `% noqa:` in Markdown, waiting for the block they
 //! silence.
 
-use rinx_ast::{Diagnostic, DiagnosticCode, Span, SuppressionCodes, SuppressionSite};
+use std::ops::Range;
+
+use rinx_ast::{Diagnostic, DiagnosticCode, Position, Span, SuppressionCodes, SuppressionSite};
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
@@ -99,13 +101,40 @@ impl PendingNoqa {
             self.comments.clear();
             return;
         };
+        self.resolve_onto(block, diagnostics, ctx);
+    }
+
+    /// [`Self::resolve`] for a block of Markdown whose first character stands at
+    /// `first`: a line of it is known with the marks of its lists and quotes.
+    pub(crate) fn resolve_from(
+        &mut self,
+        first: Option<Position>,
+        lines: Range<usize>,
+        diagnostics: &mut Diagnostics,
+        ctx: &ParseCtx<'_>,
+    ) {
+        let last = lines.end.saturating_sub(1).max(lines.start);
+        let Some(mut block) = ctx.lines_span(lines.start, last, "") else {
+            self.comments.clear();
+            return;
+        };
+        block.start = first.unwrap_or(block.start);
+        self.resolve_onto(block, diagnostics, ctx);
+    }
+
+    /// Resolves every waiting comment onto the block written over `block`.
+    fn resolve_onto(&mut self, block: Span, diagnostics: &mut Diagnostics, ctx: &ParseCtx<'_>) {
         let comment = self
             .comments
             .iter()
             .rev()
             .find(|(codes, _)| matches!(codes, SuppressionCodes::Only(_)))
             .and_then(|(_, line)| *line);
-        let site = SuppressionSite { block, comment };
+        let site = SuppressionSite {
+            block,
+            comment,
+            format: ctx.format(),
+        };
         ctx.record_suppression_site(site);
         for (codes, _) in self.comments.drain(..) {
             diagnostics.suppress(site.suppression(codes));

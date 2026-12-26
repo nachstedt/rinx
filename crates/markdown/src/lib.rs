@@ -63,4 +63,5 @@ pub use tree::{
     Delimiter, Document, Environment, Fence, FenceCharacter, Footnote, FrontMatter, HeadingLevel,
     List, ListItem, ListKind, MathBlock, Table, TableRow, Task,
 };
+pub use unescape::unescape_all;
 pub use url::{normalize_link, normalize_link_text};

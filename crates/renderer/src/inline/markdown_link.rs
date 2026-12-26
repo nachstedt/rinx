@@ -195,6 +195,9 @@ pub(super) fn markdown_link_target(
     Some(match resolver.resolve(target).ok()? {
         LinkedThing::Document(document) => document_reference_target(index, document),
         LinkedThing::Place(place) => {
+            if let Some(hit) = resolver.label_reached(target, &place) {
+                return Some(hit_target(&hit, &hit_name(&hit, target), index));
+            }
             let title = place.title.unwrap_or_else(|| written_name(target));
             let found = ReferenceTarget::in_document(title, &place.doc_path, Some(place.id));
             match place.definition {

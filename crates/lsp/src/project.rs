@@ -68,6 +68,8 @@ pub use model::{LibraryModel, Listing};
 pub use model::{
     Membership, PageFile, ParseSettings, Presentation, ProjectModel, ProjectSource, Splice,
 };
+#[cfg(test)]
+pub use references::LinkDestination;
 pub use references::{UseForm, UseSite, UseTarget, relation_id_columns};
 pub use scan::{ScannedProject, scan_projects};
 #[cfg(test)]

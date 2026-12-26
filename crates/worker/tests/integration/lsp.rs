@@ -971,7 +971,7 @@ fn test_lsp_prepares_and_renames_a_label_in_every_document_using_it() {
         json!({
             "textDocument": { "uri": notes },
             "position": { "line": 0, "character": 8 },
-            "newName": "a:b",
+            "newName": "a<b",
         }),
     );
 
@@ -1010,7 +1010,7 @@ fn test_lsp_prepares_and_renames_a_label_in_every_document_using_it() {
     );
     let error = refused.response_result.expect_err("refused");
     assert_eq!(error.code, -32803);
-    assert!(error.message.contains("colon"), "{}", error.message);
+    assert!(error.message.contains("angle bracket"), "{}", error.message);
 }
 
 #[test]

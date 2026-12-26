@@ -66,6 +66,12 @@ impl SyntaxRecorder {
         self.map.borrow_mut().record_suppression_site(site);
     }
 
+    /// Records where the destination of the link at `link` is written.
+    pub(crate) fn link_destination(&self, link: Span, destination: Span) {
+        let mut map = self.map.borrow_mut();
+        map.record_link_destination(link, destination);
+    }
+
     /// What was recorded.
     pub(crate) fn into_source_map(self) -> SourceMap {
         self.map.into_inner()
@@ -75,7 +81,7 @@ impl SyntaxRecorder {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{Position, SyntaxTable, TokenModifier};
+    use rinx_ast::{Position, SourceFormat, SyntaxTable, TokenModifier};
 
     #[test]
     fn test_recorder_hands_each_name_the_id_its_span_is_found_by() {
@@ -114,6 +120,7 @@ mod tests {
         let site = SuppressionSite {
             block: span(3),
             comment: Some(span(1)),
+            format: SourceFormat::Rst,
         };
 
         // When
