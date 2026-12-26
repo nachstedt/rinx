@@ -210,6 +210,40 @@ check(
   vim.api.nvim_get_hl(0, { name = '@lsp.type.directive' })
 )
 
+-- A Markdown page of the project is served by the same server.
+local rst_client = (vim.lsp.get_clients({ bufnr = buffer, name = 'rinx' })[1] or {}).id
+vim.cmd.edit(workspace .. '/guide.md')
+buffer = vim.api.nvim_get_current_buf()
+uri = vim.uri_from_bufnr(buffer)
+vim.wait(TIMEOUT, function()
+  return #vim.diagnostic.get(buffer) > 0
+end, 50)
+local markdown_clients = vim.tbl_map(function(client)
+  return client.id
+end, vim.lsp.get_clients({ bufnr = buffer, name = 'rinx' }))
+check('one server reads both formats', vim.deep_equal(markdown_clients, { rst_client }), markdown_clients)
+local markdown_unknown = vim.iter(vim.diagnostic.get(buffer)):any(function(diagnostic)
+  return diagnostic.code == 'directive.unknown' and diagnostic.lnum == 9
+end)
+check('the unknown directive is underlined in Markdown', markdown_unknown, vim.diagnostic.get(buffer))
+
+-- Completion inside `{ref}` lists the label of a page in the other format.
+local markdown_completion = request_until_answered('textDocument/completion', at(7, 10))
+local markdown_labels = vim.tbl_map(function(item)
+  return item.label
+end, markdown_completion and (markdown_completion.items or markdown_completion) or {})
+check('completion lists the label in Markdown', vim.tbl_contains(markdown_labels, 'install'), markdown_labels)
+
+-- A README outside the project starts no server.
+vim.cmd.edit(vim.fs.dirname(workspace) .. '/README.md')
+local readme = vim.api.nvim_get_current_buf()
+vim.wait(500)
+check(
+  'a README outside the project has no server',
+  vim.bo[readme].filetype == 'markdown' and #vim.lsp.get_clients({ bufnr = readme }) == 0,
+  vim.lsp.get_clients({ bufnr = readme })
+)
+
 if failures > 0 then
   -- `vim.lsp.log.get_filename` since 0.11; `vim.lsp.get_log_path` before.
   local path = (vim.lsp.log.get_filename or vim.lsp.get_log_path)()

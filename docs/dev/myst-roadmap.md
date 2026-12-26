@@ -30,9 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1 to #21. Phases A to E are complete.
-- **Next: the rest of #22**, the features of the language server that read the text.
-  Its completion is in.
+- **Done:** #1 to #23. Phases A to F are complete.
+- **Next: #24**, the parity audit.
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -367,7 +366,7 @@ are the index's `linked_files`.
   this is a file
 - A Markdown file outside every project, such as a README, gets no diagnostics
 
-### 22. Language server: features reading the text ✅
+### 22. Language server: features reading the text ✅ (PR #872, PR #873 and PR #874)
 
 - Completion of all that completes in reStructuredText, and of links,
   substitutions, front matter and languages: done. `completion/markdown/` finds what
@@ -381,10 +380,17 @@ are the index's `linked_files`.
   `BlockKind::Region` is what only Markdown folds
 - `{{ name }}` shows its value and leads to the front matter
 
-### 23. VS Code, Neovim, Emacs and Helix
+### 23. VS Code, Neovim, Emacs and Helix ✅
 
 - Activation, preview and scroll sync for Markdown; the snippets, their tests
   and the pages about them
+- VS Code starts the server for Markdown only in a workspace with a `conf.py` or a
+  Bazel module naming rinx (`projects.ts`). Which files are pages it asks of the
+  server, with `rinx/documentProject`
+- The server answers nothing about Markdown that no project holds and no document
+  includes (`server/foreign.rs`), and refuses to preview it
+- Outside VS Code, Markdown is read in Sphinx projects alone, as only VS Code hands
+  the server a Bazel site's manifest
 
 ---
 
