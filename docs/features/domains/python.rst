@@ -5,17 +5,27 @@ Python objects
 
 A directive describes a function, a class or another object. A role links to it.
 
-.. rst-example::
+.. markup-example::
 
-   .. py:function:: pick(tree, *, gently=True)
+   .. rst-example::
 
+      .. py:function:: pick(tree, *, gently=True)
+
+         Takes the ripe fruit from *tree*.
+
+      In October, call :py:func:`pick` every day.
+
+   .. myst-example::
+
+      ```{py:function} pick(tree, *, gently=True)
       Takes the ripe fruit from *tree*.
+      ```
 
-   In October, call :py:func:`pick` every day.
+      In October, call {py:func}`pick` every day.
 
 rinx does not read your code. You write the descriptions yourself.
 
-The ``py:`` may be left out, as in ``.. function::`` and ``:func:``, unless the
+The ``py:`` may be left out, as in ``function`` and ``func``, unless the
 library has another :ref:`default domain <default-domain>`.
 
 Kinds of objects
@@ -27,24 +37,24 @@ Kinds of objects
 
    * - Directive
      - Role
-   * - | ``.. py:function::``
-       | ``.. py:decorator::``
-     - ``:py:func:``
-   * - ``.. py:class::``
-     - ``:py:class:``
-   * - ``.. py:exception::``
-     - ``:py:exc:``
-   * - | ``.. py:method::``
-       | ``.. py:classmethod::``
-       | ``.. py:staticmethod::``
-       | ``.. py:decoratormethod::``
-     - ``:py:meth:``
-   * - ``.. py:attribute::``
-     - ``:py:attr:``
-   * - ``.. py:data::``, for variables and constants
-     - ``:py:data:`` or ``:py:const:``
-   * - ``.. py:module::``, see :doc:`python_modules`
-     - ``:py:mod:``
+   * - | ``py:function``
+       | ``py:decorator``
+     - ``py:func``
+   * - ``py:class``
+     - ``py:class``
+   * - ``py:exception``
+     - ``py:exc``
+   * - | ``py:method``
+       | ``py:classmethod``
+       | ``py:staticmethod``
+       | ``py:decoratormethod``
+     - ``py:meth``
+   * - ``py:attribute``
+     - ``py:attr``
+   * - ``py:data``, for variables and constants
+     - ``py:data`` or ``py:const``
+   * - ``py:module``, see :doc:`python_modules`
+     - ``py:mod``
 
 Classes
 -------
@@ -52,55 +62,104 @@ Classes
 What stands inside a class belongs to it. Write its name without the class there,
 and with the class in links from outside:
 
-.. rst-example::
+.. markup-example::
 
-   .. py:class:: Basket(size)
+   .. rst-example::
 
+      .. py:class:: Basket(size)
+
+         Holds fruit. Not for rain water.
+
+         .. py:attribute:: load
+            :type: int
+            :value: 0
+
+            In kilograms.
+
+         .. py:method:: add(fruit)
+
+            Puts *fruit* on top.
+
+         .. py:method:: borrow()
+            :classmethod:
+
+            Takes one from the neighbour.
+
+      Fill it with :py:meth:`Basket.add`, and watch :py:attr:`Basket.load`.
+
+   .. myst-example::
+
+      ````{py:class} Basket(size)
       Holds fruit. Not for rain water.
 
-      .. py:attribute:: load
-         :type: int
-         :value: 0
+      ```{py:attribute} load
+      :type: int
+      :value: 0
 
-         In kilograms.
+      In kilograms.
+      ```
 
-      .. py:method:: add(fruit)
+      ```{py:method} add(fruit)
+      Puts *fruit* on top.
+      ```
 
-         Puts *fruit* on top.
+      ```{py:method} borrow()
+      :classmethod:
 
-      .. py:method:: borrow()
-         :classmethod:
+      Takes one from the neighbour.
+      ```
+      ````
 
-         Takes one from the neighbour.
+      Fill it with {py:meth}`Basket.add`, and watch {py:attr}`Basket.load`.
 
-   Fill it with :py:meth:`Basket.add`, and watch :py:attr:`Basket.load`.
-
-You can also write ``.. py:method:: Basket.add(fruit)`` outside the class.
+Outside the class, a ``py:method`` directive can also describe ``Basket.add(fruit)``.
 
 Exceptions
 ----------
 
-They work like classes. ``:py:exc:`` and ``:py:class:`` each find both:
+They work like classes. The roles ``py:exc`` and ``py:class`` each find both:
 
-.. rst-example::
+.. markup-example::
 
-   .. py:exception:: WaspError(OrchardError)
+   .. rst-example::
+
+      .. py:exception:: WaspError(OrchardError)
+         :final:
+
+         Raised if somebody else was at the fruit first.
+
+      Catch :py:exc:`WaspError`, but not the wasp.
+
+   .. myst-example::
+
+      ```{py:exception} WaspError(OrchardError)
       :final:
 
       Raised if somebody else was at the fruit first.
+      ```
 
-   Catch :py:exc:`WaspError`, but not the wasp.
+      Catch {py:exc}`WaspError`, but not the wasp.
 
 Decorators
 ----------
 
-.. rst-example::
+.. markup-example::
 
-   .. py:decorator:: washed
+   .. rst-example::
 
+      .. py:decorator:: washed
+
+         Washes the fruit before the function gets it.
+
+      :py:func:`washed` is a function like any other.
+
+   .. myst-example::
+
+      ```{py:decorator} washed
       Washes the fruit before the function gets it.
+      ```
 
-   :py:func:`washed` is a function like any other.
+      {py:func}`washed` is a function like any other.
 
 Options
 -------
@@ -111,28 +170,30 @@ Options
 
    * - Option
      - Effect
-   * - ``:type:``, ``:value:``
+   * - ``type``, ``value``
      - Of an attribute or a variable, shown below its name.
-   * - ``:async:``
+   * - ``async``
      - Marks a function or a method as a coroutine.
-   * - ``:classmethod:``, ``:staticmethod:``, ``:abstractmethod:``
+   * - ``classmethod``, ``staticmethod``, ``abstractmethod``
      - What kind of method it is.
-   * - ``:final:``
+   * - ``final``
      - Marks a class or an exception that has no subclasses.
-   * - ``:canonical:``
+   * - ``canonical``
      - Where an attribute really comes from. This is shown, and no more.
-   * - ``:module: orchard``
+   * - ``module``
      - The module it belongs to, if not the current one.
-   * - ``:no-index-entry:``
+   * - ``no-index-entry``
      - Leaves it out of the general index.
-   * - ``:no-index:``
+   * - ``no-index``
      - Leaves it out of the index, and lets no link lead to it.
 
 Several objects at once
 -----------------------
 
-Objects that share a description stand below each other. A long line goes on
-behind a backslash:
+In reStructuredText, objects that share a description stand below each other, and a
+long line goes on behind a backslash. In Markdown, a directive describes one object,
+in one line. Write a directive for each. If they have the same name, all but one need
+the ``no-index`` option, which the next section shows.
 
 .. rst-example::
 
@@ -151,28 +212,38 @@ A second description
 --------------------
 
 If two places describe the same object, links would not know where to go. Give one
-of them ``:no-index:``:
+of them the ``no-index`` option:
 
-.. rst-example::
+.. markup-example::
 
-   .. py:function:: pick(tree)
+   .. rst-example::
+
+      .. py:function:: pick(tree)
+         :no-index:
+
+         In short: takes fruit from a tree. See :py:func:`pick`.
+
+   .. myst-example::
+
+      ```{py:function} pick(tree)
       :no-index:
 
-      In short: takes fruit from a tree. See :py:func:`pick`.
+      In short: takes fruit from a tree. See {py:func}`pick`.
+      ```
 
 Differences from Sphinx
 -----------------------
 
-- ``.. py:property::`` is not supported.
+- The ``py:property`` directive is not supported.
 - There is no autodoc, since rinx does not run your code.
-- ``:canonical:`` is not supported for anything but attributes, and makes no
+- ``canonical`` is not supported for anything but attributes, and makes no
   second name for links.
-- ``:final:`` is missing for methods, and ``:abstract:`` for classes.
-- ``:annotation:``, ``:no-typesetting:``, ``:single-line-parameter-list:`` and
-  other options for wrapping are not supported.
-- ``:no-contents-entry:`` has no effect, since rinx lists no objects in the
+- ``final`` is missing for methods, and ``abstract`` for classes.
+- ``annotation``, ``no-typesetting``, ``single-line-parameter-list`` and other
+  options for wrapping are not supported.
+- ``no-contents-entry`` has no effect, since rinx lists no objects in the
   contents of a page.
-- The roles ``:py:obj:``, ``:py:deco:`` and ``:py:type:`` are not supported.
+- The roles ``py:obj``, ``py:deco`` and ``py:type`` are not supported.
 - An option that an object does not take is a warning, not an error.
 - An object that is described twice is linked to neither place. Sphinx links to
   the one it read last.

@@ -129,6 +129,8 @@ fn test_comments_do_not_count() {
 fn test_every_way_to_give_a_link_its_address_is_equal() {
     for (rst, myst) in [
         ("a__\n\n__ https://q", "[a](https://q)"),
+        ("`<https://q>`_", "<https://q>"),
+        ("`<https://q>`_", "[https://q](https://q)"),
         ("a__\n\n.. __: https://q", "[a](https://q)"),
         (
             "`a b`__ and c__\n\n__ https://1\n__ https://2",
@@ -168,6 +170,8 @@ fn test_a_link_without_one_address_stays_as_it_is() {
         // Given / When / Then
         assert!(difference(rst, "[a](https://q)").is_some(), "{rst}");
     }
+    // An address that is its own text is still another address.
+    assert!(difference("`<https://q>`_", "<https://r>").is_some());
     // One defined above the pair, too.
     let above = ".. _a: https://q\n\n";
     assert!(difference_below(above, "a_", "[a](https://q)").is_some());

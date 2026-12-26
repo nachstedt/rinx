@@ -35,9 +35,10 @@ and the result once below them.
   function. So the same mistake in both sources counts as equal and is reported at both.
   Comments do not count.
 - **Links are compared by their address.** How reStructuredText says it does not show, so
-  these equal `[a](b)`: an embedded address, a `.. _a: b`, the anonymous `a__` with its
-  `__ b`, an alias of any of them, and a name that an embedded address defined. Only what the
-  example itself defines is looked up.
+  these equal `[a](b)`: an embedded address, Markdown's `<b>` where the text is the
+  address, a `.. _a: b`, the anonymous `a__` with its `__ b`, an alias of any of them, and
+  a name that an embedded address defined. Only what the example itself defines is looked
+  up.
 - **Who says what.** The caption, `:name:`, `:class:` and `:output-prefix:` are about
   the example, so they belong on the outer directive. `:emphasize-lines:`, `:dedent:` and
   `:force:` are about one source. Anything on the wrong one is reported

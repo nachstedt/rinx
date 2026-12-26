@@ -6,10 +6,17 @@ PEP, RFC, CVE and CWE
 These roles link to public documents by their number, and list them in the
 :doc:`general index <index_entries>`.
 
-.. rst-example::
+.. markup-example::
 
-   Style matters (:pep:`8`), teapots cannot brew coffee (:rfc:`2324`),
-   and somebody checked :cve:`2024-3094` for :cwe:`506`.
+   .. rst-example::
+
+      Style matters (:pep:`8`), teapots cannot brew coffee (:rfc:`2324`),
+      and somebody checked :cve:`2024-3094` for :cwe:`506`.
+
+   .. myst-example::
+
+      Style matters ({pep}`8`), teapots cannot brew coffee ({rfc}`2324`),
+      and somebody checked {cve}`2024-3094` for {cwe}`506`.
 
 .. list-table::
    :header-rows: 1
@@ -18,27 +25,34 @@ These roles link to public documents by their number, and list them in the
    * - Role
      - Links to
      - Takes
-   * - ``:pep:``
+   * - ``pep``
      - A Python Enhancement Proposal
      - ``8``
-   * - ``:rfc:``
+   * - ``rfc``
      - A Request for Comments of the IETF
      - ``2324``
-   * - ``:cve:``
+   * - ``cve``
      - A known vulnerability of a program
      - ``2024-3094``
-   * - ``:cwe:``
+   * - ``cwe``
      - A kind of weakness in programs
      - ``787``
 
 A ``#`` leads to a section. You can also choose another text:
 
-.. rst-example::
+.. markup-example::
 
-   See :pep:`8#naming-conventions`, :rfc:`2324#section-2.3.2` and
-   :pep:`The Zen of Python <20>`.
+   .. rst-example::
 
-Anything that is not a number, or for ``:cve:`` a year and a number, is shown as
+      See :pep:`8#naming-conventions`, :rfc:`2324#section-2.3.2` and
+      :pep:`The Zen of Python <20>`.
+
+   .. myst-example::
+
+      See {pep}`8#naming-conventions`, {rfc}`2324#section-2.3.2` and
+      {pep}`The Zen of Python <20>`.
+
+Anything that is not a number, or for ``cve`` a year and a number, is shown as
 written and reported. That includes ``CVE-2024-3094``, since the role adds the
 ``CVE``.
 
@@ -51,15 +65,21 @@ Without index and bold
 docutils has two plainer roles. They take a number only, and make no entry in
 the index:
 
-.. rst-example::
+.. markup-example::
 
-   :pep-reference:`8` and :rfc-reference:`2822#section-3`
+   .. rst-example::
+
+      :pep-reference:`8` and :rfc-reference:`2822#section-3`
+
+   .. myst-example::
+
+      {pep-reference}`8` and {rfc-reference}`2822#section-3`
 
 Differences from Sphinx
 -----------------------
 
 - Only the digits 0 to 9 make a number. Sphinx also takes ``+8`` or ``8_0``.
-- ``:cve:`` checks its target. Sphinx takes anything, and makes a broken link of
+- The ``cve`` role checks its target. Sphinx takes anything, and makes a broken link of
   ``CVE-2024-3094``.
 - The addresses are set in ``rinx.toml``, not in ``docutils.conf``.
   ``pep_file_url_template`` is not supported.
