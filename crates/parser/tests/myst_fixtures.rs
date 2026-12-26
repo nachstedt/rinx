@@ -15,8 +15,6 @@ use serde_json::Value;
 /// The cases of `docutil_syntax_elements.md` that differ, and why.
 const DIFFERENT: &[(&str, &str)] = &[
     ("Image empty:", "reported, since no page can show it"),
-    ("Target:", "step 12"),
-    ("Target with whitespace:", "step 12"),
     ("Link Definition in directive:", "a link to a page: step 12"),
     (
         "Link Definition in nested directives:",
@@ -37,8 +35,8 @@ const DIFFERENT: &[(&str, &str)] = &[
         "Front Matter Bad Yaml:",
         "shown as written, so that nothing is lost",
     ),
+    ("Full Test:", "a link to a page: step 12"),
     ("Front Matter HTML Meta", "step 14"),
-    ("Full Test:", "a target: step 12"),
 ];
 
 /// Those of `docutil_directives.md`.
@@ -271,6 +269,7 @@ impl Outline {
             }
             "Transition" => self.open("transition", &[]),
             "Comment" => self.open("comment", &[]),
+            "Target" => self.open("target", &[]),
             "Directive" => self.directive(&fields["directive"]),
             _ => self.open(kind, &[]),
         }

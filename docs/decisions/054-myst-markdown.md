@@ -354,7 +354,8 @@ are open, and the level of the section being read.
 
 Where a section may not stand, in a list or most directives, a Markdown
 heading is a rubric, without a report, as in MyST-Parser. Its `heading_level`
-stays `None`, as MyST-Parser writes `<p class="rubric">`. RST reports
+stays `None`, as MyST-Parser writes `<p class="rubric">`. It has an id made of
+its text, as a section does, and no name `:ref:` would find. RST reports
 `heading.unexpected` there, as docutils does.
 
 ### 7. Changes to the AST

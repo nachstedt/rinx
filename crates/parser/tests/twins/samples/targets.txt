@@ -1,0 +1,230 @@
+Labels, and what stands below them.
+
+%%% before each kind of block
+.. _top:
+
+Title
+=====
+
+.. _text:
+
+Text, :ref:`text`, :ref:`a table <Table>`, :numref:`table` and
+:numref:`Fig. %s <pic>`.
+
+.. _list:
+
+* one
+
+.. _quote:
+
+   A quote.
+
+.. _table:
+
+.. table:: A *table*
+
+   ==  ==
+   a   b
+   ==  ==
+   1   2
+   ==  ==
+
+.. _code:
+
+.. code-block:: py
+   :caption: Code
+
+   x = 1
+
+.. _pic:
+
+.. figure:: a.png
+
+   A figure.
+
+.. _line:
+
+----
+
+.. _comment:
+
+.. comment
+
+End.
+%%%
+(top)=
+# Title
+
+(text)=
+Text, {ref}`text`, {ref}`a table <Table>`, {numref}`table` and
+{numref}`Fig. %s <pic>`.
+
+(list)=
+* one
+
+(quote)=
+> A quote.
+
+(table)=
+```{table} A *table*
+a | b
+--|--
+1 | 2
+```
+
+(code)=
+```{code-block} py
+:caption: Code
+
+x = 1
+```
+
+(pic)=
+```{figure} a.png
+
+A figure.
+```
+
+(line)=
+
+---
+
+(comment)=
+% comment
+
+End.
+
+%%% several in a row and names of every kind
+.. _a:
+
+.. _A  Long NAME:
+
+.. _py:mod:
+
+.. _ü_*x*:
+
+One.
+
+.. _last:
+%%%
+(a)=
+(A  Long NAME)=
+
+(py:mod)=
+(ü_*x*)=
+One.
+
+(last)=
+
+%%% in containers
+* .. _item:
+
+  Text.
+
+  .. _inner:
+
+  * deeper
+
+Quoted:
+
+   .. _quoted:
+
+   Text.
+
+.. note::
+
+   .. _noted:
+
+   Text.
+
+   .. _ended:
+
+.. list-table::
+
+   * - .. _cell:
+
+       Text.
+%%%
+* (item)=
+  Text.
+
+  (inner)=
+  * deeper
+
+Quoted:
+
+> (quoted)=
+> Text.
+
+```{note}
+(noted)=
+Text.
+
+(ended)=
+```
+
+```{list-table}
+* - (cell)=
+    Text.
+```
+
+%%% above what defines a name of its own
+.. _above:
+
+.. note:: Text.
+   :name: x
+
+.. _index:
+
+.. index:: a
+
+.. _over:
+
+.. figure:: a.png
+   :name: own
+%%%
+(above)=
+```{note} Text.
+:name: x
+```
+
+(index)=
+```{index} a
+```
+
+(over)=
+```{figure} a.png
+:name: own
+```
+
+%%% names given twice
+.. _twice:
+
+One.
+
+.. _Twice:
+
+Two.
+
+.. rubric:: Three
+   :name: twice
+
+.. noqa: target.duplicate-name
+
+.. _twice:
+
+Four.
+%%%
+(twice)=
+One.
+
+(Twice)=
+Two.
+
+```{rubric} Three
+:name: twice
+```
+
+% noqa: target.duplicate-name
+(twice)=
+Four.

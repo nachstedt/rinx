@@ -249,9 +249,22 @@ impl AnchorIdAllocator {
     /// `section-2`, …; one whose slug is taken gets the slug plus `-1`, `-2`,
     /// …. Both follow docutils' `set_id`.
     pub fn allocate_section(&mut self, title: &str) -> SectionId {
+        self.allocate_heading(title, EMPTY_FALLBACK_PREFIX)
+    }
+
+    /// The id for the next rubric that is a heading of Markdown, whose text is
+    /// `title`: as a section's, but `rubric-1`, `rubric-2`, … without a usable
+    /// slug.
+    pub(crate) fn allocate_rubric(&mut self, title: &str) -> SectionId {
+        self.allocate_heading(title, "rubric")
+    }
+
+    /// The id for a heading whose text is `title`, or the next one starting
+    /// with `fallback` when that yields no usable slug.
+    fn allocate_heading(&mut self, title: &str, fallback: &str) -> SectionId {
         let slug = section_slug(title);
         SectionId(if slug.is_empty() {
-            self.allocate_numbered(EMPTY_FALLBACK_PREFIX)
+            self.allocate_numbered(fallback)
         } else {
             self.allocate(&slug)
         })
@@ -328,6 +341,27 @@ impl AnchorIdAllocator {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_allocate_rubric_shares_the_ids_of_sections_but_not_their_fallback() {
+        // Given
+        let mut ids = AnchorIdAllocator::new();
+
+        // When
+        let handed_out = [
+            ids.allocate_section("Usage"),
+            ids.allocate_rubric("Usage"),
+            ids.allocate_rubric("!"),
+            ids.allocate_section("!"),
+            ids.allocate_rubric("?"),
+        ];
+
+        // Then
+        assert_eq!(
+            handed_out.map(|id| id.as_str().to_string()),
+            ["usage", "usage-1", "rubric-1", "section-1", "rubric-2"]
+        );
+    }
 
     #[test]
     fn test_section_slug_lowercases_and_hyphenates() {

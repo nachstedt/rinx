@@ -902,8 +902,8 @@ MyST Markdown
 A document whose name ends in ``.md`` is read as `MyST Markdown
 <https://myst-parser.readthedocs.io/>`__, as MyST-Parser reads it for Sphinx. It
 can stand beside ``.rst`` documents, in the same library and in the same toctree.
-This is new, and targets and Markdown links between pages do not work yet. What
-is missing is reported, and shown on the page as you wrote it.
+This is new, and Markdown links between pages do not work yet. What is missing is
+reported, and shown on the page as you wrote it.
 
 .. list-table::
    :header-rows: 1
@@ -976,7 +976,12 @@ is missing is reported, and shown on the page as you wrote it.
          on at the start of a line (indent that line), ``[a]#comment``, and an
          emoji written as two ``\u`` escapes. A few things only YAML 1.2 allows
          are read, such as a tab between two values.
-   * - Targets (``(name)=``) and links to pages, headings and files
+   * - Targets (``(name)=``)
+     - ✅ ℹ️
+     - - They label what follows them, as ``.. _name:`` does.
+       - A heading in a quote or a list item starts no section, but can be linked
+         to by its id.
+   * - Links to pages, headings and files
      - ❌
      -
    * - Footnotes

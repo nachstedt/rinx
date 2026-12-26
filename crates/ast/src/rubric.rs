@@ -75,6 +75,11 @@ pub struct Rubric {
     pub classes: Vec<String>,
     /// `:name:` — makes the rubric a `:ref:` target.
     pub name: Option<Named<TargetName>>,
+    /// What the title is called, for a heading of Markdown that starts no
+    /// section: its anchor is made of it, as a section's is. A directive has
+    /// none, and no anchor but that of its `name`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub implicit_name: Option<String>,
     /// Where the directive was written.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub span: Option<Span>,

@@ -206,7 +206,7 @@ The lowering and what follows it:
 - MyST-Parser's fixtures for directives and options run in
   `crates/parser/tests/myst_fixtures.rs` and `fence_block/fixture_tests.rs`
 
-### 11. Roles, comments, `noqa` and front matter ✅
+### 11. Roles, comments, `noqa` and front matter ✅ (PR #765, PR #768 and PR #769)
 
 - All roles, through the twin test
 - A role's name follows MyST's grammar, `[a-zA-Z0-9_\-+:]+`: `resolve_role`

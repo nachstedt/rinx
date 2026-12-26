@@ -362,10 +362,9 @@ diagnostic_codes! {
     InlineDepthExceeded => "inline.depth-exceeded",
 
     // --- Markdown ----------------------------------------------------------
-    /// Markdown markup this build knows but does not implement yet: a
-    /// `(label)=` target, a link to anything but a web or mail address, or the
-    /// front matter keys `myst`, `substitutions` and `html_meta`. It is shown as
-    /// written.
+    /// Markdown markup this build knows but does not implement yet: a link to
+    /// anything but a web or mail address, or the front matter keys `myst`,
+    /// `substitutions` and `html_meta`. It is shown as written.
     MarkdownUnsupported => "markdown.unsupported",
     /// The front matter of a Markdown document is not valid YAML, so none of
     /// its fields count. It is shown as written. Some YAML that Sphinx reads is

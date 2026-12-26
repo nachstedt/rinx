@@ -564,9 +564,9 @@ markdown
 markdown.unsupported
 ~~~~~~~~~~~~~~~~~~~~
 
-Markdown markup this build knows but does not implement yet: a ``(label)=``
-target, a link to anything but a web or mail address, or the front matter keys
-``myst``, ``substitutions`` and ``html_meta``. It is shown as written.
+Markdown markup this build knows but does not implement yet: a link to anything
+but a web or mail address, or the front matter keys ``myst``, ``substitutions``
+and ``html_meta``. It is shown as written.
 
 front-matter
 ------------

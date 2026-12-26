@@ -66,6 +66,7 @@ fn parse_rubric(
         heading_level: None,
         classes: Vec::new(),
         name: None,
+        implicit_name: None,
         span: invocation.span,
     };
     for (option, _) in classify_options::<RubricOption>(
