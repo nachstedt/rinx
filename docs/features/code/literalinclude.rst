@@ -30,7 +30,7 @@ does not see it:
 
    rinx_library(
        name = "docs",
-       srcs = glob(["*.rst"]),
+       srcs = glob(["*.md", "*.rst"]),
        parse_data = ["//cider:press.py"],
    )
 

@@ -123,11 +123,11 @@ button, no search page and no index, and a ``ref`` to ``search`` is a broken lin
        deps = [":docs"],
    )
 
-You need this if you build on a platform other than Linux and macOS, where the
-tool that writes the index does not run. It is also one way out if the root of
-your workspace has a document ``search.rst``, or documents in a directory
-``_search``. They would take the place of the search's own files, and the build
-says so.
+You need this if you build on a platform other than Linux and macOS, where the tool
+that writes the index does not run. It is also one way out if the root of your
+workspace has a document ``search.rst`` or ``search.md``, or documents in a
+directory ``_search``. They would take the place of the search's own files, and the
+build says so.
 
 Another language
 ----------------

@@ -36,8 +36,9 @@ name of sphinx-needs for it.
       type == "req" and status == "closed"
       ```
 
-A line can also be a number, for things that are not entities. In Markdown, put
-colours that start with ``#`` in quotation marks, because a ``#`` starts a comment there:
+A line can also be a number, for things that are not entities. In Markdown, put the
+whole list of colours in quotation marks if it holds a ``#``, which starts a comment
+there:
 
 .. markup-example::
 

@@ -84,9 +84,9 @@ id, you get a warning.
 Sections
 --------
 
-The text of an entity may hold anything a page may hold, except section titles.
-A type can also declare named *sections*, which you write as directives inside
-the entity:
+The text of an entity may hold anything a page may hold, except section titles. In
+Markdown, a heading with ``#`` becomes a :ref:`rubric <rubric>` there. A type can
+also declare named *sections*, which you write as directives inside the entity:
 
 .. markup-example::
 
@@ -211,7 +211,8 @@ Linking to entities
       {ref}`REQ_BASKET` by nobody. See also
       {need}`the lid switch <SPEC_LID>`.
 
-A link shows the title of the entity, or its id if it has none.
+A link shows the title of the entity, or its id if it has none. In Markdown,
+``[the lid](#REQ_LID)`` links to an entity, too.
 
 See also
 --------
