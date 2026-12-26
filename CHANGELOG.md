@@ -177,6 +177,8 @@ incompatible ways.
 
 ### Fixed
 
+- A pattern in a `.. toctree::` with `:glob:` no longer lists a page a second time
+  that stands above it in the same toctree.
 - A figure with `:align: center` has its picture in the middle, not only its caption.
 - Many short expressions on a page with `jinja = True` no longer end the build or
   the language server, nor run without end: `''[::-1]`, `1 in [2] * 10**15` or a few
