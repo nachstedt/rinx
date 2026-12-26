@@ -622,7 +622,7 @@ for the reason given.
 | `attrs_block`, `attrs_inline`, `html_admonition`, `html_image` | 17 |
 | `attrs_image` | 17, for images alone. MyST-Parser says to use `attrs_inline` instead |
 | `fieldlist` | refused: rinx reads no field lists outside a document's head (#709) |
-| `section_ref` | refused: not implemented (`§1.2` as a link to a section of the page) |
+| `section_ref` | refused: not implemented. It needs a rule of the grammar for `§1.2`, a node, the numbers of the page's sections beside those of `sectnum`, and a diagnostic for a number without a section |
 
 rinx's own `smartquotes` setting applies to `.md` as well: Sphinx sets quotes
 and dashes in every document, whether or not the MyST extension of that name is
@@ -984,9 +984,16 @@ and an alias without a copy of what it names.
 - The parser depends on `saphyr-parser` for front matter (see above), which
   brings `arraydeque`; `thiserror` was there.
 - A project mixing formats can move one page at a time.
-- MyST-Parser's `{figure-md}` directive and `{sub-ref}` role are not in the
-  registries rinx has, and are reported as unknown until the parity audit
-  decides on them.
+- MyST-Parser's own directive `{figure-md}` is in the registry of directives, and
+  so works in RST too, where MyST-Parser refuses it. It makes the node that
+  `{figure}` makes. Its content is read with `html_image` on, by
+  `ParseCtx::with_html_images`.
+- MyST-Parser's role `{sub-ref}` stays unknown (#838). It is docutils' `|name|`
+  as a role, but in Markdown the only names it finds are `version`, `release`,
+  `today`, `wordcount-words` and `wordcount-minutes`: a definition in an
+  `{eval-rst}` does not reach it. rinx has none of the five. The parser does not
+  know the version, a date would change the site with every build, and rinx
+  counts no words.
 
 ### How parity is measured
 

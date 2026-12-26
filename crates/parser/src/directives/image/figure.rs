@@ -10,7 +10,9 @@
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
 use crate::directives::option_value::Classes;
 use crate::directives::spec::{Arguments, DirectiveSpec};
-use rinx_ast::{Diagnostic, DiagnosticCode, Directive, Figure, FigureWidth, InlineNode, Node};
+use rinx_ast::{
+    Diagnostic, DiagnosticCode, Directive, Figure, FigureWidth, InlineNode, Node, Span,
+};
 
 use crate::blocks::{parse_blocks, starts_with_empty_comment};
 use crate::context::ParseCtx;
@@ -139,13 +141,8 @@ fn split_caption_and_legend(
         Some(Node::Paragraph {
             content, classes, ..
         }) => {
-            for class in classes {
-                diagnostics.push(Diagnostic::at(
-                    DiagnosticCode::AttributeUnused,
-                    format!("`.{class}` has no effect on a caption; `:figclass:` sets one"),
-                    content_ctx.lines_span(0, 0, content_lines[0]),
-                ));
-            }
+            let written = content_ctx.lines_span(0, 0, content_lines[0]);
+            report_caption_classes(classes, ":figclass:", written, diagnostics);
             Some(std::mem::take(content))
         }
         _ => None,
@@ -157,6 +154,23 @@ fn split_caption_and_legend(
         targets,
         caption,
         legend: nodes,
+    }
+}
+
+/// Reports `classes`, written at `written` for a caption, which has none. The
+/// figure has, by the option `option`.
+pub(super) fn report_caption_classes(
+    classes: &[String],
+    option: &str,
+    written: Option<Span>,
+    diagnostics: &mut Diagnostics,
+) {
+    for class in classes {
+        diagnostics.push(Diagnostic::at(
+            DiagnosticCode::AttributeUnused,
+            format!("`.{class}` has no effect on a caption; `{option}` sets one"),
+            written,
+        ));
     }
 }
 
@@ -262,6 +276,26 @@ mod tests {
             .iter()
             .map(|diagnostic| diagnostic.code)
             .collect()
+    }
+
+    #[test]
+    fn test_report_caption_classes_names_the_option_for_each() {
+        // Given
+        let mut diagnostics = Diagnostics::default();
+        let classes = ["a", "b"].map(str::to_string);
+
+        // When
+        report_caption_classes(&classes, ":class:", None, &mut diagnostics);
+
+        // Then
+        let messages: Vec<&str> = diagnostics
+            .entries()
+            .iter()
+            .map(|it| it.message.as_str())
+            .collect();
+        let expected = ["a", "b"]
+            .map(|class| format!("`.{class}` has no effect on a caption; `:class:` sets one"));
+        assert_eq!(messages, expected);
     }
 
     #[test]

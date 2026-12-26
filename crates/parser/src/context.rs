@@ -22,6 +22,7 @@ use rinx_ast::{
     SuppressionSite, TokenKind, TokenModifiers,
 };
 use rinx_entity::{EntitySchema, EntityType};
+use rinx_markdown::{Feature, Syntax};
 
 use crate::default_role::DefaultRole;
 use crate::document_head::DocumentHead;
@@ -268,6 +269,8 @@ pub struct ParseCtx<'a> {
     /// How the Markdown of this page is read, when its front matter changes what
     /// the library's configuration says.
     page_myst: Option<&'a MystConfig>,
+    /// What Markdown is read here besides what [`Self::myst_config`] says.
+    added_syntax: Syntax,
     /// The role a bare `` `text` `` is read as until a `.. default-role::`
     /// says otherwise: the library's `default_role`, Sphinx's `conf.py`
     /// setting of the same name. `title-reference` unless one is given.
@@ -407,6 +410,7 @@ impl<'a> ParseCtx<'a> {
             import_keys: empty_import_keys(),
             config: ParserConfig::empty_ref(),
             page_myst: None,
+            added_syntax: Syntax::NONE,
             configured_default_role: &DefaultRole::TITLE_REFERENCE,
             document_roles: None,
             document_head: None,
@@ -700,6 +704,22 @@ impl<'a> ParseCtx<'a> {
     #[must_use]
     pub(crate) fn myst_config(&self) -> &'a MystConfig {
         self.page_myst.unwrap_or(&self.config.myst)
+    }
+
+    /// The syntax that Markdown is read with here.
+    #[must_use]
+    pub(crate) fn markdown_syntax(&self) -> Syntax {
+        self.myst_config().syntax().with_all(self.added_syntax)
+    }
+
+    /// The same context, in whose Markdown an `<img>` is an image whether or not
+    /// the extension `html_image` is on.
+    #[must_use]
+    pub(crate) fn with_html_images(&self) -> Self {
+        Self {
+            added_syntax: Syntax::NONE.with(Feature::HtmlImage),
+            ..*self
+        }
     }
 
     /// Whether prose is set in smart typography.
@@ -1151,6 +1171,7 @@ impl<'a> ParseCtx<'a> {
             // the include names a parser: see [`Self::with_format`].
             format: self.format,
             page_myst: self.page_myst,
+            added_syntax: self.added_syntax,
             markdown: self.markdown,
             markdown_inclusion: self.markdown_inclusion,
             open_substitution: self.open_substitution,
@@ -1379,6 +1400,25 @@ mod tests {
         assert!(!ctx.myst_config().title_to_header);
         assert!(markdown.myst_config().title_to_header);
         assert!(!through_rst.myst_config().title_to_header);
+    }
+
+    #[test]
+    fn test_with_html_images_adds_to_what_the_configuration_says() {
+        // Given
+        let config = MystConfig {
+            extensions: Syntax::NONE.with(Feature::HtmlAdmonition),
+            ..MystConfig::default()
+        };
+        let ctx = ParseCtx::default();
+        let ctx = ctx.with_page_myst(&config);
+
+        // When
+        let added = ctx.with_html_images();
+
+        // Then
+        assert_eq!(ctx.markdown_syntax(), config.syntax());
+        let expected = config.syntax().with(Feature::HtmlImage);
+        assert_eq!(added.markdown_syntax(), expected);
     }
 
     #[test]

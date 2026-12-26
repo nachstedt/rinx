@@ -659,6 +659,10 @@ diagnostic_codes! {
     /// picture.
     ImageUndeclared => "image.undeclared",
 
+    /// Content of a `{figure-md}` that is not one image and, below it, one
+    /// paragraph as its caption. The directive is shown as written.
+    FigureMdInvalidContent => "figure-md.invalid-content",
+
     // --- `.. include::` ----------------------------------------------------
     /// The named file could not be read — in a Bazel build, usually one
     /// missing from the library's `parse_data` attribute.

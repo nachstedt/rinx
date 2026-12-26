@@ -59,7 +59,7 @@ impl InlineText<'_> {
     /// tag of one and the extension is on.
     pub(in crate::myst) fn html(&self, html: &str, written: ZeroBasedSpan) -> Lowered<'static> {
         let raw = || Lowered::Node(InlineNode::RawHtml(html.to_string()));
-        let elements = html_elements(html, self.ctx.myst_config().syntax());
+        let elements = html_elements(html, self.ctx.markdown_syntax());
         let Some([HtmlElement::Image(tag)]) = elements.as_deref() else {
             return raw();
         };
@@ -114,7 +114,7 @@ impl Lowering<'_, '_> {
     /// is.
     pub(in crate::myst) fn html_block(&mut self, text: &Text, ctx: &ParseCtx<'_>) -> Vec<Node> {
         let html = text.joined();
-        let elements = html_elements(&html, ctx.myst_config().syntax()).unwrap_or_default();
+        let elements = html_elements(&html, ctx.markdown_syntax()).unwrap_or_default();
         let positions = text.positions();
         let inline = InlineText::new(text, None, self.state, ctx);
         let hidden = elements.iter().filter(|element| match element {

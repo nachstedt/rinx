@@ -171,7 +171,7 @@ fn directive_of<'b, 't>(
 /// How the text of `ctx` is read.
 fn block_options(ctx: &ParseCtx<'_>) -> Options {
     let at_head = ctx.document_head().is_some_and(DocumentHead::is_open);
-    let syntax = ctx.myst_config().syntax();
+    let syntax = ctx.markdown_syntax();
     Options {
         nesting_left: ctx.nesting_left(),
         syntax: if at_head {

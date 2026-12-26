@@ -62,12 +62,6 @@
     },
     {
       "kind": "directive.unknown",
-      "target": "figure-md",
-      "classification": "filed",
-      "issue": 840
-    },
-    {
-      "kind": "directive.unknown",
       "target": "grid-item-card",
       "classification": "rst-too",
       "issue": 841
@@ -173,13 +167,6 @@
     },
     {
       "kind": "link.broken-markdown",
-      "target": "#fig-target",
-      "classification": "filed",
-      "issue": 840,
-      "comment": "The name of a `figure-md`."
-    },
-    {
-      "kind": "link.broken-markdown",
       "target": "#myst_parser.sphinx_ext.main.setup_sphinx",
       "classification": "out-of-scope",
       "comment": "What autodoc2 would document. autodoc and its like would import user code (docs/compatibility.rst)."
@@ -195,12 +182,6 @@
       "target": "enable_extensions: fieldlist",
       "classification": "rst-too",
       "issue": 709
-    },
-    {
-      "kind": "setting",
-      "target": "footnote_transition",
-      "classification": "rst-too",
-      "issue": 708
     },
     {
       "kind": "substitution.undefined",

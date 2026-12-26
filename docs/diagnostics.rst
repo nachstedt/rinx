@@ -1119,6 +1119,15 @@ file that never reached the site's ``_images/`` directory — in a Bazel build, 
 file missing from the ``images`` attribute of every library of the site. Fails
 the build: the page would otherwise show a broken picture.
 
+figure-md
+---------
+
+figure-md.invalid-content
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Content of a ``{figure-md}`` that is not one image and, below it, one paragraph
+as its caption. The directive is shown as written.
+
 include
 -------
 

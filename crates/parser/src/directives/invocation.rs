@@ -126,6 +126,25 @@ impl<'c> DirectiveInvocation<'_, 'c> {
         self.arguments.get(index).map_or("", String::as_str)
     }
 
+    /// Exactly the characters of the argument, when it is the marker line's
+    /// alone: the block's opening line is the text after the directive's name,
+    /// positioned by [`Self::ctx`].
+    pub(in crate::directives) fn argument_span(&self) -> Option<Span> {
+        let opening = self.argument_lines.start;
+        let line = self.lines.get(opening)?;
+        let argument = line.trim();
+        if argument.is_empty() || argument != self.argument(0).trim() {
+            return None;
+        }
+        let start = line.chars().take_while(|c| c.is_whitespace()).count();
+        let end = start + argument.chars().count();
+        Some(
+            self.ctx
+                .position(opening, start)?
+                .to(self.ctx.position(opening, end)?),
+        )
+    }
+
     /// Everything written as arguments, as one text.
     pub(in crate::directives) fn argument_text(&self) -> String {
         self.arguments.join(" ")
@@ -248,6 +267,39 @@ mod tests {
         // Then
         assert_eq!(quoted, ".. x:: a\n\n    b\n      c\nd");
         assert_eq!(DirectiveSource::new(&[]).quoted(), "");
+    }
+
+    #[test]
+    fn test_argument_span_is_the_text_beside_the_name() {
+        for (text, expected) in [
+            (
+                ".. figure-md:: ab c\n\n   .. image:: a.png\n\n   C\n",
+                Some((16, 20)),
+            ),
+            (
+                ".. figure-md:: ab\n   c\n\n   .. image:: a.png\n\n   C\n",
+                None,
+            ),
+        ] {
+            // Given / When
+            let parsed = crate::parse("a.rst", text, &ParseCtx::default());
+
+            // Then
+            let Some(Node::Directive {
+                directive: Directive::Figure(figure),
+                ..
+            }) = parsed.document.nodes.first()
+            else {
+                panic!("a figure: {:?}", parsed.document.nodes);
+            };
+            let name = figure
+                .image
+                .name
+                .as_ref()
+                .and_then(|it| parsed.source_map.name_span(it.id()?));
+            let columns = name.map(|it| (it.start.column, it.end.column));
+            assert_eq!(columns, expected, "{text}");
+        }
     }
 
     #[test]
