@@ -248,7 +248,7 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
    for one page, ``math_block`` and ``math_inline`` half of ``dollarmath``,
    ``substitution_block`` and ``substitution_inline`` half of ``substitution``, and
    ``gfm_autolink_www``, ``gfm_autolink_protocol`` and ``gfm_autolink_email`` a part of
-   ``gfm_autolink``.
+   ``gfm_autolink``. ``attr`` and ``span`` are the halves of ``attrs_inline``.
 ``enable_extensions``
    Syntax that is not read by default, as a list of these names:
 
@@ -260,6 +260,12 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
       An environment of LaTeX on lines of its own is a formula, from
       ``\begin{align}`` to ``\end{align}``. It has a number, unless a ``*`` ends its
       name, but nothing links to it: ``dollarmath`` has labels.
+   ``attrs_inline``
+      Text in braces directly behind an image, code or a link says more about it:
+      ``#name`` gives it a name to link to, ``.class`` a class for a stylesheet, and
+      ``key=value`` sets one of the options below. ``[text]{.class}`` does the same for
+      any text. See :ref:`markdown-attributes`. ``attrs_image``, the older extension
+      for images alone, works too.
    ``colon_fence``
       A directive may stand between colons, ``:::{note}`` to ``:::``, so that an
       editor shows its content as text. One around others needs more colons than
@@ -346,6 +352,36 @@ the Markdown it includes. Only its ``substitutions`` are added to the library's.
 effect, and neither has one of the page for Markdown that is included in
 reStructuredText. The former is reported as ``front-matter.invalid-setting``, as
 is what is wrong in those of a page, whose other settings apply.
+
+.. _markdown-attributes:
+
+Attributes in Markdown
+~~~~~~~~~~~~~~~~~~~~~~
+
+With the extension ``attrs_inline``, braces directly behind some markup hold its
+attributes, separated by spaces:
+
+.. code-block:: markdown
+
+   Press the [red button]{#stop .danger}, see `print("off")`{l=python} and
+   ![the press](press.png){width="50%" align=center}.
+
+   [The manual](https://example.org/manual.pdf){target=_blank rel=noopener}
+
+   [What stops it?](#stop)
+
+A value with other characters than letters, digits, ``_``, ``-`` and ``:`` needs
+quotation marks. What an element takes besides a name and classes is:
+
+- Code: ``language``, also written ``lexer`` or ``l``, which colours it.
+- An image: ``width`` and ``height``, also ``w`` and ``h``, a length such as ``10em``,
+  and for the width also a percentage; ``align``, also ``a``, which is ``left``,
+  ``center`` or ``right``; and ``title``.
+- A link: ``title``, and to an address ``target`` and ``rel``. With the class
+  ``external``, a link leads to its address as written, whatever that names in the
+  project.
+
+Anything else is reported as ``attribute.unused``.
 
 .. _markdown-substitutions:
 

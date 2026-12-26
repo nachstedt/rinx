@@ -42,7 +42,8 @@ fn typeset_node(node: &mut InlineNode, before: char) {
     match node {
         InlineNode::Emphasis(content)
         | InlineNode::Strong(content)
-        | InlineNode::Strikethrough(content) => {
+        | InlineNode::Strikethrough(content)
+        | InlineNode::Span { content, .. } => {
             typeset_nodes_after(content, before);
         }
         InlineNode::Text(text)
@@ -565,6 +566,10 @@ mod tests {
         let emphasis = |text| InlineNode::Emphasis(vec![InlineNode::Text(text)]);
         let strong = |text| InlineNode::Strong(vec![InlineNode::Text(text)]);
         let struck = |text| InlineNode::Strikethrough(vec![InlineNode::Text(text)]);
+        let classed = |text| InlineNode::Span {
+            content: vec![InlineNode::Text(text)],
+            classes: Vec::new(),
+        };
 
         // When / Then
         for prose in [
@@ -572,6 +577,7 @@ mod tests {
             emphasis,
             strong,
             struck,
+            classed,
             InlineNode::TitleReference,
             script,
             anonymous,
@@ -640,10 +646,11 @@ mod tests {
         let written = HyperlinkTarget::Uri {
             uri: rinx_ast::LinkAddress::new("https://e.com/a--b").expect("an address"),
             title: AdvisoryTitle::new("it's"),
+            attributes: None,
         };
-        let mail = HyperlinkTarget::Autolink {
-            uri: rinx_ast::LinkAddress::new("mailto:a--b@e.com").expect("an address"),
-        };
+        let mail = HyperlinkTarget::autolink(
+            rinx_ast::LinkAddress::new("mailto:a--b@e.com").expect("an address"),
+        );
 
         // When / Then — an address is shown as it is, whatever its URI
         for (text, target, set) in [

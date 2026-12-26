@@ -6,14 +6,15 @@ use std::collections::BTreeSet;
 use std::ops::Range;
 
 use rinx_ast::{
-    InlineNode, MAX_INLINE_NESTING, MarkdownTarget, RoleRefusal, Span, inline_nodes,
-    inline_plain_text,
+    InlineNode, MAX_INLINE_NESTING, MarkdownTarget, ResolvedLanguage, RoleRefusal, Span,
+    inline_nodes, inline_plain_text,
 };
 use rinx_markdown::{
-    Inline, InlineKind, Inlines, LinkDefinitions, Options, Text, TextPositions, ZeroBasedPosition,
-    ZeroBasedSpan,
+    Attribute, Code, Inline, InlineKind, Inlines, LinkDefinitions, Options, SpanOfText, Text,
+    TextPositions, ZeroBasedPosition, ZeroBasedSpan,
 };
 
+use super::attributes::Attributes;
 use super::links::refused_destination;
 use super::places;
 use super::state::MarkdownState;
@@ -102,6 +103,7 @@ pub(crate) fn markdown_name(nodes: &[InlineNode]) -> String {
             | InlineNode::Emphasis(_)
             | InlineNode::Strong(_)
             | InlineNode::Strikethrough(_)
+            | InlineNode::Span { .. }
             | InlineNode::Hyperlink { .. } => String::new(),
             // Without a text, only a file has something to show already.
             InlineNode::MarkdownLink(link) => match &link.target {
@@ -214,7 +216,7 @@ impl<'t> InlineText<'t> {
             InlineKind::Entity(text) => return Lowered::Text(Cow::Borrowed(text)),
             InlineKind::Typeset(sign) => return Lowered::Text(Cow::Borrowed(sign)),
             InlineKind::SoftBreak => return Lowered::Text(Cow::Borrowed("\n")),
-            InlineKind::Code(code) => InlineNode::Literal(code.content.clone()),
+            InlineKind::Code(code) => return self.code(code, inline.span),
             InlineKind::Math(math) => self.math(math, inline.span),
             InlineKind::Substitution(expression) => {
                 return Lowered::Nodes(self.substitution(expression, inline.span));
@@ -222,17 +224,80 @@ impl<'t> InlineText<'t> {
             InlineKind::Emphasis(content) => InlineNode::Emphasis(self.nodes(content)),
             InlineKind::Strong(content) => InlineNode::Strong(self.nodes(content)),
             InlineKind::Strikethrough(content) => InlineNode::Strikethrough(self.nodes(content)),
-            // No extension reads one yet.
-            InlineKind::Span(span) => return Lowered::Nodes(self.nodes(&span.content)),
-            InlineKind::Link(link) => self.link(link, inline.span),
-            InlineKind::Image(link) => self.image(link, inline.span),
-            InlineKind::Autolink(autolink) => self.autolink(autolink, inline.span),
+            InlineKind::Span(span) => return self.classed(span),
+            InlineKind::Link(link) => return self.link(link, inline.span),
+            InlineKind::Image(link) => return self.image(link, inline.span),
+            InlineKind::Autolink(autolink) => return self.autolink(autolink, inline.span),
             InlineKind::Role(role) => self.role(role, inline.span),
             InlineKind::FootnoteReference(_) => {
                 self.refused(inline.span, RoleRefusal::FootnoteReference)
             }
             InlineKind::Html(html) => InlineNode::RawHtml(html.clone()),
             InlineKind::HardBreak => InlineNode::LineBreak,
+        })
+    }
+
+    /// What `make` makes of an element with `attributes`, reading them, and in
+    /// front of it the target that their id makes of it.
+    pub(super) fn attributed<'i>(
+        &self,
+        attributes: &[Attribute],
+        make: impl FnOnce(Attributes<'_>) -> Lowered<'i>,
+    ) -> Lowered<'i> {
+        let place = |written| self.span(written);
+        let attributes = Attributes::new(attributes, &place, self.state);
+        let Some(name) = attributes.target(self.ctx) else {
+            return make(attributes);
+        };
+        let target = InlineNode::InternalTarget {
+            text: String::new(),
+            name,
+        };
+        let mut nodes = vec![target];
+        match make(attributes) {
+            Lowered::Text(text) => nodes.push(InlineNode::Text(text.into_owned())),
+            Lowered::Node(node) => nodes.push(node),
+            Lowered::Nodes(content) => nodes.extend(content),
+        }
+        Lowered::Nodes(nodes)
+    }
+
+    /// The `code` written at `written`. It is a literal text unless a class or a
+    /// language is given for it.
+    fn code(&self, code: &Code, written: ZeroBasedSpan) -> Lowered<'static> {
+        self.attributed(&code.attributes, |mut attributes| {
+            let language = attributes.read(
+                &["language", "lexer", "l"],
+                "the name of a language",
+                |name| ResolvedLanguage::parse(name).ok(),
+            );
+            let classes = std::mem::take(&mut attributes.classes);
+            attributes.finish("code");
+            let text = code.content.clone();
+            Lowered::Node(if language.is_none() && classes.is_empty() {
+                InlineNode::Literal(text)
+            } else {
+                InlineNode::Code {
+                    text,
+                    language: language.unwrap_or(ResolvedLanguage::None),
+                    classes,
+                    span: self.span(written),
+                }
+            })
+        })
+    }
+
+    /// The content of `span`, together if it has a class.
+    fn classed(&self, span: &SpanOfText) -> Lowered<'static> {
+        self.attributed(&span.attributes, |mut attributes| {
+            let classes = std::mem::take(&mut attributes.classes);
+            attributes.finish("a span");
+            let content = self.nodes(&span.content);
+            if classes.is_empty() {
+                Lowered::Nodes(content)
+            } else {
+                Lowered::Node(InlineNode::Span { content, classes })
+            }
         })
     }
 
@@ -288,11 +353,11 @@ impl<'t> InlineText<'t> {
 }
 
 /// What one piece of markup becomes.
-enum Lowered<'i> {
+pub(super) enum Lowered<'i> {
     /// Text, to be joined with that around it.
     Text(Cow<'i, str>),
     Node(InlineNode),
-    /// What a substitution stands for.
+    /// What a substitution stands for, or something with a target in front.
     Nodes(Vec<InlineNode>),
 }
 

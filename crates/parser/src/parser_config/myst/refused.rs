@@ -67,11 +67,6 @@ pub(super) const SETTINGS: &[(&str, Refusal)] = &[
 pub(super) const EXTENSIONS: &[(&str, Refusal)] = &[
     ("attrs_block", Refusal::Step(17)),
     (
-        "attrs_image",
-        Refusal::Never("MyST-Parser gives it up in favour of `attrs_inline`"),
-    ),
-    ("attrs_inline", Refusal::Step(17)),
-    (
         "fieldlist",
         Refusal::Never("rinx reads no field list but the one at the head of a document"),
     ),

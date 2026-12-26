@@ -140,6 +140,23 @@ link.unknown-inventory
 
 An ``:external+name:`` role naming an inventory the build never declared.
 
+attribute
+---------
+
+attribute.unused
+~~~~~~~~~~~~~~~~
+
+An attribute in Markdown that changes nothing: what it is written behind or
+above has no use for it, or another that sets the same follows.
+
+attribute.invalid-value
+~~~~~~~~~~~~~~~~~~~~~~~
+
+An attribute in Markdown whose value is none that it takes.
+
+link
+----
+
 link.broken-numref
 ~~~~~~~~~~~~~~~~~~
 

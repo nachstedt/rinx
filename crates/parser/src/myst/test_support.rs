@@ -1,6 +1,6 @@
 //! What the tests of the lowering read documents with.
 
-use rinx_ast::{Diagnostic, InlineNode, Node, Position, for_each_inline_node_mut};
+use rinx_ast::{Diagnostic, InlineNode, Named, Node, Position, for_each_inline_node_mut};
 
 use crate::context::ParseCtx;
 use crate::{Parsed, load_parser_config, parse, parse_document, unplaced};
@@ -16,7 +16,7 @@ pub(super) fn parse_with(settings: &str, text: &str) -> Parsed {
 
 /// `text`, a Markdown document, read with every extension.
 fn parse_extended(text: &str) -> Parsed {
-    let extensions = "enable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \"deflist\", \
+    let extensions = "enable_extensions = [\"alert\", \"amsmath\", \"attrs_inline\", \"colon_fence\", \"deflist\", \
                       \"dollarmath\", \"gfm_autolink\", \"linkify\", \
                       \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
                       \"tasklist\"]\n";
@@ -64,6 +64,8 @@ fn first_paragraph(nodes: Vec<Node>) -> Vec<InlineNode> {
     for_each_inline_node_mut(&mut nodes, &mut |node| {
         if let InlineNode::InlineImage(options) = node {
             options.span = None;
+        } else if let InlineNode::InternalTarget { name, .. } = node {
+            *name = Named::unplaced(name.value().clone());
         } else if node.span().is_some() {
             *node = std::mem::replace(node, InlineNode::LineBreak).with_span(None);
         }

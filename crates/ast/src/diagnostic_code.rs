@@ -130,6 +130,11 @@ diagnostic_codes! {
     LinkTotalExceeded => "link.total-exceeded",
     /// An `:external+name:` role naming an inventory the build never declared.
     LinkUnknownInventory => "link.unknown-inventory",
+    /// An attribute in Markdown that changes nothing: what it is written behind
+    /// or above has no use for it, or another that sets the same follows.
+    AttributeUnused => "attribute.unused",
+    /// An attribute in Markdown whose value is none that it takes.
+    AttributeInvalidValue => "attribute.invalid-value",
     /// A `:numref:` whose label is in no document's index, or labels
     /// something `numfig` never numbers — a paragraph, an uncaptioned code
     /// block. Sphinx calls both an "undefined label".

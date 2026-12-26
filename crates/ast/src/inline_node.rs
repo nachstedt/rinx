@@ -145,6 +145,13 @@ pub enum InlineNode {
     Strong(#[serde(with = "container_content")] Vec<InlineNode>),
     /// Struck content, which only Markdown writes (`~~content~~`).
     Strikethrough(#[serde(with = "container_content")] Vec<InlineNode>),
+    /// Content that only has classes, which only Markdown writes
+    /// (`[content]{.class}`).
+    Span {
+        #[serde(with = "container_content")]
+        content: Vec<InlineNode>,
+        classes: Vec<String>,
+    },
     Literal(String),
     Program(String),
     /// Text set below or above the line, from `:sub:`/`:subscript:`,
@@ -687,6 +694,7 @@ pub fn inline_plain_text(nodes: &[InlineNode]) -> String {
                 InlineNode::Emphasis(_)
                 | InlineNode::Strong(_)
                 | InlineNode::Strikethrough(_)
+                | InlineNode::Span { .. }
                 | InlineNode::Hyperlink { .. } => "",
                 InlineNode::MarkdownLink(link) if !link.text.is_empty() => "",
                 // The title it shows is not known here.
@@ -773,6 +781,7 @@ mod tests {
             text: Vec::new(),
             target: MarkdownTarget::Path(FragmentedPath::new(target)),
             title: None,
+            classes: Vec::new(),
             span: None,
         }
     }

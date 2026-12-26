@@ -355,6 +355,7 @@ Last.
         let written = HyperlinkTarget::Uri {
             uri: rinx_ast::LinkAddress::new("ext").expect("an address"),
             title: rinx_ast::AdvisoryTitle::new("Title"),
+            attributes: None,
         };
         let mut nodes = vec![Node::paragraph(vec![InlineNode::Hyperlink {
             text: vec![InlineNode::Text("ext".to_string())],

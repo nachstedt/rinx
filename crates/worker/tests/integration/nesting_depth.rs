@@ -271,7 +271,7 @@ fn parse(path: &str, text: &str) -> Parsed {
 /// The same with `values`, lines of the table of substitutions.
 fn parse_with(values: &str, path: &str, text: &str) -> Parsed {
     let schema = schema();
-    let extensions = "[myst]\nenable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \"deflist\", \
+    let extensions = "[myst]\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_inline\", \"colon_fence\", \"deflist\", \
                       \"dollarmath\", \"gfm_autolink\", \"linkify\", \
                       \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
                       \"tasklist\"]\n[myst.substitutions]\n";
@@ -442,19 +442,25 @@ fn is_cut_off(parsed: &Parsed) -> bool {
 fn nested_inline(core: Vec<InlineNode>, levels: usize) -> Vec<InlineNode> {
     (0..levels).fold(core, |content, level| {
         let title = rinx_ast::AdvisoryTitle::new("title");
-        vec![match level % 4 {
+        vec![match level % 5 {
             0 => InlineNode::Emphasis(content),
+            4 => InlineNode::Span {
+                content,
+                classes: vec!["a".to_string()],
+            },
             1 => InlineNode::MarkdownLink(Box::new(MarkdownLink {
                 text: content,
                 target: MarkdownTarget::Name(level.to_string()),
                 title,
                 span: None,
+                classes: Vec::new(),
             })),
             _ => InlineNode::Hyperlink {
                 text: content,
                 target: HyperlinkTarget::Uri {
                     uri: rinx_ast::LinkAddress::new(&format!("#{level}")).expect("an address"),
                     title,
+                    attributes: None,
                 },
                 span: None,
             },

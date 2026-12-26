@@ -1,7 +1,7 @@
 //! What an [`InlineNode`] holds inside it, and the walks over a text's inline
 //! content that descend into it.
 //!
-//! Emphasis, strong emphasis and links hold inline content of their
+//! Emphasis, strong emphasis, spans and links hold inline content of their
 //! own. reStructuredText only ever writes one text there; Markdown nests, as
 //! in ``**bold `code`**``. A phase that looks for some kind of inline node
 //! therefore goes through [`inline_nodes`] or [`for_each_inline_node_mut`],
@@ -27,6 +27,7 @@ macro_rules! children_accessor {
                     Self::Emphasis(content)
                     | Self::Strong(content)
                     | Self::Strikethrough(content)
+                    | Self::Span { content, .. }
                     | Self::Hyperlink { text: content, .. } => Some(content),
                     Self::MarkdownLink(link) => Some(& $($m)? link.text),
                     Self::Text(_)
@@ -173,6 +174,7 @@ mod tests {
             InlineNode::Emphasis(_) => "em".to_string(),
             InlineNode::Strong(_) => "strong".to_string(),
             InlineNode::Strikethrough(_) => "struck".to_string(),
+            InlineNode::Span { .. } => "span".to_string(),
             InlineNode::Hyperlink { .. } => "link".to_string(),
             other => inline_plain_text(std::slice::from_ref(other)),
         }
@@ -194,6 +196,10 @@ mod tests {
         for mut container in [
             InlineNode::Emphasis(content.clone()),
             InlineNode::Strong(content.clone()),
+            InlineNode::Span {
+                content: content.clone(),
+                classes: Vec::new(),
+            },
             link,
         ] {
             assert_eq!(container.children(), Some(&content));

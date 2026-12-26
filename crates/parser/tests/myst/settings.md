@@ -1,0 +1,151 @@
+[attrs_image] --myst-enable-extensions=attrs_image
+.
+a
+.
+<document source="<string>">
+    <paragraph>
+        a
+    <section classes="system-messages">
+        <title>
+            Docutils System Messages
+        <system_message level="2" source="<string>" type="WARNING">
+            <paragraph>
+                The `attrs_image` extension is deprecated, please use `attrs_inline` instead. [myst.deprecated]
+
+<string>:: (WARNING/2) The `attrs_image` extension is deprecated, please use `attrs_inline` instead. [myst.deprecated]
+.
+
+[attrs_inline_span] --myst-enable-extensions=attrs_inline
+.
+[content]{#id .a .b}
+.
+<document source="<string>">
+    <paragraph>
+        <inline classes="a b" ids="id" names="id">
+            content
+.
+
+[attrs_inline_code] --myst-enable-extensions=attrs_inline
+.
+`content`{#id .a .b language=python}
+.
+<document source="<string>">
+    <paragraph>
+        <literal classes="a b code" ids="id" language="python" names="id">
+            content
+.
+
+[attrs_inline_links] --myst-enable-extensions=attrs_inline
+.
+<https://example.com>{.a .b}
+
+[hi](abc){.external}
+
+(other)=
+[text1](https://example.com){#id1 .a .b}
+
+[text2](other){#id2 .c .d}
+
+[ref]{#id3 .e .f}
+
+[ref]: https://example.com
+
+[text3](https://example.com){target="g"}
+
+[text4](https://example.com){rel="h"}
+.
+<document source="<string>">
+    <paragraph>
+        <reference classes="a b" refuri="https://example.com">
+            https://example.com
+    <paragraph>
+        <reference classes="external" refuri="abc">
+            hi
+    <target refid="other">
+    <paragraph ids="other" names="other">
+        <reference classes="a b" ids="id1" names="id1" refuri="https://example.com">
+            text1
+    <paragraph>
+        <reference classes="c d" ids="id2" names="id2" refid="other">
+            text2
+    <paragraph>
+        <reference classes="e f" ids="id3" names="id3" refuri="https://example.com">
+            ref
+    <paragraph>
+        <reference refuri="https://example.com" target="g">
+            text3
+    <paragraph>
+        <reference refuri="https://example.com" rel="h">
+            text4
+.
+
+[attrs_inline_image] --myst-enable-extensions=attrs_inline
+.
+![a](b){#id .a width="100%" align=center height=20px}{.b}
+.
+<document source="<string>">
+    <paragraph>
+        <image align="center" alt="a" classes="a b" height="20px" ids="id" names="id" uri="b" width="100%">
+.
+
+[attrs_inline_image_warnings] --myst-enable-extensions=attrs_inline
+.
+![a](b){width=1x height=2x align=other }
+.
+<document source="<string>">
+    <paragraph>
+        <image alt="a" uri="b">
+            <system_message level="2" line="1" source="<string>" type="WARNING">
+                <paragraph>
+                    Invalid 'width' attribute value: '1x' [myst.attribute]
+            <system_message level="2" line="1" source="<string>" type="WARNING">
+                <paragraph>
+                    Invalid 'height' attribute value: '2x' [myst.attribute]
+            <system_message level="2" line="1" source="<string>" type="WARNING">
+                <paragraph>
+                    Invalid 'align' attribute value: 'other' [myst.attribute]
+
+<string>:1: (WARNING/2) Invalid 'width' attribute value: '1x' [myst.attribute]
+<string>:1: (WARNING/2) Invalid 'height' attribute value: '2x' [myst.attribute]
+<string>:1: (WARNING/2) Invalid 'align' attribute value: 'other' [myst.attribute]
+.
+
+[attrs_inline_image_warnings_aliases] --myst-enable-extensions=attrs_inline
+.
+![a](b){w=1x h=2x a=other }
+.
+<document source="<string>">
+    <paragraph>
+        <image alt="a" uri="b">
+            <system_message level="2" line="1" source="<string>" type="WARNING">
+                <paragraph>
+                    Invalid 'width' attribute value: '1x' [myst.attribute]
+            <system_message level="2" line="1" source="<string>" type="WARNING">
+                <paragraph>
+                    Invalid 'height' attribute value: '2x' [myst.attribute]
+            <system_message level="2" line="1" source="<string>" type="WARNING">
+                <paragraph>
+                    Invalid 'align' attribute value: 'other' [myst.attribute]
+
+<string>:1: (WARNING/2) Invalid 'width' attribute value: '1x' [myst.attribute]
+<string>:1: (WARNING/2) Invalid 'height' attribute value: '2x' [myst.attribute]
+<string>:1: (WARNING/2) Invalid 'align' attribute value: 'other' [myst.attribute]
+.
+
+[attrs_inline_image_warnings_alias_and_long] --myst-enable-extensions=attrs_inline
+.
+![a](b){w=1x width=2x}
+.
+<document source="<string>">
+    <paragraph>
+        <image alt="a" uri="b">
+            <system_message level="2" line="1" source="<string>" type="WARNING">
+                <paragraph>
+                    Invalid 'width' attribute value: '1x' [myst.attribute]
+            <system_message level="2" line="1" source="<string>" type="WARNING">
+                <paragraph>
+                    Invalid 'width' attribute value: '2x' [myst.attribute]
+
+<string>:1: (WARNING/2) Invalid 'width' attribute value: '1x' [myst.attribute]
+<string>:1: (WARNING/2) Invalid 'width' attribute value: '2x' [myst.attribute]
+.

@@ -13,6 +13,11 @@ const NOTES: &str = "[](#install)\n[a](guide.md#first-steps)\n[](guide.md)\n[](#
 
 /// A server over [`GUIDE`] and [`NOTES`], the second one open.
 fn server(name: &str) -> (Workspace, ServerState) {
+    server_over(name, GUIDE, NOTES)
+}
+
+/// A server over the documents `guide.md` and `notes.md`, the second one open.
+fn server_over(name: &str, guide: &str, notes: &str) -> (Workspace, ServerState) {
     let manifest = manifest(
         "//:site",
         vec![library(
@@ -22,13 +27,13 @@ fn server(name: &str) -> (Workspace, ServerState) {
         )],
     );
     let files = [
-        ("guide.md", GUIDE),
-        ("notes.md", NOTES),
+        ("guide.md", guide),
+        ("notes.md", notes),
         ("site.lsp_manifest.json", &manifest),
     ];
     let workspace = bazel_workspace(name, &files);
     let mut state = granted(&workspace);
-    handle_notification(&mut state, workspace.open("notes.md", NOTES));
+    handle_notification(&mut state, workspace.open("notes.md", notes));
     (workspace, state)
 }
 
@@ -90,6 +95,28 @@ fn test_references_of_a_label_have_the_markdown_links_to_it() {
             (workspace.uri("notes.md"), Position::new(0, 0)),
         ]
     );
+}
+
+#[test]
+fn test_an_id_given_by_attributes_is_found_as_a_label_is() {
+    // Given
+    let guide = "---\nmyst:\n  enable_extensions: [attrs_inline]\n---\n\nThe [end]{#end}.\n";
+    let notes = "[the end](#end)\n{ref}`end <end>`\n";
+    let (workspace, mut state) = server_over("markdown_link_attributes", guide, notes);
+
+    for line in [0, 1] {
+        // When
+        let definition = definition_at(&mut state, workspace.uri("notes.md"), line, 8);
+        let uses = references_at(&mut state, workspace.uri("notes.md"), line, 8, false);
+
+        // Then
+        let Some(GotoDefinitionResponse::Scalar(location)) = definition else {
+            panic!("a definition: {definition:?}");
+        };
+        assert_eq!(location.uri, workspace.uri("guide.md"));
+        assert_eq!(location.range.start, Position::new(5, 11));
+        assert_eq!(uses.map(|uses| uses.len()), Some(2));
+    }
 }
 
 #[test]

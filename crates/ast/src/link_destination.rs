@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::{AdvisoryTitle, LinkAddress, TargetName};
+use crate::{AdvisoryTitle, LinkAddress, LinkAttributes, TargetName};
 
 /// Where a hyperlink, or a hyperlink target, leads.
 ///
@@ -41,15 +41,45 @@ pub enum HyperlinkTarget {
         /// Shown when the pointer rests on the link.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         title: Option<AdvisoryTitle>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        attributes: Option<Box<LinkAttributes>>,
     },
     /// `<https://example.org>` in Markdown: the text is the address itself, so
     /// it is shown as written, without smart typography. It may differ from
     /// `uri`, which is percent-encoded and has the `mailto:` of an e-mail
     /// address.
-    Autolink { uri: LinkAddress },
+    Autolink {
+        uri: LinkAddress,
+        /// Shown when the pointer rests on the link.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        title: Option<AdvisoryTitle>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        attributes: Option<Box<LinkAttributes>>,
+    },
 }
 
 impl HyperlinkTarget {
+    /// The address `uri` with nothing else said of the link.
+    #[must_use]
+    pub const fn uri(uri: LinkAddress) -> Self {
+        Self::Uri {
+            uri,
+            title: None,
+            attributes: None,
+        }
+    }
+
+    /// The address `uri` that is its own text, with nothing else said of the
+    /// link.
+    #[must_use]
+    pub const fn autolink(uri: LinkAddress) -> Self {
+        Self::Autolink {
+            uri,
+            title: None,
+            attributes: None,
+        }
+    }
+
     /// The `destination` embedded in a reference whose text is the name of
     /// the target it makes.
     #[must_use]
@@ -73,17 +103,17 @@ mod tests {
             HyperlinkTarget::Reference(TargetName::new("Python")),
             HyperlinkTarget::embedded(LinkDestination::Uri("#usage".to_string())),
             HyperlinkTarget::embedded(LinkDestination::Name(TargetName::new("Python"))),
-            HyperlinkTarget::Uri {
-                uri: address("a.html"),
-                title: None,
-            },
+            HyperlinkTarget::uri(address("a.html")),
             HyperlinkTarget::Uri {
                 uri: address("a.html"),
                 title: AdvisoryTitle::new("A \"b\""),
+                attributes: LinkAttributes {
+                    target: Some("_blank".to_string()),
+                    ..LinkAttributes::default()
+                }
+                .boxed(),
             },
-            HyperlinkTarget::Autolink {
-                uri: address("mailto:a@b.org"),
-            },
+            HyperlinkTarget::autolink(address("mailto:a@b.org")),
         ];
 
         // When / Then

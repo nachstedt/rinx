@@ -80,15 +80,27 @@ fn attributes(
     doc_path: &str,
 ) -> String {
     let class = match found {
-        LinkedThing::File(_) => "class=\"reference download internal\" download=\"\"",
-        LinkedThing::External(_) => "class=\"reference external\"",
+        LinkedThing::File(_) => "reference download internal",
+        LinkedThing::External(_) => "reference external",
         LinkedThing::Document(_) | LinkedThing::Place(_) | LinkedThing::Named(_) => {
-            "class=\"reference internal\""
+            "reference internal"
         }
+    };
+    let mut classes = class.to_string();
+    for own in &link.classes {
+        let _ = write!(
+            classes,
+            " {}",
+            html_escape::encode_double_quoted_attribute(own)
+        );
+    }
+    let download = match found {
+        LinkedThing::File(_) => " download=\"\"",
+        _ => "",
     };
     let href = href(found, index, doc_path);
     let mut attributes = format!(
-        "{class} href=\"{}\"",
+        "class=\"{classes}\"{download} href=\"{}\"",
         html_escape::encode_double_quoted_attribute(&href)
     );
     let title = match (&link.title, found) {
@@ -297,6 +309,32 @@ mod tests {
             assert_eq!(html, expected);
             assert_eq!(broken, []);
         }
+    }
+
+    #[test]
+    fn test_classes_follow_those_that_say_what_the_link_leads_to() {
+        // Given
+        let index = index();
+        let link = MarkdownLink {
+            classes: vec!["a".to_string(), "\"b".to_string()],
+            ..link("[t](../b.md)")
+        };
+
+        // When
+        let mut html = String::new();
+        with_ctx_for(
+            &index,
+            "sub/a.md",
+            ResolvedLanguage::default(),
+            &EmbeddedAssets::new(),
+            |ctx| render_markdown_link(&mut html, &link, ctx),
+        );
+
+        // Then
+        assert_eq!(
+            html,
+            "<a class=\"reference internal a &quot;b\" href=\"../b.html\">t</a>"
+        );
     }
 
     #[test]
