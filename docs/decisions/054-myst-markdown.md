@@ -403,6 +403,7 @@ New, each added by the step that first needs it:
 | `slug` on `Node::Heading` and `Rubric` | `heading_anchors` |
 | `checkbox` on `ListItem` | `tasklist` |
 | `further_definitions` on `DefinitionListItem`, `classes` on `Node::DefinitionList` | `deflist` |
+| `display` on `InlineNode::Math` | `$$x$$` within a text, `dmath_double_inline` |
 | `InlineNode::Strikethrough` | `strikethrough` |
 | `Directive::Container`, `InlineNode::Span` | `:::name` without braces, `[x]{.class}` |
 | `source` on `Directive::Unknown` and `Malformed` | the block as written (section 2) |
@@ -734,6 +735,14 @@ refused field is reported and left out rather than failing.
     HTML shows it, which is all rinx writes, and the warning gets into the id of
     a heading and the navigation. Quotes at its start are set as in emphasis; for
     Sphinx it is raw HTML (12).
+39. Whitespace beyond ASCII before and behind the line that closes `$$` takes
+    nothing off the math. The plugin counts the length of the stripped line from
+    the start of the one with the whitespace, and loses characters.
+40. A link to an equation shows the text the author gave it: `[that](#euler)`.
+    Sphinx replaces it with the number, as it does for `{any}`.
+41. `$$x$$` within a text is a `<span>` in the paragraph. With
+    `dmath_double_inline` MyST-Parser puts a block there, a `<div>` in a `<p>`,
+    which browsers take out of it.
 
 ## Alternatives considered
 

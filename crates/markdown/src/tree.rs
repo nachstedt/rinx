@@ -69,6 +69,8 @@ pub enum BlockKind<'a> {
     IndentedCode(Text<'a>),
     /// Lines between two fences.
     Fence(Fence<'a>),
+    /// Math between `$$`.
+    Math(MathBlock<'a>),
     /// Blocks behind `>`.
     BlockQuote(Vec<Block<'a>>),
     /// The same below a `[!NOTE]` or the like.
@@ -162,6 +164,17 @@ pub enum FenceCharacter {
     Tilde,
     /// `:`. What such a fence holds is Markdown unless a directive reads it.
     Colon,
+}
+
+/// Math between `$$`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct MathBlock<'a> {
+    /// What stands between the markers, with the indentation of each line but
+    /// the first.
+    pub content: Text<'a>,
+    /// The label behind the closing marker, between its parentheses: not empty,
+    /// and as written.
+    pub label: Option<Slice<'a>>,
 }
 
 /// Metadata between two lines of dashes.

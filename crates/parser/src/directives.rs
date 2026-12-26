@@ -111,6 +111,7 @@ pub(super) use fence_block::{
 };
 // An RST comment is the same `.. ` explicit-markup construct as a directive,
 // and its body ends by exactly the same rule.
+pub(crate) use math::split_equations;
 pub(super) use rst_block::{collect_directive_body, opens_directive, try_parse_directive};
 pub use spec::{
     Arguments, DirectiveSpec, OptionSet, OptionSpec, OptionSupport, OptionValue, RelationTargets,

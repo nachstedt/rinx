@@ -9,6 +9,7 @@ pub fn of(inlines: &[Inline]) -> String {
         InlineKind::Escaped(character) => character.to_string(),
         InlineKind::Entity(text) | InlineKind::Html(text) => text.clone(),
         InlineKind::Code(code) => code.content.clone(),
+        InlineKind::Math(math) => math.content.clone(),
         InlineKind::Role(role) => role.content.clone(),
         InlineKind::FootnoteReference(label) => format!("[^{label}]"),
         InlineKind::Emphasis(content)

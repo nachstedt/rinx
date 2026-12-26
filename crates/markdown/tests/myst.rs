@@ -21,16 +21,33 @@ fn cases(file: &str) -> Vec<(&str, String, &str)> {
         .collect()
 }
 
+/// That of `title` and `features`, as the tests of the plugins read a text: math
+/// has neither spaces nor digits next to its `$`.
+fn syntax_for(title: &str, features: &[Feature]) -> Syntax {
+    let syntax = syntax_of(title)
+        .without(Feature::MathSpaces)
+        .without(Feature::MathDigits);
+    syntax.with_all(features.iter().copied().collect())
+}
+
 /// The syntax of `MyST` as `title` changes it: `(+table -code)` at its end
-/// turns the first rule on and the second off.
+/// turns the first rule on and the second off, and `+dollarmath` both of its
+/// rules on. How that reads math is as MyST-Parser sets it.
 fn syntax_of(title: &str) -> Syntax {
+    let myst = Syntax::MYST
+        .with(Feature::MathLabels)
+        .with(Feature::MathSpaces)
+        .with(Feature::MathDigits);
     let changes = title.strip_suffix(')').and_then(|it| it.rsplit_once('('));
     let changes = changes.map_or("", |(_, changes)| changes).split(' ');
-    changes.fold(Syntax::MYST, |syntax, change| {
+    changes.fold(myst, |syntax, change| {
         let name = change.get(1..).unwrap_or_default();
         match (Feature::from_name(name), change.as_bytes().first()) {
             (Some(feature), Some(b'+')) => syntax.with(feature),
             (Some(feature), Some(b'-')) => syntax.without(feature),
+            _ if change == "+dollarmath" => {
+                syntax.with(Feature::MathBlock).with(Feature::InlineMath)
+            }
             _ if title.ends_with("DISABLE-CODEBLOCKS") => syntax.without(Feature::IndentedCode),
             _ => syntax,
         }
@@ -66,6 +83,12 @@ fn test_the_blocks_and_markup_are_those_of_myst_parser() {
 fn test_the_html_is_that_of_the_plugins() {
     // Given
     let struck = Feature::Strikethrough;
+    let math = [
+        Feature::MathBlock,
+        Feature::InlineMath,
+        Feature::MathLabels,
+        Feature::DoubleInlineMath,
+    ];
     let files = [
         (include_str!("myst/tables.md"), &[][..]),
         (include_str!("myst/myst_block.md"), &[]),
@@ -79,6 +102,7 @@ fn test_the_html_is_that_of_the_plugins() {
             include_str!("myst/strikethrough_single_tilde.md"),
             &[struck, Feature::SingleTilde],
         ),
+        (include_str!("myst/dollar_math.md"), &math),
         (include_str!("myst/disable_code_block.md"), &[]),
     ];
     let cases = files.iter().flat_map(|(file, features)| {
@@ -91,10 +115,7 @@ fn test_the_html_is_that_of_the_plugins() {
         // When
         let options = Options {
             nesting_left: 1000,
-            syntax: features
-                .iter()
-                .copied()
-                .fold(syntax_of(title), Syntax::with),
+            syntax: syntax_for(title, features),
         };
         let html = html::html(&source, options);
 
@@ -104,5 +125,5 @@ fn test_the_html_is_that_of_the_plugins() {
         assert_eq!(html.trim_end(), expected.trim_end(), "{title}");
         compared += 1;
     }
-    assert_eq!(compared, 194);
+    assert_eq!(compared, 264);
 }

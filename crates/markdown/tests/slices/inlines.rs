@@ -89,6 +89,17 @@ impl Source<'_> {
                 let marker = "`".repeat(code.marker);
                 self.check_ends(span, &marker, &marker);
             }
+            InlineKind::Math(math) => {
+                let marker = if math.is_display { "$$" } else { "$" };
+                self.check_ends(span, marker, marker);
+                assert!(self.is_next(after(span.start, marker.len()), math.content_span.start));
+                let mut lines = math.content.split('\n');
+                let first = lines.next().expect("a line");
+                // Spaces may stand for a part of a tab.
+                let last = lines.next_back().unwrap_or(first).trim_start_matches(' ');
+                self.check_ends(math.content_span, first, last);
+                assert!(self.from(math.content_span.end).starts_with(marker));
+            }
             InlineKind::Emphasis(content) => self.check_emphasis(span, 1, content, is_whole),
             InlineKind::Strong(content) => self.check_emphasis(span, 2, content, is_whole),
             InlineKind::Strikethrough(content) => {

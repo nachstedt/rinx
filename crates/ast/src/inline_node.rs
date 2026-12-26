@@ -453,7 +453,8 @@ pub enum InlineNode {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         span: Option<Span>,
     },
-    /// Inline math produced by the `:math:` role, holding LaTeX verbatim.
+    /// Math within a text, by the `:math:` role or between the `$` of Markdown,
+    /// holding LaTeX verbatim.
     ///
     /// A verbatim context like [`Self::Literal`]: the backslashes are the
     /// content, so this is one of the two variants whose escape markers turn
@@ -465,6 +466,10 @@ pub enum InlineNode {
     /// the resulting diagnostic needs a position.
     Math {
         latex: String,
+        /// Whether it stands on a line of its own and in full size, as Markdown
+        /// has it between `$$`. It has no number.
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        display: bool,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         span: Option<Span>,
     },

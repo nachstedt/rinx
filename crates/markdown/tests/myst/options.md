@@ -948,3 +948,258 @@ list - 18-22
   = "a" soft ": b"
 .
 
+Math between dollar signs (+dollarmath)
+.
+a $b$ $ c $ d\$e$f\$g$ 1$h$2
+
+You pay $5 and $10.
+
+*$i*$* [$j$](/u) ![$k$](/u) `$`l$` $m`$` <http://a$b$>
+
+$n
+o$ \\$p$ $$
+
+$$q$$ r $$s
+.
+paragraph 0-1 "a $b$ $ c $ d\\$e$f\\$g$ 1$h$2"
+= "a " $ "b" " " $ " c " " d" escaped "$" "e" $ "f\\$g" " 1" $ "h" "2"
+paragraph 2-3 "You pay $5 and $10."
+= "You pay " $ "5 and " "10."
+paragraph 4-5 "*$i*$* [$j$](/u) ![$k$](/u) `$`l$` $m`$` <http://a$b$>"
+= em( $ "i*" ) " " link "/u" ""( $ "j" ) " " image "/u" ""( $ "k" ) " " ` "$" "l" $ "` " "m" ` "$" " " autolink "http://a$b$" "http://a$b$"
+paragraph 6-8 "$n\no$ \\\\$p$ $$"
+= $ "n\no" " " escaped "\\" $ "p" " $$"
+paragraph 9-10 "$$q$$ r $$s"
+= "$" $ "q" $ " r " "$s"
+.
+
+Math as a block (+dollarmath)
+.
+$$a$$
+
+$$ b
+  c
+
+$$
+
+$$
+d \$$
+
+$$e$$ f
+
+$$$$
+
+$$$g
+$$
+
+    $$h$$
+
+i
+$$
+j
+$$
+.
+math 0-1 "a"
+math 2-6 " b\n  c\n\n"
+math 7-9 "\nd \\"
+paragraph 10-11 "$$e$$ f"
+= "$" $ "e" "$ f"
+math 12-13 ""
+math 14-16 "$g\n"
+code 17-18 "$$h$$"
+paragraph 19-23 "i\n$$\nj\n$$"
+= "i" soft "$" $ "\nj\n" "$"
+.
+
+Math with a label (+dollarmath)
+.
+$$a$$ (b)
+
+$$
+c
+$$(d  e f)
+
+$$ g $$ (h)i)
+
+$$ (j)
+
+$$ k $$ ( l (m)
+
+$$ n (o)
+
+$$
+p (q)
+$$ ()
+$$
+.
+math "b" 0-1 "a"
+math "d-e-f" 2-5 "\nc\n"
+paragraph 6-7 "$$ g $$ (h)i)"
+= "$" $ " g " "$ (h)i)"
+math "j" 8-9 ""
+math "-l-(m" 10-11 " k "
+math 12-15 " n (o)\n\n"
+paragraph 15-18 "p (q)\n$$ ()\n$$"
+= "p (q)" soft "$" $ " ()\n" "$"
+.
+
+Math in other blocks (+dollarmath)
+.
+# a $b$
+
+$c$
+===
+
+> $$
+> d
+>
+> e
+> $$
+f
+
+- $$g$$
+- $$
+  h
+  $$ (i)
+- $$
+j
+  $$
+
+| $k$ | $l\|m$ |
+| --- | ------ |
+| $n | o$ |
+
+1. $$
+   p
+
+$$
+.
+heading1 0-1 "a $b$"
+= "a " $ "b"
+heading1 2-4 "$c$"
+= $ "c"
+quote 5-10
+ math 5-10 "\nd\n\ne\n"
+paragraph 10-11 "f"
+= "f"
+list - 12-20
+ item - 12-13
+  math 12-13 "g"
+ item - 13-16
+  math "i" 13-16 "\n  h\n  "
+ item - 16-20
+  math 16-19 "\nj\n  "
+table 20-23
+ row 20-21
+  cell 20-21 "$k$"
+  = $ "k"
+  cell 20-21 "$l|m$"
+  = $ "l|m"
+ row 22-23
+  cell 22-23 "$n"
+  = "$n"
+  cell 22-23 "o$"
+  = "o$"
+list 1. 24-28
+ item 1. 24-28
+  math 24-28 "\n   p\n\n"
+.
+
+Math has no labels (+dollarmath -dmath_allow_labels)
+.
+$$a$$ (b)
+
+$$
+c
+$$ (d)
+$$
+.
+paragraph 0-1 "$$a$$ (b)"
+= "$" $ "a" "$ (b)"
+math 2-6 "\nc\n$$ (d)\n"
+.
+
+Math has no spaces beside its dollar signs (+dollarmath -dmath_allow_space)
+.
+$a$ $ b$ $c $ $d
+$ e$ f$
+
+$$ g $$
+.
+paragraph 0-2 "$a$ $ b$ $c $ $d\n$ e$ f$"
+= $ "a" " $ b$ $c $ $d" soft "$ e$ f$"
+math 3-4 " g "
+.
+
+Math has no digits beside its dollar signs (+dollarmath -dmath_allow_digits)
+.
+You pay $5 and $10, or $a$1 or 1$b$ and $2$.
+.
+paragraph 0-1 "You pay $5 and $10, or $a$1 or 1$b$ and $2$."
+= "You pay $5 and " $ "10, or " "a" $ "1 or 1" "b$ and " $ "2" "."
+.
+
+Two dollar signs within a text (+dollarmath +dmath_double_inline)
+.
+a $$b$$ $$ c $ d $$ $$$$ $$e$ $$f\$$$ $g$
+
+$$h$$ i
+.
+paragraph 0-1 "a $$b$$ $$ c $ d $$ $$$$ $$e$ $$f\\$$$ $g$"
+= "a " $$ "b" " " $$ " c $ d " " $" $$ "$ " "e" $ " " $ "f\\$" $ " " "g$"
+paragraph 2-3 "$$h$$ i"
+= $$ "h" " i"
+.
+
+Two dollar signs within a text without spaces and digits (+dollarmath +dmath_double_inline -dmath_allow_space -dmath_allow_digits)
+.
+a $$ b $$ c$$d$$1 1$$e$$
+.
+paragraph 0-1 "a $$ b $$ c$$d$$1 1$$e$$"
+= "a " $$ " b " " c$" $ "d" $ "1 1" $ "e" "$"
+.
+
+Only math within a text (+dollarmath -math_block)
+.
+$$a$$
+
+$b$
+.
+paragraph 0-1 "$$a$$"
+= "$" $ "a" "$"
+paragraph 2-3 "$b$"
+= $ "b"
+.
+
+Only math as a block (+dollarmath -math_inline)
+.
+$$a$$
+
+$b$
+.
+math 0-1 "a"
+paragraph 2-3 "$b$"
+= "$b$"
+.
+
+Escaped dollar signs without escapes (+dollarmath -escape)
+.
+\$a$b$ \\$c$
+.
+paragraph 0-1 "\\$a$b$ \\\\$c$"
+= "\\$a" $ "b" " \\\\" $ "c"
+.
+
+Without either extension
+.
+$a$ \$
+
+$$
+b *c*
+$$ (d)
+.
+paragraph 0-1 "$a$ \\$"
+= "$a$ " escaped "$"
+paragraph 2-5 "$$\nb *c*\n$$ (d)"
+= "$$" soft "b " em( "c" ) soft "$$ (d)"
+.

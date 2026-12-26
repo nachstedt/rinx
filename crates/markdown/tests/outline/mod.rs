@@ -5,6 +5,7 @@
 mod markup;
 
 use markup::Markup;
+use regex::Regex;
 use rinx_markdown::{
     Alignment, Block, BlockKind, DefinitionList, Document, LinkDefinitions, List, ListKind, Syntax,
     Table, TableRow, Text, normalize_link,
@@ -63,6 +64,13 @@ impl Outline {
                 BlockKind::Fence(fence) => {
                     let opening = quoted(&format!("{}{}", fence.marker.text, fence.info.text));
                     (format!("fence {opening}"), Some(&fence.content))
+                }
+                BlockKind::Math(math) => {
+                    let label = math
+                        .label
+                        .map(|label| format!(" {}", quoted(&dashed(label.text))));
+                    let kind = format!("math{}", label.unwrap_or_default());
+                    (kind, Some(&math.content))
                 }
                 BlockKind::BlockQuote(_) => ("quote".to_string(), None),
                 BlockKind::Alert(found) => (format!("alert {:?}", found.kind).to_lowercase(), None),
@@ -178,6 +186,13 @@ fn marker(kind: ListKind) -> String {
         ListKind::Bullet(bullet) => bullet.as_char().to_string(),
         ListKind::Ordered { start, delimiter } => format!("{start}{}", delimiter.as_char()),
     }
+}
+
+/// `label` with a dash in place of each piece of whitespace, as the plugin
+/// `dollarmath` gives it.
+fn dashed(label: &str) -> String {
+    let whitespace = Regex::new(r"[\s\x1c-\x1f]+").expect("a pattern");
+    whitespace.replace_all(label, "-").into_owned()
 }
 
 /// `text` as a JSON string.

@@ -44,6 +44,8 @@ pub enum InlineKind<'a> {
     Entity(String),
     /// Text between backticks.
     Code(Code),
+    /// `$x$` or `$$x$$`.
+    Math(InlineMath),
     /// `*text*` or `_text_`, whose markers are one character each.
     Emphasis(Vec<Inline<'a>>),
     /// `**text**` or `__text__`, whose markers are two characters each.
@@ -78,6 +80,18 @@ pub struct Code {
     /// The text, with a space for each line ending, and without one space on
     /// either side if there is one on both.
     pub content: String,
+}
+
+/// Math within a text.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct InlineMath {
+    /// Whether two `$` stand on either side instead of one: it is shown on
+    /// lines of its own.
+    pub is_display: bool,
+    /// The math as written, its line endings included. It is not empty.
+    pub content: String,
+    /// Where it stands.
+    pub content_span: ZeroBasedSpan,
 }
 
 /// Text between backticks with a name before it.

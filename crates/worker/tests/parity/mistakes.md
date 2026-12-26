@@ -1,7 +1,7 @@
 --- # a note beside the dashes
 title: Mistakes
 myst:
-  enable_extensions: [dollarmath, alert, colon_fence, colon_fences, deflist, tasklist, strikethrough]
+  enable_extensions: [dollarmath, replacements, alert, colon_fence, colon_fences, deflist, tasklist, strikethrough]
   strikethrough_single_tilde: 1
   title_to_header: "ä"
   heading_slug_func: gitlab
@@ -20,6 +20,18 @@ Text with ä and 😀 before {ref}`a role` and [a link](page.md), then
 * A list item with [a footnote][^1] in it
 
   > and a quote in it, with	a tab before {py:func}`f`
+
+Money, $5 and $10, and an equation $\nonesuch{ä}$ on
+two lines $\frac{1
+}$ {eq}`nonesuch`.
+
+$$
+a = b
+
+\begin{nonesuch}
+$$ (twice)
+
+$$ c $$ (twice)
 
 | One | Two |
 | --- | --- |

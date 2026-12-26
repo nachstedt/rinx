@@ -90,7 +90,7 @@ fn parse_math_options(
 /// and trailing blank lines produce no empty equation. Each part keeps its own
 /// internal line breaks, because LaTeX is whitespace-sensitive inside an
 /// environment and `\\` row breaks span lines.
-fn split_equations(body: &[String]) -> Vec<String> {
+pub(crate) fn split_equations(body: &[String]) -> Vec<String> {
     body.split(|line| line.trim().is_empty())
         .map(|part| part.join("\n"))
         .filter(|part| !part.trim().is_empty())

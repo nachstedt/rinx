@@ -118,8 +118,8 @@ impl SlugNumbers {
 }
 
 /// The text of a heading a slug is made of: `compute_unique_slug`'s. Emphasis
-/// and links count with what they hold, but roles, images and HTML do not, nor
-/// does a line ending.
+/// and links count with what they hold, but math, roles, images and HTML do not,
+/// nor does a line ending.
 pub(super) fn slug_text(markup: &[Inline]) -> String {
     let mut text = String::new();
     push_slug_text(markup, &mut text);
@@ -142,6 +142,7 @@ fn push_slug_text(markup: &[Inline], text: &mut String) {
             InlineKind::Link(link) => push_slug_text(&link.content, text),
             InlineKind::Autolink(autolink) => text.push_str(&autolink_text(autolink)),
             InlineKind::Image(_)
+            | InlineKind::Math(_)
             | InlineKind::Role(_)
             | InlineKind::FootnoteReference(_)
             | InlineKind::Html(_)

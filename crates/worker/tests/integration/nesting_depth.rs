@@ -266,7 +266,7 @@ struct Built {
 fn parse(path: &str, text: &str) -> Parsed {
     let schema = schema();
     let extensions = "[myst]\nenable_extensions = [\"alert\", \"colon_fence\", \"deflist\", \
-                      \"strikethrough\", \"tasklist\"]\n";
+                      \"dollarmath\", \"strikethrough\", \"tasklist\"]\n";
     let config = rinx_parser::load_parser_config(extensions).expect("a valid configuration");
     let ctx = ParseCtx::with_domain(Domain::Py)
         .with_schema(&schema)

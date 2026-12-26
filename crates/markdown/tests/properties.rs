@@ -66,6 +66,9 @@ fn markdown_like() -> impl Strategy<Value = String> {
         "~ ",
         "[ ] ",
         "[x]\t",
+        "$",
+        "$$",
+        "$$ (a)",
     ]);
     let piece = prop_oneof![4 => markup.prop_map(str::to_string), 1 => "[a-c ]{0,3}"];
     let pieces = prop::collection::vec(piece, 0..40).prop_map(|pieces| pieces.concat());
@@ -79,7 +82,8 @@ fn inline_like() -> impl Strategy<Value = String> {
     let markup = prop::sample::select(vec![
         "*", "**", "_", "`", "``", "[", "![", "]", "](/u)", "](<", " \"t\")", "[a]", "[b][]", "(",
         ")", "<b c='", "'>", "<!--", "-->", "<ab:c>", "&amp;", "&#0;", "\\", "\\\n", "  \n",
-        " \n\t", "é", "\u{a0}", ".", " ", "[^", "[^a]", "[^\\]", "{r}`", "{a:b}``", "~", "~~",
+        " \n\t", "é", "\u{a0}", ".", " ", "[^", "[^a]", "[^\\]", "{r}`", "{a:b}``", "~", "~~", "$",
+        "$$", "1",
     ]);
     let piece = prop_oneof![4 => markup.prop_map(str::to_string), 1 => "[a-c]{1,3}"];
     prop::collection::vec(piece, 0..40)
@@ -134,6 +138,24 @@ fn depth(blocks: &[Block]) -> usize {
         _ => 0,
     };
     blocks.iter().map(inside).max().unwrap_or(0)
+}
+
+#[test]
+fn test_math_may_start_with_an_escaped_pipe_of_a_table() {
+    // Given — the table takes the backslash
+    for text in ["$\\|$a|b\n-|-\n", "> $\\|$a|b\n> -|-\n"] {
+        let syntax = Syntax::MYST.with(Feature::InlineMath);
+        let options = Options {
+            nesting_left: 32,
+            syntax,
+        };
+
+        // When
+        let document = parse(text, &options);
+
+        // Then
+        slices::assert_stands_in(text, &document, syntax);
+    }
 }
 
 proptest! {

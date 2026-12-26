@@ -7,8 +7,8 @@ mod plain_text;
 
 use rinx_markdown::{
     Alert, Alignment, Block, BlockKind, DefinitionList, Document, FenceCharacter, Inline,
-    InlineKind, Link, LinkDefinitions, List, ListKind, Options, Table, TableRow, Text, normalize,
-    normalize_link, normalize_link_text, parse, parse_inline,
+    InlineKind, Link, LinkDefinitions, List, ListKind, MathBlock, Options, Table, TableRow, Text,
+    normalize, normalize_link, normalize_link_text, parse, parse_inline,
 };
 
 /// The HTML of `source`, read with `options`.
@@ -79,6 +79,7 @@ impl Writer<'_> {
                     let class = name.map(|name| format!("{prefix}-{name}"));
                     self.code(class.as_deref().unwrap_or(""), &fence.content);
                 }
+                BlockKind::Math(math) => self.math(math),
                 BlockKind::BlockQuote(blocks) => {
                     self.write(&["<blockquote>\n"]);
                     self.blocks(blocks, false);
@@ -105,6 +106,20 @@ impl Writer<'_> {
                 BlockKind::TooDeep(text) => panic!("too deep: {text:?}"),
             }
         }
+    }
+
+    fn math(&mut self, math: &MathBlock) {
+        let (mut id, mut link) = (String::new(), String::new());
+        if let Some(label) = math.label {
+            let words: Vec<&str> = label.text.split_whitespace().collect();
+            let label = escaped(&words.join("-"));
+            id = format!("id=\"{label}\" ");
+            let title = "Permalink to this equation";
+            link = format!("<a href=\"#{label}\" class=\"mathlabel\" title=\"{title}\">¶</a>\n");
+        }
+        let content = escaped(math.content.joined().trim());
+        let start = format!("<div {id}class=\"math block\">\n{link}");
+        self.write(&[&start, &content, "\n</div>\n"]);
     }
 
     fn alert(&mut self, alert: &Alert) {
@@ -243,6 +258,12 @@ impl Writer<'_> {
                 }
                 InlineKind::Emphasis(content) => self.element("em", content),
                 InlineKind::Strong(content) => self.element("strong", content),
+                InlineKind::Math(math) => {
+                    let tag = if math.is_display { "div" } else { "span" };
+                    let content = escaped(math.content.trim());
+                    self.write(&["<", tag, " class=\"math inline\">", &content]);
+                    self.write(&["</", tag, ">"]);
+                }
                 InlineKind::Strikethrough(content) => self.element("s", content),
                 InlineKind::Link(link) => {
                     self.write(&["<a href=\"", &destination(link), "\"", &title(link), ">"]);

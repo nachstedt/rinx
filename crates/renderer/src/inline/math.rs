@@ -1,4 +1,4 @@
-//! Rendering the two math roles: `:math:` (inline LaTeX) and `:eq:` (a
+//! Rendering math within a text (`:math:`, or `$x$` in Markdown) and `:eq:` (a
 //! reference to a numbered equation).
 //!
 //! They sit together because they are two halves of one feature, but they are
@@ -10,23 +10,30 @@ use rinx_ast::Span;
 use rinx_index::{EquationLocation, ProjectIndex};
 
 use crate::link::LinkWriter;
-use crate::math::{MathError, MathRenderer};
+use crate::math::{MathError, MathRenderer, assemble_latex};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 use rinx_index::relative_doc_href;
 
-/// Renders a `:math:` role.
+/// Renders math within a text, on a line of its own if `is_display`.
 ///
 /// The wrapper span carries Sphinx's class names so a borrowed theme styles
 /// inline math the same way it styles a display equation.
 pub(super) fn render_inline_math(
     html: &mut String,
     latex: &str,
+    is_display: bool,
     span: Option<Span>,
     math: &MathRenderer,
     math_errors: &mut Vec<MathError>,
 ) {
     html.push_str("<span class=\"math notranslate nohighlight\">");
-    match math.to_html(latex, MathDisplay::Inline) {
+    let html_of_math = if is_display {
+        let latex = assemble_latex(&[latex.to_string()]);
+        math.to_html_within_text(&latex, MathDisplay::Block)
+    } else {
+        math.to_html_within_text(latex, MathDisplay::Inline)
+    };
+    match html_of_math {
         Ok(mathml) => html.push_str(&mathml),
         Err(failure) => {
             html.push_str(&failure.html);
@@ -146,7 +153,7 @@ mod tests {
         let mut errors = Vec::new();
 
         // When
-        render_inline_math(&mut html, "a + b", None, &math, &mut errors);
+        render_inline_math(&mut html, "a + b", false, None, &math, &mut errors);
 
         // Then
         assert!(
@@ -159,6 +166,36 @@ mod tests {
     }
 
     #[test]
+    fn test_render_inline_math_on_a_line_of_its_own() {
+        // Given
+        let (math, mut errors) = (MathRenderer::new(), Vec::new());
+        let mut html = String::new();
+
+        // When — two rows need an environment around them
+        render_inline_math(&mut html, r"a \\ b", true, None, &math, &mut errors);
+
+        // Then
+        assert_eq!(errors, []);
+        assert!(html.contains("<math display=\"block\">"), "{html}");
+        assert!(html.contains("<mtr>"), "{html}");
+    }
+
+    #[test]
+    fn test_a_faulty_formula_of_two_dollar_signs_stays_within_its_text() {
+        // Given
+        let (math, mut errors) = (MathRenderer::new(), Vec::new());
+        let mut html = String::new();
+
+        // When
+        render_inline_math(&mut html, r"\nonesuch", true, None, &math, &mut errors);
+
+        // Then
+        assert_eq!(errors.len(), 1);
+        assert!(html.contains("<span class=\"math-error\""), "{html}");
+        assert!(!html.contains("<p"), "{html}");
+    }
+
+    #[test]
     fn test_render_inline_math_reports_invalid_latex_and_keeps_the_source() {
         // Given LaTeX the backend rejects
         let mut html = String::new();
@@ -167,7 +204,7 @@ mod tests {
         let span = Some(Span::new(Position::new(4, 2), Position::new(4, 7)));
 
         // When
-        render_inline_math(&mut html, r"\frac{1}{2", span, &math, &mut errors);
+        render_inline_math(&mut html, r"\frac{1}{2", false, span, &math, &mut errors);
 
         // Then the reader still sees the source, and the author gets a placed warning
         assert!(html.contains(r"\frac{1}{2"), "{html}");

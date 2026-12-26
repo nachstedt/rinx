@@ -3,8 +3,8 @@
 
 use super::state::State;
 use super::{
-    autolink, backticks, build, emphasis, entity, escape, html_inline, link, myst_role, newline,
-    strikethrough,
+    autolink, backticks, build, emphasis, entity, escape, html_inline, link, math_inline,
+    myst_role, newline, strikethrough,
 };
 use crate::definitions::LinkDefinitions;
 use crate::inline_tree::Inlines;
@@ -63,6 +63,7 @@ pub(super) fn read_token(state: &mut State, byte: u8) {
         b'\\' if syntax.has(Feature::Escape) => escape::read(state),
         b'{' if syntax.has(Feature::Role) && myst_role::read(state) => {}
         b'`' if syntax.has(Feature::Code) => backticks::read(state),
+        b'$' if syntax.has(Feature::InlineMath) && math_inline::read(state) => {}
         b'*' | b'_' if syntax.has(Feature::Emphasis) => emphasis::read(state),
         b'~' if syntax.has(Feature::Strikethrough) => strikethrough::read(state),
         b'[' | b'!' => link::open(state),
@@ -79,12 +80,12 @@ pub(super) fn read_token(state: &mut State, byte: u8) {
 const fn starts_markup(byte: u8) -> bool {
     matches!(
         byte,
-        b'\n' | b'\\' | b'{' | b'`' | b'*' | b'_' | b'~' | b'[' | b'!' | b']' | b'<' | b'&'
+        b'\n' | b'\\' | b'{' | b'`' | b'$' | b'*' | b'_' | b'~' | b'[' | b'!' | b']' | b'<' | b'&'
     )
 }
 
 /// [`starts_markup`] for each byte: a look at a table is faster than up to
-/// twelve comparisons, and most bytes of a text are asked about.
+/// thirteen comparisons, and most bytes of a text are asked about.
 static STARTS_MARKUP: [bool; 256] = {
     let mut table = [false; 256];
     let mut byte = 0;
@@ -224,7 +225,7 @@ mod tests {
     #[test]
     fn test_text_length_ends_at_the_next_markup() {
         // Given / When / Then
-        assert_eq!(text_length("é$ *"), 4);
+        assert_eq!(text_length("é# *"), 4);
         assert_eq!(text_length("ab"), 2);
     }
 
@@ -234,7 +235,7 @@ mod tests {
         let bytes: Vec<u8> = (0..=255).filter(|&byte| starts_markup(byte)).collect();
 
         // Then
-        assert_eq!(bytes, b"\n!&*<[\\]_`{~");
+        assert_eq!(bytes, b"\n!$&*<[\\]_`{~");
         for byte in 0..=255 {
             assert_eq!(STARTS_MARKUP[usize::from(byte)], starts_markup(byte));
         }

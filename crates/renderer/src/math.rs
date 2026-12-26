@@ -83,19 +83,132 @@ impl MathRenderer {
     /// `rinx_analyzer`'s `number_equations`). Letting both count would
     /// produce two disagreeing sets of numbers on one page.
     pub(crate) fn to_html(&self, latex: &str, display: MathDisplay) -> Result<String, MathFailure> {
-        match self.converter.convert_with_local_state(latex, display) {
-            Ok(result) => Ok(result.mathml),
-            Err(error) => Err(MathFailure {
-                html: error.to_html(latex, display, Some("math-error")),
-                message: error.error_message(),
-            }),
+        convert(&self.converter, latex, display, display)
+    }
+
+    /// The same for a formula that stands within a text, whatever its size.
+    pub(crate) fn to_html_within_text(
+        &self,
+        latex: &str,
+        display: MathDisplay,
+    ) -> Result<String, MathFailure> {
+        convert(&self.converter, latex, display, MathDisplay::Inline)
+    }
+}
+
+/// What `converter` makes of `latex`, drawn as `display` says. What it rejects
+/// is shown in an element that may stand at `place`: a `<p>` may not within a
+/// text.
+fn convert(
+    converter: &LatexToMathML,
+    latex: &str,
+    display: MathDisplay,
+    place: MathDisplay,
+) -> Result<String, MathFailure> {
+    match converter.convert_with_local_state(latex, display) {
+        Ok(result) => Ok(result.mathml),
+        Err(error) => Err(MathFailure {
+            html: error.to_html(latex, place, Some("math-error")),
+            message: error.error_message(),
+        }),
+    }
+}
+
+/// Joins the parts of a math body into the single LaTeX string the backend is
+/// given, following `sphinx.ext.mathjax`'s `html_visit_displaymath`.
+///
+/// Two rules, both about alignment. A part containing `\\` holds several
+/// aligned lines, so it is wrapped in an alignment environment; and when there
+/// is more than one part, the whole body is wrapped in one so the separate
+/// equations line up with each other, joined by `\\`.
+///
+/// Sphinx uses `\begin{split}` for the first of those. `split` is not a
+/// environment the `MathML` backend implements, so `aligned` — which produces the
+/// same alignment and is implemented — is used for both. This is the one
+/// deliberate divergence from Sphinx's LaTeX assembly.
+pub(crate) fn assemble_latex(parts: &[String]) -> String {
+    let aligned = |part: &String| {
+        if part.contains("\\\\") {
+            format!("\\begin{{aligned}}{part}\\end{{aligned}}")
+        } else {
+            part.clone()
         }
+    };
+
+    if parts.len() > 1 {
+        let joined = parts.iter().map(aligned).collect::<Vec<_>>().join("\\\\");
+        format!("\\begin{{aligned}}{joined}\\end{{aligned}}")
+    } else {
+        parts.first().map(aligned).unwrap_or_default()
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_assemble_latex_leaves_a_single_plain_equation_alone() {
+        // Given one equation with no alignment marks
+        let parts = vec!["a = b".to_string()];
+
+        // When
+        let latex = assemble_latex(&parts);
+
+        // Then nothing is wrapped around it
+        assert_eq!(latex, "a = b");
+    }
+
+    #[test]
+    fn test_assemble_latex_wraps_a_single_part_containing_a_row_break() {
+        // Given one equation holding two aligned lines
+        let parts = vec![r"a &= b \\ c &= d".to_string()];
+
+        // When
+        let latex = assemble_latex(&parts);
+
+        // Then it gains an alignment environment
+        assert_eq!(latex, r"\begin{aligned}a &= b \\ c &= d\end{aligned}");
+    }
+
+    #[test]
+    fn test_assemble_latex_joins_several_parts_into_one_alignment() {
+        // Given two separate equations
+        let parts = vec!["a = b".to_string(), "c = d".to_string()];
+
+        // When
+        let latex = assemble_latex(&parts);
+
+        // Then they are aligned with each other, separated by a row break
+        assert_eq!(latex, r"\begin{aligned}a = b\\c = d\end{aligned}");
+    }
+
+    #[test]
+    fn test_assemble_latex_wraps_each_multiline_part_and_the_whole_body() {
+        // Given two equations, one of which is itself multi-line
+        let parts = vec![r"a &= b \\ a &= c".to_string(), "d = e".to_string()];
+
+        // When
+        let latex = assemble_latex(&parts);
+
+        // Then the inner part keeps its own alignment inside the outer one
+        assert_eq!(
+            latex,
+            r"\begin{aligned}\begin{aligned}a &= b \\ a &= c\end{aligned}\\d = e\end{aligned}"
+        );
+    }
+
+    #[test]
+    fn test_assemble_latex_returns_nothing_for_an_empty_body() {
+        // Given no equations at all
+        let parts: Vec<String> = Vec::new();
+
+        // When
+        let latex = assemble_latex(&parts);
+
+        // Then
+        assert_eq!(latex, "");
+    }
 
     #[test]
     fn test_to_html_renders_inline_math_without_a_display_attribute() {
@@ -195,6 +308,33 @@ mod tests {
         );
         assert!(failure.html.contains(r"\frac{1}{2"), "{}", failure.html);
         assert!(failure.html.contains("math-error"), "{}", failure.html);
+    }
+
+    #[test]
+    fn test_a_faulty_formula_is_shown_in_an_element_that_may_stand_there() {
+        // Given
+        let renderer = MathRenderer::new();
+        let (inline, block) = (MathDisplay::Inline, MathDisplay::Block);
+
+        // When
+        let faulty = [
+            renderer.to_html(r"\bogus", inline),
+            renderer.to_html(r"\bogus", block),
+            renderer.to_html_within_text(r"\bogus", inline),
+            renderer.to_html_within_text(r"\bogus", block),
+        ];
+
+        // Then
+        let elements = faulty.map(|shown| {
+            let html = shown.expect_err("an unknown command should fail").html;
+            html.split(' ').next().map(str::to_string)
+        });
+        let elements = elements.each_ref().map(Option::as_deref);
+        let span = Some("<span");
+        assert_eq!(elements, [span, Some("<p"), span, span]);
+        let large = renderer.to_html_within_text("x", block);
+        let large = large.expect("valid LaTeX should convert");
+        assert!(large.starts_with("<math display=\"block\">"), "{large}");
     }
 
     #[test]

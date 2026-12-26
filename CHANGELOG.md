@@ -29,8 +29,9 @@ incompatible ways.
   `number_code_blocks` and `title_to_header`, and a page sets its own under `myst:`
   in its front matter. `enable_extensions` turns on `alert` (`> [!NOTE]`),
   `colon_fence` (`:::{note}`, with `colon_fence_exact_match`), `deflist`,
-  `strikethrough` (`~~old~~`, with `strikethrough_single_tilde`) and `tasklist`
-  (`- [ ] todo`, with `enable_checkboxes`).
+  `strikethrough` (`~~old~~`, with `strikethrough_single_tilde`), `tasklist`
+  (`- [ ] todo`, with `enable_checkboxes`) and `dollarmath` (`$x^2$` and
+  `$$x^2$$ (label)`, with the `dmath_*` settings).
 - `:parser:` of `.. include::` and `{include}`, so that a page can include a file
   of the other format: `:parser: myst` or `:parser: rst`.
   `include.unknown-parser` reports a name that is neither.

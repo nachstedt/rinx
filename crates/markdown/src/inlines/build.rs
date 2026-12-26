@@ -12,7 +12,8 @@ use super::link::{Target, Written};
 use super::state::{LinkKind, Token, TokenKind};
 use crate::definitions::LinkTitle;
 use crate::inline_tree::{
-    self, Autolink, Code, Inline, InlineKind, Inlines, Link, LinkDestination, LinkTarget,
+    self, Autolink, Code, Inline, InlineKind, InlineMath, Inlines, Link, LinkDestination,
+    LinkTarget,
 };
 use crate::text::{TextPositions, ZeroBasedPosition, ZeroBasedSpan};
 
@@ -143,6 +144,17 @@ impl<'a> Builder<'_, 'a> {
                 marker,
                 content: backticks::content(written, marker),
             }),
+            TokenKind::Math(marker) => {
+                let content = range.start + marker..range.end - marker;
+                let Some(content_span) = self.span(content.clone()) else {
+                    return;
+                };
+                InlineKind::Math(InlineMath {
+                    is_display: marker > 1,
+                    content: self.source[content].to_string(),
+                    content_span,
+                })
+            }
             TokenKind::Role { name, marker } => {
                 let name = range.start + 1..range.start + 1 + name;
                 let content = name.end + 1 + marker..range.end - marker;

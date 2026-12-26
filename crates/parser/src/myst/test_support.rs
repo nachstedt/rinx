@@ -17,7 +17,7 @@ pub(super) fn parse_with(settings: &str, text: &str) -> Parsed {
 /// `text`, a Markdown document, read with every extension.
 fn parse_extended(text: &str) -> Parsed {
     let extensions = "enable_extensions = [\"alert\", \"colon_fence\", \"deflist\", \
-                      \"strikethrough\", \"tasklist\"]\n";
+                      \"dollarmath\", \"strikethrough\", \"tasklist\"]\n";
     parse_with(extensions, text)
 }
 
@@ -45,7 +45,17 @@ pub(super) fn inlines(source: &str) -> Vec<InlineNode> {
 /// The markup of the first block of the document `source` at `path`, a
 /// paragraph, without its places.
 pub(super) fn paragraph_of(path: &str, source: &str) -> Vec<InlineNode> {
-    let mut nodes = match parse_document(path, source).nodes.into_iter().next() {
+    first_paragraph(parse_document(path, source).nodes)
+}
+
+/// What [`inlines`] gives for a document read with every extension.
+pub(super) fn extended_inlines(source: &str) -> Vec<InlineNode> {
+    first_paragraph(extended(source))
+}
+
+/// The markup of the first of `nodes`, a paragraph, without its places.
+fn first_paragraph(nodes: Vec<Node>) -> Vec<InlineNode> {
+    let mut nodes = match nodes.into_iter().next() {
         Some(Node::Paragraph { content, .. }) => content,
         node => panic!("a paragraph: {node:?}"),
     };
