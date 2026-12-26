@@ -347,6 +347,8 @@ Directives
    * - :doc:`Equations <features/media/math>` (``.. math::``)
      - 🔶
      - - ``math_number_all`` and ``math_numfig`` are not supported.
+       - LaTeX nests at most 32 levels deep, a ``\frac{}{}`` counting as two; a
+         formula nested deeper is reported and shown as written.
    * - .. _compatibility-autodoc:
 
        autodoc (``.. automodule::``, ``.. autofunction::``, …)

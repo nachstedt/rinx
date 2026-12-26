@@ -93,6 +93,23 @@ number from rinx though it has no label. The
 `.ast` says so with `is_numbered`. No label means that nothing outside the page can
 name it, so its number is not in the index: the page asks `DocumentAnchors` again.
 
+### A formula has a limit to its nesting
+
+`math-core` recurses at each brace, argument, environment and script and has no
+limit, so a formula nested deeply enough overflows the stack and aborts the build or
+the language server. A debug build takes 28 KB for each level: 74 braces fill the
+2 MiB of a worker thread. `crates/renderer/src/math/nesting.rs` therefore reads the
+formula first, without recursion, and refuses one that nests more than 32 levels deep
+(`math.invalid-latex`, with the LaTeX shown). The deepest one in the documentation of
+rinx and MyST-Parser nests 3. The number of brackets, closed or not, and of commands in a
+row is limited as well: `math-core` recurses there too, and takes twice the time for each
+bracket that is not closed.
+
+This needs to know which commands take arguments (`meaning.rs`), and what the
+macros of the formula write (`tokens.rs`). **An update of `math-core` that adds a
+command with an argument needs it added there.** A larger stack for the conversion was
+no alternative: it moves the limit without setting one.
+
 ### A `Directive` carries a span
 
 `Directive::Math` is the first `Directive` variant with a `span`. Every
