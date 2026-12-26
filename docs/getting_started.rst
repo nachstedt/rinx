@@ -31,48 +31,65 @@ To follow an unreleased commit instead, override it with the repository:
 A first site
 ------------
 
-Write two documents, in reStructuredText or in :ref:`Markdown
-<features-markdown>`. ``index.rst`` is the root of the site, and its toctree
-pulls in the second one:
+Write two documents. Each can be in reStructuredText, with a name that ends in
+``.rst``, or in :ref:`Markdown <features-markdown>`, with one that ends in ``.md``. The
+first, ``index.rst`` or ``index.md``, is the root of the site, and its toctree pulls in
+the second one:
 
-.. code-block:: rst
+.. markup-example::
+   :no-result:
 
-   Welcome
-   =======
+   .. rst-example::
 
-   An introduction, and a link to :ref:`the guide <guide>`.
+      Welcome
+      =======
 
-   .. toctree::
+      An introduction, and a link to :ref:`the guide <guide>`.
 
+      .. toctree::
+
+         guide
+
+   .. myst-example::
+
+      # Welcome
+
+      An introduction, and a link to {ref}`the guide <guide>`.
+
+      ```{toctree}
       guide
+      ```
 
-.. code-block:: rst
+The second one is ``guide.rst`` or ``guide.md``:
 
-   .. _guide:
+.. markup-example::
+   :no-result:
 
-   Guide
-   =====
+   .. rst-example::
 
-   Some prose, and a code block:
+      .. _guide:
 
-   .. code-block:: python
+      Guide
+      =====
 
+      Some prose, and a code block:
+
+      .. code-block:: python
+
+         print("Hello from rinx")
+
+   .. myst-example::
+
+      (guide)=
+      # Guide
+
+      Some prose, and a code block:
+
+      ```python
       print("Hello from rinx")
+      ```
 
-The guide could as well be a file ``guide.md``:
-
-.. code-block:: markdown
-
-   (guide)=
-   # Guide
-
-   Some prose, and a code block:
-
-   ```python
-   print("Hello from rinx")
-   ```
-
-Then declare them in a ``BUILD.bazel`` next to them:
+Then declare them in a ``BUILD.bazel`` next to them, under the names you gave them:
 
 .. code-block:: python
 
@@ -80,7 +97,7 @@ Then declare them in a ``BUILD.bazel`` next to them:
 
    rinx_library(
        name = "docs",
-       srcs = ["index.rst", "guide.rst"],
+       srcs = ["index.rst", "guide.rst"],  # or "index.md", "guide.md"
    )
 
    rinx_site(
@@ -159,7 +176,7 @@ Where to go next
 ----------------
 
 - :ref:`rules` lists every attribute of the four rules. Among them are
-  ``parse_data`` for the files ``.. include::`` reads, ``images``,
+  ``parse_data`` for the files that ``include`` reads, ``images``,
   ``diagrams = True`` for PlantUML, and doctests.
 - :ref:`features` shows everything you can write, and :ref:`compatibility` lists
   it all in one table.

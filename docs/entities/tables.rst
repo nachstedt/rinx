@@ -3,15 +3,25 @@
 Tables and filters
 ==================
 
-``.. entity-table::`` lists entities from the whole site, wherever they are
-written. ``.. needtable::`` is the name of sphinx-needs for it.
+The ``entity-table`` directive lists entities from the whole site, wherever they are
+written. ``needtable`` is the name of sphinx-needs for it.
 
-.. rst-example::
+.. markup-example::
 
-   .. entity-table::
+   .. rst-example::
+
+      .. entity-table::
+         :filter: type == "req" and status != "closed"
+         :columns: id, title, status, verified_by
+         :sort: title
+
+   .. myst-example::
+
+      ```{entity-table}
       :filter: type == "req" and status != "closed"
       :columns: id, title, status, verified_by
       :sort: title
+      ```
 
 Options
 -------
@@ -22,27 +32,41 @@ Options
 
    * - Option
      - Effect
-   * - ``:filter:``
+   * - ``filter``
      - Which entities to list. Without it, all of them.
-   * - ``:columns:``
+   * - ``columns``
      - The fields to show. Without it, ``id``, ``type`` and ``title``.
-   * - ``:sort:``
+   * - ``sort``
      - The field to sort by. Without it, the id.
-   * - ``:widths:``, ``:colwidths:``
+   * - ``widths``, ``colwidths``
      - The widths of the columns, relative to each other. The two are the same.
-   * - ``:width:``, ``:align:``, ``:class:``, ``:name:``
+   * - ``width``, ``align``, ``class``, ``name``
      - As on every :doc:`table <../features/tables/index>`.
 
-.. rst-example::
+.. markup-example::
 
-   .. entity-table::
-      :filter: "safety" in tags
+   .. rst-example::
+
+      .. entity-table::
+         :filter: "safety" in tags
+         :columns: title, owner, tags
+         :sort: owner
+         :colwidths: 60, 20, 20
+         :name: safety-first
+
+      See :ref:`safety-first`.
+
+   .. myst-example::
+
+      ```{entity-table}
+      :filter: '"safety" in tags'
       :columns: title, owner, tags
       :sort: owner
       :colwidths: 60, 20, 20
       :name: safety-first
+      ```
 
-   See :ref:`safety-first`.
+      See {ref}`safety-first`.
 
 Ids and titles link to the entity, and connections link to the entities they
 lead to. A table without a single entity shows its headings and gets a warning.
@@ -52,7 +76,7 @@ lead to. A table without a single entity shows its headings and gets a warning.
 Fields
 ------
 
-Columns, filters and ``:sort:`` use the same names: those of the attributes,
+Columns, filters and ``sort`` use the same names: those of the attributes,
 relations and back-links that the :doc:`schema <schema>` declares, and five that every
 entity has.
 
@@ -110,11 +134,23 @@ charts, diagrams, updates and imports.
 Values are texts in double or single quotes, whole numbers, ``True`` and
 ``False``.
 
-.. rst-example::
+In Markdown, an option whose value starts with a quotation mark needs another kind of
+quotation marks around it: ``:filter: '"motor" in tags'``.
 
-   .. entity-table::
+.. markup-example::
+
+   .. rst-example::
+
+      .. entity-table::
+         :filter: type == "req" and not verified_by
+         :columns: id, title, owner
+
+   .. myst-example::
+
+      ```{entity-table}
       :filter: type == "req" and not verified_by
       :columns: id, title, owner
+      ```
 
 A filter that rinx cannot read gets a warning that names the problem, and the
 table then lists everything. These are not supported:
@@ -144,13 +180,13 @@ Differences from sphinx-needs
 -----------------------------
 
 - Filters are not Python but the language above.
-- Rows are sorted by id unless you write ``:sort:``.
-- ``:style:`` can only be ``table``; ``datatables`` is refused.
-- ``:show_filters:``, ``:show_parts:``, ``:filter-func:``,
-  ``:filter_warning:``, ``:cypher:``, ``:export_id:``, ``:max_items:``,
-  ``:page_size:``, ``:sort_by:``, ``:style_row:``, ``:style_col:``, ``:tags:``,
-  ``:status:`` and ``:types:`` are not supported.
-- There is no ``.. needlist::``.
+- Rows are sorted by id unless you write ``sort``.
+- ``style`` can only be ``table``; ``datatables`` is refused.
+- ``show_filters``, ``show_parts``, ``filter-func``,
+  ``filter_warning``, ``cypher``, ``export_id``, ``max_items``,
+  ``page_size``, ``sort_by``, ``style_row``, ``style_col``, ``tags``,
+  ``status`` and ``types`` are not supported.
+- There is no ``needlist`` directive.
 
 See also
 --------

@@ -3,42 +3,79 @@
 Sequence diagrams
 =================
 
-``.. entity-sequence::`` follows the messages that entities send each other, and
-draws them in order. ``.. needsequence::`` is the name of sphinx-needs for it.
+The ``entity-sequence`` directive follows the messages that entities send each other, and
+draws them in order. ``needsequence`` is the name of sphinx-needs for it.
 
 It needs two types of entity: those that send, and the messages. A sender names
 its messages, and a message names its receivers, with a relation of the same
 name:
 
-.. rst-example::
+.. markup-example::
 
-   .. component:: Control panel
+   .. rst-example::
+
+      .. component:: Control panel
+         :id: COMP_PANEL
+         :calls: MSG_START
+
+      .. message:: start
+         :id: MSG_START
+         :calls: COMP_PRESS
+
+      .. component:: Press
+         :id: COMP_PRESS
+         :calls: MSG_CHECK, MSG_RUN
+         :stops: MSG_OFF
+
+      .. message:: lid closed?
+         :id: MSG_CHECK
+         :calls: COMP_SWITCH
+
+   .. myst-example::
+
+      ```{component} Control panel
       :id: COMP_PANEL
       :calls: MSG_START
+      ```
 
-   .. message:: start
+      ```{message} start
       :id: MSG_START
       :calls: COMP_PRESS
+      ```
 
-   .. component:: Press
+      ```{component} Press
       :id: COMP_PRESS
       :calls: MSG_CHECK, MSG_RUN
       :stops: MSG_OFF
+      ```
 
-   .. message:: lid closed?
+      ```{message} lid closed?
       :id: MSG_CHECK
       :calls: COMP_SWITCH
+      ```
 
 Begin at one of them, and name the relation to follow:
 
-.. rst-example::
+.. markup-example::
 
-   .. entity-sequence:: Pressing apples
+   .. rst-example::
+
+      .. entity-sequence:: Pressing apples
+         :start: COMP_PANEL
+         :relations: calls
+         :name: pressing
+
+      Every button of :ref:`pressing` is red.
+
+   .. myst-example::
+
+      ```{entity-sequence} Pressing apples
       :start: COMP_PANEL
       :relations: calls
       :name: pressing
+      ```
 
-   Every button of :ref:`pressing` is red.
+      Every button of {ref}`pressing` is red.
 
 .. dropdown:: The other components and messages
 
@@ -82,57 +119,84 @@ Options
 
    * - Option
      - Effect
-   * - ``:start:``
+   * - ``start``
      - Where to begin. Separate several ids by ``,`` or ``;``. Always needed.
-   * - ``:relations:``
-     - The relations to follow. Always needed. ``:link_types:`` is the name of
+   * - ``relations``
+     - The relations to follow. Always needed. ``link_types`` is the name of
        sphinx-needs for it.
-   * - ``:filter:``
+   * - ``filter``
      - Which receivers to draw. The others get no message and send none.
-   * - ``:max-items:``
+   * - ``max-items``
      - How many messages to draw at most. ``0`` draws all of them.
-       ``:max_items:`` is the name of sphinx-needs for it.
-   * - ``:caption:``
-     - The caption, instead of the text after the ``::``.
-   * - ``:config:``, ``:debug:``
+       ``max_items`` is the name of sphinx-needs for it.
+   * - ``caption``
+     - The caption, instead of the argument of the directive.
+   * - ``config``, ``debug``
      - As on a :doc:`flowchart <flowcharts>`.
-   * - ``:name:``, ``:align:``, ``:width:``, ``:scale:``, ``:class:``
+   * - ``name``, ``align``, ``width``, ``scale``, ``class``
      - As on every :ref:`diagram <diagrams>`.
 
-.. rst-example::
+.. markup-example::
 
-   .. entity-sequence:: Lid opened
+   .. rst-example::
+
+      .. entity-sequence:: Lid opened
+         :start: COMP_PRESS
+         :relations: stops
+
+      .. entity-sequence:: Pressing without a motor
+         :start: COMP_PANEL
+         :relations: calls
+         :filter: id != "COMP_MOTOR"
+
+   .. myst-example::
+
+      ```{entity-sequence} Lid opened
       :start: COMP_PRESS
       :relations: stops
+      ```
 
-   .. entity-sequence:: Pressing without a motor
+      ```{entity-sequence} Pressing without a motor
       :start: COMP_PANEL
       :relations: calls
       :filter: id != "COMP_MOTOR"
+      ```
 
-If ``:max-items:`` cuts a diagram short, a line below it says so, and you get a
+If ``max-items`` cuts a diagram short, a line below it says so, and you get a
 warning. :doc:`Silence it <../features/problems/noqa>` if that is what you want:
 
-.. rst-example::
+.. markup-example::
 
-   .. noqa: entity-sequence.truncated
+   .. rst-example::
 
-   .. entity-sequence::
+      .. noqa: entity-sequence.truncated
+
+      .. entity-sequence::
+         :start: COMP_PANEL
+         :relations: calls
+         :max-items: 2
+
+   .. myst-example::
+
+      % noqa: entity-sequence.truncated
+
+      ```{entity-sequence}
       :start: COMP_PANEL
       :relations: calls
       :max-items: 2
+      ```
 
 Differences from sphinx-needs
 -----------------------------
 
-- ``:relations:`` is always needed.
+- ``relations`` is always needed.
 - With several starts, nothing is drawn twice.
 - Every participant is shown with its title, not its id.
 - A start that does not exist gets a warning. The others are still drawn.
-- ``:show_filters:``, ``:show_legend:``, ``:show_link_names:``,
-  ``:highlight:``, ``:filter-func:``, ``:sort_by:``, ``:export_id:``,
-  ``:filter_warning:``, ``:height:``, ``:engine:``, ``:tags:``, ``:status:`` and
-  ``:types:`` are not supported.
+- ``show_filters``, ``show_legend``, ``show_link_names``,
+  ``highlight``, ``filter-func``, ``sort_by``, ``export_id``,
+  ``filter_warning``, ``height``, ``engine``, ``tags``, ``status`` and
+  ``types`` are not supported.
 
 See also
 --------

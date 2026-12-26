@@ -3,21 +3,37 @@
 Updating entities
 =================
 
-``.. entity-update::`` changes entities that are written elsewhere, even in
-another document. The text says why. ``.. needextend::`` is the name of
+The ``entity-update`` directive changes entities that are written elsewhere, even in
+another document. The text says why. ``needextend`` is the name of
 sphinx-needs for it.
 
-.. rst-example::
+.. markup-example::
 
-   .. req:: The press can be moved by one person
+   .. rst-example::
+
+      .. req:: The press can be moved by one person
+         :id: REQ_WHEELS
+         :owner: workshop
+         :tags: comfort, winter
+
+      .. entity-update:: REQ_WHEELS
+         :status: closed
+
+         It has wheels since Tuesday.
+
+   .. myst-example::
+
+      ```{req} The press can be moved by one person
       :id: REQ_WHEELS
       :owner: workshop
       :tags: comfort, winter
+      ```
 
-   .. entity-update:: REQ_WHEELS
+      ```{entity-update} REQ_WHEELS
       :status: closed
 
       It has wheels since Tuesday.
+      ```
 
 Everything on the site now sees the new value: the entity itself, tables,
 charts, diagrams and back-links. The old value is not lost: the entity shows
@@ -45,26 +61,53 @@ What to change
 
 This works for attributes and for relations:
 
-.. rst-example::
+.. markup-example::
 
-   .. impl:: Lid watcher, second edition
+   .. rst-example::
+
+      .. impl:: Lid watcher, second edition
+         :id: IMPL_002
+         :module: press.lid_two
+
+      .. entity-update:: REQ_WHEELS
+         :+tags: garden
+         :-tags: winter
+
+         We press in summer.
+
+      .. entity-update:: SPEC_LID
+         :+implemented_by: IMPL_002
+
+         The first edition believed every wasp.
+
+      .. entity-table::
+         :filter: id == "REQ_WHEELS" or id == "SPEC_LID"
+         :columns: id, status, tags, implemented_by
+
+   .. myst-example::
+
+      ```{impl} Lid watcher, second edition
       :id: IMPL_002
       :module: press.lid_two
+      ```
 
-   .. entity-update:: REQ_WHEELS
+      ```{entity-update} REQ_WHEELS
       :+tags: garden
       :-tags: winter
 
       We press in summer.
+      ```
 
-   .. entity-update:: SPEC_LID
+      ```{entity-update} SPEC_LID
       :+implemented_by: IMPL_002
 
       The first edition believed every wasp.
+      ```
 
-   .. entity-table::
+      ```{entity-table}
       :filter: id == "REQ_WHEELS" or id == "SPEC_LID"
       :columns: id, status, tags, implemented_by
+      ```
 
 Many at once
 ------------
@@ -72,15 +115,29 @@ Many at once
 Instead of an id, give a :ref:`filter <entity-filters>`. All entities that it
 selects are changed.
 
-.. rst-example::
+.. markup-example::
 
-   .. spec:: Wheels with brakes
+   .. rst-example::
+
+      .. spec:: Wheels with brakes
+         :id: SPEC_BRAKES
+
+      .. entity-update:: type == "spec" and status == "draft"
+         :status: approved
+
+         Everything was approved at the harvest festival.
+
+   .. myst-example::
+
+      ```{spec} Wheels with brakes
       :id: SPEC_BRAKES
+      ```
 
-   .. entity-update:: type == "spec" and status == "draft"
+      ```{entity-update} type == "spec" and status == "draft"
       :status: approved
 
       Everything was approved at the harvest festival.
+      ```
 
 A filter that selects nothing gets a warning, unless you write
 ``:strict: false``.
@@ -96,7 +153,7 @@ What cannot be changed
 Hiding the updates
 ------------------
 
-The site's ``rinx.toml`` can hide the boxes that ``.. entity-update::`` draws.
+The site's ``rinx.toml`` can hide the boxes that ``entity-update`` draws.
 The changes are made all the same.
 
 .. code-block:: toml

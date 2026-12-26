@@ -56,28 +56,50 @@ Writing references
 
 Nothing has to change: a role searches this site first and then every declared
 inventory, in the order ``inventories`` lists them. The one exception is
-``:doc:``, which — as in Sphinx, whose ``intersphinx_disabled_reftypes`` leaves
+``doc``, which — as in Sphinx, whose ``intersphinx_disabled_reftypes`` leaves
 ``std:doc`` out by default — searches the inventories only when written with
-the ``:external:`` prefix below.
+the ``external`` prefix below.
 
-.. code-block:: rst
+.. markup-example::
+   :no-result:
 
-   :py:class:`dict`, :func:`len`, :term:`bytecode`, :option:`-O`
-   :ref:`tut-intro`                  — shows the title Python gives the label
-   :ref:`the tutorial <tut-intro>`   — an explicit title still wins
-   :any:`dict`                       — any entry type; the first inventory listing it wins
+   .. rst-example::
+
+      :py:class:`dict`, :func:`len`, :term:`bytecode`, :option:`-O`
+      :ref:`tut-intro`                  — shows the title Python gives the label
+      :ref:`the tutorial <tut-intro>`   — an explicit title still wins
+      :any:`dict`                       — any entry type; the first inventory listing it wins
+
+   .. myst-example::
+
+      {py:class}`dict`, {func}`len`, {term}`bytecode`, {option}`-O`
+      {ref}`tut-intro`                  — shows the title Python gives the label
+      {ref}`the tutorial <tut-intro>`   — an explicit title still wins
+      {any}`dict`                       — any entry type; the first inventory listing it wins
+
+Markdown can also link with ``inv:``, see :ref:`markdown-links`.
 
 To pick an inventory, or to skip this site, as in Sphinx:
 
-.. code-block:: rst
+.. markup-example::
+   :no-result:
 
-   :ref:`python:tut-intro`             — a `name:` prefix, tried after the target as written
-   :external:py:class:`dict`           — any inventory, never this site
-   :external+python:ref:`tut-intro`    — the `python` inventory only
-   :external:doc:`tutorial/index`      — a page, named as the inventory lists it
+   .. rst-example::
 
-``:external:`` works on ``:ref:``, ``:doc:``, ``:term:``, ``:option:``,
-``:any:`` and every domain role. An external ``:doc:`` target is the other
+      :ref:`python:tut-intro`             — a `name:` prefix, tried after the target as written
+      :external:py:class:`dict`           — any inventory, never this site
+      :external+python:ref:`tut-intro`    — the `python` inventory only
+      :external:doc:`tutorial/index`      — a page, named as the inventory lists it
+
+   .. myst-example::
+
+      {ref}`python:tut-intro`             — a `name:` prefix, tried after the target as written
+      {external:py:class}`dict`           — any inventory, never this site
+      {external+python:ref}`tut-intro`    — the `python` inventory only
+      {external:doc}`tutorial/index`      — a page, named as the inventory lists it
+
+``external`` works on ``ref``, ``doc``, ``term``, ``option``, ``any`` and every
+domain role. An external ``doc`` target is the other
 site's document name exactly as written — never relative to the page it is
 written on, and without a leading ``/``.
 
@@ -89,9 +111,9 @@ written on, and without a leading ``/``.
    * - ``link.broken-ref``, ``link.broken-object``, …
      - Found neither here nor in any inventory searched — the role's usual code.
    * - ``link.unknown-inventory``
-     - ``:external+name:`` names an inventory the site does not declare.
+     - ``external+name`` names an inventory the site does not declare.
 
-Both are ordinary render warnings: ``.. noqa:`` silences them and
+Both are ordinary render warnings: a ``noqa`` comment silences them and
 ``strict_links = True`` makes them fatal. A file that is not an inventory, or two
 inventories with one name, fails the build instead, since no document could
 have caused it.
@@ -124,7 +146,7 @@ What the inventory lists
 ------------------------
 
 Documents (``std:doc``), every internal label (``std:label``, with the title a bare
-``:ref:`` would show), glossary terms, options, Python and C objects, and the
+``ref`` would show), glossary terms, options, Python and C objects, and the
 general index. Unlike Sphinx it also lists labels without a title, so an
 entity or a named directive can be linked from another site; like Sphinx it
 lists no equations.

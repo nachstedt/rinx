@@ -40,34 +40,34 @@ Names
    * - sphinx-needs
      - rinx
      - Page
-   * - ``.. needtable::``
-     - ``.. entity-table::``
+   * - ``needtable``
+     - ``entity-table``
      - :doc:`tables`
-   * - ``.. needflow::``
-     - ``.. entity-flow::``
+   * - ``needflow``
+     - ``entity-flow``
      - :doc:`flowcharts`
-   * - ``.. needsequence::``
-     - ``.. entity-sequence::``
+   * - ``needsequence``
+     - ``entity-sequence``
      - :doc:`sequence_diagrams`
-   * - ``.. needpie::``
-     - ``.. entity-pie::``
+   * - ``needpie``
+     - ``entity-pie``
      - :doc:`charts`
-   * - ``.. needbar::``
-     - ``.. entity-bar::``
+   * - ``needbar``
+     - ``entity-bar``
      - :doc:`charts`
-   * - ``.. needuml::``
-     - ``.. entity-diagram::``
+   * - ``needuml``
+     - ``entity-diagram``
      - :doc:`architecture`
-   * - ``.. needarch::``
-     - ``.. entity-arch::``
+   * - ``needarch``
+     - ``entity-arch``
      - :doc:`architecture`
-   * - ``.. needextend::``
-     - ``.. entity-update::``
+   * - ``needextend``
+     - ``entity-update``
      - :doc:`updates`
-   * - ``.. needimport::``
-     - ``.. needimport::``
+   * - ``needimport``
+     - ``needimport``
      - :doc:`importing`
-   * - ``:need:``
+   * - The ``need`` role
      - A :ref:`role <entity-roles>` in your schema
      - :doc:`schema`
    * - ``needs_import_keys``
@@ -85,12 +85,12 @@ What is missing
   :ref:`filter language <entity-filters>` of its own, which covers what most
   filters use and tells you about the rest.
 - Dynamic functions, such as ``[[copy('id')]]``.
-- ``.. needservice::``, since a build does not ask services on the internet.
+- ``needservice``, since a build does not ask services on the internet.
   Save the needs with a last Sphinx build to a ``needs.json``, and
   :doc:`import <importing>` that.
-- ``.. needlist::``, ``.. needreport::``, ``.. needextract::`` and
-  ``.. list2need::``.
-- The other roles of sphinx-needs, such as ``:need_outgoing:``.
+- ``needlist``, ``needreport``, ``needextract`` and
+  ``list2need``.
+- The other roles of sphinx-needs, such as ``need_outgoing``.
 
 What is new
 -----------

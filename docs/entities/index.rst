@@ -27,23 +27,45 @@ You declare a kind in a file, the *schema*:
    type = "enum"
    values = ["open", "in_progress", "closed"]
 
-and then write it like any other directive:
+and then write it like any other directive, in reStructuredText or in Markdown:
 
-.. rst-example::
+.. markup-example::
 
-   .. req:: The press has an emergency stop
+   .. rst-example::
+
+      .. req:: The press has an emergency stop
+         :id: REQ_STOP
+         :status: in_progress
+
+         A red button, within reach of whoever fills the basket.
+
+      Do not press apples without :req:`REQ_STOP`.
+
+   .. myst-example::
+
+      ```{req} The press has an emergency stop
       :id: REQ_STOP
       :status: in_progress
 
       A red button, within reach of whoever fills the basket.
+      ```
 
-   Do not press apples without :req:`REQ_STOP`.
+      Do not press apples without {req}`REQ_STOP`.
 
-.. rst-example::
+.. markup-example::
 
-   .. entity-table::
-      :filter: "stop" in title
+   .. rst-example::
+
+      .. entity-table::
+         :filter: "stop" in title
+         :columns: id, title, status
+
+   .. myst-example::
+
+      ```{entity-table}
+      :filter: '"stop" in title'
       :columns: id, title, status
+      ```
 
 If you know sphinx-needs, you know most of this. Its directives work here
 under their own names, too: see :doc:`sphinx_needs`.

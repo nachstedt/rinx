@@ -6,14 +6,26 @@ How entities look
 Without any setting, an entity is a box with its type, title, id and text. The
 values, sections and connections unfold when a reader clicks on *Details*.
 
-.. rst-example::
+.. markup-example::
 
-   .. req:: Cider is served cold
+   .. rst-example::
+
+      .. req:: Cider is served cold
+         :id: REQ_COLD
+         :owner: cellar
+         :tags: comfort
+
+         Below ten degrees, in the shade.
+
+   .. myst-example::
+
+      ```{req} Cider is served cold
       :id: REQ_COLD
       :owner: cellar
       :tags: comfort
 
       Below ten degrees, in the shade.
+      ```
 
 To show everything at once, set this in the site's ``rinx.toml``:
 
@@ -56,11 +68,19 @@ A template for a type
 
 A type need not look like a box at all. A harvest reads like a sentence:
 
-.. rst-example::
+.. markup-example::
 
-   .. harvest:: Bramley, 340 kg, 2026-09-14
+   .. rst-example::
 
+      .. harvest:: Bramley, 340 kg, 2026-09-14
+
+         It rained, but nobody minded.
+
+   .. myst-example::
+
+      ```{harvest} Bramley, 340 kg, 2026-09-14
       It rained, but nobody minded.
+      ```
 
 The schema names the template, and the site brings the file:
 
