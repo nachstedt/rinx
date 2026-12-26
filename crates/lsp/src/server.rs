@@ -21,6 +21,7 @@
 
 mod bazel_manifests;
 mod check;
+mod completions;
 mod conf_runs;
 mod handlers;
 mod inventories;

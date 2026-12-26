@@ -17,6 +17,8 @@ use rinx_parser::indent_columns;
 pub enum DirectiveContext {
     /// A directive's name, after a line's `..`.
     Name(NameContext),
+    /// A directive's argument that names a file.
+    Argument(ArgumentContext),
     /// An option's name, after the `:` opening an option line.
     Option(OptionContext),
     /// An option's value, after its `:name:`.
@@ -36,6 +38,44 @@ pub struct NameContext {
     pub needs_space: bool,
     /// Whether the `::` is already written after the name.
     pub closed: bool,
+}
+
+/// The name of a file being typed as a directive's argument.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ArgumentContext {
+    /// What is typed of it, up to the cursor.
+    pub typed: String,
+    /// The characters a completion replaces: the whole argument.
+    pub replace: Range<usize>,
+}
+
+/// The directives whose argument is the path of a file of the project.
+const FILE_ARGUMENTS: [&str; 4] = ["figure", "image", "include", "literalinclude"];
+
+/// The argument that starts at the first character behind `name_end` that is
+/// no blank, when it names a file for the directive `name` and the cursor is in
+/// it. One that holds a blank before the cursor names none.
+pub(super) fn file_argument(
+    name: &str,
+    chars: &[char],
+    name_end: usize,
+    cursor: usize,
+) -> Option<ArgumentContext> {
+    let blanks = chars.get(name_end..)?.iter().take_while(|&&c| is_blank(c));
+    let start = (name_end + blanks.count()).min(cursor);
+    let names_file = FILE_ARGUMENTS
+        .iter()
+        .any(|known| known.eq_ignore_ascii_case(name));
+    if !names_file || start <= name_end {
+        return None;
+    }
+    let typed: String = chars[start..cursor].iter().collect();
+    let written = chars[start..].iter().rposition(|c| !c.is_whitespace());
+    let end = written.map_or(start, |last| start + last + 1).max(cursor);
+    (!typed.contains(char::is_whitespace)).then_some(ArgumentContext {
+        typed,
+        replace: start..end,
+    })
 }
 
 /// An option name being typed in a directive's option block.
@@ -98,41 +138,16 @@ pub fn directive_at(lines: &[&str], line: usize, cursor: usize) -> Option<Direct
     if let Some(name) = name_at(&chars, cursor) {
         return Some(DirectiveContext::Name(name));
     }
+    if let Some(argument) = argument_at(&chars, cursor) {
+        return Some(DirectiveContext::Argument(argument));
+    }
     let field = field_at(&chars, cursor)?;
     let OptionBlock {
         directive,
         written,
         id,
     } = enclosing_directive(lines, line)?;
-    let without_mode = |name: &str| name.trim_start_matches(['+', '-']).to_string();
-    match field {
-        Field::Name {
-            mode,
-            typed,
-            replace,
-            closed,
-        } => Some(DirectiveContext::Option(OptionContext {
-            directive,
-            mode,
-            typed,
-            replace,
-            closed,
-            written: written.iter().map(|name| without_mode(name)).collect(),
-        })),
-        Field::Value {
-            option,
-            value,
-            value_start,
-            cursor,
-        } => Some(DirectiveContext::Value(ValueContext {
-            directive,
-            option: without_mode(&option),
-            value,
-            value_start,
-            cursor,
-            id,
-        })),
-    }
+    Some(option_line_context(field, directive, &written, id))
 }
 
 /// Whether `c` may be part of a directive's name: docutils' simple
@@ -198,13 +213,22 @@ fn name_at(chars: &[char], cursor: usize) -> Option<NameContext> {
     })
 }
 
+/// The argument naming a file that the cursor is typing behind the marker on
+/// `chars`.
+fn argument_at(chars: &[char], cursor: usize) -> Option<ArgumentContext> {
+    let line: String = chars.iter().collect();
+    let written = marker(&line).filter(|marker| !marker.in_substitution)?;
+    let colons = chars.windows(2).position(|pair| pair == [':', ':'])?;
+    file_argument(&written.name, chars, colons + "::".len(), cursor)
+}
+
 /// Whether the `::` ending a directive's name starts at `at`.
 fn closes_at(chars: &[char], at: usize) -> bool {
     chars.get(at) == Some(&':') && chars.get(at + 1) == Some(&':')
 }
 
 /// What the cursor is typing on an option line.
-enum Field {
+pub(super) enum Field {
     /// The option's name.
     Name {
         mode: Option<char>,
@@ -225,10 +249,17 @@ enum Field {
 /// or `None` when it is no option line or the cursor is in its indentation.
 fn field_at(chars: &[char], cursor: usize) -> Option<Field> {
     let indent = chars.iter().take_while(|c| c.is_whitespace()).count();
-    if indent == 0 || chars.get(indent) != Some(&':') || cursor <= indent {
+    if indent == 0 || chars.get(indent) != Some(&':') {
         return None;
     }
-    let mut name_start = indent + 1;
+    field_from(chars, indent + 1, cursor)
+}
+
+/// What the cursor is typing on `chars`, an option line whose name starts at
+/// `start`, sign included: what follows the `:` that opens it, or the line itself
+/// in a block of YAML.
+pub(super) fn field_from(chars: &[char], start: usize, cursor: usize) -> Option<Field> {
+    let mut name_start = start;
     let mode = chars
         .get(name_start)
         .copied()
@@ -257,7 +288,7 @@ fn field_at(chars: &[char], cursor: usize) -> Option<Field> {
     }
     // A value is separated from its field marker by whitespace.
     let after_marker = name_end + 1;
-    if cursor <= after_marker || !chars[after_marker].is_whitespace() {
+    if cursor <= after_marker || !chars[after_marker].is_whitespace() || cursor < start {
         return None;
     }
     let value_start = (after_marker..chars.len())
@@ -266,7 +297,7 @@ fn field_at(chars: &[char], cursor: usize) -> Option<Field> {
         .min(cursor);
     let value: String = chars[value_start..].iter().collect();
     Some(Field::Value {
-        option: chars[indent + 1..name_end].iter().collect(),
+        option: chars[start..name_end].iter().collect(),
         value: value.trim_end().to_string(),
         value_start,
         cursor: cursor - value_start,
@@ -366,6 +397,45 @@ pub fn identity_marker_line(lines: &[&str], line: usize) -> Option<usize> {
         .is_some_and(|name| name.eq_ignore_ascii_case("id"))
         .then(|| marker_above(lines, line))
         .flatten()
+}
+
+/// `field` as a line of the option block of `directive`, which holds the options
+/// `written` besides and states the id `id`.
+pub(super) fn option_line_context(
+    field: Field,
+    directive: WrittenDirective,
+    written: &[String],
+    id: Option<String>,
+) -> DirectiveContext {
+    let without_mode = |name: &str| name.trim_start_matches(['+', '-']).to_string();
+    match field {
+        Field::Name {
+            mode,
+            typed,
+            replace,
+            closed,
+        } => DirectiveContext::Option(OptionContext {
+            directive,
+            mode,
+            typed,
+            replace,
+            closed,
+            written: written.iter().map(|name| without_mode(name)).collect(),
+        }),
+        Field::Value {
+            option,
+            value,
+            value_start,
+            cursor,
+        } => DirectiveContext::Value(ValueContext {
+            directive,
+            option: without_mode(&option),
+            value,
+            value_start,
+            cursor,
+            id,
+        }),
+    }
 }
 
 /// The item of `context`'s value the cursor is in, as the characters it

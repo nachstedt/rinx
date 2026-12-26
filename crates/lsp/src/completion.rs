@@ -13,12 +13,17 @@
 //! which role name the cursor is typing, and [`role_name_items`] turns the
 //! parser's role table, the schema's roles and the document's own into the
 //! items for it.
+//!
+//! [`noqa_codes`] has the codes of a `.. noqa:`, and [`file_items`] the paths of
+//! files.
 
 mod context;
 mod directive_context;
 mod directive_items;
 mod doc_name;
 mod entity_id_items;
+mod file_items;
+mod noqa_codes;
 mod role_name_context;
 mod role_name_items;
 mod targets;
@@ -30,6 +35,7 @@ pub use directive_context::{
 pub use directive_items::{
     DirectiveVocabulary, ItemStyle, TextFormat, directive_items, relation_target_at,
 };
+pub use noqa_codes::{noqa_code_at, noqa_code_items};
 pub use role_name_context::role_name_at;
-pub use role_name_items::{RoleVocabulary, role_name_items};
+pub use role_name_items::{RoleVocabulary, role_name_insertion, role_name_items};
 pub use targets::{PLACEHOLDER, TargetQuestion, is_scoped, probe_text, target_items};
