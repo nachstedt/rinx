@@ -267,6 +267,8 @@ pub(crate) struct RenderCtx<'a> {
     /// computed once for the document, the same answer the analyzer indexed
     /// it with, so a domain object's anchor `id` always matches its index key.
     pub scopes: Rc<DocumentScopes<'a>>,
+    /// Finds the headings and labels that the links of Markdown name.
+    pub places: &'a resolution::LinkPlaces<'a>,
 }
 
 impl<'a> RenderCtx<'a> {
@@ -480,6 +482,7 @@ pub fn render_with_page_assets(
     let anonymous_links = AnonymousLinks::of(&doc.nodes, &mut id_allocator);
     let numbering = numbering::Numbering::new(doc, index, config);
     let scopes = Rc::new(DocumentScopes::of(&doc.nodes));
+    let places = resolution::LinkPlaces::new(index, Some(doc));
     let mut ctx = RenderCtx {
         numbering: &numbering,
         index,
@@ -527,6 +530,7 @@ pub fn render_with_page_assets(
         unsearched: &mut unsearched,
         marked_pieces: 0,
         scopes,
+        places: &places,
     };
 
     render_nodes(&mut html, &doc.nodes, &mut ctx);

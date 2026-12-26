@@ -6,7 +6,8 @@ use std::collections::BTreeSet;
 use std::ops::Range;
 
 use rinx_ast::{
-    InlineNode, MAX_INLINE_NESTING, RoleRefusal, Span, inline_nodes, inline_plain_text,
+    InlineNode, MAX_INLINE_NESTING, MarkdownTarget, RoleRefusal, Span, inline_nodes,
+    inline_plain_text,
 };
 use rinx_markdown::{
     Inline, InlineKind, Inlines, LinkDefinitions, Options, Text, TextPositions, ZeroBasedPosition,
@@ -96,6 +97,11 @@ pub(crate) fn markdown_name(nodes: &[InlineNode]) -> String {
             | InlineNode::Emphasis(_)
             | InlineNode::Strong(_)
             | InlineNode::Hyperlink { .. } => String::new(),
+            // Without a text, only a file has something to show already.
+            InlineNode::MarkdownLink(link) => match &link.target {
+                MarkdownTarget::File(path) if link.text.is_empty() => path.clone(),
+                _ => String::new(),
+            },
             _ => inline_plain_text(std::slice::from_ref(node)),
         })
         .collect();
@@ -254,6 +260,18 @@ mod tests {
 
         // Then
         assert_eq!(name, "a  d ef");
+    }
+
+    #[test]
+    fn test_markdown_name_has_the_text_of_a_link_but_no_title_to_come() {
+        // Given
+        let nodes = inlines("[a *b*](c.md) [](d.md) [](#e) [](path:f.txt)");
+
+        // When
+        let name = markdown_name(&nodes);
+
+        // Then
+        assert_eq!(name, "a b   f.txt");
     }
 
     #[test]

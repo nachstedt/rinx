@@ -306,39 +306,33 @@ fn project_build_findings(project: &Path, documents: &[&str], scratch: &Path) ->
             schema,
         ],
     );
+    let schema = ["--entity-schema", schema];
+    documents_build_findings(project, documents, &schema, &["--search"], scratch)
+}
+
+/// What parsing, indexing and rendering `documents` of `project` reports, each
+/// phase given `settings`, and the index `index_settings` besides.
+fn documents_build_findings(
+    project: &Path,
+    documents: &[&str],
+    settings: &[&str],
+    index_settings: &[&str],
+    scratch: &Path,
+) -> Findings {
     let mut warnings = String::new();
     let mut asts = Vec::new();
     for document in documents {
         let ast = scratch.join(format!("{document}.ast"));
         let ast = ast.to_str().expect("a UTF-8 path").to_string();
-        let (_, stderr) = rinx(
-            project,
-            &[
-                "parse",
-                "--input",
-                document,
-                "--output",
-                &ast,
-                "--entity-schema",
-                schema,
-                // As the server parses one: no library to ask.
-                "--diagrams",
-            ],
-        );
+        // Diagrams as the server parses a document: no library to ask.
+        let parse = ["parse", "--input", document, "--output", &ast, "--diagrams"];
+        let (_, stderr) = rinx(project, &[&parse, settings].concat());
         warnings.push_str(&stderr);
         asts.push(ast);
     }
     let index = scratch.join("project.index");
-    let mut args = vec![
-        "index",
-        "--output",
-        index.to_str().expect("a UTF-8 path"),
-        "--entity-schema",
-        schema,
-        // As a site has it by default, and Sphinx always.
-        "--search",
-        "--inputs",
-    ];
+    let output = ["index", "--output", index.to_str().expect("a UTF-8 path")];
+    let mut args = [&output, settings, index_settings, &["--inputs"]].concat();
     args.extend(asts.iter().map(String::as_str));
     let (_, stderr) = rinx(project, &args);
     warnings.push_str(&stderr);
@@ -353,22 +347,24 @@ fn project_build_findings(project: &Path, documents: &[&str], scratch: &Path) ->
         let (_, stderr) = rinx(
             project,
             &[
-                "render",
-                "--input",
-                ast,
-                "--index",
-                index.to_str().expect("a UTF-8 path"),
-                "--doc-path",
-                document,
-                "--output",
-                page.to_str().expect("a UTF-8 path"),
-                "--config",
-                config.to_str().expect("a UTF-8 path"),
-                "--template",
-                template.to_str().expect("a UTF-8 path"),
-                "--entity-schema",
-                schema,
-            ],
+                &[
+                    "render",
+                    "--input",
+                    ast,
+                    "--index",
+                    index.to_str().expect("a UTF-8 path"),
+                    "--doc-path",
+                    document,
+                    "--output",
+                    page.to_str().expect("a UTF-8 path"),
+                    "--config",
+                    config.to_str().expect("a UTF-8 path"),
+                    "--template",
+                    template.to_str().expect("a UTF-8 path"),
+                ],
+                settings,
+            ]
+            .concat(),
         );
         warnings.push_str(&stderr);
     }
@@ -496,7 +492,8 @@ fn error_findings(project: &Path, printed: &str) -> Findings {
 /// What the build's actions print as errors over the Bazel site in
 /// `project`: parsing `drawn.rst` without `diagrams`, validating
 /// `index.rst`'s toctree against only itself, and validating the assets of
-/// `index.rst` and `guide.rst` against an `_images/` holding `logo.png`.
+/// `index.rst`, `guide.rst` and `links.md` against an `_images/` holding
+/// `logo.png`.
 fn bazel_build_errors(project: &Path, scratch: &Path) -> (Findings, String) {
     let images = scratch.join("_images");
     std::fs::create_dir_all(&images).expect("a scratch directory");
@@ -518,13 +515,13 @@ fn bazel_build_errors(project: &Path, scratch: &Path) -> (Findings, String) {
             &ast("drawn.ast"),
         ],
     );
-    for document in ["index", "guide"] {
+    for document in ["index.rst", "guide.rst", "links.md"] {
         rinx(
             project,
             &[
                 "parse",
                 "--input",
-                &format!("{document}.rst"),
+                document,
                 "--output",
                 &ast(&format!("{document}.ast")),
             ],
@@ -535,7 +532,7 @@ fn bazel_build_errors(project: &Path, scratch: &Path) -> (Findings, String) {
         &[
             "validate_toctree",
             "--input",
-            &ast("index.ast"),
+            &ast("index.rst.ast"),
             "--output",
             &ast("index.validated.ast"),
             "--allowed",
@@ -547,8 +544,9 @@ fn bazel_build_errors(project: &Path, scratch: &Path) -> (Findings, String) {
         &[
             "validate_assets",
             "--inputs",
-            &ast("index.ast"),
-            &ast("guide.ast"),
+            &ast("index.rst.ast"),
+            &ast("guide.rst.ast"),
+            &ast("links.md.ast"),
             "--image-dir",
             images.to_str().expect("a UTF-8 path"),
         ],
@@ -594,7 +592,8 @@ fn editor_errors(project: &Path) -> Findings {
 fn test_the_editor_fails_where_the_build_fails() {
     // Given a Bazel site whose documents use what their libraries did not
     // declare: a toctree entry outside `deps`, a diagram without
-    // `diagrams = True`, an image and a download no library bundles — and an
+    // `diagrams = True`, an image, a download and a file linked in Markdown
+    // that no library bundles — and an
     // image another library of the site bundles, which is no mistake
     let project = repository_root().join("crates/worker/tests/parity_bazel");
     let scratch =
@@ -618,6 +617,7 @@ fn test_the_editor_fails_where_the_build_fails() {
             "uml.diagrams-disabled",
             "toctree.undeclared-dependency",
             "image.undeclared",
+            "download.undeclared",
             "download.undeclared",
         ],
         "{printed}"
@@ -665,6 +665,47 @@ fn test_the_editor_knows_the_search_page_of_a_site_whose_manifest_has_one() {
 
     // Then — no broken reference, as the build reports none
     assert_eq!(editor, Findings::new());
+}
+
+#[test]
+fn test_the_editor_reports_the_broken_links_of_markdown_as_the_build_does() {
+    // Given a document with a link of each kind that leads nowhere, and some
+    // that lead to a document, a label, a heading and a declared file
+    let project = repository_root().join("crates/worker/tests/parity_bazel");
+    let scratch =
+        std::env::temp_dir().join(format!("rinx_lsp_parity_links_{}", std::process::id()));
+    std::fs::create_dir_all(&scratch).expect("a scratch directory");
+
+    // When
+    let documents = ["links.md", "guide.rst"];
+    let declared = ["--search", "--download", "table.csv"];
+    let build = documents_build_findings(&project, &documents, &[], &declared, &scratch);
+    let editor = editor_findings_in(&project, &["links.md"]);
+    let _ = std::fs::remove_dir_all(&scratch);
+
+    // Then
+    let links = &build[&project.join("links.md")];
+    let markdown = |line, column| (line, column, "link.broken-markdown".to_string());
+    assert_eq!(
+        *links,
+        BTreeSet::from([
+            markdown(7, 30),
+            markdown(8, 8),
+            markdown(8, 32),
+            markdown(9, 42),
+            markdown(10, 32),
+            (11, 28, "link.broken-inventory".to_string()),
+        ])
+    );
+    // — but the file that has to be in `downloads`, which is an error and
+    // has its own test
+    let undeclared = "download.undeclared";
+    let editor: BTreeSet<_> = editor[&project.join("links.md")]
+        .iter()
+        .filter(|(_, _, code)| code != undeclared)
+        .cloned()
+        .collect();
+    assert_eq!(editor, *links);
 }
 
 #[test]

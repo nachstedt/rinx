@@ -184,3 +184,19 @@ fn test_no_destination_becomes_an_address_that_a_browser_should_not_follow() {
         }
     }
 }
+
+#[test]
+fn test_a_disguised_script_stays_the_relative_address_it_is() {
+    // Given / When / Then — as with Sphinx
+    for (destination, address) in [
+        ("java&#9;script:alert(1)", "java%09script:alert(1)"),
+        ("java%09script:alert(1)", "java%09script:alert(1)"),
+        ("java%0Ascript:alert(1)", "java%0Ascript:alert(1)"),
+        ("%01javascript:alert(1)", "%01javascript:alert(1)"),
+        ("%20javascript:alert(1)", "%20javascript:alert(1)"),
+        ("java%73cript:alert(1)", "java%73cript:alert(1)"),
+    ] {
+        let html = page(&format!("[t]({destination})"), "");
+        assert_eq!(addresses(&html), [address]);
+    }
+}

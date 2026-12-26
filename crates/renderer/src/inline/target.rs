@@ -7,12 +7,13 @@ use super::any_reference::{AnyRef, any_target};
 use super::doc_reference::doc_target;
 use super::domain_object_reference::{DomainObjectRef, domain_object_target};
 use super::entity_reference::entity_target;
+use super::markdown_link::markdown_link_target;
 use super::math::equation_target;
 use super::number_reference::{NumRef, number_reference_target};
 use super::option_reference::option_target;
 use super::reference::label_target;
 use super::term_reference::term_target;
-use crate::resolution::AnyResolver;
+use crate::resolution::{AnyResolver, MarkdownLinkResolver};
 use crate::{ReferenceResolver, ReferenceTarget};
 use rinx_scope::Scope;
 
@@ -64,6 +65,18 @@ pub(crate) fn reference_target(
         InlineNode::EntityReference { role, target, .. } => {
             entity_target(role, target, &resolver.entities)
         }
+        InlineNode::MarkdownLink(link) => {
+            let links = MarkdownLinkResolver {
+                any: AnyResolver {
+                    index,
+                    domains: &resolver.domains,
+                    options: &resolver.options,
+                },
+                places: &resolver.places,
+                written_in: doc_path,
+            };
+            markdown_link_target(&link.target, &links, doc_path)
+        }
         // Listed rather than caught by a `_`, so a reference variant added
         // later is a compile error here instead of silently having no target.
         // These either link outside the index — a URL, a registry, a file —
@@ -77,7 +90,6 @@ pub(crate) fn reference_target(
         | InlineNode::TitleReference(_)
         | InlineNode::InternalTarget { .. }
         | InlineNode::Hyperlink { .. }
-        | InlineNode::MarkdownLink(_)
         | InlineNode::AnonymousReference { .. }
         | InlineNode::AnonymousHyperlink { .. }
         | InlineNode::DownloadReference { .. }

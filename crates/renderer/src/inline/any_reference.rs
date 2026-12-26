@@ -10,19 +10,19 @@ use rinx_ast::{InventorySelector, SourceFormat, Span};
 use rinx_index::{ProjectIndex, relative_doc_href};
 use rinx_scope::Scope;
 
-use super::doc_reference::{document_reference_target, write_doc_link};
+use super::doc_reference::{doc_text, document_reference_target, write_doc_link};
 use super::domain_object_reference::{
     domain_object_href, domain_object_reference_target, module_title_attribute,
 };
 use super::external_link::write_external_link;
-use super::math::{equation_href, equation_reference_target, write_equation_link};
+use super::math::{equation_href, equation_number, equation_reference_target, write_equation_link};
 use super::reference::{
     label_href, label_link_text, label_reference_target, special_page_target,
     write_special_page_link,
 };
 use super::term_reference::{term_href, term_reference_target};
 use crate::link::LinkWriter;
-use crate::resolution::{AnyHit, AnyResolution, AnyResolver, unresolved_kind};
+use crate::resolution::{AnyHit, AnyResolution, AnyResolver, ExternalHit, unresolved_kind};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 
 /// An `:any:` as the author wrote it.
@@ -89,7 +89,7 @@ pub(super) fn render_inline_any_reference(
             if let [hit] = &hits[..] {
                 write_hit(html, hit, title, target, resolver.index, doc_path);
             } else {
-                let format = SourceFormat::of_path(doc_path).unwrap_or(SourceFormat::Rst);
+                let format = SourceFormat::of_path(written_in).unwrap_or(SourceFormat::Rst);
                 report(
                     html,
                     BrokenLinkKind::AmbiguousAnyReference {
@@ -102,18 +102,7 @@ pub(super) fn render_inline_any_reference(
             }
         }
         AnyResolution::External(hit) => {
-            let shown = title.unwrap_or_else(|| hit.target.display_text());
-            // An inventory gives a title only to what has one — a label or a
-            // document — and those Sphinx shows as text, not code.
-            let inner = if hit.target.display_name.is_some() {
-                format!(
-                    "<span class=\"xref any\">{}</span>",
-                    html_escape::encode_text(shown)
-                )
-            } else {
-                any_literal(shown)
-            };
-            write_external_link(html, &hit, doc_path, &inner);
+            write_external_link(html, &hit, doc_path, &external_text(&hit, title));
         }
         AnyResolution::Contested(documents) => {
             report(html, BrokenLinkKind::AmbiguousTarget { documents });
@@ -164,7 +153,7 @@ pub(super) fn any_target(
 
 /// The one target an `:any:` resolved to — each kind as its own role
 /// describes it.
-fn hit_target(hit: &AnyHit<'_>, target: &str, index: &ProjectIndex) -> ReferenceTarget {
+pub(super) fn hit_target(hit: &AnyHit<'_>, target: &str, index: &ProjectIndex) -> ReferenceTarget {
     match hit {
         AnyHit::Label {
             name,
@@ -192,6 +181,22 @@ fn hit_target(hit: &AnyHit<'_>, target: &str, index: &ProjectIndex) -> Reference
     }
 }
 
+/// What a link to `hit` shows: `title`, or else what the inventory calls it.
+///
+/// An inventory gives a title only to what has one — a label or a document —
+/// and those Sphinx shows as text, not code.
+pub(super) fn external_text(hit: &ExternalHit<'_>, title: Option<&str>) -> String {
+    let shown = title.unwrap_or_else(|| hit.target.display_text());
+    if hit.target.display_name.is_some() {
+        format!(
+            "<span class=\"xref any\">{}</span>",
+            html_escape::encode_text(shown)
+        )
+    } else {
+        any_literal(shown)
+    }
+}
+
 /// The literal an `:any:` that found no single target shows, as Sphinx
 /// shows it.
 fn any_literal(text: &str) -> String {
@@ -202,7 +207,7 @@ fn any_literal(text: &str) -> String {
 }
 
 /// The href a page at `doc_path` links `hit` by — each kind's own role's.
-fn hit_href(hit: &AnyHit<'_>, index: &ProjectIndex, doc_path: &str) -> String {
+pub(super) fn hit_href(hit: &AnyHit<'_>, index: &ProjectIndex, doc_path: &str) -> String {
     match hit {
         AnyHit::Label {
             name,
@@ -231,6 +236,41 @@ fn hit_href(hit: &AnyHit<'_>, index: &ProjectIndex, doc_path: &str) -> String {
     }
 }
 
+/// What a link to `hit` without a text of its own shows, `written` being what
+/// the author named it by.
+pub(super) fn hit_text(hit: &AnyHit<'_>, index: &ProjectIndex, written: &str) -> String {
+    match hit {
+        AnyHit::Label { name, .. } => marked_as(hit, label_link_text(index, None, name, written)),
+        AnyHit::Equation { location, .. } => equation_number(location),
+        AnyHit::SpecialPage { page } => marked_as(hit, page.title),
+        AnyHit::Document { doc_path } => doc_text(index, None, doc_path),
+        AnyHit::Term { .. } | AnyHit::Option { .. } | AnyHit::DomainObject { .. } => {
+            marked_as(hit, written)
+        }
+    }
+}
+
+/// `text` as the text of a link to `hit`, marked up as Sphinx does for that
+/// kind of target.
+fn marked_as(hit: &AnyHit<'_>, text: &str) -> String {
+    let text = html_escape::encode_text(text);
+    match hit {
+        AnyHit::Label { .. }
+        | AnyHit::SpecialPage { .. }
+        | AnyHit::Equation { .. }
+        | AnyHit::Document { .. } => text.into_owned(),
+        AnyHit::Term { .. } => format!("<span class=\"xref any std std-term\">{text}</span>"),
+        AnyHit::Option { .. } => {
+            format!("<code class=\"xref any std cmdoption docutils literal\">{text}</code>")
+        }
+        AnyHit::DomainObject { object_type, .. } => format!(
+            "<code class=\"xref any {} {} docutils literal\">{text}</code>",
+            object_type.domain().as_str(),
+            object_type.as_str(),
+        ),
+    }
+}
+
 /// Writes the link to the one target an `:any:` resolved to.
 fn write_hit(
     html: &mut LinkWriter<'_>,
@@ -240,15 +280,11 @@ fn write_hit(
     index: &ProjectIndex,
     doc_path: &str,
 ) {
-    let shown = title.unwrap_or(target);
     let inner = match hit {
         // An equation shows its number whatever was written, as `:eq:` does.
         AnyHit::Equation { location, .. } => {
             write_equation_link(html, location, doc_path);
             return;
-        }
-        AnyHit::Label { name, .. } => {
-            html_escape::encode_text(label_link_text(index, title, name, target)).into_owned()
         }
         // Drawn whole by `:ref:`'s own writer, as the label it is.
         AnyHit::SpecialPage { page } => {
@@ -262,19 +298,12 @@ fn write_hit(
             write_doc_link(html, index, title, target_doc, doc_path);
             return;
         }
-        AnyHit::Term { .. } => format!(
-            "<span class=\"xref any std std-term\">{}</span>",
-            html_escape::encode_text(shown)
-        ),
-        AnyHit::Option { .. } => format!(
-            "<code class=\"xref any std cmdoption docutils literal\">{}</code>",
-            html_escape::encode_text(shown)
-        ),
-        AnyHit::DomainObject { object_type, .. } => format!(
-            "<code class=\"xref any {} {} docutils literal\">{}</code>",
-            object_type.domain().as_str(),
-            object_type.as_str(),
-            html_escape::encode_text(shown)
+        AnyHit::Label { .. }
+        | AnyHit::Term { .. }
+        | AnyHit::Option { .. }
+        | AnyHit::DomainObject { .. } => title.map_or_else(
+            || hit_text(hit, index, target),
+            |title| marked_as(hit, title),
         ),
     };
     let href = hit_href(hit, index, doc_path);
@@ -621,5 +650,96 @@ mod tests {
             "{html}"
         );
         assert!(broken.is_empty());
+    }
+
+    #[test]
+    fn test_hit_text_is_what_the_role_of_its_kind_shows() {
+        // Given
+        let mut index = ProjectIndex::default();
+        index
+            .document_titles
+            .insert("a.rst".to_string(), "A <b>".to_string());
+        index
+            .target_titles
+            .insert(TargetName::new("titled"), "T <b>".to_string());
+        let label = |name: &str| AnyHit::Label {
+            name: TargetName::new(name),
+            doc_path: "a.rst",
+        };
+        let equation = EquationLocation::new("a.rst", 2, "equation-x".to_string());
+        let function = AnyHit::DomainObject {
+            object_type: ObjectType::Py(PyObjectType::Function),
+            qualified_name: "m.f".to_string(),
+            doc_path: "a.rst",
+        };
+        let document = AnyHit::Document { doc_path: "a.rst" };
+        let numbered = AnyHit::Equation {
+            label: TargetName::new("x"),
+            location: &equation,
+        };
+
+        // When / Then
+        for (hit, expected) in [
+            (label("titled"), "T &lt;b&gt;"),
+            (label("bare"), "&lt;x"),
+            (numbered, "<span class=\"eqno\">(2)</span>"),
+            (document, "<span class=\"doc\">A &lt;b&gt;</span>"),
+            (
+                function,
+                "<code class=\"xref any py function docutils literal\">&lt;x</code>",
+            ),
+        ] {
+            assert_eq!(hit_text(&hit, &index, "<x"), expected);
+        }
+    }
+
+    #[test]
+    fn test_marked_as_draws_each_kind_as_sphinx_does() {
+        // Given
+        let program = AnyHit::DomainObject {
+            object_type: ObjectType::C(CObjectType::Function),
+            qualified_name: "f".to_string(),
+            doc_path: "a.rst",
+        };
+        let label = AnyHit::Label {
+            name: TargetName::new("a"),
+            doc_path: "a.rst",
+        };
+
+        // When / Then
+        assert_eq!(
+            marked_as(&program, "a & b"),
+            "<code class=\"xref any c function docutils literal\">a &amp; b</code>"
+        );
+        assert_eq!(marked_as(&label, "a & b"), "a &amp; b");
+    }
+
+    #[test]
+    fn test_external_text_is_code_unless_the_inventory_has_a_title() {
+        // Given
+        let index = crate::test_support::index_linking_into_python();
+        let inventory = &index.external_inventories[0];
+        let hit = |name: &str| {
+            let filter = rinx_ast::InventoryFilter::new("", name);
+            let (_, target) = inventory
+                .matches(&filter.matcher())
+                .next()
+                .expect("a listing");
+            ExternalHit { inventory, target }
+        };
+
+        // When / Then
+        assert_eq!(
+            external_text(&hit("dict"), None),
+            "<code class=\"xref any docutils literal\">dict</code>"
+        );
+        assert_eq!(
+            external_text(&hit("tut-intro"), None),
+            "<span class=\"xref any\">An Informal Introduction to Python</span>"
+        );
+        assert_eq!(
+            external_text(&hit("tut-intro"), Some("a<b")),
+            "<span class=\"xref any\">a&lt;b</span>"
+        );
     }
 }

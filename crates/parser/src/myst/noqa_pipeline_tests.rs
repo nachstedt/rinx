@@ -94,7 +94,7 @@ fn test_a_noqa_covers_a_link_definition() {
 #[test]
 fn test_a_noqa_silences_its_codes_as_in_rst() {
     // Given
-    let source = "% noqa: interpreted.unknown-role\n{a}`b` [c](d.md)\n\n{a}`b`";
+    let source = "% noqa: interpreted.unknown-role\n{a}`b` [^c]\n\n{a}`b`";
     let document = parse_document("a.md", source);
 
     // When
@@ -107,7 +107,7 @@ fn test_a_noqa_silences_its_codes_as_in_rst() {
     assert_eq!(
         kept,
         [
-            (DiagnosticCode::MarkdownUnsupported, Some(2)),
+            (DiagnosticCode::FootnoteUnsupported, Some(2)),
             (DiagnosticCode::InterpretedUnknownRole, Some(4)),
         ]
     );

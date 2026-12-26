@@ -9,7 +9,9 @@
 //! and all are read from [`crate::blocks`] and [`crate::inline`] alike, which
 //! is why they live here rather than inside either tree. [`case_folded`] is
 //! what the first two consult once a reference has missed, to tell its author
-//! the name differs only in case.
+//! the name differs only in case. [`markdown_link`] resolves the links of
+//! Markdown, through [`any`] and through [`link_places`], which finds a heading
+//! by its slug or id.
 
 mod any;
 mod case_folded;
@@ -17,6 +19,8 @@ mod document;
 mod domain_object;
 mod entity;
 mod external;
+mod link_places;
+mod markdown_link;
 mod option;
 
 pub(crate) use any::{AnyHit, AnyResolution, AnyResolver};
@@ -28,4 +32,6 @@ pub(crate) use external::{
     resolve_external, resolve_external_any, unresolved_kind,
 };
 pub use external::{InventoryEntryTypes, inventory_entry_types};
+pub(crate) use link_places::{LinkPlace, LinkPlaces};
+pub(crate) use markdown_link::{LinkedThing, MarkdownLinkResolver};
 pub(crate) use option::{OptionResolution, OptionResolver};

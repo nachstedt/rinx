@@ -151,6 +151,8 @@ incompatible ways.
 - A section title that holds a link keeps it on a page with `.. contents::`,
   and does not lead back to the list, as in docutils. It was a link in a link
   before, which browsers take apart.
+- An image or a `:download:` that names a directory fails the build, as a missing file
+  does. It was accepted before and led nowhere.
 - The text of a role splits into title and target as in Sphinx: at the first `<`
   that is not escaped, if a title stands before it and the `>` ends the text.
   `` :meth:`http_error_\<nnn\>` `` and `` :meth:`<protocol>_open` `` keep all of

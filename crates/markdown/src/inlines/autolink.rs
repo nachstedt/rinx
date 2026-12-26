@@ -2,7 +2,7 @@
 
 use super::state::{State, TokenKind};
 use crate::inline_tree::AutolinkKind;
-use crate::link_syntax::{is_allowed, trimmed_destination};
+use crate::link_syntax::{is_allowed_destination, trimmed_destination};
 
 /// Reads the address in angle brackets at `state.at`, and tells whether there
 /// is one.
@@ -14,7 +14,7 @@ pub(super) fn read(state: &mut State) -> bool {
         return false;
     };
     let length = address.len() + 2;
-    if kind == AutolinkKind::Url && !is_allowed(trimmed_destination(address)) {
+    if kind == AutolinkKind::Url && !is_allowed_destination(trimmed_destination(address)) {
         state.refuse(state.at..state.at + length);
         return false;
     }

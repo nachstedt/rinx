@@ -113,8 +113,13 @@ pub(super) fn write_equation_link(
     let href_attr = html_escape::encode_double_quoted_attribute(&href);
     html.write_link(
         format_args!("class=\"reference internal\" href=\"{href_attr}\""),
-        format_args!("<span class=\"eqno\">({})</span>", location.number),
+        equation_number(location),
     );
+}
+
+/// The number of the equation at `location`, as a link to it shows it.
+pub(super) fn equation_number(location: &EquationLocation) -> String {
+    format!("<span class=\"eqno\">({})</span>", location.number)
 }
 
 #[cfg(test)]
@@ -269,5 +274,17 @@ mod tests {
         assert_eq!(broken[0].kind, BrokenLinkKind::EquationReference);
         assert_eq!(broken[0].target, "missing");
         assert_eq!(broken[0].span, span);
+    }
+
+    #[test]
+    fn test_equation_number_is_in_parentheses() {
+        // Given
+        let location = EquationLocation::new("a.rst", 3, "equation-x".to_string());
+
+        // When / Then
+        assert_eq!(
+            equation_number(&location),
+            "<span class=\"eqno\">(3)</span>"
+        );
     }
 }

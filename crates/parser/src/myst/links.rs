@@ -4,9 +4,9 @@
 //! what stands for a page, a file or a label is not looked up here.
 
 use rinx_ast::{
-    AdvisoryTitle, AssetUri, Diagnostic, DiagnosticCode, HyperlinkTarget, ImageOptions, InlineNode,
-    LinkAddress, RoleRefusal, Span, TokenKind, TokenModifiers, UnsupportedMarkdown, inline_nodes,
-    inline_plain_text,
+    AdvisoryTitle, AssetUri, Diagnostic, DiagnosticCode, FragmentedPath, HyperlinkTarget,
+    ImageOptions, InlineNode, InventoryFilter, LinkAddress, MarkdownLink, MarkdownTarget,
+    RoleRefusal, Span, TokenKind, TokenModifiers, inline_nodes, inline_plain_text,
 };
 use rinx_markdown::{
     Autolink, AutolinkKind, Link, LinkTarget, ZeroBasedSpan, normalize_link, normalize_link_text,
@@ -19,14 +19,73 @@ use crate::blocks::refusal_diagnostic;
 /// MyST-Parser's default `url_schemes`. As there, their case counts.
 const URL_SCHEMES: [&str; 4] = ["http", "https", "mailto", "ftp"];
 
-/// The schemes with which an autolink names something of this project or of an
-/// inventory.
-const PROJECT_SCHEMES: [&str; 3] = ["inv", "path", "project"];
+/// Whether `destination` starts with one of [`URL_SCHEMES`].
+fn has_url_scheme(destination: &str) -> bool {
+    destination
+        .split_once(':')
+        .is_some_and(|(scheme, _)| URL_SCHEMES.contains(&scheme))
+}
 
-/// Whether `destination` starts with one of `schemes`.
-fn has_scheme(destination: &str, schemes: &[&str]) -> bool {
-    let scheme = destination.split_once(':').map(|(scheme, _)| scheme);
-    scheme.is_some_and(|scheme| schemes.contains(&scheme))
+/// Where the destination of a link leads.
+#[derive(Debug, PartialEq, Eq)]
+enum Destination {
+    /// To an address, whatever the project has.
+    Address(LinkAddress),
+    /// To something that the index has to find.
+    Project(MarkdownTarget),
+}
+
+impl Destination {
+    /// The address `destination`. One that no link may lead to names a path,
+    /// which nothing has: it is reported as such, and linked nowhere.
+    fn address(destination: &str) -> Self {
+        LinkAddress::new(&normalize_link(destination)).map_or_else(
+            || Self::Project(MarkdownTarget::Path(FragmentedPath::new(destination))),
+            Self::Address,
+        )
+    }
+}
+
+/// What `destination` names in this project or in an inventory, or `None` for
+/// an address to be linked as written, by MyST-Parser's order (`render_link`).
+///
+/// `is_autolink` is whether it was written in angle brackets, where an unknown
+/// scheme makes it an address: `<tel:123>`.
+fn project_target(destination: &str, is_autolink: bool) -> Option<MarkdownTarget> {
+    if !destination.starts_with('#') && has_url_scheme(destination) {
+        return None;
+    }
+    let destination = readable(destination);
+    if let Some(name) = destination.strip_prefix('#') {
+        return Some(MarkdownTarget::Name(name.to_string()));
+    }
+    let target = match destination.split_once(':') {
+        Some(("inv", filter)) => {
+            let (parts, name) = filter.split_once('#').unwrap_or((filter, ""));
+            MarkdownTarget::Inventory(InventoryFilter::new(parts, name))
+        }
+        Some(("path", path)) => MarkdownTarget::File(path.to_string()),
+        Some(("project", path)) => path.strip_prefix('#').map_or_else(
+            || MarkdownTarget::Document(FragmentedPath::new(path)),
+            |name| MarkdownTarget::Name(name.to_string()),
+        ),
+        _ if is_autolink => return None,
+        _ => MarkdownTarget::Path(FragmentedPath::new(&destination)),
+    };
+    Some(target)
+}
+
+/// `destination` with its percent-encoding undone, as the names of pages and
+/// labels are written — but not where that would make it one no link may lead
+/// to, `java%73cript:`.
+fn readable(destination: &str) -> String {
+    let normalized = normalize_link(destination);
+    let readable = normalize_link_text(&normalized);
+    if LinkAddress::new(&readable).is_some() {
+        readable
+    } else {
+        normalized
+    }
 }
 
 /// The report of a destination written at `span` that no link may lead to.
@@ -46,50 +105,59 @@ impl InlineText<'_> {
     /// The `link` written at `written`: a hyperlink when it leads to an
     /// address outside of the project.
     pub(super) fn link(&self, link: &Link, written: ZeroBasedSpan) -> InlineNode {
-        let destination = link.target.destination();
-        if !self.all_lead_outside() && !has_scheme(destination, &URL_SCHEMES) {
-            let refusal = RoleRefusal::UnsupportedMarkdown(UnsupportedMarkdown::ProjectLink);
-            return self.refused(written, refusal);
-        }
-        let Some(uri) = LinkAddress::new(&normalize_link(destination)) else {
-            let refusal = RoleRefusal::UnsupportedMarkdown(UnsupportedMarkdown::ProjectLink);
-            return self.refused(written, refusal);
-        };
         if !self.can_afford(&link.target) {
             return self.refused(written, RoleRefusal::LinkTotalExceeded);
         }
         self.record_destination(&link.target);
-        InlineNode::Hyperlink {
-            text: self.nodes(&link.content),
-            target: HyperlinkTarget::Uri {
-                uri,
-                title: advisory_title(&link.target),
+        let text = self.nodes(&link.content);
+        let title = advisory_title(&link.target);
+        match self.destination(link.target.destination(), false) {
+            Destination::Project(target) => self.markdown_link(target, text, title, written),
+            Destination::Address(uri) => InlineNode::Hyperlink {
+                text,
+                target: HyperlinkTarget::Uri { uri, title },
+                span: self.span(written),
             },
-            span: self.span(written),
         }
     }
 
-    /// The `autolink` written at `written`.
+    /// The `autolink` written at `written`. One that leads into the project has
+    /// no text of its own, so it shows the title of what it reaches.
     pub(super) fn autolink(&self, autolink: &Autolink, written: ZeroBasedSpan) -> InlineNode {
-        let destination = autolink.destination();
-        if !self.all_lead_outside() && has_scheme(&destination, &PROJECT_SCHEMES) {
-            let refusal = RoleRefusal::UnsupportedMarkdown(UnsupportedMarkdown::ProjectLink);
-            return self.refused(written, refusal);
-        }
-        let Some(uri) = LinkAddress::new(&normalize_link(&destination)) else {
-            let refusal = RoleRefusal::UnsupportedMarkdown(UnsupportedMarkdown::ProjectLink);
-            return self.refused(written, refusal);
-        };
-        InlineNode::Hyperlink {
-            text: vec![InlineNode::Text(autolink_text(autolink))],
-            target: HyperlinkTarget::Autolink { uri },
-            span: self.span(written),
+        match self.destination(&autolink.destination(), true) {
+            Destination::Project(target) => self.markdown_link(target, Vec::new(), None, written),
+            Destination::Address(uri) => InlineNode::Hyperlink {
+                text: vec![InlineNode::Text(autolink_text(autolink))],
+                target: HyperlinkTarget::Autolink { uri },
+                span: self.span(written),
+            },
         }
     }
 
-    /// Whether the library says that every link leads to its address as written.
-    const fn all_lead_outside(&self) -> bool {
-        self.ctx.parser_config().myst.all_links_external
+    /// Where `destination` leads: to its [`project_target`], unless the library
+    /// says that every link leads to its address as written.
+    fn destination(&self, destination: &str, is_autolink: bool) -> Destination {
+        let is_external = self.ctx.parser_config().myst.all_links_external;
+        let target = (!is_external).then(|| project_target(destination, is_autolink));
+        target
+            .flatten()
+            .map_or_else(|| Destination::address(destination), Destination::Project)
+    }
+
+    /// The link to `target` written at `written`.
+    fn markdown_link(
+        &self,
+        target: MarkdownTarget,
+        text: Vec<InlineNode>,
+        title: Option<AdvisoryTitle>,
+        written: ZeroBasedSpan,
+    ) -> InlineNode {
+        InlineNode::MarkdownLink(Box::new(MarkdownLink {
+            text,
+            target,
+            title,
+            span: self.span(written),
+        }))
     }
 
     /// The image written as `link` at `written`.
@@ -212,14 +280,24 @@ mod tests {
         }
     }
 
+    /// The link to `target` showing `content`, without its place.
+    fn markdown_link(content: Vec<InlineNode>, target: MarkdownTarget) -> InlineNode {
+        InlineNode::MarkdownLink(Box::new(MarkdownLink {
+            text: content,
+            target,
+            title: None,
+            span: None,
+        }))
+    }
+
     #[test]
-    fn test_has_scheme_compares_what_stands_before_the_first_colon() {
+    fn test_has_url_scheme_compares_what_stands_before_the_first_colon() {
         // Given
         let destinations = ["https://e.org", "HTTPS://e.org", "https", "a:https:", ""];
 
         // When / Then
         assert_eq!(
-            destinations.map(|destination| has_scheme(destination, &URL_SCHEMES)),
+            destinations.map(has_url_scheme),
             [true, false, false, false, false]
         );
     }
@@ -250,34 +328,137 @@ mod tests {
     }
 
     #[test]
-    fn test_a_link_into_the_project_is_shown_as_written_and_reported() {
+    fn test_project_target_tells_what_a_destination_names() {
         // Given
-        let links = [
-            "[a *b*](c.md#d \"e\")",
-            "[](#a)",
-            "[a]()",
-            "[a](HTTPS://e.org)",
-            "<project:a.md>",
-            "<inv:#a>",
-            "<path:a.txt>",
+        let name = |name: &str| Some(MarkdownTarget::Name(name.to_string()));
+        let document = |path| Some(MarkdownTarget::Document(FragmentedPath::new(path)));
+        let path = |path| Some(MarkdownTarget::Path(FragmentedPath::new(path)));
+        let file = |path: &str| Some(MarkdownTarget::File(path.to_string()));
+        let listing =
+            |parts, name| Some(MarkdownTarget::Inventory(InventoryFilter::new(parts, name)));
+        let cases = [
+            ("https://e.org#a", None),
+            ("#https://e.org", name("https://e.org")),
+            ("#", name("")),
+            ("#a%20b#c", name("a b#c")),
+            ("#ü", name("ü")),
+            ("project:#a", name("a")),
+            ("project:a.md", document("a.md")),
+            ("project:a.md#b", document("a.md#b")),
+            ("path:a%20b.txt#c", file("a b.txt#c")),
+            ("inv:#a", listing("", "a")),
+            ("inv:key:py:function#a.*", listing("key:py:function", "a.*")),
+            ("inv:key", listing("key", "")),
+            ("a.md#b", path("a.md#b")),
+            ("", path("")),
+            ("HTTPS://e.org", path("HTTPS://e.org")),
+            ("tel:123", path("tel:123")),
         ];
 
-        for link in links {
-            // When
-            let nodes = inlines(&format!("x {link} y"));
+        // When / Then
+        for (destination, target) in cases {
+            assert_eq!(project_target(destination, false), target, "{destination}");
+        }
+    }
+
+    #[test]
+    fn test_project_target_takes_an_unknown_scheme_in_an_autolink_for_an_address() {
+        // Given
+        let cases = [("tel:123", false), ("inv:#a", true), ("project:#a", true)];
+
+        // When / Then
+        for (destination, is_target) in cases {
+            let target = project_target(destination, true);
+            assert_eq!(target.is_some(), is_target, "{destination}");
+        }
+    }
+
+    #[test]
+    fn test_an_address_that_no_link_may_have_leads_nowhere() {
+        // Given
+        let script = "javascript:a";
+
+        // When / Then — the grammar takes no such link, so none gets here
+        assert_eq!(
+            Destination::address("é"),
+            Destination::Address(LinkAddress::new("%C3%A9").expect("an address"))
+        );
+        assert_eq!(
+            Destination::address(script),
+            Destination::Project(MarkdownTarget::Path(FragmentedPath::new(script)))
+        );
+        assert_eq!(
+            image_uri("javascript://a"),
+            AssetUri::Document("javascript://a".to_string())
+        );
+    }
+
+    #[test]
+    fn test_what_the_grammar_allows_is_an_address_and_the_reverse() {
+        for written in [
+            "javascript:a",
+            "VBScript:a",
+            "file:a",
+            "data:a",
+            "data:image/png,a",
+            "data:image/PNG;a",
+            "data:image/webp;a",
+            "data:image/svg+xml;a",
+            "tel:a",
+            "a",
+        ] {
+            // Given / When
+            let is_link = !matches!(
+                inlines(&format!("[]({written})")).as_slice(),
+                [InlineNode::Text(_)]
+            );
 
             // Then
-            assert_eq!(nodes, [text("x "), text(link), text(" y")]);
-            assert_eq!(
-                reported(&format!("x {link} y")),
-                [("markdown.unsupported", 1, 3)]
-            );
+            assert_eq!(is_link, LinkAddress::new(written).is_some(), "{written}");
         }
+    }
+
+    #[test]
+    fn test_readable_keeps_an_encoding_that_hides_a_script() {
+        // Given
+        let cases = [
+            ("a%20b", "a b"),
+            ("a b", "a b"),
+            ("%C3%BC", "ü"),
+            ("java%73cript:x", "java%73cript:x"),
+        ];
+
+        // When / Then
+        for (destination, expected) in cases {
+            assert_eq!(readable(destination), expected);
+        }
+    }
+
+    #[test]
+    fn test_a_link_into_the_project_holds_its_text_and_title() {
+        // Given
+        let path = |path| MarkdownTarget::Path(FragmentedPath::new(path));
+        let titled = InlineNode::MarkdownLink(Box::new(MarkdownLink {
+            text: vec![text("a "), InlineNode::Emphasis(vec![text("b")])],
+            target: path("c.md#d"),
+            title: AdvisoryTitle::new("e"),
+            span: None,
+        }));
+
+        // When / Then
+        assert_eq!(inlines("[a *b*](c.md#d \"e\")"), [titled]);
         assert_eq!(
-            inlines("[a][b]\n\n[b]: c.md"),
-            [text("[a][b]")],
-            "a reference is no copy of its definition"
+            inlines("[](#a)<project:#b> [c] [\"d\"][c]\n\n[c]: e.md"),
+            [
+                markdown_link(Vec::new(), MarkdownTarget::Name("a".to_string())),
+                markdown_link(Vec::new(), MarkdownTarget::Name("b".to_string())),
+                text(" "),
+                markdown_link(vec![text("c")], path("e.md")),
+                text(" "),
+                markdown_link(vec![text("\u{201c}d\u{201d}")], path("e.md")),
+            ]
         );
+        assert_eq!(reported("[a](b.md) [](#c) <inv:#d>"), []);
     }
 
     #[test]
@@ -306,15 +487,6 @@ mod tests {
             .collect();
         assert_eq!(addresses, ["b.md#c", "#d", "inv:#e"]);
         assert!(document.diagnostics.is_empty());
-    }
-
-    #[test]
-    fn test_an_image_that_no_address_may_lead_to_is_a_missing_file() {
-        // Given / When / Then
-        assert_eq!(
-            image_uri("javascript://a"),
-            AssetUri::Document("javascript://a".to_string())
-        );
     }
 
     #[test]

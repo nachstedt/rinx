@@ -81,8 +81,26 @@ domain object, here or in any inventory it may search.
 link.ambiguous-any
 ~~~~~~~~~~~~~~~~~~
 
-An ``:any:`` role whose target names several things at once, so it was
-deliberately left unresolved rather than linked to one of them.
+An ``:any:`` role or a Markdown link whose target names several things at once,
+so it was deliberately left unresolved rather than linked to one of them.
+
+link.broken-markdown
+~~~~~~~~~~~~~~~~~~~~
+
+A Markdown link to a page, a place in one, or a name that this site does not
+have. A path may also name a file, which has to be among the ``downloads`` of a
+library.
+
+link.broken-inventory
+~~~~~~~~~~~~~~~~~~~~~
+
+A Markdown link with ``inv:`` that matches nothing in the inventories.
+
+link.ambiguous-inventory
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+A Markdown link with ``inv:`` that matches several things with different
+addresses, so it was deliberately left unresolved.
 
 link.ambiguous-target
 ~~~~~~~~~~~~~~~~~~~~~

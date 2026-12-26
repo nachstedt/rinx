@@ -86,7 +86,7 @@ fn test_the_destinations_of_links_are_recorded() {
     // When
     let (_, map) = parse_placed("a.md", source);
 
-    // Then — a link that is refused leads nowhere
+    // Then
     let mut tokens: Vec<_> = map
         .syntax
         .tokens
@@ -102,6 +102,7 @@ fn test_the_destinations_of_links_are_recorded() {
             reference((1, 29, 1, 34)),
             reference((1, 40, 1, 41)),
             reference((1, 44, 1, 45)),
+            reference((1, 51, 1, 55)),
             reference((3, 2, 3, 3)),
         ]
     );

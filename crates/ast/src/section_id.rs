@@ -100,7 +100,8 @@ impl SectionId {
 
     /// `id` as a section's, or `None` when it is not in the normal form of
     /// one.
-    pub(crate) fn from_normalized(id: &str) -> Option<Self> {
+    #[must_use]
+    pub fn from_normalized(id: &str) -> Option<Self> {
         Self::is_normalized(id).then(|| Self(id.to_string()))
     }
 
@@ -720,5 +721,17 @@ mod tests {
         assert_eq!(allocate("equation", "equation-1"), "equation-1");
         assert_eq!(allocate("equation", "equation"), "equation-2");
         assert_eq!(allocate("term", "term"), "term-1");
+    }
+
+    #[test]
+    fn test_from_normalized_takes_only_the_form_of_a_section_id() {
+        // Given / When / Then
+        assert_eq!(
+            SectionId::from_normalized("a-b-1").map(|id| id.as_str().to_string()),
+            Some("a-b-1".to_string())
+        );
+        for other in ["", "A", "1a", "a b", "a_b"] {
+            assert_eq!(SectionId::from_normalized(other), None, "{other}");
+        }
     }
 }

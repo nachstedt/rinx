@@ -74,7 +74,7 @@ pub(super) fn render_inline_download_reference(
 /// `text` as Sphinx's `xref download` literal, each run of
 /// non-whitespace in its own `<span class="pre">` as docutils' HTML writer
 /// protects literal text, so a long path can still break between words.
-fn download_literal(text: &str) -> String {
+pub(super) fn download_literal(text: &str) -> String {
     let mut html = "<code class=\"xref download docutils literal notranslate\">".to_string();
     let mut rest = text;
     while !rest.is_empty() {

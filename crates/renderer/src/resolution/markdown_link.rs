@@ -1,0 +1,570 @@
+//! Resolving a link that Markdown writes to something of the project or of an
+//! inventory.
+//!
+//! What its destination means was decided while parsing, but whether there is
+//! such a thing is known only here. The order in which places are searched is
+//! MyST-Parser's (`docs/decisions/054-myst-markdown.md`, section 9): what the
+//! page itself has comes first, then all that `:any:` finds.
+
+use std::collections::BTreeSet;
+use std::path::{Path, PathBuf};
+
+use rinx_ast::{
+    FragmentedPath, InventoryFilter, InventoryName, InventorySelector, MarkdownTarget,
+    SourceFormat, TargetName, resolve_from_document,
+};
+use rinx_index::ProjectIndex;
+use rinx_scope::Scope;
+
+use super::{AnyHit, AnyResolution, AnyResolver, ExternalHit, LinkPlace, LinkPlaces};
+use crate::BrokenLinkKind;
+
+/// How many listings with different addresses a message names.
+const NAMED_LISTINGS: usize = 3;
+
+/// What a Markdown link leads to.
+#[derive(Debug)]
+pub(crate) enum LinkedThing<'a> {
+    /// A document, as a whole.
+    Document(&'a str),
+    /// A heading or a label.
+    Place(LinkPlace),
+    /// A file the site serves for download, by its path from the source root.
+    File(PathBuf),
+    /// What `:any:` finds, or a label of the page.
+    Named(AnyHit<'a>),
+    /// What an inventory lists.
+    External(ExternalHit<'a>),
+}
+
+/// Resolves the Markdown links of one document.
+pub(crate) struct MarkdownLinkResolver<'r, 'a> {
+    pub any: AnyResolver<'r, 'a>,
+    pub places: &'r LinkPlaces<'a>,
+    /// The document the links are written in, by its path, or by its name when it
+    /// is the page being rendered.
+    pub written_in: &'r str,
+}
+
+impl<'a> MarkdownLinkResolver<'_, 'a> {
+    /// What `target` leads to, or why it leads nowhere.
+    pub(crate) fn resolve(
+        &self,
+        target: &MarkdownTarget,
+    ) -> Result<LinkedThing<'a>, BrokenLinkKind> {
+        match target {
+            MarkdownTarget::Name(name) => self.name(name),
+            MarkdownTarget::Document(path) => self
+                .document(path)
+                .unwrap_or(Err(BrokenLinkKind::LinkToDocument)),
+            MarkdownTarget::Path(path) => self.path(path),
+            MarkdownTarget::File(path) => Ok(LinkedThing::File(self.source_path(path))),
+            MarkdownTarget::Inventory(filter) => self.listing(filter),
+        }
+    }
+
+    const fn index(&self) -> &'a ProjectIndex {
+        self.any.index
+    }
+
+    /// The path from the source root that `written` stands for.
+    fn source_path(&self, written: &str) -> PathBuf {
+        resolve_from_document(written, self.written_in)
+    }
+
+    /// `#name`: a label or slug of this page, what `:any:` finds, or an id of
+    /// this page.
+    fn name(&self, name: &str) -> Result<LinkedThing<'a>, BrokenLinkKind> {
+        let page = self.places.indexed_path(self.written_in);
+        if let Some(found) = self
+            .label(page, name)
+            .or_else(|| self.places.slug(page, name).map(LinkedThing::Place))
+        {
+            return Ok(found);
+        }
+        match self.anything(name) {
+            Err(BrokenLinkKind::Link) => self
+                .places
+                .id(page, name)
+                .map(LinkedThing::Place)
+                .ok_or(BrokenLinkKind::Link),
+            found => found,
+        }
+    }
+
+    /// The label `name` of the document at `doc_path`.
+    fn label(&self, doc_path: &str, name: &str) -> Option<LinkedThing<'a>> {
+        let name = TargetName::new(name);
+        if let Some(contested) = self.places.contested_label(doc_path, &name) {
+            return Some(LinkedThing::Place(contested));
+        }
+        let (_, defined_in) = self
+            .index()
+            .targets
+            .get_key_value(&name)
+            .filter(|(_, defined_in)| *defined_in == doc_path)?;
+        Some(LinkedThing::Named(AnyHit::Label {
+            name,
+            doc_path: defined_in,
+        }))
+    }
+
+    /// The document that `path` names and the place in it, if there is such a
+    /// document. `page.md#` is the document itself, as in MyST-Parser.
+    fn document(&self, path: &FragmentedPath) -> Option<Result<LinkedThing<'a>, BrokenLinkKind>> {
+        let named = self.source_path(&path.path);
+        let document = self.index().find_document(&named.to_string_lossy())?;
+        let Some(fragment) = path.fragment.as_deref().filter(|it| !it.is_empty()) else {
+            return Some(Ok(LinkedThing::Document(document)));
+        };
+        let place = self
+            .places
+            .slug(document, fragment)
+            .or_else(|| self.places.id(document, fragment))
+            .map(LinkedThing::Place)
+            .or_else(|| self.label(document, fragment));
+        Some(place.ok_or_else(|| self.missed_place(document, fragment)))
+    }
+
+    /// Why the document at `doc_path` has no place `name`: nothing there has the
+    /// name, or it is a label defined more than once, which the index gives to
+    /// none.
+    fn missed_place(&self, doc_path: &str, name: &str) -> BrokenLinkKind {
+        let claimants = self
+            .index()
+            .ambiguous_definitions
+            .targets
+            .get(&TargetName::new(name))
+            .filter(|claimants| claimants.contains(doc_path));
+        match claimants {
+            Some(claimants) => BrokenLinkKind::AmbiguousTarget {
+                documents: claimants.iter().cloned().collect(),
+            },
+            None => BrokenLinkKind::LinkIntoDocument {
+                document: doc_path.to_string(),
+            },
+        }
+    }
+
+    /// `path#name`: a document, else a file, for which a fragment means
+    /// nothing, else what `:any:` finds for the whole.
+    fn path(&self, path: &FragmentedPath) -> Result<LinkedThing<'a>, BrokenLinkKind> {
+        if let Some(found) = self.document(path) {
+            return found;
+        }
+        let file = self.source_path(&path.path);
+        if self.serves(&file) {
+            return Ok(LinkedThing::File(file));
+        }
+        match self.anything(&path.to_string()) {
+            Err(BrokenLinkKind::Link) => Err(BrokenLinkKind::LinkToPath),
+            found => found,
+        }
+    }
+
+    /// Whether the site serves `file` for download.
+    fn serves(&self, file: &Path) -> bool {
+        self.index()
+            .linked_files
+            .contains(file.to_string_lossy().as_ref())
+    }
+
+    /// What `:any:` finds for `name`. A link has no scope: MyST-Parser gives it
+    /// none, whatever object it is written in.
+    fn anything(&self, name: &str) -> Result<LinkedThing<'a>, BrokenLinkKind> {
+        let scope = Scope::default();
+        let selector = InventorySelector::Any;
+        match self
+            .any
+            .resolve(&scope, None, self.written_in, name, &selector)
+        {
+            AnyResolution::Local(mut hits) if hits.len() == 1 => hits
+                .pop()
+                .map(LinkedThing::Named)
+                .ok_or(BrokenLinkKind::Link),
+            AnyResolution::Local(hits) => {
+                let format =
+                    SourceFormat::of_path(self.written_in).unwrap_or(SourceFormat::Markdown);
+                Err(BrokenLinkKind::AmbiguousLink {
+                    candidates: hits
+                        .iter()
+                        .map(|hit| hit.disambiguating_role(name, format))
+                        .collect(),
+                })
+            }
+            AnyResolution::Contested(documents) => {
+                Err(BrokenLinkKind::AmbiguousTarget { documents })
+            }
+            AnyResolution::External(hit) => Ok(LinkedThing::External(hit)),
+            AnyResolution::NotFound => Err(BrokenLinkKind::Link),
+        }
+    }
+
+    /// `inv:…#name`: what `filter` matches, when all of it has one address.
+    fn listing(&self, filter: &InventoryFilter) -> Result<LinkedThing<'a>, BrokenLinkKind> {
+        let matcher = filter.matcher();
+        let mut first = None;
+        let mut addresses = BTreeSet::new();
+        let mut candidates = Vec::new();
+        for inventory in &self.index().external_inventories {
+            for (entry_type, target) in inventory.matches(&matcher) {
+                let hit = ExternalHit { inventory, target };
+                if !addresses.insert(hit.href("")) {
+                    continue;
+                }
+                if candidates.len() == NAMED_LISTINGS {
+                    candidates.push("...".to_string());
+                    return Err(BrokenLinkKind::AmbiguousInventoryLink { candidates });
+                }
+                let listing = InventoryFilter::for_listing(
+                    inventory.name.as_str(),
+                    entry_type.as_str(),
+                    &target.name,
+                );
+                candidates.push(listing.to_string());
+                first.get_or_insert(hit);
+            }
+        }
+        match first {
+            Some(hit) if candidates.len() == 1 => Ok(LinkedThing::External(hit)),
+            Some(_) => Err(BrokenLinkKind::AmbiguousInventoryLink { candidates }),
+            None => Err(self.unlisted(matcher.literal_inventory())),
+        }
+    }
+
+    /// Why no inventory lists what a link asks for, which names the inventory
+    /// `named`: the site may have none of that name.
+    fn unlisted(&self, named: Option<&str>) -> BrokenLinkKind {
+        let undeclared = named
+            .and_then(|name| InventoryName::new(name).ok())
+            .filter(|name| {
+                let inventories = &self.index().external_inventories;
+                inventories.iter().all(|inventory| inventory.name != *name)
+            });
+        undeclared.map_or(
+            BrokenLinkKind::InventoryLink,
+            BrokenLinkKind::UnknownInventory,
+        )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::BTreeMap;
+
+    use rinx_ast::{ObjectType, PyObjectType};
+    use rinx_index::{ExternalInventory, LinkedHeading};
+    use rinx_inventory::{Inventory, InventoryEntry};
+
+    use super::*;
+    use crate::resolution::{DomainObjectResolver, OptionResolver};
+
+    /// What a link to `target` in `sub/a.md` leads to, shortened.
+    fn resolved(index: &ProjectIndex, target: &MarkdownTarget) -> Result<String, BrokenLinkKind> {
+        let resolver = MarkdownLinkResolver {
+            any: AnyResolver {
+                index,
+                domains: &DomainObjectResolver::new(index),
+                options: &OptionResolver::new(index),
+            },
+            places: &LinkPlaces::new(index, None),
+            written_in: "sub/a.md",
+        };
+        resolver.resolve(target).map(|found| match found {
+            LinkedThing::Document(path) => format!("document {path}"),
+            LinkedThing::Place(place) => format!("place {}#{}", place.doc_path, place.id),
+            LinkedThing::File(path) => format!("file {}", path.display()),
+            LinkedThing::Named(AnyHit::Label { name, doc_path }) => {
+                format!("label {doc_path}#{}", name.as_str())
+            }
+            LinkedThing::Named(AnyHit::Document { doc_path }) => format!("any {doc_path}"),
+            LinkedThing::Named(_) => "object".to_string(),
+            LinkedThing::External(hit) => format!("external {}", hit.href("")),
+        })
+    }
+
+    fn name(name: &str) -> MarkdownTarget {
+        MarkdownTarget::Name(name.to_string())
+    }
+
+    fn path(path: &str) -> MarkdownTarget {
+        MarkdownTarget::Path(FragmentedPath::new(path))
+    }
+
+    /// Documents in either format, with a label, a slug and a title that has
+    /// one name among them.
+    fn index() -> ProjectIndex {
+        let mut index = ProjectIndex::default();
+        for document in ["sub/a.md", "sub/b.md", "c.rst"] {
+            index.documents.insert(document.to_string());
+            index.title_headings.insert(
+                document.to_string(),
+                LinkedHeading {
+                    id: "title".to_string(),
+                    title: "Title".to_string(),
+                },
+            );
+        }
+        for (label, document) in [("here", "sub/a.md"), ("there", "c.rst")] {
+            index
+                .targets
+                .insert(TargetName::new(label), document.to_string());
+        }
+        for document in ["sub/a.md", "sub/b.md"] {
+            let heading = |id: &str| LinkedHeading {
+                id: id.to_string(),
+                title: "Slugged".to_string(),
+            };
+            index.heading_slugs.insert(
+                document.to_string(),
+                BTreeMap::from([
+                    ("here".to_string(), heading("slug-of-here")),
+                    ("there".to_string(), heading("slug-of-there")),
+                ]),
+            );
+        }
+        index
+    }
+
+    #[test]
+    fn test_a_name_is_a_label_then_a_slug_then_anything_then_an_id_of_the_page() {
+        // Given
+        let mut index = index();
+        index.insert_domain_object(ObjectType::Py(PyObjectType::Function), "f", "c.rst");
+
+        // When / Then
+        for (written, expected) in [
+            ("here", "label sub/a.md#here"),
+            ("there", "place sub/a.md#slug-of-there"),
+            ("f", "object"),
+            ("b", "any sub/b.md"),
+            ("title", "place sub/a.md#title"),
+        ] {
+            assert_eq!(resolved(&index, &name(written)), Ok(expected.to_string()));
+        }
+        assert_eq!(resolved(&index, &name("no")), Err(BrokenLinkKind::Link));
+        assert_eq!(resolved(&index, &name("")), Err(BrokenLinkKind::Link));
+    }
+
+    #[test]
+    fn test_a_document_needs_its_suffix_and_a_fragment_that_it_has() {
+        // Given
+        let index = index();
+        let document = |path| MarkdownTarget::Document(FragmentedPath::new(path));
+
+        // When / Then
+        for (written, expected) in [
+            ("b.md", "document sub/b.md"),
+            ("/c.rst", "document c.rst"),
+            ("../c.rst#title", "place c.rst#title"),
+            ("../c.rst#there", "place c.rst#there"),
+            ("b.md#there", "place sub/b.md#slug-of-there"),
+            ("b.md#", "document sub/b.md"),
+        ] {
+            assert_eq!(
+                resolved(&index, &document(written)),
+                Ok(expected.to_string())
+            );
+        }
+        assert_eq!(
+            resolved(&index, &document("b")),
+            Err(BrokenLinkKind::LinkToDocument)
+        );
+        assert_eq!(
+            resolved(&index, &document("b.md#no")),
+            Err(BrokenLinkKind::LinkIntoDocument {
+                document: "sub/b.md".to_string()
+            })
+        );
+    }
+
+    #[test]
+    fn test_a_label_defined_twice_is_said_to_be_so_in_a_document_that_has_it() {
+        // Given
+        let mut index = index();
+        let documents: Vec<String> = ["c.rst", "sub/a.md"].map(str::to_string).into();
+        index
+            .ambiguous_definitions
+            .targets
+            .insert(TargetName::new("dup"), documents.iter().cloned().collect());
+
+        // When / Then
+        assert_eq!(
+            resolved(&index, &path("../c.rst#Dup")),
+            Err(BrokenLinkKind::AmbiguousTarget { documents })
+        );
+        assert_eq!(
+            resolved(&index, &path("b.md#dup")),
+            Err(BrokenLinkKind::LinkIntoDocument {
+                document: "sub/b.md".to_string()
+            })
+        );
+    }
+
+    #[test]
+    fn test_a_path_is_a_document_then_a_served_file_then_anything() {
+        // Given
+        let mut index = index();
+        for file in ["sub/x.txt", "there"] {
+            index.linked_files.insert(file.to_string());
+        }
+
+        // When / Then
+        for (written, expected) in [
+            ("b.md", "document sub/b.md"),
+            ("b", "any sub/b.md"),
+            ("x.txt", "file sub/x.txt"),
+            ("x.txt#L3", "file sub/x.txt"),
+            ("/there", "file there"),
+            ("there", "label c.rst#there"),
+        ] {
+            assert_eq!(resolved(&index, &path(written)), Ok(expected.to_string()));
+        }
+        assert_eq!(
+            resolved(&index, &path("y.txt")),
+            Err(BrokenLinkKind::LinkToPath)
+        );
+        assert_eq!(
+            resolved(&index, &path("b.md#no")),
+            Err(BrokenLinkKind::LinkIntoDocument {
+                document: "sub/b.md".to_string()
+            })
+        );
+    }
+
+    #[test]
+    fn test_a_file_is_linked_whether_or_not_it_is_declared() {
+        // Given
+        let file = MarkdownTarget::File("../x.txt".to_string());
+
+        // When / Then
+        assert_eq!(resolved(&index(), &file), Ok("file x.txt".to_string()));
+    }
+
+    #[test]
+    fn test_a_name_of_several_things_leads_to_none() {
+        // Given
+        let mut index = index();
+        for object_type in [PyObjectType::Function, PyObjectType::Class] {
+            index.insert_domain_object(ObjectType::Py(object_type), "f", "c.rst");
+        }
+        index.ambiguous_definitions.targets.insert(
+            TargetName::new("dup"),
+            ["c.rst", "sub/b.md"].map(str::to_string).into(),
+        );
+
+        // When / Then — as the page writes them, which is Markdown
+        assert_eq!(
+            resolved(&index, &name("f")),
+            Err(BrokenLinkKind::AmbiguousLink {
+                candidates: ["{py:func}`f`", "{py:class}`f`"].map(str::to_string).into()
+            })
+        );
+        assert_eq!(
+            resolved(&index, &name("dup")),
+            Err(BrokenLinkKind::AmbiguousTarget {
+                documents: ["c.rst", "sub/b.md"].map(str::to_string).into()
+            })
+        );
+    }
+
+    /// An inventory `name` listing `entries`: a type, a name and an address.
+    fn inventory(name: &str, entries: &[(&str, &str, &str)]) -> ExternalInventory {
+        let entries = entries
+            .iter()
+            .map(|(entry_type, name, uri)| InventoryEntry {
+                entry_type: rinx_inventory::EntryType::new(entry_type).expect("a type"),
+                name: (*name).to_string(),
+                priority: 1,
+                uri: (*uri).to_string(),
+                display_name: None,
+            })
+            .collect();
+        ExternalInventory::new(
+            InventoryName::new(name).expect("a name"),
+            format!("https://{name}/"),
+            Inventory {
+                project: name.to_string(),
+                version: String::new(),
+                entries,
+            },
+        )
+    }
+
+    fn listed(parts: &str, name: &str) -> MarkdownTarget {
+        MarkdownTarget::Inventory(InventoryFilter::new(parts, name))
+    }
+
+    #[test]
+    fn test_an_inventory_filter_needs_one_address() {
+        // Given
+        let index = ProjectIndex {
+            external_inventories: vec![
+                inventory(
+                    "py",
+                    &[
+                        ("py:function", "f", "f.html"),
+                        ("std:label", "f", "f.html"),
+                        ("std:label", "g", "g.html"),
+                    ],
+                ),
+                inventory("other", &[("std:label", "g", "g.html")]),
+            ],
+            ..ProjectIndex::default()
+        };
+
+        // When / Then
+        assert_eq!(
+            resolved(&index, &listed("", "f")),
+            Ok("external https://py/f.html".to_string())
+        );
+        assert_eq!(
+            resolved(&index, &listed("oth*", "*")),
+            Ok("external https://other/g.html".to_string())
+        );
+        assert_eq!(
+            resolved(&index, &listed("", "g")),
+            Err(BrokenLinkKind::AmbiguousInventoryLink {
+                candidates: ["inv:py:std:label#g", "inv:other:std:label#g"]
+                    .map(str::to_string)
+                    .into()
+            })
+        );
+        for parts in ["", "py", "p*", "no*"] {
+            assert_eq!(
+                resolved(&index, &listed(parts, "none")),
+                Err(BrokenLinkKind::InventoryLink)
+            );
+        }
+        assert_eq!(
+            resolved(&index, &listed("absent", "f")),
+            Err(BrokenLinkKind::UnknownInventory(
+                InventoryName::new("absent").expect("a name")
+            ))
+        );
+    }
+
+    #[test]
+    fn test_a_message_names_few_of_many_listings() {
+        // Given
+        let entries: Vec<_> = ["a", "b", "c", "d", "e"]
+            .map(|name| ("std:label", name, name))
+            .into();
+        let index = ProjectIndex {
+            external_inventories: vec![inventory("py", &entries)],
+            ..ProjectIndex::default()
+        };
+
+        // When
+        let missed = resolved(&index, &listed("", "*"));
+
+        // Then
+        let candidates = ["a", "b", "c"].map(|name| format!("inv:py:std:label#{name}"));
+        let mut candidates = Vec::from(candidates);
+        candidates.push("...".to_string());
+        assert_eq!(
+            missed,
+            Err(BrokenLinkKind::AmbiguousInventoryLink { candidates })
+        );
+    }
+}

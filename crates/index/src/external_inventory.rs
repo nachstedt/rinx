@@ -129,7 +129,7 @@ impl ExternalInventory {
     /// with every listing.
     pub fn matches<'a>(
         &'a self,
-        matcher: &'a InventoryMatcher,
+        matcher: &InventoryMatcher,
     ) -> impl Iterator<Item = (&'a EntryType, &'a ExternalTarget)> {
         self.targets
             .iter()

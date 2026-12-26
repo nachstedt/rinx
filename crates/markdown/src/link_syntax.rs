@@ -32,7 +32,7 @@ pub(crate) fn parse_link_destination(text: &str, start: usize) -> Option<Scanned
     let destination = trimmed_destination(&unescape_all(&text[written])).to_string();
     Some(ScannedDestination {
         end,
-        is_allowed: is_allowed(&destination),
+        is_allowed: is_allowed_destination(&destination),
         destination,
     })
 }
@@ -48,7 +48,7 @@ pub(crate) fn trimmed_destination(destination: &str) -> &str {
 ///
 /// It is judged as written. markdown-it judges the normalized URL, from which
 /// an empty user name is gone: `data:@image/png;x` is an image to it.
-pub(crate) fn is_allowed(destination: &str) -> bool {
+pub(crate) fn is_allowed_destination(destination: &str) -> bool {
     let destination = destination.to_lowercase();
     let is_among = |starts: &[&str]| starts.iter().any(|start| destination.starts_with(start));
     let images = [
@@ -240,8 +240,8 @@ mod tests {
         let allowed = ["/x", "http://x", "data:image/PNG;base64,x", "myfile:x"];
 
         // When / Then
-        assert!(!refused.into_iter().any(is_allowed));
-        assert!(allowed.into_iter().all(is_allowed));
+        assert!(!refused.into_iter().any(is_allowed_destination));
+        assert!(allowed.into_iter().all(is_allowed_destination));
     }
 
     #[test]

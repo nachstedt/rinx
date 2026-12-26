@@ -171,20 +171,25 @@ pub(super) fn write_doc_link(
     target_doc: &str,
     doc_path: &str,
 ) {
-    let text = title
-        .or_else(|| index.document_title(target_doc))
-        .unwrap_or(NO_TITLE);
     let href = relative_doc_href(target_doc, doc_path);
     html.write_link(
         format_args!(
             "class=\"reference internal\" href=\"{}\"",
             html_escape::encode_double_quoted_attribute(&href)
         ),
-        format_args!(
-            "<span class=\"doc\">{}</span>",
-            html_escape::encode_text(text)
-        ),
+        doc_text(index, title, target_doc),
     );
+}
+
+/// What a link to `target_doc` shows, as [`write_doc_link`] says.
+pub(super) fn doc_text(index: &ProjectIndex, title: Option<&str>, target_doc: &str) -> String {
+    let text = title
+        .or_else(|| index.document_title(target_doc))
+        .unwrap_or(NO_TITLE);
+    format!(
+        "<span class=\"doc\">{}</span>",
+        html_escape::encode_text(text)
+    )
 }
 
 #[cfg(test)]
@@ -409,5 +414,23 @@ mod tests {
 
         // Then
         assert_eq!(broken[0].kind, BrokenLinkKind::UnknownInventory(nope));
+    }
+
+    #[test]
+    fn test_doc_text_is_the_text_given_or_the_documents_title() {
+        // Given
+        let index = index();
+
+        // When / Then
+        for (title, document, expected) in [
+            (Some("a<b"), "index.rst", "a&lt;b"),
+            (None, "index.rst", "Home &amp; away"),
+            (None, "notes.rst", "&lt;no title&gt;"),
+        ] {
+            assert_eq!(
+                doc_text(&index, title, document),
+                format!("<span class=\"doc\">{expected}</span>")
+            );
+        }
     }
 }

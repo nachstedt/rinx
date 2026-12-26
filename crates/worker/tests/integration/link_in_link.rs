@@ -10,8 +10,8 @@ use std::collections::BTreeSet;
 
 use rinx_analyzer::{IndexSettings, build_project_index_reporting};
 use rinx_ast::{
-    ChildMut, Document, Domain, HyperlinkTarget, InlineNode, Node, NumberReferenceRefusal,
-    RoleRefusal, for_each_child_mut, inline_nodes,
+    ChildMut, Document, Domain, FragmentedPath, HyperlinkTarget, InlineNode, MarkdownLink,
+    MarkdownTarget, Node, NumberReferenceRefusal, RoleRefusal, for_each_child_mut, inline_nodes,
 };
 use rinx_entity::{EntitySchema, NoReservedNames, load_schema};
 use rinx_parser::ParseCtx;
@@ -194,6 +194,16 @@ fn linked(content: Vec<InlineNode>) -> Vec<InlineNode> {
     }]
 }
 
+/// `content` as the text of the Markdown link `[content](page.rst)`.
+fn linked_to_the_page(content: Vec<InlineNode>) -> Vec<InlineNode> {
+    vec![InlineNode::MarkdownLink(Box::new(MarkdownLink {
+        text: vec![InlineNode::Strong(content)],
+        target: MarkdownTarget::Document(FragmentedPath::new("page.rst")),
+        title: None,
+        span: None,
+    }))]
+}
+
 /// The page a document renders as in a site of its own.
 fn page(document: Document) -> String {
     let (schema, documents) = (schema(), [document]);
@@ -294,6 +304,82 @@ fn test_every_kind_of_inline_node_in_a_link_leaves_the_one_link() {
     // replaces, which `test_what_no_markup_gives_…` covers
     let missing: Vec<usize> = (0..KINDS).filter(|kind| !kinds.contains(kind)).collect();
     assert_eq!(missing, [18, 28, 30, 31, 32]);
+}
+
+/// Links as Markdown writes them, whether each is drawn as one, and whether it
+/// leads nowhere.
+const MARKDOWN_LINKS: &[(&str, bool, bool)] = &[
+    ("[a *b*](#setup)", true, false),
+    ("[](#setup)", true, false),
+    ("[](#word)", true, false),
+    ("[](#euler)", true, false),
+    ("[](#f)", true, false),
+    ("[](#genindex)", true, false),
+    ("[](page.rst)", true, false),
+    ("[](page.rst#set-up)", true, false),
+    ("[a](path:a.txt)", true, false),
+    ("[a](#nowhere)", true, true),
+    ("[](nowhere.md)", true, true),
+    ("[a](project:nowhere.md)", false, true),
+    ("[a](inv:#nowhere)", false, true),
+];
+
+#[test]
+fn test_a_markdown_link_in_a_link_leaves_the_outer_one() {
+    let schema = schema();
+    let ctx = ParseCtx::with_domain(Domain::Py).with_schema(&schema);
+    let parsed = |path: &str, text: &str| rinx_parser::parse(path, text, &ctx).document;
+
+    for (markup, is_link, leads_nowhere) in MARKDOWN_LINKS {
+        // Given
+        let written = parsed("page.md", markup).nodes.remove(0);
+        let Node::Paragraph { content, .. } = written else {
+            panic!("{markup}: a paragraph");
+        };
+        let page_of = |content: Vec<InlineNode>| {
+            let mut document = parsed("page.rst", &format!("x{DEFINITIONS}"));
+            document.nodes[0] = Node::paragraph(content);
+            page(document)
+        };
+
+        // When
+        let alone = page_of(content.clone());
+        let in_link = page_of(linked(content));
+
+        // Then
+        let (alone, in_link) = (first_paragraph(&alone), first_paragraph(&in_link));
+        assert_eq!(links(alone), Some(usize::from(*is_link)), "{alone}");
+        assert_eq!(alone.contains("broken-link"), *leads_nowhere, "{alone}");
+        assert_eq!(links(in_link), Some(1), "{in_link}");
+        assert_eq!(in_link.contains("broken-link"), *leads_nowhere, "{in_link}");
+    }
+}
+
+#[test]
+fn test_every_kind_of_inline_node_in_a_markdown_link_leaves_the_one_link() {
+    let schema = schema();
+    let ctx = ParseCtx::with_domain(Domain::Py).with_schema(&schema);
+
+    for (markup, _) in SAMPLES {
+        // Given
+        let source = format!("{markup}{DEFINITIONS}");
+        let mut document = rinx_parser::parse("page.rst", &source, &ctx).document;
+        let Node::Paragraph { content, .. } = &mut document.nodes[0] else {
+            panic!("{markup}: a paragraph");
+        };
+        *content = linked_to_the_page(std::mem::take(content));
+
+        // When
+        let html = page(document);
+
+        // Then
+        let html = first_paragraph(&html);
+        assert_eq!(links(html), Some(1), "{html}");
+        assert!(
+            html.contains("<a class=\"reference internal\" href=\"page.html\"><strong>"),
+            "{html}"
+        );
+    }
 }
 
 #[test]

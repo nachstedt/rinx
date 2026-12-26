@@ -46,7 +46,9 @@ fn numbered(text: &str, count: usize) -> String {
 fn test_time_grows_with_the_length_of_the_text() {
     // Given — what is repeated, `a#` numbered, and what stands once before it
     let cases = [
-        ("refused links on one line", "", "[a](b) "),
+        ("links to pages on one line", "", "[a](b#c) "),
+        ("links to names", "", "[](#a%20b) <project:#c>\n"),
+        ("links into inventories", "", "[](inv:a:b:c*#d) "),
         ("refused roles on several lines", "", "{a}`b`\n"),
         ("roles on one line", "", "{ref}`é <a#>` "),
         ("roles on several lines", "", "{math}`b\nc`\n"),
