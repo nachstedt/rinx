@@ -42,6 +42,7 @@ incompatible ways.
   `html_admonition`, `<img>` and `<div class="admonition">` are read like their Markdown. With `attrs_block`, a line
   `{#name .class}` does the same for the block below it, and `{.glossary}` makes a
   list of definitions a glossary.
+  `{figure-md}` makes a figure of an image written in Markdown and its caption.
   With `substitution`, `{{ name }}` stands for a value of `substitutions`, in the
   `[myst]` table or in the front matter, or for a Jinja expression using some.
 - `:parser:` of `.. include::` and `{include}`, so that a page can include a file

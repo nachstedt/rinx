@@ -157,6 +157,25 @@ The legend.
 ```{figure} a.png
 ```
 
+%%% a figure with its image inside
+.. figure-md:: fig-md
+   :width: 40%
+   :class: a
+
+   .. image:: a.png
+      :alt: A
+
+   The *caption*
+%%%
+```{figure-md} fig-md
+:width: 40%
+:class: a
+
+![A](a.png)
+
+The *caption*
+```
+
 %%% a figure without a caption
 .. figure:: a.png
 

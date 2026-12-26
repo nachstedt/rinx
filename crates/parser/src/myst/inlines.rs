@@ -52,7 +52,7 @@ pub(super) fn read_markup<'a>(
 ) -> Inlines<'a> {
     let options = Options {
         nesting_left,
-        syntax: ctx.myst_config().syntax(),
+        syntax: ctx.markdown_syntax(),
         substitution: ctx.myst_config().sub_delimiters,
     };
     rinx_markdown::parse_inline(text, definitions, &options)

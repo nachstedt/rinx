@@ -92,6 +92,13 @@ Beside the text
    who planted it, or what the variety is called. It is sour until
    October and best in December.
 
+An image in a figure
+--------------------
+
+In a Markdown page, :ref:`{figure-md} <markdown-figures>` makes a figure of an image
+written in Markdown. ``.. figure-md::`` is the same directive. Its content is an
+``.. image::`` and a paragraph, the caption.
+
 Linking to a figure
 -------------------
 

@@ -26,6 +26,16 @@ is why the week starts low.
 ```
 
 As {numref}`usual-week` shows, Friday is a good day to break things.
+Saturday, in {numref}`usual-weekend`, is a better one.
+
+```{figure-md} usual-weekend
+:width: 220px
+:class: quiet
+
+<img src="images/week.svg" alt="Few people on Saturday and Sunday" width="200px">
+
+The **same** picture for those who only look at its end
+```
 
 ## The numbers
 
