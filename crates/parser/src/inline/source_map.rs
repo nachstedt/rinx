@@ -65,7 +65,7 @@ impl SourceMap {
 
     /// Records that the text now at byte offset `text_offset` in the joined
     /// string is `text`, taken from `source_line` starting at
-    /// `source_column`.
+    /// `source_column`. Segments are pushed in the order of the text.
     pub(crate) fn push(
         &mut self,
         text_offset: usize,
@@ -89,11 +89,11 @@ impl SourceMap {
     /// exclusive, so the last role on a line legitimately points one past its
     /// final character.
     pub(crate) fn position(&self, offset: usize, ctx: &ParseCtx<'_>) -> Option<SourcePoint> {
-        let segment = self
+        // Searched by halves, for a text of many lines asks once per construct.
+        let behind = self
             .segments
-            .iter()
-            .rev()
-            .find(|segment| segment.text_offset <= offset)?;
+            .partition_point(|segment| segment.text_offset <= offset);
+        let segment = &self.segments[behind.checked_sub(1)?];
         let within = offset - segment.text_offset;
         // Characters, not bytes — and clamped, since `within` may land past
         // this segment's text or inside a multi-byte character, which then

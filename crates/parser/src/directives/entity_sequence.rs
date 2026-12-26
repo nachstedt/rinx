@@ -120,7 +120,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     arguments: Arguments::OPTIONAL_TEXT,
     takes_content: false,
     content_hint: Some(
-        "its picture is generated from the entity graph; write `.. entity-diagram::` to draw a diagram of your own",
+        "its picture is generated from the entity graph; write an `entity-diagram` to draw a diagram of your own",
     ),
     options: <EntitySequenceOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

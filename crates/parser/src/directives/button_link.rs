@@ -148,7 +148,7 @@ directive_options! {
         Shadow => (["shadow"], Flag, "Draws a shadow under the button."),
         // Accepted by sphinx-design here only because both button directives
         // share one option spec.
-        _ => (["ref-type"], Text, "How a button-ref resolves its target; meaningless here.", "it selects how a `.. button-ref::` resolves its target, and this directive's argument is a URL"),
+        _ => (["ref-type"], Text, "How a button-ref resolves its target; meaningless here.", "it selects how a `button-ref` resolves its target, and this directive's argument is a URL"),
     }
 }
 

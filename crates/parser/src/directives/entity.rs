@@ -52,7 +52,6 @@ pub(in crate::directives) fn parse_entity(
         diagnostics,
     } = state;
     let discriminator = invocation.span.map_or(0, |span| span.start.line);
-    let doc_path = invocation.ctx.doc_path;
     let argument = invocation.argument(0);
     let directive_span = invocation.span;
     let ctx = &invocation.ctx;
@@ -65,27 +64,28 @@ pub(in crate::directives) fn parse_entity(
         directive_span,
         &mut attributes,
         diagnostics,
+        ctx,
     );
     let (relations, relation_spans) =
         collect_options(entity_type, option_lines, &mut attributes, diagnostics, ctx);
     apply_defaults(entity_type, &mut attributes);
-    report_missing_attributes(entity_type, &attributes, directive_span, diagnostics);
-    report_relation_cardinality(entity_type, &relations, directive_span, diagnostics);
+    report_missing_attributes(entity_type, &attributes, directive_span, diagnostics, ctx);
+    report_relation_cardinality(entity_type, &relations, directive_span, diagnostics, ctx);
 
     let id = determine_id(
         entity_type,
         option_lines,
         &attributes,
         discriminator,
-        doc_path,
         directive_span,
         diagnostics,
+        ctx,
     );
     // An explicit id is pointed at where it was written; a composed or
     // generated one exists only as the directive, so that is what is named.
     let id_line = option_lines.iter().find(|line| line.name == ID_OPTION);
     let id_span = id_line.map_or(directive_span, |line| line.span(ctx));
-    report_id_pattern(entity_type, &id, id_span, diagnostics);
+    report_id_pattern(entity_type, &id, id_span, diagnostics, ctx);
     // Only an id written as the `:id:` value has characters of its own; one
     // the line failed to give is composed or generated, as the others are.
     let written_id = ctx.record_name(
@@ -126,6 +126,7 @@ fn collect_argument_attributes(
     span: Option<Span>,
     attributes: &mut BTreeMap<String, AttributeValue>,
     diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
 ) {
     match entity_type.argument.map_argument(argument) {
         Ok(pairs) => {
@@ -139,7 +140,7 @@ fn collect_argument_attributes(
         }
         Err(error) => diagnostics.push(Diagnostic::at(
             DiagnosticCode::EntityMalformedArgument,
-            format!("`.. {}::`: {error}", entity_type.name),
+            format!("`{}`: {error}", ctx.directive(&entity_type.name)),
             span,
         )),
     }
@@ -185,8 +186,8 @@ fn collect_options(
             diagnostics.push(Diagnostic::at(
                 DiagnosticCode::EntityUnknownAttribute,
                 format!(
-                    "`.. {}::` has no option `:{}:`; it accepts {}",
-                    entity_type.name,
+                    "`{}` has no option `:{}:`; it accepts {}",
+                    ctx.directive(&entity_type.name),
                     line.name,
                     describe_options(entity_type)
                 ),
@@ -208,10 +209,11 @@ fn determine_id(
     option_lines: &[OptionLine],
     attributes: &BTreeMap<String, AttributeValue>,
     discriminator: u32,
-    doc_path: &str,
     span: Option<Span>,
     diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
 ) -> EntityId {
+    let doc_path = ctx.doc_path;
     let explicit = option_lines
         .iter()
         .find(|line| line.name == ID_OPTION)
@@ -228,7 +230,7 @@ fn determine_id(
         Err(error) => {
             diagnostics.push(Diagnostic::at(
                 DiagnosticCode::EntityInvalidId,
-                format!("`.. {}::`: {error}", entity_type.name),
+                format!("`{}`: {error}", ctx.directive(&entity_type.name)),
                 span,
             ));
             fallback_id(&entity_type.name, doc_path, discriminator)
@@ -290,7 +292,13 @@ fn parse_sections(
     let lines: Vec<&str> = body_lines.iter().map(String::as_str).collect();
     let nodes = parse_blocks(&lines, section_levels, diagnostics, &body_ctx);
     let sections = partition_sections(nodes);
-    report_section_cardinality(entity.entity_type, &sections, directive_span, diagnostics);
+    report_section_cardinality(
+        entity.entity_type,
+        &sections,
+        directive_span,
+        diagnostics,
+        ctx,
+    );
     sections
 }
 
@@ -331,6 +339,7 @@ fn report_section_cardinality(
     sections: &[EntitySection],
     span: Option<Span>,
     diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
 ) {
     for declared in &entity_type.sections {
         let written = sections
@@ -341,8 +350,9 @@ fn report_section_cardinality(
             diagnostics.push(Diagnostic::at(
                 DiagnosticCode::EntityMissingRequiredSection,
                 format!(
-                    "`.. {}::` requires a `.. {}::` section",
-                    entity_type.name, declared.name
+                    "`{}` requires a `{}` section",
+                    ctx.directive(&entity_type.name),
+                    ctx.directive(&declared.name)
                 ),
                 span,
             ));
@@ -351,8 +361,9 @@ fn report_section_cardinality(
             diagnostics.push(Diagnostic::at(
                 DiagnosticCode::EntityDuplicateSection,
                 format!(
-                    "`.. {}::` was written {written} times, but `.. {}::` declares it only once",
-                    declared.name, entity_type.name
+                    "`{}` was written {written} times, but `{}` declares it only once",
+                    ctx.directive(&declared.name),
+                    ctx.directive(&entity_type.name)
                 ),
                 span,
             ));

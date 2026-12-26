@@ -74,6 +74,12 @@ impl DocumentRoles {
         *self.default.borrow_mut() = Some(role);
     }
 
+    /// Makes the default again what [`Self::default_role`] said it was, for a
+    /// text whose own default role ends with it.
+    pub(crate) fn restore_default(&self, before: Option<DefaultRole>) {
+        *self.default.borrow_mut() = before;
+    }
+
     /// The default a `.. default-role::` chose, or `None` while none has.
     pub(crate) fn default_role(&self) -> Option<DefaultRole> {
         self.default.borrow().clone()
@@ -225,6 +231,22 @@ mod tests {
 
         // Then
         assert_eq!(roles.default_role(), Some(DefaultRole::TITLE_REFERENCE));
+    }
+
+    #[test]
+    fn test_restore_default_keeps_the_defined_roles() {
+        // Given
+        let roles = DocumentRoles::default();
+        let before = roles.default_role();
+        roles.define("py", python());
+        roles.set_default(DefaultRole::TITLE_REFERENCE);
+
+        // When
+        roles.restore_default(before);
+
+        // Then
+        assert_eq!(roles.default_role(), None);
+        assert_eq!(roles.lookup("py"), Some(python()));
     }
 
     #[test]

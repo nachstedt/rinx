@@ -24,6 +24,7 @@ pub(in crate::directives) fn parse_entity_section(
     state: &mut ParseState<'_>,
 ) -> Directive {
     let name = invocation.name;
+    let written = invocation.ctx.directive(name);
     let argument = invocation.argument(0).trim();
     let mistake = match invocation.ctx.enclosing_entity {
         // Inside an entity, but this type declares no such section. Worth
@@ -32,20 +33,20 @@ pub(in crate::directives) fn parse_entity_section(
         Some(entity_type) if entity_type.section(name).is_none() => Some((
             DiagnosticCode::EntityUnknownSection,
             format!(
-                "`.. {name}::` is not a section of `.. {}::`",
-                entity_type.name
+                "`{written}` is not a section of `{}`",
+                invocation.ctx.directive(&entity_type.name)
             ),
         )),
         // An argument on a section is a mistake worth naming: a section takes
         // its content from its body, so text on the marker line would vanish.
         Some(_) if !argument.is_empty() => Some((
             DiagnosticCode::EntityMalformedArgument,
-            format!("`.. {name}::` takes no argument, but {argument:?} was given"),
+            format!("`{written}` takes no argument, but {argument:?} was given"),
         )),
         Some(_) => None,
         None => Some((
             DiagnosticCode::EntitySectionOutsideEntity,
-            format!("`.. {name}::` is a section of an entity type, and means nothing outside one"),
+            format!("`{written}` is a section of an entity type, and means nothing outside one"),
         )),
     };
     if let Some((code, message)) = mistake {

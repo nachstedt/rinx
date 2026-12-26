@@ -2,7 +2,7 @@ use crate::context::ParseCtx;
 use crate::directives::collect_directive_body;
 use crate::directives::opens_directive;
 use crate::indent::indent_width;
-use rinx_ast::{DiagnosticCode, Node, SuppressionCodes};
+use rinx_ast::{DiagnosticCode, Node, SourceFormat, SuppressionCodes};
 
 use super::explicit_markup::explicit_markup_text;
 use super::target::opens_target;
@@ -63,6 +63,19 @@ pub(crate) fn is_empty_comment(lines: &[&str], i: usize) -> bool {
     let is_text =
         |below: &&str| !below.trim().is_empty() && indent_width(below) > indent_width(lines[i]);
     lines[i].trim() == ".." && !lines.get(i + 1).is_some_and(is_text)
+}
+
+/// Whether the first of `lines`, a text in the format of `ctx`, is a comment
+/// without any text: `..` in reStructuredText ([`is_empty_comment`]), and a `%`
+/// in Markdown, where one directly below goes on with the same comment.
+pub(crate) fn starts_with_empty_comment(lines: &[&str], ctx: &ParseCtx<'_>) -> bool {
+    match ctx.format() {
+        SourceFormat::Rst => is_empty_comment(lines, 0),
+        SourceFormat::Markdown => {
+            let mut lines = lines.iter().map(|line| line.trim());
+            lines.next() == Some("%") && !lines.next().is_some_and(|line| line.starts_with('%'))
+        }
+    }
 }
 
 /// The `.. noqa:` prefix, written as an RST comment so that real Sphinx —
@@ -129,6 +142,27 @@ mod tests {
     use rinx_ast::Domain;
 
     // --- try_parse_comment unit tests ---
+
+    #[test]
+    fn test_starts_with_empty_comment_reads_the_marker_of_the_format() {
+        // Given — lines, and whether each format sees an empty comment first
+        let cases: [(&[&str], bool, bool); 5] = [
+            (&["..", "", "a"], true, false),
+            (&[".. a"], false, false),
+            (&["%", "", "a"], false, true),
+            (&[" % ", "a"], false, true),
+            (&["%", "% a"], false, false),
+        ];
+        let rst = ParseCtx::default();
+        let markdown = rst.for_document("a.md");
+
+        for (lines, in_rst, in_markdown) in cases {
+            // When / Then
+            assert_eq!(starts_with_empty_comment(lines, &rst), in_rst, "{lines:?}");
+            let found = starts_with_empty_comment(lines, &markdown);
+            assert_eq!(found, in_markdown, "{lines:?}");
+        }
+    }
 
     #[test]
     fn test_opens_comment_leaves_other_markup_and_text_alone() {

@@ -9,7 +9,7 @@
 
 use std::ops::Range;
 
-use rinx_ast::{Diagnostic, DiagnosticCode, Span};
+use rinx_ast::{Diagnostic, DiagnosticCode, SourceFormat, Span};
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
@@ -180,7 +180,11 @@ fn report_content(
     };
     let name = refused.directive;
     let refusal = if start == 0 {
-        format!("{name}: takes no argument or content, but '{line}' follows the '::'")
+        let end = match ctx.format() {
+            SourceFormat::Rst => "'::'",
+            SourceFormat::Markdown => "name",
+        };
+        format!("{name}: takes no argument or content, but '{line}' follows the {end}")
     } else {
         format!("{name}: takes no content")
     };

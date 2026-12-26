@@ -7,6 +7,7 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::try_parse_directive;
 use crate::document_head::DocumentHead;
 use crate::document_roles::{DocumentRoles, RolesInForce};
+use crate::embedded_text::EmbeddedText;
 use crate::headings::try_parse_heading;
 use crate::indent::strip_common_indent;
 use crate::myst::{MarkdownState, parse_markdown_blocks};
@@ -318,6 +319,34 @@ fn read_rst(
             diagnostics,
             ctx,
         ));
+    }
+    nodes
+}
+
+/// The blocks of `input`, reStructuredText written as `written` says in a
+/// document of another format, of which `ctx` is the context there.
+///
+/// It is read as a document of its own whose titles lie below the section open
+/// in `section_levels`, but has the roles, substitutions and targets of the
+/// document around it. A default role it sets ends with it, as docutils has
+/// one for each text.
+pub(crate) fn parse_embedded_rst(
+    input: &str,
+    written: &EmbeddedText<'_>,
+    section_levels: &SectionLevels,
+    diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
+) -> Vec<Node> {
+    let expansion = expand_tabs(input, TabWidth::DEFAULT);
+    let ctx = ctx.with_document_head(None);
+    let ctx = ctx.embedded(SourceFormat::Rst, &expansion.columns, written);
+    let input = vertical_whitespace_as_spaces(&expansion.text);
+    let lines: Vec<&str> = input.lines().collect();
+    let mut section_levels = section_levels.inside_open_section();
+    let default_role = ctx.document_roles().and_then(DocumentRoles::default_role);
+    let nodes = parse_blocks(&lines, &mut section_levels, diagnostics, &ctx);
+    if let Some(roles) = ctx.document_roles() {
+        roles.restore_default(default_role);
     }
     nodes
 }

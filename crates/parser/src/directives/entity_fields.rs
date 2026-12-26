@@ -19,6 +19,7 @@ use std::collections::BTreeMap;
 use rinx_ast::{AttributeValue, Diagnostic, DiagnosticCode, EntityId, Span};
 use rinx_entity::{EntityType, parse_attribute_value, split_list};
 
+use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 
 /// Parses one attribute's text and records it, or diagnoses why it could not.
@@ -89,12 +90,17 @@ pub(in crate::directives) fn report_missing_attributes(
     attributes: &BTreeMap<String, AttributeValue>,
     span: Option<Span>,
     diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
 ) {
     for schema in &entity_type.attributes {
         if schema.required && !attributes.contains_key(&schema.name) {
             diagnostics.push(Diagnostic::at(
                 DiagnosticCode::EntityMissingRequiredAttribute,
-                format!("`.. {}::` requires `:{}:`", entity_type.name, schema.name),
+                format!(
+                    "`{}` requires `:{}:`",
+                    ctx.directive(&entity_type.name),
+                    schema.name
+                ),
                 span,
             ));
         }
@@ -107,6 +113,7 @@ pub(in crate::directives) fn report_relation_cardinality(
     relations: &BTreeMap<String, Vec<EntityId>>,
     span: Option<Span>,
     diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
 ) {
     for relation in &entity_type.relations {
         let targets = relations.get(&relation.name).map_or(0, Vec::len);
@@ -114,8 +121,9 @@ pub(in crate::directives) fn report_relation_cardinality(
             diagnostics.push(Diagnostic::at(
                 DiagnosticCode::EntityMissingRequiredRelation,
                 format!(
-                    "`.. {}::` requires at least one target on `:{}:`",
-                    entity_type.name, relation.name
+                    "`{}` requires at least one target on `:{}:`",
+                    ctx.directive(&entity_type.name),
+                    relation.name
                 ),
                 span,
             ));
@@ -143,11 +151,12 @@ pub(in crate::directives) fn report_id_pattern(
     id: &EntityId,
     span: Option<Span>,
     diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
 ) {
     if let Err(mismatch) = entity_type.id.check_pattern(id) {
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::EntityIdPatternMismatch,
-            format!("`.. {}::`: {mismatch}", entity_type.name),
+            format!("`{}`: {mismatch}", ctx.directive(&entity_type.name)),
             span,
         ));
     }
@@ -167,6 +176,7 @@ pub(in crate::directives) fn describe_options(entity_type: &EntityType) -> Strin
 mod tests {
     use super::*;
 
+    use rinx_ast::Domain;
     use rinx_entity::{EntitySchema, NoReservedNames, load_schema};
 
     /// A type declaring one attribute of each shape these helpers care about,
@@ -364,7 +374,13 @@ mod tests {
         let mut diagnostics = Diagnostics::default();
 
         // When required attributes are checked
-        report_missing_attributes(req(&schema), &attributes, None, &mut diagnostics);
+        report_missing_attributes(
+            req(&schema),
+            &attributes,
+            None,
+            &mut diagnostics,
+            &ParseCtx::with_domain(Domain::Py),
+        );
 
         // Then only the `required` one is reported, naming it
         assert_eq!(
@@ -385,7 +401,13 @@ mod tests {
         let mut diagnostics = Diagnostics::default();
 
         // When required attributes are checked
-        report_missing_attributes(req(&schema), &attributes, None, &mut diagnostics);
+        report_missing_attributes(
+            req(&schema),
+            &attributes,
+            None,
+            &mut diagnostics,
+            &ParseCtx::with_domain(Domain::Py),
+        );
 
         // Then nothing is reported
         assert!(diagnostics.entries().is_empty());
@@ -399,7 +421,13 @@ mod tests {
         let mut diagnostics = Diagnostics::default();
 
         // When cardinality is checked
-        report_relation_cardinality(req(&schema), &relations, None, &mut diagnostics);
+        report_relation_cardinality(
+            req(&schema),
+            &relations,
+            None,
+            &mut diagnostics,
+            &ParseCtx::with_domain(Domain::Py),
+        );
 
         // Then the required relation is reported and the optional one is not
         assert_eq!(
@@ -423,7 +451,13 @@ mod tests {
         let mut diagnostics = Diagnostics::default();
 
         // When cardinality is checked
-        report_relation_cardinality(req(&schema), &relations, None, &mut diagnostics);
+        report_relation_cardinality(
+            req(&schema),
+            &relations,
+            None,
+            &mut diagnostics,
+            &ParseCtx::with_domain(Domain::Py),
+        );
 
         // Then the count is reported
         assert_eq!(
@@ -454,7 +488,13 @@ mod tests {
         let mut diagnostics = Diagnostics::default();
 
         // When cardinality is checked
-        report_relation_cardinality(req(&schema), &relations, None, &mut diagnostics);
+        report_relation_cardinality(
+            req(&schema),
+            &relations,
+            None,
+            &mut diagnostics,
+            &ParseCtx::with_domain(Domain::Py),
+        );
 
         // Then nothing is reported
         assert!(diagnostics.entries().is_empty());
@@ -495,7 +535,13 @@ mod tests {
         let mut diagnostics = Diagnostics::default();
 
         // When
-        report_id_pattern(req(&schema), &id, None, &mut diagnostics);
+        report_id_pattern(
+            req(&schema),
+            &id,
+            None,
+            &mut diagnostics,
+            &ParseCtx::with_domain(Domain::Py),
+        );
 
         // Then
         assert_eq!(
@@ -516,7 +562,13 @@ mod tests {
         let mut diagnostics = Diagnostics::default();
 
         // When
-        report_id_pattern(req(&schema), &id, None, &mut diagnostics);
+        report_id_pattern(
+            req(&schema),
+            &id,
+            None,
+            &mut diagnostics,
+            &ParseCtx::with_domain(Domain::Py),
+        );
 
         // Then
         assert!(codes(&diagnostics).is_empty());

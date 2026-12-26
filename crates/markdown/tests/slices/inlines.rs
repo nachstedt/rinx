@@ -184,7 +184,10 @@ impl Source<'_> {
                 label_span,
             } => {
                 self.check_ends(span, open, "]");
-                assert_eq!(self.definitions.get(&definition.label), Some(definition));
+                assert_eq!(
+                    self.definitions.get(&definition.label).as_ref(),
+                    Some(definition)
+                );
                 let (start, target_start) = match form {
                     ReferenceForm::Full => (after(link.content_span.end, 2), "]["),
                     ReferenceForm::Collapsed => (link.content_span.start, "][]"),

@@ -75,8 +75,7 @@ pub(in crate::directives) fn parse_code_block(
     let options = parse_code_block_options(source, &invocation.options, diagnostics, ctx);
 
     let content = invocation.content();
-    let body: Vec<&str> = content.lines.iter().map(String::as_str).collect();
-    let content = apply_dedent(&body, options.dedent);
+    let content = apply_dedent(&content, options.dedent);
 
     let line_count = if content.is_empty() {
         0

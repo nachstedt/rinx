@@ -75,7 +75,7 @@ impl fmt::Display for UmlError {
             Self::ArchOutsideEntity => write!(
                 f,
                 "an architecture diagram is only meaningful inside an entity, where it draws the \
-                 one it sits in; write `.. entity-diagram::` for a free-standing diagram"
+                 one it sits in; write an `entity-diagram` for a free-standing diagram"
             ),
             Self::UnknownConfig(name) => write!(
                 f,

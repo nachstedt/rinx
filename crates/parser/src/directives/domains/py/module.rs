@@ -26,7 +26,7 @@ pub(crate) fn parse_py_module(
 
     let body = invocation
         .content_with_enclosing_titles()
-        .parse(section_levels, diagnostics);
+        .parse_with_own_sections(section_levels, diagnostics);
 
     DomainObjectBody::PyModule {
         name,

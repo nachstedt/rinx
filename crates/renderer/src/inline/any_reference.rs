@@ -6,7 +6,7 @@
 //! with an extra `any` class where that role's markup has a class list, as
 //! Sphinx adds one.
 
-use rinx_ast::{InventorySelector, Span};
+use rinx_ast::{InventorySelector, SourceFormat, Span};
 use rinx_index::{ProjectIndex, relative_doc_href};
 use rinx_scope::Scope;
 
@@ -89,12 +89,13 @@ pub(super) fn render_inline_any_reference(
             if let [hit] = &hits[..] {
                 write_hit(html, hit, title, target, resolver.index, doc_path);
             } else {
+                let format = SourceFormat::of_path(doc_path).unwrap_or(SourceFormat::Rst);
                 report(
                     html,
                     BrokenLinkKind::AmbiguousAnyReference {
                         candidates: hits
                             .iter()
-                            .map(|hit| hit.disambiguating_role(target))
+                            .map(|hit| hit.disambiguating_role(target, format))
                             .collect(),
                     },
                 );

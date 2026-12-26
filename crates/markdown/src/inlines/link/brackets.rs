@@ -1,7 +1,6 @@
 //! Judging a pair of brackets as it closes.
 
 use std::ops::Range;
-use std::rc::Rc;
 
 use super::footnote::{read_footnote, read_label, take_footnote_opener};
 use super::target::{Target, TargetScan, read_target};
@@ -280,7 +279,7 @@ pub(super) fn definition(
     }
     let found = LinkLabel::new(&state.source[label.clone()])?;
     Some(Target::Reference {
-        definition: Rc::clone(state.definitions.get(&found)?),
+        definition: state.definitions.get(&found)?,
         form,
         label,
     })
