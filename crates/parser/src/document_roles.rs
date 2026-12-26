@@ -16,7 +16,6 @@
 
 use std::cell::RefCell;
 use std::collections::BTreeMap;
-use std::rc::Rc;
 
 use rinx_ast::{ResolvedLanguage, ScriptPosition};
 
@@ -48,27 +47,78 @@ pub(crate) struct CodeRole {
 
 /// The custom roles defined so far in one document, by lowercased name, and
 /// the default role a `.. default-role::` last chose, if any has.
-///
-/// A clone is cheap and does not change when more is defined in the original.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Default)]
 pub(crate) struct DocumentRoles {
-    roles: RefCell<Rc<BTreeMap<String, CustomRole>>>,
+    roles: RefCell<DefinedRoles>,
     /// `None` until a `.. default-role::` is written, so the library's own
     /// default applies until then.
     default: RefCell<Option<DefaultRole>>,
+}
+
+/// The roles by name, and how they came to be.
+#[derive(Debug, Default)]
+struct DefinedRoles {
+    by_name: BTreeMap<String, CustomRole>,
+    /// Each definition so far, oldest first: its name, and what the name stood
+    /// for before.
+    log: Vec<Definition>,
+}
+
+/// A name, and what it stands for on the other side of its definition.
+type Definition = (String, Option<CustomRole>);
+
+/// How far a document had got with its roles at some place of it.
+#[derive(Debug)]
+pub(crate) struct RolesAbove {
+    /// How many definitions there were.
+    count: usize,
+    default: Option<DefaultRole>,
+}
+
+impl DefinedRoles {
+    /// Swaps what the name of `definition` stands for with what is kept there:
+    /// undoes the definition or, the second time, makes it again.
+    fn swap(&mut self, definition: &mut Definition) {
+        let (name, other) = definition;
+        *other = match other.take() {
+            Some(role) => self.by_name.insert(name.clone(), role),
+            None => self.by_name.remove(name),
+        };
+    }
+
+    /// Undoes and gives back all definitions but the first `count`.
+    fn take_back(&mut self, count: usize) -> Vec<Definition> {
+        let mut later = self.log.split_off(count);
+        for definition in later.iter_mut().rev() {
+            self.swap(definition);
+        }
+        later
+    }
+
+    /// Makes `definitions`, which [`Self::take_back`] gave, again.
+    fn make_again(&mut self, mut definitions: Vec<Definition>) {
+        for definition in &mut definitions {
+            self.swap(definition);
+        }
+        self.log.append(&mut definitions);
+    }
 }
 
 impl DocumentRoles {
     /// Defines `name`, replacing an earlier definition of it — docutils lets a
     /// document redefine its own role, and the later one wins from there on.
     pub(crate) fn define(&self, name: &str, role: CustomRole) {
-        Rc::make_mut(&mut self.roles.borrow_mut()).insert(name.to_lowercase(), role);
+        let name = name.to_lowercase();
+        let mut roles = self.roles.borrow_mut();
+        let before = roles.by_name.insert(name.clone(), role);
+        roles.log.push((name, before));
     }
 
     /// The role `name` was defined as, if it has been by now. Role names are
     /// case-insensitive, as docutils normalizes them.
     pub(crate) fn lookup(&self, name: &str) -> Option<CustomRole> {
-        self.roles.borrow().get(&name.to_lowercase()).cloned()
+        let roles = self.roles.borrow();
+        roles.by_name.get(&name.to_lowercase()).cloned()
     }
 
     /// Makes `role` the default from here on, replacing the library's and any
@@ -83,13 +133,26 @@ impl DocumentRoles {
         *self.default.borrow_mut() = before;
     }
 
-    /// Has `read` read a text as if the roles were those of `other`: what it
-    /// defines is forgotten behind it.
-    pub(crate) fn with_roles_of<T>(&self, other: &Self, read: impl FnOnce() -> T) -> T {
-        let roles = self.roles.replace(Rc::clone(&other.roles.borrow()));
-        let default = self.default.replace(other.default_role());
+    /// The roles as they stand, to read a text with them later by
+    /// [`Self::with_roles_above`].
+    pub(crate) fn above(&self) -> RolesAbove {
+        RolesAbove {
+            count: self.roles.borrow().log.len(),
+            default: self.default_role(),
+        }
+    }
+
+    /// Has `read` read a text as if it stood where `above` was taken, a place
+    /// that is still being read: what the text defines is forgotten behind it.
+    ///
+    /// The time it takes depends on what was defined since, not on all roles.
+    pub(crate) fn with_roles_above<T>(&self, above: &RolesAbove, read: impl FnOnce() -> T) -> T {
+        let since = self.roles.borrow_mut().take_back(above.count);
+        let default = self.default.replace(above.default.clone());
         let result = read();
-        self.roles.replace(roles);
+        let mut roles = self.roles.borrow_mut();
+        roles.take_back(above.count);
+        roles.make_again(since);
         self.default.replace(default);
         result
     }
@@ -106,6 +169,7 @@ impl DocumentRoles {
             defined: self
                 .roles
                 .borrow()
+                .by_name
                 .iter()
                 .map(|(name, role)| DefinedRole {
                     name: name.clone(),
@@ -175,7 +239,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_with_roles_of_reads_with_earlier_roles_and_forgets_new_ones() {
+    fn test_with_roles_above_reads_with_earlier_roles_and_forgets_new_ones() {
         // Given
         let script = |class: &str| CustomRole::Script {
             position: ScriptPosition::Subscript,
@@ -183,22 +247,36 @@ mod tests {
         };
         let roles = DocumentRoles::default();
         roles.define("early", script("a"));
-        let earlier = roles.clone();
+        let above = roles.above();
         roles.define("early", script("b"));
+        roles.define("early", script("c"));
+        roles.define("late", script("d"));
 
-        // When
-        let seen = roles.with_roles_of(&earlier, || {
-            roles.define("inside", script("c"));
+        // When read twice, the second time with a text apart in the text
+        let read = || {
+            let seen = (roles.lookup("early"), roles.lookup("late"));
+            roles.define("early", script("e"));
+            roles.define("inside", script("f"));
             roles.set_default(DefaultRole::default());
-            roles.lookup("early")
+            seen
+        };
+        let first = roles.with_roles_above(&above, read);
+        let second = roles.with_roles_above(&above, || {
+            let above = roles.above();
+            roles.define("late", script("g"));
+            let seen = roles.with_roles_above(&above, read);
+            assert_eq!(roles.lookup("late"), Some(script("g")));
+            seen
         });
 
         // Then
-        assert_eq!(seen, Some(script("a")));
-        assert_eq!(roles.lookup("early"), Some(script("b")));
+        assert_eq!(first, (Some(script("a")), None));
+        assert_eq!(second, first);
+        assert_eq!(roles.lookup("early"), Some(script("c")));
+        assert_eq!(roles.lookup("late"), Some(script("d")));
         assert_eq!(roles.lookup("inside"), None);
         assert_eq!(roles.default_role(), None);
-        assert_eq!(earlier.lookup("inside"), None);
+        assert_eq!(roles.above().count, 4);
     }
 
     fn plain() -> CustomRole {

@@ -6,16 +6,16 @@
 //! compare and join.
 //!
 //! The page holds the result of the reStructuredText only. The Markdown is
-//! therefore read apart: with what the document had defined above the pair, and
-//! leaving nothing behind.
+//! therefore read apart: with the roles, the link definitions and the language of
+//! code that a text in place of the pair would have, and leaving nothing behind.
 
 use std::cell::RefCell;
 
 use rinx_ast::RstExample;
 
 use crate::context::ParseCtx;
-use crate::document_roles::DocumentRoles;
-use crate::myst::MarkdownState;
+use crate::document_roles::{DocumentRoles, RolesAbove};
+use crate::myst::{MarkdownAbove, MarkdownState};
 use crate::section_levels::SectionLevels;
 
 /// The sources of one `.. markup-example::`, and how they are to be read.
@@ -30,8 +30,8 @@ pub(crate) struct ExamplePair {
 /// What the document had defined above a pair.
 #[derive(Debug)]
 struct DefinedAbove {
-    roles: Option<DocumentRoles>,
-    highlighted: Option<String>,
+    roles: Option<RolesAbove>,
+    markdown: Option<MarkdownAbove>,
     section_levels: SectionLevels,
 }
 
@@ -46,8 +46,8 @@ impl ExamplePair {
             has_result,
             sources: RefCell::default(),
             above: DefinedAbove {
-                roles: ctx.document_roles().cloned(),
-                highlighted: ctx.markdown_state().and_then(MarkdownState::last_highlight),
+                roles: ctx.document_roles().map(DocumentRoles::above),
+                markdown: ctx.markdown_state().map(MarkdownState::above),
                 section_levels: section_levels.clone(),
             },
         }
@@ -77,12 +77,12 @@ impl ExamplePair {
     ) -> T {
         let mut section_levels = self.above.section_levels.clone();
         let read = || read(&mut section_levels);
-        let read = || match ctx.markdown_state() {
-            Some(state) => state.apart(self.above.highlighted.clone(), read),
-            None => read(),
+        let read = || match (ctx.markdown_state(), &self.above.markdown) {
+            (Some(state), Some(above)) => state.apart(above, read),
+            _ => read(),
         };
         match (ctx.document_roles(), &self.above.roles) {
-            (Some(roles), Some(above)) => roles.with_roles_of(above, read),
+            (Some(roles), Some(above)) => roles.with_roles_above(above, read),
             _ => read(),
         }
     }
@@ -110,17 +110,14 @@ mod tests {
 
         // When
         let (language, default_role, level) = pair.read_apart(&ctx, |levels| {
-            let language = state.last_highlight();
+            let language = state.highlighted();
             state.highlight("rust");
             (language, roles.default_role(), levels.of_markdown(2).level)
         });
 
         // Then
-        assert_eq!(
-            (language.as_deref(), default_role, level),
-            (Some("c"), None, 2)
-        );
-        assert_eq!(state.last_highlight().as_deref(), Some("python"));
+        assert_eq!((language.as_str(), default_role, level), ("c", None, 2));
+        assert_eq!(state.highlighted(), "python");
         assert_eq!(roles.default_role(), Some(DefaultRole::default()));
     }
 

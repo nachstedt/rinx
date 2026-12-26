@@ -25,14 +25,19 @@ and the result once below them.
 - **One result.** The body of the node `Directive::MarkupExample` is that of the
   reStructuredText. The Markdown is parsed for its diagnostics and for the comparison,
   and then only its source is kept. It is read apart: it knows the roles defined above the
-  example, but not those of the reStructuredText beside it, and what it defines ends with
-  it. Every later phase therefore sees a single example.
+  example and, in a Markdown page, the link definitions of the page, but nothing that the
+  reStructuredText beside it defines. What it defines ends with it. Every later phase
+  therefore sees a single example.
 - **The two are compared.** `markup-example.results-differ`, at the Markdown, says
   where the results first differ. `rinx_ast::comparable_nodes` takes out what differs between
-  the formats without showing: positions, and how an error block quotes its source. The
-  twin test of the parser uses the same function. So the same mistake in both sources
-  counts as equal and is reported at both. How a link says its address does not show either,
-  so `` `a <b>`_ `` equals `[a](b)`.
+  the formats without showing: positions, how an error block quotes its source, and the
+  id of an entity that has none in its source. The twin test of the parser uses the same
+  function. So the same mistake in both sources counts as equal and is reported at both.
+  Comments do not count.
+- **Links are compared by their address.** How reStructuredText says it does not show, so
+  these equal `[a](b)`: an embedded address, a `.. _a: b`, the anonymous `a__` with its
+  `__ b`, an alias of any of them, and a name that an embedded address defined. Only what the
+  example itself defines is looked up.
 - **Who says what.** The caption, `:name:`, `:class:` and `:output-prefix:` are about
   the example, so they belong on the outer directive. `:emphasize-lines:`, `:dedent:` and
   `:force:` are about one source. Anything on the wrong one is reported
@@ -54,6 +59,14 @@ and the result once below them.
   Renaming a label changes the reStructuredText only, and the difference is then reported.
 - Two results that look alike but have different nodes are reported, such as a `::`
   block beside a fence.
+- Some links to one address are reported all the same: by a name that is defined outside the
+  example, and the `:target: name_` of an image. So is a link to a place or a page, by a
+  name, `__`, `:ref:` or `:doc:`, beside a `[a](#b)` or `[a](b.md)`, which is another node.
+  A name with two addresses is ambiguous and stays a difference too.
+- Substitutions are resolved only when the whole page is read, so after the comparison. A
+  `|name|` beside the text it stands for is reported.
+- The tabs are a named group for a screen reader. The `sd-tab-set` element has the role,
+  because it alone surrounds both radio buttons, so the sources are in the group as well.
 - `tab-set` and `tab-item` themselves are still missing.
 
 ## Deviations

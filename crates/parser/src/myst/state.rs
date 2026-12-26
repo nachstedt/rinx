@@ -24,6 +24,9 @@ pub(crate) struct MarkdownState {
     /// Where the destination of each of them stands. That of a definition left
     /// behind is replaced by the next one with its label.
     destinations: RefCell<BTreeMap<LinkLabel, Span>>,
+    /// The labels entered in the text that is read apart, or in the page, each
+    /// with the destination it replaced.
+    entered: RefCell<Vec<(LinkLabel, Option<Span>)>>,
     links: RefCell<ExpansionBudget>,
     /// What a link through a definition costs, by its label: measured once, or
     /// each of many links would go through a long address again.
@@ -38,6 +41,16 @@ pub(crate) struct MarkdownState {
     reports: RefCell<Vec<Diagnostic>>,
     /// What was reported so far, and where.
     reported: RefCell<HashSet<ReportKey>>,
+}
+
+/// What a place of a page knows of the Markdown above it.
+#[derive(Debug)]
+pub(crate) struct MarkdownAbove {
+    /// The link definitions. Those of the page's own text are all in it, also
+    /// the ones below the place, as they count in the whole text.
+    definitions: LinkDefinitions,
+    /// The language the last `{highlight}` names.
+    highlighted: Option<String>,
 }
 
 /// What tells two reports apart: the code, the message, and the first and the
@@ -61,10 +74,13 @@ impl MarkdownState {
         let repeated = self.definitions.borrow_mut().enter(definition);
         if repeated.is_none() {
             let mut destinations = self.destinations.borrow_mut();
-            match destination {
-                Some(place) => destinations.insert(label, place),
+            let replaced = match destination {
+                Some(place) => destinations.insert(label.clone(), place),
                 None => destinations.remove(&label),
             };
+            // A definition left behind may have had this label.
+            self.link_costs.borrow_mut().remove(&label);
+            self.entered.borrow_mut().push((label, replaced));
         }
         repeated
     }
@@ -115,30 +131,55 @@ impl MarkdownState {
         let definitions = self.definitions.take();
         let destinations = self.destinations.take();
         let link_costs = self.link_costs.take();
+        let entered = self.entered.take();
         let result = read();
         self.definitions.replace(definitions);
         self.destinations.replace(destinations);
         self.link_costs.replace(link_costs);
+        self.entered.replace(entered);
         result
     }
 
-    /// The language named by the last `{highlight}`, to read a text with it by
+    /// What a text that stands here knows of the page, to read it later by
     /// [`Self::apart`].
-    pub(crate) fn last_highlight(&self) -> Option<String> {
-        self.highlighted.borrow().clone()
+    pub(crate) fn above(&self) -> MarkdownAbove {
+        MarkdownAbove {
+            definitions: self.definitions(),
+            highlighted: self.highlighted.borrow().clone(),
+        }
     }
 
     /// Has `read` read a text that leaves nothing behind but its reports and
-    /// what it counts against the limits of the document. It knows none of the
-    /// link definitions and headings around it, and its code is in the language
-    /// `highlighted`.
-    pub(crate) fn apart<T>(&self, highlighted: Option<String>, read: impl FnOnce() -> T) -> T {
+    /// what it counts against the limits of the document. Of the page it knows
+    /// the link definitions and the language in `above`, but no heading.
+    ///
+    /// The time it takes does not depend on how much the page defines.
+    pub(crate) fn apart<T>(&self, above: &MarkdownAbove, read: impl FnOnce() -> T) -> T {
+        let own = LinkDefinitions::within(above.definitions.clone());
+        let definitions = self.definitions.replace(own);
+        let entered = self.entered.take();
         let slugs = self.slugs.take();
-        let highlighted = self.highlighted.replace(highlighted);
-        let result = self.with_own_definitions(read);
+        let highlighted = self.highlighted.replace(above.highlighted.clone());
+        let result = read();
+        self.forget_entered();
+        self.definitions.replace(definitions);
+        self.entered.replace(entered);
         self.slugs.replace(slugs);
         self.highlighted.replace(highlighted);
         result
+    }
+
+    /// Undoes what [`Self::enter`] did beside entering the definitions.
+    fn forget_entered(&self) {
+        let mut destinations = self.destinations.borrow_mut();
+        let mut link_costs = self.link_costs.borrow_mut();
+        for (label, replaced) in self.entered.take().into_iter().rev() {
+            link_costs.remove(&label);
+            match replaced {
+                Some(place) => destinations.insert(label, place),
+                None => destinations.remove(&label),
+            };
+        }
     }
 
     /// Counts `cells` added to a table, or returns `false` when that is more
@@ -162,7 +203,7 @@ impl MarkdownState {
 
     /// The language of code that names none: that of the last `{highlight}`, or
     /// what Sphinx calls the one of a project that sets none.
-    pub(super) fn highlighted(&self) -> String {
+    pub(crate) fn highlighted(&self) -> String {
         let highlighted = self.highlighted.borrow();
         highlighted.as_deref().unwrap_or("default").to_string()
     }
@@ -279,12 +320,12 @@ mod tests {
         // Given
         let state = MarkdownState::default();
         state.highlight("c");
-        let highlighted = state.last_highlight();
+        let above = state.above();
         state.highlight("python");
         state.number_slug("a".to_string());
 
         // When
-        let (language, slug) = state.apart(highlighted, || {
+        let (language, slug) = state.apart(&above, || {
             let language = state.highlighted();
             state.highlight("rust");
             let _ = state.enter(definition("[a]: /1\n"), None);
@@ -298,6 +339,38 @@ mod tests {
         assert!(state.definitions().is_empty());
         assert_eq!(state.number_slug("a".to_string()), "a-1");
         assert_eq!(state.number_slug("b".to_string()), "b");
+    }
+
+    #[test]
+    fn test_apart_knows_the_definitions_above_and_restores_what_they_have() {
+        // Given
+        let state = MarkdownState::default();
+        let place = |line| Span::new(Position::new(line, 1), Position::new(line, 2));
+        let label = |text| LinkLabel::new(text).expect("a label");
+        let _ = state.enter(definition("[a]: /1\n"), Some(place(1)));
+        let above = state.above();
+        let _ = state.enter(definition("[b]: /2\n"), Some(place(2)));
+        assert!(state.spend_on_link(&definition("[b]: /2\n")));
+
+        // When
+        let entered = state.apart(&above, || {
+            let known = state.enter(definition("[a]: /3\n"), None);
+            let new = state.enter(definition("[b]: /longer\n"), Some(place(3)));
+            assert!(state.spend_on_link(&definition("[b]: /longer\n")));
+            assert_eq!(state.link_costs.borrow()[&label("b")], "/longer".len());
+            assert_eq!(state.destination_place(&label("b")), Some(place(3)));
+            assert_eq!(state.destination_place(&label("a")), Some(place(1)));
+            state.with_own_definitions(|| state.enter(definition("[a]: /4\n"), None));
+            (known.is_some(), new.is_some())
+        });
+
+        // Then
+        assert_eq!(entered, (true, false));
+        assert_eq!(state.destination_place(&label("a")), Some(place(1)));
+        assert_eq!(state.destination_place(&label("b")), Some(place(2)));
+        assert!(!state.link_costs.borrow().contains_key(&label("b")));
+        let b = state.definitions().get(&label("b")).expect("a definition");
+        assert_eq!(b.destination, "/2");
     }
 
     #[test]

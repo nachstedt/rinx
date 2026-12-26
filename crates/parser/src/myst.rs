@@ -68,5 +68,5 @@ pub(crate) use inlines::{markdown_name, read_markdown_text};
 pub use page_head::{front_matter_lines, front_matter_substitutions};
 pub(crate) use refused::fence_source;
 pub use slugs::SlugPreset;
-pub(crate) use state::MarkdownState;
+pub(crate) use state::{MarkdownAbove, MarkdownState};
 pub(crate) use substitutions::OpenSubstitution;

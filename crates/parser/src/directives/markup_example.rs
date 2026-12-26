@@ -26,11 +26,15 @@ use super::options::{DirectiveOptions, classify_options, directive_options};
 use super::rst_example::parse_output_prefix;
 use super::spec::{Arguments, DirectiveSpec};
 
+#[cfg(test)]
+mod comparison_tests;
 mod difference;
 mod links;
+mod shown_nodes;
 
 use difference::first_difference;
 use links::unify_links;
+use shown_nodes::remove_comments;
 
 directive_options! {
     /// The options `.. markup-example::` takes: those of `.. rst-example::` about
@@ -288,9 +292,10 @@ fn report_difference(
     diagnostics: &mut Diagnostics,
 ) {
     let [of_rst, of_myst] = [rst, myst].map(|source| {
-        let mut nodes = comparable_nodes(&source.body, source.source.format());
+        let mut nodes = source.body.clone();
+        remove_comments(&mut nodes);
         unify_links(&mut nodes);
-        nodes
+        comparable_nodes(&nodes, source.source.format())
     });
     if let Some(difference) = first_difference(&of_rst, &of_myst) {
         diagnostics.push(Diagnostic::at(

@@ -3,100 +3,127 @@
 //! reStructuredText has more ways to say where a link leads than Markdown, and
 //! keeps them apart in its nodes, because a named link can be used again.
 //! None of them shows on the page, so two results are compared without them.
+//!
+//! Where a link leads is found as for a page, but from the result alone. These
+//! stay as they are written, and so differ from a link with an address:
+//!
+//! - a name or a `__` whose target is a place in the document,
+//! - a name that is defined outside the example, or by a title,
+//! - a name with two different addresses, which is ambiguous, and one without
+//!   any,
+//! - the `:target: name_` of an image.
 
-use std::collections::BTreeMap;
+use rinx_ast::{
+    AnchorIdAllocator, AnonymousLinks, ChainedTargets, Child, HyperlinkTarget, InlineNode,
+    LinkAddress, LinkDestination, Node, WrittenDestinations, explicit_targets, for_each_child,
+    for_each_inline_list_mut, for_each_inline_node_mut,
+};
 
-use serde_json::{Value, json};
+use super::shown_nodes::retain_nodes;
 
-/// Gives each link in `nodes` with an address of its own, or with that of a
-/// `.. _name: address` in `nodes`, the form of `[text](address)`. The targets
-/// that only name an address are taken out: nothing of them shows.
-pub(super) fn unify_links(nodes: &mut Value) {
-    let mut addresses = BTreeMap::new();
-    collect_addresses(nodes, &mut addresses);
-    rewrite(nodes, &addresses);
+/// Gives each link in `nodes` whose address they say the form of
+/// `[text](address)`. The targets that only name an address are taken out:
+/// nothing of them shows.
+pub(super) fn unify_links(nodes: &mut Vec<Node>) {
+    let named = WrittenDestinations::of(&explicit_targets(nodes));
+    let anonymous = AnonymousLinks::of(nodes, &mut AnchorIdAllocator::new());
+    let mut lead_away = targets_leading_away(nodes, &named).into_iter();
+    for_each_inline_list_mut(nodes, &mut |list| {
+        for_each_inline_node_mut(list, &mut |node| unify_link(node, &named, &anonymous));
+    });
+    retain_nodes(nodes, &mut |node| {
+        !is_target(node) || !lead_away.next().unwrap_or_default()
+    });
 }
 
-/// The name and the address of `node`, if it is a `.. _name: address`.
-fn named_address(node: &Value) -> Option<(&str, &str)> {
-    let target = node.get("Target")?;
-    let name = target.pointer("/name/value")?.as_str()?;
-    let address = target.pointer("/destination/Uri")?.as_str()?;
-    Some((name, address))
+/// Whether `node` is a `.. _name:` or a `.. __:`, with or without a
+/// destination.
+const fn is_target(node: &Node) -> bool {
+    matches!(node, Node::Target { .. } | Node::AnonymousTarget { .. })
 }
 
-/// Enters each named address in `value` into `addresses`. The last one of a
-/// name counts, as in docutils.
-fn collect_addresses(value: &Value, addresses: &mut BTreeMap<String, String>) {
-    if let Some((name, address)) = named_address(value) {
-        addresses.insert(name.to_string(), address.to_string());
+/// For each target in `nodes`, in the order of [`retain_nodes`], whether it
+/// leads to an address.
+fn targets_leading_away(nodes: &[Node], named: &WrittenDestinations) -> Vec<bool> {
+    fn collect(nodes: &[Node], visit: &mut impl FnMut(&Node)) {
+        nodes.iter().for_each(&mut *visit);
+        for node in nodes {
+            for_each_child(node, &mut |child| {
+                if let Child::Nodes(nodes) = child {
+                    collect(nodes, visit);
+                }
+            });
+        }
+    }
+    let chained = ChainedTargets::of(nodes);
+    let mut found = Vec::new();
+    collect(nodes, &mut |node| {
+        if let Node::Target { destination, .. } | Node::AnonymousTarget { destination, .. } = node {
+            let destination = destination
+                .as_ref()
+                .or_else(|| chained.destination_of(node));
+            found.push(destination.is_some_and(|it| address_of(it, named).is_some()));
+        }
+    });
+    found
+}
+
+/// The address that `destination` is or names.
+fn address_of<'a>(
+    destination: &'a LinkDestination,
+    named: &'a WrittenDestinations,
+) -> Option<&'a str> {
+    match destination {
+        LinkDestination::Uri(uri) => Some(uri),
+        LinkDestination::Name(name) => named.uri(name),
+    }
+}
+
+/// Gives `node` the form of `[text](address)` if it is a link with an address.
+fn unify_link(node: &mut InlineNode, named: &WrittenDestinations, anonymous: &AnonymousLinks) {
+    let address = match node {
+        InlineNode::AnonymousReference { .. } => anonymous
+            .destination_of(node)
+            .and_then(|destination| address_of(destination, named)),
+        InlineNode::AnonymousHyperlink { target, .. } => address_of(target, named),
+        InlineNode::Hyperlink { target, .. } => match target {
+            HyperlinkTarget::Reference(name) => named.uri(name),
+            HyperlinkTarget::Embedded { destination, .. } => address_of(destination, named),
+            HyperlinkTarget::Uri { .. } | HyperlinkTarget::Autolink { .. } => None,
+        },
+        _ => None,
+    };
+    let Some(address) = address.and_then(LinkAddress::new) else {
         return;
-    }
-    match value {
-        Value::Array(items) => items
-            .iter()
-            .for_each(|item| collect_addresses(item, addresses)),
-        Value::Object(fields) => fields
-            .values()
-            .for_each(|field| collect_addresses(field, addresses)),
-        _ => {}
-    }
-}
-
-/// Rewrites the links in `value`.
-fn rewrite(value: &mut Value, addresses: &BTreeMap<String, String>) {
-    match value {
-        Value::Array(items) => {
-            items.retain(|item| named_address(item).is_none());
-            for item in items {
-                rewrite(item, addresses);
-            }
+    };
+    let text = match node {
+        InlineNode::AnonymousReference { text, .. }
+        | InlineNode::AnonymousHyperlink { text, .. } => {
+            vec![InlineNode::Text(std::mem::take(text))]
         }
-        Value::Object(fields) => {
-            if let Some(link) = fields.remove("AnonymousHyperlink") {
-                fields.insert("Hyperlink".to_string(), link);
-            }
-            if let Some(target) = fields
-                .get_mut("Hyperlink")
-                .and_then(|link| link.get_mut("target"))
-                && let Some(address) = address_of(target, addresses)
-            {
-                *target = json!({"Uri": {"uri": address}});
-            }
-            fields
-                .values_mut()
-                .for_each(|field| rewrite(field, addresses));
-        }
-        _ => {}
-    }
-}
-
-/// The address that `target`, as reStructuredText writes one, stands for.
-fn address_of(target: &Value, addresses: &BTreeMap<String, String>) -> Option<String> {
-    if let Some(name) = target.get("Reference") {
-        return addresses.get(name.as_str()?).cloned();
-    }
-    let written = target
-        .pointer("/Embedded/destination")
-        .unwrap_or(target)
-        .get("Uri")?;
-    // A link of Markdown has an object there.
-    written.as_str().map(ToString::to_string)
+        InlineNode::Hyperlink { text, .. } => std::mem::take(text),
+        _ => return,
+    };
+    *node = InlineNode::Hyperlink {
+        text,
+        target: HyperlinkTarget::uri(address),
+        span: None,
+    };
 }
 
 #[cfg(test)]
 mod tests {
     use rinx_ast::{SourceFormat, comparable_nodes};
+    use serde_json::{Value, json};
 
     use super::*;
 
     /// The nodes of `text`, with their links unified.
     fn unified(path: &str, text: &str) -> Value {
         let format = SourceFormat::of_path(path).expect("a format");
-        let nodes = crate::parse_document(path, text).nodes;
-        let mut nodes = comparable_nodes(&nodes, format);
+        let mut nodes = crate::parse_document(path, text).nodes;
         unify_links(&mut nodes);
-        nodes
+        comparable_nodes(&nodes, format)
     }
 
     #[test]
@@ -125,6 +152,38 @@ mod tests {
         assert_eq!(
             nodes.pointer("/1/Paragraph/content/1/Hyperlink/target"),
             Some(&json!({"Reference": "here"}))
+        );
+    }
+
+    #[test]
+    fn test_a_target_leads_away_with_an_address_of_its_own_or_below_it() {
+        // Given
+        let text =
+            "- .. _a: https://a\n\n.. _b:\n.. __: a_\n\nText\n\n.. _c:\n\nText\n\n.. _d: c_\n";
+        let nodes = crate::parse_document("a.rst", text).nodes;
+        let named = WrittenDestinations::of(&explicit_targets(&nodes));
+
+        // When / Then: those of the page, then that in the list
+        assert_eq!(
+            targets_leading_away(&nodes, &named),
+            [true, true, false, false, true]
+        );
+        assert!(!is_target(&Node::Comment));
+    }
+
+    #[test]
+    fn test_address_of_follows_a_name() {
+        // Given
+        let nodes = crate::parse_document("a.rst", ".. _a: https://a").nodes;
+        let named = WrittenDestinations::of(&explicit_targets(&nodes));
+        let name = |name| LinkDestination::Name(rinx_ast::TargetName::new(name));
+
+        // When / Then
+        assert_eq!(address_of(&name("a"), &named), Some("https://a"));
+        assert_eq!(address_of(&name("b"), &named), None);
+        assert_eq!(
+            address_of(&LinkDestination::Uri("/b".to_string()), &named),
+            Some("/b")
         );
     }
 }

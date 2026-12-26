@@ -75,10 +75,10 @@ use highlight::Highlighter;
 use math::MathRenderer;
 use resolution::{DomainObjectResolver, OptionResolver};
 use rinx_ast::{
-    Directive, Document, LinkAddress, NumberedEquation, ResolvedLanguage, Rubric, TargetName,
-    TermName,
+    AnonymousLinks, Directive, Document, LinkAddress, NumberedEquation, ResolvedLanguage, Rubric,
+    TargetName, TermName,
 };
-use rinx_index::{AnonymousLinks, DocumentHyperlinkTargets, ProjectIndex};
+use rinx_index::{DocumentHyperlinkTargets, ProjectIndex};
 use rinx_scope::DocumentScopes;
 
 /// The result of rendering a document: the body HTML, any cross-references

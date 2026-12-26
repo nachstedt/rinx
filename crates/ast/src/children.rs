@@ -38,7 +38,7 @@ pub enum ChildMut<'a> {
     /// Inline content, as [`Child::Inline`].
     Inline(&'a mut [InlineNode]),
     /// Block-level content, as [`Child::Nodes`].
-    Nodes(&'a mut [Node]),
+    Nodes(&'a mut Vec<Node>),
 }
 
 /// Declares one child walker, taking its nodes by `&` or, with a trailing

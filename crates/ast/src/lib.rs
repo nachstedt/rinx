@@ -36,6 +36,7 @@
 mod admonition_kind;
 mod advisory_title;
 mod anchor_naming;
+mod anonymous_links;
 mod asset_uri;
 mod block_id;
 mod button_link;
@@ -139,6 +140,7 @@ mod written_destinations;
 pub use admonition_kind::AdmonitionKind;
 pub use advisory_title::{AdvisoryTitle, EmptyAdvisoryTitle};
 pub use anchor_naming::{entity_anchor, entity_of_anchor};
+pub use anonymous_links::AnonymousLinks;
 pub use asset_uri::AssetUri;
 pub use block_id::BlockId;
 pub use button_link::{ButtonFlag, ButtonLink, ButtonTarget, TextAlign};

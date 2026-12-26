@@ -9,11 +9,12 @@
 //! body refers to is found in the project index.
 
 use rinx_ast::{
-    Child, ChildMut, Directive, Document, DocumentAnchors, EnumerableElement, HyperlinkTarget,
-    ImageOptions, ImageTarget, InlineNode, LinkDestination, Node, enumerable_elements,
-    for_each_child, for_each_child_mut, for_each_inline_node_mut, inline_nodes, walk_nodes,
+    AnonymousLinks, Child, ChildMut, Directive, Document, DocumentAnchors, EnumerableElement,
+    HyperlinkTarget, ImageOptions, ImageTarget, InlineNode, LinkDestination, Node,
+    enumerable_elements, for_each_child, for_each_child_mut, for_each_inline_node_mut,
+    inline_nodes, walk_nodes,
 };
-use rinx_index::{AnonymousLinks, DocumentHyperlinkTargets, EntityUpdateRecord, ProjectIndex};
+use rinx_index::{DocumentHyperlinkTargets, EntityUpdateRecord, ProjectIndex};
 use rinx_scope::DocumentScopes;
 
 /// Records every entity update of `doc`, in document order.

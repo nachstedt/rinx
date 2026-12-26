@@ -10,6 +10,7 @@ use std::fmt::Write as _;
 use serde::Serialize;
 use serde_json::Value;
 
+use crate::entity::EntityId;
 use crate::source_format::SourceFormat;
 
 /// `nodes`, which are written in `format`, as a value that equals that of the
@@ -22,7 +23,7 @@ use crate::source_format::SourceFormat;
 #[must_use]
 pub fn comparable_nodes<T: Serialize + ?Sized>(nodes: &T, format: SourceFormat) -> Value {
     let mut value = serde_json::to_value(nodes).expect("a document serializes");
-    strip(&mut value);
+    strip(&mut value, None);
     if format == SourceFormat::Rst {
         respell_refused_roles(&mut value);
     }
@@ -31,14 +32,31 @@ pub fn comparable_nodes<T: Serialize + ?Sized>(nodes: &T, format: SourceFormat) 
 
 /// Takes out of `value` what differs between the formats: where something is
 /// written, how an error block quotes it, options included, and what the block
-/// says about it, and an id made from the path of the document.
-fn strip(value: &mut Value) {
+/// says about it, and the ids of entities that have none in the source, which are
+/// made from the place in the document.
+///
+/// `generated_id` is such an id of the entity that `value` stands in.
+fn strip(value: &mut Value, generated_id: Option<&str>) {
     match value {
         Value::Array(items) => {
             items.retain(|item| !is_position(item));
-            items.iter_mut().for_each(strip);
+            for item in items {
+                strip(item, generated_id);
+            }
         }
         Value::Object(fields) => {
+            if let Some(entity) = fields.get_mut("Entity") {
+                let id = generated_id_of(entity);
+                if let (Some(_), Value::Object(entity)) = (&id, &mut *entity) {
+                    entity.remove("id");
+                }
+                strip(entity, id.as_deref());
+                return;
+            }
+            // A diagram keeps the id of the entity it stands in.
+            if let (Some(_), Some(Value::Object(diagram))) = (generated_id, fields.get_mut("Uml")) {
+                diagram.retain(|name, id| name != "entity" || id.as_str() != generated_id);
+            }
             // The numbers `SourceMap` keeps places under. What is folded over
             // several lines has none.
             let is_number = |name: &str, field: &Value| {
@@ -58,9 +76,10 @@ fn strip(value: &mut Value) {
                 // A blank line there tells content from options in RST alone.
                 *body = body.trim_start_matches('\n').to_string();
             }
-            fields.values_mut().for_each(strip);
+            for field in fields.values_mut() {
+                strip(field, generated_id);
+            }
         }
-        Value::String(text) if is_generated_id(text) => "generated".clone_into(text),
         _ => {}
     }
 }
@@ -72,10 +91,14 @@ fn is_position(value: &Value) -> bool {
         .is_some_and(|start| start.get("line").is_some())
 }
 
-/// Whether `text` is an entity's id made from a hash.
-fn is_generated_id(text: &str) -> bool {
-    let hash = text.trim_start_matches("REQ_").strip_prefix("req-");
-    hash.is_some_and(|hash| hash.chars().all(|digit| digit.is_ascii_hexdigit()))
+/// The id of `entity` if rinx made it, because none is written.
+fn generated_id_of(entity: &Value) -> Option<String> {
+    let id = entity.get("id")?;
+    // What is written in the source has a number.
+    let is_written = id.get("id").is_some_and(Value::is_number);
+    let id = EntityId::new(id.get("value")?.as_str()?).ok()?;
+    let is_generated = id.is_generated(entity.get("type_name")?.as_str()?);
+    (!is_written && is_generated).then(|| id.as_str().to_string())
 }
 
 /// Writes each role that a refused one in `value` quotes as Markdown does. Any
@@ -172,11 +195,39 @@ mod tests {
     }
 
     #[test]
-    fn test_a_generated_id_counts_as_any_other() {
-        // Given / When / Then
-        assert_eq!(rst(&json!("req-0a1b")), json!("generated"));
-        assert_eq!(rst(&json!("REQ_req-0a1b")), json!("generated"));
-        assert_eq!(rst(&json!("req-login")), json!("req-login"));
+    fn test_the_generated_id_of_an_entity_does_not_count() {
+        // Given
+        let entity = |id: &str, number: Value| {
+            let id = json!({"value": id, "id": number});
+            let diagram = json!({"Uml": {"entity": id["value"], "source": "a"}});
+            let place = json!({"start": {"line": id["id"]}});
+            json!({"Entity": {"type_name": "spec", "id": id, "sections": [diagram], "span": place}})
+        };
+        let equal = |first: &Value, second: &Value| rst(first) == rst(second);
+        let first = entity("S_spec-0a1b2c3d", Value::Null);
+
+        // When / Then
+        assert!(equal(&first, &entity("S_spec-00000000", Value::Null)));
+        for other in [
+            entity("S_spec-00000000", json!(1)),
+            entity("S_spec-1", Value::Null),
+            entity("S_req-00000000", Value::Null),
+        ] {
+            assert!(!equal(&first, &other), "{other}");
+        }
+    }
+
+    #[test]
+    fn test_a_text_like_a_generated_id_counts() {
+        // Given
+        let nodes = json!([
+            {"Literal": "req-0a1b2c3d"},
+            {"Uml": {"entity": "req-0a1b2c3d"}},
+            {"Entity": {"type_name": "req", "id": {"value": "a"}, "sections": ["req-0a1b2c3d"]}},
+        ]);
+
+        // When / Then
+        assert_eq!(rst(&nodes), nodes);
     }
 
     #[test]

@@ -47,6 +47,22 @@ impl WrittenDestinations {
         &self.duplicated
     }
 
+    /// The URI that `name` leads to, through any aliases. `None` where it leads
+    /// to a place of the document, to a name defined twice or not at all, or
+    /// round a cycle.
+    #[must_use]
+    pub fn uri(&self, name: &TargetName) -> Option<&str> {
+        let mut current = name;
+        // More steps than there are names go round a cycle.
+        for _ in 0..self.destinations.len() {
+            match self.destinations.get(current)? {
+                LinkDestination::Uri(uri) => return Some(uri),
+                LinkDestination::Name(next) => current = next,
+            }
+        }
+        None
+    }
+
     /// The names a reference to `name` passes through: `name`, then each
     /// alias it leads on to, ending at the first name without a destination
     /// — which only an internal target or a section can then stand for.
@@ -144,6 +160,33 @@ mod tests {
         // Then
         assert_eq!(written.iter().count(), 0);
         assert!(written.duplicated().contains(&TargetName::new("docs")));
+    }
+
+    #[test]
+    fn test_uri_follows_aliases_to_the_one_address() {
+        // Given
+        let nodes = [
+            alias("docs", "guide"),
+            alias("guide", "python"),
+            external("python", "https://python.org"),
+            alias("loop", "back"),
+            alias("back", "loop"),
+            alias("here", "place"),
+            target("place", None),
+            Node::Comment,
+            external("twice", "https://a"),
+            external("twice", "https://b"),
+        ];
+        let written = written(&nodes);
+
+        // When / Then
+        for name in ["docs", "python"] {
+            let uri = written.uri(&TargetName::new(name));
+            assert_eq!(uri, Some("https://python.org"), "{name}");
+        }
+        for name in ["loop", "here", "place", "twice", "unknown"] {
+            assert_eq!(written.uri(&TargetName::new(name)), None, "{name}");
+        }
     }
 
     #[test]

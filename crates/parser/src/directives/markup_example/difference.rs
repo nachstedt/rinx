@@ -1,6 +1,8 @@
 //! Where the results of two sources differ, in words for the author.
 
-use serde_json::Value;
+use std::collections::BTreeSet;
+
+use serde_json::{Map, Value};
 
 /// The most characters of a text that a message quotes.
 const QUOTED: usize = 40;
@@ -20,7 +22,7 @@ pub(super) fn first_difference(first: &Value, second: &Value) -> Option<Differen
     if first == second {
         return None;
     }
-    let deeper = match (first, second) {
+    Some(match (first, second) {
         (Value::Array(first), Value::Array(second)) => {
             let differing = first
                 .iter()
@@ -28,41 +30,69 @@ pub(super) fn first_difference(first: &Value, second: &Value) -> Option<Differen
                 .find(|(first, second)| first != second);
             // One goes on where the other ends.
             let length = first.len().min(second.len());
-            return Some(match differing {
+            match differing {
                 Some((first, second)) => difference_of(first, second),
-                None => Difference {
-                    first: described(first.get(length)),
-                    second: described(second.get(length)),
-                },
-            });
+                None => of_both(first.get(length), second.get(length)),
+            }
         }
-        (Value::Object(first), Value::Object(second)) if first.keys().eq(second.keys()) => first
-            .iter()
-            .zip(second.values())
-            .find(|((_, first), second)| first != second)
-            .map(|((name, first), second)| (name, first, second)),
-        _ => None,
-    };
-    Some(match deeper {
-        // Two plain values say little without the name of what they are of.
-        Some((name, first, second)) if !first.is_object() && !first.is_array() => Difference {
-            first: format!("`{name}` {}", described(Some(first))),
-            second: format!("`{name}` {}", described(Some(second))),
-        },
-        Some((_, first, second)) => difference_of(first, second),
-        None => Difference {
-            first: described(Some(first)),
-            second: described(Some(second)),
-        },
+        (Value::Object(of_first), Value::Object(of_second))
+            if of_first.keys().eq(of_second.keys())
+                || (has_named_fields(of_first) && has_named_fields(of_second)) =>
+        {
+            let names: BTreeSet<_> = of_first.keys().chain(of_second.keys()).collect();
+            let mut fields = names
+                .into_iter()
+                .map(|name| (name, of_first.get(name), of_second.get(name)));
+            let differing = fields.find(|(_, first, second)| first != second);
+            match differing {
+                Some((name, first, second)) => difference_of_field(name, first, second),
+                None => of_both(Some(first), Some(second)),
+            }
+        }
+        _ => of_both(Some(first), Some(second)),
     })
+}
+
+/// Whether `fields` are those of a struct, not the name of an enum's variant
+/// around its content.
+fn has_named_fields(fields: &Map<String, Value>) -> bool {
+    fields
+        .keys()
+        .all(|name| name.starts_with(|first: char| first.is_ascii_lowercase()))
+}
+
+/// The difference between two values of the field `name`, either of which may
+/// be missing.
+fn difference_of_field(name: &str, first: Option<&Value>, second: Option<&Value>) -> Difference {
+    match (first, second) {
+        (Some(first), Some(second)) if first.is_object() || first.is_array() => {
+            difference_of(first, second)
+        }
+        _ => {
+            // A plain value says little without the name of what it is of.
+            let named = |value: Option<&Value>| match value {
+                Some(_) => format!("`{name}` {}", described(value)),
+                None => described(None),
+            };
+            Difference {
+                first: named(first),
+                second: named(second),
+            }
+        }
+    }
+}
+
+/// `first` and `second` themselves, in words.
+fn of_both(first: Option<&Value>, second: Option<&Value>) -> Difference {
+    Difference {
+        first: described(first),
+        second: described(second),
+    }
 }
 
 /// [`first_difference`] of two values known to differ.
 fn difference_of(first: &Value, second: &Value) -> Difference {
-    first_difference(first, second).unwrap_or_else(|| Difference {
-        first: described(Some(first)),
-        second: described(Some(second)),
-    })
+    first_difference(first, second).unwrap_or_else(|| of_both(Some(first), Some(second)))
 }
 
 /// `value` in a few words: a text in quotes, a node by its kind.
@@ -142,6 +172,45 @@ mod tests {
             words(&json!({"name": null}), &json!({"name": "a"})),
             Some(pair("`name` nothing", "`name` \"a\""))
         );
+    }
+
+    #[test]
+    fn test_a_field_that_only_one_has_is_named() {
+        // Given
+        let cell = |more: Value| {
+            let mut cell = json!({"content": [{"Text": "a"}], "width": 1});
+            let fields = cell.as_object_mut().expect("fields");
+            fields.extend(more.as_object().expect("fields").clone());
+            json!([{"Cell": cell}])
+        };
+        let plain = cell(json!({}));
+
+        // When / Then
+        assert_eq!(
+            words(&cell(json!({"align": "left"})), &plain),
+            Some(pair("`align` \"left\"", "nothing"))
+        );
+        assert_eq!(
+            words(&plain, &cell(json!({"classes": ["b"], "width": 2}))),
+            Some(pair("nothing", "`classes` \"b\""))
+        );
+        assert_eq!(
+            words(
+                &cell(json!({"span": 1})),
+                &cell(json!({"title": "b", "width": 2}))
+            ),
+            Some(pair("`span` 1", "nothing"))
+        );
+    }
+
+    #[test]
+    fn test_named_fields_are_told_from_a_variant() {
+        // Given
+        let is_struct = |value: Value| has_named_fields(value.as_object().expect("fields"));
+
+        // When / Then
+        assert!(is_struct(json!({"content": [], "align": null})));
+        assert!(!is_struct(json!({"Paragraph": {}})));
     }
 
     #[test]

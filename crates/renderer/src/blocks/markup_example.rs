@@ -7,7 +7,7 @@
 //!
 //! ```html
 //! <div class="results markup-example docutils container">
-//!   <div class="sd-tab-set docutils">
+//!   <div class="sd-tab-set docutils" role="radiogroup" aria-label="Format of the source">
 //!     <input type="radio" name="sd-tab-set-1" id="sd-tab-item-1" checked="checked">
 //!     <label class="sd-tab-label" for="sd-tab-item-1" data-sync-group="markup" data-sync-id="rst">…</label>
 //!     <div class="sd-tab-content docutils">…the source, as a code block…</div>
@@ -17,6 +17,11 @@
 //!   <div class="result docutils container">…the result…</div>
 //! </div>
 //! ```
+//!
+//! The set has a name for screen readers, as sphinx-design's has not. It is the
+//! only element around both radio buttons, so the group holds the sources too, as
+//! a `<fieldset>` would: an element around the buttons alone would part them from
+//! the content that the style sheet shows beside them.
 
 use std::fmt::Write as _;
 
@@ -30,6 +35,9 @@ use super::rst_example::{open_example, render_result};
 /// What the tabs of all examples have in common, for a script to switch them
 /// together.
 const SYNC_GROUP: &str = "markup";
+
+/// What a screen reader calls the choice between the tabs.
+const GROUP_NAME: &str = "Format of the source";
 
 /// Renders a `.. markup-example::`, whose caption has the `numfig` number
 /// `number`.
@@ -50,7 +58,10 @@ pub(super) fn render_markup_example(
 
     // Radio buttons of one name exclude each other over the whole page.
     let set = ctx.id_allocator.allocate_numbered("sd-tab-set");
-    let _ = writeln!(html, "<div class=\"sd-tab-set docutils\">");
+    let _ = writeln!(
+        html,
+        "<div class=\"sd-tab-set docutils\" role=\"radiogroup\" aria-label=\"{GROUP_NAME}\">"
+    );
     for (label, sync_id, source, checked) in [
         (
             "reStructuredText",
@@ -139,7 +150,7 @@ mod tests {
         let html = html_of_example(example());
 
         // Then
-        assert!(html.starts_with("<div class=\"results markup-example docutils container\">\n<div class=\"sd-tab-set docutils\">\n<input type=\"radio\" name=\"sd-tab-set-1\" id=\"sd-tab-item-1\" checked=\"checked\">\n<label class=\"sd-tab-label\" for=\"sd-tab-item-1\" data-sync-group=\"markup\" data-sync-id=\"rst\">reStructuredText</label>\n<div class=\"sd-tab-content docutils\">\n"), "{html}");
+        assert!(html.starts_with("<div class=\"results markup-example docutils container\">\n<div class=\"sd-tab-set docutils\" role=\"radiogroup\" aria-label=\"Format of the source\">\n<input type=\"radio\" name=\"sd-tab-set-1\" id=\"sd-tab-item-1\" checked=\"checked\">\n<label class=\"sd-tab-label\" for=\"sd-tab-item-1\" data-sync-group=\"markup\" data-sync-id=\"rst\">reStructuredText</label>\n<div class=\"sd-tab-content docutils\">\n"), "{html}");
         assert!(html.contains("<input type=\"radio\" name=\"sd-tab-set-1\" id=\"sd-tab-item-2\">\n<label class=\"sd-tab-label\" for=\"sd-tab-item-2\" data-sync-group=\"markup\" data-sync-id=\"myst\">Markdown</label>"), "{html}");
         let places = ["a &lt; b", "a &gt; b", "class=\"result docutils"].map(|it| html.find(it));
         assert!(places.is_sorted() && places[0].is_some(), "{html}");

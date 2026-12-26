@@ -12,12 +12,12 @@
 //! each document it holds no parse of.
 
 use rinx_ast::{
-    AnchorIdAllocator, Child, Directive, Document, HyperlinkTarget, InlineNode, LinkDestination,
-    MarkdownTarget, Node, NonEmptyVector, SourceMap, Span, TargetName, TocEntry,
+    AnchorIdAllocator, AnonymousLinks, Child, Directive, Document, HyperlinkTarget, InlineNode,
+    LinkDestination, MarkdownTarget, Node, NonEmptyVector, SourceMap, Span, TargetName, TocEntry,
     WrittenDestinations, explicit_targets, for_each_child, inline_nodes, walk_nodes,
 };
 use rinx_entity::EntitySchema;
-use rinx_index::{AnonymousLinks, ProjectIndex};
+use rinx_index::ProjectIndex;
 use rinx_scope::{DocumentScopes, Scope};
 
 use crate::config::SiteConfig;
