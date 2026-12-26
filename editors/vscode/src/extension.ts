@@ -34,7 +34,16 @@ import {
     ManifestDependencies,
 } from './manifests';
 import type { DiagramsMessage } from './diagrams';
-import { PanelClient, PreviewPanel, SyncReport } from './preview';
+import {
+    holdsProject,
+    isProjectDocument,
+    ProjectClient,
+    ProjectMarkdownContext,
+    StartWhenNeeded,
+    watchForProjects,
+    WORKSPACE_FILES,
+} from './projects';
+import { LOAD_TIMEOUT_MS, PanelClient, PreviewPanel, SyncReport } from './preview';
 import { IndexStatus, IndexStatusItem, STATUS_METHOD } from './status';
 
 /**
@@ -68,6 +77,11 @@ function runningAnalysisClient(): AnalysisClient | undefined {
     return client?.isRunning() ? client : undefined;
 }
 
+/** The language client, while it runs: what is asked which project holds a document. */
+function runningProjectClient(): ProjectClient | undefined {
+    return client?.isRunning() ? client : undefined;
+}
+
 /** `rinx.site`, the site the user chose for this workspace, if set. */
 function configuredSite(): string | undefined {
     return vscode.workspace.getConfiguration('rinx').get<string>('site') || undefined;
@@ -79,6 +93,8 @@ export interface RinxApi {
     indexStatus(): IndexStatus | undefined;
     /** The binary the language server was started from, once it has been. */
     serverBinary(): string | undefined;
+    /** The visible Markdown files with the preview's icon: those a project holds. */
+    projectMarkdown(): readonly string[];
     /** The page the preview panel shows, if it is open and shows one. */
     previewHtml(): string | undefined;
     /** Follows `href` as a click on it in the preview panel does, if one is open. */
@@ -98,29 +114,41 @@ export interface RinxApi {
 export function activate(context: vscode.ExtensionContext): RinxApi {
     const statusItem = new IndexStatusItem();
     const bundled = bundledBinaryPath(context.extensionPath, process.platform, fs.existsSync);
-    context.subscriptions.push(
-        outputChannel,
-        statusItem,
-        vscode.commands.registerCommand('rinx.showPreview', () => {
-            PreviewPanel.createOrShow(runningClient, context.extensionUri);
-        }),
-        vscode.commands.registerCommand('rinx.analyseProject', () => {
-            AnalysisPanel.createOrShow(runningAnalysisClient);
-        }),
-        vscode.commands.registerCommand('rinx.migrateToRinx', (conf?: vscode.Uri) =>
-            migrateCommand(client?.isRunning() ? client : undefined, conf),
-        ),
-        vscode.commands.registerCommand('rinx.showLogs', () => {
-            outputChannel.show();
-        }),
-    );
+    const markdown = new ProjectMarkdownContext(runningProjectClient);
     // Not awaited: finding the binary may build it with Bazel, and the
     // preview command must not wait for that — it shows the server is not
     // running yet, and refreshes once it is.
-    void startServer(statusItem, bundled, inventoryFetcher(context), context.subscriptions);
+    const server = new StartWhenNeeded(
+        () => void startServer({ statusItem, markdown }, bundled, inventoryFetcher(context), context.subscriptions),
+        () => holdsProject(WORKSPACE_FILES),
+    );
+    context.subscriptions.push(
+        outputChannel,
+        statusItem,
+        markdown,
+        vscode.commands.registerCommand('rinx.showPreview', () => {
+            server.start();
+            PreviewPanel.createOrShow(runningClient, context.extensionUri, LOAD_TIMEOUT_MS, (document) =>
+                isProjectDocument(runningProjectClient(), document),
+            );
+        }),
+        vscode.commands.registerCommand('rinx.analyseProject', () => {
+            server.start();
+            AnalysisPanel.createOrShow(runningAnalysisClient);
+        }),
+        vscode.commands.registerCommand('rinx.migrateToRinx', (conf?: vscode.Uri) => {
+            server.start();
+            return migrateCommand(client?.isRunning() ? client : undefined, conf);
+        }),
+        vscode.commands.registerCommand('rinx.showLogs', () => {
+            outputChannel.show();
+        }),
+        watchForProjects(server),
+    );
     return {
         indexStatus: () => statusItem.last,
         serverBinary: () => serverBinary,
+        projectMarkdown: () => markdown.current,
         previewHtml: () => PreviewPanel.currentPanel?.html,
         followPreviewLink: async (href) => {
             await PreviewPanel.currentPanel?.followLink(href);
@@ -213,7 +241,7 @@ class ConfInterpreters implements vscode.Disposable {
 
 /** Starts the language server, reporting a failure rather than throwing. */
 async function startServer(
-    statusItem: IndexStatusItem,
+    { statusItem, markdown }: { statusItem: IndexStatusItem; markdown: ProjectMarkdownContext },
     bundled: string | undefined,
     fetcher: InventoryFetcher,
     subscriptions: DisposableLike[],
@@ -226,8 +254,12 @@ async function startServer(
         client = createLanguageClient(binary, outputChannel);
         client.onNotification(STATUS_METHOD, (status: IndexStatus) => {
             statusItem.update(status);
+            if (status.state !== 'ready') return;
             // A report asked for during the scan said its counts may grow.
-            if (status.state === 'ready') void AnalysisPanel.currentPanel?.refresh();
+            void AnalysisPanel.currentPanel?.refresh();
+            // Which Markdown the projects hold may have changed.
+            void markdown.refresh();
+            PreviewPanel.currentPanel?.onProjectsChanged();
         });
         client.onRequest(FETCH_INVENTORY_METHOD, (params: FetchInventoryParams) => fetcher.fetchInventory(params));
         const running = client;

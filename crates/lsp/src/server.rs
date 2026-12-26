@@ -23,6 +23,7 @@ mod bazel_manifests;
 mod check;
 mod completions;
 mod conf_runs;
+mod foreign;
 mod handlers;
 mod inventories;
 mod markdown_completions;
