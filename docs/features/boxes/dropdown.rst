@@ -3,14 +3,22 @@
 Dropdowns
 =========
 
-``.. dropdown::`` hides its content behind a bar the reader clicks. Use it for
+The ``dropdown`` directive hides its content behind a bar the reader clicks. Use it for
 details most readers can skip. It comes from sphinx-design and needs no setup.
 
-.. rst-example::
+.. markup-example::
 
-   .. dropdown:: Which apples keep best?
+   .. rst-example::
 
+      .. dropdown:: Which apples keep best?
+
+         Boskoop and Jonagold last until spring in a cool cellar.
+
+   .. myst-example::
+
+      ```{dropdown} Which apples keep best?
       Boskoop and Jonagold last until spring in a cool cellar.
+      ```
 
 The title is inline markup and the content is anything but a section title.
 
@@ -23,44 +31,63 @@ Options
 
    * - Option
      - Effect
-   * - ``:open:``
+   * - ``open``
      - Starts open.
-   * - ``:color:``
+   * - ``color``
      - Paints the bar: ``primary``, ``secondary``, ``success``, ``info``,
        ``warning``, ``danger``, ``light``, ``muted``, ``dark``, ``white`` or
        ``black``.
-   * - ``:icon:``
+   * - ``icon``
      - An `octicon <https://primer.style/octicons/>`__ before the title.
-   * - ``:chevron:``
+   * - ``chevron``
      - Which way the marker points, closed and open: ``right-down`` or
        ``down-up``.
-   * - ``:animate:``
+   * - ``animate``
      - How the content appears: ``fade-in`` or ``fade-in-slide-down``.
-   * - ``:margin:``
+   * - ``margin``
      - Space around the dropdown: a step from 0 to 5 or ``auto``, once for all
        sides or four times for *top bottom left right*.
-   * - ``:name:``
+   * - ``name``
      - A label to link to.
-   * - ``:class-container:``, ``:class-title:``, ``:class-body:``
+   * - ``class-container``, ``class-title``, ``class-body``
      - Classes for your own stylesheet.
 
 Open, coloured, with an icon
 ----------------------------
 
-.. rst-example::
+.. markup-example::
 
-   .. dropdown:: Ready to pick
+   .. rst-example::
+
+      .. dropdown:: Ready to pick
+         :open:
+         :color: success
+         :icon: check-circle
+
+         Rows one to four.
+
+      .. dropdown:: Wasps in row seven
+         :color: warning
+         :icon: alert
+
+         Come back in the evening.
+
+   .. myst-example::
+
+      ```{dropdown} Ready to pick
       :open:
       :color: success
       :icon: check-circle
 
       Rows one to four.
+      ```
 
-   .. dropdown:: Wasps in row seven
+      ```{dropdown} Wasps in row seven
       :color: warning
       :icon: alert
 
       Come back in the evening.
+      ```
 
 All eleven colours:
 
@@ -135,37 +162,70 @@ Markers and movement
 
 Click it to see both options at work:
 
-.. rst-example::
+.. markup-example::
 
-   .. dropdown:: Watch the marker
+   .. rst-example::
+
+      .. dropdown:: Watch the marker
+         :chevron: down-up
+         :animate: fade-in-slide-down
+
+         It pointed down and points up now.
+
+   .. myst-example::
+
+      ```{dropdown} Watch the marker
       :chevron: down-up
       :animate: fade-in-slide-down
 
       It pointed down and points up now.
+      ```
 
 Linking to a dropdown
 ---------------------
 
-With a ``:name:``, a dropdown can be linked to from any page:
+With the option ``name``, a dropdown can be linked to from any page:
 
-.. rst-example::
+.. markup-example::
 
-   .. dropdown:: The cider recipe
+   .. rst-example::
+
+      .. dropdown:: The cider recipe
+         :name: cider-recipe
+
+         Press, wait, and wait a little longer.
+
+      Everyone asks for :ref:`the cider <cider-recipe>`.
+
+   .. myst-example::
+
+      ```{dropdown} The cider recipe
       :name: cider-recipe
 
       Press, wait, and wait a little longer.
+      ```
 
-   Everyone asks for :ref:`the cider <cider-recipe>`.
+      Everyone asks for {ref}`the cider <cider-recipe>`.
 
 Spacing
 -------
 
-.. rst-example::
+.. markup-example::
 
-   .. dropdown:: Set apart
+   .. rst-example::
+
+      .. dropdown:: Set apart
+         :margin: 4 4 5 5
+
+         A wide margin on every side, and wider still left and right.
+
+   .. myst-example::
+
+      ```{dropdown} Set apart
       :margin: 4 4 5 5
 
       A wide margin on every side, and wider still left and right.
+      ```
 
 A dropdown without a title
 --------------------------
@@ -173,11 +233,19 @@ A dropdown without a title
 Without an argument, the bar shows a placeholder, so there is still something
 to click:
 
-.. rst-example::
+.. markup-example::
 
-   .. dropdown::
+   .. rst-example::
 
+      .. dropdown::
+
+         A surprise.
+
+   .. myst-example::
+
+      ```{dropdown}
       A surprise.
+      ```
 
 Differences from Sphinx
 -----------------------
@@ -192,4 +260,4 @@ Compared with sphinx-design:
 See also
 --------
 
-:doc:`admonitions` with ``:collapsible:``, for a note that folds.
+:doc:`admonitions` with the option ``collapsible``, for a note that folds.

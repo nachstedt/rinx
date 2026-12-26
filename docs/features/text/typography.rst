@@ -6,9 +6,15 @@ Quotes, dashes and dots
 Type quotes, dashes and dots as your keyboard has them. The page shows the
 typographic ones.
 
-.. rst-example::
+.. markup-example::
 
-   "It's a 'good' year," she said -- pages 10--20 prove it---and then...
+   .. rst-example::
+
+      "It's a 'good' year," she said -- pages 10--20 prove it---and then...
+
+   .. myst-example::
+
+      "It's a 'good' year," she said -- pages 10--20 prove it---and then...
 
 .. list-table::
    :header-rows: 1
@@ -30,20 +36,27 @@ typographic ones.
 This applies to titles, emphasis and link texts too. Code stays as it is, and
 so do names: you link to a title as you typed it.
 
-.. rst-example::
+.. markup-example::
 
-   Run ``press --all "Braeburn"``, *then wait...*
+   .. rst-example::
+
+      Run ``press --all "Braeburn"``, *then wait...*
+
+   .. myst-example::
+
+      Run `press --all "Braeburn"`, *then wait...*
 
 Keeping what you typed
 ----------------------
 
-A backslash keeps a single character:
+In reStructuredText, a backslash keeps a single character:
 
 .. rst-example::
 
    A board 6\' by 2\", and the option \-\-all.
 
-To keep them all, set ``smartquotes`` in the ``rinx_parser.toml`` of a library:
+In Markdown, it does not. To keep them all, in both formats, set ``smartquotes``
+in the ``rinx_parser.toml`` of a library:
 
 .. code-block:: toml
 

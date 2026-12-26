@@ -6,16 +6,32 @@ Version changes
 Three directives record when a feature came, changed or is about to go. The
 first word is the version; the description follows.
 
-.. rst-example::
+.. markup-example::
 
-   .. versionadded:: 1.2
-      The ``--ripe-only`` flag.
+   .. rst-example::
 
-   .. versionchanged:: 2.0
+      .. versionadded:: 1.2
+         The ``--ripe-only`` flag.
+
+      .. versionchanged:: 2.0
+         Weights are given in kilograms.
+
+      .. deprecated:: 3.0
+         Use ``harvest --all`` instead of ``--everything``.
+
+   .. myst-example::
+
+      ```{versionadded} 1.2
+      The `--ripe-only` flag.
+      ```
+
+      ```{versionchanged} 2.0
       Weights are given in kilograms.
+      ```
 
-   .. deprecated:: 3.0
-      Use ``harvest --all`` instead of ``--everything``.
+      ```{deprecated} 3.0
+      Use `harvest --all` instead of `--everything`.
+      ```
 
 Short and long forms
 --------------------
@@ -23,22 +39,38 @@ Short and long forms
 The description may start on the first line, take several paragraphs, or be
 left out:
 
-.. rst-example::
+.. markup-example::
 
-   .. versionadded:: 1.2 The ``--ripe-only`` flag.
+   .. rst-example::
 
-   .. versionchanged:: 2.0
+      .. versionadded:: 1.2 A flag for ripe fruit.
 
+      .. versionchanged:: 2.0
+
+         Weights are given in kilograms.
+
+         Old reports are converted when they are opened.
+
+      .. deprecated:: 3.0
+
+   .. myst-example::
+
+      ```{versionadded} 1.2 A flag for ripe fruit.
+      ```
+
+      ```{versionchanged} 2.0
       Weights are given in kilograms.
 
       Old reports are converted when they are opened.
+      ```
 
-   .. deprecated:: 3.0
+      ```{deprecated} 3.0
+      ```
 
 Differences from Sphinx
 -----------------------
 
-- ``.. versionremoved::`` is not supported.
+- The ``versionremoved`` directive is not supported.
 
 See also
 --------

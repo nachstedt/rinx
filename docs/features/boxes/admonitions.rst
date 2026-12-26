@@ -6,67 +6,130 @@ Admonitions
 An admonition lifts something out of the running text: a tip, a condition, a
 danger. Its name decides its title and colour.
 
-.. rst-example::
+.. markup-example::
 
-   .. tip::
+   .. rst-example::
 
+      .. tip::
+
+         Pick apples in the morning, while they are still cool.
+
+   .. myst-example::
+
+      ```{tip}
       Pick apples in the morning, while they are still cool.
+      ```
 
 The nine kinds
 --------------
 
-.. rst-example::
+.. markup-example::
 
-   .. note:: The orchard opens at eight.
+   .. rst-example::
 
-   .. tip:: Bring your own basket.
+      .. note:: The orchard opens at eight.
 
-   .. hint:: The sweetest apples hang on the sunny side.
+      .. tip:: Bring your own basket.
 
-   .. important:: Weigh your basket before you fill it.
+      .. hint:: The sweetest apples hang on the sunny side.
 
-   .. attention:: The lower gate closes at noon.
+      .. important:: Weigh your basket before you fill it.
 
-   .. caution:: The grass is slippery after rain.
+      .. attention:: The lower gate closes at noon.
 
-   .. warning:: Do not shake the trees.
+      .. caution:: The grass is slippery after rain.
 
-   .. error:: The scales show the wrong weight today.
+      .. warning:: Do not shake the trees.
 
-   .. danger:: Never stand under a ladder in use.
+      .. error:: The scales show the wrong weight today.
 
-Text after the ``::`` is the first line of the body. It may go on below,
-indented, and further paragraphs follow after a blank line.
+      .. danger:: Never stand under a ladder in use.
+
+   .. myst-example::
+
+      ```{note} The orchard opens at eight.
+      ```
+
+      ```{tip} Bring your own basket.
+      ```
+
+      ```{hint} The sweetest apples hang on the sunny side.
+      ```
+
+      ```{important} Weigh your basket before you fill it.
+      ```
+
+      ```{attention} The lower gate closes at noon.
+      ```
+
+      ```{caution} The grass is slippery after rain.
+      ```
+
+      ```{warning} Do not shake the trees.
+      ```
+
+      ```{error} The scales show the wrong weight today.
+      ```
+
+      ```{danger} Never stand under a ladder in use.
+      ```
+
+Text after the name of the directive is the first line of the body. The body may
+go on below, and further paragraphs follow after a blank line.
 
 A title of your own
 -------------------
 
-``.. admonition::`` takes its title as the argument. The title is inline
+The ``admonition`` directive takes its title as the argument. The title is inline
 markup, so it can hold emphasis, literals and references:
 
-.. rst-example::
+.. markup-example::
 
-   .. admonition:: Read this *before* you climb
+   .. rst-example::
 
+      .. admonition:: Read this *before* you climb
+
+         Check that the ladder stands on level ground.
+
+   .. myst-example::
+
+      ```{admonition} Read this *before* you climb
       Check that the ladder stands on level ground.
+      ```
 
 Collapsible boxes
 -----------------
 
-``:collapsible:`` lets readers open and close the box. It starts closed, or
-open with ``:collapsible: open``:
+The ``collapsible`` option lets readers open and close the box. It starts closed,
+or open with the value ``open``:
 
-.. rst-example::
+.. markup-example::
 
-   .. note::
+   .. rst-example::
+
+      .. note::
+         :collapsible:
+
+         Closed until you click it.
+
+      .. admonition:: What we grow
+         :collapsible: open
+
+         Apples, pears and a few stubborn quinces.
+
+   .. myst-example::
+
+      ```{note}
       :collapsible:
 
       Closed until you click it.
+      ```
 
-   .. admonition:: What we grow
+      ```{admonition} What we grow
       :collapsible: open
 
       Apples, pears and a few stubborn quinces.
+      ```
 
 For more control over the bar, its icon and its colour, use a
 :doc:`dropdown <dropdown>`.
@@ -74,20 +137,33 @@ For more control over the bar, its icon and its colour, use a
 A name and classes
 ------------------
 
-``:name:`` makes the box a target for ``:ref:``, and ``:class:`` gives it
-classes. The class of another kind, such as ``tip``, takes its colour:
+The ``name`` option makes the box a target for the ``ref`` role, and ``class`` gives
+it classes. The class of another kind, such as ``tip``, takes its colour:
 
-.. rst-example::
+.. markup-example::
 
-   .. admonition:: Before the frost
+   .. rst-example::
+
+      .. admonition:: Before the frost
+         :class: tip
+         :name: before-the-frost
+
+         Pick the last quinces.
+
+      See :ref:`before-the-frost`.
+
+   .. myst-example::
+
+      ```{admonition} Before the frost
       :class: tip
       :name: before-the-frost
 
       Pick the last quinces.
+      ```
 
-   See :ref:`before-the-frost`.
+      See {ref}`before-the-frost`.
 
-The class ``dropdown`` folds the box, as ``:collapsible:`` does, and
+The class ``dropdown`` folds the box, as the option ``collapsible`` does, and
 ``toggle-shown`` beside it starts it open.
 
 What fits inside
@@ -96,37 +172,69 @@ What fits inside
 Anything but a section title: lists, tables, code, images, further
 admonitions.
 
-.. rst-example::
+.. markup-example::
 
-   .. important::
+   .. rst-example::
 
+      .. important::
+
+         Before you leave the orchard:
+
+         - close the gate,
+         - hang the ladder back up,
+         - and leave the wasps alone.
+
+         .. tip:: They leave you alone, too.
+
+   .. myst-example::
+
+      ````{important}
       Before you leave the orchard:
 
-      * close the gate,
-      * hang the ladder back up,
-      * and leave the wasps alone.
+      - close the gate,
+      - hang the ladder back up,
+      - and leave the wasps alone.
 
-      .. tip:: They leave you alone, too.
+      ```{tip}
+      They leave you alone, too.
+      ```
+      ````
 
 A section title inside a box is reported. Use a :ref:`rubric <rubric>`, a
 heading that is no section:
 
-.. rst-example::
+.. markup-example::
 
-   .. note::
+   .. rst-example::
 
-      .. rubric:: Before noon
+      .. note::
+
+         .. rubric:: Before noon
+
+         Pick the apples.
+
+         .. rubric:: After noon
+
+         Press them.
+
+   .. myst-example::
+
+      ````{note}
+      ```{rubric} Before noon
+      ```
 
       Pick the apples.
 
-      .. rubric:: After noon
+      ```{rubric} After noon
+      ```
 
       Press them.
+      ````
 
 Differences from Sphinx
 -----------------------
 
-- A reference to the ``:name:`` of an ``.. admonition::`` shows its title. Sphinx
+- A reference to the ``name`` of an ``admonition`` shows its title. Sphinx
   has no text for it.
 - The class ``dropdown`` folds the box. In Sphinx this takes the extension
   sphinx-togglebutton.

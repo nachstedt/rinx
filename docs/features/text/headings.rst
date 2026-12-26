@@ -3,31 +3,50 @@
 Headings
 ========
 
-A heading is a line of text with a line of punctuation under it. It starts a
-section, which the sidebar, the table of contents and links can lead to.
+A heading is a line of text with a line of punctuation under it. In Markdown, it
+starts with ``#`` instead. A heading begins a section, which the sidebar, the
+table of contents and links can lead to.
 
-.. code-block:: rst
+.. markup-example::
+   :no-result:
 
-   Growing apples
-   ==============
+   .. rst-example::
 
-   Pruning
-   -------
+      Growing apples
+      ==============
 
-   In winter
-   ~~~~~~~~~
+      Pruning
+      -------
 
-   In summer
-   ~~~~~~~~~
+      In winter
+      ~~~~~~~~~
 
-   Picking
-   -------
+      In summer
+      ~~~~~~~~~
 
-The first character that a page uses is its highest level, the next new one is
-the level below, and so on. Any punctuation character will do. The first
-heading is also the title of the page.
+      Picking
+      -------
 
-A line above the title as well makes another style, with a level of its own:
+   .. myst-example::
+
+      # Growing apples
+
+      ## Pruning
+
+      ### In winter
+
+      ### In summer
+
+      ## Picking
+
+The first heading is also the title of the page.
+
+In Markdown, the number of ``#`` is the level. In reStructuredText, the first
+character that a page uses is its highest level, the next new one is the level
+below, and so on. Any punctuation character will do.
+
+A line above the title as well makes another style, with a level of its own.
+Markdown does not have this:
 
 .. code-block:: rst
 
@@ -41,8 +60,9 @@ A line above the title as well makes another style, with a level of its own:
 How long the line is
 --------------------
 
-It must be at least as long as the title looks. Count a wide character, such as
-🍎 or 漢, as two columns, and include markup such as the asterisks:
+In reStructuredText, it must be at least as long as the title looks. Count a
+wide character, such as 🍎 or 漢, as two columns, and include markup such as the
+asterisks:
 
 .. code-block:: rst
 
@@ -58,21 +78,32 @@ Where a heading may stand
 A section belongs to the page, so its title cannot stand in a note, a list, a
 table or a quote. Use a :doc:`rubric <rubric>` there. The exceptions are
 descriptions of Python and C objects, :doc:`included files
-<../structure/includes>` and ``.. if-builder::``.
+<../structure/includes>` and the content of the ``if-builder`` directive.
 
 A line between sections
 -----------------------
 
 A line of at least four punctuation characters, with a blank line above and
-below, is a *transition*. It draws a rule across the page:
+below, is a *transition*. It draws a rule across the page. In Markdown, three
+hyphens are enough:
 
-.. rst-example::
+.. markup-example::
 
-   The harvest is in.
+   .. rst-example::
 
-   ----
+      The harvest is in.
 
-   Half a year later, the trees are in bloom.
+      ----
+
+      Half a year later, the trees are in bloom.
+
+   .. myst-example::
+
+      The harvest is in.
+
+      ---
+
+      Half a year later, the trees are in bloom.
 
 It separates two pieces of text, so it cannot be the first or the last thing on
 a page.
@@ -81,6 +112,8 @@ a page.
 
 When a heading goes wrong
 -------------------------
+
+These are the warnings about titles in reStructuredText:
 
 .. list-table::
    :header-rows: 1
@@ -111,7 +144,7 @@ Differences from Sphinx
 - An underline of fewer than four characters below a longer title is text,
   without a warning.
 - Each page has levels of its own. Sphinx continues those of the page whose
-  ``.. toctree::`` lists it.
+  ``toctree`` lists it.
 - A transition at an odd place, such as directly before a heading, is not
   reported.
 

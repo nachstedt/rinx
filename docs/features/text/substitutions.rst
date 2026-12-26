@@ -4,7 +4,10 @@ Substitutions
 =============
 
 A substitution gives a name to something you use often. Write the name between
-two bars, and define it anywhere on the page:
+two bars, and define it anywhere on the page.
+
+This page is about reStructuredText. Markdown has
+:ref:`substitutions of its own <markdown-substitutions>`, which you have to turn on.
 
 .. rst-example::
 
@@ -48,14 +51,14 @@ it is, the spaces between are dropped, and what follows ``..`` is a comment:
    .. |nbsp| unicode:: U+A0 .. a space where no line breaks
       :trim:
 
-``:ltrim:`` removes the space before the name, ``:rtrim:`` the one after it, and
-``:trim:`` both.
+The option ``ltrim`` removes the space before the name, ``rtrim`` the one after it, and
+``trim`` both.
 
 Images
 ------
 
 ``image`` takes the options of :doc:`.. image:: <../media/images>`, except
-``:name:``. Its ``:align:`` is ``top``, ``middle`` or ``bottom``:
+``name``. Its ``align`` is ``top``, ``middle`` or ``bottom``:
 
 .. rst-example::
 
@@ -82,6 +85,6 @@ Differences from Sphinx
   limited to 16 MiB.
 - A definition with a mistake is reported, as in docutils, but often still
   used: one with several paragraphs or a missing space, an unknown character
-  number, or an image with a horizontal ``:align:``.
+  number, or an image with a horizontal ``align``.
 - A link target in a ``replace`` is reported and shown as text. docutils
   refuses the definition.

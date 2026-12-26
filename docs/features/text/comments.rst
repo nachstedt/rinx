@@ -3,41 +3,71 @@
 Comments
 ========
 
-Two dots and a space start a comment. No reader sees it.
+Two dots and a space start a comment, in Markdown a ``%``. No reader sees it.
 
-.. rst-example::
+.. markup-example::
 
-   Apples keep until March.
+   .. rst-example::
 
-   .. Is that so? Ask the cellar.
+      Apples keep until March.
 
-   Pears do not.
+      .. Is that so? Ask the cellar.
 
-For a longer comment, indent the other lines:
+      Pears do not.
 
-.. rst-example::
+   .. myst-example::
 
-   ..
-      Still to write:
+      Apples keep until March.
 
-      - quinces
-      - medlars
+      % Is that so? Ask the cellar.
 
-   Quinces come next year.
+      Pears do not.
+
+For a longer comment, indent the other lines, or start each with ``%``:
+
+.. markup-example::
+
+   .. rst-example::
+
+      ..
+         Still to write:
+
+         - quinces
+         - medlars
+
+      Quinces come next year.
+
+   .. myst-example::
+
+      % Still to write:
+      %
+      % - quinces
+      % - medlars
+
+      Quinces come next year.
 
 To end a list
 -------------
 
 Two dots alone, with a blank line below, are an empty comment. It separates a
-list from a quotation, which would otherwise belong to the last item:
+list from a quotation, which would otherwise belong to the last item. Markdown
+needs nothing there:
 
-.. rst-example::
+.. markup-example::
 
-   - Apples
+   .. rst-example::
 
-   ..
+      - Apples
 
-      Never trust an apple without a worm.
+      ..
+
+         Never trust an apple without a worm.
+
+   .. myst-example::
+
+      - Apples
+
+      > Never trust an apple without a worm.
 
 Differences from Sphinx
 -----------------------
