@@ -22,8 +22,8 @@ use rinx_toctree::{TocTarget, UnmatchedKind, expand_toctree};
 /// One document's project-wide diagnostics.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DocumentDiagnostics {
-    /// The `.rst` path the diagnostics belong to, which is the file a reader
-    /// can open and the key the suppressions are stored under.
+    /// The path of the document the diagnostics belong to, which is the file
+    /// a reader can open and the key the suppressions are stored under.
     pub source_path: String,
     pub diagnostics: Vec<Diagnostic>,
 }
@@ -68,15 +68,15 @@ pub(super) fn collect_nav_diagnostics(
             }
 
             for target in targets {
-                let TocTarget::Document { docname, span, .. } = target else {
+                let TocTarget::Document { doc_path, span, .. } = target else {
                     continue;
                 };
                 // `self` names its own document without making it a second
                 // arrival, so it is not counted as a reference.
-                if docname == *owner {
+                if doc_path == *owner {
                     continue;
                 }
-                let count = referenced.entry(docname.clone()).or_default();
+                let count = referenced.entry(doc_path.clone()).or_default();
                 *count += 1;
                 if *count == 2 {
                     by_document
@@ -85,7 +85,7 @@ pub(super) fn collect_nav_diagnostics(
                         .push(Diagnostic::at(
                             DiagnosticCode::ToctreeDuplicateEntry,
                             format!(
-                                "Document '{docname}' is already listed by another toctree; \
+                                "Document '{doc_path}' is already listed by another toctree; \
                                  it will appear twice in the navigation."
                             ),
                             span,

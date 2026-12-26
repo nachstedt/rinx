@@ -1,6 +1,7 @@
 //! Following the preview's links: where a `rinx/previewLink` request says
 //! an `href` of an open document's page leads.
 
+use super::bazel_manifest_tests::{bazel_workspace, granted, library, manifest};
 use super::test_support::*;
 use crate::preview::{PREVIEW_METHOD, PreviewParams, PreviewResult};
 use crate::preview_link::{
@@ -170,6 +171,54 @@ fn test_preview_link_names_a_documents_file_whatever_its_suffix() {
     // Then
     let target = target_of(&response).expect("a target");
     assert_eq!(target.uri, workspace.uri("usage.txt"));
+}
+
+/// A workspace whose site lists `guide.md`, and the page of `writer` open.
+fn opened_beside_markdown(
+    name: &str,
+    documents: &[&str],
+    writer: &str,
+) -> (Workspace, ServerState) {
+    let manifest = manifest(
+        "//:site",
+        vec![library("//:docs", documents, &serde_json::json!({}))],
+    );
+    let mut files: Vec<(&str, &str)> = documents.iter().map(|path| (*path, "Text.\n")).collect();
+    files.push(("site.lsp_manifest.json", &manifest));
+    let workspace = bazel_workspace(name, &files);
+    let mut state = granted(&workspace);
+    handle_notification(&mut state, workspace.open(writer, "Text.\n"));
+    (workspace, state)
+}
+
+#[test]
+fn test_preview_link_leads_to_a_markdown_documents_source() {
+    // Given
+    let (workspace, mut state) =
+        opened_beside_markdown("link_markdown", &["index.rst", "guide.md"], "index.rst");
+
+    // When
+    let response = handle_request(&mut state, link(workspace.uri("index.rst"), "guide.html"));
+
+    // Then
+    let target = target_of(&response).expect("a target");
+    assert_eq!(target.uri, workspace.uri("guide.md"));
+}
+
+#[test]
+fn test_preview_link_within_a_page_stays_in_its_document_when_another_shares_its_name() {
+    // Given
+    let (workspace, mut state) =
+        opened_beside_markdown("link_same_page", &["guide.rst", "guide.md"], "guide.md");
+
+    for href in ["#usage", "guide.html#usage"] {
+        // When
+        let response = handle_request(&mut state, link(workspace.uri("guide.md"), href));
+
+        // Then
+        let target = target_of(&response).expect("a target");
+        assert_eq!(target.uri, workspace.uri("guide.md"), "{href}");
+    }
 }
 
 #[test]

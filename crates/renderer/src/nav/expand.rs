@@ -29,10 +29,10 @@ struct Walk<'a> {
     /// The site-relative logical path of the page being rendered, which every
     /// href is computed relative to.
     from_doc: &'a str,
-    /// The `.rst` path of the page being rendered, so the current entry can be
+    /// The path of the page being rendered, so the current entry can be
     /// marked.
     current_doc: &'a str,
-    /// Every `.rst` path the index knows a document for.
+    /// The path of every document the index knows.
     universe: BTreeSet<String>,
     /// `:maxdepth:` — `None` is unlimited.
     maxdepth: Option<usize>,
@@ -55,7 +55,7 @@ impl Walk<'_> {
 
 /// Expands one toctree into the entries it displays.
 ///
-/// `owner` is the `.rst` path of the document containing the directive.
+/// `owner` is the path of the document containing the directive.
 #[must_use]
 pub(crate) fn expand_toctree_entries(
     toctree: &Toctree,
@@ -83,14 +83,14 @@ pub(crate) fn expand_toctree_entries(
     expand_one(&walk, toctree, owner, 1, &mut ancestors)
 }
 
-/// Every `.rst` path a toctree entry may lead to: the documents the index
-/// knows a title for, which is what an entry naming any other is drawn
+/// The path of every document a toctree entry may lead to: the documents the
+/// index knows a title for, which is what an entry naming any other is drawn
 /// without.
 fn navigable_documents(index: &ProjectIndex) -> BTreeSet<String> {
     index.document_titles.keys().cloned().collect()
 }
 
-/// The `.rst` paths of the documents `entry`, written in a toctree of the
+/// The paths of the documents `entry`, written in a toctree of the
 /// document `owner`, links — one for a document or `self`, every match for a
 /// glob, none for an external link or a document the index does not know —
 /// as the toctree's own expansion links them.
@@ -104,7 +104,7 @@ pub(crate) fn entry_documents(entry: &TocEntry, owner: &str, index: &ProjectInde
     targets
         .into_iter()
         .filter_map(|target| match target {
-            rinx_toctree::TocTarget::Document { docname, .. } => Some(docname),
+            rinx_toctree::TocTarget::Document { doc_path, .. } => Some(doc_path),
             rinx_toctree::TocTarget::External { .. } => None,
         })
         .collect()
@@ -131,10 +131,10 @@ fn expand_one(
                 href: minijinja::Value::from_safe_string(url),
             },
             rinx_toctree::TocTarget::Document {
-                docname,
+                doc_path,
                 title,
                 span: _,
-            } => document_entry(walk, &docname, title.as_deref(), depth, ancestors),
+            } => document_entry(walk, &doc_path, title.as_deref(), depth, ancestors),
         })
         .collect()
 }
@@ -143,21 +143,21 @@ fn expand_one(
 /// it.
 fn document_entry(
     walk: &Walk<'_>,
-    docname: &str,
+    doc_path: &str,
     explicit_title: Option<&str>,
     depth: usize,
     ancestors: &mut BTreeSet<String>,
 ) -> ResolvedNavEntry {
-    let title = document_title(docname, explicit_title, walk.index);
-    let href = document_href(docname, None, walk.from_doc);
-    let secnumber = secnumber_for(walk.index, docname, None);
-    let is_current = docname == walk.current_doc;
+    let title = document_title(doc_path, explicit_title, walk.index);
+    let href = document_href(doc_path, None, walk.from_doc);
+    let secnumber = secnumber_for(walk.index, doc_path, None);
+    let is_current = doc_path == walk.current_doc;
 
     // A document already on the ancestor chain would nest inside itself, so it
     // is emitted as a leaf and the cycle stops there.
-    let children = if ancestors.insert(docname.to_string()) {
-        let nested = children_of(walk, docname, depth, ancestors);
-        ancestors.remove(docname);
+    let children = if ancestors.insert(doc_path.to_string()) {
+        let nested = children_of(walk, doc_path, depth, ancestors);
+        ancestors.remove(doc_path);
         nested
     } else {
         Vec::new()
@@ -176,11 +176,11 @@ fn document_entry(
     }
 }
 
-/// What nests under `docname`: its own sections, with the entries of its own
+/// What nests under `doc_path`: its own sections, with the entries of its own
 /// toctrees spliced in wherever those directives were written.
 fn children_of(
     walk: &Walk<'_>,
-    docname: &str,
+    doc_path: &str,
     depth: usize,
     ancestors: &mut BTreeSet<String>,
 ) -> Vec<ResolvedNavEntry> {
@@ -191,10 +191,10 @@ fn children_of(
     let mut children = Vec::new();
 
     if !walk.titles_only
-        && let Some(outline) = walk.index.document_outlines.get(docname)
+        && let Some(outline) = walk.index.document_outlines.get(doc_path)
     {
         for section in &outline.sections {
-            children.push(section_entry(walk, docname, section, depth + 1, ancestors));
+            children.push(section_entry(walk, doc_path, section, depth + 1, ancestors));
         }
     }
 
@@ -202,22 +202,22 @@ fn children_of(
     // document itself. Ones written inside a section were spliced in there by
     // `section_entry`, so they are not repeated here.
     children.extend(nested_toctree_entries(
-        walk, docname, None, depth, ancestors,
+        walk, doc_path, None, depth, ancestors,
     ));
 
     children
 }
 
-/// The entries of every toctree in `docname` that was written inside
+/// The entries of every toctree in `doc_path` that was written inside
 /// `section` (or, for `None`, at the document level).
 fn nested_toctree_entries(
     walk: &Walk<'_>,
-    docname: &str,
+    doc_path: &str,
     section: Option<&SectionId>,
     depth: usize,
     ancestors: &mut BTreeSet<String>,
 ) -> Vec<ResolvedNavEntry> {
-    let Some(toctrees) = walk.index.toctrees.get(docname) else {
+    let Some(toctrees) = walk.index.toctrees.get(doc_path) else {
         return Vec::new();
     };
 
@@ -227,15 +227,15 @@ fn nested_toctree_entries(
         // A `:hidden:` toctree contributes structure but displays nothing, so
         // it is skipped unless the toctree being rendered asked for it.
         .filter(|placed| walk.include_hidden || !placed.toctree.options.has(ToctreeFlag::Hidden))
-        .flat_map(|placed| expand_one(walk, &placed.toctree, docname, depth + 1, ancestors))
+        .flat_map(|placed| expand_one(walk, &placed.toctree, doc_path, depth + 1, ancestors))
         .collect()
 }
 
-/// One section of `docname`, its subsections, and any toctree written inside
+/// One section of `doc_path`, its subsections, and any toctree written inside
 /// it.
 fn section_entry(
     walk: &Walk<'_>,
-    docname: &str,
+    doc_path: &str,
     section: &OutlineSection,
     depth: usize,
     ancestors: &mut BTreeSet<String>,
@@ -243,11 +243,11 @@ fn section_entry(
     let mut children = Vec::new();
     if walk.within_depth(depth + 1) {
         for child in &section.children {
-            children.push(section_entry(walk, docname, child, depth + 1, ancestors));
+            children.push(section_entry(walk, doc_path, child, depth + 1, ancestors));
         }
         children.extend(nested_toctree_entries(
             walk,
-            docname,
+            doc_path,
             Some(&section.id),
             depth,
             ancestors,
@@ -258,9 +258,9 @@ fn section_entry(
 
     ResolvedNavEntry::Page {
         title: section.title.clone(),
-        href: document_href(docname, Some(&section.id), walk.from_doc),
+        href: document_href(doc_path, Some(&section.id), walk.from_doc),
         anchor: Some(section.id.clone()),
-        secnumber: secnumber_for(walk.index, docname, Some(&section.id)),
+        secnumber: secnumber_for(walk.index, doc_path, Some(&section.id)),
         // A section is never "the current page"; the document holding it is.
         is_current: false,
         is_ancestor,
@@ -474,6 +474,36 @@ mod tests {
 
         // Then
         assert_eq!(shape(&entries), "Introduction,Guide");
+    }
+
+    #[test]
+    fn test_expand_lists_documents_of_both_formats() {
+        // Given
+        let mut index = index_of(&[("intro", "Introduction")]);
+        index
+            .document_titles
+            .insert("guide.md".to_string(), "Guide".to_string());
+        index.document_outlines.insert(
+            "guide.md".to_string(),
+            DocumentOutline {
+                sections: vec![section("Install", vec![])],
+                title_section: None,
+            },
+        );
+        let globbed = Toctree {
+            entries: vec![glob_entry("*")],
+            options: ToctreeOptions::default(),
+        };
+
+        // When / Then
+        assert_eq!(
+            shape(&expand(&toctree(&["intro", "guide"]), &index)),
+            "Introduction,Guide(Install)"
+        );
+        assert_eq!(
+            shape(&expand(&globbed, &index)),
+            "Guide(Install),Introduction"
+        );
     }
 
     #[test]

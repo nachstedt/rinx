@@ -9,15 +9,15 @@
 use rinx_ast::SectionId;
 use rinx_index::ProjectIndex;
 
-/// The section number for `docname`, or for one of its sections when `anchor`
+/// The section number for `doc_path`, or for one of its sections when `anchor`
 /// is given. `None` when nothing numbers it.
 #[must_use]
 pub(crate) fn secnumber_for(
     index: &ProjectIndex,
-    docname: &str,
+    doc_path: &str,
     anchor: Option<&SectionId>,
 ) -> Option<Vec<usize>> {
-    let numbers = index.section_numbers.get(docname)?;
+    let numbers = index.section_numbers.get(doc_path)?;
     let found = match anchor {
         Some(anchor) => numbers.section(anchor)?,
         None => numbers.document()?,

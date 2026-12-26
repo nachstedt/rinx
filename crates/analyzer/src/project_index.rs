@@ -1,8 +1,9 @@
-use rinx_ast::Document;
+use rinx_ast::{Document, find_named_document};
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
 
 use super::document_analysis::DocumentAnalysis;
+use super::duplicate_docnames::collect_duplicate_docname_failures;
 use super::element_numbering::assign_element_numbers;
 use super::entity_index::{
     collect_entity_diagnostics, collect_schema_mismatches, derive_entity_backlinks,
@@ -21,7 +22,7 @@ use std::collections::{BTreeMap, BTreeSet};
 /// cannot be chosen until every document's toctrees are known, and section
 /// numbering and page order cannot start until the roots are chosen.
 ///
-/// `root_doc` is the configured root document, without its `.rst` extension
+/// `root_doc` is the configured root document, usually without its suffix
 /// (`rinx.toml`'s `root_doc`). It falls back to the inferred roots
 /// when it names no document that exists, so a project that never configured
 /// one keeps building.
@@ -39,7 +40,7 @@ pub fn build_project_index(
 /// document.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct IndexSettings<'a> {
-    /// The configured root document, without its `.rst` extension
+    /// The configured root document, usually without its suffix
     /// (`rinx.toml`'s `root_doc`).
     pub root_doc: &'a str,
     /// How many components of a section number an element's `numfig` number
@@ -66,6 +67,11 @@ impl<'a> IndexSettings<'a> {
 pub struct ProjectIndexBuild {
     pub index: ProjectIndex,
     pub diagnostics: Vec<super::DocumentDiagnostics>,
+    /// What no site can be built from: documents sharing one page. The index
+    /// action fails on these and the language server reports them as errors,
+    /// both whatever a `.. noqa:` says, which could not keep one page from
+    /// overwriting the other.
+    pub failures: Vec<super::DocumentDiagnostics>,
 }
 
 /// [`build_project_index`], also returning the diagnostics it found.
@@ -128,7 +134,11 @@ pub fn build_project_index_from_analyses(
     diagnostics.extend(collect_schema_mismatches(&schema_hashes, schema));
     diagnostics.extend(update_diagnostics);
     diagnostics.extend(collect_entity_diagnostics(&index, schema));
-    ProjectIndexBuild { index, diagnostics }
+    ProjectIndexBuild {
+        index,
+        diagnostics,
+        failures: collect_duplicate_docname_failures(&universe),
+    }
 }
 
 /// Merges every document's own analysis — targets, titles, outlines, toctrees,
@@ -164,15 +174,7 @@ fn find_root_documents(
     index: &ProjectIndex,
     root_doc: &str,
 ) -> Vec<String> {
-    let configured = if std::path::Path::new(root_doc)
-        .extension()
-        .is_some_and(|ext| ext.eq_ignore_ascii_case("rst"))
-    {
-        root_doc.to_string()
-    } else {
-        format!("{root_doc}.rst")
-    };
-    if universe.contains(&configured) {
+    if let Some(configured) = find_named_document(root_doc, |path| universe.get(path).cloned()) {
         return vec![configured];
     }
 
@@ -183,10 +185,10 @@ fn find_root_documents(
             for target in targets {
                 // A `self` entry names its own document, which must not make
                 // that document a non-root.
-                if let rinx_toctree::TocTarget::Document { docname, .. } = target
-                    && docname != *owner
+                if let rinx_toctree::TocTarget::Document { doc_path, .. } = target
+                    && doc_path != *owner
                 {
-                    referenced.insert(docname);
+                    referenced.insert(doc_path);
                 }
             }
         }
@@ -236,6 +238,46 @@ mod tests {
 
         // Then
         assert_eq!(roots, vec!["index.rst"]);
+    }
+
+    #[test]
+    fn test_find_root_documents_finds_a_root_in_markdown() {
+        // Given
+        let docs = vec![
+            Document::new("index.md".to_string(), vec![]),
+            Document::new("stray.rst".to_string(), vec![]),
+        ];
+        let index = merge_document_analyses(&analyze_documents(&docs));
+
+        // When
+        let roots = find_root_documents(&universe_of(&docs), &index, "index");
+
+        // Then
+        assert_eq!(roots, vec!["index.md"]);
+    }
+
+    #[test]
+    fn test_build_project_index_fails_on_two_documents_of_one_name() {
+        // Given
+        let docs = vec![
+            Document::new("index.md".to_string(), vec![]),
+            Document::new("index.rst".to_string(), vec![]),
+        ];
+
+        // When
+        let build = build_project_index_reporting(
+            &docs,
+            &IndexSettings::new("index"),
+            &EntitySchema::empty(),
+        );
+
+        // Then
+        let blamed: Vec<&str> = build
+            .failures
+            .iter()
+            .map(|reported| reported.source_path.as_str())
+            .collect();
+        assert_eq!(blamed, ["index.md", "index.rst"]);
     }
 
     #[test]

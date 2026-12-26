@@ -17,6 +17,7 @@ mod document_duplicates;
 mod document_index;
 mod domain_object_index;
 mod duplicate_definitions;
+mod duplicate_docnames;
 mod element_numbering;
 mod entity_index;
 mod entity_update_apply;

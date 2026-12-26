@@ -29,6 +29,14 @@ def _relocated_image_args(image):
 def _relocated_parse_file_args(file):
     return _relocated_args("--parse-file", file)
 
+def _stem(src):
+    """The file name of a document without its suffix, whichever that is.
+
+    It names the document's outputs, and through them its page
+    (`rules/site.bzl`).
+    """
+    return src.basename.removesuffix("." + src.extension)
+
 def _rinx_library_impl(ctx):
     worker = ctx.executable._worker
 
@@ -94,8 +102,9 @@ def _rinx_library_impl(ctx):
     doctest_plans = []
     embed_sidecars = []
 
-    local_doc_names = [src.short_path.removesuffix(".rst") for src in ctx.files.srcs]
-    
+    # With their suffixes, which say what format each document is in.
+    local_doc_names = [src.short_path for src in ctx.files.srcs]
+
     allowed_doc_names_list = list(local_doc_names)
     for dep in ctx.attr.deps:
         allowed_doc_names_list.extend(dep[RinxInfo].direct_doc_names)
@@ -104,7 +113,7 @@ def _rinx_library_impl(ctx):
 
     for src in ctx.files.srcs:
         # Phase 1: parse
-        ast_raw = ctx.actions.declare_file(src.basename.removesuffix(".rst") + ".ast.raw", sibling = src)
+        ast_raw = ctx.actions.declare_file(_stem(src) + ".ast.raw", sibling = src)
 
         ctx.actions.run(
             executable = worker,
@@ -136,7 +145,7 @@ def _rinx_library_impl(ctx):
             progress_message = "Parsing %s" % src.short_path,
         )
         # Validate the AST's toctree entries (Phase 1.5)
-        ast_out = ctx.actions.declare_file(src.basename.removesuffix(".rst") + ".ast", sibling = src)
+        ast_out = ctx.actions.declare_file(_stem(src) + ".ast", sibling = src)
         args = ctx.actions.args()
         args.add("validate_toctree")
         args.add("--input", ast_raw.path)
@@ -165,7 +174,7 @@ def _rinx_library_impl(ctx):
         # test code, so a prose edit re-runs this cheap AST walk but leaves the
         # bytes identical, and the Python test does not re-run.
         doctest_plan = ctx.actions.declare_file(
-            src.basename.removesuffix(".rst") + ".doctests.json",
+            _stem(src) + ".doctests.json",
             sibling = src,
         )
         args_doctests = ctx.actions.args()
@@ -197,7 +206,7 @@ def _rinx_library_impl(ctx):
         # reason this is a separate action rather than work done during the
         # render. See docs/decisions/007-image-assets.md.
         embeds_out = ctx.actions.declare_file(
-            src.basename.removesuffix(".rst") + ".embeds.json",
+            _stem(src) + ".embeds.json",
             sibling = src,
         )
         args_embeds = ctx.actions.args()

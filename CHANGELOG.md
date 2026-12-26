@@ -93,6 +93,8 @@ incompatible ways.
   typography too, dashes and ellipses included. The new `smartquotes = false`
   in a library's `rinx_parser.toml` turns all of it off, as in Sphinx; the
   language server and `rinx init` take it over from `conf.py`.
+- The language server reads a Bazel site's manifest only when the rules that
+  wrote it are of the same version as the server; update the two together.
 - Domain-object and `:option:` references match the name's case exactly, as in
   Sphinx, so `` :c:func:`pyobject_malloc` `` no longer links to
   `PyObject_Malloc`.

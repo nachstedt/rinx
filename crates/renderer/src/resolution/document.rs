@@ -2,13 +2,13 @@
 //! `:any:` searches — to a document of this site.
 //!
 //! The name is relative to the referencing document, or to the source root
-//! with a leading `/`, which is [`rinx_toctree::resolve_docname`]'s rule — the
+//! with a leading `/`, which is [`rinx_toctree::resolve_document`]'s rule — the
 //! one a `.. toctree::` entry follows too, so a page a toctree reaches under a
 //! name is linked by `:doc:` under the same name.
 
 use rinx_index::ProjectIndex;
 
-/// The `.rst` path of the document `target` names when written in the
+/// The path of the document `target` names when written in the
 /// document at `doc_path`, borrowed from `index`, or `None` when this site
 /// has no such document.
 ///
@@ -19,7 +19,7 @@ pub(crate) fn resolve_document<'a>(
     doc_path: &str,
     target: &str,
 ) -> Option<&'a str> {
-    index.find_document(&rinx_toctree::resolve_docname(doc_path, target))
+    rinx_toctree::resolve_document(doc_path, target, |path| index.find_document(path))
 }
 
 #[cfg(test)]
@@ -44,6 +44,20 @@ mod tests {
 
         // Then
         assert_eq!(found, Some("guide/install.rst"));
+    }
+
+    #[test]
+    fn test_resolve_document_finds_a_markdown_document() {
+        // Given
+        let index = index_of(&["guide/install.md", "guide/intro.rst"]);
+
+        for target in ["install", "install.md"] {
+            // When
+            let found = resolve_document(&index, "guide/intro.rst", target);
+
+            // Then
+            assert_eq!(found, Some("guide/install.md"), "{target}");
+        }
     }
 
     #[test]

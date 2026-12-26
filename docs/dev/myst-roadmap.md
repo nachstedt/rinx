@@ -30,8 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1 (the pull request adding this file).
-- **Next: #2, source formats and docnames.**
+- **Done:** #1, #2.
+- **Next: #3, roles without RST spelling.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -41,12 +41,12 @@ The pull request that finishes a step updates this section and the marker.
 
 Steps 2 to 5 leave the HTML of both sites byte-identical.
 
-### 1. Decision record and roadmap ✅ (this pull request)
+### 1. Decision record and roadmap ✅ (PR #712)
 
 - ADR-054 and this file
 - Issues for footnotes (#708), field lists (#709) and `raw` (#710)
 
-### 2. Source formats and docnames
+### 2. Source formats and docnames ✅ (this pull request)
 
 - `SourceFormat` in `rinx_ast`: the format of a path, and its docname
 - It replaces the `.rst` checks in `toctree`, `analyzer`, `renderer` and `lsp`
@@ -54,6 +54,7 @@ Steps 2 to 5 leave the HTML of both sites byte-identical.
   `toctree/src/declared.rs` pass document names with their suffix
 - A docname resolves against the known documents
 - The index phase refuses `a.rst` beside `a.md`, naming both
+  (`document.duplicate-name`)
 
 ### 3. Roles without RST spelling
 
@@ -118,6 +119,9 @@ written and reported, never dropped.
 - New nodes: raw HTML, hard line breaks, link and image titles, cell alignment
 - `rinx parse` and `rinx_library` accept `.md`; `rst_prolog` and `rst_epilog`
   do not apply to it; `rinx_library` fails on `a.rst` beside `a.md`
+  (`fail()` in `library.bzl`)
+- `ProjectModel::source_path` keeps a document's format: today it gives an
+  unlisted `a.md` the project's first suffix
 - MyST-Parser's fixtures run in a test, with a list of those that do not pass
   and why. Each later step shortens the list
 - The CPython benchmark shows RST is no slower
@@ -221,6 +225,12 @@ May be two pull requests, the `classes` field and the attributes first.
 - `.md` documents in discovery, `lsp_manifest.json` and `lsp_parity.rs`
 - Each suffix in `source_suffix` maps to a format, and a document gets that
   format's canonical suffix; `a.rst` beside `a.md` is a diagnostic
+- `a.rst` beside `a.txt`, both reStructuredText, is that diagnostic too: today
+  both are named `a.rst`, and the second is dropped silently
+- Messages that name only `.rst` name both formats: `migration/finding.rs`,
+  `sphinx_conf.rs`
+- The extension's language ids, `restructuredtext` alone in `client.ts`,
+  `preview.ts` and `package.json`, become one list (step 23 activates Markdown)
 - Files on disk count as declared downloads in a project without a manifest
 - `myst_*` from `conf.py`; `rinx init --from-sphinx` writes `[myst]` and
   `.md` sources

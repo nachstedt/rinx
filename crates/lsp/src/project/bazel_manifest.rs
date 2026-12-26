@@ -54,8 +54,10 @@ use super::model::{
 };
 use super::strictness::Strictness;
 
-/// The manifest version this server reads; `rules/site.bzl` writes it.
-pub const MANIFEST_VERSION: u64 = 1;
+/// The manifest version this server reads; `rules/site.bzl` writes it. It
+/// rises whenever a value changes its meaning: version 2 writes
+/// `allowed_docs` as document paths, suffix included.
+pub const MANIFEST_VERSION: u64 = 2;
 
 /// Where a manifest's files are found: a source file under the workspace, a
 /// generated one under the execution root.
@@ -524,7 +526,7 @@ impl Reader<'_> {
                     .jinja
                     .then(|| library.jinja_context.into_iter().collect()),
                 declarations: Some(BuildDeclarations {
-                    toctree_documents: DeclaredDocuments::from_names(
+                    toctree_documents: DeclaredDocuments::at_paths(
                         library.allowed_docs.iter().map(String::as_str),
                     ),
                     diagrams: library.diagrams,
@@ -958,7 +960,7 @@ mod tests {
                 library(
                     "//a:docs",
                     &["a/index.rst"],
-                    json!({"allowed_docs": ["a/index", "b/index"], "diagrams": true}),
+                    json!({"allowed_docs": ["a/index.rst", "b/index.rst"], "diagrams": true}),
                 ),
                 library("//b:docs", &["b/index.rst"], json!({})),
             ],
@@ -976,7 +978,7 @@ mod tests {
             .expect("a library declares");
         assert_eq!(
             a.toctree_documents,
-            DeclaredDocuments::from_names(["a/index.rst", "b/index.rst"])
+            DeclaredDocuments::at_paths(["a/index.rst", "b/index.rst"])
         );
         assert!(a.diagrams);
         let b = model
@@ -1417,20 +1419,20 @@ mod tests {
     #[test]
     fn test_an_unknown_version_is_refused_by_name() {
         // Given
-        let text = json!({"version": 2, "site": {}}).to_string();
+        let text = json!({"version": 1, "site": {}}).to_string();
 
         // When
         let refused = read_bazel_manifest(Path::new("/m.json"), &text, &roots(), &disk(&[]))
-            .expect_err("version 2");
+            .expect_err("version 1");
 
         // Then
         assert_eq!(refused.code, DiagnosticCode::BazelManifestUnreadable);
-        assert!(refused.message.contains("version 2"), "{}", refused.message);
+        assert!(refused.message.contains("version 1"), "{}", refused.message);
     }
 
     #[test]
     fn test_no_json_and_the_wrong_shape_are_refused() {
-        for text in ["{", r#"{"version": 1}"#, r#"{"site": {}}"#] {
+        for text in ["{", r#"{"version": 2}"#, r#"{"site": {}}"#] {
             // When
             let refused = read_bazel_manifest(Path::new("/m.json"), text, &roots(), &disk(&[]));
 

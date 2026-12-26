@@ -92,7 +92,7 @@ pub(super) fn render_inline_doc_reference(
 
 /// What a `:doc:` resolved to.
 enum DocResolution<'a> {
-    /// A document of this site, by its `.rst` path.
+    /// A document of this site, by its path.
     Local(&'a str),
     /// A document another site's inventory lists.
     External(ExternalHit<'a>),

@@ -2,9 +2,10 @@
 //! what a glob over it would match.
 
 use std::collections::BTreeSet;
-use std::ffi::OsStr;
 use std::fs;
 use std::path::{Path, PathBuf};
+
+use rinx_ast::SourceFormat;
 
 use super::module_bazel::MODULE_FILE;
 
@@ -76,7 +77,7 @@ fn walk(directory: &Path, relative: &str, listing: &mut PackageListing) {
 /// matching is case-sensitive, so `.RST` is not.
 #[must_use]
 pub(crate) fn is_rst(path: &Path) -> bool {
-    path.extension() == Some(OsStr::new("rst"))
+    path.to_str().and_then(SourceFormat::of_path) == Some(SourceFormat::Rst)
 }
 
 /// The `MODULE.bazel` of the Bazel workspace holding `directory`: the

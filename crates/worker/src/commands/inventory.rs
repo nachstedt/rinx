@@ -155,10 +155,7 @@ fn special_page_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
 /// A document path without its source extension, which is what Sphinx calls
 /// a docname.
 fn docname(doc_path: &str) -> String {
-    std::path::Path::new(doc_path)
-        .with_extension("")
-        .display()
-        .to_string()
+    rinx_ast::SourceFormat::docname(doc_path).to_string()
 }
 
 /// One of the fixed `domain:role` types this module writes.
@@ -486,6 +483,7 @@ mod tests {
     fn test_docname_strips_the_source_extension() {
         // Given / When / Then
         assert_eq!(docname("guide/install.rst"), "guide/install");
+        assert_eq!(docname("guide/usage.md"), "guide/usage");
     }
 
     #[test]

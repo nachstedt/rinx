@@ -47,7 +47,7 @@ use lsp_types::{
     FoldingRange, GlobPattern, GotoDefinitionResponse, Hover, Range, Registration,
     RegistrationParams, SemanticTokens, Uri,
 };
-use rinx_ast::{EntityId, TargetName};
+use rinx_ast::{EntityId, TargetName, find_docname};
 use rinx_index::DefinitionKey;
 use rinx_renderer::{Destination, ReferenceResolver, ReferenceTarget};
 use std::borrow::Cow;
@@ -933,31 +933,28 @@ impl ServerState {
         let Some(resolved) = resolve_page_href(doc_path, href) else {
             return Ok(None);
         };
-        let Some(project) = tracked.project.and_then(|id| self.projects.get_mut(&id)) else {
-            return Ok(match resolved {
-                PageHref::Document {
-                    doc_path: target,
-                    fragment,
-                } if &target == doc_path => Some(PreviewLinkResult {
-                    kind: PreviewLinkKind::Document,
-                    uri: uri.clone(),
-                    fragment,
-                }),
-                _ => None,
-            });
-        };
-        Ok(match resolved {
-            PageHref::Document { doc_path, fragment } => {
-                if project.project_index().find_document(&doc_path).is_none() {
+        let project = tracked.project.and_then(|id| self.projects.get_mut(&id));
+        Ok(match (resolved, project) {
+            (PageHref::SamePage { fragment }, _) => Some(PreviewLinkResult {
+                kind: PreviewLinkKind::Document,
+                uri: uri.clone(),
+                fragment,
+            }),
+            (_, None) => None,
+            (PageHref::Document { docname, fragment }, Some(project)) => {
+                let index = project.project_index();
+                let Some(target) = find_docname(&docname, |path| {
+                    index.find_document(path).map(str::to_string)
+                }) else {
                     return Ok(None);
-                }
-                file_uri(&project.path_of(&doc_path)).map(|uri| PreviewLinkResult {
+                };
+                file_uri(&project.path_of(&target)).map(|uri| PreviewLinkResult {
                     kind: PreviewLinkKind::Document,
                     uri,
                     fragment,
                 })
             }
-            PageHref::Download { source_relative } => {
+            (PageHref::Download { source_relative }, Some(project)) => {
                 let path = project.root().join(source_relative);
                 path.is_file()
                     .then(|| file_uri(&path))
@@ -1805,10 +1802,13 @@ impl ServerState {
         // What only the whole project reveals about the document is found by
         // the same fold the render read, so it is as current as the render:
         // the parse names a document by its name in the project, which is
-        // what the fold keys it by. None of it fails the build.
+        // what the fold keys it by.
         findings
             .reported
             .extend_from_slice(project.index_diagnostics(&document.path));
+        findings
+            .failing
+            .extend_from_slice(project.index_failures(&document.path));
         tracked.rendered = Some(Rendered { key, findings });
         self.record_diagnosis(&uri)
             .into_iter()

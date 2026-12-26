@@ -27,7 +27,7 @@ mod pattern;
 mod resolve;
 
 pub use declared::{DeclaredDocuments, undeclared_toctree_entries};
-pub use glob::matching_docnames;
+pub use glob::matching_documents;
 pub use pattern::SphinxPattern;
 
 // Re-exported rather than defined here: resolving `.`/`..` is a plain path
@@ -35,7 +35,5 @@ pub use pattern::SphinxPattern;
 // function to resolve a document-relative image URI. Keeping the name
 // available here means every existing caller — including the analyzer's own
 // re-export — is unaffected by where it lives.
-pub use resolve::{
-    TocTarget, UnmatchedEntry, UnmatchedKind, expand_toctree, resolve_docname, strip_rst,
-};
+pub use resolve::{TocTarget, UnmatchedEntry, UnmatchedKind, expand_toctree, resolve_document};
 pub use rinx_ast::normalize_path;

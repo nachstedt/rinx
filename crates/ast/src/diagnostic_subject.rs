@@ -42,10 +42,12 @@ pub enum DiagnosticSubject {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum UndeclaredEntry {
-    /// A document, as its `.rst` path from the source root.
+    /// A document, as its path from the source root, with or without its
+    /// suffix — as the entry wrote it, since which format an undeclared
+    /// document has is not known here. [`crate::find_named_document`] reads
+    /// it.
     Document(String),
-    /// A `:glob:` pattern, as the extension-less docname pattern it was
-    /// matched as — the documents it would match are the project's to find.
+    /// A `:glob:` pattern, from the source root — the documents it would match are the project's to find.
     Glob(String),
 }
 

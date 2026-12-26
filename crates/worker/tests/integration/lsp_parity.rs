@@ -536,7 +536,7 @@ fn bazel_build_errors(project: &Path, scratch: &Path) -> (Findings, String) {
             "--output",
             &ast("index.validated.ast"),
             "--allowed",
-            "index",
+            "index.rst",
         ],
     ));
     printed.push_str(&failing_rinx(

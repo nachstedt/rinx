@@ -13,7 +13,7 @@ role called `doc`, and left the markup as text. Our own guides were written
 without it for that reason.
 
 Most of what it needs already existed because of `:any:` (ADR-025), which
-counts a document among the kinds it searches: `rinx_toctree::resolve_docname`
+counts a document among the kinds it searches: `rinx_toctree::resolve_document`
 applied a toctree's naming rule to the target, and `:any:`'s renderer drew
 the hit. Four questions were left: where the lookup belongs, how a page with no
 title is found, what `!` shows, and whether a bare `:doc:` falls back to other

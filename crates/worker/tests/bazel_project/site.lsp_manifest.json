@@ -2,7 +2,7 @@
 	"inventories": [],
 	"libraries": [
 		{
-			"allowed_docs": ["api/index", "api/undeclared"],
+			"allowed_docs": ["api/index.rst", "api/undeclared.rst"],
 			"default_domain": "c",
 			"default_role": "any",
 			"deps": [],
@@ -22,7 +22,7 @@
 			]
 		},
 		{
-			"allowed_docs": ["reqs/index"],
+			"allowed_docs": ["reqs/index.rst"],
 			"default_domain": "py",
 			"default_role": null,
 			"deps": [],
@@ -52,5 +52,5 @@
 		"strict_links": false,
 		"template": {"source": "templates/default.html"}
 	},
-	"version": 1
+	"version": 2
 }

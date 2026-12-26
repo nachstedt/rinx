@@ -39,7 +39,7 @@ pub(crate) fn cmd_validate_toctree(args: &[String]) -> Result<()> {
     let input = flag_value(args, "--input")?;
     let output = flag_value(args, "--output")?;
     let allowed = flag_values_opt(args, "--allowed");
-    let declared = DeclaredDocuments::from_names(allowed.iter().map(String::as_str));
+    let declared = DeclaredDocuments::at_paths(allowed.iter().map(String::as_str));
 
     let ast_json =
         fs::read_to_string(&input).with_context(|| format!("Error reading '{input}'"))?;
@@ -76,7 +76,7 @@ mod tests {
     #[test]
     fn test_process_validate_toctree_accepts_a_declared_entry() {
         // Given
-        let declared = DeclaredDocuments::from_names(["docs/team_a/index"]);
+        let declared = DeclaredDocuments::at_paths(["docs/team_a/index.rst"]);
 
         // When
         let result = process_validate_toctree(&index_listing_team_a(), &declared);

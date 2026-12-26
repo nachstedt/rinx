@@ -20,9 +20,9 @@ const BUILD: &str = "rinx_library(\n    name = \"index\",\n    srcs = [\"index.r
 /// The site's manifest, as the build writes it while `//:index` depends on
 /// `deps`.
 fn site_manifest(deps: &[&str]) -> String {
-    let mut allowed = vec!["index"];
+    let mut allowed = vec!["index.rst"];
     if !deps.is_empty() {
-        allowed.push("guide");
+        allowed.push("guide.rst");
     }
     manifest(
         "//:site",
@@ -251,7 +251,7 @@ fn test_a_library_the_site_does_not_collect_is_found_in_its_packages_build_file(
                     vec![library(
                         "//:index",
                         &["index.rst"],
-                        &serde_json::json!({"allowed_docs": ["index"]}),
+                        &serde_json::json!({"allowed_docs": ["index.rst"]}),
                     )],
                 ),
             ),

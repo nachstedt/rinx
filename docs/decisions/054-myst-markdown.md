@@ -301,11 +301,19 @@ it has, and what its docname is. It replaces the `.rst` checks spread over
   every document `.rst`.
 - A docname is resolved against the known documents instead of by appending
   `.rst`. A toctree entry or a `:doc:` may name either format. An entry written
-  with a suffix (`intro.md`) names that document.
+  with a suffix (`intro.md`) names that document, and a glob with one
+  (`api/*.md`) matches documents of that format. The lookup tries the name as
+  written and then once per format, so it costs the same in a project of any
+  size. A docname stays a plain string: it lives only between the path it is
+  taken from and the lookup or message it is used in, so a type of its own
+  would guard nothing.
 - `a.rst` beside `a.md` is an error naming both files, since both would write
   `a.html`. `library.bzl` calls `fail()`; Bazel would only complain about two
   actions with one output. The index phase refuses a pair from two libraries or
-  from a build without Bazel. In the language server it is a diagnostic.
+  from a build without Bazel (`document.duplicate-name`), whatever a `noqa`
+  says. In the language server it is an error on both documents. There a link
+  to `a` leads to `a.rst`, so that the one mistake is not also reported at
+  every link.
 
 ### 9. Links
 

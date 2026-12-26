@@ -57,7 +57,7 @@ pub(crate) enum AnyHit<'a> {
         qualified_name: String,
         doc_path: &'a str,
     },
-    /// A whole document, by its `.rst` path.
+    /// A whole document, by its path.
     Document { doc_path: &'a str },
     /// A labeled, numbered equation.
     Equation {

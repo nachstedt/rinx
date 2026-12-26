@@ -52,7 +52,7 @@ pub use entity_update_record::EntityUpdateRecord;
 pub use equation_location::EquationLocation;
 pub use external_inventory::{ExternalInventory, ExternalTarget};
 pub use gen_index_entry::{GenIndexEntry, GenIndexRedirect, GenIndexRedirectKind};
-pub use href::{relative_doc_href, relocated_uri};
+pub use href::{page_path, relative_doc_href, relocated_uri};
 pub use hyperlink_target::DocumentHyperlinkTargets;
 pub use module_entry::ModuleEntry;
 pub use project_index::ProjectIndex;

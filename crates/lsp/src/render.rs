@@ -42,7 +42,7 @@ pub struct RenderFindings {
     /// What the build reports as a warning.
     pub reported: Vec<Diagnostic>,
     /// What fails the build: the broken references of a site setting
-    /// `strict_links`.
+    /// `strict_links`, and a document sharing its page with another.
     pub failing: Vec<Diagnostic>,
 }
 
@@ -79,7 +79,7 @@ pub fn render_diagnostics(
     if !settings.strict_links {
         return RenderFindings {
             reported: output.diagnostics(),
-            failing: Vec::new(),
+            ..RenderFindings::default()
         };
     }
     let failing = std::mem::take(&mut output.broken_links)

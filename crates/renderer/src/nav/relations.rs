@@ -17,7 +17,7 @@ pub struct PageLink {
     pub href: minijinja::Value,
 }
 
-/// The pages before and after `docname` in reading order.
+/// The pages before and after `doc_path` in reading order.
 ///
 /// A document the reading order does not contain — one no toctree reaches —
 /// gets neither, rather than being wedged in at an arbitrary end. The first
@@ -25,10 +25,10 @@ pub struct PageLink {
 #[must_use]
 pub fn page_neighbors(
     index: &ProjectIndex,
-    docname: &str,
+    doc_path: &str,
     from_doc: &str,
 ) -> (Option<PageLink>, Option<PageLink>) {
-    let Some(position) = index.page_order.iter().position(|path| path == docname) else {
+    let Some(position) = index.page_order.iter().position(|path| path == doc_path) else {
         return (None, None);
     };
 

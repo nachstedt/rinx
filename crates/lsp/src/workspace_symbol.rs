@@ -15,11 +15,12 @@ use std::collections::BTreeSet;
 
 use frizbee::{CaseMatching, Config, Matcher};
 use lsp_types::Uri;
+use rinx_ast::SourceFormat;
 
 use crate::definition::site_location;
 use crate::document_symbol::FlatSymbol;
 use crate::position::PositionEncoding;
-use crate::project::{RST_SUFFIX, SymbolCandidate};
+use crate::project::SymbolCandidate;
 
 /// The most symbols one answer lists. A client asks again as the query grows,
 /// so the best of a short query's matches are all it needs.
@@ -97,13 +98,8 @@ pub fn workspace_symbol(
         name: entry.name.clone(),
         kind: entry.kind,
         location: site_location(uri, entry.start, entry.end, text, encoding),
-        container_name: Some(document_name(candidate.doc_path).to_string()),
+        container_name: Some(SourceFormat::docname(candidate.doc_path).to_string()),
     }
-}
-
-/// The name a document is referred to by: `library/os` for `library/os.rst`.
-fn document_name(doc_path: &str) -> &str {
-    doc_path.strip_suffix(RST_SUFFIX).unwrap_or(doc_path)
 }
 
 #[cfg(test)]
@@ -263,6 +259,23 @@ mod tests {
     }
 
     #[test]
+    fn test_workspace_symbol_names_a_markdown_document_without_its_suffix() {
+        // Given
+        let install = entry("install", 1);
+
+        // When
+        let symbol = workspace_symbol(
+            &candidate("guide/setup.md", &install),
+            Uri::from_str("file:///work/guide/setup.md").unwrap(),
+            None,
+            PositionEncoding::Utf16,
+        );
+
+        // Then
+        assert_eq!(symbol.container_name.as_deref(), Some("guide/setup"));
+    }
+
+    #[test]
     fn test_workspace_symbol_names_its_document_and_place() {
         // Given
         let install = entry("install", 3);
@@ -291,12 +304,5 @@ mod tests {
                 )
             )
         );
-    }
-
-    #[test]
-    fn test_document_name_drops_the_suffix() {
-        // When / Then
-        assert_eq!(document_name("library/os.rst"), "library/os");
-        assert_eq!(document_name("README"), "README");
     }
 }

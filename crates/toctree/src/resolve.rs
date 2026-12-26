@@ -13,18 +13,17 @@
 //! it once, early, would leave the strict-deps check either reimplementing the
 //! matcher against its narrower list, or not checking globs at all.
 
-use rinx_ast::{Span, TocEntry, Toctree, ToctreeFlag};
+use rinx_ast::{Span, TocEntry, Toctree, ToctreeFlag, find_named_document, resolve_from_document};
 use std::collections::BTreeSet;
 
-use super::glob::matching_docnames;
-use rinx_ast::normalize_path;
+use super::glob::matching_documents;
 
 /// What one toctree entry turned out to name.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TocTarget {
-    /// A document in the project, as a normalized `.rst` path.
+    /// A document in the project, by its path as the universe holds it.
     Document {
-        docname: String,
+        doc_path: String,
         /// The author's explicit title, when they wrote one. `None` means the
         /// document's own title should be looked up instead.
         title: Option<String>,
@@ -45,8 +44,8 @@ pub struct UnmatchedEntry {
     pub kind: UnmatchedKind,
     /// The entry as the author wrote it, for the diagnostic message.
     pub text: String,
-    /// What it was resolved to against the document writing it: a
-    /// document's `.rst` path, or a glob's extension-less docname pattern.
+    /// What it was resolved to against the document writing it: a name or a
+    /// pattern from the source root, with a suffix only where one was written.
     pub resolved: String,
     pub span: Option<Span>,
 }
@@ -59,51 +58,41 @@ pub enum UnmatchedKind {
     GlobMatchedNothing,
 }
 
-/// Resolves a toctree entry's written docname against the document containing
-/// it, yielding a normalized `.rst` path.
+/// The document an author means by `written` in the document
+/// `referencing_doc`, among those `find` knows by their paths — or `None`
+/// when it knows no such document.
+///
+/// The one rule for a document named in running text or in a toctree, so a
+/// page a `.. toctree::` reaches under a name is linked by `:doc:` under the
+/// same name: resolved against the referencing document by [`name_from_root`],
+/// then looked up by [`find_named_document`].
+pub fn resolve_document<T>(
+    referencing_doc: &str,
+    written: &str,
+    find: impl Fn(&str) -> Option<T>,
+) -> Option<T> {
+    find_named_document(&name_from_root(referencing_doc, written), find)
+}
+
+/// `written`, a document's name or a pattern for several, resolved against
+/// the document containing it into a normalized path from the source root,
+/// with a suffix only where one was written.
 ///
 /// A leading `/` makes the name absolute — relative to the source root rather
 /// than to the referencing document — which is Sphinx's rule. Everything else
 /// is relative to the referencing document's directory.
-///
-/// This is the one implementation: the analyzer and the Bazel strict-deps
-/// validator previously had a copy each, differing only in whether they
-/// re-appended `.rst`.
-#[must_use]
-pub fn resolve_docname(referencing_doc: &str, docname: &str) -> String {
-    let combined = if let Some(absolute) = docname.strip_prefix('/') {
-        std::path::PathBuf::from(absolute)
-    } else {
-        std::path::Path::new(referencing_doc)
-            .parent()
-            .unwrap_or_else(|| std::path::Path::new(""))
-            .join(docname)
-    };
-
-    let normalized = normalize_path(&combined);
-    let mut path = normalized.to_string_lossy().replace('\\', "/");
-    if !std::path::Path::new(&path)
-        .extension()
-        .is_some_and(|ext| ext.eq_ignore_ascii_case("rst"))
-    {
-        path.push_str(".rst");
-    }
-    path
-}
-
-/// Strips a `.rst` suffix, giving the extension-less form an author writes and
-/// a glob pattern matches against.
-#[must_use]
-pub fn strip_rst(path: &str) -> &str {
-    path.strip_suffix(".rst").unwrap_or(path)
+fn name_from_root(referencing_doc: &str, written: &str) -> String {
+    resolve_from_document(written, referencing_doc)
+        .to_string_lossy()
+        .replace('\\', "/")
 }
 
 /// Expands `toctree`'s entries into the documents and links they name.
 ///
-/// `owner` is the `.rst` path of the document containing the toctree, used to
+/// `owner` is the path of the document containing the toctree, used to
 /// resolve relative entries, to give `self` its meaning, and to keep a glob
-/// from matching the document that wrote it. `universe` holds every `.rst`
-/// path the caller considers to exist.
+/// from matching the document that wrote it. `universe` holds the path of
+/// every document the caller considers to exist.
 ///
 /// `:reversed:` is applied here, *after* expansion, so that a reversed glob
 /// reverses its matches rather than only the pattern's position — and so that
@@ -114,16 +103,13 @@ pub fn expand_toctree(
     owner: &str,
     universe: &BTreeSet<String>,
 ) -> (Vec<TocTarget>, Vec<UnmatchedEntry>) {
-    let docnames: Vec<&str> = universe.iter().map(|path| strip_rst(path)).collect();
-    let owner_docname = strip_rst(owner);
-
     let mut targets = Vec::new();
     let mut unmatched = Vec::new();
 
     for entry in &toctree.entries {
         match entry {
             TocEntry::SelfRef { title, span } => targets.push(TocTarget::Document {
-                docname: owner.to_string(),
+                doc_path: owner.to_string(),
                 title: title.clone(),
                 span: *span,
             }),
@@ -137,10 +123,11 @@ pub fn expand_toctree(
                 docname,
                 span,
             } => {
-                let resolved = resolve_docname(owner, docname);
-                if universe.contains(&resolved) {
+                if let Some(doc_path) =
+                    resolve_document(owner, docname, |path| universe.get(path).cloned())
+                {
                     targets.push(TocTarget::Document {
-                        docname: resolved,
+                        doc_path,
                         title: title.clone(),
                         span: *span,
                     });
@@ -148,7 +135,7 @@ pub fn expand_toctree(
                     unmatched.push(UnmatchedEntry {
                         kind: UnmatchedKind::MissingDocument,
                         text: docname.clone(),
-                        resolved,
+                        resolved: name_from_root(owner, docname),
                         span: *span,
                     });
                 }
@@ -156,23 +143,21 @@ pub fn expand_toctree(
             TocEntry::Glob { pattern, span } => {
                 // A pattern is written relative to the referencing document
                 // just as a plain entry is, so it is resolved the same way
-                // before matching — then stripped back, since docnames match
-                // without their extension.
-                let resolved_pattern = resolve_docname(owner, pattern);
-                let resolved_pattern = strip_rst(&resolved_pattern);
+                // before matching.
+                let resolved = name_from_root(owner, pattern);
                 let matched =
-                    matching_docnames(resolved_pattern, docnames.iter().copied(), owner_docname);
+                    matching_documents(&resolved, universe.iter().map(String::as_str), owner);
                 if matched.is_empty() {
                     unmatched.push(UnmatchedEntry {
                         kind: UnmatchedKind::GlobMatchedNothing,
                         text: pattern.clone(),
-                        resolved: resolved_pattern.to_string(),
+                        resolved,
                         span: *span,
                     });
                 }
-                for docname in matched {
+                for doc_path in matched {
                     targets.push(TocTarget::Document {
-                        docname: format!("{docname}.rst"),
+                        doc_path: doc_path.to_string(),
                         title: None,
                         span: *span,
                     });
@@ -212,53 +197,80 @@ mod tests {
         }
     }
 
-    fn resolved_docnames(targets: &[TocTarget]) -> Vec<String> {
+    fn resolved_paths(targets: &[TocTarget]) -> Vec<String> {
         targets
             .iter()
             .filter_map(|target| match target {
-                TocTarget::Document { docname, .. } => Some(docname.clone()),
+                TocTarget::Document { doc_path, .. } => Some(doc_path.clone()),
                 TocTarget::External { .. } => None,
             })
             .collect()
     }
 
-    #[test]
-    fn test_resolve_docname_appends_the_rst_extension() {
-        // Given / When / Then
-        assert_eq!(resolve_docname("index.rst", "intro"), "intro.rst");
+    /// The document of `known` that `written` names in `owner`.
+    fn resolved(owner: &str, written: &str, known: &[&str]) -> Option<String> {
+        let known = universe(known);
+        resolve_document(owner, written, |path| known.get(path).cloned())
     }
 
     #[test]
-    fn test_resolve_docname_keeps_an_existing_rst_extension() {
-        // Given / When / Then
-        assert_eq!(resolve_docname("index.rst", "intro.rst"), "intro.rst");
-    }
+    fn test_resolve_document_finds_a_document_of_either_format() {
+        // Given
+        let known = ["intro.rst", "usage.md"];
 
-    #[test]
-    fn test_resolve_docname_is_relative_to_the_referencing_document() {
-        // Given / When / Then
+        // When / Then
         assert_eq!(
-            resolve_docname("docs/index.rst", "team_a/index"),
-            "docs/team_a/index.rst"
+            resolved("index.rst", "intro", &known).as_deref(),
+            Some("intro.rst")
+        );
+        assert_eq!(
+            resolved("index.rst", "usage", &known).as_deref(),
+            Some("usage.md")
         );
     }
 
     #[test]
-    fn test_resolve_docname_resolves_parent_segments() {
+    fn test_resolve_document_takes_a_suffix_at_its_word() {
+        // Given
+        let known = ["intro.rst"];
+
+        // When / Then
+        assert_eq!(
+            resolved("index.rst", "intro.rst", &known).as_deref(),
+            Some("intro.rst")
+        );
+        assert_eq!(resolved("index.rst", "intro.md", &known), None);
+    }
+
+    #[test]
+    fn test_resolve_document_is_relative_to_the_referencing_document() {
+        // Given / When
+        let found = resolved(
+            "docs/index.rst",
+            "team_a/index",
+            &["docs/team_a/index.rst", "team_a/index.rst"],
+        );
+
+        // Then
+        assert_eq!(found.as_deref(), Some("docs/team_a/index.rst"));
+    }
+
+    #[test]
+    fn test_name_from_root_resolves_parent_segments() {
         // Given / When / Then
         assert_eq!(
-            resolve_docname("docs/team_a/index.rst", "../team_b/index"),
-            "docs/team_b/index.rst"
+            name_from_root("docs/team_a/index.rst", "../team_b/index"),
+            "docs/team_b/index"
         );
     }
 
     #[test]
-    fn test_resolve_docname_treats_a_leading_slash_as_source_root_relative() {
+    fn test_name_from_root_treats_a_leading_slash_as_source_root_relative() {
         // Given — Sphinx's absolute-docname form.
-        let resolved = resolve_docname("docs/team_a/index.rst", "/intro");
+        let name = name_from_root("docs/team_a/index.rst", "/intro");
 
-        // When / Then — not `docs/team_a/intro.rst`.
-        assert_eq!(resolved, "intro.rst");
+        // When / Then — not `docs/team_a/intro`.
+        assert_eq!(name, "intro");
     }
 
     #[test]
@@ -271,7 +283,32 @@ mod tests {
 
         // Then
         assert!(unmatched.is_empty());
-        assert_eq!(resolved_docnames(&targets), vec!["intro.rst"]);
+        assert_eq!(resolved_paths(&targets), vec!["intro.rst"]);
+    }
+
+    #[test]
+    fn test_expand_toctree_mixes_both_formats() {
+        // Given — a Markdown page named with and without its suffix, and a
+        // glob reaching both formats
+        let toctree = toctree(vec![
+            document("usage"),
+            document("usage.md"),
+            TocEntry::Glob {
+                pattern: "api/*".to_string(),
+                span: None,
+            },
+        ]);
+        let universe = universe(&["api/client.rst", "api/server.md", "usage.md"]);
+
+        // When
+        let (targets, unmatched) = expand_toctree(&toctree, "index.rst", &universe);
+
+        // Then
+        assert!(unmatched.is_empty());
+        assert_eq!(
+            resolved_paths(&targets),
+            ["usage.md", "usage.md", "api/client.rst", "api/server.md"]
+        );
     }
 
     #[test]
@@ -305,7 +342,7 @@ mod tests {
         assert_eq!(
             targets,
             vec![TocTarget::Document {
-                docname: "guide/index.rst".to_string(),
+                doc_path: "guide/index.rst".to_string(),
                 title: Some("Overview".to_string()),
                 span: None,
             }]
@@ -351,7 +388,7 @@ mod tests {
         // Then
         assert!(unmatched.is_empty());
         assert_eq!(
-            resolved_docnames(&targets),
+            resolved_paths(&targets),
             vec!["api/client.rst", "api/server.rst"]
         );
     }
@@ -369,7 +406,7 @@ mod tests {
         let (targets, _) = expand_toctree(&toctree, "guide/index.rst", &universe);
 
         // Then — matches inside `guide/`, and not the owner or the top level.
-        assert_eq!(resolved_docnames(&targets), vec!["guide/setup.rst"]);
+        assert_eq!(resolved_paths(&targets), vec!["guide/setup.rst"]);
     }
 
     #[test]
@@ -404,13 +441,12 @@ mod tests {
         // When
         let (_, unmatched) = expand_toctree(&toctree, "guide/index.rst", &universe(&[]));
 
-        // Then — a document as its `.rst` path, a pattern as the docname
-        // pattern it was matched as
+        // Then — each from the source root, with no suffix it was not given
         let resolved: Vec<&str> = unmatched
             .iter()
             .map(|entry| entry.resolved.as_str())
             .collect();
-        assert_eq!(resolved, ["missing.rst", "guide/nope/*"]);
+        assert_eq!(resolved, ["missing", "guide/nope/*"]);
     }
 
     #[test]
@@ -431,7 +467,7 @@ mod tests {
 
         // Then — the glob's own matches are reversed too, not just its slot.
         assert_eq!(
-            resolved_docnames(&targets),
+            resolved_paths(&targets),
             vec!["intro.rst", "api/server.rst", "api/client.rst"]
         );
     }
@@ -445,7 +481,7 @@ mod tests {
         let (targets, _) = expand_toctree(&toctree, "index.rst", &universe(&["a.rst", "b.rst"]));
 
         // Then
-        assert_eq!(resolved_docnames(&targets), vec!["b.rst", "a.rst"]);
+        assert_eq!(resolved_paths(&targets), vec!["b.rst", "a.rst"]);
     }
 
     #[test]
@@ -464,17 +500,10 @@ mod tests {
         assert_eq!(
             targets[0],
             TocTarget::Document {
-                docname: "intro.rst".to_string(),
+                doc_path: "intro.rst".to_string(),
                 title: Some("Getting started".to_string()),
                 span: None,
             }
         );
-    }
-
-    #[test]
-    fn test_strip_rst_removes_the_extension() {
-        // Given / When / Then
-        assert_eq!(strip_rst("api/client.rst"), "api/client");
-        assert_eq!(strip_rst("api/client"), "api/client");
     }
 }

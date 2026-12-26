@@ -10,10 +10,15 @@
 
 use std::collections::BTreeSet;
 
-/// The pattern a migrated library's `srcs` globs for.
-pub(crate) const SRCS_PATTERN: &str = "**/*.rst";
+use rinx_ast::SourceFormat;
 
-/// What `glob([SRCS_PATTERN], exclude = …)` must exclude so that, of the
+/// The pattern a migrated library's `srcs` globs for.
+#[must_use]
+pub(crate) fn srcs_pattern() -> String {
+    format!("**/*{}", SourceFormat::Rst.suffix())
+}
+
+/// What `glob([srcs_pattern()], exclude = …)` must exclude so that, of the
 /// `candidates` it would match, exactly the `documents` are left — each a
 /// `/`-separated path relative to the package.
 ///
@@ -59,6 +64,12 @@ mod tests {
 
     fn set(paths: &[&str]) -> BTreeSet<String> {
         paths.iter().map(|path| (*path).to_string()).collect()
+    }
+
+    #[test]
+    fn test_srcs_pattern_matches_every_document_below_the_package() {
+        // When / Then
+        assert_eq!(srcs_pattern(), "**/*.rst");
     }
 
     #[test]

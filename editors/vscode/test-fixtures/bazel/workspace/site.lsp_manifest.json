@@ -2,7 +2,7 @@
   "inventories": [],
   "libraries": [
     {
-      "allowed_docs": ["other/index"],
+      "allowed_docs": ["other/index.rst"],
       "default_domain": "py",
       "default_role": null,
       "deps": [],
@@ -19,7 +19,7 @@
       "srcs": [{ "source": "other/index.rst" }]
     },
     {
-      "allowed_docs": ["reqs/index"],
+      "allowed_docs": ["reqs/index.rst"],
       "default_domain": "py",
       "default_role": null,
       "deps": [],
@@ -36,7 +36,7 @@
       "srcs": [{ "source": "reqs/index.rst" }]
     },
     {
-      "allowed_docs": ["templated/index"],
+      "allowed_docs": ["templated/index.rst"],
       "default_domain": "py",
       "default_role": null,
       "deps": [],
@@ -64,5 +64,5 @@
     "strict_links": false,
     "template": { "source": "page.html" }
   },
-  "version": 1
+  "version": 2
 }

@@ -10,8 +10,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use rinx_ast::UndeclaredEntry;
-use rinx_toctree::{matching_docnames, strip_rst};
+use rinx_ast::{SourceFormat, UndeclaredEntry, find_named_document};
+use rinx_toctree::matching_documents;
 
 use super::model::LibraryModel;
 
@@ -57,39 +57,37 @@ pub fn missing_deps(
     if writer.label.starts_with('@') {
         return Err(NoFix::ExternalLibrary);
     }
-    let documents: Vec<String> = match needed {
-        UndeclaredEntry::Document(document) => vec![document.clone()],
+    let listing = |document: &str| {
+        libraries
+            .iter()
+            .find(|library| library.documents.iter().any(|listed| listed == document))
+            .map(|library| library.label.clone())
+    };
+    let collected: Vec<String> = match needed {
+        UndeclaredEntry::Document(name) => find_named_document(name, listing).into_iter().collect(),
         UndeclaredEntry::Glob(pattern) => {
-            let docnames: BTreeSet<&str> = libraries
+            let documents: BTreeSet<&str> = libraries
                 .iter()
-                .flat_map(|library| &library.documents)
-                .map(|document| strip_rst(document))
+                .flat_map(|library| library.documents.iter().map(String::as_str))
                 .collect();
-            matching_docnames(pattern, docnames, strip_rst(doc_path))
+            matching_documents(pattern, documents, doc_path)
                 .into_iter()
-                .map(|docname| format!("{docname}.rst"))
+                .filter_map(listing)
                 .collect()
         }
     };
+    let from_outside = match needed {
+        UndeclaredEntry::Document(name) if collected.is_empty() => {
+            // A `srcs` may also list a target, `:guide`, which `outside` would
+            // take for a document written without its suffix.
+            find_named_document(name, |path| {
+                SourceFormat::of_path(path).and_then(|_| outside(path))
+            })
+        }
+        _ => None,
+    };
     let mut labels = Vec::new();
-    let mut collected = Vec::new();
-    for document in &documents {
-        let label = match libraries
-            .iter()
-            .find(|library| library.documents.contains(document))
-        {
-            Some(library) => {
-                collected.push(library.label.clone());
-                library.label.clone()
-            }
-            None if matches!(needed, UndeclaredEntry::Document(_)) => {
-                let Some(label) = outside(document) else {
-                    continue;
-                };
-                label
-            }
-            None => continue,
-        };
+    for label in collected.iter().cloned().chain(from_outside) {
         if label != writer.label && !labels.contains(&label) {
             labels.push(label);
         }
@@ -171,10 +169,25 @@ mod tests {
     #[test]
     fn test_a_document_needs_the_library_listing_it() {
         // Given / When
-        let labels = missing_deps(&site(), 0, "docs/index.rst", &document("api/a.rst"), &none);
+        let labels = missing_deps(&site(), 0, "docs/index.rst", &document("api/a"), &none);
 
         // Then
         assert_eq!(labels, Ok(vec!["//api:a".to_string()]));
+    }
+
+    #[test]
+    fn test_a_document_is_found_in_either_format() {
+        // Given
+        let mut libraries = site();
+        libraries.push(library("//team:docs", &["team/guide.md"], &[]));
+
+        for name in ["team/guide", "team/guide.md"] {
+            // When
+            let labels = missing_deps(&libraries, 0, "docs/index.rst", &document(name), &none);
+
+            // Then
+            assert_eq!(labels, Ok(vec!["//team:docs".to_string()]), "{name}");
+        }
     }
 
     #[test]
@@ -220,7 +233,7 @@ mod tests {
     #[test]
     fn test_a_document_no_library_lists_has_no_fix() {
         // Given / When
-        let labels = missing_deps(&site(), 0, "docs/index.rst", &document("ghost.rst"), &none);
+        let labels = missing_deps(&site(), 0, "docs/index.rst", &document("ghost"), &none);
 
         // Then
         assert_eq!(labels, Err(NoFix::ListedByNoLibrary));
@@ -237,12 +250,30 @@ mod tests {
             &site(),
             0,
             "docs/index.rst",
-            &document("team/index.rst"),
+            &document("team/index"),
             &outside,
         );
 
         // Then
         assert_eq!(labels, Ok(vec!["//team:docs".to_string()]));
+    }
+
+    #[test]
+    fn test_a_target_named_like_the_document_is_not_the_document() {
+        // Given — a library outside the site lists the target `:guide`
+        let outside = |name: &str| (name == "team/guide").then(|| "//team:docs".to_string());
+
+        // When
+        let labels = missing_deps(
+            &site(),
+            0,
+            "docs/index.rst",
+            &document("team/guide"),
+            &outside,
+        );
+
+        // Then
+        assert_eq!(labels, Err(NoFix::ListedByNoLibrary));
     }
 
     #[test]
@@ -270,13 +301,7 @@ mod tests {
         libraries[2].deps.push("//docs:root".to_string());
 
         // When
-        let labels = missing_deps(
-            &libraries,
-            0,
-            "docs/index.rst",
-            &document("api/b.rst"),
-            &none,
-        );
+        let labels = missing_deps(&libraries, 0, "docs/index.rst", &document("api/b"), &none);
 
         // Then
         assert_eq!(
@@ -294,13 +319,7 @@ mod tests {
         libraries[0].label = "@other//docs:root".to_string();
 
         // When
-        let labels = missing_deps(
-            &libraries,
-            0,
-            "docs/index.rst",
-            &document("api/a.rst"),
-            &none,
-        );
+        let labels = missing_deps(&libraries, 0, "docs/index.rst", &document("api/a"), &none);
 
         // Then
         assert_eq!(labels, Err(NoFix::ExternalLibrary));

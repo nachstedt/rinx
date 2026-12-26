@@ -112,7 +112,7 @@ impl Walk<'_> {
         targets
             .into_iter()
             .filter_map(|target| match target {
-                TocTarget::Document { docname, .. } => Some(docname),
+                TocTarget::Document { doc_path, .. } => Some(doc_path),
                 TocTarget::External { .. } => None,
             })
             .collect()

@@ -1,15 +1,15 @@
 //! The names a `:doc:` completion writes for a document.
 //!
-//! The inverse of `rinx_toctree::resolve_docname`, the one rule `:doc:` is
+//! The inverse of `rinx_toctree::resolve_document`, the one rule `:doc:` is
 //! read by: whatever name is written here must resolve back to the document
 //! it was made for, which the property tests below check.
 
 use std::path::{Component, Path};
 
-use rinx_toctree::strip_rst;
+use rinx_ast::SourceFormat;
 
 /// The name the document at `doc_path` reads the document at `target` by:
-/// relative to the directory of `doc_path`, without the `.rst` suffix, with
+/// relative to the directory of `doc_path`, without its suffix, with
 /// `..` to climb out of a directory.
 #[must_use]
 pub fn relative_doc_name(doc_path: &str, target: &str) -> String {
@@ -27,28 +27,38 @@ pub fn relative_doc_name(doc_path: &str, target: &str) -> String {
 }
 
 /// The name of the document at `target` from the source root: `/` and its
-/// path without the `.rst` suffix.
+/// path without its suffix.
 #[must_use]
 pub fn absolute_doc_name(target: &str) -> String {
     format!("/{}", written_stem(target))
 }
 
-/// The document path `target` as a name is written: without its `.rst`
-/// suffix — unless what is left still ends in `.rst`, which a name would
-/// then be read as already carrying.
+/// The document path `target` as a name is written: without its suffix —
+/// unless what is left still ends in one, which a name would then be read as
+/// already carrying.
 fn written_stem(target: &str) -> &str {
-    let stem = strip_rst(target);
-    let ambiguous = Path::new(stem)
-        .extension()
-        .is_some_and(|extension| extension.eq_ignore_ascii_case("rst"));
-    if ambiguous { target } else { stem }
+    let stem = SourceFormat::docname(target);
+    if SourceFormat::of_path(stem).is_some() {
+        target
+    } else {
+        stem
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use proptest::prelude::*;
-    use rinx_toctree::resolve_docname;
+    use rinx_toctree::resolve_document;
+    use std::collections::BTreeSet;
+
+    /// What `name` names in `doc_path`, in a project of these two documents.
+    fn resolved(doc_path: &str, name: &str, target: &str) -> Option<String> {
+        let known = BTreeSet::from([doc_path, target]);
+        resolve_document(doc_path, name, |path| {
+            known.get(path).map(ToString::to_string)
+        })
+    }
 
     #[test]
     fn test_relative_doc_name_names_a_sibling_by_its_stem() {
@@ -89,15 +99,19 @@ mod tests {
         // When / Then
         assert_eq!(written_stem("guide/setup.rst"), "guide/setup");
         assert_eq!(written_stem("notes.rst.rst"), "notes.rst.rst");
+        assert_eq!(written_stem("guide/usage.md"), "guide/usage");
+        assert_eq!(written_stem("notes.md.rst"), "notes.md.rst");
     }
 
-    /// A document path of one to three short, possibly dotted, segments.
+    /// The path of a document in either format, of one to three short,
+    /// possibly dotted, segments.
     fn doc_paths() -> impl Strategy<Value = String> {
-        prop::collection::vec("[a-z][a-z0-9_.-]{0,4}", 1..4)
+        let segments = prop::collection::vec("[a-z][a-z0-9_.-]{0,4}", 1..4)
             .prop_filter("no `.` or `..` segment", |segments| {
                 segments.iter().all(|segment| !segment.ends_with('.'))
-            })
-            .prop_map(|segments| format!("{}.rst", segments.join("/")))
+            });
+        (segments, prop::sample::select(SourceFormat::ALL.to_vec()))
+            .prop_map(|(segments, format)| format.path_of(&segments.join("/")))
     }
 
     proptest! {
@@ -106,11 +120,17 @@ mod tests {
             doc_path in doc_paths(),
             target in doc_paths(),
         ) {
+            // Two documents of one name fail the build, so neither is named.
+            prop_assume!(
+                doc_path == target
+                    || SourceFormat::docname(&doc_path) != SourceFormat::docname(&target)
+            );
+
             // When
             let name = relative_doc_name(&doc_path, &target);
 
             // Then
-            prop_assert_eq!(resolve_docname(&doc_path, &name), target);
+            prop_assert_eq!(resolved(&doc_path, &name, &target), Some(target));
         }
 
         #[test]
@@ -118,11 +138,17 @@ mod tests {
             doc_path in doc_paths(),
             target in doc_paths(),
         ) {
+            // Two documents of one name fail the build, so neither is named.
+            prop_assume!(
+                doc_path == target
+                    || SourceFormat::docname(&doc_path) != SourceFormat::docname(&target)
+            );
+
             // When
             let name = absolute_doc_name(&target);
 
             // Then
-            prop_assert_eq!(resolve_docname(&doc_path, &name), target);
+            prop_assert_eq!(resolved(&doc_path, &name, &target), Some(target));
         }
     }
 }

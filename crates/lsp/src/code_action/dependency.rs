@@ -137,7 +137,7 @@ mod tests {
     fn parsed() -> ParsedSource {
         let document =
             rinx_parser::parse("docs/index.rst", INDEX, &rinx_parser::ParseCtx::default()).document;
-        let declared = DeclaredDocuments::from_names(["docs/index", "docs/guide"]);
+        let declared = DeclaredDocuments::at_paths(["docs/index.rst", "docs/guide.rst"]);
         ParsedSource {
             undeclared: undeclared_toctree_entries(&document, &declared),
             document,

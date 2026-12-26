@@ -34,7 +34,7 @@ pub(super) fn library(label: &str, srcs: &[&str], extra: &serde_json::Value) -> 
 /// The manifest of the site `label`, collecting `libraries`.
 pub(super) fn manifest(label: &str, libraries: Vec<serde_json::Value>) -> String {
     serde_json::json!({
-        "version": 1,
+        "version": 2,
         "site": {"label": label, "config": {"source": "rinx.toml"}, "entity_schema": null},
         "inventories": [],
         "libraries": serde_json::Value::Array(libraries),
@@ -407,7 +407,7 @@ fn test_a_generated_document_is_named_and_read_from_its_workspace_path() {
                         &["a/index.rst"],
                         &serde_json::json!({
                             "srcs": [{"source": "a/index.rst"}, {"generated": generated}],
-                            "allowed_docs": ["a/index", "a/made"],
+                            "allowed_docs": ["a/index.rst", "a/made.rst"],
                             "parse_data": ["a/part.rst", "a/rows.csv"],
                             "generated_parse_data": {"a/rows.csv": {"generated": rows}},
                         }),
@@ -602,7 +602,7 @@ pub(super) fn shown_for(
 
 /// A server over `workspace`, granted its `site.lsp_manifest.json`, with the
 /// scan's result taken.
-fn granted(workspace: &Workspace) -> ServerState {
+pub(super) fn granted(workspace: &Workspace) -> ServerState {
     scanned_with(
         workspace,
         ManifestSource::Granted(vec![workspace.root.join("site.lsp_manifest.json")]),
@@ -631,7 +631,7 @@ fn test_a_toctree_entry_outside_the_librarys_deps_is_an_error_no_noqa_silences()
                         library(
                             "//:index",
                             &["index.rst"],
-                            &serde_json::json!({"allowed_docs": ["index"]}),
+                            &serde_json::json!({"allowed_docs": ["index.rst"]}),
                         ),
                         library("//:guide", &["guide.rst"], &serde_json::json!({})),
                     ],
@@ -670,7 +670,7 @@ fn test_a_toctree_entry_the_deps_declare_shows_nothing() {
                         library(
                             "//:index",
                             &["index.rst"],
-                            &serde_json::json!({"allowed_docs": ["index", "guide"]}),
+                            &serde_json::json!({"allowed_docs": ["index.rst", "guide.rst"]}),
                         ),
                         library("//:guide", &["guide.rst"], &serde_json::json!({})),
                     ],
@@ -685,6 +685,43 @@ fn test_a_toctree_entry_the_deps_declare_shows_nothing() {
 
     // Then
     assert_eq!(shown_for(&workspace, &opened, "index.rst"), []);
+}
+
+#[test]
+fn test_two_documents_of_one_name_are_an_error() {
+    // Given — two libraries, each writing `guide.html`
+    let text = ":orphan:\n";
+    let workspace = bazel_workspace(
+        "bazel_one_page_for_two",
+        &[
+            ("guide.rst", text),
+            ("guide.md", text),
+            (
+                "site.lsp_manifest.json",
+                &manifest(
+                    "//:site",
+                    vec![
+                        library("//:rst", &["guide.rst"], &serde_json::json!({})),
+                        library("//:md", &["guide.md"], &serde_json::json!({})),
+                    ],
+                ),
+            ),
+        ],
+    );
+    let mut state = granted(&workspace);
+    handle_notification(&mut state, workspace.open("guide.rst", text));
+
+    // When
+    let rendered = render_all(&mut state);
+
+    // Then
+    assert_eq!(
+        shown_for(&workspace, &rendered, "guide.rst"),
+        [(
+            "document.duplicate-name".to_string(),
+            lsp_types::DiagnosticSeverity::ERROR
+        )]
+    );
 }
 
 #[test]
@@ -721,7 +758,7 @@ fn test_a_document_no_library_lists_shows_both_the_build_failure_and_the_missing
                     vec![library(
                         "//:index",
                         &["index.rst"],
-                        &serde_json::json!({"allowed_docs": ["index"]}),
+                        &serde_json::json!({"allowed_docs": ["index.rst"]}),
                     )],
                 ),
             ),
@@ -765,7 +802,7 @@ fn test_assets_count_as_declared_by_any_library_of_the_site() {
                         library(
                             "//:index",
                             &["index.rst"],
-                            &serde_json::json!({"allowed_docs": ["index"]}),
+                            &serde_json::json!({"allowed_docs": ["index.rst"]}),
                         ),
                         library(
                             "//:pictures",
@@ -840,7 +877,7 @@ fn test_a_broken_reference_is_an_error_where_the_site_sets_strict_links() {
     let text = "See :ref:`nowhere`.\n";
     let site = |strict: bool| {
         serde_json::json!({
-            "version": 1,
+            "version": 2,
             "site": {
                 "label": "//:site",
                 "config": {"source": "rinx.toml"},

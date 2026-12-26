@@ -71,17 +71,17 @@ pub(super) fn assign_section_numbers(
 
     // A document's own `.. sectnum::` numbers it independently, unless an
     // ancestor `:numbered:` toctree already claimed it above.
-    for (docname, options) in &index.sectnum {
-        if numbered.contains(docname) {
+    for (doc_path, options) in &index.sectnum {
+        if numbered.contains(doc_path) {
             continue;
         }
-        number_sectnum_document(docname, options, index, &mut numbers);
+        number_sectnum_document(doc_path, options, index, &mut numbers);
     }
 
     numbers
 }
 
-/// Numbers `docname`'s own top-level outline sections (and their children)
+/// Numbers `doc_path`'s own top-level outline sections (and their children)
 /// per its `.. sectnum::` options, independently of every other document.
 ///
 /// Reuses [`number_section`] verbatim for the recursion — `:start:` is simply
@@ -89,17 +89,17 @@ pub(super) fn assign_section_numbers(
 /// onto the same [`NumberedDepth`] `:numbered:` already uses to stop appending
 /// past a limit.
 fn number_sectnum_document(
-    docname: &str,
+    doc_path: &str,
     options: &SectnumOptions,
     index: &ProjectIndex,
     numbers: &mut BTreeMap<String, DocumentNumbers>,
 ) {
     numbers
-        .entry(docname.to_string())
+        .entry(doc_path.to_string())
         .or_default()
         .set_format(options.prefix.clone(), options.suffix.clone());
 
-    let Some(outline) = index.document_outlines.get(docname) else {
+    let Some(outline) = index.document_outlines.get(doc_path) else {
         return;
     };
     let depth = options
@@ -108,38 +108,41 @@ fn number_sectnum_document(
     let start = options.start.map_or(1, |value| value.get() as usize);
 
     for (offset, section) in outline.sections.iter().enumerate() {
-        number_section(docname, section, &[], start + offset, depth, numbers);
+        number_section(doc_path, section, &[], start + offset, depth, numbers);
     }
 }
 
-/// Descends through `docname` looking for a toctree that starts numbering.
+/// Descends through `doc_path` looking for a toctree that starts numbering.
 ///
 /// `numbered` is the set of documents already covered by some numbering, which
 /// is what makes a nested `:numbered:` inside a numbered subtree a no-op.
 /// `seeking` is every document this search has already descended through, so a
 /// cycle of unnumbered toctrees terminates instead of recursing forever.
 fn seek_numbered_toctrees(
-    docname: &str,
+    doc_path: &str,
     index: &ProjectIndex,
     universe: &BTreeSet<String>,
     numbers: &mut BTreeMap<String, DocumentNumbers>,
     numbered: &mut BTreeSet<String>,
     seeking: &mut BTreeSet<String>,
 ) {
-    if !seeking.insert(docname.to_string()) {
+    if !seeking.insert(doc_path.to_string()) {
         return;
     }
-    let Some(toctrees) = index.toctrees.get(docname) else {
+    let Some(toctrees) = index.toctrees.get(doc_path) else {
         return;
     };
 
     for placed in toctrees {
-        let (targets, _) = expand_toctree(&placed.toctree, docname, universe);
+        let (targets, _) = expand_toctree(&placed.toctree, doc_path, universe);
         match placed.toctree.options.numbered {
             Some(depth) => {
                 let mut counter = 0;
                 for target in &targets {
-                    let TocTarget::Document { docname: child, .. } = target else {
+                    let TocTarget::Document {
+                        doc_path: child, ..
+                    } = target
+                    else {
                         continue;
                     };
                     if numbered.contains(child) {
@@ -151,7 +154,9 @@ fn seek_numbered_toctrees(
             }
             None => {
                 for target in &targets {
-                    if let TocTarget::Document { docname: child, .. } = target
+                    if let TocTarget::Document {
+                        doc_path: child, ..
+                    } = target
                         && !numbered.contains(child)
                     {
                         seek_numbered_toctrees(child, index, universe, numbers, numbered, seeking);
@@ -162,9 +167,9 @@ fn seek_numbered_toctrees(
     }
 }
 
-/// Numbers `docname` itself as `prefix`, then everything below it.
+/// Numbers `doc_path` itself as `prefix`, then everything below it.
 fn number_document(
-    docname: &str,
+    doc_path: &str,
     prefix: &[usize],
     depth: NumberedDepth,
     index: &ProjectIndex,
@@ -172,11 +177,11 @@ fn number_document(
     numbers: &mut BTreeMap<String, DocumentNumbers>,
     numbered: &mut BTreeSet<String>,
 ) {
-    if !numbered.insert(docname.to_string()) {
+    if !numbered.insert(doc_path.to_string()) {
         return;
     }
     numbers
-        .entry(docname.to_string())
+        .entry(doc_path.to_string())
         .or_default()
         .set_document(prefix.to_vec());
 
@@ -185,20 +190,23 @@ fn number_document(
     // counts them together.
     let mut counter = 0;
 
-    if let Some(outline) = index.document_outlines.get(docname) {
+    if let Some(outline) = index.document_outlines.get(doc_path) {
         for section in &outline.sections {
             counter += 1;
-            number_section(docname, section, prefix, counter, depth, numbers);
+            number_section(doc_path, section, prefix, counter, depth, numbers);
         }
     }
 
-    let Some(toctrees) = index.toctrees.get(docname) else {
+    let Some(toctrees) = index.toctrees.get(doc_path) else {
         return;
     };
     for placed in toctrees {
-        let (targets, _) = expand_toctree(&placed.toctree, docname, universe);
+        let (targets, _) = expand_toctree(&placed.toctree, doc_path, universe);
         for target in &targets {
-            let TocTarget::Document { docname: child, .. } = target else {
+            let TocTarget::Document {
+                doc_path: child, ..
+            } = target
+            else {
                 continue;
             };
             if numbered.contains(child) {
@@ -222,7 +230,7 @@ fn number_document(
 
 /// Numbers one section and its subsections.
 fn number_section(
-    docname: &str,
+    doc_path: &str,
     section: &OutlineSection,
     prefix: &[usize],
     counter: usize,
@@ -239,12 +247,12 @@ fn number_section(
     }
 
     numbers
-        .entry(docname.to_string())
+        .entry(doc_path.to_string())
         .or_default()
         .set_section(&section.id, number.clone());
 
     for (child_index, child) in section.children.iter().enumerate() {
-        number_section(docname, child, &number, child_index + 1, depth, numbers);
+        number_section(doc_path, child, &number, child_index + 1, depth, numbers);
     }
 }
 
@@ -348,6 +356,34 @@ mod tests {
 
         // Then
         assert_eq!(numbers["a.rst"].document(), Some([1].as_slice()));
+        assert_eq!(numbers["b.rst"].document(), Some([2].as_slice()));
+    }
+
+    #[test]
+    fn test_numbering_counts_documents_of_both_formats_together() {
+        // Given
+        let mut fixture = Fixture::new(&["index"], &["index", "b"]).with_toctree(
+            "index",
+            toctree(&["a", "b"], Some(NumberedDepth::Unlimited)),
+        );
+        fixture.universe.insert("a.md".to_string());
+        fixture.index.document_outlines.insert(
+            "a.md".to_string(),
+            DocumentOutline {
+                sections: vec![section("Install", vec![])],
+                title_section: None,
+            },
+        );
+
+        // When
+        let numbers = fixture.numbers();
+
+        // Then
+        assert_eq!(numbers["a.md"].document(), Some([1].as_slice()));
+        assert_eq!(
+            numbers["a.md"].section(&SectionId::from_title("Install")),
+            Some([1, 1].as_slice())
+        );
         assert_eq!(numbers["b.rst"].document(), Some([2].as_slice()));
     }
 
