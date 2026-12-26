@@ -66,7 +66,7 @@ pub struct FenceNameContext {
 pub enum FenceRest {
     /// Nothing, or the `}` that the editor put there: the directive is to come.
     Nothing,
-    /// An argument, but no `}`.
+    /// An argument or a content, but no `}`.
     Argument,
     /// The `}`, and an argument or a content.
     Closed,

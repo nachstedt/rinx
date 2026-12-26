@@ -84,10 +84,47 @@ fn closing_fence(line: &str, character: char, length: usize) -> Option<usize> {
     (run >= length && before.all(|c| c.is_whitespace() || c == '>')).then_some(start)
 }
 
-/// Whether the directive whose fence opens on line `line` of `lines` is closed.
+/// Whether the fence that opens on line `line` of `lines`, of a directive or one
+/// whose name is not finished, has a closing fence of its own.
+///
+/// One typed above a finished block of code ends where that does, and leaves it
+/// without an end: that fence is the block's.
 #[must_use]
 pub fn is_fence_closed(lines: &[&str], syntax: &SyntaxTable, line: usize) -> bool {
-    fences(lines, syntax).any(|fence| *fence.lines.start() == line && fence.closing.is_some())
+    let opening = |line: usize| {
+        let chars: Vec<char> = lines.get(line)?.chars().collect();
+        let margin = |c: &&char| c.is_whitespace() || **c == '>';
+        let start = chars.iter().take_while(margin).count();
+        let run = chars[start..].iter().take_while(|&&c| c == chars[start]);
+        let end = start + run.count();
+        let (_, character, length) = fence_before(&chars, end)?;
+        let is_named = chars[end..].iter().any(|c| !c.is_whitespace());
+        Some((character, length, is_named))
+    };
+    let found = syntax.blocks.iter().find(|block| {
+        matches!(block.kind, BlockKind::Directive | BlockKind::LiteralBlock)
+            && block.lines.file.is_none()
+            && block.lines.start.line as usize == line + 1
+    });
+    let Some(last) = found.map(|block| (block.lines.end.line as usize).saturating_sub(1)) else {
+        return false;
+    };
+    let run = lines.get(line).and_then(|text| {
+        let chars: Vec<char> = text.chars().collect();
+        let brace = chars.iter().position(|&c| c == '{')?;
+        fence_before(&chars, brace)
+    });
+    let Some((_, character, length)) = run.filter(|_| last > line) else {
+        return false;
+    };
+    let is_of_another = |line: usize| {
+        opening(line)
+            .is_some_and(|(other, run, is_named)| other == character && run >= length && is_named)
+    };
+    lines
+        .get(last)
+        .is_some_and(|text| closing_fence(text, character, length).is_some())
+        && !(line + 1..last).any(is_of_another)
 }
 
 /// The lines of `lines` as reStructuredText when line `line` stands in an
@@ -231,6 +268,13 @@ mod tests {
         assert!(!closed("```{note}\nx\n"));
         assert!(!closed("````{note}\nx\n```\n"));
         assert!(!closed("```python\n```\n"));
+        // One whose name is still to come, a block of code to the parser.
+        assert!(closed("```{}\nx\n```\n"));
+        assert!(closed("```{no\nx\n```\n"));
+        assert!(closed("````{\n```a\n```\n````\n"));
+        // The end of the block below it.
+        assert!(!closed("```{\n\n```a\nx\n```\n"));
+        assert!(!closed("> ```{}\n> ```a\n> x\n> ```\n"));
     }
 
     #[test]

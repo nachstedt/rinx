@@ -878,14 +878,24 @@ impl ServerState {
                 }
             }
         }
+        // The parse reads every line as ending in `\n`.
+        let has_crlf = |uri: &Uri| {
+            let open = self.documents.get(uri);
+            open.is_some_and(|open| open.text.contains("\r\n"))
+        };
         fixes
             .into_iter()
-            .map(|fix| CodeAction {
-                title: fix.title,
-                kind: Some(CodeActionKind::QUICKFIX),
-                diagnostics: Some(fix.diagnostics),
-                edit: Some(self.document_edit(&fix.uri, vec![fix.edit])),
-                ..CodeAction::default()
+            .map(|mut fix| {
+                if has_crlf(&fix.uri) {
+                    fix.edit.new_text = fix.edit.new_text.replace('\n', "\r\n");
+                }
+                CodeAction {
+                    title: fix.title,
+                    kind: Some(CodeActionKind::QUICKFIX),
+                    diagnostics: Some(fix.diagnostics),
+                    edit: Some(self.document_edit(&fix.uri, vec![fix.edit])),
+                    ..CodeAction::default()
+                }
             })
             .collect()
     }
