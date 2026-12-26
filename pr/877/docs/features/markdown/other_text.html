@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Includes and reStructuredText — rinx</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../version_switcher.js"></script>
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="../index.html">Features</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Features"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="../text/index.html">Text</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../tables/index.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../code/index.html">Code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../media/index.html">Images, diagrams and formulas</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../links/index.html">Links and references</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../boxes/index.html">Boxes and buttons</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../structure/index.html">Structure</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../domains/index.html">Describing code</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="index.html">Markdown</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Markdown"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="index.html#adding-a-markdown-page">Adding a Markdown page</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="index.html#together-with-restructuredtext">Together with reStructuredText</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="index.html#what-you-have-to-turn-on">What you have to turn on</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="index.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="text.html">Text and blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="directives.html">Directives and roles</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="links.html">Links and targets</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="extensions.html">Optional syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="other_text.html">Includes and reStructuredText</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Includes and reStructuredText"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="other_text.html#text-from-another-file">Text from another file</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="other_text.html#restructuredtext-in-a-markdown-page">reStructuredText in a Markdown page</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="other_text.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="from_sphinx.html">Coming from Sphinx</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../problems/index.html">When something is wrong</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../search.html">Search</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../decisions/index.html">Decision records</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="extensions.html">&larr; Optional syntax</a>
+        <a class="next" href="from_sphinx.html">Coming from Sphinx &rarr;</a>
+      </nav>
+      
+      <a id="markdown-includes"></a>
+<h1 id="includes-and-restructuredtext">Includes and reStructuredText</h1>
+<h2 id="text-from-another-file">Text from another file</h2>
+<p><code>{include}</code> puts the text of another file in its place. In a Markdown page, the file is read
+as Markdown:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{include} ../shared/storing.md</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p class="rubric" id="where-apples-keep">Where apples keep</p>
+<p>Keep them <em>cool</em>, and apart from the pears:</p>
+<table>
+<thead>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th class="text-right"><p>Weeks</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Apples</p>
+</td>
+<td class="text-right"><p>20</p>
+</td>
+</tr>
+<tr>
+<td><p>Pears</p>
+</td>
+<td class="text-right"><p>8</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><code>:start-after:</code>, <code>:end-before:</code>, <code>:start-line:</code>, <code>:end-line:</code>, <code>:literal:</code> and <code>:code:</code> choose a
+part or show it as code. <a class="reference internal" href="../structure/includes.html"><span class="doc">Text from another file</span></a> explains them.</p>
+<p><strong>Bazel setup:</strong> list the file in <code>parse_data</code>, and not in <code>srcs</code>, or it becomes a
+page as well.</p>
+<h3 id="a-file-from-another-folder">A file from another folder</h3>
+<p>The headings of the file count as if they were written in the page, and its paths start
+at the folder of the page. Three options change this, for a file that was written for another
+place, such as a <code>README.md</code>:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{include} ../README.md</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:heading-offset: 1</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:relative-images:</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:relative-docs: ..</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<dl class="simple myst">
+<dt><code>:heading-offset:</code></dt>
+<dd><p>Moves the headings down by this many levels.</p>
+</dd>
+<dt><code>:relative-images:</code></dt>
+<dd><p>The paths of images start at the folder of the file.</p>
+</dd>
+<dt><code>:relative-docs:</code></dt>
+<dd><p>So do the paths of links that start with the text you give, such as <code>..</code> or <code>./</code>.</p>
+</dd>
+</dl>
+<p>The front matter of the file is left out.</p>
+<h3 id="a-file-in-restructuredtext">A file in reStructuredText</h3>
+<p><code>:parser: rst</code> says that the file is in the other format:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{include} ../shared/picking_rules.rst</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:parser: rst</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>Before you pick:</p>
+<ul>
+<li><p>Ask the owner.</p>
+</li>
+<li><p>Look out for wasps.</p>
+</li>
+<li><p>Leave some fruit for the birds.</p>
+</li>
+</ul>
+<p>Thank you!</p>
+</div>
+</div>
+<p>In a reStructuredText page, write
+<a href="../structure/includes.html#includes">:parser: myst</a> for a file in Markdown.</p>
+<h2 id="restructuredtext-in-a-markdown-page">reStructuredText in a Markdown page</h2>
+<p><code>{eval-rst}</code> reads its content as reStructuredText. Use it for what Markdown cannot
+write, or for a piece that you do not want to convert:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{eval-rst}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">.. |fruit| replace:: *Quince*</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">.. py:function:: press(fruit, times=1)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">   Makes juice of a |fruit| or another fruit.</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<dl class="py function">
+  <dt id="py:function:press" data-pagefind-title="press" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">press(fruit, times=1)</code></dt>
+  <dd><p>Makes juice of a <em>Quince</em> or another fruit.</p>
+</dd>
+</dl>
+</div>
+</div>
+<p>Names, roles and substitutions that are defined there are known in the rest of the page:
+<code>{py:func}`press`</code> leads to the function above. A <code>|fruit|</code> can be used in this block
+and in later ones, but not in Markdown.</p>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
+<ul>
+<li><p><code>:parser: rst</code> works. Sphinx accepts it and reads Markdown all the same.</p>
+</li>
+<li><p>A substitution can be used in the block that defines it.</p>
+</li>
+<li><p>With <code>:relative-images:</code> and <code>:relative-docs:</code>, the paths are also right in a file
+that the included file includes.</p>
+</li>
+<li><p>Settings below <code>myst</code> in the front matter of an included file are reported, since they
+have no effect.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="extensions.html">&larr; Optional syntax</a>
+        <a class="next" href="from_sphinx.html">Coming from Sphinx &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

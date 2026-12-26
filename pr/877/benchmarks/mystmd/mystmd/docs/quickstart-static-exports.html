@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Export Static Documents — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Export Static Documents"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="quickstart-static-exports.html#export-to-microsoft-word">Export to Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="quickstart-static-exports.html#export-to-pdf-with-latex">Export to PDF with Latex</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="quickstart-static-exports.html#export-to-latex">Export to \LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="quickstart-static-exports.html#export-to-markdown">Export to Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="quickstart-static-exports.html#conclusion">Conclusion 🥳</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="quickstart-executable-documents.html">&larr; Executable Documents</a>
+        <a class="next" href="quickstart-myst-markdown.html">Working with MyST Markdown &rarr;</a>
+      </nav>
+      
+      <h1 id="export-static-documents">Export Static Documents</h1>
+<p>This tutorial covers how to add metadata and export to both PDF and Word documents!</p>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Goals and prerequisites
+<strong>Goals</strong>: This tutorial covers how to export MyST documents to static outputs like Microsoft Word 📄 and (if you have LaTeX installed) a scientific PDF template 📜.</p>
+<p><strong>Prerequisites</strong>: This assumes you’ve completed <a class="reference internal" href="quickstart.html"><span class="doc">Get Started</span></a> and have MyST installed locally, as well as a local version of the <a href="https://github.com/jupyter-book/mystmd-quickstart">MyST quickstart content</a>. We also recommend completing <a class="reference internal" href="quickstart-myst-documents.html"><span class="doc">Scientific Articles</span></a>.</p>
+</div>
+<details class="admonition note dropdown">
+  <summary class="admonition-title">Note</summary>
+<p>See the video tutorial 📺</p>
+<p>This video covers <a class="reference internal" href="quickstart-myst-documents.html"><span class="doc">Scientific Articles</span></a> as well as the material on this page.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'iframe'</p>
+<pre class="directive-error-source">```{iframe} https://www.youtube.com/embed/NxSNVt9XsCI
+:width: 100%
+```</pre>
+</div>
+</details>
+<p>{embed}`#lookout-for-tutorial-actions`</p>
+<details class="admonition warning dropdown">
+  <summary class="admonition-title">Warning</summary>
+<p>Exporting to Word &amp; PDF destroys metadata! 😵‍💫</p>
+<p>MyST has <em>excellent</em> support for many different journal types and pre-prints.
+See <a class="reference internal" href="creating-pdf-documents.html"><span class="doc">Create a PDF</span></a> for a list of the templates!
+We have put years of work into making this great and work for you! 👍</p>
+<p><em>However</em>, when you export to <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> or Microsoft Word, these programs are designed for static, print documents.
+<span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span>, for example, is heavily focused on typographic <strong>style</strong>
+rather than preserving metadata – how the page <strong>looks</strong> is more important than the data.</p>
+<p>These choices lead to many challenges of post-processing PDF documents to get out the actual data:
+<em>content, authors, citations, cross-references, equations</em>. <br />
+This data is critically important for modern, networked science, and powering meta-research of scientific fields!</p>
+<p>MyST can also export to other formats directly, such as <a class="reference internal" href="creating-jats-xml.html">JATS</a> (<a href="https://jats.nlm.nih.gov/">Journal Article Tag Suite</a>), which is what most scientific documents end up as when they are published.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'mermaid'</p>
+<pre class="directive-error-source">```{mermaid}
+flowchart LR
+  A{MyST} --&gt; |destroy data|B(PDF) --&gt; C(JOURNAL) --&gt; |recreate data|D{JATS}
+  A --&gt; D
+```</pre>
+</div>
+<p>By writing in MyST, you can export directly to these formats.
+Using MyST will also allow you to support interactive, computational media – things that will <strong>never</strong> make it to the PDF!!</p>
+<p>Help support the transition to FAIR[^fair], open science by preferring web-based formats and publishing your own work on the web.</p>
+</details>
+<h2 id="export-to-microsoft-word">Export to Microsoft Word</h2>
+<p>🛠 In the <code>01-paper.md</code> add <code>export: docx</code> to the existing frontmatter section:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">export</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">docx</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<p>🛠 Run <code>myst build --docx</code></p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> build<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>docx</span></span></span></pre></div>
+</div>
+<p>The export process will run for any known files with <code>docx</code> specified in the <code>export</code> frontmatter. An equivalent command to export only this specific file is:<br />
+<code>myst build 01-paper.md</code></p>
+<div class="highlight-none notranslate">
+<div class="highlight hl-code"><pre>
+📬 Performing exports:
+   01-paper.md -&gt; _build/exports/paper.docx
+📖 Built 01-paper.md in 247 ms.
+🔍 Querying template metadata from https://api.mystmd.org/templates/docx/myst/default
+🐕 Fetching template from https://github.com/myst-templates/docx_default/archive/refs/heads/main.zip
+💾 Saved template to path _build/templates/docx/myst/default
+📄 Exported DOCX in 166 ms, copying to _build/exports/paper.docx</pre></div>
+</div>
+<p>In this case, the default word template was used, resulting in a document formatted like this:</p>
+<figure>
+<img src="../../_images/mystmd/docs/images/export-docx.png" alt="./images/export-docx.png" style="width: 80%" />
+<figcaption>
+<p>Exporting your article to <code>docx</code> using <code>myst export --docx</code>.</p>
+</figcaption>
+</figure>
+<p>Next we will see how to change the template as well as how to add additional exports when working with <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> and PDF!</p>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>See <a class="reference internal" href="creating-word-documents.html"><span class="doc">Microsoft Word</span></a> to learn about exporting to <code>*.docx</code>, for example some intricacies around equations!</p>
+</div>
+<h2 id="export-to-pdf-with-latex">Export to PDF with Latex</h2>
+<p>Before building PDF exports locally, make sure your environment has the external tools that MyST calls
+during the export:</p>
+<ul>
+<li><p><strong><span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span></strong>: install a full <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> distribution before using the default PDF renderer. See
+<a class="reference internal" href="creating-pdf-documents.html#install-latex">Install \LaTeX</a> for setup guidance.</p>
+</li>
+<li><p><strong>ImageMagick</strong>: install <a href="https://imagemagick.org/">ImageMagick</a> if your document includes images
+that need conversion for PDF output, such as animated GIFs or rasterized fallbacks for unsupported
+formats. See <a class="reference internal" href="figures.html"><span class="doc">Images, Figures and Videos</span></a> for more on image format handling.</p>
+</li>
+</ul>
+<p>First, we need to decide which template to export to, for this, we will use the <code>myst templates</code> command, and for example list all the two-column, PDF templates available.</p>
+<p>🛠 List all two column PDF templates with:<br />
+<code>myst templates list --pdf --tag two-column</code></p>
+<div class="highlight-none notranslate">
+<div class="highlight hl-code"><pre>
+arXiv (Two Column)       arxiv_two_column
+Description: A two column arXiv compatible template
+Tags: paper, two-column, preprint, arxiv, bioarxiv, eartharxiv
+
+Volcanica                volcanica
+Description: A template for submissions to the Volcanica journal
+Tags: paper, journal, two-column, geoscience, earthscience</pre></div>
+</div>
+<p>🛠 Then, list the specific information needed for a template:<br />
+<code>myst templates list volcanica --tex</code></p>
+<div class="highlight-none notranslate">
+<div class="highlight hl-code"><pre>
+Volcanica                volcanica
+ID: tex/myst/volcanica
+Version: 1.0.0
+Authors: Volcanica
+Description: A template for submissions to the Volcanica journal
+Tags: paper, journal, two-column, geoscience, earthscience
+
+Parts:
+abstract (required) - No description
+acknowledgments - No description
+author_contributions - No description
+data_availability - Links to data repositories, and/or a statement...
+
+Options:
+article_type (choice) - Details about different article types...</pre></div>
+</div>
+<p>In addition, basic information on the template, the template’s specific “parts” and “options” are shown. Some of these may be marked as <code>(required)</code> and be essential for the building the document correctly with the template.</p>
+<p>🛠 In <code>01-paper.md</code> create an exports list with <code>docx</code> and <code>pdf</code> formats.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">exports</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">docx</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">pdf</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">template</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">volcanica</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">article_type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Report</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<p>We have added a second export target for <code>pdf</code> and included additional information to specify the template, as well as set the <code>article_type</code> option, which is information we discovered when listing the template above! We also saw this template supports a number of “parts” including a required <code>abstract</code> part, but as we already added an <code>abstract</code> part earlier in this tutorial, we are good to go.</p>
+<p>You can now build the exports with the following command:</p>
+<p>🛠 Run <code>myst build 01-paper.md</code></p>
+<div class="highlight-none notranslate">
+<div class="highlight hl-code"><pre>
+📬 Performing exports:
+   01-paper.md -&gt; _build/exports/paper.docx
+   01-paper.md -&gt; _build/exports/paper.pdf
+🌠 Converting 3 GIF images to PNG using imagemagick
+📖 Built 01-paper.md in 257 ms.
+📄 Exported DOCX in 205 ms, copying to _build/exports/paper.docx
+📑 Exported TeX in 5.11 ms, copying to _build/temp/myst8BVu1k/paper.tex
+🖨 Rendering PDF to _build/temp/mystvUibhD/paper.pdf
+📄 Exported PDF in 9.3 s, copying to _build/exports/paper.pdf</pre></div>
+</div>
+<details class="admonition warning dropdown">
+  <summary class="admonition-title">Warning</summary>
+<p><strong>Install <code>imagemagick</code> to convert GIFs</strong></p>
+<p>Animated images are not well supported by the PDF format, and MyST converts the first frame to a static image.
+To do the conversion you need to <a href="https://imagemagick.org/">download and install <code>imagemagick</code></a>, for example:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> on Mac OS</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">brew</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> install imagemagick</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> on Ubuntu</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">apt</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> install imagemagick</span></span></pre></div>
+</div>
+</details>
+<details class="admonition warning dropdown">
+  <summary class="admonition-title">Warning</summary>
+<p><strong>Emojis aren’t rendered in PDF 😭</strong></p>
+<p>We are tracking <a href="https://github.com/jupyter-book/mystmd/issues/217">emoji support</a>, if you think this feature is important and want to help out, we would love your help. 💚 🦺 🪚 🧱 🏗 🚀</p>
+<p>In the screenshot below we have removed the 🧙 emoji, which … also works.</p>
+</details>
+<p>You can now see your two-column PDF in a submission ready format for the journal (check the <code>_build/exports</code> folder). It is very easy to change the template to a different format – just change the <code>template:</code> field in the frontmatter!
+Notice also that the PDF has converted dynamic images to a static alternative (e.g. GIFs are now PNGs).</p>
+<figure>
+<img src="../../_images/mystmd/docs/images/export-pdf.png" alt="./images/export-pdf.png" style="width: 80%" />
+<figcaption>
+<p>Exporting the article to a two column PDF with appropriate metadata to submit to a Journal.</p>
+</figcaption>
+</figure>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>See <a class="reference internal" href="creating-pdf-documents.html"><span class="doc">Create a PDF</span></a> to learn about exporting to PDF, installing <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span>, and working with local templates.</p>
+</div>
+<a id="export-to-"></a>
+<h2 id="export-to-latex">Export to <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span></h2>
+<p>If you would like to see the <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> source, you can look in the <code>_build/temp</code> directory, or you can update the</p>
+<p>🛠 In <code>01-paper.md</code>: replace <code>format: pdf</code> with <code>format: tex</code>. Specify the output location as a zip file.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="linenos">1</span><span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="linenos">2</span><span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">exports</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="linenos">3</span><span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">docx</span></span>
+<span class="hll"><span class="linenos">4</span><span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">tex</span></span>
+</span><span class="linenos">5</span><span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">template</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">volcanica</span></span>
+<span class="linenos">6</span><span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">article_type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Report</span></span>
+<span class="hll"><span class="linenos">7</span><span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">output</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">arxiv.zip</span></span>
+</span><span class="linenos">8</span><span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<p>🛠 Run <code>myst build 01-paper.md</code></p>
+<p>You should see these two additional lines:</p>
+<div class="highlight-none notranslate">
+<div class="highlight hl-code"><pre>
+📑 Exported TeX in 4.87 ms, copying to _build/exports/paper_tex/paper.tex
+🤐 Zipping tex outputs to arxiv.zip</pre></div>
+</div>
+<p>Without specifying the <code>output:</code> location, this will copy the unzipped contents into the <code>_build/exports</code> folder along with all other exports.
+Creating a zip file can be helpful when directly submitted to the arXiv or a journal!</p>
+<h2 id="export-to-markdown">Export to Markdown</h2>
+<p>🛠 In <code>01-paper.md</code> create an exports list with <code>docx</code>, <code>pdf</code> and <code>md</code> formats.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">exports</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">docx</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">pdf</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">template</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">volcanica</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">article_type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Report</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">md</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<p>You can now build the exports with the following command:</p>
+<p>🛠 Run <code>myst build 01-paper.md</code></p>
+<div class="highlight-none notranslate">
+<div class="highlight hl-code"><pre>
+📬 Performing exports:
+   01-paper.md -&gt; _build/exports/paper.docx
+   01-paper.md -&gt; _build/exports/paper.pdf
+   01-paper.md -&gt; _build/exports/paper.md
+🌠 Converting 3 GIF images to PNG using imagemagick
+📖 Built 01-paper.md in 257 ms.
+📄 Exported DOCX in 205 ms, copying to _build/exports/paper.docx
+📑 Exported TeX in 5.11 ms, copying to _build/temp/myst8BVu1k/paper.tex
+🖨 Rendering PDF to _build/temp/mystvUibhD/paper.pdf
+📄 Exported PDF in 9.3 s, copying to _build/exports/paper.pdf
+📄 Exported MD in 205 ms, copying to _build/exports/paper.md</pre></div>
+</div>
+<a id="conclusion-"></a>
+<h2 id="conclusion">Conclusion 🥳</h2>
+<p>That’s it for this quickstart tutorial!!</p>
+<p>{embed}`#quickstart-cards`</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="quickstart-executable-documents.html">&larr; Executable Documents</a>
+        <a class="next" href="quickstart-myst-markdown.html">Working with MyST Markdown &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
