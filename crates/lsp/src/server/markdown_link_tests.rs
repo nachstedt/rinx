@@ -130,3 +130,37 @@ fn test_a_label_that_a_markdown_link_names_is_not_renamed() {
     // Then
     assert!(!matches!(edit, Ok(Some(_))), "{edit:?}");
 }
+
+#[test]
+fn test_rename_says_that_it_does_not_edit_html_or_a_substitution() {
+    // Given — uses of `install`, and a definition of `ins` with one
+    let head = "---\nmyst:\n  enable_extensions: [html_admonition, substitution, attrs_inline]\n  \
+                substitutions:\n    s: '{ref}`install`'\n---\n\n# Guide\n\n";
+    let box_of = |text: &str| format!("{head}<div class=\"admonition\">\n{text}\n</div>\n");
+    let cases = [
+        (box_of("{ref}`t <install>`"), "install", 10),
+        (box_of("[q](#install)"), "install", 10),
+        (box_of("[w]{#ins}"), "ins", 10),
+        (format!("{head}Then {{{{ s }}}}.\n"), "install", 10),
+    ];
+
+    for (index, (guide, name, line)) in cases.iter().enumerate() {
+        let notes = "(install)=\n# Setup\n\n[](#install) [](#ins)\n";
+        let (workspace, mut state) = server_over(&format!("rename_unplaced_{index}"), guide, notes);
+        let column = if *name == "ins" { 17 } else { 6 };
+
+        // When
+        let refused = rename_at(&mut state, workspace.uri("notes.md"), 3, column, "setup");
+
+        // Then
+        assert_eq!(
+            refused.map(|_| ()),
+            Err(format!(
+                "'{name}' is in what line {line} of {} writes in HTML or inserts by a \
+                 substitution, which a rename does not edit; change it there by hand first",
+                workspace.root.join("guide.md").display()
+            )),
+            "{guide}"
+        );
+    }
+}

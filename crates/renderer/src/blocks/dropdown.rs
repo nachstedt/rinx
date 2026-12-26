@@ -26,6 +26,7 @@ use std::fmt::Write as _;
 use rinx_ast::{Dropdown, SpacingKind};
 
 use crate::RenderCtx;
+use crate::class_attribute::class_attribute;
 use crate::inline::render_inlines;
 use crate::octicon::{ICON_HEIGHT_EM, MARKER_HEIGHT_EM, render_octicon};
 
@@ -44,14 +45,14 @@ pub(super) fn render_dropdown(html: &mut String, dropdown: &Dropdown, ctx: &mut 
 
     let _ = writeln!(
         html,
-        "<details class=\"{}\"{id_attr}{open_attr}>",
-        class_attribute(&container_classes(dropdown))
+        "<details{}{id_attr}{open_attr}>",
+        class_attribute(container_classes(dropdown).iter().map(String::as_str))
     );
     render_summary(html, dropdown, ctx);
     let _ = writeln!(
         html,
-        "<div class=\"{}\">",
-        class_attribute(&body_classes(dropdown))
+        "<div{}>",
+        class_attribute(body_classes(dropdown).iter().map(String::as_str))
     );
     render_nodes_with_paragraph_class(html, &dropdown.body, Some("sd-card-text"), ctx);
     let _ = writeln!(html, "</div>");
@@ -62,8 +63,8 @@ pub(super) fn render_dropdown(html: &mut String, dropdown: &Dropdown, ctx: &mut 
 fn render_summary(html: &mut String, dropdown: &Dropdown, ctx: &mut RenderCtx<'_>) {
     let _ = writeln!(
         html,
-        "<summary class=\"{}\">",
-        class_attribute(&title_classes(dropdown))
+        "<summary{}>",
+        class_attribute(title_classes(dropdown).iter().map(String::as_str))
     );
 
     if let Some(icon) = &dropdown.icon
@@ -143,11 +144,6 @@ fn body_classes(dropdown: &Dropdown) -> Vec<String> {
     let mut classes = vec!["sd-summary-content".to_string(), "sd-card-body".to_string()];
     classes.extend(dropdown.class_body.iter().cloned());
     classes
-}
-
-/// Joins classes into an escaped `class` attribute value.
-fn class_attribute(classes: &[String]) -> String {
-    html_escape::encode_double_quoted_attribute(&classes.join(" ")).into_owned()
 }
 
 #[cfg(test)]
@@ -523,17 +519,5 @@ mod tests {
 
         // Then
         assert_eq!(classes, vec!["sd-summary-content", "sd-card-body", "mine"]);
-    }
-
-    #[test]
-    fn test_class_attribute_escapes_a_quote() {
-        // Given — a class list an author could write into `:class-body:`
-        let classes = vec!["a\"b".to_string()];
-
-        // When
-        let attribute = class_attribute(&classes);
-
-        // Then
-        assert_eq!(attribute, "a&quot;b");
     }
 }

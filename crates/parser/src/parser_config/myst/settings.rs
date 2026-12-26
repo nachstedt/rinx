@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 use rinx_markdown::{Feature, SubstitutionDelimiters, Syntax};
 use rinx_template::TemplateValue;
 
-use super::names::{read_extensions, read_languages, read_rules};
+use super::names::{read_bare_names, read_extensions, read_languages, read_rules};
 use super::refused::{SETTINGS, refusal};
 use super::setting::{Setting, SettingValue};
 use super::url_schemes::read_url_schemes;
@@ -70,7 +70,7 @@ pub(crate) fn read_settings<'k, P: Copy>(
                 }
             }
             "fence_as_directive" => {
-                if let Some(names) = read_languages(&setting, &mut report) {
+                if let Some(names) = read_bare_names(&setting, &mut report) {
                     config.fence_as_directive = names;
                 }
             }

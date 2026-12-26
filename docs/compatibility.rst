@@ -302,7 +302,8 @@ Directives
          extension sphinx-togglebutton.
    * - :doc:`features/boxes/seealso` (``.. seealso::``)
      - 🔶
-     - - ``:collapsible:`` is not supported.
+     - - ``:collapsible:`` is not supported, and the class ``dropdown`` does not
+         fold the text.
    * - :doc:`Version changes <features/boxes/version_changes>`
        (``.. versionadded::``, ``.. versionchanged::``, ``.. deprecated::``)
      - ✅

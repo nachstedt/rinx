@@ -71,6 +71,25 @@ open with ``:collapsible: open``:
 For more control over the bar, its icon and its colour, use a
 :doc:`dropdown <dropdown>`.
 
+A name and classes
+------------------
+
+``:name:`` makes the box a target for ``:ref:``, and ``:class:`` gives it
+classes. The class of another kind, such as ``tip``, takes its colour:
+
+.. rst-example::
+
+   .. admonition:: Before the frost
+      :class: tip
+      :name: before-the-frost
+
+      Pick the last quinces.
+
+   See :ref:`before-the-frost`.
+
+The class ``dropdown`` folds the box, as ``:collapsible:`` does, and
+``toggle-shown`` beside it starts it open.
+
 What fits inside
 ----------------
 
@@ -107,7 +126,10 @@ heading that is no section:
 Differences from Sphinx
 -----------------------
 
-- ``:class:`` and ``:name:`` are not supported.
+- A reference to the ``:name:`` of an ``.. admonition::`` shows its title. Sphinx
+  has no text for it.
+- The class ``dropdown`` folds the box. In Sphinx this takes the extension
+  sphinx-togglebutton.
 
 See also
 --------

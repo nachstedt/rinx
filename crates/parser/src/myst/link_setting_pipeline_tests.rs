@@ -170,6 +170,35 @@ fn test_a_page_may_not_blow_up_an_address() {
 }
 
 #[test]
+fn test_a_page_may_not_blow_up_classes() {
+    // Given — what gives 20 MB
+    let class = "c".repeat(20_000);
+    let settings = format!("url_schemes = {{ a = {{ classes = [\"{class}\"] }} }}\n");
+
+    // When
+    let (links, reported) = links(&settings, &"[t](a:b)\n".repeat(1000));
+
+    // Then — those that fit are links, and all others reported
+    assert!(!links.is_empty() && !reported.is_empty());
+    assert_eq!(links.len() + reported.len(), 1000);
+    assert!(reported.iter().all(|code| *code == "link.total-exceeded"));
+}
+
+#[test]
+fn test_a_title_that_a_template_gives_is_typeset() {
+    // Given — of an address between angle brackets, which itself is not
+    let settings = "enable_extensions = [\"smartquotes\"]\n\
+                    url_schemes = { ab = { title = \"it's {{path}}\" }, cd = {} }\n";
+
+    // When
+    let (links, _) = links(settings, "<ab:x> <cd:it's>\n");
+
+    // Then
+    let shown: Vec<_> = links.into_iter().map(|(shown, ..)| shown).collect();
+    assert_eq!(shown, [vec![text("it’s x")], vec![text("cd:it's")]]);
+}
+
+#[test]
 fn test_an_address_is_opened_in_a_tab_of_its_own() {
     // Given
     let settings = "enable_extensions = [\"attrs_inline\"]\nlinks_external_new_tab = true\n";
