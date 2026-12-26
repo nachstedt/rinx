@@ -29,7 +29,7 @@ pub(super) fn parse_spliced(
         return Vec::new();
     };
     let file = diagnostics.intern_source_file(splice.name);
-    let text = crate::universal_newlines(splice.text);
+    let text = crate::source_text(splice.text);
     let lines: Vec<&str> = text.lines().collect();
     parse_blocks(&lines, section_levels, diagnostics, &ctx.spliced(file))
 }

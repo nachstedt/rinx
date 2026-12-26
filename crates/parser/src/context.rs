@@ -1025,9 +1025,8 @@ impl<'a> ParseCtx<'a> {
         self.current_file
     }
 
-    /// The file `path` names, read through this parse's loader with its line
-    /// endings written as `\n` ([`crate::universal_newlines`]), so a file
-    /// splits into lines as the document does. `relative_to` is passed to the
+    /// The file `path` names, read through this parse's loader as the document's
+    /// own text is ([`crate::source_text`]). `relative_to` is passed to the
     /// loader as is.
     ///
     /// # Errors
@@ -1035,9 +1034,9 @@ impl<'a> ParseCtx<'a> {
     /// The loader's explanation when the file cannot be read.
     pub fn load_file(&self, path: &str, relative_to: Option<&str>) -> Result<LoadedFile, String> {
         let LoadedFile { id, text } = self.files.load(path, relative_to)?;
-        let text = match crate::universal_newlines(&text) {
-            std::borrow::Cow::Borrowed(_) => text,
-            std::borrow::Cow::Owned(normalized) => normalized,
+        let text = match crate::source_text(&text) {
+            std::borrow::Cow::Borrowed(read) if read.len() == text.len() => text,
+            read => read.into_owned(),
         };
         Ok(LoadedFile { id, text })
     }
@@ -1424,7 +1423,7 @@ mod tests {
             fn load(&self, path: &str, _relative_to: Option<&str>) -> Result<LoadedFile, String> {
                 Ok(LoadedFile {
                     id: path.to_string(),
-                    text: "one\rtwo\r\nthree\r".to_string(),
+                    text: "\u{feff}one\rtwo\r\nthree\r".to_string(),
                 })
             }
         }

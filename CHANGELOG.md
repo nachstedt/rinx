@@ -147,6 +147,14 @@ incompatible ways.
 - A section title that holds a link keeps it on a page with `.. contents::`,
   and does not lead back to the list, as in docutils. It was a link in a link
   before, which browsers take apart.
+- The text of a role splits into title and target as in Sphinx: at the first `<`
+  that is not escaped, if a title stands before it and the `>` ends the text.
+  `` :meth:`http_error_\<nnn\>` `` and `` :meth:`<protocol>_open` `` keep all of
+  their text, and `` :ref:`<x>` `` is reported instead of making a link without a
+  text. An entry `<x>` of a `.. toctree::`, or one with text behind the `>`, has no
+  title either.
+- A byte order mark at the start of a file is no text. It hid the `:orphan:` of a
+  document and stood in its title.
 - A `:filter:` of `.. needimport::` that cannot be read is reported at the
   character it breaks at, as for the other directives, not at the whole option.
 - A diagnostic about an option whose value runs on over several lines underlines

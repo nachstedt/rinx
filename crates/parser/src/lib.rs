@@ -17,12 +17,12 @@ pub(crate) mod headings;
 pub(crate) mod include_stack;
 pub(crate) mod indent;
 pub(crate) mod inline;
-pub(crate) mod line_endings;
 pub(crate) mod line_shifts;
 pub(crate) mod myst;
 pub(crate) mod nesting;
 mod parser_config;
 pub(crate) mod section_levels;
+pub(crate) mod source_text;
 pub(crate) mod syntax_recorder;
 pub(crate) mod tab_expansion;
 pub(crate) mod templating;
@@ -47,8 +47,8 @@ pub use inline::{
     ExternalPrefix, RoleSpec, can_precede_inline_markup, is_fixed_role_name,
     is_simple_reference_name, read_role, role_specs, unsupported_role_names,
 };
-pub use line_endings::universal_newlines;
 pub use parser_config::{
     IgnoredRoleFault, IgnoredRoles, InvalidIgnoredRole, ParserConfig, load_parser_config,
 };
+pub use source_text::{source_text, without_byte_order_mark};
 pub use templating::rendered_source;

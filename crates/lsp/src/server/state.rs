@@ -1895,8 +1895,15 @@ fn written_at(
 pub(super) fn file_text<'d>(documents: &'d DocumentStore, path: &Path) -> Option<Cow<'d, str>> {
     match documents.get_by_path(path) {
         Some(open) => Some(Cow::Borrowed(open.text.as_str())),
-        None => std::fs::read_to_string(path).ok().map(Cow::Owned),
+        None => text_on_disk(path).map(Cow::Owned),
     }
+}
+
+/// The text of the file at `path` without a byte order mark, which neither an
+/// editor nor the parser counts as a column.
+fn text_on_disk(path: &Path) -> Option<String> {
+    let text = std::fs::read_to_string(path).ok()?;
+    Some(rinx_parser::without_byte_order_mark(&text).to_string())
 }
 
 /// The protocol range of the characters `characters` on the 0-based line
