@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>009 — A user-definable entity meta-model — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="009-entities.html">9. Entities</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 9. Entities"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="009-entities.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="009-entities.html#decisions">Decisions</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="009-entities.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="009-entities.html#presentation-stays-out-of-the-meta-model">Presentation stays out of the meta-model</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="009-entities.html#order-is-the-schema-s-not-the-document-s">Order is the schema’s, not the document’s</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="008-source-transclusion.html">&larr; 8. Source transclusion: .. include:: and .. literalinclude::</a>
+        <a class="next" href="010-entity-export.html">010 — Exporting the entity graph, and where validation belongs &rarr;</a>
+      </nav>
+      
+      <h1 id="a-user-definable-entity-meta-model">009 — A user-definable entity meta-model</h1>
+<ul>
+<li><p><strong>Status</strong>: Accepted</p>
+</li>
+<li><p><strong>Date</strong>: 2026-09-06</p>
+</li>
+</ul>
+<h2 id="context">Context</h2>
+<p>rinx had no extension mechanism at all. Every construct it understood
+was a hard-coded Rust enum variant: <code>ObjectType</code>, <code>DomainObjectBody</code>’s fourteen
+variants with eight exhaustive accessors each, a static role-regex table, and a
+linear <code>if name == ...</code> directive chain. Adding one domain object type touched
+around twenty files.</p>
+<p>That is fine for a fixed vocabulary (<code>py</code>, <code>c</code>, <code>std</code>). It cannot express what
+real projects define for themselves: sphinx-needs’ requirements, specs, tests
+and the typed links between them; CPython’s <code>.. audit-event::</code>. All of these are
+the same shape — a typed, identified, attributed thing that can be referenced
+and can point at other such things — differing only in vocabulary.</p>
+<p>See <code>docs/entities/</code> for what the feature <em>is</em>. This records why it is built
+the way it is.</p>
+<h2 id="decisions">Decisions</h2>
+<h3 id="types-are-declared-in-config-not-in-rust">1. Types are declared in config, not in Rust</h3>
+<p>The whole point is that a project names its own types, so a type cannot be an
+enum variant. <code>EntityBody</code> therefore carries a <code>type_name: String</code> and a
+validated attribute <em>map</em>, which is a deliberate deviation from the guideline
+that a family of related kinds should each get their own variant carrying only
+its own fields.</p>
+<p>The schema is what buys that back. Validation happens once, at the parse
+boundary, against the declared type; everything downstream reads data that has
+already been checked and never re-checks the schema. The alternative — a
+dynamically-typed map validated at each use — is the thing the guideline exists
+to prevent, and is not what this does.</p>
+<h3 id="the-schema-reaches-the-parser">2. The schema reaches the parser</h3>
+<p>Rejected alternative: parse generically (any unknown directive becomes a
+structured name/options/body node) and bind meaning later, at index time. That
+would have kept parse actions schema-independent, so editing the schema would
+cost one index plus N renders rather than N parses.</p>
+<p>We chose parse-time binding anyway, for the diagnostics. The parser is the only
+phase that still holds the source position of each individual option line, so
+only there can <code>:status: pending</code> be reported at the line the author wrote
+rather than against the document as a whole. Late binding would also have left
+the parser unable to distinguish a mistyped entity directive from a directive
+this build simply does not implement.</p>
+<p>The cost is stated plainly and accepted: <strong>editing the schema re-parses every
+document in every library.</strong> On a large corpus that is the whole build.</p>
+<p>Two consequences follow:</p>
+<ul>
+<li><p><code>entity_schema</code> is an attribute on <code>rinx_library</code> as well as on
+<code>rinx_site</code>. It is the first thing to cross that boundary —
+<code>default_domain</code> deliberately does not.</p>
+</li>
+<li><p>A library can therefore be parsed against a different schema than the site
+indexes with. <code>Document</code> carries an <code>entity_schema_hash</code> and the index phase
+reports <code>entity.schema-mismatch</code> rather than producing quietly wrong output.</p>
+<p>The rule is deliberately <em>“a document parsed against some schema must have
+been parsed against this one”</em>, not <em>“every document carries this hash”</em>. Only
+libraries that use entities declare the schema, so in a multi-library site
+most documents legitimately carry none; demanding the hash everywhere reports
+every one of them, which is noise. Two drafts got this wrong in opposite
+directions before it settled — first missing the site-forgot-it case, then
+reporting every entity-free library — which is why
+<code>tests/test_entity_schema.sh</code> covers the real misconfiguration and a unit test
+covers the mixed set.</p>
+<p>The case the check does <em>not</em> cover — a library that uses entities and forgot
+to declare the schema — is not lost: its directives were never recognised, so
+it surfaces as unknown directives and dangling references, which point at the
+offending line rather than at the whole document.</p>
+</li>
+</ul>
+<h3 id="attributes-and-sections-are-two-concepts-not-one-field-with-a-flag">3. Attributes and sections are two concepts, not one field with a flag</h3>
+<p>A <code>parsed = true</code> flag on attributes would have been smaller. It was rejected
+because the two differ in <em>every</em> later phase, not just at parse time:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><p>attribute</p>
+</th>
+<th><p>section</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>representation</p>
+</td>
+<td><p>a typed value</p>
+</td>
+<td><p>a <code>Vec&lt;Node&gt;</code> tree</p>
+</td>
+</tr>
+<tr>
+<td><p>in the project index</p>
+</td>
+<td><p>yes</p>
+</td>
+<td><p>no</p>
+</td>
+</tr>
+<tr>
+<td><p>filterable</p>
+</td>
+<td><p>yes (later increment)</p>
+</td>
+<td><p>no</p>
+</td>
+</tr>
+<tr>
+<td><p>rendered as</p>
+</td>
+<td><p>a table row</p>
+</td>
+<td><p>body content through <code>render_nodes</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>A shared type would have carried the union of both meanings everywhere, with
+most of it meaningless on most instances. Keeping them apart also gives authors
+a rule they can apply without reading any code: attributes are values, sections
+are documents.</p>
+<p>Sections are the part of this model that goes beyond sphinx-needs, and they are
+what makes a requirement’s verification criteria real prose — able to hold a
+nested directive, a cross-reference, a code sample — rather than a string.</p>
+<h3 id="the-section-body-is-parsed-by-the-ordinary-block-parser">4. The section body is parsed by the ordinary block parser</h3>
+<p>An entity’s body goes through <code>parse_blocks</code> under a context carrying the
+enclosing type, and the resulting nodes are <em>then</em> partitioned into sections.
+The dispatcher recognises a section name only when that context field is set
+and the type declares it.</p>
+<p>This buys indentation handling, nesting, span rebasing and error resilience for
+free, instead of a bespoke body splitter that would have had to reimplement all
+four. It is also why sections do not nest: a section’s own body is parsed with
+the enclosing type cleared, which makes a nested section a diagnosable mistake
+rather than a structure with no meaningful rendering.</p>
+<h3 id="the-entity-graph-is-stored-back-links-are-derived">5. The entity graph is stored; back-links are derived</h3>
+<p><code>ProjectIndex</code> stores <code>entities</code> — each record carrying only its own outgoing
+edges — and recomputes <code>entity_backlinks</code> from the merged whole.</p>
+<p>This is the same split ADR-005 makes for toctrees, for the same decisive
+reason: per-document data <em>merges</em>, which is what keeps the live-preview path
+(<code>ProjectIndex::merge</code>) correct. A pre-flattened view of who points at whom is a
+project-wide product and cannot be merged one document at a time.</p>
+<p>Section prose is deliberately absent from the index. A listing directive needs
+fields, not paragraphs, and keeping prose out is what bounds the index’s size on
+a project with thousands of requirements.</p>
+<h3 id="relations-are-declared-on-the-source-type">6. Relations are declared on the source type</h3>
+<p>Rejected alternative: a top-level <code>[[relation_type]]</code> with a <code>from</code> list. That
+invites the declared source types to drift from where the option is actually
+written, and forces a reader to look in two places to learn a type’s option
+vocabulary.</p>
+<p>The accepted cost is that a target type’s own block says nothing about the
+back-links it will display. The schema loader therefore derives a per-type
+back-link table at load, which is where the two collision rules live — see
+<code>docs/entities/</code>. Notably, a shared <em>outgoing</em> name constrains nothing; only
+names that meet on a shared target do.</p>
+<p>There is deliberately no reserved-word rule for back-link names. The rendering
+keeps attributes, sections, outgoing links and incoming links in separate
+namespaces, so a name collision is a readability problem rather than a
+correctness one — and only the two genuine ambiguities are refused.</p>
+<h3 id="roles-are-optional-sugar">7. Roles are optional sugar</h3>
+<p>Every entity registers an ordinary <code>TargetName</code>, so <code>:ref:</code> reaches one with no
+role machinery, and a built-in <code>:entity:</code> role accepts any type. A declared role
+adds a type check on the link and the spelling an existing project already
+writes — nothing else.</p>
+<p>Roles are declared at the schema’s top level rather than inside a type, because
+the relation is many-to-many: sphinx-needs’ <code>:need:</code> refers to four types, and
+listing it inside each would force a reader to union four lists.</p>
+<p>Matching them needs no per-project regex compilation: one static pattern matches
+the <em>shape</em> of any role, tried last so every built-in role wins on a tie, and
+the captured name is checked against the schema. A name the schema does not
+declare degrades to plain text rather than to a diagnostic — that pattern also
+matches ordinary prose and the many role spellings this build does not
+implement, and reporting those would be reporting on text the author never meant
+as markup.</p>
+<h3 id="presentation-is-built-in-by-default-templated-by-exception">8. Presentation is built-in by default, templated by exception</h3>
+<p>Every type renders without configuring anything: a titled block with the id
+anchor, a field table, the sections in document order, and the link lists. A
+type that wants something else names a MiniJinja template, which the site
+supplies as a file.</p>
+<p>The schema holds the <em>name</em> and the build holds the <em>path</em>, per ADR-001: a
+sandboxed build relocates files, so a path in config would break.</p>
+<p>Section bodies are rendered to HTML before the template sees them, because
+MiniJinja cannot render RST — the same containment <code>math.rs</code> and <code>highlight.rs</code>
+give their backends, and for the same reason: the node tree must not reach a
+foreign renderer. The context is four separate namespaces (<code>attributes</code>,
+<code>sections</code>, <code>outgoing</code>, <code>incoming</code>) rather than one flat map, which is what
+makes a back-link named <code>title</code> harmless and why no reserved-word list is
+needed anywhere in this design.</p>
+<p>A template a type names but the site does not supply fails the build. That is a
+misconfiguration of the <em>site</em>, not a fault in any document, so it is reported
+separately from the broken links and no document’s <code>.. noqa:</code> can silence it.</p>
+<h3 id="our-own-filter-language-eventually-not-python">9. Our own filter language, eventually — not Python</h3>
+<p>Sphinx-needs evaluates filter strings as Python expressions. rinx has no
+interpreter, and embedding one would import a foreign toolchain into a sandboxed
+multi-platform build for one feature. A small typed expression language,
+evaluated against <code>EntityRecord</code>, is planned for a later increment; unsupported
+syntax will be diagnosed rather than silently matching nothing.</p>
+<p>This is why <code>docs/entities/</code> documents the sphinx-needs compatibility target
+as “the vocabulary, not the filters”.</p>
+<h3 id="the-schema-file-has-a-generated-json-schema-covering-shape-only">10. The schema file has a generated JSON Schema, covering shape only</h3>
+<p>TOML has no schema language, so editor validation means JSON Schema over TOML’s
+data model, which <code>taplo</code> applies. It is <strong>generated</strong> from the <code>Raw*</code> types the
+loader deserializes into — the guideline about deriving an artefact from the
+same source the code uses, with a test that regenerates and compares. A
+hand-written copy is precisely the parallel definition that guideline forbids,
+and it would drift exactly when it mattered.</p>
+<p>Wanting a good schema improved the loader: <code>RawAttribute::value_type</code> became a
+typed enum instead of a free <code>String</code>, which lets serde refuse an unknown
+spelling (with a message naming the seven valid ones) and lets the schema offer
+them as completions. An unknown <code>type =</code> is now a shape error rather than a
+values/type mismatch, which is the more accurate diagnostic.</p>
+<p>The boundary is documented rather than papered over: JSON Schema cannot express
+a reference from one part of a document to another, so every cross-reference and
+uniqueness rule — a relation’s <code>to</code>, <code>argument.fields</code>, duplicate names,
+back-link clashes, <code>values</code> present-iff-enum — stays in the loader. A test
+asserts that boundary directly, checking that a schema with an undeclared <code>to</code>
+<em>validates</em> and <em>fails to load</em>, so nobody later mistakes the JSON Schema for
+the authority.</p>
+<p>Rejected: restructuring <code>RawAttribute</code> as an internally-tagged enum on <code>type</code>,
+which would have made <code>values</code> present-iff-enum expressible in the derived
+schema and enforced by serde. Internally-tagged enums need <code>#[serde(flatten)]</code>
+for the common fields, and serde disables <code>deny_unknown_fields</code> under <code>flatten</code>
+— trading the mistyped-key check for the values check. A typo’d key is the
+likelier mistake, so <code>deny_unknown_fields</code> was kept.</p>
+<h3 id="the-built-in-directive-list-lives-in-the-parser">11. The built-in directive list lives in the parser</h3>
+<p>The schema loader must refuse a section name that would shadow <code>.. note::</code>. It
+learns which names those are through an injected <code>ReservedDirectiveNames</code> trait,
+answered by the worker from <code>rinx_parser::is_builtin_directive_name</code>.</p>
+<p><code>rinx_entity</code> deliberately keeps no copy of that list: a second copy
+would drift the moment a directive is added, which is precisely the silent
+degradation the check exists to prevent. The list sits beside the dispatch chain
+it mirrors, with tests asserting that every enum-derived family — admonitions,
+version changes, doctest directives, domain objects — is covered, since those
+are where a one-line addition could otherwise leave it stale.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>A new crate, <code>rinx_entity</code>, parallel to <code>rinx_scope</code> and
+<code>rinx_toctree</code>: the parser, analyzer, renderer and worker all need it
+and are forbidden to depend on each other. It owns the <em>meta-model</em>;
+<code>rinx_ast</code> owns the <em>instance</em> data (<code>EntityId</code>, <code>AttributeValue</code>,
+<code>EntityBody</code>, <code>EntitySection</code>), because that is what survives into a parsed
+document. The meta-model crate depends on the AST, so the split could not run
+the other way.</p>
+</li>
+<li><p><code>ProjectIndex::merge</code> now returns a typed <code>MergeConflicts</code> rather than a list
+of strings, so a duplicate entity id gets a real diagnostic code. Duplicate
+<em>glossary</em> terms are still only a message and still dropped by the caller —
+giving them a code would start emitting a warning on projects that never asked
+for this feature, and is left for whoever adds that code deliberately.</p>
+</li>
+<li><p>Entity directives route their options through the existing option scanner, so
+an unknown option is <strong>diagnosed</strong>. The hand-rolled option extraction the
+py/c/std domain objects use still swallows unknown options silently; this
+feature does not fix that, but it does show what fixing it would look like.</p>
+</li>
+</ul>
+<h2 id="presentation-stays-out-of-the-meta-model">Presentation stays out of the meta-model</h2>
+<p>Collapsing an entity’s detail behind a disclosure was first built as a
+<code>collapsible = true</code> flag on the entity type. That was wrong, and the reason
+generalises: <strong>the schema is a parse-time input.</strong> It is what makes <code>.. req::</code> a
+directive, so editing it re-parses every document in the library and changes the
+hash <code>entity.schema-mismatch</code> compares. A switch that changes only how a box
+looks has no business invalidating parse caches.</p>
+<p>The meta-model declares four things, all semantic — attributes, sections,
+relations, roles. Presentation belongs to render-time inputs, so the switch is
+<code>collapse_entities</code> in <code>rinx.toml</code>, defaulting to on. A type that wants
+a different presentation entirely still names a <code>template</code>.</p>
+<p>An intermediate version routed collapsing through a per-type template
+(<code>entity_req.html</code>), on the reasoning that the built-in rendering “can never”
+collapse. That was an overstatement: the built-in needs a <em>switch</em>, and only the
+switch’s home was ever in question. The template was deleted once the config
+setting existed — it had become a hand-written copy of the built-in box, which
+is the drift-prone duplication this ADR warns about elsewhere.</p>
+<p><code>template</code> itself sits in the schema, which is the one presentation-shaped thing
+there. It earns its place by naming <em>which</em> renderer a type uses rather than
+configuring one, and the site still supplies the file (ADR-001).</p>
+<p>Two context additions came out of making the template able to match the built-in
+rendering faithfully, and both close real gaps:</p>
+<ul>
+<li><p><strong><code>labels</code></strong> — the headings the schema declares. Without it a template holds a
+second copy of every label, which is the parallel-copy trap. Its incoming half
+must be derived through <code>backlinks_for</code>, not from the type’s own relations: a
+back-link is declared on the type at the far end.</p>
+</li>
+<li><p><strong><code>section_list</code></strong> — the sections in document order. <code>sections</code> is keyed by
+name, and a map cannot carry the order the model promises to keep.</p>
+</li>
+</ul>
+<h3 id="why-the-disclosure-is-shaped-the-way-it-is">Why the disclosure is shaped the way it is</h3>
+<ul>
+<li><p>A closed <code>&lt;details&gt;</code> hides every child but its <code>&lt;summary&gt;</code>.
+<code>display: block !important</code> on a child does not bring it back, and
+<code>::details-content { content-visibility: visible }</code> unhides all of it at once.
+Both were checked in a browser rather than reasoned about.</p>
+</li>
+<li><p>So whatever stays visible is written outside the element, and the header
+cannot be the click target: making it the <code>&lt;summary&gt;</code> would pull the prose
+inside. Block content in a <code>&lt;summary&gt;</code> is non-conforming, and a link in that
+prose would fight the toggle for the click.</p>
+</li>
+<li><p>Every unnamed section is hoisted, not just a leading run. An intermediate
+version used a prefix rule to protect document order across section names;
+that protection went away with the ordering decision below, and the prefix
+went with it.</p>
+</li>
+</ul>
+<h2 id="order-is-the-schema-s-not-the-document-s">Order is the schema’s, not the document’s</h2>
+<p>Attributes, sections and relations render in the order the type declares them.</p>
+<p>This was not the first answer. Sections originally rendered in <em>document</em> order,
+described in <code>docs/entities/</code> as a promise — but nothing upstream required it.
+Sphinx has no entity concept and sphinx-needs has no parsed sections, so the
+promise was this model’s own, and it was inconsistent with its neighbours: the
+built-in box was rendering relations in declared order, sections in document
+order, and attributes <strong>alphabetically by name</strong> — the last of those nobody had
+chosen at all, it was <code>BTreeMap</code> key order leaking into the page. <code>req</code> declares
+<code>title, status, tags, owner</code> and rendered <em>Owner, Status, Tags</em>.</p>
+<p>Declared order is the right one because it is what makes a <em>vocabulary</em> worth
+declaring: two requirements are comparable when the same field is in the same
+place, whatever order their authors wrote them in. An author’s freedom to write
+sub-directives in any order is preserved — it just stops leaking into how every
+reader sees the type.</p>
+<p>Two things are kept:</p>
+<ul>
+<li><p><strong>Document order within one name.</strong> Two <code>.. safety-comment::</code> blocks render in
+the order written; it is the only order they have.</p>
+</li>
+<li><p><strong>Nothing is dropped.</strong> A section or attribute the schema does not declare is
+appended rather than lost to a lookup miss.</p>
+</li>
+</ul>
+<p>The decision also deleted a wart. Collapsing had needed a <em>prefix</em> rule — only
+the leading run of prose hoisted, trailing prose folded — purely to avoid
+reordering a document. With document order gone, the rule is simply “prose
+visible, sections folded”, which is also what was originally asked for.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="008-source-transclusion.html">&larr; 8. Source transclusion: .. include:: and .. literalinclude::</a>
+        <a class="next" href="010-entity-export.html">010 — Exporting the entity graph, and where validation belongs &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

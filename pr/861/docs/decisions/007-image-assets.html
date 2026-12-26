@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>007 — Image assets: declaration, layout, and embedding — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="007-image-assets.html">7. Images</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 7. Images"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="007-image-assets.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="007-image-assets.html#decision-1-images-are-declared-build-inputs-in-their-own-attribute">Decision 1 — images are declared build inputs, in their own attribute</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="007-image-assets.html#decision-2-images-keeps-the-source-root-relative-path">Decision 2 — _images&#x2f; keeps the source-root-relative path</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="007-image-assets.html#decision-3-loading-embed-embeds-via-a-per-document-sidecar">Decision 3 — :loading: embed embeds, via a per-document sidecar</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="007-image-assets.html#decision-4-the-options-that-need-the-file-s-own-dimensions">Decision 4 — the options that need the file’s own dimensions</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="007-image-assets.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="006-syntax-highlighting.html">&larr; ADR-006: Syntax Highlighting</a>
+        <a class="next" href="008-source-transclusion.html">8. Source transclusion: .. include:: and .. literalinclude:: &rarr;</a>
+      </nav>
+      
+      <h1 id="image-assets-declaration-layout-and-embedding">007 — Image assets: declaration, layout, and embedding</h1>
+<h2 id="context">Context</h2>
+<p><code>.. image::</code> and <code>.. figure::</code> are the first constructs whose output depends on
+a file the author wrote that is neither a <code>.rst</code> nor read by the parser. That
+raises four questions the other directives never did: how the build learns the
+file exists, where it lands in the site, what happens when the author asks for
+its bytes to be inlined, and what to do about the options docutils answers by
+opening the file and measuring it.</p>
+<h2 id="decision-1-images-are-declared-build-inputs-in-their-own-attribute">Decision 1 — images are declared build inputs, in their own attribute</h2>
+<p><code>rinx_library</code> gains an <code>images</code> attribute; the files ride to the site
+rule on <code>RinxInfo.image_files</code>, and <code>validate_images</code> fails the build for
+any referenced project file missing from the bundle.</p>
+<p>This is a third, separate mechanism from the two that already exist, and the
+separation is the point:</p>
+<ul>
+<li><p><code>deps</code> declares <em>other libraries</em> pulled in via <code>.. toctree::</code>.</p>
+</li>
+<li><p><code>parse_data</code> declares <em>bytes the parser reads</em>, at parse time.</p>
+</li>
+<li><p><code>images</code> declares <em>bytes the site serves</em>, and that no phase reads at all
+unless a document asks to embed one.</p>
+</li>
+</ul>
+<p>Unlike <code>parse_data</code>, images are not parse-action inputs: nothing about parsing a
+document depends on the picture existing. An undeclared image therefore cannot
+fail at parse time, which is why the site’s validation step is what catches it.</p>
+<p>An external URL (<code>https://…</code>, or a <code>data:</code> URI written by hand) is never
+declared, never bundled and never validated — it is not part of this project.</p>
+<h2 id="decision-2-images-keeps-the-source-root-relative-path">Decision 2 — <code>_images/</code> keeps the source-root-relative path</h2>
+<p>Sphinx flattens <code>team_a/logo.png</code> to <code>_images/logo.png</code> and renames collisions
+with a global counter (<code>logo1.png</code>). That pass is order-dependent across
+libraries and hostile to per-action caching: adding an image to one team’s
+library can silently renumber another team’s.</p>
+<p>rinx instead copies <code>examples/data/logo.svg</code> to
+<code>_images/examples/data/logo.svg</code>. Collisions become impossible by construction,
+no global pass is needed, and the path a page links to depends only on the file
+itself. <code>crates/renderer/src/blocks/asset_href.rs</code> computes the relative href
+for both authored images and compiled PlantUML diagrams — they share one
+implementation because they share one directory.</p>
+<p>This is a visible deviation from Sphinx’s output layout, recorded in
+<code>docs/compatibility.rst</code>.</p>
+<h2 id="decision-3-loading-embed-embeds-via-a-per-document-sidecar">Decision 3 — <code>:loading: embed</code> embeds, via a per-document sidecar</h2>
+<p>docutils’ <code>:loading:</code> has three values, and <code>embed</code> means what it says: the
+file’s bytes go into the HTML as a <code>data:</code> URI. Three existing constraints meet
+here.</p>
+<ul>
+<li><p><code>rinx_renderer</code> performs no I/O, by design — the same rule that makes
+<code>rinx_parser</code> read a <code>:file:</code> through an injected loader.</p>
+</li>
+<li><p>A <code>.ast</code> must stay small: it is a cache unit, and the live preview ships one
+per keystroke. Base64 image data must not be baked into it at parse time.</p>
+</li>
+<li><p>A render action must not take the whole site’s images as inputs, or every
+page would re-render whenever any picture changed.</p>
+</li>
+</ul>
+<p>So a per-document <code>embed_assets</code> action reads the AST plus every declared image
+and writes a <code>&lt;doc&gt;.embeds.json</code> mapping resolved project path to <code>data:</code> URI;
+the render action consumes only that sidecar. This is the same <strong>cache
+firewall</strong> as the doctest plans in ADR 002: the embed action re-runs for every
+document when any image changes, but its bytes only differ for a document that
+actually embeds the changed file, so only that page re-renders.</p>
+<p>Keys are the <em>resolved</em> project path, from <code>ImageUri::resolve</code> — the one
+function the embedder, the validator and the renderer all resolve with, so
+<code>logo.svg</code> and <code>./logo.svg</code> cannot become two different assets.</p>
+<p>Embedding an external URL is refused (<code>image.embed-external</code>, reported at parse
+time) and falls back to a link: fetching it would make the build depend on the
+network. A missing sidecar entry is reported at render time
+(<code>image.embed-unavailable</code>) and also falls back to a link, rather than emitting
+an image with no source. The embed action itself skips a file absent from its
+sandbox rather than failing: an undeclared image is <code>validate_assets</code>’ to
+report, as <code>image.undeclared</code> at the directive, so the build names it with the
+code, position and wording the language server shows.</p>
+<h2 id="decision-4-the-options-that-need-the-file-s-own-dimensions">Decision 4 — the options that need the file’s own dimensions</h2>
+<p>docutils answers two options by opening the image and measuring it. This build
+never opens an image while rendering, so each gets its own answer:</p>
+<ul>
+<li><p><strong>A bare <code>:scale:</code></strong> — with no <code>:width:</code> or <code>:height:</code> to multiply — is
+dropped and reported as <code>image.scale-no-dimensions</code>. Silently ignoring an
+author’s explicit instruction is exactly what the diagnostics exist to
+prevent.</p>
+</li>
+<li><p><strong><code>:figwidth: image</code></strong> is emitted as <code>width: fit-content</code>. CSS can express
+“as wide as the content” directly, so this is not a degradation: the browser
+measures the image at display time, which is more correct than a pixel count
+baked in at build time, and it needs no file access at all.</p>
+</li>
+</ul>
+<p><code>:scale:</code> <em>with</em> a dimension needs no file and is applied normally.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>A build on a machine with no images still works; only <code>bazel build</code> of a site
+that references one needs the declaration.</p>
+</li>
+<li><p><code>docs/compatibility.rst</code> marks both directives as supported with deviations: the bare-<code>:scale:</code> gap
+above, and Sphinx’s <code>.. image:: logo.*</code> candidate-selection wildcard, which
+presumes a source-tree glob that this explicitly-declared-inputs model
+deliberately does not have.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="006-syntax-highlighting.html">&larr; ADR-006: Syntax Highlighting</a>
+        <a class="next" href="008-source-transclusion.html">8. Source transclusion: .. include:: and .. literalinclude:: &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

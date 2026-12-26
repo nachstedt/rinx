@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>27. The :download: role: a declared file, copied beside the pages — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="027-download-role.html">27. download role</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 27. download role"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="027-download-role.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="027-download-role.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="027-download-role.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="027-download-role.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="026-doc-role.html">&larr; 26. The :doc: role: a document name, resolved while rendering</a>
+        <a class="next" href="028-numref-role.html">28. The :numref: role and numfig numbering &rarr;</a>
+      </nav>
+      
+      <h1 id="the-download-role-a-declared-file-copied-beside-the-pages">27. The <code>:download:</code> role: a declared file, copied beside the pages</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p><code>:download:`file`</code> links a file a reader can save — a script, a data file,
+an archive — and Sphinx copies that file into the output as a side effect of
+reading the role. It was the last common Sphinx role this build parsed as
+nothing.</p>
+<p>Unlike every other reference role it names a <em>file</em>, not something a document
+defines: nothing about it is a question for the project index. The closest
+precedent is therefore not <code>:doc:</code> (ADR-026) but <code>.. image::</code> (ADR-007), which
+also names a file the site must serve. Four questions followed: how the build
+learns which files to copy, where they land, what happens to one nobody
+declared, and how the declaration is checked against documents whose inline
+text the typed walker does not reach. The markup was checked against
+<code>sphinx-build</code> 9.1.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="a-downloads-attribute-read-by-nothing-but-the-copy">1. A <code>downloads</code> attribute, read by nothing but the copy</h3>
+<p><code>rinx_library</code> gains <code>downloads</code>, riding to the site on
+<code>RinxInfo.download_files</code> — a ninth dependency mechanism, next to <code>images</code>.
+It is neither a parse input nor a render input: the page’s <code>href</code> follows from
+the page’s path and the path as written, so no render needs the bytes. Editing a
+downloadable file therefore re-runs only the site’s <code>RinxBundleDownloads</code> copy
+and re-renders no page. That is the cache firewall <code>images</code> has to build with a
+sidecar for <code>:loading: embed</code>; downloads never embed, so they get it for free.</p>
+<p>A file may be declared in several attributes at once — <code>examples/BUILD.bazel</code>
+declares <code>logo.svg</code> in <code>images</code> and <code>downloads</code>, and <code>press.py</code> in
+<code>parse_data</code> and <code>downloads</code> — because each attribute answers its own question.</p>
+<h3 id="downloads-keeps-the-source-root-relative-path">2. <code>_downloads/</code> keeps the source-root-relative path</h3>
+<p>Sphinx copies <code>team_a/tool.py</code> to <code>_downloads/&lt;md5&gt;/tool.py</code>. rinx copies it to
+<code>_downloads/team_a/tool.py</code>, for ADR-007 §2’s reasons: no collisions by
+construction, no global pass, and an <code>href</code> that depends on the file alone.
+<code>renderer/src/asset_href.rs</code> — moved to the crate root, since <code>blocks/</code> and
+<code>inline/</code> both reach it — computes the <code>href</code> for both directories through one
+<code>AssetDir</code> enum.</p>
+<h3 id="one-uri-split-and-one-resolver-for-images-and-downloads">3. One URI split and one resolver for images and downloads</h3>
+<p><code>ImageUri</code> became <code>rinx_ast::AssetUri</code>, unchanged in behaviour and in its
+serialized form: the external-URL/project-file split and <code>resolve</code> are the same
+question for a picture and a download, and two copies could disagree about
+where <code>../shared/x</code> points. An external URL is linked as written, marked
+<code>external</code> as Sphinx marks it, and never copied or validated.</p>
+<h3 id="an-undeclared-file-fails-the-build">4. An undeclared file fails the build</h3>
+<p>Sphinx warns and shows the text unlinked. rinx fails the site’s validation
+action, as it does for an undeclared image, reporting
+<code>error: path:line:column: download.undeclared: …</code> in the shape every other
+diagnostic has — the role carries its span. The action was renamed
+<code>validate_images</code> → <code>validate_assets</code>, and now runs for <strong>every</strong> site, not
+only one that bundled images: a document naming a file in a site that declared
+none must fail too, which previously slipped through for images as well.</p>
+<h3 id="the-roles-are-found-in-the-ast-s-json">5. The roles are found in the AST’s JSON</h3>
+<p>A <code>:download:</code> can sit in any inline content — a paragraph, a title, a table
+cell, an entity section — and <code>rinx_ast::walk_nodes</code> deliberately does not
+descend into inlines. The validator therefore finds <code>DownloadReference</code>
+objects in the <code>.ast</code>’s JSON, as <code>index.rs</code>’s <code>written_reference_targets</code>
+already finds reference targets, and reads each hit back as an <code>InlineNode</code>
+so its shape is checked rather than assumed. A typed inline walker would need
+to know every place inline content lives and was not worth building for one
+caller.</p>
+<h3 id="the-markup-is-sphinx-s">6. The markup is Sphinx’s</h3>
+<p><code>&lt;a class="reference download internal" download="" href="…"&gt;</code> around a
+<code>&lt;code class="xref download docutils literal notranslate"&gt;</code> whose words are
+each a <code>&lt;span class="pre"&gt;</code>. The link text is the explicit title, else the
+target <em>as written</em>. <code>!</code> shows everything after it as the literal alone,
+linking and copying nothing, as <code>XRefRole</code> does. <code>:std:download:</code> is no role:
+Sphinx registers <code>download</code> outside its domains. There is no <code>:external:</code> form: no inventory lists a download.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p><code>:download:</code> needs a <code>downloads</code> entry in a Bazel build; <code>tests/test_download_data.sh</code>
+proves the declaration is load-bearing and that the file lands where the
+link points.</p>
+</li>
+<li><p>The live preview renders the link without checking it, as it renders an
+image: it has no bundle to check against.</p>
+</li>
+<li><p><code>docs/compatibility.rst</code> records the layout and fail-vs-warn deviations.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="026-doc-role.html">&larr; 26. The :doc: role: a document name, resolved while rendering</a>
+        <a class="next" href="028-numref-role.html">28. The :numref: role and numfig numbering &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

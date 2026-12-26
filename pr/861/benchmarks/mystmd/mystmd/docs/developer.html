@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer Guide — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="developer.html">Developer Guide</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Developer Guide"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="developer.html#architecture-underlying-a-myst-build">Architecture underlying a MyST build</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="developer.html#project-specific-concepts">Project-specific concepts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="developer.html#tools-used-in-development">Tools used in development</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="developer.html#local-development-mystmd">Local development: mystmd</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="developer.html#local-development-myst-theme">Local development: myst-theme</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="developer.html#step-debugging">Step Debugging</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="developer.html#infrastructure-we-run">Infrastructure we run</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="developer.html#how-to-make-a-release">How to make a release</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="developer.html#practices-we-follow">Practices we follow</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="developer.html#packages-in-the-mystmd-repository">Packages in the mystmd repository</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="developer.html#tips-and-tricks">Tips and tricks</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="contributing.html">&larr; Contribution Guide</a>
+        <a class="next" href="theme-developer.html">Develop a MyST Web Theme &rarr;</a>
+      </nav>
+      
+      <h1 id="developer-guide">Developer Guide</h1>
+<p>These sections help you get started with a development environment for <code>mystmd</code> and learn how to contribute to the codebase. Note that <code>mystmd</code> is written in <a href="https://www.typescriptlang.org/">TypeScript</a>.</p>
+<p>We start by discussing the project architecture, and give a birds eye view of how the various parts fit together.
+Then, we delve into the specific tools you need, and the developer workflow for each part.
+Finally, we go over requirements for contributing code back, via GitHub Pull Requests.</p>
+<a id="architecture"></a>
+<h2 id="architecture-underlying-a-myst-build">Architecture underlying a MyST build</h2>
+<p>From an author’s perspective, <code>mystmd</code> can be thought of as a tool which compiles files in <a class="reference internal" href="quickstart-myst-markdown.html">MyST Markdown format</a>,
+a variant of Markdown with several extensions, into books, articles, and websites.
+Like other such tools, it can produce static output, such as PDF, docx, or HTML.
+See <a class="reference internal" href="overview.html#overview-build-process">Overview of the MyST build process</a> for a conceptual overview.</p>
+<p>However, for a developer it is important to understand that <code>mystmd</code> consists of two parts:</p>
+<ol class="arabic period">
+<li><p>An engine that converts input documents into an AST (abstract syntax tree).</p>
+</li>
+<li><p>A renderer, that converts that AST into a given output format.</p>
+</li>
+</ol>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>Learn more about the AST
+If the AST is unfamiliar, start with the <a href="xref:spec/ast-primer" class="broken-link">AST primer</a> for a short introduction to its structure.</p>
+</div>
+<p>This model is equally applicable to exporting/converting static documents and rich web applications. Here’s a workflow for static documents:</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'mermaid'</p>
+<pre class="directive-error-source">```{mermaid}
+flowchart LR
+  subgraph "&lt;tt&gt;myst build&lt;/tt&gt;"
+  myfile.md --&gt; AST --&gt; PDF
+  end
+```</pre>
+</div>
+<p>Here’s a workflow for producing a rich web application:</p>
+<a id="diagram-app"></a>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'mermaid'</p>
+<pre class="directive-error-source">```{mermaid}
+flowchart TB
+  subgraph "myst start --headless"
+    subgraph "&lt;b&gt;Document conversion&lt;/b&gt;"
+    direction LR
+    doc[folder_of/myfile.md] --&gt; ast[AST]
+    end
+    subgraph "&lt;b&gt;Content server&lt;/b&gt;"
+    ast --&gt; content_server[serve AST on http://localhost:3100]
+    end
+  end
+  subgraph "bun run theme:book"
+    subgraph "&lt;b&gt;Theme server&lt;/b&gt;"
+    direction LR
+    theme_server[render themed content at http://localhost:3000] --&gt; content_server
+    user[User browser] --&gt; theme_server
+    end
+  end
+```</pre>
+</div>
+<p>Walking through this last example, we see that invoking <code>myst start --headless</code> converts a set of input files into an AST, and serves the resulting AST via a content server.
+The <strong>theme server</strong> is a React app that knows how to style data, which it pulls in from the content server.
+The user interacts with the React app, which may trigger new fetches from the content server.
+For what happens inside the engine at each stage of the build, see <a class="reference internal" href="developer-api.html#api-pipeline">Build pipeline</a>.</p>
+<h2 id="project-specific-concepts">Project-specific concepts</h2>
+<p><code>mystmd</code> is built on top of well known tools in the JavaScript ecosystem, such as <a href="https://github.com/syntax-tree/unist">unist</a> from <a href="https://unifiedjs.com/">unified</a>, <a href="https://github.com/syntax-tree/mdast">mdast</a>, and <a href="https://citation.js.org/">citation.js</a> for the <code>myst</code> CLI. The default MyST web themes use <a href="https://reactjs.org/">React</a>, <a href="https://remix.run/">Remix</a> (potentially <a href="https://remix.run/docs/en/main/guides/vite"><code>vite</code></a> soon), and <a href="https://tailwindcss.com/">Tailwind CSS</a> for the theme server.</p>
+<p>If you are familiar with these tools, you should not find many surprises in the codebase.</p>
+<p>That said, there are a couple of concepts used <em>only</em> in this project, that won’t be familiar. These are detailed below:</p>
+<a id="develop-renderers-themes"></a>
+<h3 id="concepts-renderers-themes-and-templates">Concepts: Renderers, themes, and templates</h3>
+<p>In the diagram above, we saw that <code>mystmd</code> produces websites by:</p>
+<ul>
+<li><p>Parsing a set of documents to an AST.</p>
+</li>
+<li><p>Transforming the AST into a resolved AST.</p>
+</li>
+<li><p>Rendering the AST into components that can be used by a template or theme.</p>
+</li>
+<li><p>Exporting into a final output by a template / theme.</p>
+</li>
+</ul>
+<p>This section describes a bit more how <strong>Rendering</strong> and <strong>Exporting</strong> work using <strong>Themes</strong> and <strong>Templates</strong>.</p>
+<p>For an introduction to themes and templates, see <a class="reference internal" href="overview.html#overview-themes">How do MyST themes and templates work?</a>. For a hands-on guide to building a web theme, read <a class="reference internal" href="theme-developer.html"><span class="doc">Develop a MyST Web Theme</span></a>. In addition, below we’ll define what a <strong>Renderer</strong> is:</p>
+<dl class="glossary">
+  <dt id="term-Renderer">Renderer</dt>
+  <dt id="term-Converts-MyST-AST-into-components-that-themes-and-templates-can-use-to-export-final-outputs.-For-example-the-myst-to-react-renderer-converts-MyST-AST-into-a-number-of-React-components-that-the-book-and-article-React-themes-use-to-generate-websites.">: Converts MyST AST into components that <a class="reference internal" href="overview.html#term-Themes"><span class="xref std std-term">themes</span></a> and <a class="reference internal" href="overview.html#term-Templates"><span class="xref std std-term">templates</span></a> can use to export final outputs. For example, the <a href="https://github.com/jupyter-book/myst-theme/tree/main/packages/myst-to-react"><code>myst-to-react</code> renderer</a> converts MyST AST into a number of React components that the <a href="https://github.com/jupyter-book/myst-theme/tree/main/themes"><code>book</code> and <code>article</code> React themes</a> use to generate websites.</dt>
+  <dd></dd>
+</dl>
+<p>For example, in the case of the <code>book</code> theme, a MyST Document engine serves MyST AST via a Content Server, the <a href="https://github.com/jupyter-book/myst-theme/tree/main/packages/myst-to-react">MyST React renderer</a> ingests that content and output React components, and the <a href="https://github.com/jupyter-book/myst-theme/tree/main/themes/book">book theme</a> converts those components into HTML outputs.</p>
+<h4 id="where-to-find-renderers-themes-and-templates">Where to find renderers, themes, and templates</h4>
+<p>MyST has multiple renderers, themes, and templates that allow it to transform MyST AST into final output formats. The MyST team maintains a few that are worth noting:</p>
+<ul>
+<li><p><a href="https://github.com/jupyter-book/mystmd"><code>github.com/jupyter-book/mystmd</code></a>: Has several out-of-the-box renderers in addition to the core document engine.</p>
+<ul>
+<li><p>A collection of Renderers, look for the <a href="https://github.com/jupyter-book/mystmd/tree/main/packages"><code>myst-to-*</code> folders in <code>mystmd/packages</code></a>. These render MyST AST into components that themes can consume.</p>
+</li>
+</ul>
+</li>
+<li><p><a href="https://github.com/jupyter-book/myst-theme"><code>github.com/jupyter-book/myst-theme</code></a>: The core React-based renderer and theme.</p>
+<ul>
+<li><p>A collection of <a href="https://github.com/jupyter-book/myst-theme/tree/main/packages">MyST Rendering Packages</a> that define various React UI components for default MyST themes to use.</p>
+</li>
+<li><p>The <a href="https://github.com/jupyter-book/myst-theme/tree/main/packages/myst-to-react">MyST React Renderer</a> generates React components out of MyST AST for use by the default MyST Themes. It provides a <code>&lt;MyST /&gt;</code> component which can render MyST AST into a React tree.</p>
+</li>
+<li><p>The source code of the <a href="https://github.com/jupyter-book/myst-theme/tree/main/themes">default MyST Themes</a>, each of which use the React renderer. These themes are built and then published at the <a href="https://github.com/myst-templates/book-theme"><code>myst-templates</code> GitHub organization</a> for consumption by users.</p>
+</li>
+<li><p>A React <a href="https://react.dev/reference/react/useContext">context</a>, named <code>ThemeContext</code> (defined <a href="https://github.com/jupyter-book/myst-theme/blob/main/packages/providers/src/theme.tsx">here in the <code>myst-theme</code> repository</a>), is used to push state deeply into the tree, without having to pass it via props.</p>
+</li>
+</ul>
+</li>
+<li><p><a href="https://github.com/myst-templates"><code>myst-templates</code></a>: An index of templates that convert rendered components into final outputs. These are similar to <em>MyST Themes</em>, but follow a more standard “template” structure to produce static outputs.</p>
+</li>
+</ul>
+<div class="admonition error">
+  <p class="admonition-title">Error</p>
+<p>to do — explain rendering</p>
+<ul>
+<li><p>describe the render loop, and how render blocks are registered</p>
+</li>
+<li><p>explain the ThemeProvider</p>
+</li>
+<li><p>explain styling</p>
+</li>
+</ul>
+</div>
+<h4 id="example-adding-an-edit-this-page-button">Example: Adding an “edit this page” button</h4>
+<p>Here’s a brief example to illustrate a common development pattern.
+Let’s say we want to add a new button to each page of the MyST Theme that includes an “edit link” for the page.</p>
+<p>To accomplish this, we need to make three contributions.</p>
+<p>First, update <a href="https://github.com/jupyter-book/mystmd"><code>jupyter-book/mystmd</code></a>, so that we can expose the “edit link” for each page as a new piece of metadata. <a href="https://github.com/jupyter-book/mystmd/pull/1804/files#diff-582c1df86d16945dd170ec211cedead020d37f750744946564f7483d08a1059bR27-R30">The main logic for adding the edit URL is here</a>.</p>
+<p>Second, update the React theme infrastructure at <a href="https://github.com/jupyter-book/myst-theme/tree/main/themes"><code>jupyter-book/myst-theme</code></a>. <a href="https://github.com/jupyter-book/myst-theme/pull/577/files">Here’s a pull request that implements this</a>. Note how it:</p>
+<ol class="arabic period">
+<li><p><a href="https://github.com/jupyter-book/myst-theme/pull/577/files#diff-9f15761b56400d627876d6a1402c47f2e463590d010256066b64dc0475fd4e99R156-R174">Defines a new React component called <code>&lt;EditLink /&gt;</code></a>.</p>
+</li>
+<li><p><a href="https://github.com/jupyter-book/myst-theme/pull/577/files#diff-9f15761b56400d627876d6a1402c47f2e463590d010256066b64dc0475fd4e99R248">Pulls the new edit URL metadata from the MyST AST</a>.</p>
+</li>
+<li><p><a href="https://github.com/jupyter-book/myst-theme/pull/577/files#diff-9f15761b56400d627876d6a1402c47f2e463590d010256066b64dc0475fd4e99R299">Adds the new <code>&lt;EditLink /&gt;</code> component to the <code>&lt;FrontMatterBlock /&gt;</code> component</a>.</p>
+</li>
+<li><p>Because the book theme and the article theme <em>already use</em> the <code>&lt;FrontMatterBlock /&gt;</code>, they inherit this functionality automatically.</p>
+</li>
+</ol>
+<a id="develop-transforms"></a>
+<h3 id="concepts-myst-transformers">Concepts: MyST Transformers</h3>
+<p>See <a class="reference internal" href="overview.html#overview-transformers">How do MyST Transformers work?</a> for a higher-level overview of transforms.
+This section provides a few concrete examples of how transforms modify the AST throughout the transforms process.</p>
+<h4 id="example-parsing-an-admonition">Example: Parsing an admonition</h4>
+<p>Let’s say you’ve got MyST Markdown that defines an admonition, like this:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{note} Here&#39;s an admonition</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<p>The result of Parsing phase will be raw MyST AST (normally, this is <code>.json</code> but we’ll show it in YAML so it is a bit more readable):</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">mystDirective</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">note</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">args</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Here&#39;s an admonition</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">admonition</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">kind</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">note</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">paragraph</span></span>
+<span class="hl-source hl-yaml">          <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">            <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">text</span></span>
+<span class="hl-source hl-yaml">              <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">value</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Here&#39;s an admonition</span></span></pre></div>
+</div>
+<p>The AST simply encodes that there’s a Directive present, with the name <code>note</code>.</p>
+<p>After initial parsing, all <strong>Directive</strong> nodes are run, triggering the <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-directives/src/admonition.ts">Admonition Directive logic</a>. This converts the <code>Directive Node</code> into an <code>Admonition Node</code>.</p>
+<p>During the <strong>transform</strong> phase, the <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-transforms/src/admonitions.ts">Admonition Transforms</a> is applied to each Admonition node. These do things like double-check that the admonition has all the necessary information to be rendered.</p>
+<p>The final output has more admonition-specific metadata defined, like <code>admonitionTitle</code>.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">admonition</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">kind</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">note</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">admonitionTitle</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">text</span></span>
+<span class="hl-source hl-yaml">          <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">value</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Note</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">paragraph</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">text</span></span>
+<span class="hl-source hl-yaml">          <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">value</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Here&#39;s an admonition</span></span></pre></div>
+</div>
+<h4 id="example-parsing-a-cross-reference">Example: Parsing a cross-reference</h4>
+<p>Let’s say you have a page that labels some content, and cross-references it elsewhere on the page:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">(label)=</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-bold hl-markdown"><span class="hl-punctuation hl-definition hl-bold hl-begin hl-markdown">**</span>A labeled paragraph<span class="hl-punctuation hl-definition hl-bold hl-end hl-markdown">**</span></span>.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">A reference to <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">my label</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#label</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+<p>The initial parse of this page creates nodes where labels are present, and treats our markdown link syntax as a regular URL.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">mystTarget</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">label</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">label</span></span>
+<span class="hl-source hl-yaml"><span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">paragraph</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">strong</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">text</span></span>
+<span class="hl-source hl-yaml">          <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">value</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">A labeled paragraph</span></span>
+<span class="hl-source hl-yaml"><span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">paragraph</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">text</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">value</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>A reference to <span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">link</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">url</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>#label<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">text</span></span>
+<span class="hl-source hl-yaml">          <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">value</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">my label</span></span></pre></div>
+</div>
+<p>During the <strong>Transformations</strong> phase, a number of <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-transforms/src/enumerate.ts">enumeration transforms</a> are run, including one that detects and resolves cross-reference links. At the end of these transforms, the AST now correctly encodes that we have a cross reference rather than a “normal” URL link. This can now be rendered into various output formats.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">paragraph</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">strong</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">text</span></span>
+<span class="hl-source hl-yaml">          <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">value</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">A labeled paragraph</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">label</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">label</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">identifier</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">label</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">html_id</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">label</span></span>
+<span class="hl-source hl-yaml"><span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">paragraph</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">text</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">value</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>A reference to <span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">crossReference</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">text</span></span>
+<span class="hl-source hl-yaml">          <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">value</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">my label</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">urlSource</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>#label<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">identifier</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">label</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">label</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">label</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">kind</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">paragraph</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">template</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Paragraph</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">resolved</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-language hl-boolean hl-yaml">true</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">html_id</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">label</span></span></pre></div>
+</div>
+<h3 id="concepts-frontmatter-inheritance">Concepts: Frontmatter inheritance</h3>
+<p>Some frontmatter fields inherit from project-level config to individual pages.
+This is controlled by the <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-frontmatter/src/page/validators.ts"><code>USE_PROJECT_FALLBACK</code> list</a>.
+To make a new field inherit from project to page, add its key to this list.</p>
+<h2 id="tools-used-in-development">Tools used in development</h2>
+<p><code>mystmd</code> is built and developed using:</p>
+<ul>
+<li><p><a href="https://bun.sh">Bun</a>, which provides a JavaScript runtime and package management;</p>
+</li>
+<li><p><a href="https://www.typescriptlang.org/">TypeScript</a> for static type checking;</p>
+</li>
+<li><p><a href="https://eslint.org/">ESLint</a> for code linting;</p>
+</li>
+<li><p><a href="https://prettier.io">Prettier</a> for code formatting; and</p>
+</li>
+<li><p><a href="https://github.com/changesets/changesets">Changesets</a> for versioning and changelogs.</p>
+</li>
+</ul>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Below you will see several <code>bun run x</code> commands.
+These are simply aliases for other commands, defined in the <a href="https://github.com/jupyter-book/mystmd/blob/main/package.json"><code>package.json</code> file</a> under “scripts”.</p>
+</div>
+<a id="developer-mystmd"></a>
+<h2 id="local-development-mystmd">Local development: <code>mystmd</code></h2>
+<p>The <code>mystmd</code> libraries and command line tools are written in <a href="https://www.typescriptlang.org/">TypeScript</a>, and require <a href="https://bun.sh">Bun</a> for local development.</p>
+<details class="admonition warning dropdown">
+  <summary class="admonition-title">Warning</summary>
+<p>Don’t use <code>mystmd-py</code> and the NPM installation at the same time</p>
+<p>The <a href="https://github.com/jupyter-book/mystmd/tree/main/packages/mystmd-py/src/mystmd_py"><code>mystmd-py</code> package</a> is a thin Python wrapper around the <code>mystmd</code> bundle that can be installed using <code>pip</code> or <code>conda</code>. If you have installed <code>mystmd</code> this way, uninstall it before using the local development instructions below.</p>
+</details>
+<p>To do local development, <a href="https://github.com/jupyter-book/mystmd">clone the repository</a>:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">git</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> clone git@github.com:jupyter-book/mystmd.git</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-cd hl-shell">cd</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> mystmd</span></span></pre></div>
+</div>
+<p>Then, install dependencies via bun.
+You need to do this each time you pull from upstream, since dependency versions may change:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">bun</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> install</span></span></pre></div>
+</div>
+<p>Now, build <code>mystmd</code>:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">bun</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> run build</span></span></pre></div>
+</div>
+<p>Optionally, you can link the built executable as your globally installed <code>mystmd</code>:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">bun</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> run link</span></span></pre></div>
+</div>
+<p>These commands allow you to use the <code>myst</code> CLI from any directory; source code changes are picked up after each <code>bun run build</code> (executed in the top-level source directory).</p>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>Windows users should use unix-like shells
+The build process uses unix commands that might not work properly on Windows.
+When building on Windows, use either WSL or a unix-like shell (such as Git Bash or MSYS2).</p>
+</div>
+<a id="local-docs-workflows"></a>
+<a id="local-docs-workflows-previewbuild"></a>
+<h3 id="local-docs-workflows-preview-build">Local docs workflows (preview/build)</h3>
+<p>To run a MyST server with your local changes and a preview of the documentation, run:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">$</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> bun run docs</span></span></pre></div>
+</div>
+<p>This builds the <code>mystmd</code> packages, and starts a live-reloading preview server.</p>
+<p>The <code>docs/</code> plugins import several <code>myst-*</code> packages as <code>workspace:*</code> dependencies, so that they build against the source versions in this repository (not against npm). If you only change the plugins in <code>docs/*.mjs</code>, you will need to rebuild the packages and restart the server.</p>
+<h2 id="local-development-myst-theme">Local development: myst-theme</h2>
+<p>The <a href="https://github.com/jupyter-book/myst-theme/"><code>myst-theme</code> README</a> provides a more detailed overview of the components of that package.</p>
+<p>There are two ways to deploy a theme (AKA React web app): as a server, or as a static build.
+Development procedures are slightly different, depending on which approach you take.</p>
+<h3 id="approach-1-theme-server">Approach 1: Theme server</h3>
+<p>Recall from the <a class="reference internal" href="#diagram-app">architecture overview</a> that <code>myst-theme</code> is a React web application. It provides theming, and requires a separate content server for data. When developing, the steps are therefore to:</p>
+<ol class="arabic period">
+<li><p>Launch a content server</p>
+</li>
+<li><p>Launch the <code>myst-theme</code> web application server (this is what you browse to)</p>
+</li>
+<li><p>Run a process to monitor changes and rebuild <code>myst-theme</code></p>
+</li>
+</ol>
+<h4 id="content-server">Content server</h4>
+<p>We need some example data to test our theme against, such as <a href="https://github.com/jupyter-book/example-landing-pages">the example landing page</a>. Clone this example content repository and start the content server:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">git</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> clone https://github.com/jupyter-book/example-landing-pages</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-cd hl-shell">cd</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> example-landing-pages</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> start<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>headless</span></span></span></pre></div>
+</div>
+<p>The <code>--headless</code> flag tells <code>myst</code> not to start a theme server; we want to do that ourselves in the next step.</p>
+<p>When you start a content server <em>without</em> a theme server, you can still “visit” the pages in your site (often on port <code>3100</code>). If you do so, you will see raw JSON and images. These represent the AST that the <em>content server</em> produces, and that a <em>theme server</em> uses to render a website (in the next step).</p>
+<h4 id="myst-theme-server">myst-theme server</h4>
+<p>We now fire up the <code>myst-theme</code> React app. This app server fetches the AST <code>JSON</code> from the content-server, then converts it to HTML, and serves it to the client where it is <a href="https://en.wikipedia.org/wiki/Hydration_(web_development)">hydrated</a>.</p>
+<p>First, clone <a href="https://github.com/jupyter-book/myst-theme/">the <code>myst-theme</code> repository</a> and install dependencies:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">git</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> clone https://github.com/jupyter-book/myst-theme/</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-cd hl-shell">cd</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> myst-theme</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">bun</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> install</span></span></pre></div>
+</div>
+<p>Then, see if you can build the package:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">bun</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> run build</span></span></pre></div>
+</div>
+<p>After the build succeeds, launch the theme server:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">bun</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> run theme:book</span></span></pre></div>
+</div>
+<p>After a while, it should tell you that the server has been started at http://localhost:3000. Browse there, and confirm that you can see the landing-page content.</p>
+<p>Each time you change the myst-theme source, you must recompile by re-running <code>bun run build</code>. This allows you to preview the changes locally.</p>
+<p>To automatically watch for changes and reload, use the following command:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">bun</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> run dev</span></span></pre></div>
+</div>
+<p>Note that you can run <code>bun run dev</code> from within any folder if you’d like to watch individual packages instead of the entire directory structure.</p>
+<h3 id="approach-2-static-build">Approach 2: Static build</h3>
+<p>No content or theme server is required for a static site build. Steps are:</p>
+<ol class="arabic period">
+<li><p>Build the theme for production</p>
+</li>
+<li><p>Point your site config to the built theme</p>
+</li>
+<li><p>Build the site statically</p>
+</li>
+</ol>
+<p>We’ll use the mystmd docs site as an example.</p>
+<p>Under the hood, <code>mystmd build --html</code> starts myst-theme as a local Remix server, fetches each route as HTML, writes the results to disk, and runs a small post-processing pass (see <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli/src/build/html/index.ts"><code>packages/myst-cli/src/build/html/index.ts</code></a>).</p>
+<h4 id="build-theme">Build theme</h4>
+<p>To build a static site against a local theme, the theme must be built as it would be for production. For that we will use the “make” target
+instead of <code>bun run</code>:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-cd hl-shell">cd</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> myst-theme</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">make</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> build-book <span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> because mystmd docs site uses the book theme</span></span></span></pre></div>
+</div>
+<p>That should produce a production ready version of the book theme under <code>.deploy/book</code>.</p>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>While debugging, it helps to work with a theme built against the “development” version of React, which results in unminimized build artifacts (ie preserving whitespace and variable/function names) and more detailed React errors and warnings. For this, tell remix to run in node “development” mode:</p>
+<div class="highlight-json notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-json"><span class="hl-comment hl-line hl-double-slash hl-js"><span class="hl-punctuation hl-definition hl-comment hl-json">//</span> Add NODE_ENV near the end of the &quot;prod:build&quot; script</span></span>
+<span class="hl-source hl-json">                      v</span>
+<span class="hl-source hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>prod:build<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span>: <span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>... &amp;&amp; NODE_ENV=development remix build<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span>,</span>
+<span class="hl-source hl-json">                      ^</span></pre></div>
+</div>
+</div>
+<h4 id="configure-site">Configure site</h4>
+<p>Building a static site against a local theme requires configuring your site’s <code>myst.yml</code> to point to the built theme’s <code>template.yml</code>. Using the mystmd docs site as
+an example:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">site</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> assuming your mystmd and myst-theme working directories are siblings</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">template</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">../../myst-theme/.deploy/book/template.yml</span></span></pre></div>
+</div>
+<p>(NOTE: This is the <em>built</em> template file, under <code>.deploy</code>, not the source template)</p>
+<h4 id="build-site">Build site</h4>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-cd hl-shell">cd</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> mystmd/docs</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">mystmd</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> build<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>html</span></span></span></pre></div>
+</div>
+<p>Then host the static site locally. An easy way is with Python’s built-in http server:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-cd hl-shell">cd</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> _build/html</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">python3</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"><span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>m</span> http.server  <span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> serves on port 8000 by default</span></span></span></pre></div>
+</div>
+<p>Finally, browse the site at <a href="http://localhost:8000">http://localhost:8000</a>.</p>
+<h2 id="step-debugging">Step Debugging</h2>
+<p>Sometimes the trusty <code>console.log</code> (aka print statement) is not sufficient for your debugging needs. In more involved situations, a proper step debugger can be your friend.
+You may have used Firefox or Chrome developer tools to debug in-browser code by adding the <code>debugger</code> keyword into your javascript source.
+But what about code that runs in node engine on the server?
+Chrome and Firefox dev tools can <em>also</em> debug server-side javascript. To do this, node must be invoked with the <code>--inspect</code>
+or <code>--inspect-brk</code> comand-line option. That will cause the node process to open a socket listening for a debugger to connect. If “inspect-brk” is used
+(vs “inspect”), then the process will immediately pause, awaiting a debugger connection. The <code>debugger</code> keyword in source will only pause the program if a
+debugger is connected when that keyword is reached.</p>
+<p>To connect to an awaiting node debug socket, enter into the browser address bar:</p>
+<ul>
+<li><p>Firefox: <code>about:debugging</code>, or</p>
+</li>
+<li><p>Chrome: <code>chrome://inspect</code></p>
+</li>
+</ul>
+<p>That opens a debugger control panel in the browser which should list your awaiting node process as available to connect to (if it has been correctly invoked).
+(NOTE: other browsers and IDEs can also connect as debug inspectors - see Inspector Clients reference below)</p>
+<p>In most cases we don’t call <code>node</code> directly, so there is no easy way to add those options to a shell invocation.
+Instead, a script can be defined with environment variable <code>NODE_OPTIONS=--inspect</code> (or “–inspect-brk”) set in an appropriate spot (example follows).</p>
+<h3 id="debug-myst-theme-service">Debug myst-theme service</h3>
+<p>For example, to debug myst-theme’s book theme running as a dynamic application server, alter the scripts like so:</p>
+<div class="highlight-json notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-json"><span class="hl-comment hl-line hl-double-slash hl-js"><span class="hl-punctuation hl-definition hl-comment hl-json">//</span> add NODE_OPTIONS</span></span>
+<span class="hl-source hl-json"><span class="hl-comment hl-line hl-double-slash hl-js"><span class="hl-punctuation hl-definition hl-comment hl-json">//</span>                                                                                    v</span></span>
+<span class="hl-source hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>dev<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span>: <span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>bun run dev:copy &amp;&amp; bun run build:thebe &amp;&amp; concurrently <span class="hl-constant hl-character hl-escape hl-json">\&quot;</span>bun run dev:css<span class="hl-constant hl-character hl-escape hl-json">\&quot;</span> <span class="hl-constant hl-character hl-escape hl-json">\&quot;</span>NODE_OPTIONS=--inspect-brk remix dev<span class="hl-constant hl-character hl-escape hl-json">\&quot;</span><span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span>,</span></pre></div>
+</div>
+<p>Now remove the turbo “–parallel” option, because when turbo runs the theme server in “parallel” (ie multiprocess) mode, each process will attempt to open its own debug socket on the same port, with all but the first failing.
+Then your debugger will only connect to the one that succeeded, with no guarantee any subsequent web request will hit the one process connected to the debugger.</p>
+<div class="highlight-json notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-json"><span class="hl-comment hl-line hl-double-slash hl-js"><span class="hl-punctuation hl-definition hl-comment hl-json">//</span> remove the --parallel option</span></span>
+<span class="hl-source hl-json"><span class="hl-comment hl-line hl-double-slash hl-js"><span class="hl-punctuation hl-definition hl-comment hl-json">//</span>                           v</span></span>
+<span class="hl-source hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>theme:book<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span>: <span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>turbo run dev --filter=&#39;./themes/book&#39;<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span>,</span></pre></div>
+</div>
+<h3 id="debug-static-myst-theme">Debug static myst-theme</h3>
+<p>To debug myst-theme running server-side in service of a static build:</p>
+<p><strong>TBD</strong></p>
+<h3 id="debug-a-mystmd-subpackage-test-suite">Debug a mystmd subpackage test suite</h3>
+<p>This requires a handful of options to be passed to vitest to ensure it runs in a single process. For example, to connect a step debugger to a running <code>myst-transforms</code> test:</p>
+<div class="highlight-json notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>test<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span>: <span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>vitest --inspect-brk --pool threads --poolOptions.threads.singleThread --no-file-parallelism run<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span>,</span></pre></div>
+</div>
+<h3 id="debugging-references">Debugging references</h3>
+<ul>
+<li><p><a href="https://nodejs.org/en/learn/getting-started/debugging#inspector-clients">Node Inspector Clients</a></p>
+</li>
+</ul>
+<h2 id="infrastructure-we-run">Infrastructure we run</h2>
+<a id="myst-api-server"></a>
+<h3 id="the-myst-api-server">The MyST API server</h3>
+<p>We run a lightweight server at <a href="https://api.mystmd.org/"><code>api.mystmd.org</code></a> to help users resolve and download templates. The code for this exists at <a href="https://github.com/myst-templates/templates">the <code>myst-templates/templates</code> repository</a>.</p>
+<p>For example, to get a list of template types (i.e. the available output types) you can <code>GET</code> this URL:</p>
+<p>https://api.mystmd.org/templates</p>
+<p>And to see a list of available templates that can be resolved for Typst, you can <code>GET</code> this URL:</p>
+<p>https://api.mystmd.org/templates/typst</p>
+<a id="howto-release"></a>
+<h2 id="how-to-make-a-release">How to make a release</h2>
+<p>Here are the basic steps to follow for any project:</p>
+<ol class="arabic period">
+<li><p><a class="reference internal" href="#release-coordination">Coordinate the release with the team</a>.</p>
+</li>
+<li><p>Publish the release in the package repository for the tool. For example:</p>
+<ul>
+<li><p><a class="reference internal" href="#release-mystmd">How to publish a release of <code>mystmd</code></a>.</p>
+</li>
+<li><p><a class="reference internal" href="#release-myst-theme">How to publish a release of <code>myst-theme</code></a>.</p>
+</li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#release-github">Confirm that GitHub made a release</a>.</p>
+</li>
+<li><p>(optionally) <a class="reference internal" href="#release-share">Create and share a blog post</a>.</p>
+</li>
+</ol>
+<a id="release-coordination"></a>
+<h3 id="coordinating-the-release-with-the-team">Coordinating the release with the team</h3>
+<p>We use the <a href="https://discord.com/channels/1083088970059096114/1384242935645737141"><code>#release_coordination</code></a> Discord channel to coordinate and collaborate on releases.
+This is a way to generate excitement and get any last-second work in before shipping.
+It also gives others a heads-up that some new functionality is about to go live.</p>
+<h3 id="publish-a-release-for-the-repository">Publish a release for the repository</h3>
+<p>When you publish a release, you upload a new version of the tool for package managers to use. The specifics depend on the toolchain for your package (in particular, it is different for Python vs. JavaScript tools). Here are a few specifics for the <code>mystmd</code> repository.</p>
+<a id="release-mystmd"></a>
+<h4 id="publish-a-mystmd-release-to-npm-pypi-and-conda">Publish a <code>mystmd</code> release to NPM, PyPI and Conda</h4>
+<p><code>mystmd</code> is published to NPM via a GitHub Action. Here’s how to publish a release.</p>
+<ul>
+<li><p><strong>Find the changesets PR</strong>. This contains a list of the version updates that will be included with this release. <a href="https://github.com/jupyter-book/mystmd/pull/1896">Here’s an example of a release PR</a>.</p>
+</li>
+<li><p>Review the changeset PR.</p>
+<ul>
+<li><p>Ensure that either <code>mystmd</code> or <code>myst-cli</code> is in the changesets.
+Or, ensure you are intentionally <strong>not</strong> releasing <code>mystmd</code> (this generally shouldn’t happen), in which case the python and release notes are expected to fail.
+See <a class="reference internal" href="#changesets-myst-cli">What if changesets doesn’t bump mystmd or myst-cli?</a> for more explanation.</p>
+</li>
+<li><p>Ensure that private or non-existent packages like docs, etc. are not in the changesets (these will cause an early failure)</p>
+</li>
+<li><p>Ensure that there are no <strong>new</strong> myst packages that need to be published (see <a class="reference internal" href="#release-new-package">Publishing a new NPM package for the first time</a>)</p>
+</li>
+</ul>
+</li>
+<li><p><strong>Merge the changesets PR</strong>. After merging that PR, <a href="https://github.com/jupyter-book/mystmd/blob/main/.github/workflows/release.yml">this GitHub action will make a release</a>.</p>
+<ul>
+<li><p>It calls <code>bun run version</code> to generate the changelog (to review the changelog, you can run that command locally too).</p>
+</li>
+<li><p>It then publishes the updated packages to the <a href="https://www.npmjs.com/package/mystmd"><code>mystmd</code> npm registry</a> (it calls <code>bun run publish:ci</code>, which calls <code>changeset publish</code>).</p>
+</li>
+<li><p>It creates multiple git version tags (which you’ll use in making the GitHub release).</p>
+</li>
+<li><p>It releases to PyPI</p>
+</li>
+<li><p>The release notes are created automatically based on the <code>mystmd@v...</code> tag</p>
+</li>
+</ul>
+</li>
+<li><p>Confirm that NPM, PyPI versions are released and a GitHub release has been made. Once this happens and there are no errors, you’re done!</p>
+</li>
+<li><p>A short time later, a Conda PR is opened automatically and needs to be merged.</p>
+</li>
+</ul>
+<h4 id="fixing-errors-during-a-release">Fixing errors during a release</h4>
+<p>Ask for help in the <a href="https://discord.com/channels/1083088970059096114/1384242935645737141"><code>#release_coordination</code> Discord channel</a>. The exact fix will depend where in the automated release things broke. Some tips:</p>
+<ul>
+<li><p>In general, do not revert a release PR, instead fix the errors (permissions, etc. with NPM/tokens) and merge any necessary fixes to <code>main</code>.</p>
+</li>
+<li><p>A <code>mystmd</code> tag at the right version is necessary for the release notes to run</p>
+</li>
+<li><p>A PyPI release is only triggered if there is a release triggered by NPM</p>
+</li>
+<li><p>Partial NPM releases (e.g. due to permission failures or token access) can be rerun <strong>without</strong> a new changeset. In this case you can:</p>
+<ul>
+<li><p>update the token/connection and rerun the action</p>
+</li>
+<li><p>fix a <code>package.json</code> (e.g. add a git trusted publisher), merge to main, and add a tag for <code>mystmd</code> (<code>git tag mystmd@M.m.p</code>, for the release notes) if that package isn’t being re-released</p>
+</li>
+</ul>
+</li>
+<li><p>A new NPM package has been created but not created or linked:</p>
+<ul>
+<li><p>Create the package, add <code>ebp-bot</code> to it, setup trusted publishing in NPM.</p>
+</li>
+</ul>
+</li>
+</ul>
+<a id="release-new-package"></a>
+<h4 id="publishing-a-new-npm-package-for-the-first-time">Publishing a new NPM package for the first time</h4>
+<p>If a PR introduces a new package, you must publish it to NPM manually before merging the changesets PR.
+For example, <a href="https://github.com/jupyter-book/mystmd/pull/2602">PR #2602</a> and its <a href="https://github.com/jupyter-book/myst-theme/pull/795">myst-theme counterpart</a> added the new <code>anywidget</code> package.</p>
+<p>Before proceeding, ask about this in <a href="https://discord.com/channels/1083088970059096114/1384242935645737141"><code>#release_coordination</code> Discord channel</a> and ensure that we are (a) about to make a release; and (b) there are no last-minute changes to the package name. Creating a new NPM package cannot be undone and packages cannot be renamed.</p>
+<p>Steps to publish a new package:</p>
+<ol class="arabic period">
+<li><p><strong>Build and test the package</strong> to confirm it works as expected.</p>
+</li>
+<li><p><strong>Set the version to <code>0.0.0</code></strong> in the package’s <code>package.json</code>. Changesets will overwrite this on the first automated release.</p>
+</li>
+<li><p><strong>Publish the package</strong> manually with public access:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">npm</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> publish<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>access</span><span class="hl-keyword hl-operator hl-assignment hl-option hl-shell">=</span>public</span></span></pre></div>
+</div>
+</li>
+<li><p><strong>Set up <a href="https://docs.npmjs.com/trusted-publishers">trusted publishing</a></strong> in the NPM admin so that GitHub Actions can publish future releases automatically.</p>
+</li>
+<li><p><strong>Add <code>ebp-bot</code> as a maintainer</strong> on the NPM package page. This is not needed if the package belongs to a team (e.g., <code>@myst-theme</code>).</p>
+</li>
+<li><p><strong>Announce the new package</strong> in the <a href="https://discord.com/channels/1083088970059096114/1384242935645737141"><code>#release_coordination</code> Discord channel</a> so the team is aware and comment on the relevant GitHub Release PR that this package has been created.</p>
+</li>
+</ol>
+<a id="release-myst-theme"></a>
+<h4 id="publish-a-release-of-myst-theme">Publish a release of <code>myst-theme</code></h4>
+<p>The process for releasing <code>myst-theme</code> infrastructure is similar to the release process for <code>mystmd</code>. Here’s a brief overview:</p>
+<ul>
+<li><p><strong>Find the changesets PR</strong> in <code>myst-theme</code>, similar to <a class="reference internal" href="#release-mystmd">the <code>mystmd</code> release process</a>.
+<a href="https://github.com/jupyter-book/myst-theme/pull/574">Here’s an example PR in <code>myst-theme</code></a>.</p>
+</li>
+<li><p><strong>Merge the changesets PR</strong>. This will trigger the release process by running our release action.</p>
+</li>
+<li><p><strong>Check the GitHub Workflow to see if it completes</strong>. Go to the <a href="https://github.com/jupyter-book/myst-theme/actions"><code>myst-theme</code> workflows page</a> to track its progress.</p>
+<ul>
+<li><p>The action will build the latest version of the theme infrastructure.</p>
+</li>
+<li><p>It updates the template files in the <a href="https://github.com/myst-templates"><code>myst-templates</code> GitHub organization</a>.</p>
+</li>
+<li><p><a href="https://github.com/jupyter-book/myst-theme/blob/8283e4505fdb418355ca25ae114ba7bea3cec956/.github/workflows/release.yml#L39-L50">Here are the lines that update this template</a>.</p>
+</li>
+<li><p><a href="https://github.com/jupyter-book/myst-theme/actions/runs/15005221275">Here’s an example run of this workflow</a>.</p>
+</li>
+</ul>
+</li>
+<li><p>Confirm that a GitHub release has been made. Once this happens and there are no errors, you’re done!</p>
+</li>
+</ul>
+<a id="release-github"></a>
+<h3 id="automated-releases-on-github">Automated releases on GitHub</h3>
+<p>After a successful NPM release, our <a href="https://github.com/jupyter-book/mystmd/blob/main/.github/workflows/publish-github-release.yml"><code>release.yml</code> workflow</a> will automatically create a new GitHub Release.
+The release notes are generated using <a href="https://github.com/cheukting/github-activity"><code>github-activity</code></a> and include a summary of all merged PRs and commits since the previous release.</p>
+<p><strong>Maintainers are encouraged to review the new GitHub Release and edit the description as needed.</strong>
+For example, you may want to add an executive summary, highlight important changes, or clarify upgrade instructions for users.</p>
+<p>You can find the latest releases at: https://github.com/jupyter-book/mystmd/releases</p>
+<a id="release-docs"></a>
+<h3 id="update-documentation">Update documentation</h3>
+<p><strong>For tools hosted at mystmd.org</strong>: when we make a release of <code>mystmd</code>, the MyST documentation is automatically updated via <a href="https://github.com/jupyter-book/mystmd/blob/main/.github/workflows/docs.yml">this GitHub Workflow</a>. You can also trigger a manual release by following <a class="reference internal" href="contribute-docs.html#docs-update-mystmd-org">How to update the live website at mystmd.org</a>.</p>
+<p><strong>For most other tools</strong>, the documentation should auto-update with new releases (e.g., via a GitHub action).</p>
+<a id="release-share"></a>
+<h3 id="create-and-share-a-blog-post">Create and share a blog post</h3>
+<p>Feel free to use the blog to post release notes as well.
+This should be as simple and quick as possible, don’t over-think it. Here are some simple steps:</p>
+<ol class="arabic period">
+<li><p>Copy and paste the <a href="#release:notes" class="broken-link">release notes you generated</a> into a new file <a href="https://github.com/jupyter-book/blog">on our blog repository</a>.</p>
+</li>
+<li><p>Use the following YAML header metadata for the post:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">date</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">&lt;release-date&gt;</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">author</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">The Jupyter Book Team</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">&lt;title from GitHub release&gt;</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">tags</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">release</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">&lt;content from GitHub release&gt;</span></span></pre></div>
+</div>
+</li>
+<li><p>Self-merge the blog post.</p>
+</li>
+</ol>
+<p>Feel free to celebrate new releases and share the news publicly so that others know about new enhancements in our projects.</p>
+<p><strong>Spaces to publicize releases</strong>. Here are a few places that are worth sharing (you can just copy/paste the same text into each):</p>
+<ul>
+<li><p><a href="https://discord.mystmd.org/">The MyST Discord</a></p>
+</li>
+<li><p><a href="https://https://jupyter.zulipchat.com">The Jupyter Zulip Forum</a></p>
+</li>
+<li><p><a href="https://discourse.jupyter.org">The Jupyter Discourse</a></p>
+</li>
+<li><p>Social media spaces of your choosing.</p>
+</li>
+</ul>
+<h2 id="practices-we-follow">Practices we follow</h2>
+<h3 id="build-system">Build system</h3>
+<p>We use <a href="https://turborepo.com/">Turbo</a> to manage our testing and build system.</p>
+<a id="developer-testing"></a>
+<h3 id="testing">Testing</h3>
+<p>We use <a href="https://vitest.dev/guide/">vitest</a> for all tests in <code>mystmd</code>.</p>
+<h4 id="how-to-run-the-test-suite">How to run the test suite</h4>
+<p>First <a class="reference internal" href="#developer-mystmd">install <code>mystmd</code> locally</a>.</p>
+<p>Then, run the test suite using:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">bun</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> run test</span></span></pre></div>
+</div>
+<p>If you are working in a particular package, change your working directory to that specific package, and run the tests there.</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-cd hl-shell">cd</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> packages/myst-cli</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">bun</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> run test</span></span></pre></div>
+</div>
+<p>To run in “watch mode” (runs each time a change is saved), use:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">bun</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> run test:watch</span></span></pre></div>
+</div>
+<p>To run a single test by matching its title, first change the working directory to the package where the test exists. For example:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-cd hl-shell">cd</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> packages/mystmd</span></span></pre></div>
+</div>
+<p>Then run the test command like so:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">bun</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> run test<span class="hl-keyword hl-operator hl-end-of-options hl-shell"> --</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> -t <span class="hl-string hl-quoted hl-double hl-shell"><span class="hl-punctuation hl-definition hl-string hl-begin hl-shell">&quot;</span>Basic tex build<span class="hl-punctuation hl-definition hl-string hl-end hl-shell">&quot;</span></span></span></span></pre></div>
+</div>
+<p>For integration test titles, see <code>packages/mystmd/tests/exports.yml</code>.</p>
+<h4 id="types-of-tests">Types of tests</h4>
+<p>There are two types of tests in the <code>mystmd</code> repository:</p>
+<p><strong>Unit Tests</strong> - are attached to each sub-package in the <code>packages/</code> directory. These use <a href="https://vitest.dev/"><code>vitest</code></a> for basic functionality within each package. They have files like <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli/src/config.spec.ts"><code>config.spec.ts</code></a>.</p>
+<p><strong>Integration Tests</strong> - Test the entire <code>mystmd</code> build workflow. Here’s how it works:</p>
+<ul>
+<li><p><code>packages/mystmd/tests/endToEnd.spec.ts</code> runs a build from end to end, similar to the <code>vitest</code> tests above.</p>
+</li>
+<li><p><code>packages/mystmd/tests/exports.yml</code> contains several integration tests - each one points to a build configuration (a folder in <code>packages/mystmd/tests/</code>) and compares expected to generated outputs.</p>
+</li>
+</ul>
+<h3 id="linting">Linting</h3>
+<p>When contributing code, continuous integration will run linting and formatting on your pull request.
+You can also run <code>bun run lint</code> and <code>bun run lint:format</code> locally to catch errors early. To automate that process for each commit, install the git pre-commit hook: <code>bun run install-pre-commit</code>.[^uninstall-pre-commit]
+If you are using the VSCode editor, it can be setup to show changes in real time and fix formatting issues on save (extensions: <a href="https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint">eslint</a> and <a href="https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode">prettier</a>).</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^uninstall-pre-commit]: Uninstall the pre-commit hook with `git config --unset core.hooksPath`.</pre>
+</div>
+<p>Running in live-changes mode: depending on the package you are working in we have also setup live changes which can be faster than the <code>bun run build</code>; this can be run using <code>bun run dev</code>. If your changes aren’t showing up, use <code>bun run build</code> as normal.</p>
+<h3 id="versioning-and-changesets">Versioning and changesets</h3>
+<p>We use <a href="https://github.com/changesets/changesets">changesets</a> for tracking changes to packages and updating versions.
+To learn about changesets, see <a href="https://github.com/changesets/changesets/blob/main/docs/intro-to-using-changesets.md">this introductory guide to changesets</a>.
+We use this <a href="https://github.com/changesets/action"><code>changesets</code> GitHub Action</a> when we publish a release.</p>
+<p>Before submitting your Pull Request, please add a changeset using <code>bun run changeset</code>, which will ask you questions about the package and ask for a brief description of the change.
+Commit the changeset file to the repository as a part of your pull request.
+You can use <code>bun run version</code> to preview the generated changelog.</p>
+<p>Our current versioning procedure is a little loose compared to strict semantic versioning; as <code>mystmd</code> continues to mature, this policy may need to be updated.
+For now, we try to abide by the following rules for version bumps:</p>
+<ul>
+<li><p><strong>major</strong>: Backward incompatible change to the underlying supported MyST data. These would be cases where a non-developer MyST user’s project or site built with major version <em>N</em> would not work with major version <em>N+1</em>. Currently, we never intentionally make these changes.</p>
+</li>
+<li><p><strong>minor</strong>: Backward incompatible change to the JavaScript API, for example, changing the call signature or deleting an exported function. These can be a headache for developers consuming MyST libraries, but they do not break MyST content.</p>
+</li>
+<li><p><strong>patch</strong>: For now, everything else is a patch: bug fixes, new features, refactors. This means some patch releases have a huge, positive impact on users and other patch releases are basically invisible.</p>
+</li>
+</ul>
+<a id="changesets-myst-cli"></a>
+<h4 id="what-if-changesets-doesnt-bump-mystmd-or-myst-cli">What if changesets doesn’t bump <code>mystmd</code> or <code>myst-cli</code>?</h4>
+<p>The auto-generated changesets release PR must list at least one changeset that bumps <code>mystmd</code> or <code>myst-cli</code>, or its CI will fail.
+This is because we <em>almost always</em> want to release a new <code>mystmd</code> on merge, which only happens if one of these is bumped.</p>
+<p>If you merge the changesets PR when neither is bumped, the release job of <code>mystmd-py</code> to PyPI will fail, and a GitHub release won’t be made for the repository.
+The packages that we <em>did update</em> will still be uploaded to NPM.
+Here’s an example of this happening: <a href="https://github.com/jupyter-book/mystmd/issues/2857">mystmd#2857</a>.</p>
+<p><strong>You can still merge the Changesets PR if you want!</strong>
+If you intentionally don’t want a <code>mystmd</code> bump on this release, override the failing check and merge the release PR anyway.
+NPM still publishes everything else, and the PyPI and GitHub release jobs are an expected failure with nothing to fix afterwards.</p>
+<h2 id="packages-in-the-mystmd-repository">Packages in the mystmd repository</h2>
+<p>All packages used to build <code>mystmd</code> live in the <a href="https://github.com/jupyter-book/mystmd">https://github.com/jupyter-book/mystmd</a> repository.</p>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p><code>myst-theme</code> is <em>not</em> part of the <code>mystmd</code> package, and lives at https://github.com/jupyter-book/myst-theme.</p>
+</div>
+<p>These packages are <a href="https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c">ESM modules</a>[^ESM], written in <a href="https://www.typescriptlang.org/">TypeScript</a>, and live at https://github.com/jupyter-book/mystmd/tree/main/packages.</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^ESM]: ESM modules are imported using the JavaScript `import` syntax, and cannot be used with CommonJS `require()`.</pre>
+</div>
+<p><strong>Command Line Tools:</strong></p>
+<ul>
+<li><p><code>mystmd</code>: provides CLI functionality for <code>myst start</code>.</p>
+</li>
+<li><p><code>mystmd-py</code>: a Python wrapper around <code>mystmd</code>, which makes it easy to install the tool in a Python environment. It should not be used for development.</p>
+</li>
+</ul>
+<p><strong>Core Packages:</strong></p>
+<ul>
+<li><p><code>myst-cli</code>: provides CLI functionality for <code>mystmd</code>. It does not export the CLI directly.</p>
+</li>
+<li><p><code>jtex</code>: a templating library (<a href="https://mystmd.org/jtex">see docs</a>).</p>
+</li>
+<li><p><code>myst-frontmatter</code>: definitions and validation for scientific authorship/affiliation frontmatter (<a href="https://mystmd.org/guide/frontmatter">see docs</a>).</p>
+</li>
+<li><p><code>myst-config</code>: validation and reading of configuration files.</p>
+</li>
+<li><p><code>myst-templates</code>: types and validation for templates (LaTeX, web, and word).</p>
+</li>
+</ul>
+<p><strong>Markdown Parsing</strong></p>
+<p>MyST parsing builds on the <a href="https://github.com/markdown-it/markdown-it">markdown-it</a> parser.
+<code>markdown-it</code> handles “standard” syntax (paragraphs, bold, links, etc), and <code>markdown-it-myst</code> adds rules for MyST-specific syntax (e.g., roles and directives).
+The MyST engine first uses <code>markdown-it</code> to parse raw text into tokens, and then <code>myst-parser</code> converts them into the MyST AST (using <a href="https://github.com/syntax-tree/mdast">mdast</a>).</p>
+<ul>
+<li><p><code>markdown-it-myst</code>: markdown-it plugin to handle tokenizing roles and directives.</p>
+</li>
+<li><p><code>myst-directives</code>: core directives for MyST.</p>
+</li>
+<li><p><code>myst-roles</code>: core roles for MyST.</p>
+</li>
+<li><p><code>myst-parser</code>: converts the markdown-it token stream to MyST AST.</p>
+</li>
+</ul>
+<p><strong>Readers</strong></p>
+<ul>
+<li><p><code>tex-to-myst</code>: convert LaTeX to MyST AST.</p>
+</li>
+<li><p><code>jats-to-myst</code>: convert JATS XML, a standard for representing papers, to MyST AST.</p>
+</li>
+</ul>
+<p><strong>Transformers</strong></p>
+<ul>
+<li><p><code>myst-transforms</code>: transformations for use with MyST AST to transform, e.g., links, citations, cross-references, and admonitions (see here for more <a class="reference internal" href="#develop-transforms">information</a>).</p>
+</li>
+</ul>
+<p><strong>Export Tools</strong></p>
+<ul>
+<li><p><code>myst-to-docx</code>: convert MyST documents to MS Word format.</p>
+</li>
+<li><p><code>myst-to-jats</code>: convert MyST to JATS, for use in scientific archives.</p>
+</li>
+<li><p><code>myst-to-tex</code>: convert MyST to LaTeX, to be used in combination with our <a href="https://mystmd.org/jtex">jtex</a> template compiler, to create stand alone LaTeX documents.</p>
+</li>
+<li><p><code>myst-to-html</code>: convert MyST to HTML.</p>
+</li>
+</ul>
+<p><strong>Extensions:</strong></p>
+<ul>
+<li><p><code>myst-ext-card</code>: Card directives.</p>
+</li>
+<li><p><code>myst-ext-grid</code>: Grid directives.</p>
+</li>
+<li><p><code>myst-ext-tabs</code>: Tab directives.</p>
+</li>
+<li><p><code>myst-ext-reactive</code>: Reactive directives.</p>
+</li>
+</ul>
+<p><strong>Miscellaneous:</strong></p>
+<ul>
+<li><p><code>myst-common</code>: common utilities for working with ASTs.</p>
+</li>
+<li><p><code>myst-spec</code>: JSON Schema that defines the MyST AST.</p>
+</li>
+<li><p><code>myst-spec-ext</code>: temporary development extensions to <code>myst-spec</code>.</p>
+</li>
+<li><p><code>citation-js-utils</code>: utility functions to deal with citations.</p>
+</li>
+<li><p><code>myst-cli-utils</code>: shared utils between jtex, and myst-cli.</p>
+</li>
+<li><p><code>simple-validators</code>: validation utilities, that print all sorts of nice warnings.</p>
+</li>
+</ul>
+<h2 id="tips-and-tricks">Tips and tricks</h2>
+<h3 id="grepping-the-codebase">Grepping the codebase</h3>
+<p>While developing, there are a lot of build artifacts lying around,
+making grepping the code harder than it needs to be. Assuming you
+have
+<a href="https://github.com/BurntSushi/ripgrep?tab=readme-ov-file#installation">ripgrep</a>
+or a compatible alternative installed, you can define a customized
+“myst grep” in your shell config (<code>~/.zshrc</code>, <code>~/.bashrc</code>, etc.):</p>
+<div class="highlight-sh notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-alias hl-shell">alias</span> <span class="hl-entity hl-name hl-function hl-alias hl-shell">mg</span><span class="hl-keyword hl-operator hl-assignment hl-shell">=</span><span class="hl-string hl-unquoted hl-shell"><span class="hl-string hl-quoted hl-double hl-shell"><span class="hl-punctuation hl-definition hl-string hl-begin hl-shell">&quot;</span>rg --exclude-dir=build --exclude-dir=_build -g &#39;!*.js&#39; -g &#39;!tailwind.css&#39;<span class="hl-punctuation hl-definition hl-string hl-end hl-shell">&quot;</span></span></span></span></span></pre></div>
+</div>
+<p>Most notably, this excludes <code>.js</code> files, which are generated from TypeScript.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="contributing.html">&larr; Contribution Guide</a>
+        <a class="next" href="theme-developer.html">Develop a MyST Web Theme &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
