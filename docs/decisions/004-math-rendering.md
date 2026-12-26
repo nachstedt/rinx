@@ -63,6 +63,10 @@ must keep agreeing here; a future `math-core` bump may move both again.
 equation's source with the message as a tooltip, so a page with broken LaTeX
 still shows what its author wrote instead of dropping the content.
 
+rinx has since written that element itself (`refused_latex`): `math-core` is
+given the LaTeX with the alignment environments added to it, and would show those
+too.
+
 ### rinx owns equation numbering, not `math-core`
 
 `math-core` has its own equation counter, reachable via
