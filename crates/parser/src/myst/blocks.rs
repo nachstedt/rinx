@@ -53,6 +53,9 @@ pub(crate) fn parse_markdown_blocks(
         config,
         faults,
     } = read_page_head(&document.blocks, ctx);
+    if let Some(config) = &config {
+        state.set_page_config(config);
+    }
     let page_ctx = config.as_ref().map(|config| ctx.with_page_myst(config));
     let ctx = page_ctx.as_ref().unwrap_or(ctx);
     let own_options = block_options(ctx);

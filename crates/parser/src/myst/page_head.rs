@@ -4,8 +4,10 @@
 //! They apply to the whole page, the lines above them included, so they are read
 //! before anything is lowered (MyST-Parser's `merge_file_level`).
 
+use std::ops::Range;
+
 use rinx_ast::DiagnosticCode;
-use rinx_markdown::{Block, BlockKind, FrontMatter, Text, ZeroBasedPosition};
+use rinx_markdown::{Block, BlockKind, FrontMatter, Options, Text, ZeroBasedPosition};
 use rinx_template::TemplateValue;
 
 use super::front_matter::{Refusal, field_name, place_in};
@@ -20,6 +22,37 @@ pub(super) const SETTINGS_KEY: &str = "myst";
 /// The key that may stand beside [`SETTINGS_KEY`] instead of under it, from a
 /// time when MyST-Parser had no such key.
 pub(super) const SUBSTITUTIONS_KEY: &str = "substitutions";
+
+/// The lines between the dashes of the front matter that `text`, a page in
+/// Markdown, starts with, counted from 0, or `None` where it has none.
+///
+/// Without its closing dashes it is none to the grammar. Here it then runs to
+/// the first blank line, as an editor asks while it is being written.
+#[must_use]
+pub fn front_matter_lines(text: &str) -> Option<Range<usize>> {
+    if !text.starts_with("---") {
+        return None;
+    }
+    closed_front_matter_lines(text).or_else(|| {
+        let written = text.lines().take_while(|line| !line.trim().is_empty());
+        let written: Vec<&str> = written.collect();
+        closed_front_matter_lines(&format!("{}\n---\n", written.join("\n")))
+    })
+}
+
+/// [`front_matter_lines`] of a text as it is.
+fn closed_front_matter_lines(text: &str) -> Option<Range<usize>> {
+    let text = rinx_markdown::normalize(text);
+    let document = rinx_markdown::parse(&text, &Options::myst(1));
+    let block = document.blocks.first()?;
+    let BlockKind::FrontMatter(FrontMatter { closing, .. }) = &block.kind else {
+        return None;
+    };
+    let end = closing
+        .as_ref()
+        .map_or(block.lines.end, |closing| closing.line);
+    Some(block.lines.start + 1..end)
+}
 
 /// The front matter of a page, or nothing for a text that has none.
 #[derive(Default)]
@@ -253,6 +286,24 @@ mod tests {
     use super::*;
     use crate::document_head::DocumentHead;
     use crate::{AnchorDepth, SlugPreset, load_parser_config};
+
+    #[test]
+    fn test_front_matter_lines_are_those_between_the_dashes() {
+        // Given
+        let cases = [
+            ("---\na: 1\nb: 2\n---\ntext\n", Some(1..3)),
+            ("---\n---\n", Some(1..1)),
+            ("---\na: 1\n", Some(1..2)),
+            ("---\na: 1\n\ntext\n", Some(1..2)),
+            ("text\n---\na: 1\n---\n", None),
+            ("", None),
+        ];
+
+        for (text, lines) in cases {
+            // When / Then
+            assert_eq!(front_matter_lines(text), lines, "{text:?}");
+        }
+    }
 
     /// The settings that a page of a library with `heading_anchors = 2` has
     /// with the front matter `yaml`, and what is wrong with them and where.

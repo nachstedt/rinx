@@ -52,6 +52,11 @@ pub(super) const EXTENSIONS_READ: [(&str, Syntax); 17] = [
     ("tasklist", Syntax::NONE.with(Feature::TaskList)),
 ];
 
+/// The names of the extensions rinx has: what `enable_extensions` may list.
+pub fn myst_extension_names() -> impl Iterator<Item = &'static str> {
+    EXTENSIONS_READ.into_iter().map(|(name, _)| name)
+}
+
 /// The syntax that the extensions named in `setting` add, or `None` when it
 /// holds no names. What is wrong goes to `report`, with its place.
 pub(super) fn read_extensions<P: Copy>(
@@ -229,6 +234,16 @@ mod tests {
 
         // Then
         assert_eq!(part, "config:");
+    }
+
+    #[test]
+    fn test_myst_extension_names_are_those_that_can_be_enabled() {
+        // When
+        let names: Vec<&str> = myst_extension_names().collect();
+
+        // Then
+        assert_eq!(names.len(), EXTENSIONS_READ.len());
+        assert!(names.contains(&"colon_fence"));
     }
 
     #[test]

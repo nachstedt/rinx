@@ -64,6 +64,7 @@ mod test_support;
 pub(crate) use attributes::quoted_attribute;
 pub(crate) use blocks::parse_markdown_blocks;
 pub(crate) use inlines::{markdown_name, read_markdown_text};
+pub use page_head::front_matter_lines;
 pub(crate) use refused::fence_source;
 pub use slugs::SlugPreset;
 pub(crate) use state::MarkdownState;
