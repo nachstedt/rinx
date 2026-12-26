@@ -123,7 +123,10 @@ are data derived from the site's own pages.
 [markdown-it-py](https://github.com/executablebooks/markdown-it-py)
 4.4 (MIT, Copyright (c) 2020 ExecutableBookProject), itself a port of
 [markdown-it](https://github.com/markdown-it/markdown-it) (MIT, Copyright (c)
-2014 Vitaly Puzrin, Alex Kocharin). Both notices are in
+2014 Vitaly Puzrin, Alex Kocharin), and of the part of
+[mdurl](https://github.com/executablebooks/mdurl) that takes a URL apart (MIT,
+Copyright (c) 2015 Vitaly Puzrin, Alex Kocharin, (c) 2021 Taneli Hukkinen, and
+Joyent, Inc. and other Node contributors). The notices are in
 `crates/markdown/LICENSE-markdown-it`, which the published crate contains.
 
 ## CommonMark specification examples

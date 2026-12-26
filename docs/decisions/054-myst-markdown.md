@@ -82,6 +82,9 @@ What the crate offers, so that the lowering can rely on it:
   reported, for a link definition too.
 - A reference shares its definition with the table (`Rc`), so that a directive's
   definitions can be entered while the inlines around it are still in use.
+- Destinations are in the tree as written, unescaped. `normalize_link` gives the
+  `href` markdown-it writes, percent-encoded and with an international host name
+  in ASCII, and `normalize_link_text` what it shows for an autolink.
 - A block carries its line range and the column it starts at. The text of a
   leaf block, a fence's content included, is a list of lines, each with its
   line number and the number of characters stripped in front of it. Where the
