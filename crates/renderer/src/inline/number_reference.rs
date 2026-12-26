@@ -56,7 +56,7 @@ pub(super) fn render_number_reference_node(
         return;
     };
     render_inline_number_reference(
-        &mut LinkWriter::new(html, ctx.links),
+        &mut ctx.links.writer(html),
         NumRef {
             title: title.as_ref(),
             target,

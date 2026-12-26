@@ -137,6 +137,9 @@ incompatible ways.
   dependency check. Before, only its own list was shown.
 - `:local:` on a `.. contents::` inside another block lists the section around
   it instead of the whole page.
+- A section title that holds a link keeps it on a page with `.. contents::`,
+  and does not lead back to the list, as in docutils. It was a link in a link
+  before, which browsers take apart.
 - A `:filter:` of `.. needimport::` that cannot be read is reported at the
   character it breaks at, as for the other directives, not at the whole option.
 - A diagnostic about an option whose value runs on over several lines underlines

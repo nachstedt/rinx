@@ -89,7 +89,7 @@ fn with_ctx_over<R>(
         hyperlink_targets: &rinx_index::DocumentHyperlinkTargets::default(),
         original_doc_path: doc_path,
         copied: None,
-        links: crate::link::LinkState::Outside,
+        links: crate::link::Links::default(),
         broken_links: &mut Vec::new(),
         object_type_mismatches: &mut Vec::new(),
         math_errors: &mut Vec::new(),

@@ -146,8 +146,9 @@ pub(crate) struct RenderCtx<'a> {
     /// Set while rendering a copy of content shown where it is not written, or
     /// content the page does not show.
     pub copied: Option<CopiedContent<'a>>,
-    /// Whether a link is open around what is being rendered.
-    pub links: link::LinkState,
+    /// Whether a link is open around what is being rendered, and what writes
+    /// one.
+    pub links: link::Links,
     pub broken_links: &'a mut Vec<BrokenLink>,
     pub object_type_mismatches: &'a mut Vec<ObjectTypeMismatch>,
     pub math_errors: &'a mut Vec<MathError>,
@@ -474,7 +475,7 @@ pub fn render_with_page_assets(
         hyperlink_targets: &hyperlink_targets,
         original_doc_path: &doc.path,
         copied: None,
-        links: link::LinkState::Outside,
+        links: link::Links::default(),
         broken_links: &mut broken_links,
         object_type_mismatches: &mut object_type_mismatches,
         math_errors: &mut math_errors,
