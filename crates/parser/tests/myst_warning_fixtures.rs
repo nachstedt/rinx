@@ -30,7 +30,7 @@ const DIFFERENT: &[(&str, &str)] = &[
 
 const FRONT_MATTER: &str = "reported on its own line, not the first of the page";
 
-const CLASS: &str = "of a class only the letters count that one may have, as in \
+const CLASS: &str = "a class is taken as written, also one docutils refuses, as in \
                      reStructuredText";
 
 /// The title, the text and the reports of each case in `file`.
