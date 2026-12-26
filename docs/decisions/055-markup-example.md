@@ -48,8 +48,13 @@ and the result once below them.
   anything else in the directive is reported and shown below the example.
 - **The HTML is sphinx-design's**: `sd-tab-set` with a radio button, a label and a
   content for each tab, in the container of `.. rst-example::`. A style sheet for that extension
-  fits, and the tabs switch without a script. `data-sync-group` and `data-sync-id` are
-  there for one that switches all examples together.
+  fits, and the tabs switch without a script.
+- **One choice for all.** `assets/tabs.js` checks the tabs with the same `data-sync-id` in
+  every set of the same `data-sync-group`, and remembers the choice of each group in
+  `localStorage`. The set that was used keeps its place on the screen. The next page
+  applies the choice before it is shown: the default template loads the script with `defer`
+  and `blocking="render"`. Only a page with such tabs loads it, through the template
+  variable `tabs`. `rinx_site` copies the file into every site, as it cannot read the pages.
 
 ## Consequences
 
@@ -68,6 +73,12 @@ and the result once below them.
 - The tabs are a named group for a screen reader. The `sd-tab-set` element has the role,
   because it alone surrounds both radio buttons, so the sources are in the group as well.
 - `tab-set` and `tab-item` themselves are still missing.
+- A browser that does not know `blocking="render"` may show the first tab for a moment. A
+  custom template without the script has tabs that switch one by one, as has the preview
+  of the VS Code extension.
+- Other open pages of the site do not follow a choice until they are loaded again.
+- What needs a browser is tested by `tests/test_tabs_browser.sh`, in the Chrome of the
+  machine, as for the search (ADR-053).
 
 ## Deviations
 

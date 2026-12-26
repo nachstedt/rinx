@@ -76,7 +76,7 @@ pub(super) fn process_render(
     );
 
     let html = renderer::render_document_page(
-        &render_output.html,
+        &render_output,
         &doc,
         &index,
         doc_path,

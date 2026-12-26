@@ -200,7 +200,7 @@ pub fn render_preview(
         &read_file,
     )?;
     rinx_renderer::render_document_page(
-        &output.html,
+        &output,
         document,
         index,
         &document.path,

@@ -1,4 +1,4 @@
-//! The sidebar the default template draws.
+//! The head and the sidebar the default template draws.
 
 use super::test_support::uncaptioned;
 use super::*;
@@ -53,6 +53,26 @@ fn test_default_template_names_the_sites_language() {
     // When / Then
     assert!(page(&SiteConfig::default()).starts_with("<!DOCTYPE html>\n<html lang=\"en\">\n"));
     assert!(page(&chinese).starts_with("<!DOCTYPE html>\n<html lang=\"zh-CN\">\n"));
+}
+
+#[test]
+fn test_default_template_loads_the_script_for_tabs_before_the_page_is_shown() {
+    // Given
+    let page = |synced_tab_sets| {
+        let meta = PageMeta {
+            doc_path: "guide/setup.rst",
+            synced_tab_sets,
+            ..PageMeta::default()
+        };
+        render_page("body", DEFAULT_TEMPLATE, &SiteConfig::default(), &meta).unwrap()
+    };
+    let script = "<script defer blocking=\"render\" src=\"../tabs.js\"></script>";
+
+    // When / Then
+    let head = page(1);
+    let head = head.split("</head>").next().unwrap();
+    assert_eq!(head.matches(script).count(), 1, "{head}");
+    assert!(!page(0).contains("tabs.js"));
 }
 
 #[test]

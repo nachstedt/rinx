@@ -10,6 +10,7 @@ use rinx_ast::{Document, Node, inline_plain_text};
 use rinx_index::ProjectIndex;
 
 use super::layout::{PageMeta, render_page};
+use crate::RenderOutput;
 use crate::config::SiteConfig;
 
 /// The title of `document`'s page: its first level-1 heading as plain text,
@@ -26,7 +27,7 @@ pub fn page_title(document: &Document) -> String {
         .unwrap_or_default()
 }
 
-/// The page of `document`, whose rendered body is `body`, as the page at
+/// The page of `document`, which rendered to `output`, as the page at
 /// `doc_path` of a site rendered with `config` through `template`, its
 /// stylesheet linked as `css_path`.
 ///
@@ -34,7 +35,7 @@ pub fn page_title(document: &Document) -> String {
 ///
 /// Returns an error if the template cannot be parsed or rendered.
 pub fn render_document_page(
-    body: &str,
+    output: &RenderOutput,
     document: &Document,
     index: &ProjectIndex,
     doc_path: &str,
@@ -44,7 +45,7 @@ pub fn render_document_page(
 ) -> Result<String> {
     let page_title = page_title(document);
     render_page(
-        body,
+        &output.html,
         template,
         config,
         &PageMeta {
@@ -53,6 +54,7 @@ pub fn render_document_page(
             doc_path,
             source_path: &document.path,
             has_genindex: index.has_genindex_entries(),
+            synced_tab_sets: output.synced_tab_sets,
             ..PageMeta::default()
         }
         .with_navigation(index, config),
@@ -93,7 +95,7 @@ mod tests {
 
         // When
         let page = render_document_page(
-            "<p>body</p>",
+            &output_of("<p>body</p>", 0),
             &document,
             &ProjectIndex::default(),
             "guide/intro.rst",
@@ -117,7 +119,7 @@ mod tests {
 
         // When
         let result = render_document_page(
-            "",
+            &output_of("", 0),
             &document,
             &ProjectIndex::default(),
             "index.rst",
@@ -128,6 +130,36 @@ mod tests {
 
         // Then
         assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_render_document_page_gives_the_script_to_a_page_with_tabs() {
+        // Given
+        let document = document_of(Vec::new());
+        let page = |synced_tab_sets| {
+            render_document_page(
+                &output_of("", synced_tab_sets),
+                &document,
+                &ProjectIndex::default(),
+                "guide/intro.rst",
+                &SiteConfig::default(),
+                "{% if tabs %}{{ tabs.script }}{% endif %}",
+                "../default.css",
+            )
+            .unwrap()
+        };
+
+        // When / Then
+        assert_eq!(page(0), "");
+        assert_eq!(page(2), "../tabs.js");
+    }
+
+    fn output_of(html: &str, synced_tab_sets: usize) -> RenderOutput {
+        RenderOutput {
+            html: html.to_string(),
+            synced_tab_sets,
+            ..RenderOutput::default()
+        }
     }
 
     fn heading(level: u8, text: &str) -> Node {
