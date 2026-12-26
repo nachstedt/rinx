@@ -130,7 +130,7 @@ pub(super) fn render_diagram_figure(
 /// The `style` giving the picture its `:width:`, if one was written.
 fn write_width_style(html: &mut String, figure: &DiagramFigure<'_>) {
     if let Some(width) = &figure.width {
-        let style = format!("width: {width}");
+        let style = format!("width: {}", width.css());
         let style = html_escape::encode_double_quoted_attribute(&style);
         let _ = write!(html, " style=\"{style}\"");
     }
