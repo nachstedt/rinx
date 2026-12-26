@@ -51,14 +51,14 @@ fn with_stylesheet_named(page: &str) -> String {
     format!("{}STYLESHEET{}", &page[..start], &page[end..])
 }
 
-/// Writes a folder of two documents to `project`: the root's toctree names the
-/// other, which links back by label and embeds an image.
+/// Writes a folder of three documents to `project`: the root's toctree names the
+/// two others, one in each format, which link back by label and embed an image.
 fn write_previewed_project(project: &Path) {
     let _ = std::fs::remove_dir_all(project);
     std::fs::create_dir_all(project).expect("a project directory");
     std::fs::write(
         project.join("index.rst"),
-        ".. _home:\n\nHome\n====\n\nWelcome.\n\n.. toctree::\n   :numbered:\n\n   guide\n",
+        ".. _home:\n\nHome\n====\n\nWelcome.\n\n.. toctree::\n   :numbered:\n\n   guide\n   trees\n",
     )
     .expect("index.rst");
     std::fs::write(
@@ -67,104 +67,109 @@ fn write_previewed_project(project: &Path) {
          .. image:: logo.svg\n   :loading: embed\n",
     )
     .expect("guide.rst");
+    std::fs::write(
+        project.join("trees.md"),
+        "---\nauthor: Ada\nmyst:\n  heading_anchors: 2\n  enable_extensions: [dollarmath, tasklist]\n---\n\
+         # Trees\n\nBack to [home](#home), to {ref}`search`, [](guide.rst) and [](#section).\n\n\
+         ## Section\n\n```{image} logo.svg\n:loading: embed\n```\n\n- [ ] $a^2$\n\n<b>B</b>\n",
+    )
+    .expect("trees.md");
     std::fs::write(project.join("logo.svg"), "<svg/>").expect("logo.svg");
     std::fs::write(project.join("rinx.toml"), "").expect("rinx.toml");
+    // Without which no Markdown is read.
+    std::fs::write(project.join("conf.py"), "extensions = ['myst_parser']\n").expect("conf.py");
+}
+
+/// The page that the build's actions write for `document` of `project`, whose
+/// index is there, with the default template.
+fn built_page(project: &Path, document: &str) -> String {
+    let template = repository_root().join("templates/default.html");
+    let ast = format!("{document}.ast");
+    let embed = [
+        "embed_assets",
+        "--input",
+        &ast,
+        "--output",
+        "page.embeds.json",
+    ];
+    rinx(project, &embed);
+    let render = [
+        "render",
+        "--input",
+        &ast,
+        "--index",
+        "project.index",
+        "--doc-path",
+        document,
+        "--output",
+        "page.html",
+        "--config",
+        "rinx.toml",
+        "--embeds",
+        "page.embeds.json",
+        "--template",
+        template.to_str().expect("a UTF-8 path"),
+    ];
+    rinx(project, &render);
+    let built = std::fs::read_to_string(project.join("page.html")).expect("the built page");
+    for generated in ["page.embeds.json", "page.html"] {
+        std::fs::remove_file(project.join(generated)).expect("a generated file");
+    }
+    built
 }
 
 #[test]
 fn test_the_preview_draws_the_page_the_build_writes() {
-    // Given a folder of two documents, the root's toctree naming the other,
-    // which links back by label and embeds an image
+    // Given a folder of documents in both formats
     let project =
         std::env::temp_dir().join(format!("rinx_lsp_parity_preview_{}", std::process::id()));
     write_previewed_project(&project);
-    let template = repository_root().join("templates/default.html");
-    let template = template.to_str().expect("a UTF-8 path");
 
-    // When — the build parses, indexes and renders `guide.rst` with the
-    // default template, and the server previews it
-    for document in ["index", "guide"] {
-        rinx(
-            &project,
-            &[
-                "parse",
-                "--input",
-                &format!("{document}.rst"),
-                "--output",
-                &format!("{document}.ast"),
-            ],
-        );
+    // When — the build parses, indexes and renders the pages with the default
+    // template, and the server previews them
+    let documents = ["index.rst", "guide.rst", "trees.md"];
+    let asts = documents.map(|document| format!("{document}.ast"));
+    for (document, ast) in documents.iter().zip(&asts) {
+        rinx(&project, &["parse", "--input", document, "--output", ast]);
     }
-    rinx(
-        &project,
-        &[
-            "index",
-            "--output",
-            "project.index",
-            "--search",
-            "--inputs",
-            "index.ast",
-            "guide.ast",
-        ],
-    );
-    rinx(
-        &project,
-        &[
-            "embed_assets",
-            "--input",
-            "guide.ast",
-            "--output",
-            "guide.embeds.json",
-        ],
-    );
-    rinx(
-        &project,
-        &[
-            "render",
-            "--input",
-            "guide.ast",
-            "--index",
-            "project.index",
-            "--doc-path",
-            "guide.rst",
-            "--output",
-            "guide.html",
-            "--config",
-            "rinx.toml",
-            "--embeds",
-            "guide.embeds.json",
-            "--template",
-            template,
-        ],
-    );
-    let built = std::fs::read_to_string(project.join("guide.html")).expect("the built page");
-    for generated in [
-        "index.ast",
-        "guide.ast",
+    let index = [
+        "index",
+        "--output",
         "project.index",
-        "guide.embeds.json",
-        "guide.html",
-    ] {
+        "--search",
+        "--inputs",
+        &asts[0],
+        &asts[1],
+        &asts[2],
+    ];
+    rinx(&project, &index);
+    let built = ["guide.rst", "trees.md"].map(|document| built_page(&project, document));
+    for generated in asts.iter().map(String::as_str).chain(["project.index"]) {
         std::fs::remove_file(project.join(generated)).expect("a generated file");
     }
-    let previewed = previewed_page(&project, "guide.rst");
+    let previewed = ["guide.rst", "trees.md"].map(|document| previewed_page(&project, document));
     let _ = std::fs::remove_dir_all(&project);
 
-    // Then — the same page, but for where it finds its stylesheet
-    assert!(
-        built.contains("<span class=\"section-number\">1.1. </span>Section"),
-        "the section numbers are drawn: {built}"
-    );
-    assert!(
-        built.contains("<a href=\"search.html\">Search Page</a>"),
-        "the search page is linked: {built}"
-    );
-    assert!(
-        built.contains("src=\"data:image/svg+xml;base64,"),
-        "the image is embedded: {built}"
-    );
-    assert_eq!(
-        with_stylesheet_named(&previewed),
-        with_stylesheet_named(&built)
-    );
+    // Then — the same pages, but for where they find their stylesheet
+    for (number, (built, previewed)) in built.iter().zip(&previewed).enumerate() {
+        let number = number + 1;
+        assert!(
+            built.contains(&format!(
+                "<span class=\"section-number\">{number}.1. </span>Section"
+            )),
+            "the section numbers are drawn: {built}"
+        );
+        assert!(
+            built.contains("<a href=\"search.html\">Search Page</a>"),
+            "the search page is linked: {built}"
+        );
+        assert!(
+            built.contains("src=\"data:image/svg+xml;base64,"),
+            "the image is embedded: {built}"
+        );
+        assert_eq!(
+            with_stylesheet_named(previewed),
+            with_stylesheet_named(built)
+        );
+    }
 }

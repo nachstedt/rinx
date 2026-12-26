@@ -5,14 +5,12 @@ The files beside this one are from
 (`tests/test_renderers/fixtures/`), unchanged and under the MIT licence
 (`THIRD_PARTY.md`). Each case of a `.md` file is a title, a text and docutils'
 nodes, with a `.` on the lines around and between the last two.
-`syntax_extensions.md` has the cases of `docutil_syntax_extensions.txt` about the
-extensions rinx has, `settings.md` cases of `myst-config.txt` about the settings and
-about attributes. `amsmath.md`, `attributes.md`, `containers.md`, `definition_lists.md` and
-`dollarmath.md` are about one each.
+`docutil_syntax_extensions.txt` is about the extensions and `myst-config.txt` about
+the settings, which the title of a case names as options of a command.
 
-`../myst_fixtures.rs` compares them with the nodes of rinx, and lists the cases
-that differ with the reason. A step that adds syntax takes its cases off the list,
-and adds the fixture files about it.
+`../myst_fixtures/` compares them with the nodes of rinx, and lists the cases
+that differ with the reason. `../myst_warning_fixtures.rs` does so for the lines
+of the problems in `reporter_warnings.md`.
 
 `html_to_nodes.md`, from `tests/test_html/`, is about images and admonitions
 written in HTML. `src/myst/html/fixture_tests.rs` runs it.
@@ -23,3 +21,15 @@ them.
 
 `../myst_role_fixtures.rs` runs the files about roles, and
 `../myst_include_fixtures.rs` the two about includes.
+
+These of MyST-Parser's files are not here:
+
+- `docutil_link_resolution.md` and `sphinx_link_resolution.md`: where a link
+  leads is known when all pages are, so their cases are in
+  `crates/worker/tests/integration/markdown_links.rs`.
+- `docutil_section_refs.md` and `section_ref_resolution.md`: about the extension
+  `section_ref`, which rinx refuses (`docs/decisions/054-myst-markdown.md`).
+- `directive_options.md`: about a directive that exists only for tests.
+  `directive_parsing.txt` has the same forms of a fence.
+- `html_ast.md` and `html_round_trip.md`, from `tests/test_html/`: about a tree of
+  HTML elements that is internal to MyST-Parser.

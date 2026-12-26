@@ -10,7 +10,7 @@
 use std::path::{Path, PathBuf};
 
 use rinx_ast::{Document, Domain};
-use rinx_parser::{LoadedFile, ParseCtx, ParseFileLoader, Parsed};
+use rinx_parser::{LoadedFile, ParseCtx, ParseFileLoader, Parsed, load_parser_config};
 
 pub(crate) fn repository_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -58,6 +58,15 @@ impl ParseFileLoader for DiskFiles {
     }
 }
 
+/// The table `[myst]` with each extension of Markdown rinx has.
+pub(crate) const ALL_EXTENSIONS: &str = r#"[myst]
+enable_extensions = [
+    "alert", "amsmath", "attrs_block", "attrs_inline", "colon_fence", "deflist", "dollarmath",
+    "gfm_autolink", "html_admonition", "html_image", "linkify", "replacements", "smartquotes",
+    "strikethrough", "substitution", "tasklist",
+]
+"#;
+
 /// `document` parsed as the build's parse action parses it.
 pub(crate) fn parse_from_disk(document: &Path) -> Parsed {
     let text = std::fs::read_to_string(document).expect("a readable document");
@@ -93,6 +102,38 @@ fn test_directives_in_markdown_read_back_as_they_were_parsed() {
 
     // Then
     assert_eq!(read_back, parsed);
+}
+
+#[test]
+fn test_the_extensions_of_markdown_read_back_as_they_were_parsed() {
+    // Given something of each extension
+    let text = "> [!TIP]\n> a\n\n\\begin{align}a\\end{align}\n\n{#i .b}\n[c]{.d} $e$\n\n\
+                $$f$$ (g)\n\n:::{note}\nh\n:::\n\nj\n: k\n: l\n\nwww.m.org n.org -- \"o\" (c)\n\n\
+                <div class=\"admonition\">p</div>\n\n<img src=\"q.png\" width=\"9\">\n\n\
+                ~~r~~ {{ s }}\n\n{{ s }}\n\n- [x] t\n\n| u |\n| -: |\n| v |\n";
+    let config = load_parser_config(&format!(
+        "{ALL_EXTENSIONS}[myst.substitutions]\ns = \"*t*\""
+    ))
+    .expect("a configuration");
+    let ctx = ParseCtx::default().with_parser_config(&config);
+    let parsed = rinx_parser::parse("a.md", text, &ctx).document;
+    assert_eq!(parsed.diagnostics, [], "all of it is read");
+
+    // When
+    let ast = serde_json::to_string(&parsed).expect("the document serializes");
+    let read_back: Document = serde_json::from_str(&ast).expect("the `.ast` deserializes");
+
+    // Then
+    assert_eq!(read_back, parsed);
+    for node in [
+        "DefinitionList",
+        "Math",
+        "checkbox",
+        "Strikethrough",
+        "Emphasis",
+    ] {
+        assert!(ast.contains(node), "{node}: {ast}");
+    }
 }
 
 #[test]
