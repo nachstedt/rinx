@@ -1308,3 +1308,62 @@ No environments by the name of the rule (+amsmath -amsmath)
 paragraph 0-2 "\\begin{align}\n\\end{align}"
 = "\\begin{align}" soft "\\end{align}"
 .
+
+Signs for characters (+replacements)
+.
+(c) (TM)--a ... ?.... !!!!! ,,, +- a---b -- \... &#46;.. `...` ![--](--) [--](/-- "--")
+
+<http://a--b> <b c="--"> {a--b}`--` a *b--*c -- *--* ?!… ----
+.
+paragraph 0-1 "(c) (TM)--a ... ?.... !!!!! ,,, +- a---b -- \\... &#46;.. `...` ![--](--) [--](/-- \"--\")"
+= "© ™–a … ?.. !!! , ± a—b – " escaped "." "… " entity "." "… " ` "..." " " image "--" ""( "--" ) " " link "/--" "--"( "–" )
+paragraph 2-3 "<http://a--b> <b c=\"--\"> {a--b}`--` a *b--*c -- *--* ?!… ----"
+= autolink "http://a--b" "http://a--b" " " html "<b c=\"--\">" " " role a--b "--" " a *b–*c – " em( "–" ) " ?!.. ----"
+.
+
+Curly quotes (+smartquotes)
+.
+"a 'b' c" it's 6'2" *"a*" "`a`" \"a" &quot;a" ("a") “"a"” "[a"](/u 'a "b"')
+
+"a
+
+b" <b c='d'> '<b>'a' '{a}`'b'` ![a "b" 'c'](/u) "<http://a>" ' "
+.
+paragraph 0-1 "\"a 'b' c\" it's 6'2\" *\"a*\" \"`a`\" \\\"a\" &quot;a\" (\"a\") “\"a\"” \"[a\"](/u 'a \"b\"')"
+= "“a ‘b’ c” it’s 6’2\" " em( "\"a" ) "\" “" ` "a" "” " escaped "\"" "a\" " entity "\"" "a\" (“a”) ““a”” \"" link "/u" "a \"b\""( "a\"" )
+paragraph 2-3 "\"a"
+= "\"a"
+paragraph 4-5 "b\" <b c='d'> '<b>'a' '{a}`'b'` ![a \"b\" 'c'](/u) \"<http://a>\" ' \""
+= "b\" " html "<b c='d'>" " '" html "<b>" "‘a’ '" role a "'b'" " " image "/u" ""( "a \"b\" 'c'" ) " “" autolink "http://a" "http://a" "” ’ \""
+.
+
+Curly quotes and signs (+smartquotes +replacements +strikethrough)
+.
+"a"-- '--' "~~a"~~ "...a..." a--"b" (c)'d'
+
+| "a" | 'b |
+| --- | ---- |
+| c' | "...\|" |
+.
+paragraph 0-1 "\"a\"-- '--' \"~~a\"~~ \"...a...\" a--\"b\" (c)'d'"
+= "“a”-- ‘–’ \"" s( "a\"" ) " “…a…” a–“b” ©‘d’"
+table 2-5
+ row 2-3
+  cell 2-3 "\"a\""
+  = "“a”"
+  cell 2-3 "'b"
+  = "'b"
+ row 4-5
+  cell 4-5 "c'"
+  = "c’"
+  cell 4-5 "\"...|\""
+  = "“…|”"
+.
+
+One of the two (+smartquotes +replacements -replacements)
+.
+"a..."
+.
+paragraph 0-1 "\"a...\""
+= "“a...”"
+.

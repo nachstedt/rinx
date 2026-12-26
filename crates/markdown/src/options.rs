@@ -126,11 +126,15 @@ pub enum Feature {
     DoubleInlineMath,
     /// `\begin{align}`.
     AmsMath,
+    /// Signs for what is written with several characters: `(c)`, `...`, `--`.
+    Replacements,
+    /// Curly quotes for straight ones.
+    SmartQuotes,
 }
 
 impl Feature {
     /// Every feature.
-    pub const ALL: [Self; 40] = [
+    pub const ALL: [Self; 42] = [
         Self::IndentedCode,
         Self::Fence,
         Self::BlockQuote,
@@ -171,6 +175,8 @@ impl Feature {
         Self::MathDigits,
         Self::DoubleInlineMath,
         Self::AmsMath,
+        Self::Replacements,
+        Self::SmartQuotes,
     ];
 
     /// The one with this [`name`](Self::name).
@@ -247,6 +253,8 @@ impl Feature {
             Self::MathDigits => "dmath_allow_digits",
             Self::DoubleInlineMath => "dmath_double_inline",
             Self::AmsMath => "amsmath",
+            Self::Replacements => "replacements",
+            Self::SmartQuotes => "smartquotes",
         }
     }
 

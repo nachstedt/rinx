@@ -81,6 +81,7 @@ fn node(inline: &Inline) -> String {
         InlineKind::Text(text) => (*text).to_string(),
         InlineKind::Escaped(character) => format!("{{\\{character}}}"),
         InlineKind::Entity(text) => format!("{{&{text}}}"),
+        InlineKind::Typeset(text) => format!("{{{text}}}"),
         InlineKind::Code(code) => format!("{{code {}}}", code.content),
         InlineKind::Math(math) => {
             let name = if math.is_display { "display" } else { "math" };

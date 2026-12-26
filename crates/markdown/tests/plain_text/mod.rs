@@ -5,7 +5,7 @@ use rinx_markdown::{Inline, InlineKind, normalize_link_text};
 /// The text of `inlines` without their markup, for an `alt` attribute.
 pub fn of(inlines: &[Inline]) -> String {
     let text = |inline: &Inline| match &inline.kind {
-        InlineKind::Text(text) => (*text).to_string(),
+        InlineKind::Text(text) | InlineKind::Typeset(text) => (*text).to_string(),
         InlineKind::Escaped(character) => character.to_string(),
         InlineKind::Entity(text) | InlineKind::Html(text) => text.clone(),
         InlineKind::Code(code) => code.content.clone(),

@@ -377,6 +377,19 @@ fn test_time_to_read_repeated_markup_grows_with_its_length() {
 }
 
 #[test]
+fn test_time_to_read_what_text_is_replaced_by_grows_with_its_length() {
+    // Given
+    let repeated = [
+        "'", "\"", "'a", "a' ", "\"a'", "'\" ", "*'", "'*", "'<b>", "'\\'", "-", "a--", ".", "?.",
+        "?!", ",", "+-", "(c)", "(c",
+    ];
+    for piece in repeated {
+        // When / Then
+        assert_inlines_grow_with_length(piece, |length| piece.repeat(length / piece.len()));
+    }
+}
+
+#[test]
 fn test_time_to_read_nested_markup_grows_with_its_depth() {
     let nested = [
         ("[", "]"),

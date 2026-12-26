@@ -56,7 +56,8 @@ impl ParseFileLoader for Files {
 /// takes too long there are more: a load passes, a slow parser stays slow.
 fn shortest_times(texts: &[String; 2]) -> [Duration; 2] {
     let config = "[myst]\nheading_anchors = 7\nenable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \
-                  \"deflist\", \"dollarmath\", \"strikethrough\", \"tasklist\"]\n";
+                  \"deflist\", \"dollarmath\", \"replacements\", \"smartquotes\", \
+                  \"strikethrough\", \"tasklist\"]\n";
     let config = load_parser_config(config).expect("valid");
     let ctx = ParseCtx::new(Domain::Py, &Files).with_parser_config(&config);
     let mut shortest = [Duration::MAX; 2];
@@ -122,6 +123,8 @@ fn test_time_grows_with_the_length_of_the_text() {
         ("images in a description", "![", "![a](b.png) "),
         ("escapes", "", "\\*"),
         ("quotation marks", "", "\"a\" "),
+        ("open quotation marks", "", "'a \""),
+        ("dashes and periods", "", "a--b... "),
         ("paragraphs", "", "a\n\n"),
         ("struck text", "", "~~a~~ ~~b "),
         ("tasks", "", "- [x] a\n"),

@@ -9,7 +9,11 @@
 //!    A `[^` that proves to start no link is read again, as a footnote; no
 //!    piece of the text is read more than a few times for that.
 //! 2. `emphasis` pairs the `*`, `_` and `~` left over, within each link by itself.
-//! 3. `build` makes the tree, with the place of each node.
+//! 3. `build` makes the tree, with the place of each node. Whatever is left as
+//!    text goes through `replacements`.
+//!
+//! `smartquotes` then goes over the tree, as a quote may have its other half
+//! behind any markup.
 
 mod autolink;
 mod backticks;
@@ -24,6 +28,8 @@ mod link;
 mod math_inline;
 mod myst_role;
 mod newline;
+mod replacements;
+mod smartquotes;
 mod state;
 mod strikethrough;
 #[cfg(test)]

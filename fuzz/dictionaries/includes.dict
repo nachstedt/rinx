@@ -66,6 +66,11 @@
 "\\begin{align}\x0a"
 "\\end{align}\x0a"
 "~~"
+"(c)"
+"+-"
+"---"
+"?..."
+"'a' "
 
 # LaTeX that nests, which the build hands to a recursive reader.
 "{{{{{{{{"

@@ -17,7 +17,8 @@ pub(super) fn parse_with(settings: &str, text: &str) -> Parsed {
 /// `text`, a Markdown document, read with every extension.
 fn parse_extended(text: &str) -> Parsed {
     let extensions = "enable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \"deflist\", \
-                      \"dollarmath\", \"strikethrough\", \"tasklist\"]\n";
+                      \"dollarmath\", \"replacements\", \"smartquotes\", \
+                      \"strikethrough\", \"tasklist\"]\n";
     parse_with(extensions, text)
 }
 

@@ -4,7 +4,7 @@
 use super::state::State;
 use super::{
     autolink, backticks, build, emphasis, entity, escape, html_inline, link, math_inline,
-    myst_role, newline, strikethrough,
+    myst_role, newline, smartquotes, strikethrough,
 };
 use crate::definitions::LinkDefinitions;
 use crate::inline_tree::Inlines;
@@ -29,14 +29,12 @@ pub fn parse_inline<'a>(
         tokens, refused, ..
     } = state;
     let roles = emphasis::roles(&source, &tokens);
-    build::build(
-        &source,
-        tokens,
-        &roles,
-        &text.positions(),
-        refused,
-        options.nesting_left,
-    )
+    let positions = text.positions();
+    let mut inlines = build::build(&source, tokens, &roles, &positions, refused, options);
+    if options.syntax.has(Feature::SmartQuotes) {
+        smartquotes::typeset(&mut inlines.nodes, &source, &positions);
+    }
+    inlines
 }
 
 /// Reads the whole text of `state` into its tokens.

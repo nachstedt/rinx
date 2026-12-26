@@ -33,7 +33,7 @@ impl Markup {
         let mut text = String::new();
         for inline in inlines {
             let piece = match &inline.kind {
-                InlineKind::Text(found) => {
+                InlineKind::Text(found) | InlineKind::Typeset(found) => {
                     text.push_str(found);
                     continue;
                 }

@@ -10,6 +10,7 @@ We look after the machines.
    maintenance
    handover
    spare_parts
+   notice_board
 
 Something breaks all the time, as :eq:`parts-left` says.
 

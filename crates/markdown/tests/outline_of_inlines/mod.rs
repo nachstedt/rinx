@@ -31,6 +31,7 @@ fn outline(inlines: &[Inline]) -> String {
         InlineKind::Math(_)
         | InlineKind::Role(_)
         | InlineKind::FootnoteReference(_)
+        | InlineKind::Typeset(_)
         | InlineKind::Strikethrough(_) => {
             panic!("only `CommonMark` is read: {inline:?}")
         }

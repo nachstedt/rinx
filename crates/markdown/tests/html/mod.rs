@@ -248,6 +248,7 @@ impl Writer<'_> {
         for inline in inlines {
             match &inline.kind {
                 InlineKind::Text(text) => self.write(&[&escaped(text)]),
+                InlineKind::Typeset(text) => self.write(&[text]),
                 InlineKind::Escaped(character) => self.write(&[&escaped(&character.to_string())]),
                 InlineKind::Entity(text) => self.write(&[&escaped(text)]),
                 InlineKind::Code(code) => {

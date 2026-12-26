@@ -1,14 +1,15 @@
 # The syntax of MyST
 
 `tables.md`, `alerts.md`, `strikethrough.md`, `strikethrough_single_tilde.md`,
-`tasklists.md` and `disable_code_block.md` are from
+`tasklists.md`, `smartquotes.md`, `typographer.md` and `disable_code_block.md`
+are from
 [markdown-it-py](https://github.com/executablebooks/markdown-it-py) 4.4.0
 (`tests/test_port/fixtures/`), `myst_block.md`, `myst_role.md`,
 `amsmath.md`, `colon_fence.md`, `deflist.md` and `dollar_math.md` are from
 [mdit-py-plugins](https://github.com/executablebooks/mdit-py-plugins) 0.8.0
 (`tests/fixtures/`), all unchanged, but for the settings in the titles of
-`disable_code_block.md`, the title of the first case of `strikethrough.md` and
-the HTML of "display equation with blank lines" in `dollar_math.md`, which
+`disable_code_block.md`, the titles of the first cases of `strikethrough.md` and
+`typographer.md` and the HTML of "display equation with blank lines" in `dollar_math.md`, which
 MyST-Parser allows and the tests of the plugin do not,
 and under the MIT licence, but for the cases of `tables.md` that are from the
 GFM specification: these are under CC-BY-SA 4.0 (`THIRD_PARTY.md`).
@@ -53,7 +54,8 @@ BLOCKS = {
     "html_block": "html",
     "myst_line_comment": "comment",
 }
-EXTENSIONS = {"colon_fence", "deflist", "tasklist", "strikethrough", "alert", "dollarmath", "amsmath"}
+EXTENSIONS = {"colon_fence", "deflist", "tasklist", "strikethrough", "alert", "dollarmath", "amsmath",
+              "replacements", "smartquotes"}
 NAMES = {"myst_block_break": "break", "myst_target": "target"}
 
 
