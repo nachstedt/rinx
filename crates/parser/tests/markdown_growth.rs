@@ -55,7 +55,7 @@ impl ParseFileLoader for Files {
 /// the texts in turn, so that a load on the machine meets both. While the second
 /// takes too long there are more: a load passes, a slow parser stays slow.
 fn shortest_times(texts: &[String; 2]) -> [Duration; 2] {
-    let config = "[myst]\nheading_anchors = 7\nlinks_external_new_tab = true\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \
+    let config = "[myst]\nheading_anchors = 7\nlinks_external_new_tab = true\nfence_as_directive = [\"tip\"]\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \
                   \"deflist\", \"dollarmath\", \"gfm_autolink\", \"html_admonition\", \"html_image\", \"linkify\", \
                   \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
                   \"tasklist\"]\n\
@@ -230,6 +230,10 @@ fn test_time_grows_with_the_number_of_blocks_with_attributes() {
     let cases = [
         ("attributes above blocks", "{#a# .b c=d}\na\n\n"),
         ("attributes above no block", "{#a# .b c=d}\n"),
+        (
+            "attributes that are options",
+            "{#a# .b c=d}\n```tip\n```\n\n",
+        ),
         ("suppressed attributes", "% noqa\n\n{.b}\n{c=d}\na\n\n"),
     ];
 
@@ -257,6 +261,10 @@ fn test_time_grows_with_the_number_of_attributes_of_one_element() {
         assert_linear(name, |count| {
             let attributes = numbered(repeated, count / repeated.len());
             format!("{{{attributes}}}\na\n")
+        });
+        assert_linear(name, |count| {
+            let attributes = numbered(repeated, count / repeated.len());
+            format!("{{{attributes}}}\n```tip\na\n```\n")
         });
     }
 }

@@ -234,6 +234,12 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
    ``["http", "https", "mailto", "ftp"]``, which your own list replaces. A table
    instead of a list says what becomes of an address. See
    :ref:`markdown-url-schemes`.
+``fence_as_directive``
+   The directives that need no braces behind a code fence. With ``["uml"]``, a fence
+   with ``uml`` behind it is read like one with ``{uml}``, and other tools that show
+   Markdown take it for code in that language. With ``attrs_block``, the attributes on a
+   line above such a fence are options of the directive, ``#name`` its ``:name:``. An
+   option in the fence counts more.
 ``title_to_header``
    Set to ``true``, the ``title`` in the front matter of a page is also its first
    heading. It may hold markup. The default is ``false``.

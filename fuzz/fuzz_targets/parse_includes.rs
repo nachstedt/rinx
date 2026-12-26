@@ -20,7 +20,7 @@ use rinx_parser::{LoadedFile, ParseCtx, ParseFileLoader, ParserConfig, load_pars
 
 /// A configuration with every extension rinx has.
 static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
-    let extensions = "[myst]\nlinks_external_new_tab = true\nenable_checkboxes = true\nstrikethrough_single_tilde = true\n\
+    let extensions = "[myst]\nlinks_external_new_tab = true\nfence_as_directive = [\"tip\", \"figure\", \"c:function\"]\nenable_checkboxes = true\nstrikethrough_single_tilde = true\n\
                       dmath_double_inline = true\n\
                       title_to_header = true\n\
                       enable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \"deflist\", \

@@ -75,6 +75,7 @@ pub(in crate::directives) fn invoke_directive<'a, 'c>(
             };
             report_content(
                 &block.lines,
+                block.argument_lines.start,
                 block.content_start,
                 &refused,
                 &block_ctx,
@@ -168,9 +169,11 @@ struct RefusedContent<'a> {
     hint: Option<&'a str>,
 }
 
-/// Reports the content of a directive taking none, from `start` on.
+/// Reports the content of a directive taking none, from `start` on. The line it
+/// opens on is that at `opening`.
 fn report_content(
     lines: &[String],
+    opening: usize,
     start: usize,
     refused: &RefusedContent<'_>,
     ctx: &ParseCtx<'_>,
@@ -180,7 +183,7 @@ fn report_content(
         return;
     };
     let name = refused.directive;
-    let refusal = if start == 0 {
+    let refusal = if start == opening {
         let end = match ctx.format() {
             SourceFormat::Rst => "'::'",
             SourceFormat::Markdown => "name",

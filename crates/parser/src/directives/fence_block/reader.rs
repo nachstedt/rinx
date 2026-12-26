@@ -11,8 +11,9 @@
 use std::ops::Range;
 
 use rinx_ast::{Diagnostic, DiagnosticCode, Span};
-use rinx_markdown::{Fence, TextLine};
+use rinx_markdown::{Attribute, Fence, TextLine};
 
+use super::attribute_options::{UnusedAttribute, attribute_options};
 use super::marker::FenceMarker;
 use super::options::find_options;
 use super::yaml::read_options;
@@ -93,6 +94,10 @@ pub(super) struct FenceBlock<'f> {
     options: Vec<OptionLine>,
     problems: Vec<OptionProblem>,
     takes_arguments: bool,
+    /// How many of the lines stand above the opening line, for its attributes.
+    above: usize,
+    /// The attributes that set no option, and why.
+    unused: Vec<UnusedAttribute<'f>>,
 }
 
 /// What is wrong with an option block, and the line it is reported on.
@@ -123,6 +128,8 @@ impl<'f> FenceBlock<'f> {
             options: Vec::new(),
             problems: Vec::new(),
             takes_arguments: spec.is_none_or(|spec| spec.arguments.takes_any()),
+            above: 0,
+            unused: Vec::new(),
         };
         if spec.is_some_and(DirectiveSpec::takes_options) {
             block.read_options(marker.name);
@@ -162,11 +169,72 @@ impl<'f> FenceBlock<'f> {
         }
     }
 
+    /// Adds the options that `attributes`, which stand on lines above the fence,
+    /// set of the directive `spec` is of. Those written in the fence count more, as
+    /// they are below.
+    ///
+    /// The lines of the block then start with those of the attributes, empty here,
+    /// so that an option from there has a place like any other.
+    pub(super) fn add_attributes(
+        &mut self,
+        attributes: &[&'f Attribute],
+        spec: &DirectiveSpec<'_>,
+    ) {
+        let opening = self.fence.marker.line;
+        let Some(first) = attributes.first().map(|first| first.span.start.line) else {
+            return;
+        };
+        if first >= opening || self.has_unreadable_options() {
+            return;
+        }
+        self.above = opening - first;
+        for option in &mut self.options {
+            option.move_down(self.above);
+        }
+        for problem in &mut self.problems {
+            problem.line_index += self.above;
+        }
+        self.options_end += self.above;
+        self.lines[0].start = (0, self.marker.argument.column);
+        let above = std::iter::repeat_with(FenceLine::default).take(self.above);
+        self.lines.splice(0..0, above);
+
+        let (read, unused) = attribute_options(attributes, &self.options, self.marker.name, spec);
+        self.unused = unused;
+        let mut options: Vec<OptionLine> = read
+            .iter()
+            .map(|option| option.option_line(first))
+            .collect();
+        options.append(&mut self.options);
+        self.options = options;
+    }
+
+    /// Whether the options in the fence cannot be read, which is reported to
+    /// leave out all of them.
+    fn has_unreadable_options(&self) -> bool {
+        let code = DiagnosticCode::DirectiveInvalidOptions;
+        self.problems.iter().any(|problem| problem.code == code)
+    }
+
+    /// The first of the lines, counted where the fence stands.
+    const fn first_line(&self) -> usize {
+        self.fence.marker.line - self.above
+    }
+
+    /// The column that the first of the lines starts at.
+    const fn first_column(&self) -> usize {
+        if self.above == 0 {
+            self.marker.argument.column
+        } else {
+            0
+        }
+    }
+
     /// How far the lines stand from where their number says, under `ctx`, the
     /// context of the fence.
     pub(super) fn shifts(&self, ctx: &ParseCtx<'_>) -> LineShifts {
         let starts = self.lines.iter().map(FenceLine::written_at);
-        ctx.line_shifts(self.fence.marker.line, starts)
+        ctx.line_shifts(self.first_line(), starts)
     }
 
     /// The invocation of the directive, known as `name`. `ctx` is the context of
@@ -181,8 +249,8 @@ impl<'f> FenceBlock<'f> {
     where
         'f: 'a,
     {
-        let first_line = self.fence.marker.line;
-        let argument_column = self.marker.argument.column;
+        let first_line = self.first_line();
+        let argument_column = self.first_column();
         let block_ctx = ctx.hanging(first_line, argument_column, 0);
         for problem in self.problems {
             let line = &self.lines[problem.line_index].text;
@@ -192,9 +260,12 @@ impl<'f> FenceBlock<'f> {
                 block_ctx.line_span(problem.line_index, line),
             ));
         }
+        for unused in &self.unused {
+            diagnostics.push(unused.diagnostic(ctx));
+        }
         let lines: Vec<String> = self.lines.into_iter().map(|line| line.text).collect();
         let (argument_lines, content_from) =
-            argument_and_content(&lines, self.options_end, self.takes_arguments);
+            argument_and_content(&lines, self.above, self.options_end, self.takes_arguments);
         let block = SplitBlock {
             span: self.span,
             first_line,
@@ -202,7 +273,7 @@ impl<'f> FenceBlock<'f> {
             indent: 0,
             argument_lines,
             options: self.options,
-            option_lines: 1..self.options_end,
+            option_lines: self.above + 1..self.options_end,
             content_start: content_from,
             lines,
             source: DirectiveSource::of_fence(self.fence),
@@ -211,7 +282,8 @@ impl<'f> FenceBlock<'f> {
     }
 }
 
-/// The lines of the argument, and the first of the content.
+/// The lines of the argument, and the first of the content. The opening line is
+/// that at `opening`.
 ///
 /// Text on the opening line of a directive without arguments is the first line
 /// of its content. Options between it and the rest leave a blank there, which
@@ -222,18 +294,22 @@ impl<'f> FenceBlock<'f> {
 /// [`DirectiveInvocation::verbatim_content`] has them.
 fn argument_and_content(
     lines: &[String],
+    opening: usize,
     options_end: usize,
     takes_arguments: bool,
 ) -> (Range<usize>, usize) {
-    let has_text = lines.first().is_some_and(|line| !line.is_empty());
+    let has_text = lines.get(opening).is_some_and(|line| !line.is_empty());
     if has_text && !takes_arguments {
-        return (0..0, 0);
+        return (opening..opening, opening);
     }
     let blank = lines[options_end.min(lines.len())..]
         .iter()
         .take_while(|line| line.trim().is_empty())
         .count();
-    (0..usize::from(has_text), options_end + blank)
+    (
+        opening..opening + usize::from(has_text),
+        options_end + blank,
+    )
 }
 
 #[cfg(test)]
@@ -400,8 +476,15 @@ mod tests {
         let lines = ["a", ":b: c", "", "", "d"].map(String::from);
 
         // When / Then
-        assert_eq!(argument_and_content(&lines, 2, true), (0..1, 4));
-        assert_eq!(argument_and_content(&lines, 2, false), (0..0, 0));
-        assert_eq!(argument_and_content(&[String::new()], 1, true), (0..0, 1));
+        assert_eq!(argument_and_content(&lines, 0, 2, true), (0..1, 4));
+        assert_eq!(argument_and_content(&lines, 0, 2, false), (0..0, 0));
+        assert_eq!(
+            argument_and_content(&[String::new()], 0, 1, true),
+            (0..0, 1)
+        );
+        // The same below two lines.
+        let lower = [vec![String::new(); 2], lines.to_vec()].concat();
+        assert_eq!(argument_and_content(&lower, 2, 4, true), (2..3, 6));
+        assert_eq!(argument_and_content(&lower, 2, 4, false), (2..2, 2));
     }
 }
