@@ -55,16 +55,28 @@ impl DirectiveContent<'_> {
         }
     }
 
-    /// Parses the content as reStructuredText, whatever format the directive is
-    /// written in: for one showing how that is written.
-    pub(in crate::directives) fn parse_as_rst(
+    /// Parses the content as `format`, whatever the directive is written in:
+    /// for one showing how that is written.
+    ///
+    /// Markdown in a reStructuredText document has its link definitions for
+    /// itself, and starts with no front matter.
+    pub(in crate::directives) fn parse_as(
         &self,
+        format: SourceFormat,
         section_levels: &mut SectionLevels,
         diagnostics: &mut Diagnostics,
     ) -> Vec<Node> {
-        match self.ctx.format() {
-            SourceFormat::Rst => self.parse(section_levels, diagnostics),
-            SourceFormat::Markdown => {
+        match (self.ctx.format(), format) {
+            (SourceFormat::Rst, SourceFormat::Rst)
+            | (SourceFormat::Markdown, SourceFormat::Markdown) => {
+                self.parse(section_levels, diagnostics)
+            }
+            (SourceFormat::Rst, SourceFormat::Markdown) => {
+                let lines: Vec<&str> = self.lines.iter().map(String::as_str).collect();
+                let ctx = self.ctx.with_format(format).with_document_head(None);
+                parse_blocks(&lines, section_levels, diagnostics, &ctx)
+            }
+            (SourceFormat::Markdown, SourceFormat::Rst) => {
                 let written = EmbeddedText::new(&self.ctx, 0, Vec::new());
                 let text = self.lines.join("\n");
                 parse_embedded_rst(&text, &written, section_levels, diagnostics, &self.ctx)
@@ -147,14 +159,17 @@ mod tests {
     }
 
     #[test]
-    fn test_parse_as_rst_reads_it_in_either_format() {
+    fn test_parse_as_reads_rst_in_either_format() {
         for path in ["a.rst", "a.md"] {
             // Given
             let content = content(path, &["``a``"]);
 
             // When
-            let nodes =
-                content.parse_as_rst(&mut SectionLevels::default(), &mut Diagnostics::default());
+            let nodes = content.parse_as(
+                SourceFormat::Rst,
+                &mut SectionLevels::default(),
+                &mut Diagnostics::default(),
+            );
 
             // Then
             let Node::Paragraph { content, .. } = &nodes[0] else {

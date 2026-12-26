@@ -31,7 +31,8 @@ To follow an unreleased commit instead, override it with the repository:
 A first site
 ------------
 
-Write two documents. ``index.rst`` is the root of the site, and its toctree
+Write two documents, in reStructuredText or in :ref:`Markdown
+<features-markdown>`. ``index.rst`` is the root of the site, and its toctree
 pulls in the second one:
 
 .. code-block:: rst
@@ -57,6 +58,19 @@ pulls in the second one:
    .. code-block:: python
 
       print("Hello from rinx")
+
+The guide could as well be a file ``guide.md``:
+
+.. code-block:: markdown
+
+   (guide)=
+   # Guide
+
+   Some prose, and a code block:
+
+   ```python
+   print("Hello from rinx")
+   ```
 
 Then declare them in a ``BUILD.bazel`` next to them:
 
@@ -125,6 +139,9 @@ documents actually use:
 - ``MODULE.bazel``: the dependency on rinx is added to the enclosing Bazel
   module, or, outside any, the directory becomes a module of its own, so
   every document keeps the name and the address it has under Sphinx.
+
+The ``.md`` files of a project are left out so far. :ref:`markdown-from-sphinx`
+says how to add them.
 
 It never overwrites a file, and prints as JSON what it wrote and what it
 left out: a setting ``conf.py`` computes rather than spells or whose value

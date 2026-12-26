@@ -1,0 +1,79 @@
+(markdown-from-sphinx)=
+# Coming from Sphinx
+
+The pages of a project with MyST-Parser stay as they are. What `conf.py` says about
+Markdown moves into a file for the library, for example `rinx_parser.toml`.
+
+## Settings
+
+The names are the same, without `myst_` in front, and they stand under `[myst]`:
+
+| In `conf.py` | In rinx |
+| --- | --- |
+| `extensions = ["myst_parser"]` | Nothing. rinx reads `.md` files by itself. |
+| `source_suffix` | Nothing. The end of the name decides: `.rst` or `.md`. |
+| `myst_enable_extensions = ["deflist"]` | `enable_extensions = ["deflist"]` |
+| `myst_heading_anchors = 3` | `heading_anchors = 3` |
+| `myst_substitutions = {"a": "b"}` | `[myst.substitutions]`, with a line `a = "b"` |
+| `myst_url_schemes = {"wiki": "…"}` | `[myst.url_schemes]`, with a line `wiki = "…"` |
+| `myst_heading_slug_func` | `"github"`, `"gitlab"` or `"docutils"`. A Python function cannot be named. |
+| `myst_sub_delimiters = ("\|", "\|")` | `sub_delimiters = ["\|", "\|"]` |
+
+This `conf.py`:
+
+```python
+extensions = ["myst_parser", "sphinx.ext.intersphinx"]
+myst_enable_extensions = ["colon_fence", "dollarmath", "substitution"]
+myst_heading_anchors = 3
+myst_dmath_double_inline = True
+myst_substitutions = {"product": "the *Acme* press"}
+```
+
+becomes this `rinx_parser.toml`, which the library names in `parse_config`:
+
+```toml
+[myst]
+enable_extensions = ["colon_fence", "dollarmath", "substitution"]
+heading_anchors = 3
+dmath_double_inline = true
+
+[myst.substitutions]
+product = "the *Acme* press"
+```
+
+`rinx init --from-sphinx` writes the {ref}`build files <init-from-sphinx>` of a project,
+but it does not know Markdown yet. Add the `.md` files to `srcs` and write this file
+yourself.
+
+The settings below `myst` in the front matter of a page need no change.
+
+## Settings that rinx does not have
+
+They fail the build with the reason, so that you do not miss them:
+
+| In `conf.py` | Why not, or what instead |
+| --- | --- |
+| `myst_commonmark_only`, `myst_gfm_only` | A page could use nothing of rinx without directives and roles. |
+| `myst_ref_domains` | Not needed: a link that could mean several things is reported with the roles that tell them apart. |
+| `myst_html_meta` | rinx writes no `<meta>` elements of your own. |
+| `myst_footnote_sort`, `myst_footnote_transition` | rinx has no footnotes yet. |
+| `myst_words_per_minute` | rinx counts no words. |
+| `myst_update_mathjax`, `myst_mathjax_classes` | Formulas become MathML, which needs no MathJax. |
+| `suppress_warnings = ["myst.…"]`, `myst_suppress_warnings` | Write a comment `% noqa: code` above the block, see [](text.md#comments). |
+| `myst_highlight_code_blocks`, `myst_inventories` | Only for MyST-Parser without Sphinx. For links into other sites, see {ref}`intersphinx`. |
+
+The extensions `fieldlist` and `section_ref` are refused as well.
+
+## What to check first
+
+1. Remove the footnotes. rinx shows them as you wrote them, and reports each.
+2. Look for lists of fields, such as `:param x:`. rinx shows them as text.
+3. List the files that pages link to in `downloads`, those they show in `images`, and those
+   they include in `parse_data`.
+4. Build. What is different is reported with the file and the line. {ref}`diagnostics`
+   explains every code.
+5. Set `strict_links = True` on the site when no warning about a link is left.
+
+Notebooks (MyST-NB) are not supported.
+
+{ref}`compatibility-myst` lists everything that is different.

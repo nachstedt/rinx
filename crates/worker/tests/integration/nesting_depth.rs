@@ -181,6 +181,7 @@ const MARKDOWN_CONSTRUCTS: &[(&str, Nest)] = &[
     ("Markdown dropdown", |text| {
         fence("{dropdown} Title\n:open:\n", text)
     }),
+    ("myst-example", |text| fence("{myst-example}", text)),
     ("Markdown grid", |text| {
         fence("{grid}", &fence("{grid-item}", text))
     }),
