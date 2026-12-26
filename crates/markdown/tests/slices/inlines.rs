@@ -76,6 +76,7 @@ impl Source<'_> {
                     (text.chars().count(), span.start.line)
                 );
             }
+            InlineKind::Typeset(sign) => self.check_sign(span, sign),
             // In a table cell, one backslash escapes the `|` for the table.
             InlineKind::Escaped('|') if self.from(span.start).starts_with(r"\\|") => {
                 assert_eq!(span.end, after(span.start, 3));
@@ -149,6 +150,26 @@ impl Source<'_> {
                 assert_eq!(span.end.line, span.start.line + 1);
             }
         }
+    }
+
+    /// Checks that `sign` may stand for what is written at `span`.
+    fn check_sign(&self, span: ZeroBasedSpan, sign: &str) {
+        assert_eq!(span.start.line, span.end.line);
+        let length = span.end.column - span.start.column;
+        let written: String = self.from(span.start).chars().take(length).collect();
+        let is_right = match sign {
+            "“" | "”" => written == "\"",
+            "‘" | "’" => written == "'",
+            "©" | "®" | "™" => ["(c)", "(r)", "(tm)"].contains(&&*written.to_lowercase()),
+            "±" => written == "+-",
+            "–" => written == "--",
+            "—" => written == "---",
+            "…" => length > 1 && written.trim_matches('.').is_empty(),
+            "," => length > 1 && written.trim_matches(',').is_empty(),
+            ".." => written == "…" || length > 2 && written.trim_matches('.').is_empty(),
+            _ => written.starts_with(['?', '!']) && sign.starts_with(['?', '!']),
+        };
+        assert!(is_right, "{sign} for {written}");
     }
 
     fn check_emphasis(

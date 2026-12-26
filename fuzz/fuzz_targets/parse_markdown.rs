@@ -22,7 +22,8 @@ static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
                       dmath_double_inline = true\n\
                       title_to_header = true\n\
                       enable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \"deflist\", \
-                      \"dollarmath\", \"strikethrough\", \"tasklist\"]\n";
+                      \"dollarmath\", \"replacements\", \"smartquotes\", \
+                      \"strikethrough\", \"tasklist\"]\n";
     load_parser_config(extensions).expect("a valid configuration")
 });
 

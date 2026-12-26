@@ -85,7 +85,7 @@ fn inline_like() -> impl Strategy<Value = String> {
         "*", "**", "_", "`", "``", "[", "![", "]", "](/u)", "](<", " \"t\")", "[a]", "[b][]", "(",
         ")", "<b c='", "'>", "<!--", "-->", "<ab:c>", "&amp;", "&#0;", "\\", "\\\n", "  \n",
         " \n\t", "é", "\u{a0}", ".", " ", "[^", "[^a]", "[^\\]", "{r}`", "{a:b}``", "~", "~~", "$",
-        "$$", "1",
+        "$$", "1", "\"", "'", "\"", "--", "(c)", "...", "+-",
     ]);
     let piece = prop_oneof![4 => markup.prop_map(str::to_string), 1 => "[a-c]{1,3}"];
     prop::collection::vec(piece, 0..40)
@@ -226,7 +226,9 @@ proptest! {
         syntax in any_syntax(),
         nesting_left in 0..4_usize,
     ) {
-        // Given
+        // Given — without what looks at the markup around it: a quote may pair
+        // with one that is in no container then
+        let syntax = syntax.without(Feature::SmartQuotes);
         let document = parse(&text, &Options { nesting_left: 32, syntax });
         let mut definitions = LinkDefinitions::default();
         for definition in document.definitions {

@@ -77,6 +77,31 @@ fn test_prose_is_set_in_smart_typography_unless_turned_off() {
 }
 
 #[test]
+fn test_quotes_and_signs_of_the_extensions_are_set_once() {
+    // Given — what only one of the two typographies sets
+    let source = "\"'a'\" (c) d+-e *f?...* g \" `(c)` {math}`(c)` [\"h](i \"(c)\") <jj:k'l>";
+    let read = |settings: &str| {
+        let extensions = "[myst]\nenable_extensions = [\"replacements\", \"smartquotes\"]\n";
+        let config = load_parser_config(&format!("{settings}{extensions}"));
+        let config = config.expect("a valid configuration");
+        let ctx = ParseCtx::default().with_parser_config(&config);
+        let document = parse("a.md", source, &ctx).document;
+        let rinx_ast::Node::Paragraph { content, .. } = &document.nodes[0] else {
+            panic!("a paragraph");
+        };
+        inline_plain_text(content)
+    };
+
+    // When
+    let both = read("");
+    let plain = read("smartquotes = false\n");
+
+    // Then
+    assert_eq!(both, "“‘a’” © d±e f?.. g “ (c) (c) “h jj:k'l");
+    assert_eq!(plain, "“‘a’” © d±e f?.. g \" (c) (c) \"h jj:k'l");
+}
+
+#[test]
 fn test_what_has_no_meaning_is_shown_as_written_and_reported() {
     // Given
     let source = "a [^d] {e:f}``g ` h``";

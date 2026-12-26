@@ -82,12 +82,10 @@ pub(super) const EXTENSIONS: &[(&str, Refusal)] = &[
     ("html_admonition", Refusal::Step(17)),
     ("html_image", Refusal::Step(17)),
     ("linkify", Refusal::Step(16)),
-    ("replacements", Refusal::Step(16)),
     (
         "section_ref",
         Refusal::Never("rinx reads no `§1.2` as a link to a section"),
     ),
-    ("smartquotes", Refusal::Step(16)),
     ("substitution", Refusal::Step(16)),
 ];
 
@@ -112,12 +110,10 @@ pub(super) const RULES: &[(&str, Refusal)] = &[
     ("linkify", Refusal::Step(16)),
     ("normalize", NOT_SYNTAX),
     ("paragraph", NOT_SYNTAX),
-    ("replacements", Refusal::Step(16)),
     (
         "section_ref",
         Refusal::Never("rinx does not have the extension either"),
     ),
-    ("smartquotes", Refusal::Step(16)),
     ("span", Refusal::Step(17)),
     ("substitution_block", Refusal::Step(16)),
     ("substitution_inline", Refusal::Step(16)),
@@ -149,8 +145,8 @@ mod tests {
 
         // When / Then
         assert_eq!(
-            refused("substitutions").as_deref(),
-            Some("is not supported by rinx yet (step 16 of docs/dev/myst-roadmap.md)")
+            refused("url_schemes").as_deref(),
+            Some("is not supported by rinx yet (step 17 of docs/dev/myst-roadmap.md)")
         );
         assert_eq!(
             refused("words_per_minute").as_deref(),

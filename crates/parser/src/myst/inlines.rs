@@ -154,6 +154,7 @@ impl<'t> InlineText<'t> {
                 return Lowered::Text(Cow::Owned(character.to_string()));
             }
             InlineKind::Entity(text) => return Lowered::Text(Cow::Borrowed(text)),
+            InlineKind::Typeset(sign) => return Lowered::Text(Cow::Borrowed(sign)),
             InlineKind::SoftBreak => return Lowered::Text(Cow::Borrowed("\n")),
             InlineKind::Code(code) => InlineNode::Literal(code.content.clone()),
             InlineKind::Math(math) => self.math(math, inline.span),

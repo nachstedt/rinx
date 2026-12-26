@@ -9,19 +9,21 @@ use std::ops::Range;
 use super::backticks;
 use super::emphasis::{Effect, Role};
 use super::link::{Target, Written};
+use super::replacements;
 use super::state::{LinkKind, Token, TokenKind};
 use crate::definitions::LinkTitle;
 use crate::inline_tree::{
     self, Autolink, Code, Inline, InlineKind, InlineMath, Inlines, Link, LinkDestination,
     LinkTarget,
 };
+use crate::options::{Feature, Options};
 use crate::text::{TextPositions, ZeroBasedPosition, ZeroBasedSpan};
 
 /// The tree of `tokens`, which were read from `source`. `roles` are those of
 /// the characters in their delimiters, and `positions` says where `source` is
 /// written. `refused` are the destinations that no link may lead to.
 ///
-/// Emphasis and links nest at most `nesting_left` deep. An image is not one of
+/// Emphasis and links nest at most as deep as `options` allow. An image is not one of
 /// them, as its description is shown as plain text: one always stays, but what
 /// is in a description has no effect that could be lost, so it may nest just as
 /// deep and goes unreported.
@@ -31,12 +33,13 @@ pub(super) fn build<'a>(
     roles: &[Role],
     positions: &TextPositions<'a>,
     refused: Vec<Range<usize>>,
-    nesting_left: usize,
+    options: &Options,
 ) -> Inlines<'a> {
     let mut builder = Builder {
         source,
         positions,
-        nesting_left,
+        nesting_left: options.nesting_left,
+        has_replacements: options.syntax.has(Feature::Replacements),
         nodes: Vec::new(),
         text: 0..0,
         open: Vec::new(),
@@ -101,6 +104,8 @@ struct Builder<'t, 'a> {
     source: &'t str,
     positions: &'t TextPositions<'a>,
     nesting_left: usize,
+    /// Whether [`Feature::Replacements`] is read.
+    has_replacements: bool,
     /// The nodes in the innermost container that is kept.
     nodes: Vec<Inline<'a>>,
     /// The bytes of text not made a node yet.
@@ -204,9 +209,27 @@ impl<'a> Builder<'_, 'a> {
         self.text.end = range.end;
     }
 
-    /// Makes nodes of the text added last, one for each piece of the source.
+    /// Makes nodes of the text added last. That of a description stays as it is
+    /// written.
     fn flush_text(&mut self) {
         let text = std::mem::replace(&mut self.text, 0..0);
+        let mut at = text.start;
+        if self.has_replacements && self.images == 0 {
+            for (range, sign) in replacements::find(&self.source[text.clone()]) {
+                let range = text.start + range.start..text.start + range.end;
+                self.push_slices(at..range.start);
+                at = range.end;
+                if let Some(span) = self.span(range) {
+                    let kind = InlineKind::Typeset(sign);
+                    self.nodes.push(Inline { span, kind });
+                }
+            }
+        }
+        self.push_slices(at..text.end);
+    }
+
+    /// Adds a node for each piece of the source that the bytes `text` are.
+    fn push_slices(&mut self, text: Range<usize>) {
         for slice in self.positions.slices(text) {
             let start = slice.start();
             let end = ZeroBasedPosition {
@@ -332,7 +355,7 @@ mod tests {
     use crate::inline_tree::ReferenceForm;
     use crate::inlines::parse_inline;
     use crate::inlines::test_support::{abc, outline, text};
-    use crate::{BlockKind, Options, parse};
+    use crate::{BlockKind, parse};
 
     /// The characters from `start` up to `end`, each a line and a column.
     fn span(start: (usize, usize), end: (usize, usize)) -> ZeroBasedSpan {

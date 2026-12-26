@@ -133,6 +133,7 @@ fn push_slug_text(markup: &[Inline], text: &mut String) {
             InlineKind::Text(plain) => text.push_str(plain),
             InlineKind::Escaped(character) => text.push(*character),
             InlineKind::Entity(plain) => text.push_str(plain),
+            InlineKind::Typeset(sign) => text.push_str(sign),
             InlineKind::Code(code) => text.push_str(&code.content),
             InlineKind::Emphasis(content)
             | InlineKind::Strong(content)
@@ -155,7 +156,7 @@ fn push_slug_text(markup: &[Inline], text: &mut String) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_markdown::{LinkDefinitions, Options, Text, parse_inline};
+    use rinx_markdown::{Feature, LinkDefinitions, Options, Syntax, Text, parse_inline};
     use serde_json::Value;
 
     /// The rows of the list `name` in MyST-Parser's own test data, each its
@@ -248,5 +249,20 @@ mod tests {
 
         // Then
         assert_eq!(slug_text(&markup.nodes), "a b c d e https://z.y  & * ");
+    }
+
+    #[test]
+    fn test_slug_text_has_the_signs_put_for_characters() {
+        // Given
+        let options = Options {
+            nesting_left: 8,
+            syntax: Syntax::MYST.with(Feature::Replacements),
+        };
+
+        // When
+        let markup = parse_inline(&Text::of("a...(c)"), &LinkDefinitions::default(), &options);
+
+        // Then
+        assert_eq!(slug_text(&markup.nodes), "a…©");
     }
 }
