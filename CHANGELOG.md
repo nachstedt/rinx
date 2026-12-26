@@ -118,6 +118,13 @@ incompatible ways.
   typography too, dashes and ellipses included. The new `smartquotes = false`
   in a library's `rinx_parser.toml` turns all of it off, as in Sphinx; the
   language server and `rinx init` take it over from `conf.py`.
+- MiniJinja 3.1 renders pages with `jinja = True` and the templates of pages,
+  diagrams and entities. Its results are closer to Jinja2's: `2.5|round` is `2.0`
+  (was `3.0`), `["b", "P"]|max` is `P` (was `b`), `"don't"|title` is `Don't` (was
+  `Don'T`), `7 // -2` is `-4` (was `-3`), and a division by zero is an error. Lists
+  are written as `['a']` (was `["a"]`) and tuples as `(1, 2)` (was `[1, 2]`). A
+  tuple no longer equals a list, so `(1,) == [1]` is false (was true), and
+  `true is number` is true (was false). A mapping keeps the order it is written in.
 - The language server reads a Bazel site's manifest only when the rules that
   wrote it are of the same version as the server; update the two together.
 - Domain-object and `:option:` references match the name's case exactly, as in
@@ -157,6 +164,13 @@ incompatible ways.
 
 ### Fixed
 
+- Many short expressions on a page with `jinja = True` no longer end the build or
+  the language server, nor run without end: `''[::-1]`, `1 in [2] * 10**15` or a few
+  thousand `|upper`. Most templates that need too much work or memory, or have too
+  much nested in them, are reported instead, and `jinja.undefined-value` names what
+  is undefined.
+- On a page with `jinja = True`, `{% include %}` and its relatives find a file whose
+  name stands on the next line or right behind the keyword.
 - A `.. toctree::` inside another block, such as an admonition or a grid card,
   now counts for the sidebar, the page order, section numbers and the strict
   dependency check. Before, only its own list was shown.

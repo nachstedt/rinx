@@ -26,6 +26,7 @@
 //! questions need.
 
 use crate::error::{TemplateError, TemplateErrorKind};
+use crate::limits::OpenBlocks;
 
 /// One file a template names.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -82,9 +83,11 @@ pub(crate) fn scan(text: &str) -> Result<Scan, TemplateError> {
         state: State::Text,
         raw: false,
         tag: String::new(),
+        brackets: Vec::new(),
         tag_line: 1,
         line_start: 0,
         captures: 0,
+        blocks: OpenBlocks::default(),
         scan: Scan {
             line_starts_inside_tag: vec![false],
             text_resumes: vec![Vec::new()],
@@ -108,11 +111,14 @@ struct Cursor<'a> {
     state: State,
     raw: bool,
     tag: String,
+    /// The brackets that are open in the current tag.
+    brackets: Vec<char>,
     tag_line: usize,
     /// The index of the current line's first character.
     line_start: usize,
     /// How many `{% set name %}` captures the cursor is inside.
     captures: usize,
+    blocks: OpenBlocks,
     scan: Scan,
 }
 
@@ -122,13 +128,28 @@ impl Cursor<'_> {
         while let Some(&current) = self.chars.get(self.index) {
             if current == '\n' {
                 self.index += 1;
+                if self.state.inside_tag() {
+                    self.tag.push(current);
+                }
                 self.start_line(self.state.inside_tag());
                 continue;
             }
             match self.state {
+                State::Text if self.raw => self.step_raw(),
                 State::Text => self.step_text(current)?,
                 State::Block | State::Variable | State::Comment => self.step_tag(current)?,
             }
+        }
+        // A tag that nothing closes is read all the same.
+        self.check_nesting()
+    }
+
+    /// Refuses the current tag if its expression takes too much of the stack.
+    fn check_nesting(&self) -> Result<(), TemplateError> {
+        let is_read = matches!(self.state, State::Block | State::Variable);
+        if is_read && self.blocks.have_no_room_for(&self.tag) {
+            let message = "too much lies within each other here for rinx to read it";
+            return Err(self.refuse(TemplateErrorKind::Syntax(message.to_string())));
         }
         Ok(())
     }
@@ -149,20 +170,32 @@ impl Cursor<'_> {
             self.index += 1;
             return Ok(());
         };
-        // Inside `{% raw %}` everything but the closing tag is literal, so a
-        // `{{` there opens nothing and must not be treated as a tag.
-        if self.raw && opened != State::Block {
-            self.index += 1;
-            return Ok(());
-        }
-        if !self.raw && matches!(self.chars.get(self.index + 2), Some('-' | '+')) {
+        if matches!(self.chars.get(self.index + 2), Some('-' | '+')) {
             return Err(self.refuse(TemplateErrorKind::WhitespaceControl));
         }
         self.state = opened;
         self.tag.clear();
+        self.brackets.clear();
         self.tag_line = self.line;
         self.index += 2;
         Ok(())
+    }
+
+    /// One character inside `{% raw %}`, where everything but `{% endraw %}` is
+    /// literal. No tag opens there, and a quote hides nothing.
+    fn step_raw(&mut self) {
+        let Some(length) = length_of_endraw(&self.chars[self.index..]) else {
+            self.index += 1;
+            return;
+        };
+        for _ in 0..length {
+            self.index += 1;
+            if self.chars[self.index - 1] == '\n' {
+                self.start_line(true);
+            }
+        }
+        self.raw = false;
+        self.record_text_resume();
     }
 
     /// The state a delimiter starting at the cursor opens, if any.
@@ -185,28 +218,44 @@ impl Cursor<'_> {
             self.copy_string(current);
             return Ok(());
         }
-        if self.closes_here() {
-            if matches!(self.chars.get(self.index.wrapping_sub(1)), Some('-')) && !self.raw {
+        if let Some(length) = self.length_of_closing() {
+            if matches!(self.chars.get(self.index.wrapping_sub(1)), Some('-')) {
                 return Err(self.refuse(TemplateErrorKind::WhitespaceControl));
             }
-            self.close_tag()?;
+            self.close_tag(length)?;
             return Ok(());
+        }
+        match current {
+            '(' | '[' | '{' => self.brackets.push(current),
+            ')' | ']' | '}' => {
+                self.brackets.pop();
+            }
+            _ => {}
         }
         self.tag.push(current);
         self.index += 1;
         Ok(())
     }
 
-    /// Whether the current tag's closing delimiter starts at the cursor.
-    fn closes_here(&self) -> bool {
-        let expected = match self.state {
-            State::Block => '%',
-            State::Variable => '}',
-            State::Comment => '#',
-            State::Text => return false,
+    /// The length of the current tag's closing delimiter, if it starts at the
+    /// cursor.
+    ///
+    /// A `}` that closes a mapping is none, as in `{{ {'a': {}} }}`. One that
+    /// closes nothing is an error of the template and ends what is read of the
+    /// tag, as in `{{ {'a': 1 }}`.
+    fn length_of_closing(&self) -> Option<usize> {
+        let rest = &self.chars[self.index..];
+        let delimiter = match self.state {
+            State::Block => ['%', '}'],
+            State::Variable if self.brackets.last() == Some(&'{') => return None,
+            State::Variable if self.brackets.is_empty() && !rest.starts_with(&['}', '}']) => {
+                return rest.starts_with(&['}']).then_some(1);
+            }
+            State::Variable => ['}', '}'],
+            State::Comment => ['#', '}'],
+            State::Text => return None,
         };
-        self.chars.get(self.index) == Some(&expected)
-            && self.chars.get(self.index + 1) == Some(&'}')
+        rest.starts_with(&delimiter).then_some(delimiter.len())
     }
 
     /// Consumes a quoted string whole, so a delimiter written inside one does
@@ -214,29 +263,28 @@ impl Cursor<'_> {
     fn copy_string(&mut self, quote: char) {
         self.tag.push(quote);
         self.index += 1;
+        let mut is_escaped = false;
         while let Some(&current) = self.chars.get(self.index) {
             self.index += 1;
+            self.tag.push(current);
             if current == '\n' {
                 self.start_line(true);
-                continue;
             }
-            self.tag.push(current);
-            if current == '\\' {
-                if let Some(&escaped) = self.chars.get(self.index) {
-                    self.tag.push(escaped);
-                    self.index += 1;
-                }
-                continue;
-            }
-            if current == quote {
+            if is_escaped {
+                is_escaped = false;
+            } else if current == '\\' {
+                is_escaped = true;
+            } else if current == quote {
                 return;
             }
         }
     }
 
-    /// Leaves the current tag, acting on what it said.
-    fn close_tag(&mut self) -> Result<(), TemplateError> {
-        self.index += 2;
+    /// Leaves the current tag, whose closing delimiter has `length` characters,
+    /// acting on what it said.
+    fn close_tag(&mut self, length: usize) -> Result<(), TemplateError> {
+        self.check_nesting()?;
+        self.index += length;
         let state = std::mem::replace(&mut self.state, State::Text);
         if state == State::Block {
             self.act_on_block_tag()?;
@@ -262,20 +310,19 @@ impl Cursor<'_> {
     /// the names of other templates.
     fn act_on_block_tag(&mut self) -> Result<(), TemplateError> {
         let tag = std::mem::take(&mut self.tag);
-        let mut words = tag.split_whitespace();
-        let keyword = words.next().unwrap_or_default();
-        if keyword == "raw" {
+        let content = tag.trim();
+        if content.trim_end_matches('+').trim_end() == "raw" {
             self.raw = true;
             return Ok(());
         }
-        if keyword == "endraw" {
-            self.raw = false;
-            return Ok(());
+        // No space is needed behind it, as in `{% call(a) b() %}`.
+        let end = content.find(|it: char| !it.is_alphanumeric() && it != '_');
+        let (keyword, rest) = content.split_at(end.unwrap_or(content.len()));
+        let is_assignment = keyword == "set" && assigns(rest);
+        if !is_assignment {
+            self.blocks.pass(keyword);
         }
-        if self.raw {
-            return Ok(());
-        }
-        if keyword == "set" && !assigns(&tag) {
+        if keyword == "set" && !is_assignment {
             self.captures += 1;
             return Ok(());
         }
@@ -286,10 +333,11 @@ impl Cursor<'_> {
         if !TEMPLATE_KEYWORDS.contains(&keyword) {
             return Ok(());
         }
-        let rest = tag.trim().strip_prefix(keyword).unwrap_or_default().trim();
+        let rest = rest.trim();
         let name = string_literal(rest).ok_or_else(|| {
+            let lines: Vec<_> = rest.lines().map(str::trim).collect();
             TemplateError::in_document(
-                TemplateErrorKind::DynamicName(rest.to_string()),
+                TemplateErrorKind::DynamicName(lines.join(" ")),
                 Some(self.tag_line),
             )
         })?;
@@ -306,9 +354,34 @@ impl Cursor<'_> {
     }
 }
 
-/// Whether a `set` tag's text assigns with `=` outside a quoted string, as
-/// `{% set x = 1 %}` does, rather than opening a `{% set x %}` capture.
+/// The length of the `{% endraw %}` that `rest` begins with, in any of the ways
+/// that it can be written.
+fn length_of_endraw(rest: &[char]) -> Option<usize> {
+    let skip_spaces = |rest: &mut &[char]| {
+        while let [' ' | '\t' | '\n' | '\r' | '\x0c', behind @ ..] = *rest {
+            *rest = behind;
+        }
+    };
+    let skip_sign = |rest: &mut &[char]| {
+        if let ['-' | '+', behind @ ..] = *rest {
+            *rest = behind;
+        }
+    };
+    let mut left = rest.strip_prefix(&['{', '%'])?;
+    skip_sign(&mut left);
+    skip_spaces(&mut left);
+    left = left.strip_prefix(&['e', 'n', 'd', 'r', 'a', 'w'])?;
+    skip_spaces(&mut left);
+    skip_sign(&mut left);
+    left = left.strip_prefix(&['%', '}'])?;
+    Some(rest.len() - left.len())
+}
+
+/// Whether a `set` tag's text assigns with `=` outside a quoted string and
+/// brackets, as `{% set x = 1 %}` does, rather than opening a `{% set x %}`
+/// capture.
 fn assigns(tag: &str) -> bool {
+    let mut open_brackets = 0_usize;
     let mut quote = None;
     let mut escaped = false;
     for current in tag.chars() {
@@ -317,7 +390,11 @@ fn assigns(tag: &str) -> bool {
             Some(_) if current == '\\' => escaped = true,
             Some(open) if current == open => quote = None,
             None if matches!(current, '\'' | '"') => quote = Some(current),
-            None if current == '=' => return true,
+            None if current == '=' && open_brackets == 0 => return true,
+            None if matches!(current, '(' | '[' | '{') => open_brackets += 1,
+            None if matches!(current, ')' | ']' | '}') => {
+                open_brackets = open_brackets.saturating_sub(1);
+            }
             Some(_) | None => {}
         }
     }
@@ -384,6 +461,46 @@ mod tests {
     }
 
     #[test]
+    fn test_an_expression_that_is_too_deep_is_refused_on_its_line() {
+        // Given
+        let deep = "+ 1".repeat(1_000);
+
+        for (text, expected) in [
+            (format!("a\n{{{{ 1{deep} }}}}"), Some(2)),
+            (format!("a\n{{% if 1{deep} %}}"), Some(2)),
+            (format!("{{{{ 1{deep}"), Some(1)),
+            (format!("{{# 1{deep} #}}"), None),
+            (format!("{{% raw %}}{{{{ 1{deep} }}}}{{% endraw %}}"), None),
+            ("{% set a = 1 %}".repeat(200), None),
+            ("{% set a %}".repeat(200), Some(1)),
+            ("{% set a|replace(b=1) %}".repeat(200), Some(1)),
+            ("{% if-1 %}".repeat(200), Some(1)),
+            (format!("{{{{ {{'a': {{}}}}{deep} }}}}"), Some(1)),
+            (format!("{{{{ {{'a': (1 }}}} {deep}"), None),
+            (format!("{{{{ {{'a': 1 }}}} {deep}"), None),
+            (format!("{{% if (1 %}} {deep}"), None),
+            (
+                format!("{{% raw %}}{{% ' %}}{{% endraw %}}{{{{ 1{deep} }}}}"),
+                Some(1),
+            ),
+            (
+                format!("{{% raw %}}{{% {{%- endraw -%}}{{{{ 1{deep} }}}}"),
+                Some(1),
+            ),
+            (
+                format!("{{% raw+%}}{{{{ ' {{% endraw %}}{{{{ 1{deep} }}}}"),
+                Some(1),
+            ),
+        ] {
+            // When
+            let refused = scan(&text).err();
+
+            // Then
+            assert_eq!(refused.and_then(|error| error.line), expected);
+        }
+    }
+
+    #[test]
     fn test_every_template_keyword_is_collected_with_its_line() {
         // Given
         let text = "{% include \"a.rst\" %}\n{% extends \"b.rst\" %}\n\
@@ -414,6 +531,54 @@ mod tests {
                 },
             ]
         );
+    }
+
+    #[test]
+    fn test_a_name_is_found_whatever_stands_before_it() {
+        for text in [
+            "{% include\n\"f.txt\" %}",
+            "{%\ninclude\r\n'f.txt'\n%}",
+            "{%include\t'f.txt'%}",
+            "{% include'f.txt' %}",
+        ] {
+            // Given / When
+            let scan = scan(text).expect("scans");
+
+            // Then
+            let expected = IncludeRef {
+                name: "f.txt".to_string(),
+                line: 1,
+            };
+            assert_eq!(scan.includes, [expected], "{text}");
+        }
+    }
+
+    #[test]
+    fn test_a_string_keeps_its_line_breaks() {
+        // Given
+        let text = "{{ 'a\\\nb\nc' }}\n{% include 'd\ne' %}";
+
+        // When
+        let scan = scan(text).expect("scans");
+
+        // Then
+        assert_eq!(
+            scan.line_starts_inside_tag,
+            [false, true, true, false, true]
+        );
+        assert_eq!(scan.includes[0].name, "d\ne");
+    }
+
+    #[test]
+    fn test_braces_of_a_mapping_do_not_close_the_tag() {
+        // Given
+        let text = "{{ {'a': {'b': 1}}\n}}\n{{ x }}";
+
+        // When
+        let scan = scan(text).expect("scans");
+
+        // Then
+        assert_eq!(scan.line_starts_inside_tag, [false, true, false]);
     }
 
     #[test]
@@ -496,7 +661,7 @@ mod tests {
     #[test]
     fn test_an_include_of_an_expression_is_refused_with_the_expression() {
         // Given
-        let text = "{% include page ~ \".rst\" %}";
+        let text = "{% include page\r\n  ~ \".rst\" %}";
 
         // When
         let error = scan(text).expect_err("refused");
@@ -572,12 +737,35 @@ mod tests {
     }
 
     #[test]
+    fn test_endraw_is_found_in_each_way_to_write_it() {
+        for (text, expected) in [
+            ("{% endraw %} a", Some(12)),
+            ("{%endraw%}", Some(10)),
+            ("{%-\r\n\tendraw\x0c+%}", Some(16)),
+            ("{%- endraw -%}", Some(14)),
+            ("{% - endraw %}", None),
+            ("{% endraw x %}", None),
+            ("{% raw %}", None),
+            ("{# endraw #}", None),
+            ("{% endraw", None),
+        ] {
+            // Given
+            let characters: Vec<_> = text.chars().collect();
+
+            // When / Then
+            assert_eq!(length_of_endraw(&characters), expected, "{text}");
+        }
+    }
+
+    #[test]
     fn test_assigns_finds_an_equals_sign_outside_quotes_only() {
         // Given / When / Then
         assert!(assigns(" set x = 1 "));
         assert!(assigns(" set x = \"a\" "));
         assert!(!assigns(" set x "));
         assert!(!assigns(" set x | replace(\"a\", \"=\") "));
+        assert!(!assigns(" set x | replace(a=1) "));
+        assert!(assigns(" set (x, y) = (1, 2) "));
         assert!(!assigns(" set x | replace('\\'=', '') "));
     }
 

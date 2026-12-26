@@ -22,7 +22,7 @@ anyhow = "1.0.102"
 base64 = "0.23"
 html-escape = "0.3.0"
 math-core = "0.9"
-minijinja = "2"
+minijinja = { version = "3.1", features = ["serde"] }
 octicons-pack = { version = "19.33", default-features = false }
 pathdiff = "0.2.3"
 # `default-features = false` + `ab_glyph` keeps every system font lookup out of

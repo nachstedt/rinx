@@ -1393,7 +1393,8 @@ diagnostic_codes! {
     /// wrong.
     JinjaUndefinedValue => "jinja.undefined-value",
     /// A template that failed to render for a reason that is neither a syntax
-    /// error nor an undefined value.
+    /// error nor an undefined value, such as a loop that takes too much work or
+    /// a page that becomes larger than 8 MB.
     JinjaRenderError => "jinja.render-error",
     /// An `{% include %}` naming a template the build did not declare. Carries
     /// the loader's own explanation, which names the `parse_data` attribute

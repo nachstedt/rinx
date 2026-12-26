@@ -123,6 +123,46 @@ that does fail the build is a template that could not be *read*, and that
 happens through the machinery `parse_data` already had: the loader records the
 failure, and `cmd_parse` refuses to write an `.ast` when it did.
 
+### A template has limits
+
+The language server parses pages that somebody else wrote, and a few characters
+ask for any amount of work: `1 in [2] * 10**15`, or a loop that doubles a text.
+`render_marked` therefore sets MiniJinja's *fuel*, which since 3.1 pays for the
+memory and the work of operators and filters as well as for instructions. The
+page gets 4,000,000 of it. That is half a second of loops in a debug build, or
+256 MB. For comparison, a page of 1 MB with one tag takes 20,000, and a loop that
+writes a table of 10,000 rows and 10 columns takes 1,300,000. The largest page of
+CPython has 0.24 MB, and what a page may become is limited to 8 MB. A page that
+goes beyond is reported as `jinja.render-error`.
+
+Fuel leaves some things open, and rinx bounds two of them:
+
+- **Writing out a value on the page.** It is charged once it is written, though
+  `[[0] * 10**5] * 10**5` is short. So a formatter charges for the contents first,
+  and refuses more than 100 levels or a namespace that holds itself. The filters
+  `string` and `join` do the same.
+- **The stack that a long expression takes.** `a|e|e|e…` is parsed in a loop, but
+  walked by recursion, and MiniJinja counts only brackets and blocks. `scan` counts
+  the tokens since the last comma in all brackets that are open. This is at least
+  the depth of the syntax tree, and a long table of data does not add up. With the
+  open blocks and their `{% elif %}`s, 1,000 may lie within each other, which a
+  debug build reads on 1.5 MB. A thread has 2 MB.
+  `scan` has to see the same tokens as MiniJinja for this: a line break separates
+  two names, `1if` is two tokens, `}}` may close two mappings, and nothing but
+  `{% endraw %}` counts in a raw block.
+
+Two things stay open, and a short template is enough for either:
+
+- **Writing out a value elsewhere.** `~`, and any other filter that takes a text,
+  such as `upper`, `e` or `format`, writes out a list without paying first, and `==`
+  compares one so. `'x' ~ [[0] * 10**5] * 10**5` had not ended after 90 seconds. With
+  a namespace that holds itself, `~` and `==` overflow the stack.
+- **Dropping a value.** A list in a list, 20,000 times, which a loop can build in a
+  `namespace()`, overflows the stack when it is dropped.
+
+MiniJinja has no hook for its operators or for the drop. A filter can be replaced,
+but only one by one.
+
 ## Consequences
 
 - `rinx_template` is a new leaf crate, a peer of `rinx_cdecl`
