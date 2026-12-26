@@ -124,8 +124,8 @@ It writes the project's Bazel build from ``conf.py`` and from what the
 documents actually use:
 
 - ``BUILD.bazel``, with one ``rinx_library`` holding every document Sphinx
-  would build — the ``.rst`` files ``exclude_patterns`` leaves out are
-  excluded from its ``srcs`` glob — and the ``rinx_site`` rendering it. The
+  would build, in reStructuredText and, with MyST-Parser, in Markdown — the
+  files ``exclude_patterns`` leaves out are excluded from its ``srcs`` glob — and the ``rinx_site`` rendering it. The
   library declares exactly the files the documents read (``parse_data``),
   show (``images``) and link (``downloads``), and ``diagrams = True`` when one
   draws a diagram.
@@ -133,19 +133,20 @@ documents actually use:
   other site settings ``conf.py`` sets.
 - ``rst_prolog.txt`` and ``rst_epilog.txt``, when ``conf.py`` sets them.
 - ``rinx_parser.toml``, when ``conf.py`` turns ``smartquotes`` or
-  ``add_function_parentheses`` off and there is none yet.
+  ``add_function_parentheses`` off or has ``myst_*`` settings, and there is
+  none yet.
 - ``entities.toml``, when the project uses sphinx-needs: its configuration,
   converted into an entity schema.
 - ``MODULE.bazel``: the dependency on rinx is added to the enclosing Bazel
   module, or, outside any, the directory becomes a module of its own, so
   every document keeps the name and the address it has under Sphinx.
 
-The ``.md`` files of a project are left out so far. :ref:`markdown-from-sphinx`
-says how to add them.
+:ref:`markdown-from-sphinx` says more about a project in Markdown.
 
 It never overwrites a file, and prints as JSON what it wrote and what it
 left out: a setting ``conf.py`` computes rather than spells or whose value
-rinx does not take, an ``intersphinx_mapping`` entry (declare it as a ``rinx_inventory``), or a
+rinx does not take, with its line, documents that end in neither ``.rst`` nor
+``.md`` (rename them), an ``intersphinx_mapping`` entry (declare it as a ``rinx_inventory``), or a
 file a document reads from outside the directory. ``--python <exe>`` runs
 ``conf.py`` for the settings it computes, ``--jinja`` renders every document
 as a Jinja template first (what a ``source-read`` hook does, which reading

@@ -139,6 +139,7 @@ mod tests {
             }],
             vec![MigrationFinding::Inventory {
                 name: "python".to_string(),
+                base_url: "https://docs.python.org/3".to_string(),
             }],
         );
 

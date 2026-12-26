@@ -1,0 +1,223 @@
+//! Migrating projects that are written in Markdown, or in both formats.
+
+use std::path::Path;
+
+use super::finding::MigrationFinding;
+use super::init::{InitOptions, init_from_sphinx};
+use super::plan::MigrationPlan;
+use super::test_support::{created, temp_tree, written};
+
+const PNG: (&str, &str) = ("_static/logo.png", "png");
+
+fn plan(root: &Path) -> MigrationPlan {
+    init_from_sphinx(root, &InitOptions::default()).expect("a plan")
+}
+
+fn messages(plan: &MigrationPlan, root: &Path) -> Vec<String> {
+    let root = format!("{}/", root.display());
+    plan.findings
+        .iter()
+        .map(|finding| finding.message().replace(&root, ""))
+        .collect()
+}
+
+#[test]
+fn test_a_markdown_project_is_declared_with_all_its_files() {
+    // Given — each way in which Markdown names a file, `<img>` through the
+    // front matter
+    let root = temp_tree(
+        "markdown",
+        &[
+            (
+                "conf.py",
+                "extensions = ['myst_parser', 'sphinx.ext.intersphinx', 'sphinx.ext.mathjax']\n\
+                 exclude_patterns = ['README.md', 'parts']\n\
+                 smartquotes = False\n\
+                 myst_enable_extensions = ['deflist', 'colon_fence']\n\
+                 myst_heading_anchors = 2\n\
+                 myst_substitutions = {'who': 'world'}\n",
+            ),
+            (
+                "index.md",
+                "---\nmyst:\n  enable_extensions: [html_image]\n---\n# Home\n\n\
+                 ```{toctree}\nguide\nold\n```\n\n\
+                 [Notes](notes.txt), [data](path:data/b.csv), [the guide](guide.md), \
+                 [gone](gone.txt), [web](https://example.org/a.txt)\n\n\
+                 ![Logo](_static/logo.png) and <img src=\"_static/other.png\">\n\n\
+                 ```{include} parts/part.md\n```\n\n\
+                 ```{literalinclude} code.py\n```\n\n\
+                 ```{csv-table}\n:file: data/a.csv\n```\n",
+            ),
+            ("guide.md", "# Guide\n"),
+            ("old.rst", "Old\n===\n"),
+            ("README.md", "# Not a page\n"),
+            ("parts/part.md", "A part.\n"),
+            ("notes.txt", "notes\n"),
+            ("data/a.csv", "a,b\n"),
+            ("data/b.csv", "a,b\n"),
+            ("code.py", "x = 1\n"),
+            ("_static/other.png", "png"),
+            PNG,
+        ],
+    );
+
+    // When
+    let plan = plan(&root);
+
+    // Then
+    assert_eq!(messages(&plan, &root), Vec::<String>::new());
+    let build = created(&plan, &root, "BUILD.bazel");
+    for lines in [
+        "        [\"**/*.md\", \"**/*.rst\"],\n        exclude = [\n            \"README.md\",\n            \
+         \"bazel-*/**\",\n            \"parts/**\",\n        ],\n",
+        "    parse_data = [\n        \"code.py\",\n        \"data/a.csv\",\n        \"parts/part.md\",\n    ],\n",
+        "    images = [\n        \"_static/logo.png\",\n        \"_static/other.png\",\n    ],\n",
+        "    downloads = [\n        \"data/b.csv\",\n        \"notes.txt\",\n    ],\n",
+        "    parse_config = \"rinx_parser.toml\",\n",
+    ] {
+        assert!(build.contains(lines), "{lines:?} missing from:\n{build}");
+    }
+    assert_eq!(
+        created(&plan, &root, "rinx_parser.toml"),
+        "smartquotes = false\n\n[myst]\nenable_extensions = [\"colon_fence\", \"deflist\"]\n\
+         heading_anchors = 2\n\n[myst.substitutions]\nwho = \"world\"\n"
+    );
+}
+
+#[test]
+fn test_only_the_formats_with_documents_are_globbed_for() {
+    // Given — Bazel refuses a pattern without a match
+    let markdown = temp_tree(
+        "markdown_only",
+        &[
+            ("conf.py", "extensions = ['myst_parser']\n"),
+            ("index.md", "# Home\n"),
+        ],
+    );
+    let rst = temp_tree(
+        "readme_beside_rst",
+        &[
+            ("conf.py", "myst_heading_anchors = 2\n"),
+            ("index.rst", "Home\n====\n"),
+            ("README.md", "# Not a page\n"),
+        ],
+    );
+
+    // When
+    let build = |root: &Path| created(&plan(root), root, "BUILD.bazel").to_string();
+
+    // Then
+    let excluding_bazel = "        exclude = [\"bazel-*/**\"],\n";
+    assert!(build(&markdown).contains(&format!("        [\"**/*.md\"],\n{excluding_bazel}")));
+    assert!(build(&rst).contains(&format!("        [\"**/*.rst\"],\n{excluding_bazel}")));
+    assert!(!written(&plan(&rst), &rst).contains(&"rinx_parser.toml".to_string()));
+}
+
+#[test]
+fn test_what_conf_py_says_in_vain_is_named_with_its_line() {
+    // Given
+    let root = temp_tree(
+        "markdown_findings",
+        &[
+            (
+                "conf.py",
+                "extensions = ['myst_parser']\n\
+                 myst_gfm_only = True\n\
+                 myst_heading_anchors = depth()\n\
+                 myst_enable_extensions = ['deflist', 'fieldlist']\n\
+                 myst_substitutions = {'a': None, 'b': 'c'}\n\
+                 source_suffix = {'.md': 'markdown', '.ipynb': 'jupyter_notebook'}\n\
+                 language = 'german'\n",
+            ),
+            ("index.md", "# Home\n"),
+        ],
+    );
+
+    // When
+    let plan = plan(&root);
+
+    // Then
+    let messages = messages(&plan, &root);
+    for (message, start) in messages.iter().zip([
+        "conf.py:2: `myst_gfm_only` is not supported by rinx: ",
+        "conf.py:3: `myst_heading_anchors` is not a literal",
+        "conf.py:4: ",
+        "conf.py:6: rinx reads reStructuredText and MyST Markdown only, so `.ipynb`",
+        "conf.py:7: ",
+        "conf.py:5: the substitution `a` has a value TOML cannot hold",
+    ]) {
+        assert!(message.starts_with(start), "{start}: {messages:#?}");
+    }
+    assert_eq!(messages.len(), 6, "{messages:#?}");
+    assert_eq!(
+        created(&plan, &root, "rinx_parser.toml"),
+        "[myst]\nenable_extensions = [\"deflist\"]\n\n[myst.substitutions]\nb = \"c\"\n"
+    );
+}
+
+#[test]
+fn test_documents_of_another_suffix_are_one_finding_for_each() {
+    // Given
+    let root = temp_tree(
+        "other_suffixes",
+        &[
+            (
+                "conf.py",
+                "extensions = ['myst_parser']\n\
+                 source_suffix = {'.txt': 'restructuredtext', '.markdown': 'markdown', \
+                 '.md': 'markdown'}\n",
+            ),
+            ("index.md", "# Home\n"),
+            ("a.txt", "A\n=\n"),
+            ("b.txt", "B\n=\n"),
+            ("c.markdown", "# C\n"),
+        ],
+    );
+
+    // When
+    let plan = plan(&root);
+
+    // Then
+    let finding = |suffix: &str, to: &str, names: &[&str]| MigrationFinding::UnsupportedSuffix {
+        suffix: suffix.to_string(),
+        rename_to: to.to_string(),
+        documents: names.iter().map(|name| root.join(name)).collect(),
+    };
+    assert_eq!(
+        plan.findings,
+        [
+            finding(".markdown", ".md", &["c.markdown"]),
+            finding(".txt", ".rst", &["a.txt", "b.txt"]),
+        ]
+    );
+    assert!(created(&plan, &root, "BUILD.bazel").contains("[\"**/*.md\"]"));
+}
+
+#[test]
+fn test_of_two_files_for_one_document_the_first_is_taken() {
+    // Given
+    let root = temp_tree(
+        "same_document",
+        &[
+            ("conf.py", "extensions = ['myst_parser']\n"),
+            ("index.rst", "Home\n====\n"),
+            ("a/page.rst", "A\n=\n"),
+            ("a/page.md", "# A\n"),
+        ],
+    );
+
+    // When
+    let plan = plan(&root);
+
+    // Then
+    assert_eq!(
+        plan.findings,
+        [MigrationFinding::SameDocument {
+            path: root.join("a/page.rst"),
+            used: root.join("a/page.md"),
+        }]
+    );
+    let build = created(&plan, &root, "BUILD.bazel");
+    assert!(build.contains("            \"a/page.rst\",\n"), "{build}");
+    assert!(!build.contains("page.md"), "{build}");
+}
