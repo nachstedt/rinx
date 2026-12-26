@@ -178,6 +178,13 @@ macro_rules! inline_list_walker {
                     example.output_prefix.$iter().for_each(&mut *visit);
                     $walk(& $($m)? example.body, visit);
                 }
+                Directive::MarkupExample(example) => {
+                    example.caption.$iter().for_each(&mut *visit);
+                    example.output_prefix.$iter().for_each(&mut *visit);
+                    if let Some(body) = & $($m)? example.body {
+                        $walk(body, visit);
+                    }
+                }
                 // Its body is ordinary block content, with no inline-markup
                 // title of its own.
                 Directive::EntityUpdate(update) => $walk(& $($m)? update.body, visit),

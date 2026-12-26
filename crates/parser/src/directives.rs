@@ -83,6 +83,7 @@ mod include;
 pub(crate) mod index_directive;
 mod inline_text;
 mod invocation;
+mod markup_example;
 mod math;
 mod mistyped;
 mod needimport;

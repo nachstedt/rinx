@@ -50,6 +50,7 @@ mod grid;
 mod image;
 mod line_block;
 mod lists;
+mod markup_example;
 mod math;
 mod option_list;
 mod page_sections;

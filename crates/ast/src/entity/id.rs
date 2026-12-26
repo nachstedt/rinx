@@ -76,6 +76,22 @@ impl EntityId {
             .collect()
     }
 
+    /// Whether this id has the form that rinx gives an entity of the type
+    /// `type_name` without one: any prefix, the type and eight digits of a
+    /// hash.
+    #[must_use]
+    pub fn is_generated(&self, type_name: &str) -> bool {
+        let is_hash = |hash: &str| {
+            hash.len() == 8
+                && hash
+                    .bytes()
+                    .all(|it| matches!(it, b'0'..=b'9' | b'a'..=b'f'))
+        };
+        self.0.rsplit_once('-').is_some_and(|(before, hash)| {
+            is_hash(hash) && before.ends_with(&Self::sanitize_fragment(type_name))
+        })
+    }
+
     /// Reports whether `c` may appear in an id.
     fn is_legal_char(c: char) -> bool {
         c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | '.' | ':')
@@ -213,6 +229,25 @@ mod tests {
 
         // Then
         assert_eq!(shown, "REQ_001");
+    }
+
+    #[test]
+    fn test_is_generated_needs_the_type_and_a_hash() {
+        // Given
+        let is_generated = |id: &str| EntityId::new(id).unwrap().is_generated("test case");
+
+        // When / Then
+        assert!(is_generated("test_case-0a1b2c3d"));
+        assert!(is_generated("TC_test_case-0a1b2c3d"));
+        for other in [
+            "test_case-1",
+            "test_case-0A1B2C3D",
+            "test_case-0a1b2c3d4",
+            "spec-0a1b2c3d",
+            "test_case",
+        ] {
+            assert!(!is_generated(other), "{other}");
+        }
     }
 
     #[test]

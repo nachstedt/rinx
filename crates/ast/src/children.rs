@@ -38,7 +38,7 @@ pub enum ChildMut<'a> {
     /// Inline content, as [`Child::Inline`].
     Inline(&'a mut [InlineNode]),
     /// Block-level content, as [`Child::Nodes`].
-    Nodes(&'a mut [Node]),
+    Nodes(&'a mut Vec<Node>),
 }
 
 /// Declares one child walker, taking its nodes by `&` or, with a trailing
@@ -171,6 +171,13 @@ macro_rules! child_walker {
                     $optional(& $($m)? example.code.caption, visit);
                     $optional(& $($m)? example.output_prefix, visit);
                     visit($child::Nodes(& $($m)? example.body));
+                }
+                Directive::MarkupExample(example) => {
+                    $optional(& $($m)? example.caption, visit);
+                    $optional(& $($m)? example.output_prefix, visit);
+                    if let Some(body) = & $($m)? example.body {
+                        visit($child::Nodes(body));
+                    }
                 }
                 // Its body is ordinary content, exactly as a dropdown's is — a
                 // target or entity written in the justification belongs to

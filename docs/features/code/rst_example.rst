@@ -67,6 +67,58 @@ Markdown
 Either directive works in a page of either format, and reads its content in the
 format it is named after.
 
+.. _markup-example:
+
+Both formats
+------------
+
+The ``markup-example`` directive shows one example in both formats, each in a tab,
+and the result once below. Write a ``rst-example`` and a ``myst-example`` in it:
+
+.. rst-example::
+
+   .. markup-example:: When to *water*
+      :name: example-water
+
+      .. rst-example::
+
+         .. tip::
+
+            Water the trees **before** noon.
+
+      .. myst-example::
+
+         ```{tip}
+         Water the trees **before** noon.
+         ```
+
+   See :ref:`when to water <example-water>`.
+
+The result is that of the reStructuredText. rinx reads the Markdown as well, and
+warns (``markup-example.results-differ``) when it gives something
+else. Labels, entities and index entries in the example exist once.
+
+The caption, ``:name:``, ``:class:`` and ``:output-prefix:`` belong on the
+``markup-example``, and ``:emphasize-lines:``, ``:dedent:`` and ``:force:`` on the
+source they act on.
+
+With ``:no-result:`` you see the sources alone. rinx does not read them then, so
+they can hold what no example can, such as a section title:
+
+.. rst-example::
+
+   .. markup-example::
+      :no-result:
+
+      .. rst-example::
+
+         The orchard
+         ===========
+
+      .. myst-example::
+
+         # The orchard
+
 Emphasis
 --------
 
@@ -84,7 +136,8 @@ Emphasis
 What does not fit in an example
 -------------------------------
 
-Section titles cannot be written in an example, nor in any other directive. And
+Section titles cannot be written in an example, nor in any other directive,
+unless it has :ref:`no result <markup-example>`. And
 what changes the rest of a page, such as ``.. highlight::``, changes it from
 within an example too.
 
@@ -98,6 +151,9 @@ The directive comes from sphinx-immaterial. sphinx-toolbox has the same one as
 - The name says which format the content is in. sphinx-immaterial reads it in
   that of the page.
 - Neither are the other directives and roles of the two extensions.
+
+``markup-example`` is a directive of rinx, which Sphinx does not know. Its tabs have
+the HTML of the ones of sphinx-design.
 
 See also
 --------

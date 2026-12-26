@@ -76,6 +76,7 @@ pub(crate) use docinfo::is_displayed;
 pub(crate) use explicit_markup::{explicit_markup_text, span_in_block};
 pub(crate) use pending_noqa::PendingNoqa;
 pub(crate) use refused_roles::{
-    REFUSED_ADDRESS, UNSUPPORTED_FOOTNOTE, refusal_diagnostic, unsupported_in_markdown,
+    REFUSED_ADDRESS, UNSUPPORTED_FOOTNOTE, refusal_diagnostic, report_refused_roles,
+    unsupported_in_markdown,
 };
 pub use target::target_destination_start;

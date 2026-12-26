@@ -362,6 +362,19 @@ fn test_time_grows_with_the_number_of_includes() {
 }
 
 #[test]
+fn test_time_grows_with_the_number_of_examples_in_both_formats() {
+    // Given — pairs that define a role each, below as many link definitions
+    let example = "````{markup-example}\n```{rst-example}\n.. role:: r#(code)\n```\n\
+                   ```{myst-example}\n[a#]: /b\n:::{role} r#(code)\n:::\n```\n````\n";
+
+    // When / Then
+    assert_linear("examples", |count| {
+        let count = count / example.len();
+        numbered("[l#]: /a\n", count) + "\n" + &numbered(example, count)
+    });
+}
+
+#[test]
 fn test_time_grows_with_the_number_of_names() {
     // Given — headings of one text and labels, which are told apart
     let cases = [

@@ -15,10 +15,13 @@
 
 use std::collections::HashMap;
 
-use rinx_ast::{
-    AnchorIdAllocator, ChainedTargets, Child, InlineNode, LinkDestination, Node, for_each_child,
-    inline_nodes,
-};
+use crate::chained_targets::ChainedTargets;
+use crate::children::{Child, for_each_child};
+use crate::inline_children::inline_nodes;
+use crate::inline_node::InlineNode;
+use crate::link_destination::LinkDestination;
+use crate::node::Node;
+use crate::section_id::AnchorIdAllocator;
 
 /// Where each anonymous reference of a node tree leads, and the anchor of
 /// each internal anonymous target in it.

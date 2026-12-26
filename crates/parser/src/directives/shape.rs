@@ -57,7 +57,8 @@ pub(in crate::directives) fn invoke_directive<'a, 'c>(
     let block_ctx = ctx
         .hanging(block.first_line, block.argument_column, block.indent)
         .without_section_titles()
-        .without_heading_offset();
+        .without_heading_offset()
+        .outside_example_pair();
     record_option_names(&block.options, &block_ctx);
     let argument = block.lines[block.argument_lines.clone()].join("\n");
     let arguments = if let Some(spec) = spec {
@@ -100,6 +101,7 @@ pub(in crate::directives) fn invoke_directive<'a, 'c>(
         option_lines: block.option_lines,
         enclosing_titles: ctx.section_titles(),
         enclosing_head: ctx.document_head(),
+        enclosing_pair: ctx.example_pair(),
         source: block.source,
     }
 }

@@ -142,6 +142,13 @@ fn test_e2e_anonymous_targets_pair_with_their_references_in_every_container() {
         ("dropdown", directive(".. dropdown:: Title")),
         ("rst-example", directive(".. rst-example:: Title")),
         (
+            "markup example",
+            format!(
+                ".. markup-example::\n\n   .. rst-example::\n\n{}\n   .. myst-example::\n\n      Text.\n",
+                indented(6)
+            ),
+        ),
+        (
             "grid item",
             format!(".. grid:: 1\n\n   .. grid-item::\n\n{}", indented(6)),
         ),

@@ -63,5 +63,6 @@ describes that moment, so the guides and {ref}`compatibility` say how rinx behav
 52. Source and result <052-rst-example>
 53. Site search <053-search>
 54. MyST Markdown <054-myst-markdown>
+55. Both formats <055-markup-example>
 *
 ```

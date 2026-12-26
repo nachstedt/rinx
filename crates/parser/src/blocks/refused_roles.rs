@@ -24,7 +24,7 @@ use crate::inline::meant_role_question;
 
 /// Reports every refused role in `nodes` and replaces it, in place, with the
 /// node its refusal says it is shown as.
-pub(super) fn report_refused_roles(nodes: &mut [Node], diagnostics: &mut Diagnostics) {
+pub(crate) fn report_refused_roles(nodes: &mut [Node], diagnostics: &mut Diagnostics) {
     for_each_inline_list_mut(nodes, &mut |list| {
         for_each_inline_node_mut(list, &mut |node| {
             if let InlineNode::RefusedRole {

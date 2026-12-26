@@ -85,7 +85,7 @@ pub(super) fn with_ctx_over<R>(
         entity_templates: &crate::blocks::EntityTemplates::new(),
         entity_template_errors: &mut Vec::new(),
         doc_path,
-        anonymous_links: rinx_index::AnonymousLinks::of(nodes, &mut id_allocator),
+        anonymous_links: rinx_ast::AnonymousLinks::of(nodes, &mut id_allocator),
         hyperlink_targets: &rinx_index::DocumentHyperlinkTargets::default(),
         original_doc_path: doc_path,
         copied: None,

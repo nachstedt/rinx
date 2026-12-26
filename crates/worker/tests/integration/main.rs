@@ -32,6 +32,7 @@ mod markdown_addresses;
 mod markdown_links;
 mod markdown_math;
 mod markdown_only_nodes;
+mod markup_example;
 mod mixed_formats;
 mod named_references;
 mod needs_schema;

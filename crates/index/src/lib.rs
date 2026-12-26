@@ -9,7 +9,6 @@
 
 mod aliased_target;
 mod ambiguous_definitions;
-mod anonymous_links;
 mod definition_sites;
 mod document_outline;
 mod domain_index;
@@ -34,7 +33,6 @@ mod term_lookup;
 
 pub use aliased_target::AliasedTarget;
 pub use ambiguous_definitions::AmbiguousDefinitions;
-pub use anonymous_links::AnonymousLinks;
 pub use definition_sites::{DefinitionKey, DefinitionSite, DefinitionSites, NameRange};
 pub use document_outline::{DocumentOutline, DocumentToctree, OutlineSection};
 pub use domain_index::{DomainIndex, UnknownDomainIndex};

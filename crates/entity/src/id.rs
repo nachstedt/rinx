@@ -364,6 +364,30 @@ mod tests {
     }
 
     #[test]
+    fn test_only_a_generated_id_is_known_as_one() {
+        // Given
+        let attrs = attributes(&[("name", "os.system")]);
+        let generated = IdSpec {
+            prefix: Some("REQ_".to_string()),
+            ..IdSpec::default()
+        };
+        let composed = IdSpec {
+            from: Some(vec!["name".to_string()]),
+            ..IdSpec::default()
+        };
+        let is_generated = |spec: &IdSpec, explicit| {
+            spec.derive(&context(explicit, &attrs))
+                .unwrap()
+                .is_generated("req")
+        };
+
+        // When / Then
+        assert!(is_generated(&generated, None));
+        assert!(!is_generated(&generated, Some("req-1")));
+        assert!(!is_generated(&composed, None));
+    }
+
+    #[test]
     fn test_generated_ids_are_deterministic() {
         // Given — a `.ast` file is a Bazel output cached on its inputs
         let spec = IdSpec::default();

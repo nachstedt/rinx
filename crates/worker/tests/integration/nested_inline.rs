@@ -54,6 +54,10 @@ fn empty_code_blocks(nodes: &mut [Node]) {
             match directive {
                 Directive::CodeBlock(block) => block.content.clear(),
                 Directive::RstExample(example) => example.code.content.clear(),
+                Directive::MarkupExample(example) => {
+                    example.rst.content.clear();
+                    example.myst.content.clear();
+                }
                 _ => {}
             }
         }

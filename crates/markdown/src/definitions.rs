@@ -76,15 +76,31 @@ pub struct LinkDefinitions {
     table: Rc<RefCell<DefinitionTable>>,
     /// How many definitions of the table are in this value: the first ones.
     count: usize,
+    /// Those of the text around, whose labels are defined here as well.
+    around: Option<Rc<LinkDefinitions>>,
 }
 
 type DefinitionTable = BTreeMap<LinkLabel, (usize, Rc<LinkDefinition>)>;
 
 impl LinkDefinitions {
+    /// The definitions of a text within one that has those in `around`: they
+    /// count in it, and what is entered here is not in them.
+    #[must_use]
+    pub fn within(around: Self) -> Self {
+        Self {
+            around: Some(Rc::new(around)),
+            ..Self::default()
+        }
+    }
+
     /// Enters `definition`, unless its label is defined already: the first
     /// definition of a label counts. Gives back one that does not, so that it
     /// can be reported.
     pub fn enter(&mut self, definition: LinkDefinition) -> Option<LinkDefinition> {
+        let is_around = |around: &Rc<Self>| around.get(&definition.label).is_some();
+        if self.around.as_ref().is_some_and(is_around) {
+            return Some(definition);
+        }
         self.leave_newer_ones();
         match self.table.borrow_mut().entry(definition.label.clone()) {
             Entry::Vacant(free) => {
@@ -110,14 +126,17 @@ impl LinkDefinitions {
     #[must_use]
     pub fn get(&self, label: &LinkLabel) -> Option<Rc<LinkDefinition>> {
         let table = self.table.borrow();
-        let (number, definition) = table.get(label)?;
-        (*number < self.count).then(|| Rc::clone(definition))
+        table
+            .get(label)
+            .filter(|(number, _)| *number < self.count)
+            .map(|(_, definition)| Rc::clone(definition))
+            .or_else(|| self.around.as_ref()?.get(label))
     }
 
     /// Whether there is no definition.
     #[must_use]
-    pub const fn is_empty(&self) -> bool {
-        self.count == 0
+    pub fn is_empty(&self) -> bool {
+        self.count == 0 && self.around.as_ref().is_none_or(|around| around.is_empty())
     }
 }
 
@@ -127,6 +146,7 @@ impl fmt::Debug for LinkDefinitions {
         let own = table.values().filter(|(number, _)| *number < self.count);
         f.debug_list()
             .entries(own.map(|(_, definition)| definition))
+            .entries(&self.around)
             .finish()
     }
 }
@@ -213,6 +233,32 @@ mod tests {
         assert_eq!(destination(&clone).as_deref(), Some("/3"));
         let first = LinkLabel::new("a").expect("a label");
         assert!(original.get(&first).is_some() && clone.get(&first).is_some());
+    }
+
+    #[test]
+    fn test_within_knows_those_around_and_keeps_its_own() {
+        // Given
+        let mut around = LinkDefinitions::default();
+        around.enter(definition("a", "/1"));
+        let mut within = LinkDefinitions::within(around.clone());
+        let is_empty = within.is_empty();
+
+        // When
+        let new = within.enter(definition("b", "/2"));
+        let known = within.enter(definition("A", "/3"));
+
+        // Then
+        assert_eq!((new, known), (None, Some(definition("a", "/3"))));
+        assert!(!is_empty);
+        assert!(LinkDefinitions::within(LinkDefinitions::default()).is_empty());
+        let destination = |from: &LinkDefinitions, label| {
+            let label = LinkLabel::new(label).expect("a label");
+            from.get(&label).map(|found| found.destination.clone())
+        };
+        assert_eq!(destination(&within, "a").as_deref(), Some("/1"));
+        assert_eq!(destination(&within, "b").as_deref(), Some("/2"));
+        assert_eq!(destination(&around, "b"), None);
+        assert!(format!("{within:?}").contains("/1"));
     }
 
     #[test]

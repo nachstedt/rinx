@@ -67,6 +67,22 @@ fn test_preview_draws_the_open_documents_page() {
 }
 
 #[test]
+fn test_preview_shows_an_example_in_both_formats_in_tabs() {
+    // Given
+    let text = "Home\n====\n\n.. markup-example::\n\n   .. rst-example::\n\n      *a*\n\n   .. myst-example::\n\n      *a*\n";
+    let (workspace, mut state) = scanned("preview_tabs", &[("index.rst", text)]);
+    handle_notification(&mut state, workspace.open("index.rst", text));
+
+    // When
+    let response = handle_request(&mut state, preview(workspace.uri("index.rst")));
+
+    // Then
+    let page = page_of(&response);
+    assert_eq!(page.matches("class=\"sd-tab-label\"").count(), 2, "{page}");
+    assert_eq!(page.matches("class=\"result docutils").count(), 1, "{page}");
+}
+
+#[test]
 fn test_preview_names_each_blocks_line_in_the_unsaved_buffer_when_asked() {
     // Given — two lines are added above the toctree, unsaved
     let (workspace, mut state) = scanned(

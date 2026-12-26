@@ -102,6 +102,11 @@ const CONSTRUCTS: &[(&str, Nest)] = &[
     ("seealso", |text| directive("seealso::", text)),
     ("dropdown", |text| directive("dropdown:: Title", text)),
     ("rst-example", |text| directive("rst-example::", text)),
+    ("markup-example", |text| {
+        let markdown = directive("myst-example::", "Text.\n");
+        let sources = directive("rst-example::", text) + &markdown;
+        directive("markup-example::", &sources)
+    }),
     ("grid", |text| {
         directive("grid::", &directive("grid-item::", text))
     }),

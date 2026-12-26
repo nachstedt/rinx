@@ -862,6 +862,22 @@ diagnostic_codes! {
     /// and still rendered.
     GridItemOutsideGrid => "grid.item-outside-grid",
 
+    // --- Examples in both formats ------------------------------------------
+    /// The two sources of a `.. markup-example::` render to different content.
+    /// The page shows what the reStructuredText one renders to.
+    MarkupExampleResultsDiffer => "markup-example.results-differ",
+    /// A `.. markup-example::` without a `.. rst-example::` or without a
+    /// `.. myst-example::`. The source it has is shown alone.
+    MarkupExampleMissingSource => "markup-example.missing-source",
+    /// Content of a `.. markup-example::` that is not one of its two sources,
+    /// such as a paragraph or a second `.. rst-example::`. It is shown below the
+    /// example.
+    MarkupExampleUnexpectedChild => "markup-example.unexpected-child",
+    /// A caption, or an option such as `:name:`, on a source inside a
+    /// `.. markup-example::`. It belongs on the `.. markup-example::`, and is
+    /// ignored on the source.
+    MarkupExampleMisplacedOption => "markup-example.misplaced-option",
+
     // --- `.. rubric::` -----------------------------------------------------
     /// A `:heading-level:` other than a number from 1 to 6. The rubric is
     /// rendered as if the option were not written.

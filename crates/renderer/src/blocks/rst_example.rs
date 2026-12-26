@@ -15,7 +15,7 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::{Named, RstExample, RstExampleSource};
+use rinx_ast::{InlineNode, Named, Node, RstExample, RstExampleSource, TargetName};
 
 use crate::RenderCtx;
 use crate::inline::render_inlines;
@@ -31,18 +31,32 @@ pub(super) fn render_rst_example(
     number: Option<&str>,
     ctx: &mut RenderCtx<'_>,
 ) {
-    let mut classes = example.classes.clone();
-    classes.push("results".to_string());
-    if example.source == RstExampleSource::RestExample {
-        classes.push("rest-example".to_string());
-    }
+    let kind = (example.source == RstExampleSource::RestExample).then_some("rest-example");
+    open_example(html, &example.classes, kind, example.name.as_ref(), ctx);
+    render_code_block_directive(html, &example.code, number, ctx);
+    render_result(html, example.output_prefix.as_deref(), &example.body, ctx);
+    let _ = writeln!(html, "</div>");
+}
+
+/// Opens the container of an example with the author's `classes`, and that of
+/// its `kind` if it has one, carrying the anchor of `name`.
+pub(super) fn open_example(
+    html: &mut String,
+    classes: &[String],
+    kind: Option<&str>,
+    name: Option<&Named<TargetName>>,
+    ctx: &mut RenderCtx<'_>,
+) {
+    let mut classes: Vec<&str> = classes.iter().map(String::as_str).collect();
+    classes.push("results");
+    classes.extend(kind);
     let classes = classes.join(" ");
     let _ = write!(
         html,
         "<div class=\"{} docutils container\"",
         html_escape::encode_double_quoted_attribute(&classes)
     );
-    if let Some(id) = ctx.claim_target_id(example.name.as_ref().map(Named::value)) {
+    if let Some(id) = ctx.claim_target_id(name.map(Named::value)) {
         let _ = write!(
             html,
             " id=\"{}\"",
@@ -50,15 +64,22 @@ pub(super) fn render_rst_example(
         );
     }
     let _ = writeln!(html, ">");
-    render_code_block_directive(html, &example.code, number, ctx);
-    if let Some(prefix) = &example.output_prefix {
+}
+
+/// Renders what an example's source renders to, `body`, below `prefix`.
+pub(super) fn render_result(
+    html: &mut String,
+    prefix: Option<&[InlineNode]>,
+    body: &[Node],
+    ctx: &mut RenderCtx<'_>,
+) {
+    if let Some(prefix) = prefix {
         html.push_str("<div class=\"results-prefix docutils container\">");
         render_inlines(html, prefix, ctx);
         let _ = writeln!(html, "</div>");
     }
     let _ = writeln!(html, "<div class=\"result docutils container\">");
-    render_nodes(html, &example.body, ctx);
-    let _ = writeln!(html, "</div>");
+    render_nodes(html, body, ctx);
     let _ = writeln!(html, "</div>");
 }
 

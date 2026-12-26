@@ -1467,6 +1467,34 @@ grid.item-outside-grid
 A ``.. grid-item::`` written outside any ``.. grid::``. Likewise reported and
 still rendered.
 
+markup-example
+--------------
+
+markup-example.results-differ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The two sources of a ``.. markup-example::`` render to different content. The
+page shows what the reStructuredText one renders to.
+
+markup-example.missing-source
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A ``.. markup-example::`` without a ``.. rst-example::`` or without a
+``.. myst-example::``. The source it has is shown alone.
+
+markup-example.unexpected-child
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Content of a ``.. markup-example::`` that is not one of its two sources, such
+as a paragraph or a second ``.. rst-example::``. It is shown below the example.
+
+markup-example.misplaced-option
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A caption, or an option such as ``:name:``, on a source inside a
+``.. markup-example::``. It belongs on the ``.. markup-example::``, and is
+ignored on the source.
+
 rubric
 ------
 

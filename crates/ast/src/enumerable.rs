@@ -156,6 +156,11 @@ fn captioned(directive: &Directive) -> Option<(EnumerableKind, Option<&TargetNam
             .caption
             .as_ref()
             .map(|caption| (EnumerableKind::CodeBlock, None, inline_plain_text(caption))),
+        // One caption above both sources, so one number.
+        Directive::MarkupExample(example) => example
+            .caption
+            .as_ref()
+            .map(|caption| (EnumerableKind::CodeBlock, None, inline_plain_text(caption))),
         _ => None,
     }
 }

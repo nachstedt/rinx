@@ -28,6 +28,7 @@ use crate::default_role::DefaultRole;
 use crate::document_head::DocumentHead;
 use crate::document_roles::DocumentRoles;
 use crate::embedded_text::EmbeddedText;
+use crate::example_pair::ExamplePair;
 use crate::include_stack::IncludedPart;
 use crate::line_shifts::LineShifts;
 use crate::markdown_inclusion::MarkdownInclusion;
@@ -255,6 +256,10 @@ pub struct ParseCtx<'a> {
     /// reason [`Self::enclosing_entity_id`] is not — but it is cleared by an
     /// item's own body, since a grid-item does not make its content a row.
     pub in_grid_row: bool,
+    /// The `.. markup-example::` whose content the lines being parsed are, which
+    /// collects the sources written there. Only that content's own directives
+    /// ask: what is written inside any of them is no part of the pair.
+    example_pair: Option<&'a ExamplePair>,
     /// Names a `.. needimport::` may write instead of a path, each already
     /// resolved to a source-root-relative file — the schema's `[import_keys]`
     /// table, which is sphinx-needs' `needs_import_keys`.
@@ -407,6 +412,7 @@ impl<'a> ParseCtx<'a> {
             enclosing_entity: None,
             enclosing_entity_id: None,
             in_grid_row: false,
+            example_pair: None,
             import_keys: empty_import_keys(),
             config: ParserConfig::empty_ref(),
             page_myst: None,
@@ -991,6 +997,32 @@ impl<'a> ParseCtx<'a> {
         }
     }
 
+    /// The context for parsing the content of the `.. markup-example::` that
+    /// collects its sources in `pair`.
+    #[must_use]
+    pub(crate) fn inside_example_pair<'b>(&'b self, pair: &'b ExamplePair) -> ParseCtx<'b> {
+        ParseCtx {
+            example_pair: Some(pair),
+            ..*self
+        }
+    }
+
+    /// The context for parsing what is written inside a directive, which is no
+    /// source of the pair the directive may be part of.
+    #[must_use]
+    pub(crate) fn outside_example_pair(&self) -> Self {
+        Self {
+            example_pair: None,
+            ..*self
+        }
+    }
+
+    /// The pair of sources that a directive written here belongs to.
+    #[must_use]
+    pub(crate) const fn example_pair(&self) -> Option<&'a ExamplePair> {
+        self.example_pair
+    }
+
     /// The context for parsing a section's own body.
     ///
     /// Clears the enclosing entity *type*, so a section sub-directive written
@@ -1179,6 +1211,7 @@ impl<'a> ParseCtx<'a> {
             enclosing_entity: self.enclosing_entity,
             enclosing_entity_id: self.enclosing_entity_id,
             in_grid_row: self.in_grid_row,
+            example_pair: self.example_pair,
             import_keys: self.import_keys,
             config: self.config,
             configured_default_role: self.configured_default_role,

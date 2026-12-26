@@ -1,10 +1,9 @@
 //! Comparing the documents of two texts.
 
 use std::collections::BTreeSet;
-use std::fmt::Write as _;
 use std::sync::LazyLock;
 
-use rinx_ast::{Domain, SourceFormat, is_suppressed};
+use rinx_ast::{Domain, SourceFormat, comparable_nodes, is_suppressed, with_roles_as_in_markdown};
 use rinx_entity::EntitySchema;
 use rinx_parser::{ParseCtx, ParserConfig, load_parser_config, parse, role_specs};
 use serde_json::Value;
@@ -41,10 +40,10 @@ fn outcome(path: &str, text: &str, schema: &EntitySchema, config: &ParserConfig)
     let ctx = ParseCtx::new(Domain::Py, &Files).with_schema(schema);
     let ctx = ctx.with_parser_config(config);
     let document = parse(path, text, &ctx).document;
-    let mut nodes = serde_json::json!([document.metadata, document.nodes]);
-    strip(&mut nodes);
+    let format = SourceFormat::of_path(path).expect("a document's suffix");
+    let mut nodes = comparable_nodes(&(&document.metadata, &document.nodes), format);
     // Only what is quoted from RST: a page quotes in its own format.
-    if SourceFormat::of_path(path) == Some(SourceFormat::Rst) {
+    if format == SourceFormat::Rst {
         respell_roles(&mut nodes);
     }
     Outcome {
@@ -65,88 +64,15 @@ fn outcome(path: &str, text: &str, schema: &EntitySchema, config: &ParserConfig)
     }
 }
 
-/// Takes out of `value` what differs between twins: where something is
-/// written, how an error block quotes it, options included, and what the block
-/// says about it, and an id made from the path of the document.
-fn strip(value: &mut Value) {
-    match value {
-        Value::Array(items) => {
-            items.retain(|item| !is_position(item));
-            items.iter_mut().for_each(strip);
-        }
-        Value::Object(fields) => {
-            // The numbers `rinx_ast::SourceMap` keeps places under. What is
-            // folded over several lines has none.
-            let is_number = |name: &str, field: &Value| {
-                matches!(name, "block" | "id") && (field.is_number() || field.is_null())
-            };
-            fields.retain(|name, field| !is_position(field) && !is_number(name, field));
-            for (node, texts) in [
-                ("Unknown", &["source"][..]),
-                ("Malformed", &["source", "message", "body"]),
-                ("RefusedSource", &["source", "message"]),
-            ] {
-                if let Some(Value::Object(quoted)) = fields.get_mut(node) {
-                    quoted.retain(|name, _| !texts.contains(&name.as_str()));
-                }
-            }
-            if let Some(Value::String(body)) = fields.get_mut("body") {
-                // A blank line there tells content from options in RST alone.
-                *body = body.trim_start_matches('\n').to_string();
-            }
-            fields.values_mut().for_each(strip);
-        }
-        Value::String(text) if is_generated_id(text) => "generated".clone_into(text),
-        _ => {}
-    }
-}
-
-/// Writes each role that `value` quotes as Markdown does.
+/// Writes each role in the texts of `value` as Markdown does. A document shows a
+/// refused role as a text like any other.
 fn respell_roles(value: &mut Value) {
     match value {
         Value::Array(items) => items.iter_mut().for_each(respell_roles),
         Value::Object(fields) => fields.values_mut().for_each(respell_roles),
-        Value::String(text) if text.contains(":`") => *text = respelled(text),
+        Value::String(text) if text.contains(":`") => *text = with_roles_as_in_markdown(text),
         _ => {}
     }
-}
-
-/// `text` with `` {name}` `` for each `` :name:` ``.
-fn respelled(text: &str) -> String {
-    let is_in_name =
-        |character: char| character.is_ascii_alphanumeric() || "_-+:".contains(character);
-    let mut respelled = String::new();
-    let mut rest = text;
-    while let Some(end) = rest.find(":`") {
-        let before = &rest[..end];
-        let start = before.trim_end_matches(is_in_name).len();
-        // Behind a backquote it is an option a message quotes.
-        let role = before[start..]
-            .strip_prefix(':')
-            .filter(|name| !name.is_empty() && !before[..start].ends_with('`'));
-        match role {
-            Some(name) => {
-                respelled.push_str(&before[..end - name.len() - ":".len()]);
-                let _ = write!(respelled, "{{{name}}}`");
-            }
-            None => respelled.push_str(&rest[..end + ":`".len()]),
-        }
-        rest = &rest[end + ":`".len()..];
-    }
-    respelled + rest
-}
-
-/// Whether `value` is a span.
-fn is_position(value: &Value) -> bool {
-    value
-        .get("start")
-        .is_some_and(|start| start.get("line").is_some())
-}
-
-/// Whether `text` is an entity's id made from a hash.
-fn is_generated_id(text: &str) -> bool {
-    let hash = text.trim_start_matches("REQ_").strip_prefix("req-");
-    hash.is_some_and(|hash| hash.chars().all(|digit| digit.is_ascii_hexdigit()))
 }
 
 /// Whether `message` names a directive, a role or a comment as
@@ -154,7 +80,7 @@ fn is_generated_id(text: &str) -> bool {
 fn is_spelled_in_rst(message: &str) -> bool {
     message.contains("'::'")
         || message.contains(".. noqa")
-        || respelled(message) != message
+        || with_roles_as_in_markdown(message) != message
         || names_role(message)
         || message.split(".. ").skip(1).any(|after| {
             let name = after.split(char::is_whitespace).next().unwrap_or("");
@@ -249,15 +175,6 @@ fn test_difference_shows_what_twins_do_not_share() {
     assert!(
         shown.contains("Emphasis") && shown.contains("Strong"),
         "{shown}"
-    );
-}
-
-#[test]
-fn test_respelled_changes_roles_alone() {
-    // Given / When / Then
-    assert_eq!(
-        respelled("é:c:func:`a` :b:`c` d:`e` ::`f` `:g:`"),
-        "é{c:func}`a` {b}`c` d:`e` ::`f` `:g:`"
     );
 }
 
