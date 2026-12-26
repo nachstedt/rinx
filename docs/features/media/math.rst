@@ -28,6 +28,8 @@ if you turn on ``dollarmath`` (see :ref:`markdown-extensions`).
 The build turns them into `MathML <https://www.w3.org/TR/mathml-core/>`__, which
 browsers show without a script. LaTeX that it cannot read is a warning.
 
+``\LaTeX`` and ``\TeX`` draw the logos, but not within ``\text``.
+
 Options
 -------
 
