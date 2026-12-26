@@ -4,7 +4,8 @@ Silencing a warning
 ===================
 
 A ``noqa`` comment names the codes of warnings that you do not want to see for the
-next block. Sphinx takes it for an ordinary comment.
+next block. Sphinx takes it for an ordinary comment. In Markdown, it starts with
+``%``: an HTML comment, ``<!-- -->``, silences nothing.
 
 .. markup-example::
 

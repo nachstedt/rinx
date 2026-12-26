@@ -105,7 +105,8 @@ line starts another equation, aligned with the first:
       g = 4c
       ```
 
-In reStructuredText, a short equation fits behind the directive:
+A short equation also fits behind the name of the directive, as in the
+reStructuredText here:
 
 .. markup-example::
 

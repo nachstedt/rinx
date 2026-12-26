@@ -170,9 +170,9 @@ Pages in no list
 ----------------
 
 A page that no list names is reported, since nobody would find it, unless another
-page :doc:`includes <../includes>` it. If that is
-what you want, write ``orphan`` at the very top of the page, as :doc:`this one
-<unlisted>` does. In Markdown, that is the :ref:`front matter <front-matter>`:
+page :doc:`includes <../includes>` it. If you want such a page, write ``orphan`` at
+its very top, as :doc:`this one <unlisted>` does. In Markdown, it goes into the
+:ref:`front matter <front-matter>`:
 
 .. markup-example::
    :no-result:
@@ -210,7 +210,8 @@ Differences from Sphinx
   nothing.
 - The ``class`` option is not supported.
 - Of the fields at the top of a page, only ``orphan`` and ``no-search``, which
-  leaves the page out of the :ref:`search <no-search>`, have a meaning.
+  leaves the page out of the :ref:`search <no-search>`, have a meaning. In
+  Markdown, ``myst`` has one too: it holds :ref:`settings of the page <front-matter>`.
 
 See also
 --------

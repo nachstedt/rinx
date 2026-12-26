@@ -4,8 +4,9 @@ Text from another file
 ======================
 
 The ``include`` directive puts the text of another file in its place, as if you had
-written it there. This file is in reStructuredText, so a Markdown page also says
-:ref:`which format to read <includes-parser>`:
+written it there. A file in the format of the page needs no option. The one included
+here is in reStructuredText, so a Markdown page also says :ref:`which format to read
+<includes-parser>`:
 
 .. markup-example::
 
@@ -37,7 +38,8 @@ A part of the file
 ------------------
 
 Mark the part with comments in the file, which the page does not show, and name their
-text:
+text. In a Markdown file, write them as ``% START RULES``. With ``<!-- START RULES -->``,
+pieces of the comment would be left on the page.
 
 .. markup-example::
 

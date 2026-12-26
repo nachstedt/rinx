@@ -161,8 +161,8 @@ An image in a figure
 --------------------
 
 In Markdown, the :ref:`figure-md <markdown-figures>` directive makes a figure of an
-image written as ``![text](file)``. In reStructuredText, the content of
-``.. figure-md::`` is an ``image`` directive and a paragraph, the caption.
+image written as ``![text](file)``. In reStructuredText, the content of the
+``figure-md`` directive is an ``image`` directive and a paragraph, the caption.
 
 Linking to a figure
 -------------------

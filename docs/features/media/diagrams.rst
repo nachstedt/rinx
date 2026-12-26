@@ -34,7 +34,7 @@ name for the directive.
 
    rinx_library(
        name = "docs",
-       srcs = glob(["*.rst"]),
+       srcs = glob(["*.md", "*.rst"]),
        diagrams = True,
    )
 

@@ -9,7 +9,8 @@ Each problem is a warning with the file, the line, the column and a code:
 
    trees.rst:12:1: directive.unknown: unknown directive type 'mermaid'
 
-The page shows the source, so that nothing is lost.
+The page shows the source, so that nothing is lost. The results below show it in
+reStructuredText. On a Markdown page, you see your Markdown.
 
 Unknown directives
 ------------------

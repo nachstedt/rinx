@@ -29,7 +29,7 @@ if a page links to a file that is not declared:
 
    rinx_library(
        name = "docs",
-       srcs = glob(["*.rst"]),
+       srcs = glob(["*.md", "*.rst"]),
        downloads = ["data/fruits.csv"],
    )
 
