@@ -1,5 +1,5 @@
-// The language client: starts `rinx lsp` and connects it to every
-// reStructuredText document, so the server's diagnostics reach the editor.
+// The language client: starts `rinx lsp` and connects it to every document in
+// a language rinx reads (see languages.ts), so the server's diagnostics reach the editor.
 //
 // The server is the same binary the build runs (see
 // docs/decisions/038-language-server.md), so its diagnostics are the build's.
@@ -8,6 +8,7 @@ import * as vscode from 'vscode';
 import { LanguageClient, LanguageClientOptions, ServerOptions } from 'vscode-languageclient/node';
 import { BazelScanner } from './bazel';
 import { chooseBinaryPath, explicitValue } from './binary';
+import { DOCUMENT_LANGUAGES } from './languages';
 
 /**
  * Finds the binary for the language server, the way the preview finds it;
@@ -31,17 +32,17 @@ export async function resolveServerBinary(
 }
 
 /**
- * The options connecting the client to every reStructuredText document, and
+ * The options connecting the client to every document rinx reads, and
  * telling the server this client downloads inventories (see inventories.ts),
  * chooses the interpreter `conf.py` runs in (see conf.ts) and builds a Bazel
  * workspace's site manifests (see manifests.ts).
  */
 export function clientOptions(outputChannel: vscode.LogOutputChannel): LanguageClientOptions {
     return {
-        documentSelector: [
-            { scheme: 'file', language: 'restructuredtext' },
-            { scheme: 'untitled', language: 'restructuredtext' },
-        ],
+        documentSelector: DOCUMENT_LANGUAGES.flatMap((language) => [
+            { scheme: 'file', language },
+            { scheme: 'untitled', language },
+        ]),
         initializationOptions: {
             fetchInventories: true,
             evaluateConf: true,
