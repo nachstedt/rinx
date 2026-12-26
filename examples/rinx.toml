@@ -1,5 +1,9 @@
 project = "Megacorp Documentation"
+# Pages that no toctree leads to, like the minutes of Team B, are no start pages.
+root_doc = "examples/index"
 version = "v2.0-beta"
+# Figures, tables and code with a caption have numbers.
+numfig = true
 
 # The example site is published beside rinx's own documentation, once per
 # version, so it shares that site's list of versions.

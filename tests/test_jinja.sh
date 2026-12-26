@@ -23,10 +23,12 @@ PAGE=bazel-bin/docs/site_site_out/docs/features/structure/jinja/index.html
 # The same of a Markdown page.
 MARKDOWN_BUILD=examples/team_b/checks/BUILD.bazel
 MARKDOWN_DOC=examples/team_b/checks/index.md
+# A page of another team that links to what the template writes.
+LINKING_DOC=examples/team_c/metrics.md
 MARKDOWN_PAGE=bazel-bin/examples/site_site_out/examples/team_b/checks/index.html
 
 restore() {
-    for f in "$BUILD_FILE" "$DOC" "$MARKDOWN_BUILD" "$MARKDOWN_DOC"; do
+    for f in "$BUILD_FILE" "$DOC" "$MARKDOWN_BUILD" "$MARKDOWN_DOC" "$LINKING_DOC"; do
         if [ -f "$f.bak" ]; then mv "$f.bak" "$f"; fi
     done
     rm -f "$BUILD_FILE.tmp" "$DOC.tmp" "$MARKDOWN_BUILD.tmp"
@@ -46,7 +48,7 @@ force_reparse_markdown() {
 
 # Puts copies of the files a case edits aside, for `restore`.
 set_aside() {
-    for f in "$BUILD_FILE" "$DOC" "$MARKDOWN_BUILD" "$MARKDOWN_DOC"; do cp "$f" "$f.bak"; done
+    for f in "$BUILD_FILE" "$DOC" "$MARKDOWN_BUILD" "$MARKDOWN_DOC" "$LINKING_DOC"; do cp "$f" "$f.bak"; done
 }
 
 echo "=== Testing a correctly declared template ==="
@@ -96,9 +98,9 @@ echo "=== Testing a library that did not opt in ==="
 set_aside
 sed -i.tmp '/jinja = True,/d' "$BUILD_FILE"
 sed -i.tmp '/jinja = True,/d' "$MARKDOWN_BUILD"
-# The one link to what the template would have written.
-sed -i.tmp 's/{check}`check-mail`/one/' "$MARKDOWN_DOC"
-rm -f "$MARKDOWN_DOC.tmp"
+# The links to what the template would have written.
+sed -i.tmp -e 's/{check}`check-mail`/one/' -e '/^:watches: check-mail$/d' "$MARKDOWN_DOC" "$LINKING_DOC"
+rm -f "$MARKDOWN_DOC.tmp" "$LINKING_DOC.tmp"
 force_reparse "$DOC"
 
 if ! $BAZEL build //docs:site //examples:site > /dev/null 2>&1; then

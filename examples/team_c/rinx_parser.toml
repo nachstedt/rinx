@@ -1,0 +1,10 @@
+# How the pages of this team are read. A page can change it in its front matter.
+
+[myst]
+enable_extensions = ["attrs_inline", "colon_fence", "deflist", "dollarmath", "substitution"]
+# Headings of the first three levels have a name for links.
+heading_anchors = 3
+
+[myst.substitutions]
+tally = "{program}`tally`"
+kept = 30

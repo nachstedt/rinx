@@ -1,0 +1,35 @@
+"""Team C writes all of its pages in MyST Markdown, and no reStructuredText."""
+
+load("@rinx//:defs.bzl", "rinx_doctest_tests", "rinx_library")
+load("@rules_python//python:defs.bzl", "py_library")
+
+rinx_library(
+    name = "docs",
+    srcs = glob(["*.md"]),
+    diagrams = True,
+    downloads = ["data/logins.csv"],
+    # The teams share the types, so that a metric can name a check of team B.
+    entity_schema = "//examples/team_b/checks:entities.toml",
+    images = glob(["images/*.svg"]),
+    # What the pages show or include.
+    parse_config = "rinx_parser.toml",
+    parse_data = [
+        "data/logins.csv",
+        "snippets/privacy.rst",
+        "tally.py",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+py_library(
+    name = "tally",
+    srcs = ["tally.py"],
+    imports = ["."],
+)
+
+# `bazel test //examples/team_c:doctests` runs the examples of the pages.
+rinx_doctest_tests(
+    name = "doctests",
+    lib = ":docs",
+    py_deps = [":tally"],
+)

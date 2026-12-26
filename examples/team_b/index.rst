@@ -13,7 +13,8 @@ We look after the machines.
    notice_board
    safety_signs
 
-Something breaks all the time, as :eq:`parts-left` says.
+Something breaks all the time, as :eq:`parts-left` says. How often people notice is
+:ref:`counted <usual-week>` by :doc:`/examples/team_c/index`.
 
 .. include:: snippets/when_slow.rst
 

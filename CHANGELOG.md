@@ -177,6 +177,7 @@ incompatible ways.
 
 ### Fixed
 
+- A figure with `:align: center` has its picture in the middle, not only its caption.
 - Many short expressions on a page with `jinja = True` no longer end the build or
   the language server, nor run without end: `''[::-1]`, `1 in [2] * 10**15` or a few
   thousand `|upper`. Most templates that need too much work or memory, or have too
