@@ -248,3 +248,29 @@ fn test_the_id_above_a_caption_is_above_the_figure_and_its_class_reported() {
     assert!(matches!(&figure.legend[..], [Node::Paragraph { classes, .. }] if classes == &["e"]));
     assert_eq!(extended_reported(source), [("attribute.unused", 2, 1)]);
 }
+
+#[test]
+fn test_a_list_of_definitions_with_the_class_glossary_is_a_glossary() {
+    // Given
+    let source = "{#x .glossary .b start=1}\na *b*\n: c\n: d\n\ne\n: f\n";
+
+    // When
+    let nodes = extended(source);
+    let reported = extended_reported(source);
+
+    // Then — its terms are those a `{term}` leads to
+    let [Node::Target { .. }, Node::Directive { directive, .. }] = &nodes[..] else {
+        panic!("a target and a glossary: {nodes:?}");
+    };
+    let Directive::Glossary { entries, sorted } = directive else {
+        panic!("a glossary: {directive:?}");
+    };
+    let names = entries.iter().map(|entry| entry.terms[0].name.as_str());
+    assert_eq!(names.collect::<Vec<_>>(), ["a b", "e"]);
+    assert_eq!(entries[0].definition.len(), 2);
+    assert!(!sorted);
+    assert_eq!(
+        reported,
+        [("attribute.unused", 1, 15), ("attribute.unused", 1, 18)]
+    );
+}
