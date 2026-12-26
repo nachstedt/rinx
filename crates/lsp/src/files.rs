@@ -228,6 +228,16 @@ impl ParseFileLoader for WorkspaceFiles<'_> {
         let resolved = rinx_ast::normalize_path(&self.document);
         Some(resolved.to_string_lossy().into_owned())
     }
+
+    fn project_path(&self, id: &str) -> String {
+        self.declared.map_or_else(
+            || id.to_string(),
+            |declared| {
+                let path = declared.workspace_path_of(Path::new(id));
+                path.to_string_lossy().into_owned()
+            },
+        )
+    }
 }
 
 #[cfg(test)]
@@ -303,6 +313,26 @@ mod tests {
                 dir.join("out/gen/rows.csv"),
             ])
         );
+    }
+
+    #[test]
+    fn test_project_path_of_a_generated_file_is_its_path_in_the_workspace() {
+        // Given
+        let dir = temp_directory("project_path", &[]);
+        let open = DocumentStore::default();
+        let declared = generating(&dir, &["gen/part.md"]);
+        let loader = WorkspaceFiles::for_document(&dir.join("index.md"), None, &open);
+        let generated = dir.join("out/gen/part.md").to_string_lossy().into_owned();
+
+        // When
+        let of_a_folder = loader.project_path(&generated);
+        let of_a_library = loader
+            .restricted_to(Some(&declared))
+            .project_path(&generated);
+
+        // Then
+        assert_eq!(of_a_folder, generated);
+        assert_eq!(of_a_library, dir.join("gen/part.md").to_string_lossy());
     }
 
     #[test]

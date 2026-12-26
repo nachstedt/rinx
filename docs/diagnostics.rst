@@ -1153,6 +1153,13 @@ include.invalid-tab-width
 
 A ``:tab-width:`` that is not an integer.
 
+include.unknown-parser
+~~~~~~~~~~~~~~~~~~~~~~
+
+A ``:parser:`` on ``.. include::`` naming none this build has. It reads ``rst``
+and ``myst``, also under the other names docutils and MyST-Parser have for
+them. The file is read as if the option were not there.
+
 include.conflicting-options
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

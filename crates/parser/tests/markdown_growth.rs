@@ -5,7 +5,8 @@
 
 use std::time::{Duration, Instant};
 
-use rinx_parser::{ParseCtx, load_parser_config, parse};
+use rinx_ast::Domain;
+use rinx_parser::{LoadedFile, ParseCtx, ParseFileLoader, load_parser_config, parse};
 
 /// The longer text is this many times as long as the shorter one.
 const FACTOR: u32 = 8;
@@ -14,12 +15,48 @@ const FACTOR: u32 = 8;
 /// from `FACTOR` and from its square.
 const LIMIT: u32 = FACTOR * 3;
 
+/// The files the texts include, in a folder of their own.
+const FILES: &[(&str, &str)] = &[
+    (
+        "sub/a.md",
+        "---\nb: c\n---\n\n[l]: https://b.org\n\n# a\n\n![b](c.png) [d](e.md) [l]\n",
+    ),
+    ("sub/a.rst", "a\n=\n\n`b`\n\n.. |c| replace:: d\n"),
+    (
+        "sub/both.md",
+        "```{include} a.md\n:relative-images:\n```\n\n```{include} a.rst\n:parser: rst\n```\n",
+    ),
+    (
+        "sub/both.rst",
+        ".. include:: both.md\n   :parser: myst\n\n.. include:: a.md\n   :parser: myst\n",
+    ),
+];
+
+/// Loads each of [`FILES`] by its name, wherever it is included.
+struct Files;
+
+impl ParseFileLoader for Files {
+    fn load(&self, path: &str, _relative_to: Option<&str>) -> Result<LoadedFile, String> {
+        let is_named = |file: &str| file.rsplit('/').next() == path.rsplit('/').next();
+        let file = FILES.iter().find(|(file, _)| is_named(file));
+        let (id, text) = file.ok_or_else(|| "no such file".to_string())?;
+        Ok(LoadedFile {
+            id: (*id).to_string(),
+            text: (*text).to_string(),
+        })
+    }
+
+    fn document_id(&self) -> Option<String> {
+        Some("a.md".to_string())
+    }
+}
+
 /// The shortest time parsing each of `texts` took in a few rounds, which take
 /// the texts in turn, so that a load on the machine meets both. While the second
 /// takes too long there are more: a load passes, a slow parser stays slow.
 fn shortest_times(texts: &[String; 2]) -> [Duration; 2] {
     let config = load_parser_config("[myst]\nheading_anchors = 7\n").expect("valid");
-    let ctx = ParseCtx::default().with_parser_config(&config);
+    let ctx = ParseCtx::new(Domain::Py, &Files).with_parser_config(&config);
     let mut shortest = [Duration::MAX; 2];
     for round in 0..50 {
         if round >= 5 && shortest[1] < shortest[0] * LIMIT {
@@ -144,6 +181,31 @@ fn test_time_grows_with_the_length_of_the_text() {
         assert_linear(name, |count| {
             format!("{before}{}", numbered(repeated, count / repeated.len()))
         });
+    }
+}
+
+#[test]
+fn test_time_grows_with_the_number_of_includes() {
+    // Given — includes of files that define names and include more of both formats
+    let cases = [
+        ("Markdown", "```{include} sub/a.md\n```\n"),
+        (
+            "Markdown at other levels and paths",
+            "```{include} sub/a.md\n:heading-offset: 2\n:relative-images:\n:relative-docs: .\n```\n",
+        ),
+        (
+            "reStructuredText",
+            "```{include} sub/a.rst\n:parser: rst\n```\n",
+        ),
+        ("both in one another", "```{include} sub/both.md\n```\n"),
+        (
+            "both in embedded reStructuredText",
+            "```{eval-rst}\n.. include:: sub/both.rst\n```\n",
+        ),
+    ];
+
+    for (name, repeated) in cases {
+        assert_linear(name, |count| repeated.repeat(count / 20));
     }
 }
 

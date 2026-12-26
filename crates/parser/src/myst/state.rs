@@ -57,6 +57,24 @@ impl MarkdownState {
         self.links.borrow_mut().spend(cost)
     }
 
+    /// Counts `length` bytes put in front of the path of a link, as
+    /// [`Self::spend_on_link`] does.
+    pub(super) fn spend_on_path(&self, length: usize) -> bool {
+        self.links.borrow_mut().spend(length)
+    }
+
+    /// Has `read` read a text that is a document of its own as far as link
+    /// definitions go: none of those above counts in it, and none of its own
+    /// below it.
+    pub(crate) fn with_own_definitions<T>(&self, read: impl FnOnce() -> T) -> T {
+        let definitions = self.definitions.take();
+        let link_costs = self.link_costs.take();
+        let result = read();
+        self.definitions.replace(definitions);
+        self.link_costs.replace(link_costs);
+        result
+    }
+
     /// Counts `cells` added to a table, or returns `false` when that is more
     /// than may be added to a document.
     pub(super) fn spend_on_cells(&self, cells: usize) -> bool {
@@ -151,6 +169,40 @@ mod tests {
         let b = LinkLabel::new("b").expect("a label");
         assert!(taken.get(&b).is_none());
         assert!(state.definitions().get(&b).is_some());
+    }
+
+    #[test]
+    fn test_with_own_definitions_keeps_those_of_two_texts_apart() {
+        // Given
+        let state = MarkdownState::default();
+        let _ = state.enter(definition("[a]: /1\n"));
+        assert!(state.spend_on_link(&definition("[a]: /1\n")));
+        let a = LinkLabel::new("a").expect("a label");
+
+        // When
+        let (before, refused) = state.with_own_definitions(|| {
+            let before = state.definitions().get(&a).is_some();
+            let refused = state.enter(definition("[a]: /2\n"));
+            assert!(state.spend_on_link(&definition("[a]: /longer\n")));
+            assert_eq!(state.link_costs.borrow()[&a], "/longer".len());
+            (before, refused)
+        });
+
+        // Then
+        assert_eq!((before, refused), (false, None));
+        let after = state.definitions();
+        assert_eq!(after.get(&a).expect("the first").destination, "/1");
+        assert_eq!(state.link_costs.borrow()[&a], "/1".len());
+    }
+
+    #[test]
+    fn test_paths_and_links_share_a_budget() {
+        // Given
+        let state = MarkdownState::default();
+
+        // When / Then
+        assert!(state.spend_on_path(16 * 1024 * 1024));
+        assert!(!state.spend_on_link(&definition("[b]: /\n")));
     }
 
     #[test]

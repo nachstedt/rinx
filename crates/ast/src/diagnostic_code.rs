@@ -682,6 +682,10 @@ diagnostic_codes! {
     IncludeEncodingUnsupported => "include.encoding-unsupported",
     /// A `:tab-width:` that is not an integer.
     IncludeInvalidTabWidth => "include.invalid-tab-width",
+    /// A `:parser:` on `.. include::` naming none this build has. It reads
+    /// `rst` and `myst`, also under the other names docutils and MyST-Parser
+    /// have for them. The file is read as if the option were not there.
+    IncludeUnknownParser => "include.unknown-parser",
     /// Two options that contradict each other, on `.. include::` or
     /// `.. literalinclude::`: `:start-after:` with `:start-at:`, `:diff:` with
     /// one selecting or numbering lines. Sphinx refuses the directive; here

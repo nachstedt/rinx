@@ -43,6 +43,7 @@ impl<'s> EntitySpec<'s> {
                 "The entity's id, generated when left out."
             },
             support: OptionSupport::Supported,
+            only_in: None,
         };
         let attributes = entity_type.attributes.iter().map(|attribute| OptionSpec {
             name: &attribute.name,
@@ -50,6 +51,7 @@ impl<'s> EntitySpec<'s> {
             value: attribute_value(&attribute.value_type),
             doc: attribute.display_label(),
             support: OptionSupport::Supported,
+            only_in: None,
         });
         let relations = entity_type.relations.iter().map(|relation| OptionSpec {
             name: &relation.name,
@@ -60,6 +62,7 @@ impl<'s> EntitySpec<'s> {
             }),
             doc: relation.display_label(),
             support: OptionSupport::Supported,
+            only_in: None,
         });
         Self {
             name: &entity_type.name,

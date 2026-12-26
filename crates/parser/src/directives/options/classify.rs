@@ -17,7 +17,8 @@ use super::{DirectiveOptions, OptionLine, OptionRead};
 /// option (`:noindex:` and `:no-index:`) are not a repeat: docutils keys
 /// options by spelling, and a page writing both for two Sphinx versions is
 /// deliberate. Every other line is reported as unsupported when `O`
-/// declares it so, as `directive.unknown-option` otherwise.
+/// declares it so, as `directive.unknown-option` otherwise, which includes one
+/// that `O` has in another format only.
 pub(in crate::directives) fn classify_options<'l, O: DirectiveOptions>(
     option_lines: &'l [OptionLine],
     directive: &str,
@@ -29,6 +30,10 @@ pub(in crate::directives) fn classify_options<'l, O: DirectiveOptions>(
     let mut written: Vec<&str> = Vec::new();
     for line in option_lines {
         let spec = declared_spec::<O>(&line.name);
+        if spec.is_some_and(|spec| !spec.is_taken_in(ctx.format())) {
+            unknown.push(line);
+            continue;
+        }
         if spec.is_some_and(|spec| spec.support == OptionSupport::Supported) {
             if written.contains(&line.name.as_str()) {
                 report_duplicate_option(line, directive, diagnostics, ctx);
@@ -207,6 +212,8 @@ mod tests {
             Title(crate::directives::option_value::NonEmptyText) => (["title"], "Its title."),
             /// Another, which a written value can fail.
             Ratio(crate::directives::option_value::Percentage) => (["ratio"], "How much."),
+            /// One of Markdown.
+            Offset(usize) => (["offset"], "How far.", in Markdown),
             _ => (["class"], Classes, "Classes for the output.", "write it on a container"),
             _ => (["name"], Text, "A label for the output.");
             Shared(SharedOption),
@@ -249,6 +256,7 @@ mod tests {
                 "count",
                 "title",
                 "ratio",
+                "offset",
                 "class",
                 "name",
                 "wide"
@@ -434,6 +442,28 @@ mod tests {
         assert_eq!(known[0].0, SampleOption::Align);
         let codes: Vec<DiagnosticCode> = diagnostics.iter().map(|d| d.code).collect();
         assert_eq!(codes, [DiagnosticCode::DirectiveUnknownOption]);
+    }
+
+    #[test]
+    fn test_classify_options_takes_an_option_of_markdown_in_that_alone() {
+        // Given
+        let (options, _) = scan_option_lines(&lines(&[":offset: 2"]));
+        let rst = ParseCtx::default();
+        let markdown = rst.with_format(SourceFormat::Markdown);
+
+        for (ctx, taken, code) in [
+            (rst, None, Some(DiagnosticCode::DirectiveUnknownOption)),
+            (markdown, Some(SampleOption::Offset(2)), None),
+        ] {
+            // When
+            let mut diagnostics = Diagnostics::default();
+            let known = classify_options::<SampleOption>(&options, "x", &mut diagnostics, &ctx);
+
+            // Then
+            assert_eq!(known.into_iter().map(|(option, _)| option).next(), taken);
+            let codes = diagnostics.iter().map(|found| found.code);
+            assert_eq!(codes.collect::<Vec<_>>(), Vec::from_iter(code));
+        }
     }
 
     #[test]

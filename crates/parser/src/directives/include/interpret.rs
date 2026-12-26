@@ -1,13 +1,9 @@
 //! Reading the file an include names, and parsing it or showing it.
 
-use std::borrow::Cow;
-
 use rinx_ast::{
-    CodeBlock, CodeBlockSource, CodeLanguage, DiagnosticCode, Directive, IncludeSite, Node,
-    SourceFormat, Span,
+    CodeBlock, CodeBlockSource, CodeLanguage, DiagnosticCode, Directive, Node, SourceFormat, Span,
 };
 
-use crate::blocks::parse_blocks;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::code_block::{ClippedText, check_encoding};
@@ -15,12 +11,11 @@ use crate::directives::error_node::{malformed_directive, malformed_node};
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
 use crate::directives::options::DirectiveOptions;
 use crate::directives::spec::{Arguments, DirectiveSpec};
-use crate::document_head::DocumentHead;
 use crate::include_stack::{IncludedPart, find_include_cycle};
 use crate::section_levels::SectionLevels;
 use crate::tab_expansion::{TabExpansion, TabWidth, expand_tabs};
-use crate::vertical_whitespace::vertical_whitespace_as_spaces;
 
+use super::fragment::{Fragment, parse_fragment};
 use super::options::{IncludeOption, IncludeOptions, parse_options};
 
 /// The directive name, used throughout this module's diagnostics.
@@ -39,7 +34,7 @@ pub(super) const MAX_DEPTH: usize = 16;
 /// This directive's entry in the table of directives this build implements.
 pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["include"],
-    doc: "Splices another file's reStructuredText in where it stands.",
+    doc: "Splices the text of another file in where it stands.",
     arguments: Arguments::ONE_TEXT,
     takes_content: false,
     content_hint: None,
@@ -138,7 +133,7 @@ fn parse_include(
         .map_or(TabWidth::DEFAULT, TabWidth::from_option);
     // The tabs' places are kept, so a position inside the fragment is still
     // told in the file's own characters. A tab in Markdown stays one.
-    let expansion = if shown || ctx.format() == SourceFormat::Rst {
+    let expansion = if shown || options.format_in(ctx) == SourceFormat::Rst {
         expand_tabs(selected, width)
     } else {
         TabExpansion::unchanged(selected)
@@ -151,7 +146,7 @@ fn parse_include(
 
     let part = IncludedPart {
         file: file.id,
-        clip: options.clip,
+        clip: options.clip.clone(),
     };
     if let Some((code, problem)) = refuse_repetition(&part, path, selected.len(), ctx, diagnostics)
     {
@@ -163,35 +158,13 @@ fn parse_include(
         )];
     }
 
-    // The included text is parsed under a context that starts again at line 1
-    // and stamps this file onto every span it builds, so a diagnostic from
-    // inside the fragment names the fragment. `section_levels` is *not*
-    // reset: an included section heading takes its level from the document's
-    // own adornment sequence, which is what makes transclusion transparent.
-    // A selection is rebased on the line it starts at, so a position inside it
-    // is still a line of the file rather than of the selected part.
-    let file_id = diagnostics.intern_source_file(&part.file);
-    diagnostics.record_include_site(IncludeSite {
+    let fragment = Fragment {
+        part,
+        text: expansion,
+        lines_above,
         directive: span,
-        file: file_id,
-    });
-    let mut stack = ctx.include_stack().to_vec();
-    stack.push(part.clone());
-    let file_ctx = ctx
-        .included(file_id, &part.file, &stack)
-        .nested(lines_above, 0);
-    let included_ctx = file_ctx.with_tab_columns(&expansion.columns);
-    let discarding = DocumentHead::discarding();
-    let (included_ctx, text) = match included_ctx.format() {
-        SourceFormat::Rst => (included_ctx, vertical_whitespace_as_spaces(&expansion.text)),
-        // As MyST-Parser does, which has front matter for whole documents only.
-        SourceFormat::Markdown => (
-            included_ctx.with_document_head(Some(&discarding)),
-            Cow::Borrowed(expansion.text.as_ref()),
-        ),
     };
-    let lines: Vec<&str> = text.lines().collect();
-    parse_blocks(&lines, section_levels, diagnostics, &included_ctx)
+    parse_fragment(&fragment, &options, section_levels, diagnostics, ctx)
 }
 
 /// Why `part`, whose `length` bytes would be parsed, must not be included:
@@ -221,7 +194,7 @@ pub(super) fn refuse_repetition(
 }
 
 /// The node a `:literal:` or `:code:` include produces: the file's text shown
-/// verbatim rather than parsed as reStructuredText.
+/// verbatim rather than parsed.
 ///
 /// Both lower to the same [`Directive::CodeBlock`] `.. literalinclude::` does,
 /// which is what they are — docutils simply spells the same intent as an

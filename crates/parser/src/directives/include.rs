@@ -1,4 +1,4 @@
-//! `.. include::` — splicing another file's reStructuredText into this one.
+//! `.. include::` — splicing another file's text into this one.
 //!
 //! The only directive that yields *several* nodes, and that is the whole point
 //! of it: an include is a source-level transclusion, not a container. Sections,
@@ -18,9 +18,15 @@
 //! genuinely part of the including document, so editing it must re-parse and
 //! re-render every page that includes it. That is correct rather than a gap.
 
+mod fragment;
 mod interpret;
 mod options;
+mod parser_name;
 
+#[cfg(test)]
+mod format_tests;
+#[cfg(test)]
+mod markdown_option_tests;
 #[cfg(test)]
 mod repetition_tests;
 #[cfg(test)]

@@ -21,9 +21,13 @@ incompatible ways.
   matter holds the settings of a page, such as `orphan: true`, and `(name)=` labels what
   follows it. Links lead to pages, headings, labels, declared `downloads` and into
   inventories: `[](page.md#heading)`, `[](#label)`, `<path:file.txt>`,
-  `<inv:python#dict>`. The `[myst]` table of a `rinx_parser.toml` takes
+  `<inv:python#dict>`. `{include}` has MyST-Parser's `:heading-offset:`,
+  `:relative-images:` and `:relative-docs:`. The `[myst]` table of a `rinx_parser.toml` takes
   MyST-Parser's `heading_anchors`, `heading_slug_func`,
   `heading_anchors_html_ids` and `all_links_external`.
+- `:parser:` of `.. include::` and `{include}`, so that a page can include a file
+  of the other format: `:parser: myst` or `:parser: rst`.
+  `include.unknown-parser` reports a name that is neither.
 - Every site has a search, as Sphinx sites do. `Ctrl+K` or `/` opens it on any
   page, and `search.html` lists all results. It finds pages, sections, glossary
   terms, API names, options, entities and index entries by name, and pages by

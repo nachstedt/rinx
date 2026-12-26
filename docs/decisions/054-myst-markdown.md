@@ -243,14 +243,27 @@ substitutions with the rest of the document.
 **Includes.** `:parser:` accepts docutils' names. `rst`, `restructuredtext`,
 `rest`, `restx`, `rtxt` and `docutils.parsers.rst` mean RST; `myst`,
 `markdown`, `commonmark`, `recommonmark`, `myst_parser.docutils_` and
-`myst_parser.sphinx_` mean MyST. Any other name is refused. The front matter of
-an included file is dropped. Three options exist only in Markdown, and stay
-unknown in RST:
+`myst_parser.sphinx_` mean MyST, in any case. Any other name is reported
+(`include.unknown-parser`) and ignored, as in MyST-Parser; docutils drops the
+whole include. The front matter of an included file is dropped, and so is the
+field list at the head of an RST file in a Markdown page.
+
+A file whose format is named is a document of its own, as in docutils: it has
+its own adornment order, link definitions and default role. Its targets,
+substitutions and roles are the page's, and its headings get slugs numbered
+with the page's. Only Markdown in Markdown is part of the page with or without
+`:parser:`. `ParseCtx` carries what an include says about the headings and paths
+of a file as a `MarkdownInclusion`, and the lowering applies it, so the `.ast`
+holds paths as if they were written in the page.
+
+Three options exist only in Markdown, and stay unknown in RST:
 
 - `:heading-offset:` is added to the level of each heading.
 - `:relative-images:` resolves the paths of images against the included file
   instead of the including one.
 - `:relative-docs: prefix` does the same for links starting with `prefix`.
+
+The last two go on in the files that the file includes; the first does not.
 
 **Problems in inline text.** The inline scan returns nodes and has nowhere to
 report. A refused role therefore travels on its node, in either format. What
@@ -336,7 +349,8 @@ The parameter `adornment_order: &mut Vec<Adornment>` becomes one type for both
 formats, which knows the RST adornments in order, the Markdown headings that
 are open, and the level of the section being read.
 
-- **RST in RST** is unchanged: an included file shares the adornment order.
+- **RST in RST** is unchanged: an included file shares the adornment order,
+  unless `:parser: rst` makes it a document of its own.
 - **Markdown** levels are depths, not counts of `#`. `# A` followed by `### B`
   gives levels 1 and 2, and a document starting with `##` starts at level 1.
   Both are reported, as MyST-Parser does.
@@ -680,6 +694,18 @@ refused field is reported and left out rather than failing.
 29. The tooltip of an `inv:` link is that of any reference into an inventory,
     `(in Python v3.14)`. MyST-Parser writes `Python 3.14`.
 30. A title is shown on a link to a file, where Sphinx drops it.
+31. `:relative-images:` and `:relative-docs:` on an include within an included
+    file count from the page, so the paths are right. MyST-Parser counts them
+    from the file around, and has forgotten the outer ones when the text goes on
+    behind the inner include. A link starting with `/` stays as it is, whatever
+    `:relative-docs:` says.
+32. A file that an included file includes is looked for in the folder of the file
+    naming it, as docutils does and rinx does in RST. Sphinx looks in the folder
+    of the page.
+33. The field list at the head of an RST file in a Markdown page is left out, as
+    front matter is, and so is the front matter of a Markdown file in an RST
+    page. docutils shows it, or takes it for the page's when nothing stands
+    above.
 
 ## Alternatives considered
 

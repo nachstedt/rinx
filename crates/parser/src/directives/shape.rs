@@ -56,7 +56,8 @@ pub(in crate::directives) fn invoke_directive<'a, 'c>(
 ) -> DirectiveInvocation<'a, 'c> {
     let block_ctx = ctx
         .hanging(block.first_line, block.argument_column, block.indent)
-        .without_section_titles();
+        .without_section_titles()
+        .without_heading_offset();
     record_option_names(&block.options, &block_ctx);
     let argument = block.lines[block.argument_lines.clone()].join("\n");
     let arguments = if let Some(spec) = spec {
@@ -240,6 +241,7 @@ mod tests {
             value: crate::directives::spec::OptionValue::Text,
             doc: "",
             support: crate::directives::spec::OptionSupport::Supported,
+            only_in: None,
         }];
         let spec = DirectiveSpec {
             names: &["x"],

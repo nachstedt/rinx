@@ -9,6 +9,12 @@ rinx_library(
     ]),
     # What a page links to that is no page: [the list](machines.csv).
     downloads = ["machines.csv"],
+    # The pages of either format may include these, which are no pages.
+    images = ["snippets/machines.svg"],
+    parse_data = glob([
+        "snippets/*.md",
+        "snippets/*.rst",
+    ]),
     # Gives the headings of the Markdown pages names for links.
     parse_config = "rinx_parser.toml",
     visibility = ["//visibility:public"],

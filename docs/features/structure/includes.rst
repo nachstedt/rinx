@@ -74,13 +74,67 @@ number you give:
 
 Other options for this are ``:tab-width:``, ``:class:`` and ``:name:``.
 
+A file in the other format
+--------------------------
+
+A file is read in the format of the page, whatever its name ends in. In a
+reStructuredText page, write ``:parser: myst`` for a file in Markdown:
+
+.. rst-example::
+
+   .. include:: ../shared/storing.md
+      :parser: myst
+
+In a Markdown page, write ``:parser: rst`` for a file in reStructuredText:
+
+.. code-block:: markdown
+
+   ```{include} ../shared/picking_rules.rst
+   :parser: rst
+   ```
+
+The headings of such a file lie below the section that includes it. Its front
+matter or its list of fields is left out.
+
+Markdown in a Markdown page
+---------------------------
+
+The headings of the file count as if they were written in the page. Three options
+make a file fit that was written for another place:
+
+.. code-block:: markdown
+
+   ```{include} ../shared/storing.md
+   :heading-offset: 1
+   :relative-images:
+   :relative-docs: ..
+   ```
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Option
+     - Effect
+   * - ``:heading-offset:``
+     - Moves the headings down by this many levels.
+   * - ``:relative-images:``
+     - The paths of images (``![](image.png)``) start at the folder of the file,
+       not of the page.
+   * - ``:relative-docs:``
+     - So do the paths of links that start with the text you give, such as
+       ``..`` or ``./``.
+
 Differences from Sphinx
 -----------------------
 
 - Options that select nothing are reported, and so are ``:code:`` and
   ``:literal:`` together.
 - ``:number-lines:`` starts at 1 or higher.
-- ``:parser:`` is not supported, and ``:encoding:`` only takes UTF-8.
+- ``:parser:`` takes the names of the parsers for reStructuredText and MyST
+  Markdown, and works in a Markdown page too. ``:encoding:`` only takes UTF-8.
+- When an included file includes another, the path of that starts at the folder
+  of the file it is written in.
 - Files may include each other 16 levels deep. All files that a page includes
   may have 16 MiB together.
 

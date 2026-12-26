@@ -24,8 +24,8 @@ pub(crate) struct DocumentHead {
 }
 
 impl DocumentHead {
-    /// The head of a Markdown file another document includes, whose front
-    /// matter is about the file on its own: it is read, to be left out.
+    /// The head of a file another document includes, whose metadata is about
+    /// the file on its own: it is read, to be left out.
     pub(crate) fn discarding() -> Self {
         Self {
             discards: true,
