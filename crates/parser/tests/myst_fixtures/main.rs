@@ -5,6 +5,8 @@
 //! attributes rinx has, as a flat list. How deep a node nests, the ids and the
 //! space around text are not: the unit tests of the lowering look at these.
 
+mod differences;
+
 use std::collections::BTreeSet;
 use std::fmt::Write as _;
 use std::sync::LazyLock;
@@ -13,107 +15,10 @@ use rinx_ast::{Directive, Node};
 use rinx_parser::{ParseCtx, ParserConfig, load_parser_config};
 use serde_json::Value;
 
-/// The cases of `docutil_syntax_elements.md` that differ, and why.
-const DIFFERENT: &[(&str, &str)] = &[
-    ("Image empty:", "reported, since no page can show it"),
-    ("Footnotes [APPLY TRANSFORMS]:", "#708"),
-    ("Footnotes nested blocks [APPLY TRANSFORMS]:", "#708"),
-    (
-        "Footnotes non-numeric manual label sorted with numeric label [APPLY TRANSFORMS]:",
-        "#708",
-    ),
-    (
-        "Front Matter Biblio:",
-        "a field has its text as written, whose markup only an abstract or a \
-         dedication on the page has",
-    ),
-    (
-        "Front Matter Bad Yaml:",
-        "shown as written, so that nothing is lost",
-    ),
-    ("Front Matter HTML Meta", "rinx writes no `<meta>` elements"),
-];
-
-/// Those of `syntax_extensions.md`.
-const DIFFERENT_EXTENSIONS: &[(&str, &str)] = &[(
-    "[alert-code-fence] --myst-enable-extensions=alert",
-    "docutils alone colours code in the nodes, Sphinx on the page as rinx does",
-)];
-
-/// Those of `settings.md`.
-const DIFFERENT_SETTINGS: &[(&str, &str)] = &[
-    (
-        "[attrs_image] --myst-enable-extensions=attrs_image",
-        "it is what the documentation says to be superseded, not each page",
-    ),
-    (
-        "[url_schemes_list] --myst-url-schemes=ab",
-        "`http:c` then names a path, which the index looks for and reports",
-    ),
-    (
-        "[fence_as_directive] --myst-fence-as-directive=unknown,admonition --myst-enable-extensions=attrs_block",
-        "the unknown directive is shown as written, and the admonition is the same",
-    ),
-];
-
-/// Those of `docutil_directives.md`.
-const DIFFERENT_DOCUTILS_DIRECTIVES: &[(&str, &str)] = &[
-    (
-        "[class] (`docutils.parsers.rst.directives.misc.Class`):",
-        "a class of Python, as in Sphinx, whose default domain has the name",
-    ),
-    (
-        "[role] (`docutils.parsers.rst.directives.misc.Role`) + raw (`docutils.parsers.rst.roles.raw_role`):",
-        "no role may be made of `raw`",
-    ),
-];
-
-/// Those of `sphinx_directives.md`.
-const DIFFERENT_SPHINX_DIRECTIVES: &[(&str, &str)] = &[
-    (
-        "table wrapped caption:",
-        "joined by a line break, as in reStructuredText, not a space",
-    ),
-    (
-        "table caption, then a separate paragraph (not a wrapped caption):",
-        "reported by a diagnostic, not a node",
-    ),
-    (
-        "cmdoption (`sphinx.domains.std.Cmdoption`):",
-        "a description has other nodes",
-    ),
-];
-
-/// The directives of these files rinx does not have in either format.
-const UNKNOWN: &[&str] = &[
-    "acks",
-    "centered",
-    "codeauthor",
-    "compound",
-    "container",
-    "default-domain",
-    "epigraph",
-    "footer",
-    "header",
-    "highlights",
-    "hlist",
-    "line-block",
-    "moduleauthor",
-    "object",
-    "only",
-    "parsed-literal",
-    "pull-quote",
-    "raw",
-    "restructuredtext-test-directive",
-    "rst:directive",
-    "sectionauthor",
-    "sidebar",
-    "sourcecode",
-    "tabularcolumns",
-    "target-notes",
-    "title",
-    "topic",
-];
+use differences::{
+    DIFFERENT, DIFFERENT_DOCUTILS_DIRECTIVES, DIFFERENT_EXTENSIONS, DIFFERENT_IN_SPHINX,
+    DIFFERENT_SETTINGS, DIFFERENT_SPHINX_DIRECTIVES, REFUSED_SETTINGS, UNKNOWN,
+};
 
 /// A configuration with the extensions of the files for them.
 static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
@@ -382,14 +287,24 @@ impl Outline {
     fn items(&mut self, items: &Value) {
         for item in items.as_array().into_iter().flatten() {
             let checkbox = &item["checkbox"];
-            let class = checkbox.is_object().then_some("task-list-item");
+            let is_enabled = checkbox["is_enabled"] == true;
+            let class = checkbox.is_object().then_some(if is_enabled {
+                "task-list-item enabled"
+            } else {
+                "task-list-item"
+            });
             self.open("list_item", &[("classes", class)]);
             let start = self.lines.len();
             self.blocks(&item["nodes"]);
             if checkbox.is_object() {
                 let checked = checkbox["is_checked"] == true;
                 let checked = if checked { " checked=\"checked\"" } else { "" };
-                let input = format!("<input{checked} disabled=\"disabled\">");
+                let disabled = if is_enabled {
+                    ""
+                } else {
+                    " disabled=\"disabled\""
+                };
+                let input = format!("<input{checked}{disabled}>");
                 // In the paragraph that starts it.
                 let at = start + 1;
                 self.lines.splice(at..at, ["<raw>".to_string(), input]);
@@ -714,112 +629,126 @@ fn assert_same_nodes_with(config: &ParserConfig, file: &str, different: &[(&str,
 #[test]
 fn test_the_nodes_of_the_syntax_are_those_of_myst_parser() {
     // Given / When / Then
-    assert_same_nodes_but(include_str!("myst/docutil_syntax_elements.md"), DIFFERENT);
+    assert_same_nodes_but(
+        include_str!("../myst/docutil_syntax_elements.md"),
+        DIFFERENT,
+    );
+    // The same cases, but for a footnote.
+    let in_sphinx: Vec<_> = DIFFERENT
+        .iter()
+        .filter(|(title, _)| !title.contains("non-numeric"))
+        .chain(DIFFERENT_IN_SPHINX)
+        .copied()
+        .collect();
+    assert_same_nodes_but(
+        include_str!("../myst/sphinx_syntax_elements.md"),
+        &in_sphinx,
+    );
 }
 
 #[test]
 fn test_the_nodes_of_the_extensions_are_those_of_myst_parser() {
     // Given / When / Then
-    assert_same_nodes_with(&EXTENDED, include_str!("myst/amsmath.md"), &[]);
-    assert_same_nodes_with(&EXTENDED, include_str!("myst/containers.md"), &[]);
-    assert_same_nodes_with(&EXTENDED, include_str!("myst/attributes.md"), &[]);
-    assert_same_nodes_with(&EXTENDED, include_str!("myst/definition_lists.md"), &[]);
-    assert_same_nodes_with(&EXTENDED, include_str!("myst/dollarmath.md"), &[]);
+    assert_same_nodes_with(&EXTENDED, include_str!("../myst/amsmath.md"), &[]);
+    assert_same_nodes_with(&EXTENDED, include_str!("../myst/containers.md"), &[]);
+    assert_same_nodes_with(&EXTENDED, include_str!("../myst/attributes.md"), &[]);
+    assert_same_nodes_with(&EXTENDED, include_str!("../myst/definition_lists.md"), &[]);
+    assert_same_nodes_with(&EXTENDED, include_str!("../myst/dollarmath.md"), &[]);
     assert_same_nodes_with(
         &EXTENDED,
-        include_str!("myst/syntax_extensions.md"),
+        include_str!("../myst/docutil_syntax_extensions.txt"),
         DIFFERENT_EXTENSIONS,
     );
 }
 
 /// The dictionary `written`, in quotation marks, as TOML has it.
 fn inline_table(written: &str) -> String {
-    let table = written.trim_matches('"');
-    table.replace("':", "' =").replace("null", "{}")
+    let table = written.trim_matches(['"', '\'']);
+    let table = table.replace("':", "' =").replace("\":", "\" =");
+    table.replace("null", "{}")
 }
 
-/// The configuration that the title of a case in `settings.md` asks for, as
-/// the options of MyST-Parser's own command have it.
-fn configuration_of(title: &str) -> ParserConfig {
-    let options = title.split(" --myst-").skip(1);
-    let settings = options.map(|option| {
+/// The names of the settings that the title of a case in `myst-config.txt`
+/// has, and the `rinx_parser.toml` with them, as the options of MyST-Parser's
+/// own command have it.
+fn settings_of(title: &str) -> (Vec<String>, String) {
+    let mut names = Vec::new();
+    let mut text = "[myst]\n".to_string();
+    for option in title.split(" --myst-").skip(1) {
         let (name, value) = option.split_once('=').expect("a value");
         let name = name.replace('-', "_");
-        let names = value.split(',').collect::<Vec<_>>();
-        match name.as_str() {
-            "enable_extensions" | "fence_as_directive" => format!(
-                "{name} = {names:?}
-"
-            ),
-            "url_schemes" if value.contains('{') => format!("{name} = {}\n", inline_table(value)),
-            "url_schemes" => format!("{name} = {names:?}\n"),
-            _ => format!(
-                "{name} = {}
-",
-                value.trim_matches('"')
-            ),
-        }
-    });
-    let text = format!(
-        "[myst]
-{}",
-        settings.collect::<String>()
-    );
-    load_parser_config(&text).expect("a valid configuration")
+        let list = value.split(',').collect::<Vec<_>>();
+        let value = match (name.as_str(), value.trim_matches('"')) {
+            _ if value.contains('{') => inline_table(value),
+            ("enable_extensions" | "fence_as_directive" | "url_schemes", _) => format!("{list:?}"),
+            (_, "yes") => "true".to_string(),
+            (_, number_or_flag) => match number_or_flag.parse::<toml::Value>() {
+                Ok(_) => number_or_flag.to_string(),
+                Err(_) => format!("{number_or_flag:?}"),
+            },
+        };
+        let _ = writeln!(text, "{name} = {value}");
+        names.push(name);
+    }
+    (names, text)
 }
 
 #[test]
 fn test_the_nodes_with_a_setting_are_those_of_myst_parser() {
     // Given
-    let file = include_str!("myst/settings.md");
+    let file = include_str!("../myst/myst-config.txt");
+    let mut refused = BTreeSet::new();
 
     for (title, text, tree) in cases(file) {
-        let case = format!(
-            "{title}
-.
-{text}
-.
-{tree}
-.
-"
-        );
+        let case = format!("{title}\n.\n{text}\n.\n{tree}\n.\n");
         let different: Vec<_> = DIFFERENT_SETTINGS
             .iter()
             .copied()
             .filter(|(listed, _)| *listed == title)
             .collect();
+        let (names, settings) = settings_of(title);
 
         // When / Then
-        assert_same_nodes_with(&configuration_of(title), &case, &different);
+        match load_parser_config(&settings) {
+            Ok(config) => assert_same_nodes_with(&config, &case, &different),
+            Err(errors) => {
+                let is_named = |name: &&str| errors.iter().any(|error| error.contains(*name));
+                let name = REFUSED_SETTINGS.into_iter().find(is_named);
+                let name = name.unwrap_or_else(|| panic!("{title}: {errors:?}"));
+                assert!(names.iter().any(|it| it == name), "{title}: {errors:?}");
+                refused.insert(name);
+            }
+        }
     }
+    assert!(refused.iter().eq(&REFUSED_SETTINGS), "{refused:?}");
 }
 
 #[test]
 fn test_the_nodes_of_tables_are_those_of_myst_parser() {
     // Given / When / Then
-    assert_same_nodes_but(include_str!("myst/tables.md"), &[]);
+    assert_same_nodes_but(include_str!("../myst/tables.md"), &[]);
 }
 
 #[test]
 fn test_the_nodes_of_directives_are_those_of_myst_parser() {
     // Given / When / Then
     assert_same_nodes_but(
-        include_str!("myst/docutil_directives.md"),
+        include_str!("../myst/docutil_directives.md"),
         DIFFERENT_DOCUTILS_DIRECTIVES,
     );
     assert_same_nodes_but(
-        include_str!("myst/sphinx_directives.md"),
+        include_str!("../myst/sphinx_directives.md"),
         DIFFERENT_SPHINX_DIRECTIVES,
     );
-    assert_same_nodes_but(include_str!("myst/eval_rst.md"), &[]);
+    assert_same_nodes_but(include_str!("../myst/eval_rst.md"), &[]);
 }
 
 #[test]
 fn test_the_unknown_directives_are_those_rinx_does_not_have() {
     // Given
     let files = [
-        include_str!("myst/docutil_directives.md"),
-        include_str!("myst/sphinx_directives.md"),
+        include_str!("../myst/docutil_directives.md"),
+        include_str!("../myst/sphinx_directives.md"),
     ];
 
     // When
