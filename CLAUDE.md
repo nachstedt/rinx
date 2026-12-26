@@ -80,7 +80,7 @@ The recurring design is the **cache firewall**: a cheap per-document action extr
 
 ### Documentation, compatibility, changelog
 
-- `docs/` is built by rinx itself; only the guides are pages, while `docs/decisions/` and `docs/dev/` stay Markdown. A page uses only constructs rinx supports (no footnotes). A new user-facing feature gets a page under `docs/features/` covering all its variants (entities: `docs/entities/`); `examples/` is only the small multi-team project showing libraries and a site.
+- `docs/` is built by rinx itself; the guides and, below "Development", the decision records are pages, while `docs/dev/` is not. A new record in `docs/decisions/` is a page by itself; give it a short name in the toctree of its `index.md`, and link other records by relative `.md` path and source files by their GitHub URL, so that both work on GitHub too. A page uses only constructs rinx supports (no footnotes). A new user-facing feature gets a page under `docs/features/` covering all its variants (entities: `docs/entities/`); `examples/` is only the small multi-team project showing libraries and a site.
 - `docs/compatibility.rst` lists every construct as ✅, ✅ ℹ️ (deliberate deviations), 🔶 partial or ❌; update it when coverage changes, and don't trust it blindly if it looks stale.
 - `CHANGELOG.md` follows Keep a Changelog: every user-noticeable pull request adds a short bullet to `[Unreleased]` (Added/Changed/Removed/Fixed), extending an existing bullet where it fits, with no PR numbers; refactors, CI, tests and dependency bumps add none. Breaking the Bazel rules or the CLI goes under Changed or Removed.
 

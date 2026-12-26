@@ -134,7 +134,8 @@ if $BAZEL cquery 'deps(//docs:site)' 2>/dev/null | grep pagefind; then
     echo "ERROR: a site with search = False depends on Pagefind above."
     exit 1
 fi
-if grep -q 'data-pagefind' -r bazel-bin/docs/site_site_out --include='*.html'; then
+# In a tag: the text of a decision record names the attributes.
+if grep -qE '<[^>]* data-pagefind' -r bazel-bin/docs/site_site_out --include='*.html'; then
     echo "ERROR: a page of a site with search = False has attributes for Pagefind."
     exit 1
 fi
