@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emphasis and inline code — rinx</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../version_switcher.js"></script>
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="../index.html">Features</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Features"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2 ancestor has-children">
+            <a href="index.html">Text</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Text"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="headings.html">Headings</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="rubric.html">Rubrics</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="inline_markup.html">Emphasis and inline code</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Emphasis and inline code"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="inline_markup.html#where-markup-starts-and-ends">Where markup starts and ends</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="inline_markup.html#writing-a-character-that-is-markup">Writing a character that is markup</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="inline_markup.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="typography.html">Quotes, dashes and dots</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="lists.html">Lists</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="quotes_and_lines.html">Quotations and line blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="default_role/index.html">Single backquotes</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="substitutions.html">Substitutions</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="comments.html">Comments</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../tables/index.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../code/index.html">Code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../media/index.html">Images, diagrams and formulas</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../links/index.html">Links and references</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../boxes/index.html">Boxes and buttons</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../structure/index.html">Structure</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../domains/index.html">Describing code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../markdown/index.html">Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../problems/index.html">When something is wrong</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../search.html">Search</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="rubric.html">&larr; Rubrics</a>
+        <a class="next" href="typography.html">Quotes, dashes and dots &rarr;</a>
+      </nav>
+      
+      <a id="inline-markup"></a>
+<h1 id="emphasis-and-inline-code">Emphasis and inline code</h1>
+<p>One asterisk on each side stands for emphasis, two for strong emphasis, and two
+backquotes for text that is shown exactly as written.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Pick <span class="hl-markup hl-italic hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span>ripe<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span></span> fruit, <span class="hl-markup hl-bold hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">**</span>never<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">**</span></span> shake the tree, and run <span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">``</span>press<span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">``</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>Pick <em>ripe</em> fruit, <strong>never</strong> shake the tree, and run <code>press</code>.</p>
+</div>
+</div>
+<h2 id="where-markup-starts-and-ends">Where markup starts and ends</h2>
+<p>Markup starts at the beginning of a word and ends at the end of one.
+Punctuation around it is fine, but a space just inside it is not. Nor can one
+markup contain another:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Punctuation is fine (<span class="hl-markup hl-italic hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span>pears<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span></span>), &quot;<span class="hl-markup hl-bold hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">**</span>quinces<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">**</span></span>&quot;!</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Here, 2 * 3 * 4 is only a sum, and so is 2*3*4.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>Punctuation is fine (<em>pears</em>), “<strong>quinces</strong>”!</p>
+<p>Here, 2 * 3 * 4 is only a sum, and so is 2*3*4.</p>
+</div>
+</div>
+<p>To mark a part of a word, separate it with a backslash and a space. Neither is
+shown:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">A <span class="hl-markup hl-italic hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span>wind<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span></span>\ fall is an apple that fell.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>A <em>wind</em>fall is an apple that fell.</p>
+</div>
+</div>
+<a id="backslash-escapes"></a>
+<h2 id="writing-a-character-that-is-markup">Writing a character that is markup</h2>
+<p>A backslash makes the next character ordinary text. For a backslash itself,
+write two:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Say \*please\*, not \<span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>\<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>please\<span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>\<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>. The path is C:\\cider.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>Say *please*, not ``please``. The path is C:\cider.</p>
+</div>
+</div>
+<p>In <code>double backquotes</code> and <a class="reference internal" href="../code/literal_blocks.html"><span class="doc">literal blocks</span></a>, a
+backslash is only a backslash:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Look in <span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">``</span>C:\cider\new<span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">``</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>Look in <code>C:\cider\new</code>.</p>
+</div>
+</div>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><p><a class="reference internal" href="roles.html"><span class="doc">Roles</span></a>, for subscripts, highlighted inline code and more.</p>
+</li>
+<li><p><a class="reference internal" href="default_role/index.html"><span class="doc">Single backquotes</span></a>, for <cite>single</cite> backquotes.</p>
+</li>
+<li><p><a class="reference internal" href="typography.html"><span class="doc">Quotes, dashes and dots</span></a>, for quotes and dashes.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="rubric.html">&larr; Rubrics</a>
+        <a class="next" href="typography.html">Quotes, dashes and dots &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
