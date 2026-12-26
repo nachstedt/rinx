@@ -294,11 +294,15 @@ Directives
        ``.. attention::``, ``.. caution::``, ``.. danger::``, ``.. error::``,
        ``.. hint::``, ``.. important::``, ``.. tip::``, ``.. warning::``,
        ``.. admonition::``)
-     - 🔶
-     - - ``:class:`` and ``:name:`` are not supported.
+     - ✅ ℹ️
+     - - A reference to the ``:name:`` of an ``.. admonition::`` shows its title.
+         Sphinx has no text for it.
+       - The class ``dropdown`` folds the text, as ``:collapsible:`` does, and
+         ``toggle-shown`` beside it starts it unfolded. In Sphinx this takes the
+         extension sphinx-togglebutton.
    * - :doc:`features/boxes/seealso` (``.. seealso::``)
      - 🔶
-     - - ``:class:``, ``:name:`` and ``:collapsible:`` are not supported.
+     - - ``:collapsible:`` is not supported.
    * - :doc:`Version changes <features/boxes/version_changes>`
        (``.. versionadded::``, ``.. versionchanged::``, ``.. deprecated::``)
      - ✅

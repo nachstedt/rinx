@@ -56,6 +56,8 @@ incompatible ways.
   `conf.py`.
 - `.. rubric::`, a heading that is no section and so may stand inside an
   admonition or a table cell, with Sphinx's `:heading-level:`.
+- `:class:` and `:name:` of admonitions and `.. seealso::`. A kind as class, such as
+  `:class: tip` on `.. admonition::`, colours the box, and `dropdown` folds its text.
 - `.. rst-example::`, sphinx-immaterial's directive showing a piece of
   reStructuredText as its source and as what it renders to, also under
   sphinx-toolbox's name `.. rest-example::`.

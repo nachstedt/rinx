@@ -94,6 +94,8 @@ fn test_disabled_diagrams_reports_each_diagram_at_its_own_line() {
                 title: None,
                 collapsible: None,
                 body: vec![uml(UmlSource::Uml, 7)],
+                classes: Vec::new(),
+                name: None,
             }),
         ],
     );
@@ -172,6 +174,8 @@ fn test_required_declarations_lists_what_the_checks_would_ask_for() {
                     UmlSource::PlantUml,
                     "A -> B".to_string(),
                 ))))],
+                classes: Vec::new(),
+                name: None,
             }),
         ],
     );

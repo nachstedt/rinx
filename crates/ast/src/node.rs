@@ -406,7 +406,14 @@ mod tests {
         assert!(Node::directive(Directive::CNamespacePop).hands_targets_on());
         assert!(Node::directive(Directive::PyCurrentModule { module: None }).hands_targets_on());
         assert!(!Node::Comment.hands_targets_on());
-        assert!(!Node::directive(Directive::SeeAlso { body: Vec::new() }).hands_targets_on());
+        assert!(
+            !Node::directive(Directive::SeeAlso {
+                body: Vec::new(),
+                classes: Vec::new(),
+                name: None,
+            })
+            .hands_targets_on()
+        );
     }
 
     #[test]
