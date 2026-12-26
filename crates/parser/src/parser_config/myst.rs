@@ -67,6 +67,10 @@ pub struct MystConfig {
     pub checkboxes: Checkboxes,
     /// `substitutions`: the values that a substitution may name.
     pub substitutions: BTreeMap<String, TemplateValue>,
+    /// The names of other substitutions, whose values are not known: a
+    /// `conf.py` computes them. A page that uses one is not wrong. No
+    /// `rinx_parser.toml` has any.
+    pub unread_substitutions: BTreeSet<String>,
     /// `sub_delimiters`: what a substitution stands between.
     pub sub_delimiters: SubstitutionDelimiters,
 }
@@ -123,6 +127,7 @@ impl Default for MystConfig {
             title_to_header: false,
             checkboxes: Checkboxes::default(),
             substitutions: BTreeMap::new(),
+            unread_substitutions: BTreeSet::new(),
             sub_delimiters: SubstitutionDelimiters::default(),
         }
     }
@@ -160,6 +165,14 @@ pub fn myst_setting_names() -> impl Iterator<Item = &'static str> {
 /// refuses whatever their value.
 pub fn refused_myst_setting_names() -> impl Iterator<Item = &'static str> {
     refused::SETTINGS.iter().map(|(name, _)| *name)
+}
+
+/// Whether `value` is what MyST-Parser has for `name`, one of
+/// [`refused_myst_setting_names`], where it is not set. A project loses nothing
+/// then.
+#[must_use]
+pub fn is_refused_myst_default<P>(name: &str, value: &SettingValue<P>) -> bool {
+    refused::is_default(name, value)
 }
 
 /// How Markdown is read where `settings` are made, each a key without its
@@ -257,6 +270,7 @@ mod tests {
                 title_to_header: true,
                 checkboxes: Checkboxes::Enabled,
                 substitutions: BTreeMap::from([("a".to_string(), TemplateValue::integer("1"))]),
+                unread_substitutions: BTreeSet::new(),
                 sub_delimiters: SubstitutionDelimiters {
                     open: '|',
                     close: '|'

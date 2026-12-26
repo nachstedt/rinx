@@ -5,8 +5,9 @@
 //! Translating one pattern language into the other is lossy (Bazel's glob
 //! has no `[...]`, and Sphinx's patterns exclude whole directories), so the
 //! glob is not translated but *measured*: it matches every file of the package
-//! in a format the documents are written in, and excludes exactly those the project does not take as
-//! documents — a directory holding nothing but such files as one `dir/**`.
+//! in a format the documents are written in, and excludes exactly those the
+//! project does not take as documents — a directory holding nothing but such
+//! files as one `dir/**`.
 
 use std::collections::BTreeSet;
 

@@ -198,4 +198,4 @@ extensions = ["sphinxcontrib.bibtex"]
 
 [[row]]
 anchor = "compatibility-myst"
-extensions = ["myst_parser"]
+extensions = ["myst_nb", "myst_parser"]

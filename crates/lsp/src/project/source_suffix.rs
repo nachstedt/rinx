@@ -4,7 +4,7 @@
 use rinx_ast::SourceFormat;
 use rinx_pyconf::{Value, ValueKind};
 
-use super::myst_conf::{MARKDOWN_FILETYPES, MYST_PARSER};
+use super::myst_conf::{MARKDOWN_FILETYPES, MYST_PARSER, NOTEBOOK_SUFFIX};
 
 /// Sphinx's name for reStructuredText, and for what has no name of its own.
 const RST_FILETYPE: &str = "restructuredtext";
@@ -120,6 +120,11 @@ fn format_of(suffix: &str, filetype: &str, reads_markdown: bool) -> Result<Sourc
     if is_rst && suffix != SourceFormat::Markdown.suffix() {
         return Ok(SourceFormat::Rst);
     }
+    if suffix == NOTEBOOK_SUFFIX {
+        return Err(format!(
+            "rinx reads no notebooks, so `{suffix}` files are not documents"
+        ));
+    }
     // Sphinx would read `.md` as reStructuredText in a project without a parser
     // for it, which nobody means.
     if !is_rst && !MARKDOWN_FILETYPES.contains(&filetype) {
@@ -215,7 +220,7 @@ mod tests {
     #[test]
     fn test_what_rinx_cannot_read_is_reported_and_left_out() {
         // Given
-        let text = "{'.md': 'myst-nb', '.ipynb': 'myst-nb', 1: None, '.x': 2, '.rst': None}";
+        let text = "{'.md': 'xml', '.ipynb': 'myst-nb', 1: None, '.x': 2, '.rst': None}";
 
         // When
         let (suffixes, reports) = read(text, true);
@@ -224,10 +229,10 @@ mod tests {
         // Then
         assert_eq!(suffixes.expect("suffixes"), [".rst"]);
         let starts = [
-            "6 rinx reads reStructuredText and MyST Markdown only, so `.md` files (myst-nb)",
-            "24 rinx reads reStructuredText and MyST Markdown only, so `.ipynb` files (myst-nb)",
-            "45 a suffix in `source_suffix` must be a string",
-            "60 a `source_suffix` value must name a parser",
+            "6 rinx reads reStructuredText and MyST Markdown only, so `.md` files (xml)",
+            "20 rinx reads no notebooks, so `.ipynb` files",
+            "41 a suffix in `source_suffix` must be a string",
+            "56 a `source_suffix` value must name a parser",
         ];
         assert_eq!(reports.len(), starts.len(), "{reports:?}");
         for (report, start) in reports.iter().zip(starts) {

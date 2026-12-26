@@ -14,11 +14,11 @@
 //! it, and whether it ever runs is unknowable here.
 
 use crate::lexer::{Tokenized, tokenize};
-use crate::literal::read_literal;
+use crate::literal::{read_arguments, read_literal};
 use crate::position::Span;
-use crate::reading::{Binding, BoundValue, ModuleReading};
+use crate::reading::{Binding, BoundValue, EntryValue, ModuleReading};
 use crate::token::{Token, TokenKind};
-use crate::value::Value;
+use crate::value::{Entries, Value};
 
 /// Every augmented-assignment operator.
 const AUGMENTED: &[&str] = &[
@@ -261,8 +261,8 @@ impl Reader {
         let value = read_literal(value_tokens).map_or_else(
             || {
                 let span = statement_span(value_tokens).unwrap_or(span);
-                read_dict_keys(value_tokens).map_or(BoundValue::Unread(span), |keys| {
-                    BoundValue::Dict { keys, span }
+                read_dict_entries(value_tokens).map_or(BoundValue::Unread(span), |entries| {
+                    BoundValue::Dict { entries, span }
                 })
             },
             BoundValue::Literal,
@@ -594,11 +594,10 @@ fn split_top_level<'a>(tokens: &'a [Token], op: &str) -> Vec<&'a [Token]> {
     parts
 }
 
-/// The range `tokens` cover, if any.
-/// The keys of the dict display `tokens` spell, when each is a literal —
+/// The entries of the dict display `tokens` spell, when each key is a literal —
 /// whatever its value is — or `None` for anything else: no dict display, a
 /// key that is no literal, a `**mapping` unpacked into it, a comprehension.
-fn read_dict_keys(tokens: &[Token]) -> Option<Vec<Value>> {
+fn read_dict_entries(tokens: &[Token]) -> Option<Vec<(Value, EntryValue)>> {
     let (open, rest) = tokens.split_first()?;
     let (close, inner) = rest.split_last()?;
     if !open.kind.is_op("{") || !close.kind.is_op("}") || !is_balanced(inner) {
@@ -608,7 +607,7 @@ fn read_dict_keys(tokens: &[Token]) -> Option<Vec<Value>> {
     if entries.last().is_some_and(|entry| entry.is_empty()) {
         entries.pop();
     }
-    let mut keys: Vec<Value> = Vec::new();
+    let mut read = Entries::new();
     for entry in entries {
         if entry.first()?.kind.is_op("**")
             || !top_level_positions(entry, |kind| kind.is_name("for")).is_empty()
@@ -620,11 +619,37 @@ fn read_dict_keys(tokens: &[Token]) -> Option<Vec<Value>> {
             return None;
         }
         let key = read_literal(&entry[..colon])?;
-        if !keys.iter().any(|seen| seen.same_value(&key)) {
-            keys.push(key);
+        read.insert(key, read_entry_value(&entry[colon + 1..]));
+    }
+    let read = read.into_vec();
+    (!read.is_empty()).then_some(read)
+}
+
+/// The value of an entry that `tokens` spell.
+fn read_entry_value(tokens: &[Token]) -> EntryValue {
+    read_literal(tokens)
+        .map(EntryValue::Literal)
+        .or_else(|| read_call(tokens))
+        .unwrap_or(EntryValue::Unread)
+}
+
+/// The call `tokens` spell: a name with its dots, then literals in parentheses.
+fn read_call(tokens: &[Token]) -> Option<EntryValue> {
+    let open = tokens.iter().position(|token| token.kind.is_op("("))?;
+    let callee = &tokens[..open];
+    let mut name = String::new();
+    for (index, token) in callee.iter().enumerate() {
+        match &token.kind {
+            TokenKind::Name(part) if index % 2 == 0 => name.push_str(part),
+            TokenKind::Op(".") if index % 2 == 1 => name.push('.'),
+            _ => return None,
         }
     }
-    (!keys.is_empty()).then_some(keys)
+    if callee.len().is_multiple_of(2) {
+        return None;
+    }
+    let arguments = read_arguments(&tokens[open + 1..])?;
+    Some(EntryValue::Call { name, arguments })
 }
 
 /// Whether every bracket `tokens` open they close, and none they close is
@@ -644,6 +669,7 @@ fn is_balanced(tokens: &[Token]) -> bool {
     depth == 0
 }
 
+/// The range `tokens` cover, if any.
 fn statement_span(tokens: &[Token]) -> Option<Span> {
     Some(tokens.first()?.span.to(tokens.last()?.span))
 }

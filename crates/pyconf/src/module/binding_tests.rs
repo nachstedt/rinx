@@ -3,7 +3,7 @@
 
 use super::test_support::*;
 use crate::position::Position;
-use crate::reading::BoundValue;
+use crate::reading::{BoundValue, EntryValue};
 use crate::value::ValueKind;
 
 #[test]
@@ -256,4 +256,56 @@ fn test_read_module_unpacks_targets_nested_as_deep_as_python_allows() {
 
     // When / Then
     assert!(is_unread(&read_module(&source), "b"));
+}
+
+#[test]
+fn test_read_module_reads_the_entries_of_a_dict_it_can_read() {
+    // Given
+    let source = "x = {\n    'a': 1,\n    'b': release,\n    'c': datetime.date(2026, (1), 2),\n    \
+                  'd': f(), 'e': f(x=1), 'f': f(1)(2), 'g': (f)(1), 'a': (2,), 'h': f((1, 2),),\n}\n";
+
+    // When
+    let reading = read_module(source);
+
+    // Then
+    let Some(BoundValue::Dict { entries, .. }) = reading.binding("x").map(|it| &it.value) else {
+        panic!("no dict");
+    };
+    let shown: Vec<String> = entries
+        .iter()
+        .map(|(key, value)| {
+            let key = key.as_str().unwrap_or_default();
+            match value {
+                EntryValue::Literal(value) => format!("{key} {:?}", value.as_sequence().is_some()),
+                EntryValue::Call { name, arguments } => {
+                    format!("{key} {name} {}", arguments.len())
+                }
+                EntryValue::Unread => format!("{key} unread"),
+            }
+        })
+        .collect();
+    assert_eq!(
+        shown,
+        [
+            "a true",
+            "b unread",
+            "c datetime.date 3",
+            "d f 0",
+            "e unread",
+            "f unread",
+            "g unread",
+            "h f 1",
+        ]
+    );
+}
+
+#[test]
+fn test_read_module_reads_a_file_with_a_byte_order_mark() {
+    // When
+    let reading = read_module("\u{feff}project = 'P'\n");
+
+    // Then
+    assert_eq!(literal(&reading, "project"), Some(string("P")));
+    let start = reading.binding("project").map(|it| it.target.start);
+    assert_eq!(start, Some(Position::START));
 }

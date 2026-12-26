@@ -19,7 +19,7 @@ The names are the same, without `myst_` in front, and they stand under `[myst]`:
 
 | In `conf.py` | In rinx |
 | --- | --- |
-| `extensions = ["myst_parser"]` | Nothing. rinx reads `.md` files by itself. |
+| `extensions = ["myst_parser"]` | Nothing. rinx reads `.md` files by itself. Without it in `extensions`, `rinx init` leaves `.md` files out. |
 | `source_suffix` | Nothing. The end of the name decides: `.rst` or `.md`. Rename files that end otherwise, such as `.txt`. |
 | `myst_enable_extensions = ["deflist"]` | `enable_extensions = ["deflist"]` |
 | `myst_heading_anchors = 3` | `heading_anchors = 3` |
@@ -54,7 +54,7 @@ The settings below `myst` in the front matter of a page need no change.
 
 ## Settings that rinx does not have
 
-`rinx init` leaves them out and says so. In a `rinx_parser.toml`, they fail the build with
+`rinx init` leaves them out and says so, unless they have MyST-Parser's default. In a `rinx_parser.toml`, they fail the build with
 the reason, so that you do not miss them:
 
 | In `conf.py` | Why not, or what instead |
@@ -80,6 +80,7 @@ The extensions `fieldlist` and `section_ref` are refused as well.
    explains every code.
 5. Set `strict_links = True` on the site when no warning about a link is left.
 
-Notebooks (MyST-NB) are not supported.
+With MyST-NB (`myst_nb`), rinx reads your `.md` pages as MyST Markdown. It runs no code
+cells and reads no notebooks (`.ipynb`).
 
 {ref}`compatibility-myst` lists everything that is different.

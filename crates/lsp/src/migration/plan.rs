@@ -193,10 +193,14 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
         linked_files.iter().map(|path| root.join(path)).collect();
     let mut diagrams = false;
     for indexed in project.indexed() {
-        if let Some(source) = project.model().source_suffix_of(&indexed.path)
-            && let Some(document) = planner.document(&indexed.path, source)
-        {
-            documents.insert(document);
+        if let Some(source) = project.model().source_suffix_of(&indexed.path) {
+            match planner.document(&indexed.path, source) {
+                Placement::Library(document) => {
+                    documents.insert(document);
+                }
+                Placement::Left => {}
+                Placement::Double => continue,
+            }
         }
         reads.extend(indexed.reads.iter().cloned());
         images.extend(indexed.required.images.iter().map(|path| root.join(path)));
@@ -221,6 +225,21 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
         }
         None => SiteSearch::On,
     };
+    if documents.is_empty() {
+        // Where `conf.py` has `extensions`, its findings say why.
+        let is_markdown =
+            |file: &String| SourceFormat::of_path(file) == Some(SourceFormat::Markdown);
+        let leaves_markdown = settings
+            .source_suffixes
+            .iter()
+            .all(|suffix| suffix.format == SourceFormat::Rst)
+            && conf_module.binding("extensions").is_none()
+            && listing.source_files.iter().any(is_markdown);
+        planner.findings.push(MigrationFinding::NoDocuments {
+            path: root.clone(),
+            leaves_markdown,
+        });
+    }
     let formats = formats_of(&documents);
     let candidates = listing
         .source_files
@@ -412,22 +431,34 @@ struct Planner<'a> {
     renamed: BTreeMap<(String, SourceFormat), Vec<PathBuf>>,
 }
 
+/// What becomes of a document.
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum Placement {
+    /// The library has it in `srcs` as this.
+    Library(String),
+    /// The library cannot hold it yet, for a reason that is reported.
+    Left,
+    /// Another file is the document, which is reported.
+    Double,
+}
+
 impl Planner<'_> {
-    /// The document at `path`, whose name ends as `source` says, as `srcs`
-    /// holds it, or `None`, reported, when the library cannot hold it.
-    fn document(&mut self, path: &Path, source: &SourceSuffix) -> Option<String> {
-        let relative = relative_to(path, self.root)?;
+    /// What becomes of the document at `path`, whose name ends as `source` says.
+    fn document(&mut self, path: &Path, source: &SourceSuffix) -> Placement {
+        let Some(relative) = relative_to(path, self.root) else {
+            return Placement::Left;
+        };
         if self.listing.in_subpackage(&relative) {
             self.findings.push(MigrationFinding::InSubpackage {
                 path: path.to_path_buf(),
             });
-            return None;
+            return Placement::Left;
         }
         if SourceFormat::of_path(&relative) != Some(source.format) {
             let suffix = (source.suffix.clone(), source.format);
             let documents = self.renamed.entry(suffix).or_default();
             documents.push(path.to_path_buf());
-            return None;
+            return Placement::Left;
         }
         // The documents come in the order of their names, as in Sphinx, which
         // reads the first.
@@ -438,11 +469,11 @@ impl Planner<'_> {
                     path: path.to_path_buf(),
                     used: used.get().clone(),
                 });
-                None
+                Placement::Double
             }
             Entry::Vacant(place) => {
                 place.insert(path.to_path_buf());
-                Some(relative)
+                Placement::Library(relative)
             }
         }
     }

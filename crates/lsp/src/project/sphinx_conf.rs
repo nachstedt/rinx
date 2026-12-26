@@ -26,20 +26,25 @@
 use rinx_ast::{Diagnostic, DiagnosticCode, Domain, Position, ResolvedLanguage, Span};
 use rinx_parser::{
     DefaultRole, MystConfig, MystSetting, MystSettingValue, ParseCtx, ParserConfig,
-    RejectParseFiles, myst_setting_names, read_myst_settings, refused_myst_setting_names,
+    RejectParseFiles, is_refused_myst_default, myst_setting_names, read_myst_settings,
+    refused_myst_setting_names,
 };
-use rinx_pyconf::{BoundValue, ModuleReading, Value, ValueKind, read_module};
+use rinx_pyconf::{BoundValue, ModuleReading, Span as PySpan, Value, ValueKind, read_module};
 use rinx_renderer::config::SiteLanguage;
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::conf_eval::{ConfValues, ExecutedValue, served_settings};
+use super::conf_eval::{ConfValues, ExecutedValue, executed_entries, served_settings};
 use super::conf_facts::read_conf_facts;
 use super::strictness::EXTLINKS_EXTENSION;
 
 use super::exclusion::{Exclusion, INCLUDE_EVERYTHING};
 use super::intersphinx::{DEFAULT_CACHE_LIMIT_DAYS, IntersphinxSettings, read_mapping};
 use super::model::{ParseSettings, ProjectSettings, Splice};
-use super::myst_conf::{MARKDOWN_FILETYPES, MYST_PARSER, MYST_PREFIX, conf_name, myst_setting};
+use super::myst_conf::{
+    MARKDOWN_EXTENSIONS, MARKDOWN_FILETYPES, MYST_NB, MYST_PREFIX, NOTEBOOK_SUFFIX,
+    SUPPRESSED_WARNINGS, conf_name, is_myst_warning, myst_setting, readable_substitutions,
+};
 use super::needs::{NEEDS_EXTENSIONS, NeedsDeclaration, conf_setting_names, read_declaration};
 use super::source_suffix::{SourceSuffix, default_suffixes, read_source_suffixes};
 use super::strictness::Strictness;
@@ -60,33 +65,37 @@ pub struct ConfReading {
 }
 
 /// The settings `text`, a `conf.py`, configures, read without running it.
+#[cfg(test)]
 #[must_use]
 pub fn read_sphinx_conf(text: &str) -> ConfReading {
-    read_conf(text, None)
+    read_conf(text, None, None)
 }
 
-/// The settings `text`, a `conf.py`, configures, as running it found them
-/// to be: `values`.
+/// The settings `text`, a `conf.py`, configures: as running it found them to be,
+/// if it ran and gave `executed`.
+///
+/// A `parser_config` from the file beside it decides what it says, so what
+/// `conf.py` has for that is not looked at.
 #[must_use]
-pub fn read_executed_sphinx_conf(text: &str, values: &ConfValues) -> ConfReading {
-    read_conf(text, Some(values))
-}
-
-fn read_conf(text: &str, executed: Option<&ConfValues>) -> ConfReading {
+pub(super) fn read_conf(
+    text: &str,
+    executed: Option<&ConfValues>,
+    parser_config: Option<ParserConfig>,
+) -> ConfReading {
     let module = read_module(text);
+    let falls_short = falls_short(&module, parser_config.is_some());
     let executed = executed.map(|values| anchored_values(&module, values));
     let mut reader = Reader {
         module: &module,
         executed: executed.as_ref(),
         findings: Vec::new(),
         asked: Vec::new(),
+        parser_config,
     };
     let extensions = reader.strings("extensions").unwrap_or_default();
     let reads_markdown = reader.reads_markdown(&extensions);
+    reader.report_notebooks();
     let (mut settings, needs) = reader.settings(&extensions, reads_markdown);
-    if reads_markdown {
-        settings.parse.config.myst = reader.myst_config();
-    }
     settings.conf_facts = Some(read_conf_facts(&module, executed.as_ref()));
     let mut findings = reader.findings;
     // What a run found does not depend on what reading the text could see.
@@ -98,7 +107,7 @@ fn read_conf(text: &str, executed: Option<&ConfValues>) -> ConfReading {
         settings,
         needs,
         findings,
-        falls_short: falls_short(&module),
+        falls_short,
     }
 }
 
@@ -131,16 +140,35 @@ fn static_reading_limits(module: &ModuleReading) -> Vec<Diagnostic> {
 
 /// Whether reading `module` without running it falls short for a setting
 /// the server reads: one computed or changed afterwards, or a wildcard
-/// import or syntax error that may hide any.
-fn falls_short(module: &ModuleReading) -> bool {
+/// import or syntax error that may hide any. Those of the parse configuration do
+/// not count if `has_parser_config`, a file that decides them.
+fn falls_short(module: &ModuleReading, has_parser_config: bool) -> bool {
+    let is_decided = |name: &str| {
+        has_parser_config && (name.starts_with(MYST_PREFIX) || PARSER_SETTINGS.contains(&name))
+    };
     !module.wildcard_imports.is_empty()
         || module.error.is_some()
-        || served_settings().iter().any(|name| {
-            module.binding(name).is_some_and(|binding| {
-                matches!(binding.value, BoundValue::Unread(_)) || !binding.modifications.is_empty()
+        || served_settings()
+            .iter()
+            .filter(|name| !is_decided(name))
+            .any(|name| {
+                module.binding(name).is_some_and(|binding| {
+                    let is_unread = match &binding.value {
+                        BoundValue::Literal(_) => false,
+                        // Of the others, the keys are all that is read.
+                        BoundValue::Dict { .. } => name == MYST_SUBSTITUTIONS,
+                        BoundValue::Unread(_) => true,
+                    };
+                    is_unread || !binding.modifications.is_empty()
+                })
             })
-        })
 }
+
+/// The settings besides those of MyST-Parser that a `rinx_parser.toml` decides.
+const PARSER_SETTINGS: [&str; 2] = ["smartquotes", "add_function_parentheses"];
+
+/// The one of MyST-Parser's settings whose entries are read one by one.
+const MYST_SUBSTITUTIONS: &str = "myst_substitutions";
 
 /// `values`, each positioned where `module` assigns it — or at the start of
 /// `conf.py` when the assignment is not one the reader sees.
@@ -202,6 +230,8 @@ struct Reader<'a> {
     findings: Vec<Diagnostic>,
     /// Every setting asked for, in order.
     asked: Vec<String>,
+    /// What the `rinx_parser.toml` beside `conf.py` says, if there is one.
+    parser_config: Option<ParserConfig>,
 }
 
 impl<'a> Reader<'a> {
@@ -227,7 +257,7 @@ impl<'a> Reader<'a> {
                 default_role,
                 prolog: self.text("rst_prolog").map(Splice::unnamed),
                 epilog: self.text("rst_epilog").map(Splice::unnamed),
-                config: self.parser_config(),
+                config: self.parser_config(reads_markdown),
                 ..ParseSettings::default()
             },
             numfig: self.boolean("numfig").unwrap_or(defaults.numfig),
@@ -340,11 +370,11 @@ impl<'a> Reader<'a> {
     fn dict_keys(&mut self, name: &str, expected: &str) -> Option<Vec<&'a Value>> {
         if self.executed.is_none()
             && let Some(binding) = self.module.binding(name)
-            && let BoundValue::Dict { keys, .. } = &binding.value
+            && let BoundValue::Dict { entries, .. } = &binding.value
         {
             self.asked.push(name.to_string());
             self.report_modifications(name, &binding.modifications);
-            return Some(keys.iter().collect());
+            return Some(entries.iter().map(|(key, _)| key).collect());
         }
         let value = self.literal(name)?;
         if let ValueKind::Dict(items) = &value.kind {
@@ -377,24 +407,129 @@ impl<'a> Reader<'a> {
         self.string(name).filter(|text| !text.is_empty())
     }
 
-    /// The parse configuration `conf.py` itself sets, which a
-    /// `rinx_parser.toml` beside it replaces.
-    fn parser_config(&mut self) -> ParserConfig {
+    /// The parse configuration: that of the `rinx_parser.toml`, or else what
+    /// `conf.py` itself sets.
+    fn parser_config(&mut self, reads_markdown: bool) -> ParserConfig {
+        if let Some(config) = self.parser_config.take() {
+            return config;
+        }
+        let myst = if reads_markdown {
+            self.report_suppressed_warnings();
+            self.myst_config()
+        } else {
+            MystConfig::default()
+        };
         let defaults = ParserConfig::default();
         ParserConfig {
             smartquotes: self.boolean("smartquotes").unwrap_or(defaults.smartquotes),
             add_function_parentheses: self
                 .boolean("add_function_parentheses")
                 .unwrap_or(defaults.add_function_parentheses),
+            myst,
             ..defaults
         }
     }
 
-    /// Whether the project's Markdown is read: MyST-Parser is among
+    /// The literal `name` is certain to be bound to, if there is one. Nothing is
+    /// reported.
+    fn known(&self, name: &str) -> Option<&'a Value> {
+        if let Some(executed) = self.executed {
+            return match executed.get(name)? {
+                ExecutedValue::Literal(value) => Some(value),
+                ExecutedValue::Unrepresentable(_) => None,
+            };
+        }
+        let binding = self.module.binding(name)?;
+        match &binding.value {
+            BoundValue::Literal(value) if binding.modifications.is_empty() => Some(value),
+            _ => None,
+        }
+    }
+
+    /// Reports what a project with MyST-NB does not get: its pages are read, but
+    /// not its notebooks.
+    fn report_notebooks(&mut self) {
+        let name = |value: &&Value| value.as_str() == Some(MYST_NB);
+        let extensions = match self.executed {
+            Some(_) => self.known("extensions"),
+            None => match self.module.binding("extensions").map(|it| &it.value) {
+                Some(BoundValue::Literal(value)) => Some(value),
+                _ => None,
+            },
+        };
+        let extensions = extensions.and_then(Value::as_sequence).unwrap_or_default();
+        if let Some(extension) = extensions.iter().find(name) {
+            let message = format!(
+                "rinx reads the pages of `{MYST_NB}` as MyST Markdown, but runs no code cells \
+                 and reads no notebooks (`{NOTEBOOK_SUFFIX}`)"
+            );
+            self.invalid(extension, message);
+        }
+    }
+
+    /// Reports the warnings of MyST-Parser that `conf.py` suppresses by their
+    /// names there.
+    fn report_suppressed_warnings(&mut self) {
+        let suppressed = self.known(SUPPRESSED_WARNINGS);
+        let suppressed = suppressed.and_then(Value::as_sequence).unwrap_or_default();
+        for item in suppressed {
+            if let Some(name) = item.as_str().filter(|name| is_myst_warning(name)) {
+                let message = format!(
+                    "`{SUPPRESSED_WARNINGS}` names `{name}`, which rinx does not have; a comment \
+                     `% noqa: code` above a block suppresses its diagnostics"
+                );
+                self.invalid(item, message);
+            }
+        }
+    }
+
+    /// `myst_substitutions` where it is a dict with some values that are no
+    /// literals, each of which is reported: the others, and the names of those.
+    /// `None` for anything else, of which nothing is reported.
+    fn partial_substitutions(&mut self) -> Option<(MystSetting<PySpan>, BTreeSet<String>)> {
+        let name = MYST_SUBSTITUTIONS;
+        let (entries, place, code) = if let Some(executed) = self.executed {
+            let ExecutedValue::Unrepresentable(spelling) = executed.get(name)? else {
+                return None;
+            };
+            let place = anchor(self.module, name);
+            let entries = executed_entries(spelling)?.into_iter();
+            let entries = entries.map(|(key, value)| (anchored(&key, place), value));
+            let code = DiagnosticCode::ConfUnrepresentableValue;
+            (Cow::Owned(entries.collect::<Vec<_>>()), place, code)
+        } else {
+            let binding = self.module.binding(name)?;
+            let BoundValue::Dict { entries, span } = &binding.value else {
+                return None;
+            };
+            self.report_modifications(name, &binding.modifications);
+            let code = DiagnosticCode::ConfUnreadSetting;
+            (Cow::Borrowed(entries), *span, code)
+        };
+        self.asked.push(name.to_string());
+        let (value, unread) = readable_substitutions(&entries, self.executed.is_some());
+        let mut names = BTreeSet::new();
+        for key in unread {
+            let substitution = key.as_str().unwrap_or_default();
+            self.findings.push(Diagnostic::new(
+                code,
+                format!(
+                    "rinx cannot read the value of `{substitution}` in `{name}`, so a page that \
+                     uses it shows the substitution as written"
+                ),
+                to_span(key.span),
+            ));
+            names.insert(substitution.to_string());
+        }
+        Some((MystSetting { value, place }, names))
+    }
+
+    /// Whether the project's Markdown is read: MyST-Parser, or MyST-NB, is among
     /// `extensions`, or may be, since they could not all be read, and
     /// `source_suffix` names its format, which nothing else reads.
     fn reads_markdown(&self, extensions: &[String]) -> bool {
-        if extensions.iter().any(|name| name == MYST_PARSER) {
+        let mut extensions = extensions.iter();
+        if extensions.any(|name| MARKDOWN_EXTENSIONS.contains(&name.as_str())) {
             return true;
         }
         let literal = |name: &str| match &self.module.binding(name)?.value {
@@ -420,9 +555,15 @@ impl<'a> Reader<'a> {
     /// Each one that is refused or wrong is a finding.
     fn myst_config(&mut self) -> MystConfig {
         let mut settings = Vec::new();
+        let mut unread_substitutions = BTreeSet::new();
         for name in myst_setting_names() {
             let conf_name = conf_name(name);
-            if let Some(value) = self.literal(&conf_name) {
+            if conf_name == MYST_SUBSTITUTIONS
+                && let Some((setting, unread)) = self.partial_substitutions()
+            {
+                settings.push((name, setting.place, setting));
+                unread_substitutions = unread;
+            } else if let Some(value) = self.literal(&conf_name) {
                 settings.push((name, anchor(self.module, &conf_name), myst_setting(value)));
             }
         }
@@ -432,14 +573,19 @@ impl<'a> Reader<'a> {
                 Some(executed) => executed.contains_key(&conf_name),
                 None => self.module.binding(&conf_name).is_some(),
             };
-            if is_set {
+            let is_default = self.known(&conf_name).is_some_and(|value| {
+                let value = myst_setting(value).value;
+                is_refused_myst_default(name, &value)
+            });
+            if is_set && !is_default {
                 // Whatever its value, which need not be a literal.
                 let place = anchor(self.module, &conf_name);
                 let value = MystSettingValue::Other;
                 settings.push((name, place, MystSetting { value, place }));
             }
         }
-        let (config, faults) = read_myst_settings(settings.into_iter());
+        let (mut config, faults) = read_myst_settings(settings.into_iter());
+        config.unread_substitutions = unread_substitutions;
         for fault in faults {
             self.findings.push(Diagnostic::new(
                 DiagnosticCode::ConfInvalidValue,
@@ -1261,6 +1407,99 @@ extlinks = {1: ('u', 'c'), 'pypi': ('u', 'c')}
 
     /// What running a `conf.py` found: each of `values`, a name and the
     /// `repr` it printed.
+    fn read_executed_sphinx_conf(text: &str, values: &ConfValues) -> ConfReading {
+        read_conf(text, Some(values), None)
+    }
+
+    #[test]
+    fn test_a_run_decides_which_settings_of_myst_parser_there_are() {
+        // Given — refused settings, one of which the run did not come to
+        let text = "extensions = ['myst_parser']\nif x:\n    myst_gfm_only = f()\nelse:\n    \
+                    myst_words_per_minute = 3\nmyst_html_meta = g()\n";
+        let values = executed(&[
+            ("extensions", "['myst_parser']"),
+            ("myst_gfm_only", "True"),
+            ("myst_html_meta", "{}"),
+        ]);
+
+        // When
+        let findings = read_executed_sphinx_conf(text, &values).findings;
+
+        // Then
+        let lines: Vec<_> = findings
+            .iter()
+            .filter_map(|finding| Some(finding.span?.start.line))
+            .collect();
+        assert_eq!(lines, [3], "{findings:?}");
+    }
+
+    #[test]
+    fn test_a_run_without_myst_parser_leaves_markdown_out() {
+        // Given
+        let text = "extensions = found()\nsource_suffix = {'.rst': None, '.md': 'markdown'}\n";
+        let suffix = ("source_suffix", "{'.rst': None, '.md': 'markdown'}");
+        let values = executed(&[("extensions", "['sphinx.ext.math']"), suffix]);
+
+        // When
+        let run = read_executed_sphinx_conf(text, &values).settings;
+
+        // Then
+        assert_eq!(suffixes(&run), [(".rst", false)]);
+        assert_eq!(suffixes(&settings(text)), [(".rst", false), (".md", true)]);
+    }
+
+    #[test]
+    fn test_a_run_gives_the_substitutions_it_can() {
+        // Given
+        let text = "extensions = ['myst_parser']\n\nmyst_substitutions = load()\n";
+        let spelling = "{'day': datetime.date(2026, 1, 2), 'n': nan, 'w': 'x'}";
+        let values = executed(&[
+            ("extensions", "['myst_parser']"),
+            ("myst_substitutions", spelling),
+        ]);
+
+        // When
+        let reading = read_executed_sphinx_conf(text, &values);
+
+        // Then
+        let config = &reading.settings.parse.config.myst;
+        assert_eq!(
+            config.substitutions.keys().collect::<Vec<_>>(),
+            ["day", "w"]
+        );
+        assert!(config.unread_substitutions.contains("n"));
+        let [finding] = &reading.findings[..] else {
+            panic!("one finding: {:?}", reading.findings);
+        };
+        assert_eq!(finding.code, DiagnosticCode::ConfUnrepresentableValue);
+        assert_eq!(finding.span.map(|span| span.start.line), Some(3));
+    }
+
+    #[test]
+    fn test_nothing_is_said_of_what_the_parser_config_decides() {
+        // Given
+        let text = "extensions = ['myst_parser']\nsmartquotes = 3\n\
+                    add_function_parentheses = f()\nmyst_enable_extensions = ['fieldlist']\n\
+                    myst_substitutions = {'v': release}\nmyst_gfm_only = True\n\
+                    suppress_warnings = ['myst.header']\n";
+        let config = ParserConfig {
+            smartquotes: false,
+            ..ParserConfig::default()
+        };
+
+        // When
+        let alone = read_conf(text, None, None);
+        let beside = read_conf(text, None, Some(config.clone()));
+
+        // Then
+        assert_eq!(alone.findings.len(), 6, "{:?}", alone.findings);
+        assert!(alone.falls_short);
+        assert_eq!(beside.findings, []);
+        assert_eq!(beside.settings.parse.config, config);
+        assert!(!beside.falls_short);
+        assert!(read_conf("numfig = f()\n", None, Some(config)).falls_short);
+    }
+
     fn executed(values: &[(&str, &str)]) -> ConfValues {
         let output = serde_json::json!({
             "values": values.iter().copied().collect::<BTreeMap<&str, &str>>(),
@@ -1388,12 +1627,12 @@ extlinks = {1: ('u', 'c'), 'pypi': ('u', 'c')}
             executed: None,
             findings: Vec::new(),
             asked: Vec::new(),
+            parser_config: None,
         };
 
         // When
         let extensions = reader.strings("extensions").expect("a list");
         reader.settings(&extensions, true);
-        reader.myst_config();
 
         // Then
         let asked_for = served_settings();

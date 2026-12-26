@@ -10,7 +10,7 @@
 
 use crate::position::Span;
 use crate::token::{Token, TokenKind};
-use crate::value::{Value, ValueKind};
+use crate::value::{Entries, Value, ValueKind};
 
 /// How deeply containers may nest before the reader gives up, so a hostile
 /// input cannot exhaust the stack.
@@ -27,6 +27,18 @@ pub fn read_literal(tokens: &[Token]) -> Option<Value> {
     };
     let value = reader.expression_list()?;
     (reader.position == tokens.len()).then_some(value)
+}
+
+/// The literals that `tokens`, what follows the `(` of a call, pass by position,
+/// or `None` when they are anything more.
+pub(crate) fn read_arguments(tokens: &[Token]) -> Option<Vec<Value>> {
+    let mut reader = Reader {
+        tokens,
+        position: 0,
+        depth: 0,
+    };
+    let arguments = reader.items(")")?;
+    (reader.position == tokens.len()).then_some(arguments)
 }
 
 struct Reader<'a> {
@@ -241,25 +253,22 @@ impl Reader<'_> {
             } else {
                 self.eat("}")?;
             }
-            let mut unique: Vec<Value> = Vec::new();
+            let mut unique = Entries::new();
             for element in elements {
-                if !unique.iter().any(|seen| seen.same_value(&element)) {
-                    unique.push(element);
-                }
+                unique.insert(element, ());
             }
+            let unique = unique.into_vec().into_iter();
+            let unique = unique.map(|(element, ())| element).collect();
             return Some(Value {
                 kind: ValueKind::Set(unique),
                 span: open.to(self.last_span()),
             });
         }
-        let mut entries: Vec<(Value, Value)> = Vec::new();
+        let mut entries = Entries::new();
         let mut key = first;
         loop {
             let value = self.sum()?;
-            match entries.iter_mut().find(|(seen, _)| seen.same_value(&key)) {
-                Some(entry) => entry.1 = value,
-                None => entries.push((key, value)),
-            }
+            entries.insert(key, value);
             if self.eat(",").is_none() {
                 self.eat("}")?;
                 break;
@@ -271,7 +280,7 @@ impl Reader<'_> {
             self.eat(":")?;
         }
         Some(Value {
-            kind: ValueKind::Dict(entries),
+            kind: ValueKind::Dict(entries.into_vec()),
             span: open.to(self.last_span()),
         })
     }

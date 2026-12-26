@@ -133,6 +133,20 @@ name = "sphinx_tabs.tabs"
 directives = ["tabs", "tab", "group-tab", "code-tab"]
 
 [[extension]]
+name = "myst_nb"
+directives = [
+  "code-cell",
+  "figure-md",
+  "glue:any",
+  "glue:figure",
+  "glue:math",
+  "glue:md",
+  "nb-exec-table",
+  "raw-cell",
+]
+roles = ["glue:any", "glue:md", "glue:text", "nb-download", "sub-ref"]
+
+[[extension]]
 name = "myst_parser"
 directives = ["figure-md"]
 roles = ["sub-ref"]

@@ -53,8 +53,8 @@ pub use myst::SlugPreset;
 pub use parser_config::{
     AnchorDepth, Checkboxes, Fault as MystFault, IgnoredRoleFault, IgnoredRoles,
     InvalidIgnoredRole, MystConfig, MystTable, ParserConfig, Setting as MystSetting,
-    SettingValue as MystSettingValue, load_parser_config, myst_setting_names, read_myst_settings,
-    refused_myst_setting_names,
+    SettingValue as MystSettingValue, is_refused_myst_default, load_parser_config,
+    myst_setting_names, read_myst_settings, refused_myst_setting_names,
 };
 pub use source_text::{source_text, without_byte_order_mark};
 pub use templating::rendered_source;

@@ -56,10 +56,11 @@ incompatible ways.
   so is every page of a library whose `rinx_parser.toml` has `search = false`.
   `search = False` on `rinx_site` turns the search off.
 - The language server reads the Markdown of a Sphinx project whose
-  `extensions` have `myst_parser`: by its `myst_*` settings, and in the files its
+  `extensions` have `myst_parser` or `myst_nb`: by its `myst_*` settings, and in the files its
   `source_suffix` says are Markdown. Two files that would be one page, such as
   `a.rst` beside `a.md` or `a.txt`, are an error on both. A Markdown file outside
-  every project, such as a README, shows no diagnostics.
+  every project, such as a README, shows no diagnostics. Both the server and
+  `rinx init` say when Markdown is not read as `myst_parser` may be missing.
 - `language` in `rinx.toml`, Sphinx's setting of that name: the `lang` of every
   page, also given to templates, and the language whose word forms the search
   knows. `rinx init --from-sphinx` and the language server take it from
@@ -145,6 +146,10 @@ incompatible ways.
   are written as `['a']` (was `["a"]`) and tuples as `(1, 2)` (was `[1, 2]`). A
   tuple no longer equals a list, so `(1,) == [1]` is false (was true), and
   `true is number` is true (was false). A mapping keeps the order it is written in.
+- The findings that `rinx init --from-sphinx` prints as JSON have other kinds:
+  `unsupported-suffix` in place of `not-re-structured-text`, now once for each
+  suffix, and `configuration` in place of `unread-setting` for what the language
+  server reports in `conf.py`, too.
 - The language server reads a Bazel site's manifest only when the rules that
   wrote it are of the same version as the server; update the two together.
 - Domain-object and `:option:` references match the name's case exactly, as in
@@ -184,6 +189,9 @@ incompatible ways.
 
 ### Fixed
 
+- The language server and `rinx init` no longer warn about a setting of `conf.py`,
+  such as `smartquotes`, that a `rinx_parser.toml` decides, and read a `conf.py`
+  that starts with a byte order mark.
 - A pattern in a `.. toctree::` with `:glob:` no longer lists a page a second time
   that stands above it in the same toctree.
 - A figure with `:align: center` has its picture in the middle, not only its caption.

@@ -198,3 +198,47 @@ fn test_a_second_file_that_comes_or_goes_is_noticed() {
     assert_eq!(two, Some(vec!["document.duplicate-name".to_string()]));
     assert_eq!(one, Some(Vec::new()));
 }
+
+#[test]
+fn test_a_second_file_of_another_suffix_is_noticed_in_one_format_too() {
+    // Given
+    let settings = conf("source_suffix = ['.rst', '.txt', '.md']\n");
+    let page = ":orphan:\n\nTitle\n=====\n";
+    let files = [("conf.py", &*settings), ("a.rst", page)];
+    let (workspace, mut state) = scanned("second_suffix", &files);
+    shown(&workspace, &mut state, "a.rst");
+
+    // When
+    workspace.write("a.txt", page);
+    let event = FileEvent::new(workspace.uri("a.txt"), FileChangeType::CREATED);
+    let mut messages = state.on_watched_files(&[event]);
+    messages.extend(render_all(&mut state));
+
+    // Then
+    let codes = workspace.codes_for(&messages, "a.rst");
+    assert_eq!(codes, Some(vec!["document.duplicate-name".to_string()]));
+}
+
+#[test]
+fn test_a_document_beside_its_double_is_not_called_an_orphan() {
+    // Given
+    let settings = conf("");
+    let index = "# Home\n\n```{toctree}\na\n```\n";
+    let files = [
+        ("conf.py", &*settings),
+        ("index.md", index),
+        ("a.md", "# A\n"),
+    ];
+    let (workspace, mut state) = scanned("double_orphan", &files);
+    assert_eq!(shown(&workspace, &mut state, "a.md"), Vec::<String>::new());
+
+    // When
+    workspace.write("a.rst", "A\n=\n");
+    let event = FileEvent::new(workspace.uri("a.rst"), FileChangeType::CREATED);
+    let mut messages = state.on_watched_files(&[event]);
+    messages.extend(render_all(&mut state));
+
+    // Then
+    let codes = workspace.codes_for(&messages, "a.md");
+    assert_eq!(codes, Some(vec!["document.duplicate-name".to_string()]));
+}

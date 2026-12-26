@@ -65,6 +65,12 @@ pub enum MigrationFinding {
     /// A document called the same as `used` but for its suffix, of which the
     /// build takes one, as Sphinx does.
     SameDocument { path: PathBuf, used: PathBuf },
+    /// The project below `path` has no document that a library can hold.
+    NoDocuments {
+        path: PathBuf,
+        /// Whether that is so for want of `extensions` that read its Markdown.
+        leaves_markdown: bool,
+    },
     /// A document that takes the search page's name, so the written site turns
     /// its search off.
     SearchPageTaken { path: PathBuf },
@@ -171,6 +177,22 @@ impl MigrationFinding {
                 path.display(),
                 used.display()
             ),
+            Self::NoDocuments {
+                path,
+                leaves_markdown,
+            } => {
+                let reason = if *leaves_markdown {
+                    "; its `.md` files are left out, since conf.py has no `extensions` with \
+                     `myst_parser`"
+                } else {
+                    ""
+                };
+                format!(
+                    "{} has no document for the library, so its `srcs` match nothing, which Bazel \
+                     refuses{reason}",
+                    path.display()
+                )
+            }
             Self::SearchPageTaken { path } => format!(
                 "{} is written to {}, where the site's search page goes, so the site has \
                  `search = False` and no search; rename the document and delete that line to \

@@ -39,6 +39,7 @@ mod source_suffix;
 mod sphinx_conf;
 mod strictness;
 mod symbols;
+mod unread_markdown;
 
 pub use bazel_manifest::{BazelGrant, BazelRoots, read_bazel_projects};
 pub use build_file::{add_deps, build_file_of, library_listing};
@@ -73,7 +74,8 @@ pub use scan::{ScannedProject, scan_projects};
 pub use scan::{parse_project_documents, scan_folder};
 pub use source_suffix::SourceSuffix;
 #[cfg(test)]
-pub use sphinx_conf::read_sphinx_conf;
+#[cfg(test)]
+pub(crate) use sphinx_conf::read_sphinx_conf;
 pub use strictness::{Judgement, Strictness};
 pub use symbols::SymbolCandidate;
 #[cfg(test)]

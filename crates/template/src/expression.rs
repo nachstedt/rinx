@@ -3,7 +3,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use minijinja::value::ValueKind;
-use minijinja::{Environment, Value};
+use minijinja::{Environment, Expression, Value};
 use serde::{Serialize, Serializer};
 
 use crate::error::TemplateErrorKind;
@@ -209,18 +209,7 @@ impl ExpressionEvaluator {
                 names,
             });
         }
-        // Next to the braces, these take away whitespace around them.
-        let expression = expression.strip_prefix(['-', '+']).unwrap_or(expression);
-        let expression = expression.strip_suffix('-').unwrap_or(expression);
-        if expression.chars().count() > MAX_CHARACTERS {
-            let message = format!("it has more than {MAX_CHARACTERS} characters");
-            return Err(TemplateErrorKind::Syntax(message));
-        }
-        let expression = with_factors(expression);
-        let compiled = self
-            .environment
-            .compile_expression(&expression)
-            .map_err(|error| kind_of(&error))?;
+        let compiled = self.compile(expression)?;
         let undeclared = |nested| -> BTreeSet<String> {
             let names = compiled.undeclared_variables(nested);
             names.into_iter().collect()
@@ -245,6 +234,32 @@ impl ExpressionEvaluator {
             text: text_of(&value)?,
             names: names.into_iter().filter(is_value).collect(),
         })
+    }
+
+    /// `expression`, which is not the name of a value, as a syntax tree.
+    fn compile(&self, expression: &str) -> Result<Expression<'_, 'static>, TemplateErrorKind> {
+        // Next to the braces, these take away whitespace around them.
+        let expression = expression.strip_prefix(['-', '+']).unwrap_or(expression);
+        let expression = expression.strip_suffix('-').unwrap_or(expression);
+        if expression.chars().count() > MAX_CHARACTERS {
+            let message = format!("it has more than {MAX_CHARACTERS} characters");
+            return Err(TemplateErrorKind::Syntax(message));
+        }
+        self.environment
+            .compile_expression_owned(with_factors(expression).to_string())
+            .map_err(|error| kind_of(&error))
+    }
+
+    /// Whether `expression` uses one of `names`, none of which is the name of one
+    /// of the values, or is one.
+    #[must_use]
+    pub fn uses_any(&self, expression: &str, names: &BTreeSet<&str>) -> bool {
+        let expression = expression.trim();
+        let used = |compiled: Expression<'_, '_>| {
+            let used = compiled.undeclared_variables(false);
+            used.iter().any(|name| names.contains(&**name))
+        };
+        names.contains(expression) || self.compile(expression).is_ok_and(used)
     }
 
     /// What is wrong with an expression that uses `names`, and the attributes
@@ -518,5 +533,26 @@ mod tests {
             ["map", "name"]
         );
         assert_eq!(names("nope|default(1)"), [""; 0]);
+    }
+
+    #[test]
+    fn test_uses_any_finds_a_name_in_an_expression_or_as_one() {
+        // Given
+        let evaluator = ExpressionEvaluator::new(&BTreeMap::new(), &PageFacts::default());
+        let names = BTreeSet::from(["release", "my-name"]);
+
+        // When
+        let used = [
+            "release",
+            " my-name ",
+            "'v' ~ release.upper()",
+            "my",
+            "'release'",
+            "release +",
+        ]
+        .map(|expression| evaluator.uses_any(expression, &names));
+
+        // Then
+        assert_eq!(used, [true, true, true, false, false, false]);
     }
 }
