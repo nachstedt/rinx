@@ -1,6 +1,7 @@
 //! The HTML of every example in the `CommonMark` specification.
 
 mod html;
+mod merged;
 
 use rinx_markdown::Options;
 

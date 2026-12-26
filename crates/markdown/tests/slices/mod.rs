@@ -105,6 +105,12 @@ impl<'a> Source<'a> {
                 assert_eq!(first, Some('+'));
                 self.check_slice(*text);
             }
+            BlockKind::Attributes(found) => {
+                assert_eq!(block.lines.len(), 1);
+                let line = self.from(block.start()).trim_end_matches([' ', '\t']);
+                assert!(line.starts_with('{') && line.ends_with('}'), "{line}");
+                self.check_attributes(found);
+            }
             BlockKind::Target(label) => self.check_between("(", *label, ")="),
             BlockKind::Footnote(found) => {
                 self.check_between("[^", found.label, "]:");

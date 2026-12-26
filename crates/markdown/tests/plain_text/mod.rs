@@ -16,6 +16,7 @@ pub fn of(inlines: &[Inline]) -> String {
         InlineKind::Emphasis(content)
         | InlineKind::Strong(content)
         | InlineKind::Strikethrough(content) => of(content),
+        InlineKind::Span(span) => of(&span.content),
         InlineKind::Link(link) | InlineKind::Image(link) => of(&link.content),
         InlineKind::Autolink(autolink) => autolink.text().into_owned(),
         InlineKind::SoftBreak | InlineKind::HardBreak => "\n".to_string(),

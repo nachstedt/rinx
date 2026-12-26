@@ -10,7 +10,7 @@
 use std::vec;
 
 use crate::characters::{is_punctuation, is_whitespace};
-use crate::inline_tree::{Inline, InlineKind, Link};
+use crate::inline_tree::{Inline, InlineKind, Link, SpanOfText};
 use crate::text::{TextPositions, ZeroBasedPosition, ZeroBasedSpan};
 
 /// With this many quotes open, all of them stay straight (`MAX_OPENERS`).
@@ -75,7 +75,8 @@ impl Source<'_, '_> {
                 }
                 InlineKind::Emphasis(content)
                 | InlineKind::Strong(content)
-                | InlineKind::Strikethrough(content) => {
+                | InlineKind::Strikethrough(content)
+                | InlineKind::Span(SpanOfText { content, .. }) => {
                     self.push_pieces(content, level + 1, pieces);
                     pieces.push(Piece::End(level));
                     continue;
@@ -253,7 +254,8 @@ fn replace(nodes: &mut Vec<Inline>, quotes: &mut vec::IntoIter<Option<&'static s
             }
             InlineKind::Emphasis(content)
             | InlineKind::Strong(content)
-            | InlineKind::Strikethrough(content) => replace(content, quotes),
+            | InlineKind::Strikethrough(content)
+            | InlineKind::Span(SpanOfText { content, .. }) => replace(content, quotes),
             InlineKind::Link(link) => replace(&mut link.content, quotes),
             _ => {}
         }
@@ -323,6 +325,9 @@ mod tests {
         assert_eq!(read("*\"a***b\"**"), "{em \"a}{strong b\"}");
         assert_eq!(read("[\"a\"](u) it's"), "{link {“}a{”}|u} it{’}s");
         assert_eq!(read_with("\"a\"", Syntax::MYST), "\"a\"");
+        let with_spans = Syntax::MYST.with(Feature::SmartQuotes).with(Feature::Span);
+        let span = read_with("\"[\"a\"]{.b} c\"", with_spans);
+        assert_eq!(span, "{“}{span {“}a{”}}<.b> c{”}");
     }
 
     #[test]

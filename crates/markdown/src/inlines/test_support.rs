@@ -81,12 +81,35 @@ fn nodes(inlines: &[Inline]) -> String {
 }
 
 fn node(inline: &Inline) -> String {
-    match &inline.kind {
+    let (shown, attributes) = match &inline.kind {
+        InlineKind::Code(code) => (format!("{{code {}}}", code.content), &code.attributes),
+        InlineKind::Link(found) => (format!("{{link {}}}", link(found)), &found.attributes),
+        InlineKind::Image(found) => (format!("{{image {}}}", link(found)), &found.attributes),
+        InlineKind::Span(span) => (
+            format!("{{span {}}}", nodes(&span.content)),
+            &span.attributes,
+        ),
+        InlineKind::Autolink(found) => (
+            format!("{{auto {}}}", found.destination()),
+            &found.attributes,
+        ),
+        other => return without_attributes(other),
+    };
+    let attributes: Vec<_> = attributes.iter().map(ToString::to_string).collect();
+    if attributes.is_empty() {
+        shown
+    } else {
+        format!("{shown}<{}>", attributes.join(" "))
+    }
+}
+
+/// The same for what may have none.
+fn without_attributes(kind: &InlineKind) -> String {
+    match kind {
         InlineKind::Text(text) => (*text).to_string(),
         InlineKind::Escaped(character) => format!("{{\\{character}}}"),
         InlineKind::Entity(text) => format!("{{&{text}}}"),
         InlineKind::Typeset(text) => format!("{{{text}}}"),
-        InlineKind::Code(code) => format!("{{code {}}}", code.content),
         InlineKind::Math(math) => {
             let name = if math.is_display { "display" } else { "math" };
             format!("{{{name} {}}}", math.content)
@@ -95,14 +118,12 @@ fn node(inline: &Inline) -> String {
         InlineKind::Emphasis(content) => format!("{{em {}}}", nodes(content)),
         InlineKind::Strong(content) => format!("{{strong {}}}", nodes(content)),
         InlineKind::Strikethrough(content) => format!("{{s {}}}", nodes(content)),
-        InlineKind::Link(found) => format!("{{link {}}}", link(found)),
-        InlineKind::Image(found) => format!("{{image {}}}", link(found)),
         InlineKind::Role(role) => format!("{{role {} {}}}", role.name, role.content),
         InlineKind::FootnoteReference(label) => format!("{{footnote {label}}}"),
-        InlineKind::Autolink(found) => format!("{{auto {}}}", found.destination()),
         InlineKind::Html(html) => format!("{{html {html}}}"),
         InlineKind::SoftBreak => "{soft}".to_string(),
         InlineKind::HardBreak => "{hard}".to_string(),
+        other => panic!("may have attributes: {other:?}"),
     }
 }
 

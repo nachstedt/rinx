@@ -6,6 +6,7 @@
 
 use std::ops::Range;
 
+use crate::attributes::Attribute;
 use crate::definitions::LinkDefinition;
 use crate::text::{Slice, Text, ZeroBasedPosition, ZeroBasedSpan};
 
@@ -97,6 +98,9 @@ pub enum BlockKind<'a> {
     BlockBreak(Slice<'a>),
     /// `(label)=`: the label as written, which is not empty.
     Target(Slice<'a>),
+    /// `{#id .class}`, which says something about the next block beside it that
+    /// is no other of its kind. There may be none.
+    Attributes(Vec<Attribute>),
     /// `[^label]: text`.
     Footnote(Footnote<'a>),
     /// Everything a quote, list item or footnote holds, unread, because it

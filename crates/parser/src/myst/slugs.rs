@@ -139,6 +139,7 @@ fn push_slug_text(markup: &[Inline], text: &mut String) {
             | InlineKind::Strikethrough(content) => {
                 push_slug_text(content, text);
             }
+            InlineKind::Span(span) => push_slug_text(&span.content, text),
             InlineKind::Link(link) => push_slug_text(&link.content, text),
             InlineKind::Autolink(autolink) => text.push_str(&autolink.text()),
             InlineKind::Image(_)

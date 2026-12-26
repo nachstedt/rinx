@@ -837,6 +837,12 @@ the MiniJinja that renders templates, and the parser does the rest
     only alone on a line, or directly behind other markup.
 55. With `sub_delimiters: ["$", "$"]` and `dollarmath`, `$$ w $$` alone on a line is
     a substitution. MyST-Parser reads a formula.
+56. A value in quotation marks within attributes may go on over the end of a line.
+    The plugin keeps only its first line.
+57. A line with anything behind the `}` of its attributes, `{.a} b {.c}`, is a
+    paragraph. The plugin takes the attributes and drops the rest.
+58. The text of a link is read with its attributes. markdown-it looks for the end
+    of the text without them, so the `]` in `` [`a`{b="]"}](/u) `` ends it there.
 
 ## Alternatives considered
 

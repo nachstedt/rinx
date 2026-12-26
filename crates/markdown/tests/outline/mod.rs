@@ -4,11 +4,11 @@
 
 mod markup;
 
-use markup::Markup;
+use markup::{Markup, attributes};
 use regex::Regex;
 use rinx_markdown::{
-    Alignment, Block, BlockKind, DefinitionList, Document, LinkDefinitions, List, ListKind, Syntax,
-    Table, TableRow, Text, normalize_link,
+    Alignment, Attribute, Block, BlockKind, DefinitionList, Document, LinkDefinitions, List,
+    ListKind, Syntax, Table, TableRow, Text, normalize_link,
 };
 
 /// One line per block of `document`, indented below the block around it, and
@@ -52,8 +52,14 @@ impl Outline {
     /// Adds `blocks`, which stand inside `depth` others and, if
     /// `in_tight_list`, directly in an item of a tight list.
     fn add_blocks(&mut self, blocks: &[Block], in_tight_list: bool, depth: usize) {
+        let mut given: Vec<Attribute> = Vec::new();
         for block in blocks {
+            if let BlockKind::Attributes(found) = &block.kind {
+                given.extend(found.iter().cloned());
+                continue;
+            }
             let (kind, text) = match &block.kind {
+                BlockKind::Attributes(_) => unreachable!("handled above"),
                 BlockKind::Paragraph(text) if in_tight_list => ("text".to_string(), Some(text)),
                 BlockKind::Paragraph(text) => ("paragraph".to_string(), Some(text)),
                 BlockKind::Heading { level, text } => {
@@ -95,6 +101,9 @@ impl Outline {
                 BlockKind::TooDeep(text) => ("too deep".to_string(), Some(text)),
             };
             self.add(&kind, &block.lines, text, depth);
+            if let Some(line) = self.lines.last_mut() {
+                line.push_str(&attributes(&std::mem::take(&mut given)));
+            }
             match &block.kind {
                 BlockKind::Paragraph(text) | BlockKind::Heading { text, .. } => {
                     self.add_markup(text, depth);

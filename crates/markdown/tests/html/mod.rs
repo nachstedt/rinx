@@ -5,10 +5,12 @@
 #[path = "../plain_text/mod.rs"]
 mod plain_text;
 
+use crate::merged::merged;
+
 use rinx_markdown::{
-    Alert, Alignment, Block, BlockKind, DefinitionList, Document, FenceCharacter, Inline,
-    InlineKind, Link, LinkDefinitions, List, ListKind, MathBlock, Options, Table, TableRow, Text,
-    normalize, normalize_link, parse, parse_inline,
+    Alert, Alignment, Attribute, Block, BlockKind, DefinitionList, Document, FenceCharacter,
+    Inline, InlineKind, Link, LinkDefinitions, List, ListKind, MathBlock, Options, Table, TableRow,
+    Text, normalize, normalize_link, parse, parse_inline,
 };
 
 /// The HTML of `source`, read with `options`.
@@ -49,26 +51,34 @@ impl Writer<'_> {
 
     /// Writes `blocks`, those of an item of a tight list if `in_tight_list`.
     fn blocks(&mut self, blocks: &[Block], in_tight_list: bool) {
+        let mut given: Vec<Attribute> = Vec::new();
         for (index, block) in blocks.iter().enumerate() {
+            if let BlockKind::Attributes(found) = &block.kind {
+                given.extend(found.iter().cloned());
+                continue;
+            }
+            let given = std::mem::take(&mut given);
+            let own = attributes(&given, "");
             let is_last = index + 1 == blocks.len();
             match &block.kind {
+                BlockKind::Attributes(_) => unreachable!("handled above"),
                 BlockKind::Paragraph(text) if in_tight_list => {
                     self.text(text);
                     self.write(&[if is_last { "" } else { "\n" }]);
                 }
                 BlockKind::Paragraph(text) => {
-                    self.write(&["<p>"]);
+                    self.write(&["<p", &own, ">"]);
                     self.text(text);
                     self.write(&["</p>\n"]);
                 }
                 BlockKind::Heading { level, text } => {
                     let level = level.number().to_string();
-                    self.write(&["<h", &level, ">"]);
+                    self.write(&["<h", &level, &own, ">"]);
                     self.text(text);
                     self.write(&["</h", &level, ">\n"]);
                 }
                 BlockKind::ThematicBreak => self.write(&["<hr />\n"]),
-                BlockKind::IndentedCode(text) => self.code("", text),
+                BlockKind::IndentedCode(text) => self.code(&own, text),
                 BlockKind::Fence(fence) => {
                     let info = unescaped(fence.info.text);
                     let prefix = match fence.character {
@@ -77,7 +87,8 @@ impl Writer<'_> {
                     };
                     let name = info.split_whitespace().next();
                     let class = name.map(|name| format!("{prefix}-{name}"));
-                    self.code(class.as_deref().unwrap_or(""), &fence.content);
+                    let own = attributes(&given, class.as_deref().unwrap_or_default());
+                    self.code(&own, &fence.content);
                 }
                 BlockKind::Substitution(content) => {
                     let content = escaped(content.text);
@@ -89,12 +100,15 @@ impl Writer<'_> {
                     self.write(&["<div class=\"math amsmath\">\n", &content, "\n</div>\n"]);
                 }
                 BlockKind::BlockQuote(blocks) => {
-                    self.write(&["<blockquote>\n"]);
+                    // The specification has a line ending in one without content.
+                    let is_bare = !blocks.is_empty() && shows_nothing(blocks);
+                    let end = if is_bare { ">" } else { ">\n" };
+                    self.write(&["<blockquote", &own, end]);
                     self.blocks(blocks, false);
                     self.write(&["</blockquote>\n"]);
                 }
                 BlockKind::Alert(found) => self.alert(found),
-                BlockKind::List(list) => self.list(list),
+                BlockKind::List(list) => self.list(list, &own),
                 BlockKind::DefinitionList(list) => self.definitions(list),
                 BlockKind::Html(text) => self.write(&[&text.joined(), "\n"]),
                 BlockKind::FrontMatter(_) => {}
@@ -143,7 +157,7 @@ impl Writer<'_> {
         self.write(&["</div>\n"]);
     }
 
-    fn list(&mut self, list: &List) {
+    fn list(&mut self, list: &List, own: &str) {
         let (start, end) = match list.kind {
             ListKind::Bullet(_) => ("<ul>\n".to_string(), "</ul>\n"),
             ListKind::Ordered { start: 1, .. } => ("<ol>\n".to_string(), "</ol>\n"),
@@ -152,7 +166,7 @@ impl Writer<'_> {
         let has_tasks = list.items.iter().any(|item| item.task.is_some());
         let class = " class=\"contains-task-list\"";
         let start = start.trim_end_matches(">\n");
-        self.write(&[start, if has_tasks { class } else { "" }, ">\n"]);
+        self.write(&[start, own, if has_tasks { class } else { "" }, ">\n"]);
         for item in &list.items {
             let starts_with_text = matches!(
                 item.blocks.first(),
@@ -161,7 +175,7 @@ impl Writer<'_> {
                     ..
                 }) if list.tight
             );
-            let is_bare = starts_with_text || item.blocks.is_empty();
+            let is_bare = starts_with_text || shows_nothing(&item.blocks);
             let class = item.task.map(|_| " class=\"task-list-item\"");
             self.write(&["<li", class.unwrap_or_default(), ">"]);
             self.write(&[if is_bare { "" } else { "\n" }]);
@@ -187,7 +201,7 @@ impl Writer<'_> {
                         ..
                     }) if list.tight
                 );
-                let is_bare = starts_with_text || definition.blocks.is_empty();
+                let is_bare = starts_with_text || shows_nothing(&definition.blocks);
                 self.write(&["<dd>", if is_bare { "" } else { "\n" }]);
                 self.blocks(&definition.blocks, list.tight);
                 self.write(&["</dd>\n"]);
@@ -228,11 +242,8 @@ impl Writer<'_> {
         self.write(&["</tr>\n"]);
     }
 
-    fn code(&mut self, class: &str, text: &Text) {
-        self.write(&["<pre><code"]);
-        if !class.is_empty() {
-            self.write(&[" class=\"", &escaped(class), "\""]);
-        }
+    fn code(&mut self, own: &str, text: &Text) {
+        self.write(&["<pre><code", own]);
         let end = if text.lines().is_empty() { "" } else { "\n" };
         self.write(&[">", &escaped(&text.joined()), end, "</code></pre>\n"]);
     }
@@ -256,7 +267,8 @@ impl Writer<'_> {
                 InlineKind::Escaped(character) => self.write(&[&escaped(&character.to_string())]),
                 InlineKind::Entity(text) => self.write(&[&escaped(text)]),
                 InlineKind::Code(code) => {
-                    self.write(&["<code>", &escaped(&code.content), "</code>"]);
+                    let own = attributes(&code.attributes, "");
+                    self.write(&["<code", &own, ">", &escaped(&code.content), "</code>"]);
                 }
                 InlineKind::Role(role) => {
                     self.write(&["<code class=\"myst role\">{", &role.name, "}["]);
@@ -264,6 +276,11 @@ impl Writer<'_> {
                 }
                 InlineKind::FootnoteReference(label) => {
                     panic!("a footnote has no HTML: {label}")
+                }
+                InlineKind::Span(span) => {
+                    self.write(&["<span", &attributes(&span.attributes, ""), ">"]);
+                    self.inlines(&span.content);
+                    self.write(&["</span>"]);
                 }
                 InlineKind::Emphasis(content) => self.element("em", content),
                 InlineKind::Strong(content) => self.element("strong", content),
@@ -279,7 +296,8 @@ impl Writer<'_> {
                 }
                 InlineKind::Strikethrough(content) => self.element("s", content),
                 InlineKind::Link(link) => {
-                    self.write(&["<a href=\"", &destination(link), "\"", &title(link), ">"]);
+                    let own = title(link) + &attributes(&link.attributes, "");
+                    self.write(&["<a href=\"", &destination(link), "\"", &own, ">"]);
                     self.inlines(&link.content);
                     self.write(&["</a>"]);
                 }
@@ -287,7 +305,7 @@ impl Writer<'_> {
                     let description = escaped(&plain_text::of(&link.content));
                     let source = destination(link);
                     self.write(&["<img src=\"", &source, "\" alt=\"", &description, "\""]);
-                    self.write(&[&title(link), " />"]);
+                    self.write(&[&title(link), &attributes(&link.attributes, ""), " />"]);
                 }
                 InlineKind::Autolink(autolink) => {
                     let destination = escaped(&normalize_link(&autolink.destination()));
@@ -306,6 +324,26 @@ impl Writer<'_> {
         self.inlines(content);
         self.write(&["</", name, ">"]);
     }
+}
+
+/// Whether `blocks` are attributes at most, which are about nothing then.
+fn shows_nothing(blocks: &[Block]) -> bool {
+    let is_attributes = |block: &Block| matches!(block.kind, BlockKind::Attributes(_));
+    blocks.iter().all(is_attributes)
+}
+
+/// `found` as they stand in a tag, with `class` behind the classes among them.
+fn attributes(found: &[Attribute], class: &str) -> String {
+    let mut merged = merged(found);
+    if !class.is_empty() {
+        let own = merged.remove("class").map(|own| own + " ");
+        merged.insert("class".to_string(), own.unwrap_or_default() + class);
+    }
+    let written: Vec<_> = merged
+        .iter()
+        .map(|(key, value)| format!(" {key}=\"{}\"", escaped(value)))
+        .collect();
+    written.concat()
 }
 
 /// The `href` or `src` of `link`.
