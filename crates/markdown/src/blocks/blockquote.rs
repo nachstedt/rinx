@@ -356,8 +356,8 @@ mod tests {
         // Given
         let kind = |text: &'static str| {
             let options = crate::Options {
-                nesting_left: 1,
                 syntax: Syntax::MYST.with(Feature::Alert),
+                ..crate::Options::myst(1)
             };
             alert(&State::new(text, &options), 0).map(|(kind, marker)| (kind, marker.text))
         };

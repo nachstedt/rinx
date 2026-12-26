@@ -31,8 +31,8 @@ fn syntax_for(title: &str, features: &[Feature]) -> Syntax {
 }
 
 /// The syntax of `MyST` as `title` changes it: `(+table -code)` at its end
-/// turns the first rule on and the second off, `+dollarmath` and
-/// `+gfm_autolink` all of their rules on. How that reads math is as MyST-Parser sets it.
+/// turns the first rule on and the second off, `+dollarmath`,
+/// `+gfm_autolink` and `+substitution` all of their rules on. How that reads math is as MyST-Parser sets it.
 fn syntax_of(title: &str) -> Syntax {
     let myst = Syntax::MYST
         .with(Feature::MathLabels)
@@ -53,6 +53,9 @@ fn syntax_of(title: &str) -> Syntax {
                 .with(Feature::GfmWww)
                 .with(Feature::GfmProtocol)
                 .with(Feature::GfmEmail),
+            _ if change == "+substitution" => syntax
+                .with(Feature::SubstitutionBlock)
+                .with(Feature::SubstitutionInline),
             _ if title.ends_with("DISABLE-CODEBLOCKS") => syntax.without(Feature::IndentedCode),
             _ => syntax,
         }
@@ -72,8 +75,8 @@ fn test_the_blocks_and_markup_are_those_of_myst_parser() {
         let source = normalize(&source);
         let syntax = syntax_of(title);
         let options = Options {
-            nesting_left: 32,
             syntax,
+            ..Options::myst(32)
         };
         let document = parse(&source, &options);
 
@@ -137,6 +140,10 @@ fn test_the_html_is_that_of_the_plugins() {
             include_str!("myst/gfm_autolink.md"),
             &[Feature::GfmWww, Feature::GfmProtocol, Feature::GfmEmail],
         ),
+        (
+            include_str!("myst/substitution.md"),
+            &[Feature::SubstitutionBlock, Feature::SubstitutionInline],
+        ),
         (include_str!("myst/disable_code_block.md"), &[]),
     ];
     let cases = files.iter().flat_map(|(file, features)| {
@@ -148,8 +155,8 @@ fn test_the_html_is_that_of_the_plugins() {
     for (features, (title, source, expected)) in cases {
         // When
         let options = Options {
-            nesting_left: 1000,
             syntax: syntax_for(title, features),
+            ..Options::myst(1000)
         };
         let html = html::html(&source, options);
 
@@ -161,5 +168,5 @@ fn test_the_html_is_that_of_the_plugins() {
         assert_eq!(is_same, !is_known, "{title}\n{html}\n{expected}");
         compared += 1;
     }
-    assert_eq!(compared, 383);
+    assert_eq!(compared, 392);
 }

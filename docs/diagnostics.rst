@@ -617,7 +617,8 @@ A setting under ``myst:`` in the front matter of a Markdown document that has
 no effect: a name that is none of MyST-Parser's or that this build does not
 support, one only a whole library can set, or a value it does not take.
 Everything else that is set applies, but nothing in the front matter of an
-included file.
+included file. ``substitutions`` beside ``myst`` instead of under it applies
+too, but is deprecated in MyST-Parser.
 
 footnote
 --------
@@ -1545,7 +1546,8 @@ substitution.undefined
 ~~~~~~~~~~~~~~~~~~~~~~
 
 A ``|name|`` reference matching no substitution definition, in this document or
-case-insensitively.
+case-insensitively. In Markdown, a ``{{ name }}`` that names a value the
+settings do not have, or an attribute the value does not have.
 
 substitution.malformed
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -1570,14 +1572,16 @@ substitution.circular-reference
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A ``replace`` substitution whose content refers back to itself, directly or
-through a chain of other substitutions.
+through a chain of other substitutions. In Markdown, a ``{{ name }}`` in the
+value of ``name`` itself, directly or through other values.
 
 substitution.depth-exceeded
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A chain of more than 32 ``replace`` substitutions, each holding a reference to
 the next. Emphasis and links around the references, which only Markdown can
-write, count towards the 32. The reference below that is shown as written.
+write, count towards the 32. The reference below that is shown as written. In
+Markdown, a ``{{ name }}`` in too many substitutions and blocks.
 
 substitution.total-exceeded
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1606,6 +1610,19 @@ substitution.unclosed
 
 A ``|`` opening a substitution reference that no ``|`` closes, as in ``|foo``;
 shown as written, and the text after it is read as if it started there.
+
+substitution.invalid-expression
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+What stands between the braces of a ``{{ … }}`` in Markdown is no expression,
+uses a filter there is not, or cannot be evaluated; shown as written.
+
+substitution.misplaced-directive
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A ``{{ name }}`` within a heading, emphasis or other markup of a Markdown
+document that stands for a directive, which is a block; shown as written. In a
+paragraph or a table's cell it may stand.
 
 entity
 ------

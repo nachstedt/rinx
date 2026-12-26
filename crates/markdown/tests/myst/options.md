@@ -1456,3 +1456,77 @@ Signs and quotes beside addresses (+linkify +replacements +smartquotes)
 paragraph 0-1 "\"example.org/a--b\" -- 'https://example.org/(c)' (c)... \"me@example.org\"..."
 = "“" autolink "http://example.org/a--b" "example.org/a--b" "” – ‘" autolink "https://example.org/(c)" "https://example.org/(c)" "’ ©… “" autolink "mailto:me@example.org" "me@example.org" "”…"
 .
+
+Substitutions (+substitution)
+.
+{{ a }}
+{{b|join("}, {")}}
+c {{ d.e
+  [0] }}} *{{ *f* }}* `{{g}}` \{{h}} [{{ ] }}](/u) ![{{i}}](/u)
+{{j}}
+
+# {{ k }}
+
+    {{ l }}
+
+> {{m}}
+
+|{{n}}|{{ o | p }}|
+|-|-|
+```{{q}}
+{{r}}
+```
+{{}} {{ s
+.
+substitution "a" 0-1
+substitution "b|join(\"}, {\")" 1-2
+paragraph 2-5 "c {{ d.e\n  [0] }}} *{{ *f* }}* `{{g}}` \\{{h}} [{{ ] }}](/u) ![{{i}}](/u)\n{{j}}"
+= "c " substitution "d.e\n  [0]" "} " em( substitution "*f*" ) " " ` "{{g}}" " " escaped "{" "{h}} " link "/u" ""( substitution "]" ) " " image "/u" ""( substitution "i" ) soft substitution "j"
+heading1 6-7 "{{ k }}"
+= substitution "k"
+code 8-9 "{{ l }}"
+quote 10-11
+ substitution "m" 10-11
+paragraph 12-14 "|{{n}}|{{ o | p }}|\n|-|-|"
+= "|" substitution "n" "|" substitution "o | p" "|" soft "|-|-|"
+fence "```{{q}}" 14-17 "{{r}}"
+paragraph 17-18 "{{}} {{ s"
+= substitution "" " {{ s"
+.
+
+Not where a rule is turned off (+substitution -substitution_block)
+.
+{{ a }}
+
+b {{ c }}
+.
+paragraph 0-1 "{{ a }}"
+= substitution "a"
+paragraph 2-3 "b {{ c }}"
+= "b " substitution "c"
+.
+
+Nor within a text (+substitution -substitution_inline)
+.
+{{ a }}
+
+b {{ c }}
+.
+substitution "a" 0-1
+paragraph 2-3 "b {{ c }}"
+= "b {{ c }}"
+.
+
+Substitutions beside other extensions (+substitution +colon_fence +dollarmath +smartquotes +replacements +linkify)
+.
+{{ a }}
+:::{b} c
+$${{d}}$$ $e{{$ f }}
+:::
+"{{ g }}" '{{"h"}}' {{(c)}}... https://example.org/{{i}} https://example.org{{j}} [https://a.org/{{k}}](/u)
+.
+substitution "a" 0-1
+fence ":::{b} c" 1-4 "$${{d}}$$ $e{{$ f }}"
+paragraph 4-5 "\"{{ g }}\" '{{\"h\"}}' {{(c)}}... https://example.org/{{i}} https://example.org{{j}} [https://a.org/{{k}}](/u)"
+= "“" substitution "g" "” ‘" substitution "\"h\"" "’ " substitution "(c)" "… " autolink "https://example.org/%7B%7Bi%7D" "https://example.org/{{i}" "} " autolink "https://example.org" "https://example.org" substitution "j" " " link "/u" ""( "https://a.org/" substitution "k" )
+.

@@ -103,7 +103,8 @@ const UNKNOWN: &[&str] = &[
 static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
     let text = "[myst]\nenable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \"deflist\", \"dollarmath\", \
                 \"gfm_autolink\", \"linkify\", \
-                \"replacements\", \"smartquotes\", \"strikethrough\", \"tasklist\"]\nstrikethrough_single_tilde = true\n";
+                \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
+                \"tasklist\"]\nstrikethrough_single_tilde = true\n";
     load_parser_config(text).expect("a valid configuration")
 });
 

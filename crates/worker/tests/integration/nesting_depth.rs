@@ -265,11 +265,18 @@ struct Built {
 /// `text`, of the document at `path`, parsed with the test schema and every
 /// extension of Markdown that nests.
 fn parse(path: &str, text: &str) -> Parsed {
+    parse_with("", path, text)
+}
+
+/// The same with `values`, lines of the table of substitutions.
+fn parse_with(values: &str, path: &str, text: &str) -> Parsed {
     let schema = schema();
     let extensions = "[myst]\nenable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \"deflist\", \
                       \"dollarmath\", \"gfm_autolink\", \"linkify\", \
-                      \"replacements\", \"smartquotes\", \"strikethrough\", \"tasklist\"]\n";
-    let config = rinx_parser::load_parser_config(extensions).expect("a valid configuration");
+                      \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
+                      \"tasklist\"]\n[myst.substitutions]\n";
+    let config = rinx_parser::load_parser_config(&format!("{extensions}{values}"))
+        .expect("a valid configuration");
     let ctx = ParseCtx::with_domain(Domain::Py)
         .with_schema(&schema)
         .with_parser_config(&config);
@@ -341,6 +348,53 @@ fn test_every_construct_nested_without_end_builds_to_a_page_showing_an_error() {
         }
         assert!(built.html.contains("directive-error"), "{name}");
         assert!(built.html.contains("innermost"), "{name}");
+        assert!(
+            built.json_nesting < MAX_JSON_NESTING,
+            "{name}: {}",
+            built.json_nesting
+        );
+    }
+}
+
+#[test]
+fn test_substitutions_in_one_another_build_to_a_page() {
+    // Given — values that each hold the next: alone, in blocks and in markup
+    for (name, before, behind, source) in [
+        ("alone", "", "", "{{ v0 }}\n"),
+        ("in quotes", "> > ", "", "{{ v0 }}\n"),
+        ("in directives", "```{note}\\n", "\\n```", "{{ v0 }}\n"),
+        (
+            "directives in a text",
+            "```{note}\\nb ",
+            "\\n```",
+            "a {{ v0 }}\n",
+        ),
+        ("in a cell", "|a|\\n|-|\\n|b ", "|", "{{ v0 }}\n"),
+        ("in emphasis", "*a ", "*", "a {{ v0 }}\n"),
+        ("in more emphasis", "*a **b ~~c ", "~~***", "a {{ v0 }}\n"),
+    ] {
+        let values = (0..LEVELS).map(|index| {
+            let next = index + 1;
+            format!("v{index} = \"{before}{{{{ v{next} }}}}{behind}\"\n")
+        });
+        let values: String = values.collect();
+
+        // When
+        let built = on_a_small_stack(name, move || build(parse_with(&values, "deep.md", source)));
+
+        // Then
+        let codes: Vec<_> = built.diagnostics.iter().map(|found| found.code).collect();
+        let limits = [
+            DiagnosticCode::SubstitutionDepthExceeded,
+            DiagnosticCode::BlockDepthExceeded,
+            DiagnosticCode::InlineDepthExceeded,
+        ];
+        assert!(!codes.is_empty(), "{name}");
+        assert!(
+            codes.iter().all(|code| limits.contains(code)),
+            "{name}: {codes:?}"
+        );
+        assert!(built.html.contains("{{ v"), "{name}");
         assert!(
             built.json_nesting < MAX_JSON_NESTING,
             "{name}: {}",

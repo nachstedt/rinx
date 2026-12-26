@@ -71,11 +71,11 @@ fn label_length(text: &str) -> Option<usize> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::Options;
     use crate::definitions::LinkDefinitions;
     use crate::inlines::link::brackets::open;
     use crate::inlines::parse_inline;
     use crate::inlines::test_support::{definitions, outline, text};
-    use crate::{Options, Syntax};
 
     /// What `source` holds where the labels in here have a definition.
     fn with_footnotes(source: &str) -> String {
@@ -201,7 +201,7 @@ mod tests {
     fn test_take_footnote_opener_drops_the_brackets_behind_it() {
         // Given
         let definitions = LinkDefinitions::default();
-        let mut state = State::new("[[^a[]", &definitions, Syntax::MYST);
+        let mut state = State::new("[[^a[]", &definitions, &Options::myst(1));
         for _ in 0..3 {
             open(&mut state);
             state.push_text(usize::from(state.at == 2) * 2);

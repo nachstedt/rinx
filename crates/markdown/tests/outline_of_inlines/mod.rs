@@ -29,6 +29,7 @@ fn outline(inlines: &[Inline]) -> String {
         InlineKind::Entity(text) => text.clone(),
         InlineKind::Code(code) => format!("{{code {}}}", code.content),
         InlineKind::Math(_)
+        | InlineKind::Substitution(_)
         | InlineKind::Role(_)
         | InlineKind::FootnoteReference(_)
         | InlineKind::Typeset(_)

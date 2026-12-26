@@ -52,7 +52,7 @@ pub use inline_tree::{
 };
 pub use inlines::parse_inline;
 pub use normalize::normalize;
-pub use options::{Feature, Options, Syntax};
+pub use options::{Feature, Options, SubstitutionDelimiters, Syntax};
 pub use text::{Slice, Text, TextLine, TextPositions, ZeroBasedPosition, ZeroBasedSpan};
 pub use tree::{
     Alert, AlertKind, Alignment, Block, BlockKind, Bullet, DefinedTerm, Definition, DefinitionList,

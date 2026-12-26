@@ -23,7 +23,10 @@ static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
                       title_to_header = true\n\
                       enable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \"deflist\", \
                       \"dollarmath\", \"gfm_autolink\", \"linkify\", \
-                      \"replacements\", \"smartquotes\", \"strikethrough\", \"tasklist\"]\n";
+                      \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
+                      \"tasklist\"]\n\
+                      [myst.substitutions]\na = \"b *c* {{ e }}\"\ne = \"{{ a }} [d]\"\n\
+                      n = \"```{note} {{ a }}\\n- {{ m[0] }}\\n```\"\nm = [1, 2020-01-02]\n";
     load_parser_config(extensions).expect("a valid configuration")
 });
 

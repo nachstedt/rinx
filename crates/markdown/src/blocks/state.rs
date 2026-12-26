@@ -11,7 +11,7 @@ use super::quoted_lines::{Layers, Surroundings};
 use super::rule::{Interrupted, Rule};
 use crate::characters::{is_space, tab_width};
 use crate::definitions::LinkDefinition;
-use crate::options::{Feature, Options, Syntax};
+use crate::options::{Feature, Options, SubstitutionDelimiters, Syntax};
 use crate::text::{Slice, Text, TextLine, ZeroBasedSpan};
 
 /// The state of reading one text.
@@ -39,6 +39,7 @@ pub(super) struct State<'a> {
     pub(super) nesting_left: usize,
     /// What is read.
     pub(super) syntax: Syntax,
+    pub(super) substitution: SubstitutionDelimiters,
     /// The rules of the syntax being read, in the order they are tried.
     pub(super) rules: Vec<Rule>,
     /// The link definitions read so far.
@@ -80,6 +81,7 @@ impl<'a> State<'a> {
             in_definition: false,
             nesting_left: options.nesting_left,
             syntax: options.syntax,
+            substitution: options.substitution,
             rules: Rule::all_in(options.syntax),
             definitions: Vec::new(),
             refused_destinations: Vec::new(),
@@ -341,8 +343,8 @@ mod tests {
     fn test_indentation_makes_no_code_that_is_not_read() {
         // Given
         let options = Options {
-            nesting_left: 1,
             syntax: Syntax::MYST.without(Feature::IndentedCode),
+            ..Options::myst(1)
         };
 
         // When

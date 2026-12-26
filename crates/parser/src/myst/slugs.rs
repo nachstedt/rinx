@@ -143,6 +143,7 @@ fn push_slug_text(markup: &[Inline], text: &mut String) {
             InlineKind::Autolink(autolink) => text.push_str(&autolink.text()),
             InlineKind::Image(_)
             | InlineKind::Math(_)
+            | InlineKind::Substitution(_)
             | InlineKind::Role(_)
             | InlineKind::FootnoteReference(_)
             | InlineKind::Html(_)
@@ -254,8 +255,8 @@ mod tests {
     fn test_slug_text_has_the_signs_put_for_characters() {
         // Given
         let options = Options {
-            nesting_left: 8,
             syntax: Syntax::MYST.with(Feature::Replacements),
+            ..Options::myst(8)
         };
 
         // When

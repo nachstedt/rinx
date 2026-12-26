@@ -392,7 +392,8 @@ diagnostic_codes! {
     /// has no effect: a name that is none of MyST-Parser's or that this build
     /// does not support, one only a whole library can set, or a value it does
     /// not take. Everything else that is set applies, but nothing in the front
-    /// matter of an included file.
+    /// matter of an included file. `substitutions` beside `myst` instead of
+    /// under it applies too, but is deprecated in MyST-Parser.
     FrontMatterInvalidSetting => "front-matter.invalid-setting",
     /// A footnote, or a reference to one, which this build does not implement.
     /// It is shown as written.
@@ -907,7 +908,8 @@ diagnostic_codes! {
 
     // --- Substitution definitions (`.. |name| replace::` and friends) ------
     /// A `|name|` reference matching no substitution definition, in this
-    /// document or case-insensitively.
+    /// document or case-insensitively. In Markdown, a `{{ name }}` that names a
+    /// value the settings do not have, or an attribute the value does not have.
     SubstitutionUndefined => "substitution.undefined",
     /// A `.. |name|` line that is no well-formed substitution definition: no
     /// `|` directly after the name and before a blank ends it (`.. |name`), no
@@ -924,12 +926,14 @@ diagnostic_codes! {
     /// definition wins; the rest are reported and ignored.
     SubstitutionDuplicateDefinition => "substitution.duplicate-definition",
     /// A `replace` substitution whose content refers back to itself, directly
-    /// or through a chain of other substitutions.
+    /// or through a chain of other substitutions. In Markdown, a `{{ name }}`
+    /// in the value of `name` itself, directly or through other values.
     SubstitutionCircularReference => "substitution.circular-reference",
     /// A chain of more than 32 `replace` substitutions, each holding a
     /// reference to the next. Emphasis and links around the references, which
     /// only Markdown can write, count towards the 32. The reference below that
-    /// is shown as written.
+    /// is shown as written. In Markdown, a `{{ name }}` in too many
+    /// substitutions and blocks.
     SubstitutionDepthExceeded => "substitution.depth-exceeded",
     /// The content put in place of a document's substitution references adds
     /// up to more than 16 MiB, counted as it is stored in the `.ast` file and
@@ -948,6 +952,14 @@ diagnostic_codes! {
     /// `|foo`; shown as written, and the text after it is read as if it
     /// started there.
     SubstitutionUnclosed => "substitution.unclosed",
+    /// What stands between the braces of a `{{ … }}` in Markdown is no
+    /// expression, uses a filter there is not, or cannot be evaluated; shown
+    /// as written.
+    SubstitutionInvalidExpression => "substitution.invalid-expression",
+    /// A `{{ name }}` within a heading, emphasis or other markup of a Markdown
+    /// document that stands for a directive, which is a block; shown as
+    /// written. In a paragraph or a table's cell it may stand.
+    SubstitutionMisplacedDirective => "substitution.misplaced-directive",
 
     // --- Entities (project-declared types), reported by parse and index ----
     /// An option on an entity directive that its type declares as neither an

@@ -22,12 +22,12 @@
 use std::ops::Range;
 
 use super::state::{LinkKind, State, Token, TokenKind};
-use super::tokenize::tokenize;
+use super::tokenize::read_token;
 use crate::definitions::LinkDefinitions;
 use crate::html_syntax::{closes_anchor, opens_anchor};
 use crate::inline_tree::AutolinkKind;
 use crate::linkify::{Form, Found, find, web_address_end};
-use crate::options::{Feature, Syntax};
+use crate::options::{Feature, Options};
 
 /// The most characters of a scheme (`MAX_SCHEME_LENGTH`).
 const LONGEST_SCHEME: usize = 10;
@@ -62,7 +62,7 @@ pub(super) fn read(state: &mut State) -> bool {
 pub(super) fn without_links_in_links(
     source: &str,
     definitions: &LinkDefinitions,
-    syntax: Syntax,
+    options: &Options,
     tokens: Vec<Token>,
 ) -> Vec<Token> {
     let is_address = |token: &Token| matches!(token.kind, TokenKind::Address(_));
@@ -78,12 +78,16 @@ pub(super) fn without_links_in_links(
         Feature::GfmProtocol,
         Feature::GfmEmail,
     ];
-    let syntax = syntax.without_all(left_out.into_iter().collect());
+    let options = Options {
+        syntax: options.syntax.without_all(left_out.into_iter().collect()),
+        ..*options
+    };
     let mut kept = Vec::with_capacity(tokens.len());
     // For each link or image that is open, whether it is a link.
     let mut open = Vec::new();
     let mut links = 0;
-    for token in tokens {
+    let mut tokens = tokens.into_iter().peekable();
+    while let Some(token) = tokens.next() {
         match token.kind {
             TokenKind::Open(kind, _) => {
                 let is_link = kind == LinkKind::Link;
@@ -92,9 +96,20 @@ pub(super) fn without_links_in_links(
             }
             TokenKind::Close => links -= usize::from(open.pop() == Some(true)),
             TokenKind::Address(_) if links > 0 => {
-                let start = token.range.start;
-                let mut state = State::new(&source[token.range], definitions, syntax);
-                tokenize(&mut state);
+                let Range { start, end } = token.range;
+                // What starts in the address may end in the text behind it.
+                let behind = tokens.next_if(|next| next.kind == TokenKind::Text);
+                let text_end = behind.map_or(end, |text| text.range.end);
+                let mut state = State::new(&source[start..text_end], definitions, &options);
+                while state.at < end - start
+                    && let Some(byte) = state.byte(state.at)
+                {
+                    read_token(&mut state, byte);
+                }
+                let rest = text_end - start - state.at;
+                if rest > 0 {
+                    state.push_text(rest);
+                }
                 kept.extend(state.tokens.into_iter().map(|token| token.moved_by(start)));
                 continue;
             }
@@ -173,7 +188,9 @@ pub(super) fn addresses(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::Syntax;
     use crate::inlines::test_support::read_with;
+    use crate::inlines::tokenize::tokenize;
 
     fn read(source: &str) -> String {
         let syntax = Syntax::MYST.with(Feature::Linkify);
@@ -213,6 +230,12 @@ mod tests {
             // Given / When / Then
             assert_eq!(read(source), outline, "{source}");
         }
+        let syntax = Syntax::MYST.with(Feature::Linkify);
+        let syntax = syntax.with(Feature::SubstitutionInline);
+        assert_eq!(
+            read_with("[http://b.c/{{d}} e http://b.c/{{ d }}](f)", syntax),
+            "{link http://b.c/{subst d} e http://b.c/{subst d}|f}"
+        );
     }
 
     #[test]
@@ -268,7 +291,7 @@ mod tests {
         // Given
         let definitions = LinkDefinitions::default();
         let source = "1</a>2<a>3</a>4";
-        let mut state = State::new(source, &definitions, Syntax::MYST);
+        let mut state = State::new(source, &definitions, &Options::myst(1));
         tokenize(&mut state);
 
         // When / Then

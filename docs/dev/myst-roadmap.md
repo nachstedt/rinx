@@ -31,8 +31,8 @@ A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
 - **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14,
-  #15.
-- **Next: #16, text.**
+  #15, #16.
+- **Next: #17, attributes and HTML.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -216,8 +216,8 @@ The lowering and what follows it:
 - `% noqa: code`
 - Front matter as document metadata (`orphan`, …), and the YAML reader:
   `front_matter::read_yaml` keeps the type and the place of each value, for the
-  overrides of step 14 and the substitutions of step 16. Until then the keys
-  `substitutions` and `html_meta` are `markdown.unsupported`
+  overrides of step 14 and the substitutions of step 16. The key `html_meta` is
+  `markdown.unsupported`
 
 ### 12. Links and targets ✅ (PR #774 to #779)
 
@@ -284,10 +284,18 @@ The lowering and what follows it:
 - For step 22: the lines of a block and its label are recorded, and the span of
   inline math holds its dollar signs
 
-### 16. Text 🔶
+### 16. Text ✅
 
-- `substitution`, rendered through `rinx_template`
 - `linkify`, `gfm_autolink`, `replacements`, `smartquotes`
+- `substitution`: `rinx_template` evaluates the expression, and
+  `myst/substitutions.rs` reads what it gives as Markdown
+- For step 17: attributes behind a substitution, `{{ a }}{.b}`, belong to nothing
+  in MyST-Parser. `Lowering::block` gives any number of nodes since then
+- For step 21: a `myst_substitutions` in a `conf.py` holds Python values, of which
+  `TemplateValue` has all that TOML and YAML can write
+- For step 22: a substitution is recorded as a token. What is in it is recorded
+  nowhere, since it is written elsewhere; completion of the names and going to a
+  value are not there
 
 ### 17. Attributes and HTML
 

@@ -71,6 +71,9 @@ pub enum BlockKind<'a> {
     Fence(Fence<'a>),
     /// Math between `$$`.
     Math(MathBlock<'a>),
+    /// `{{ name }}`: what stands between its delimiters, without the whitespace
+    /// on either side.
+    Substitution(Slice<'a>),
     /// Math in an environment of LaTeX.
     Environment(Environment<'a>),
     /// Blocks behind `>`.

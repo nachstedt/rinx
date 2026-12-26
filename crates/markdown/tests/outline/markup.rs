@@ -18,8 +18,8 @@ impl Markup {
     /// The markup within `text`.
     pub fn outline(&self, text: &Text) -> String {
         let options = Options {
-            nesting_left: 1000,
             syntax: self.syntax,
+            ..Options::myst(1000)
         };
         let inlines = parse_inline(text, &self.definitions, &options);
         assert_eq!(inlines.too_deep, None);
@@ -44,6 +44,7 @@ impl Markup {
                 InlineKind::Code(code) => {
                     format!("{} {}", "`".repeat(code.marker), quoted(&code.content))
                 }
+                InlineKind::Substitution(content) => format!("substitution {}", quoted(content)),
                 InlineKind::Math(math) => {
                     let marker = if math.is_display { "$$" } else { "$" };
                     format!("{marker} {}", quoted(&math.content))

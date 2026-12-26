@@ -204,8 +204,8 @@ mod tests {
     fn test_read_knows_where_each_part_stands() {
         // Given
         let options = Options {
-            nesting_left: 3,
             syntax: MATH,
+            ..Options::myst(3)
         };
         let mut state = State::new("> $$é\n>   a $$ (b)", &options);
 

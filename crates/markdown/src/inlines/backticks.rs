@@ -126,7 +126,7 @@ mod tests {
     fn test_runs_are_found_once() {
         // Given
         let definitions = crate::LinkDefinitions::default();
-        let mut state = State::new("`a`", &definitions, crate::Syntax::COMMONMARK);
+        let mut state = State::new("`a`", &definitions, &crate::Options::commonmark(1));
         assert!(state.backtick_runs.is_none());
 
         // When

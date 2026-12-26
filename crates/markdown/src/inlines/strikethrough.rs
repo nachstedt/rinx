@@ -187,7 +187,11 @@ mod tests {
     fn test_delimiters_are_two_wide_behind_an_odd_one() {
         // Given — the flanks of a run between spaces
         let definitions = LinkDefinitions::default();
-        let mut state = State::new("~~~~~", &definitions, TWO);
+        let options = crate::Options {
+            syntax: TWO,
+            ..crate::Options::myst(1)
+        };
+        let mut state = State::new("~~~~~", &definitions, &options);
         tokenize(&mut state);
         let flanks = crate::inlines::emphasis::flanks(state.source, &state.tokens, 0);
 

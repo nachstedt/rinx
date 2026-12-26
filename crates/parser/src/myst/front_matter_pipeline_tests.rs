@@ -94,7 +94,7 @@ fn test_empty_front_matter_is_only_reported() {
 fn test_keys_that_set_up_the_parser_are_no_metadata() {
     // Given
     let source = "---\norphan: true\nmyst:\n  enable_extensions: [html_image]\n\
-                  # more\nsubstitutions: {a: b}\nmystnb: {x: y}\n---\na\n";
+                  # more\nhtml_meta: {a: b}\nmystnb: {x: y}\n---\na\n";
 
     // When / Then
     assert_eq!(
@@ -104,7 +104,7 @@ fn test_keys_that_set_up_the_parser_are_no_metadata() {
             ("markdown.unsupported", 6, 1)
         ]
     );
-    assert_eq!(quoted(source), ["substitutions: {a: b}"]);
+    assert_eq!(quoted(source), ["html_meta: {a: b}"]);
     assert_eq!(metadata(source), fields(&[("orphan", "True")]));
 }
 

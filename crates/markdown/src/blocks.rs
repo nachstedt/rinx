@@ -22,6 +22,7 @@ mod quoted_lines;
 mod reference;
 mod rule;
 mod state;
+mod substitution;
 mod table;
 mod target;
 mod task;

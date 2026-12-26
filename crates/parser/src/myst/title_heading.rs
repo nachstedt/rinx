@@ -58,7 +58,7 @@ fn is_false(value: &YamlValue) -> bool {
         YamlValue::Text(text) => text.is_empty(),
         YamlValue::List(items) | YamlValue::Set(items) => items.items().is_empty(),
         YamlValue::Mapping(mapping) => mapping.pairs().is_empty(),
-        YamlValue::Date(_) | YamlValue::DateTime(_) | YamlValue::Recursive => false,
+        YamlValue::Moment(_) | YamlValue::Recursive => false,
     }
 }
 

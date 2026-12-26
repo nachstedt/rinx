@@ -202,9 +202,9 @@ them, and where each value stands, for the settings that will be read from it.
 
 - An abstract and a dedication stay on the page, as in RST, and their text is
   Markdown.
-- The keys `myst`, `substitutions` and `html_meta` set up MyST-Parser. Until a
-  step reads them they are `markdown.unsupported`, with their lines shown.
-  `mystnb` is passed over, as by MyST-Parser.
+- The keys `myst` and `substitutions` set up MyST-Parser and are read before the
+  text. `html_meta` is `markdown.unsupported`, with its lines shown. `mystnb` is
+  passed over, as by MyST-Parser.
 - YAML with a mistake is reported where the mistake is
   (`front-matter.invalid-yaml`) and shown in full; the page below it is read.
 - A value may stand for at most 100,000 others, MyST-Parser's own limit, and
@@ -625,6 +625,41 @@ short list has the last two already.
 `rinx init` and the language server read `myst_*` from `conf.py`. There a
 refused field is reported and left out rather than failing.
 
+**Substitutions.** `{{ … }}` is an expression, whose value the parser reads as
+Markdown in its place. `rinx_template` evaluates it (`ExpressionEvaluator`), with
+the MiniJinja that renders templates, and the parser does the rest
+(`myst/substitutions.rs`).
+
+- A value keeps the type it has in TOML or YAML. The text of the result is what
+  Python's `str()` writes: `True`, `1e+20`, `[1, 'a']`. Within an expression, in
+  `x ~ y` or `x | string`, MiniJinja writes the text, which differs for a few
+  numbers (deviation 52). A date is an object with `strftime`, `year` and so on.
+  The methods of Python's texts, lists and mappings come from
+  `minijinja-contrib` (Apache-2.0, `pycompat`).
+- MyST-Parser gives the expression Sphinx's whole environment as `env`. rinx has
+  no such thing while it parses one page: `env.docname` and `env.metadata` of the
+  page itself are there, anything else is reported by name.
+- The page's values are added to the library's. The key `substitutions` beside
+  `myst` works, and is reported as deprecated, as by MyST-Parser.
+- A value is written elsewhere than it is read, or in no file. Everything about
+  it, a mistake in it, a link that leads nowhere, is therefore reported at the
+  `{{ … }}` of the page, and an editor sees no markup there. A pinned `Origin`
+  does this, as for generated cells.
+- A substitution is a level of nesting, for blocks and markup alike, and uses the
+  budget of 16 MiB and the codes that RST's substitutions have. A value that is
+  used while it is replaced is `substitution.circular-reference`.
+- An expression is the author's own, but must not stop an editor: opening
+  somebody else's page evaluates it. MiniJinja's fuel, which since 3.1 pays for
+  memory and the work of operators and filters, is limited to 4 MB, and an
+  expression to 1,000 characters, since a syntax tree that deep fits on the
+  stack of a thread. Fuel does not see a value that stands in a list many times:
+  `x ~ [y] * 10**8` writes out all of it before it pays. An expression has few
+  ways to such a list. So `*` refuses lists, and `map`, `batch`, `slice` and
+  `format` pay for each use of a value (`expression_limits.rs`).
+- What an expression gave is kept, also that it has no value, and counts for
+  the 16 MiB: a value with its length and 4 KiB, a failure with 64 KiB. So a page
+  of many expensive expressions ends as well.
+
 ### 11. What else differs from RST
 
 - **`rst_prolog` and `rst_epilog` do not apply to `.md`.** Sphinx adds them in
@@ -772,6 +807,36 @@ refused field is reported and left out rather than failing.
     mdit-py-plugins knows by then whether the brackets are a link, whose text has
     no address, and otherwise reads up to the next space. They differ for
     `[www.example.org/a[1]]` without a link.
+47. The description of an image shows the text of a substitution in it.
+    MyST-Parser leaves it out.
+48. A substitution in a paragraph or a cell that gives a directive ends the
+    paragraph, and another follows it. MyST-Parser puts the directive into the
+    `<p>`, which browsers end there as well. In a heading, a link or emphasis it
+    is `substitution.misplaced-directive`; MyST-Parser writes HTML that is not
+    valid.
+49. A substitution that cannot be replaced is shown as written. MyST-Parser
+    leaves it out with a warning.
+50. Between the delimiters stands one expression. MyST-Parser puts it between
+    braces and renders that as a template, so with other `sub_delimiters` a
+    page could end the expression and write statements. rinx reports it.
+51. `strftime` writes English names and knows only what does not depend on the
+    machine. Python uses the language of the machine that builds.
+52. An expression has the filters, tests and methods of MiniJinja, not all of
+    Jinja's and Python's. One that is missing is
+    `substitution.invalid-expression`. So are a list repeated with `*`, whole numbers
+    beyond 128 bits, more than 1,000 characters, `debug()`, and `int` or `float` of a
+    text that is no number, which is 0 in Jinja. What Jinja shows as a
+    `<generator object …>` or `range(0, 3)` is a list, and a date in a list is
+    `2026-03-01`, not `datetime.date(2026, 3, 1)`. In a part of an expression that
+    is made a text, `1e20` has all of its digits, `1e-05` is `0.00001` and `nan` is
+    `NaN`.
+53. A link in the value of a substitution that stands in a link keeps only its
+    text. MyST-Parser writes an `<a>` in an `<a>`, which HTML does not allow.
+54. `sub_delimiters` work within a text whatever they are. markdown-it does not
+    stop at every character, `|` for one, so MyST-Parser replaces `|| name ||`
+    only alone on a line, or directly behind other markup.
+55. With `sub_delimiters: ["$", "$"]` and `dollarmath`, `$$ w $$` alone on a line is
+    a substitution. MyST-Parser reads a formula.
 
 ## Alternatives considered
 

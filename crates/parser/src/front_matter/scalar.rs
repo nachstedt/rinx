@@ -7,7 +7,7 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
-use super::timestamp::{Timestamp, read_timestamp};
+use super::timestamp::read_timestamp;
 use super::value::YamlValue;
 
 /// The patterns `Resolver.add_implicit_resolver` is given, by the tag each
@@ -91,10 +91,7 @@ pub(super) fn construct(tag: &str, text: &str) -> Result<YamlValue, String> {
         },
         "int" => read_int(text).map(YamlValue::Int),
         "float" => read_float(text).map(YamlValue::Float),
-        "timestamp" => read_timestamp(text).map(|timestamp| match timestamp {
-            Timestamp::Date(date) => YamlValue::Date(date),
-            Timestamp::DateTime(time) => YamlValue::DateTime(time),
-        }),
+        "timestamp" => read_timestamp(text).map(YamlValue::Moment),
         _ => return Err(unsupported_tag_message(tag)),
     };
     value.ok_or_else(|| {
@@ -184,6 +181,7 @@ fn split_sign(text: &str) -> (bool, &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rinx_template::Moment;
 
     fn int(digits: &str) -> Plain {
         Plain::Value(YamlValue::Int(digits.to_string()))
@@ -252,11 +250,14 @@ mod tests {
         ));
         assert!(matches!(
             resolve_plain("2020-01-02"),
-            Ok(Plain::Value(YamlValue::Date(_)))
+            Ok(Plain::Value(YamlValue::Moment(Moment { time: None, .. })))
         ));
         assert!(matches!(
             resolve_plain("2020-1-2 03:04:05"),
-            Ok(Plain::Value(YamlValue::DateTime(_)))
+            Ok(Plain::Value(YamlValue::Moment(Moment {
+                time: Some(_),
+                ..
+            })))
         ));
     }
 

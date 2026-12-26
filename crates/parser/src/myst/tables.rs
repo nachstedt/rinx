@@ -5,7 +5,7 @@ use rinx_ast::{
 };
 use rinx_markdown::{Alignment, Block, Table, TableRow, Text, ZeroBasedSpan};
 
-use super::blocks::Lowering;
+use super::blocks::{Lowering, place_all};
 use super::places::span;
 use crate::context::ParseCtx;
 
@@ -63,15 +63,11 @@ impl Lowering<'_, '_> {
 
     /// What a cell holding `text` contains: a paragraph, or nothing.
     fn cell_content(&mut self, text: &Text, ctx: &ParseCtx<'_>) -> Vec<Node> {
-        let content = self.prose(text, ctx);
-        if content.is_empty() {
-            return Vec::new();
-        }
+        let mut nodes = self.paragraphs(text, ctx);
+        nodes.retain(|node| !matches!(node, Node::Paragraph { content, .. } if content.is_empty()));
         let written = extent_of(text).and_then(|written| span(written, ctx));
-        vec![Node::Paragraph {
-            content,
-            block: ctx.record_block_lines(written),
-        }]
+        place_all(&mut nodes, written, ctx);
+        nodes
     }
 
     /// Reports the cells of `row` that a table of `columns` has no place for.

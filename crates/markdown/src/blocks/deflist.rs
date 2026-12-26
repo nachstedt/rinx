@@ -256,8 +256,8 @@ mod tests {
     fn test_read_item_ends_at_another_term() {
         // Given
         let options = Options {
-            nesting_left: 1,
             syntax: Syntax::MYST.with(Feature::DefinitionList),
+            ..Options::myst(1)
         };
         let mut state = State::new("a\n: b\n: c\n\nd\n: e", &options);
 

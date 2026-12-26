@@ -24,6 +24,7 @@ mod refused;
 mod roles;
 mod slugs;
 mod state;
+mod substitutions;
 mod tables;
 mod targets;
 mod title_heading;
@@ -42,6 +43,8 @@ mod pipeline_tests;
 #[cfg(test)]
 mod position_tests;
 #[cfg(test)]
+mod substitution_pipeline_tests;
+#[cfg(test)]
 mod test_support;
 
 pub(crate) use blocks::parse_markdown_blocks;
@@ -49,3 +52,4 @@ pub(crate) use inlines::{markdown_name, read_markdown_text};
 pub(crate) use refused::fence_source;
 pub use slugs::SlugPreset;
 pub(crate) use state::MarkdownState;
+pub(crate) use substitutions::OpenSubstitution;

@@ -1,9 +1,10 @@
 --- # a note beside the dashes
 title: Mistakes
 myst:
-  enable_extensions: [amsmath, dollarmath, html_image, alert, colon_fence, colon_fences, deflist, tasklist, strikethrough]
+  enable_extensions: [substitution, amsmath, dollarmath, html_image, alert, colon_fence, colon_fences, deflist, tasklist, strikethrough]
   strikethrough_single_tilde: 1
   title_to_header: "ä"
+  substitutions: {own: "ä {{ own }} [](nonesuch.md)", 1: a}
   heading_slug_func: gitlab
 own: &own [*own]
 abstract: |
@@ -20,6 +21,10 @@ Text with ä and 😀 before {ref}`a role` and [a link](page.md), then
 * A list item with [a footnote][^1] in it
 
   > and a quote in it, with	a tab before {py:func}`f`
+
+A value {{ nonesuch }} and one that uses itself, {{ own }}.
+
+{{ own | nonesuch }}
 
 Money, $5 and $10, and an equation $\nonesuch{ä}$ on
 two lines $\frac{1

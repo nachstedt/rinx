@@ -7,6 +7,7 @@ use rinx_ast::{Diagnostic, DiagnosticCode, Position};
 use rinx_markdown::{LinkDefinition, LinkDefinitions, LinkLabel, normalize_link};
 
 use super::slugs::SlugNumbers;
+use super::substitutions::Substitutions;
 use crate::expansion_budget::ExpansionBudget;
 
 /// What one cell added to a table counts for, in bytes: about what it takes
@@ -24,6 +25,7 @@ pub(crate) struct MarkdownState {
     /// each of many links would go through a long address again.
     link_costs: RefCell<BTreeMap<LinkLabel, usize>>,
     cells: RefCell<ExpansionBudget>,
+    pub(super) substitutions: Substitutions,
     slugs: RefCell<SlugNumbers>,
     /// The language the last `{highlight}` names, as written.
     highlighted: RefCell<Option<String>>,
@@ -32,8 +34,14 @@ pub(crate) struct MarkdownState {
     reported: RefCell<HashSet<ReportKey>>,
 }
 
-/// What tells two reports apart: the code, and the first and the last place.
-type ReportKey = (DiagnosticCode, [(u32, u32); 2], Option<rinx_ast::FileId>);
+/// What tells two reports apart: the code, the message, and the first and the
+/// last place.
+type ReportKey = (
+    DiagnosticCode,
+    String,
+    [(u32, u32); 2],
+    Option<rinx_ast::FileId>,
+);
 
 impl MarkdownState {
     /// Enters `definition`, or gives it back when its label is defined already.
@@ -113,6 +121,7 @@ impl MarkdownState {
             let place = |at: Position| (at.line, at.column);
             (
                 diagnostic.code,
+                diagnostic.message.clone(),
                 [place(span.start), place(span.end)],
                 span.file,
             )

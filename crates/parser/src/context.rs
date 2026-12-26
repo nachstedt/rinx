@@ -30,7 +30,7 @@ use crate::embedded_text::EmbeddedText;
 use crate::include_stack::IncludedPart;
 use crate::line_shifts::LineShifts;
 use crate::markdown_inclusion::MarkdownInclusion;
-use crate::myst::MarkdownState;
+use crate::myst::{MarkdownState, OpenSubstitution};
 use crate::nesting::MAX_NESTING;
 use crate::parser_config::{MystConfig, ParserConfig};
 use crate::syntax_recorder::SyntaxRecorder;
@@ -219,6 +219,8 @@ pub struct ParseCtx<'a> {
     markdown: Option<&'a MarkdownState>,
     /// How the Markdown being read fits the page, when an `{include}` says so.
     markdown_inclusion: MarkdownInclusion<'a>,
+    /// See [`Self::substituted`].
+    open_substitution: Option<&'a OpenSubstitution<'a>>,
     /// Whether the document's source is rendered as a Jinja template before
     /// it is parsed, and the names such a template may read.
     ///
@@ -397,6 +399,7 @@ impl<'a> ParseCtx<'a> {
             format: SourceFormat::Rst,
             markdown: None,
             markdown_inclusion: MarkdownInclusion::default(),
+            open_substitution: None,
             jinja: None,
             enclosing_entity: None,
             enclosing_entity_id: None,
@@ -503,6 +506,50 @@ impl<'a> ParseCtx<'a> {
         }
     }
 
+    /// The context for a text that a substitution of Markdown stands for, `open`,
+    /// which is written at `place`: all of it is reported there. No markup of
+    /// it is written there, so that none is recorded for an editor.
+    #[must_use]
+    pub(crate) fn substituted<'b>(
+        &'b self,
+        place: Option<Span>,
+        open: &'b OpenSubstitution<'b>,
+    ) -> ParseCtx<'b> {
+        ParseCtx {
+            origin: place.map(|place| Origin {
+                line: place.start.line,
+                column: place.start.column,
+                first_line_column: None,
+                is_pinned: true,
+            }),
+            file: place.and_then(|place| place.file),
+            template_map: None,
+            tab_columns: None,
+            line_shifts: None,
+            embedded_text: None,
+            open_substitution: Some(open),
+            ..*self
+        }
+    }
+
+    /// The innermost substitution that the lines being parsed stand for.
+    #[must_use]
+    pub(crate) const fn open_substitution(&self) -> Option<&'a OpenSubstitution<'a>> {
+        self.open_substitution
+    }
+
+    /// Whether [`Self::myst_config`] is that of the page itself.
+    #[must_use]
+    pub(crate) const fn has_page_myst(&self) -> bool {
+        self.page_myst.is_some()
+    }
+
+    /// Whether the lines being parsed are written elsewhere than they are said
+    /// to be.
+    const fn is_substituted(&self) -> bool {
+        self.open_substitution.is_some()
+    }
+
     /// The document's state of Markdown, or `None` when this parse keeps none.
     #[must_use]
     pub(crate) const fn markdown_state(&self) -> Option<&'a MarkdownState> {
@@ -555,7 +602,7 @@ impl<'a> ParseCtx<'a> {
     /// Records a block of `kind` over `lines`, when this parse records its
     /// syntax and the lines came from the source.
     pub(crate) fn record_block(&self, kind: BlockKind, lines: Option<Span>) {
-        if let (Some(syntax), Some(lines)) = (self.syntax, lines) {
+        if let (Some(syntax), Some(lines), false) = (self.syntax, lines, self.is_substituted()) {
             syntax.block(kind, lines);
         }
     }
@@ -568,7 +615,7 @@ impl<'a> ParseCtx<'a> {
         modifiers: TokenModifiers,
         span: Option<Span>,
     ) {
-        if let (Some(syntax), Some(span)) = (self.syntax, span) {
+        if let (Some(syntax), Some(span), false) = (self.syntax, span, self.is_substituted()) {
             syntax.token(kind, modifiers, span);
         }
     }
@@ -1091,6 +1138,7 @@ impl<'a> ParseCtx<'a> {
             page_myst: self.page_myst,
             markdown: self.markdown,
             markdown_inclusion: self.markdown_inclusion,
+            open_substitution: self.open_substitution,
             jinja: self.jinja,
             enclosing_entity: self.enclosing_entity,
             enclosing_entity_id: self.enclosing_entity_id,
@@ -1270,6 +1318,30 @@ mod tests {
 
         // Then
         assert_eq!(ctx.default_role().role_name(), Some("sub"));
+    }
+
+    #[test]
+    fn test_what_a_substitution_stands_for_is_at_its_place() {
+        // Given
+        let recorder = SyntaxRecorder::default();
+        let base = ParseCtx::default();
+        let ctx = base.with_syntax_recorder(&recorder);
+        let place = ctx.line_span(4, "{{ a }}");
+        let names = std::collections::BTreeSet::new();
+        let open = OpenSubstitution::new(&names, None);
+
+        // When
+        let within = ctx.substituted(place, &open);
+        let elsewhere = within.line_span(7, "b");
+        within.record_block(BlockKind::Comment, elsewhere);
+        let nowhere = ctx.substituted(None, &open);
+
+        // Then
+        let start = place.map(|place| place.start);
+        assert_eq!(elsewhere.map(|span| span.start), start);
+        assert_eq!(nowhere.line_span(7, "b"), None);
+        assert!(within.open_substitution().is_some() && ctx.open_substitution().is_none());
+        assert!(recorder.into_source_map().syntax.blocks.is_empty());
     }
 
     #[test]

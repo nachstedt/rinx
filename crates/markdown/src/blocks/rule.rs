@@ -3,7 +3,8 @@
 use super::state::State;
 use super::{
     amsmath, block_break, blockquote, code, deflist, fence, footnote_def, front_matter, heading,
-    hr, html_block, lheading, line_comment, list, math_block, paragraph, reference, table, target,
+    hr, html_block, lheading, line_comment, list, math_block, paragraph, reference, substitution,
+    table, target,
 };
 use crate::options::{Feature, Syntax};
 use crate::tree::{BlockKind, FenceCharacter};
@@ -16,6 +17,7 @@ pub(super) enum Rule {
     FrontMatter,
     Table,
     Code,
+    Substitution,
     MathBlock,
     ColonFence,
     Fence,
@@ -67,10 +69,11 @@ impl<'a> From<Option<BlockKind<'a>>> for Read<'a> {
 
 impl Rule {
     /// The rules, in the order they are tried.
-    const ALL: [Self; 20] = [
+    const ALL: [Self; 21] = [
         Self::FrontMatter,
         Self::Table,
         Self::Code,
+        Self::Substitution,
         Self::MathBlock,
         Self::ColonFence,
         Self::Fence,
@@ -102,6 +105,7 @@ impl Rule {
             Self::FrontMatter => Feature::FrontMatter,
             Self::Table => Feature::Table,
             Self::Code => Feature::IndentedCode,
+            Self::Substitution => Feature::SubstitutionBlock,
             Self::MathBlock => Feature::MathBlock,
             Self::ColonFence => Feature::ColonFence,
             Self::Fence => Feature::Fence,
@@ -144,6 +148,7 @@ impl Rule {
             // Front matter may in markdown-it, but nothing stands above it.
             Self::FrontMatter
             | Self::Code
+            | Self::Substitution
             | Self::MathBlock
             | Self::Reference
             | Self::Lheading
@@ -172,7 +177,13 @@ impl Rule {
             Self::HtmlBlock => first == b'<',
             Self::Heading => first == b'#',
             // What makes these is the line below, or the indentation.
-            Self::Table | Self::Code | Self::Lheading | Self::Deflist | Self::Paragraph => true,
+            // The delimiter of a substitution may be any character.
+            Self::Table
+            | Self::Code
+            | Self::Lheading
+            | Self::Deflist
+            | Self::Paragraph
+            | Self::Substitution => true,
         }
     }
 
@@ -196,6 +207,7 @@ impl Rule {
             Self::Deflist => deflist::starts(state, line),
             Self::FrontMatter
             | Self::Code
+            | Self::Substitution
             | Self::MathBlock
             | Self::Reference
             | Self::Lheading
@@ -210,6 +222,7 @@ impl Rule {
             Self::FrontMatter => front_matter::read(state, start, end).into(),
             Self::Table => table::read(state, start, end).into(),
             Self::Code => code::read(state, start, end).into(),
+            Self::Substitution => substitution::read(state, start).into(),
             Self::MathBlock => math_block::read(state, start, end).into(),
             Self::ColonFence => fence::read(state, start, end, &[Colon]).into(),
             Self::Fence => fence::read(state, start, end, &[Backtick, Tilde]).into(),
@@ -344,6 +357,7 @@ mod tests {
             "**",
             "__",
             "++",
+            "{a}}",
             "a)=",
             "(a)=",
             " a",

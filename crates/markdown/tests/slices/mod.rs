@@ -4,8 +4,8 @@
 mod inlines;
 
 use rinx_markdown::{
-    Block, BlockKind, Document, FrontMatter, LinkDefinitions, Slice, Syntax, Table, Text, TextLine,
-    ZeroBasedPosition, ZeroBasedSpan,
+    Block, BlockKind, DefinitionList, Document, FrontMatter, LinkDefinitions, Slice, Syntax, Table,
+    Text, TextLine, ZeroBasedPosition, ZeroBasedSpan,
 };
 
 /// Panics unless all of `document`, which was read from `source`, stands where
@@ -124,6 +124,13 @@ impl<'a> Source<'a> {
                 assert_eq!(math.content.lines().len(), block.lines.len());
                 self.check_text(&math.content);
             }
+            BlockKind::Substitution(content) => {
+                // Python counts more characters as whitespace than Markdown.
+                let is_space = |it: char| it.is_whitespace() || ('\x1c'..='\x1f').contains(&it);
+                let written = self.from(block.start());
+                assert!(written.trim_start_matches(is_space).starts_with("{{"));
+                self.check_slice(*content);
+            }
             BlockKind::Math(math) => {
                 assert!(self.from(block.start()).starts_with("$$"));
                 assert_eq!(math.content.lines().len(), block.lines.len());
@@ -156,21 +163,24 @@ impl<'a> Source<'a> {
                     self.check_blocks(&item.blocks);
                 }
             }
-            BlockKind::DefinitionList(list) => {
-                for item in &list.items {
-                    self.check_text(&item.term);
-                    self.check_inlines(&item.term);
-                    for definition in &item.definitions {
-                        assert_eq!(definition.lines.start, definition.marker.line);
-                        self.check_slice(definition.marker);
-                        assert!([":", "~"].contains(&definition.marker.text));
-                        self.check_blocks(&definition.blocks);
-                    }
-                }
-                let first = list.items[0].term.lines()[0].slice.start();
-                assert_eq!(block.start(), first);
+            BlockKind::DefinitionList(list) => self.check_definitions(block, list),
+        }
+    }
+
+    /// Checks `list`, all of `block`.
+    fn check_definitions(&self, block: &Block, list: &DefinitionList) {
+        for item in &list.items {
+            self.check_text(&item.term);
+            self.check_inlines(&item.term);
+            for definition in &item.definitions {
+                assert_eq!(definition.lines.start, definition.marker.line);
+                self.check_slice(definition.marker);
+                assert!([":", "~"].contains(&definition.marker.text));
+                self.check_blocks(&definition.blocks);
             }
         }
+        let first = list.items[0].term.lines()[0].slice.start();
+        assert_eq!(block.start(), first);
     }
 
     fn check_front_matter(&self, found: &FrontMatter) {

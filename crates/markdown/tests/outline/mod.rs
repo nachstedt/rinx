@@ -69,6 +69,9 @@ impl Outline {
                     let numbered = if math.is_numbered { " numbered" } else { "" };
                     (format!("amsmath{numbered}"), Some(&math.content))
                 }
+                BlockKind::Substitution(content) => {
+                    (format!("substitution {}", quoted(content.text)), None)
+                }
                 BlockKind::Math(math) => {
                     let label = math
                         .label

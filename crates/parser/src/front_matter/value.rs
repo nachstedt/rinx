@@ -3,8 +3,7 @@
 use std::rc::Rc;
 
 use rinx_markdown::ZeroBasedPosition;
-
-use super::timestamp::{Date, DateTime};
+use rinx_template::Moment;
 
 /// A value, and where it starts in the YAML.
 #[derive(Debug, Clone, PartialEq)]
@@ -26,8 +25,8 @@ pub(crate) enum YamlValue {
     Int(String),
     Float(f64),
     Text(Rc<str>),
-    Date(Date),
-    DateTime(DateTime),
+    /// A date, with or without a time.
+    Moment(Moment),
     List(Rc<YamlList>),
     /// `!!set`.
     Set(Rc<YamlList>),

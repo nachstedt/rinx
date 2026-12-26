@@ -430,8 +430,7 @@ fn key_id(key: &YamlValue) -> Option<String> {
         // Without a point for a whole one.
         YamlValue::Float(number) => format!("number {}", number + 0.0),
         YamlValue::Text(text) => format!("text {text}"),
-        YamlValue::Date(date) => format!("date {date}"),
-        YamlValue::DateTime(time) => format!("time {}", time.iso_format(' ')),
+        YamlValue::Moment(moment) => format!("date {}", moment.iso_format(' ')),
         YamlValue::List(_) | YamlValue::Set(_) | YamlValue::Mapping(_) | YamlValue::Recursive => {
             return None;
         }

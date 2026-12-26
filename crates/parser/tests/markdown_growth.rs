@@ -57,7 +57,10 @@ impl ParseFileLoader for Files {
 fn shortest_times(texts: &[String; 2]) -> [Duration; 2] {
     let config = "[myst]\nheading_anchors = 7\nenable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \
                   \"deflist\", \"dollarmath\", \"gfm_autolink\", \"linkify\", \
-                  \"replacements\", \"smartquotes\", \"strikethrough\", \"tasklist\"]\n";
+                  \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
+                  \"tasklist\"]\n\
+                  [myst.substitutions]\na = \"b *c*\"\ne = \"{{ a }} {{ f }}\"\n\
+                  n = \"```{note} \\n```\"\n";
     let config = load_parser_config(config).expect("valid");
     let ctx = ParseCtx::new(Domain::Py, &Files).with_parser_config(&config);
     let mut shortest = [Duration::MAX; 2];
@@ -127,6 +130,21 @@ fn test_time_grows_with_the_length_of_the_text() {
         ("dashes and periods", "", "a--b... "),
         ("addresses", "", "a.de www.b.de/( http://c "),
         ("addresses in a link", "[", "a@b.de *www.b.de["),
+        ("substitutions on one line", "", "{{ a }} "),
+        ("substitutions of blocks", "", "{{ e }}\n\n"),
+        ("substitutions of directives in a text", "", "a {{ n }} "),
+        ("refused substitutions", "", "a {{ x }} "),
+        (
+            "refused substitutions between directives",
+            "",
+            "{{ x }} {{ n }} ",
+        ),
+        ("substitutions within emphasis", "", "*{{ n }}* {{ a }}\n"),
+        ("different expressions", "", "{{ a# }} {{ a ~ 'a#' }} "),
+        ("a long expression", "{{ a ~ '", "b"),
+        ("terms of one expression", "{{ a", " ~ a"),
+        ("open substitutions", "", "{{ a "),
+        ("braces", "", "{{{ }} "),
         ("paragraphs", "", "a\n\n"),
         ("struck text", "", "~~a~~ ~~b "),
         ("tasks", "", "- [x] a\n"),
@@ -294,6 +312,18 @@ fn test_time_grows_with_the_length_of_front_matter() {
         ("merged mappings", "a: &a {b: c}\n", "a#: {<<: *a}\n", ""),
         ("equal names", "", "a: b\n", ""),
         ("tags", "a:\n", "- !!str b\n", ""),
+        (
+            "substitutions",
+            "myst:\n  substitutions:\n",
+            "    a#: b\n",
+            "",
+        ),
+        (
+            "substitutions beside the settings",
+            "substitutions:\n",
+            "  a#: [b]\n",
+            "",
+        ),
         ("digits", "a: ", "9", ""),
         ("documents", "", "a: b\n--- \n", ""),
     ];
@@ -318,6 +348,10 @@ fn test_time_grows_with_the_length_of_front_matter() {
             "myst: {title_to_header: true}\ntitle: ",
         ),
         ("settings of aliases", "myst: "),
+        (
+            "a substitution of aliases",
+            "myst:\n  substitutions:\n    b: ",
+        ),
         ("languages of aliases", "myst:\n  number_code_blocks: "),
         ("a slug function of aliases", "myst:\n  heading_slug_func: "),
     ];

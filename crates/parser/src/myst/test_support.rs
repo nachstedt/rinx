@@ -18,7 +18,8 @@ pub(super) fn parse_with(settings: &str, text: &str) -> Parsed {
 fn parse_extended(text: &str) -> Parsed {
     let extensions = "enable_extensions = [\"alert\", \"amsmath\", \"colon_fence\", \"deflist\", \
                       \"dollarmath\", \"gfm_autolink\", \"linkify\", \
-                      \"replacements\", \"smartquotes\", \"strikethrough\", \"tasklist\"]\n";
+                      \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
+                      \"tasklist\"]\n";
     parse_with(extensions, text)
 }
 
@@ -82,7 +83,7 @@ pub(super) fn reported(text: &str) -> Vec<(&'static str, u32, u32)> {
 }
 
 /// The code of each of `diagnostics` and the line and column it is reported at.
-fn places(diagnostics: &[Diagnostic]) -> Vec<(&'static str, u32, u32)> {
+pub(super) fn places(diagnostics: &[Diagnostic]) -> Vec<(&'static str, u32, u32)> {
     diagnostics
         .iter()
         .map(|diagnostic| {

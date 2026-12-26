@@ -47,8 +47,11 @@ mod tests {
     fn test_read_makes_no_hard_break_when_told_so() {
         // Given
         let definitions = crate::LinkDefinitions::default();
-        let syntax = crate::Syntax::MYST.without(Feature::LineEnding);
-        let mut state = State::new("a  \n b", &definitions, syntax);
+        let options = crate::Options {
+            syntax: crate::Syntax::MYST.without(Feature::LineEnding),
+            ..crate::Options::myst(1)
+        };
+        let mut state = State::new("a  \n b", &definitions, &options);
 
         // When
         crate::inlines::tokenize::tokenize(&mut state);

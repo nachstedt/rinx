@@ -43,8 +43,8 @@ pub(super) fn read(source: &str) -> String {
 /// The same for `source` read with `syntax`.
 pub(super) fn read_with(source: &str, syntax: Syntax) -> String {
     let options = Options {
-        nesting_left: 20,
         syntax,
+        ..Options::myst(20)
     };
     outline(&parse_inline(&text(source), &abc(), &options))
 }
@@ -61,7 +61,11 @@ pub(super) fn tokens_with(
     is_wanted: impl Fn(&Token) -> bool,
 ) -> Vec<&str> {
     let definitions = abc();
-    let mut state = State::new(source, &definitions, syntax);
+    let options = Options {
+        syntax,
+        ..Options::myst(1)
+    };
+    let mut state = State::new(source, &definitions, &options);
     tokenize(&mut state);
     let found = state.tokens.iter().filter(|token| is_wanted(token));
     found.map(|token| &source[token.range.clone()]).collect()
@@ -87,6 +91,7 @@ fn node(inline: &Inline) -> String {
             let name = if math.is_display { "display" } else { "math" };
             format!("{{{name} {}}}", math.content)
         }
+        InlineKind::Substitution(content) => format!("{{subst {content}}}"),
         InlineKind::Emphasis(content) => format!("{{em {}}}", nodes(content)),
         InlineKind::Strong(content) => format!("{{strong {}}}", nodes(content)),
         InlineKind::Strikethrough(content) => format!("{{s {}}}", nodes(content)),
