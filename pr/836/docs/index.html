@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rinx — rinx</title>
+  <link rel="stylesheet" href="../default.css">
+  <script defer src="../version_switcher.js"></script>
+  <script defer src="../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../" data-page="../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        
+        <a class="next" href="getting_started.html">Getting started &rarr;</a>
+      </nav>
+      
+      <a id="home"></a>
+<h1 id="rinx">rinx</h1>
+<p><strong>rinx</strong> turns reStructuredText and <a href="features/markdown/index.html#features-markdown">Markdown</a> into a
+website, as <a href="https://www.sphinx-doc.org/">Sphinx</a> does, and is built for
+<a href="https://bazel.build/">Bazel</a>. You write the upper half, your readers see the lower
+one:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> tip<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Pick your apples before the <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>wasps &lt;problems-demo&gt;<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> do.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> list-table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   :header-rows: 1</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   * - Variety</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">     - Good for</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   * - Bramley</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">     - Pies</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   * - Discovery</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">     - Eating under the tree</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"><span class="hl-punctuation hl-definition hl-comment hl-restructuredtext">..</span> _problems-demo:</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span>A tree of height <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>math<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>h<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> needs a ladder of</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>math<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>\sqrt{h^2 + 1}<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> metres.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>Pick your apples before the <a href="index.html#problems-demo">wasps</a> do.</p>
+</div>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>Variety</p>
+</th>
+<th><p>Good for</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Bramley</p>
+</td>
+<td><p>Pies</p>
+</td>
+</tr>
+<tr>
+<td><p>Discovery</p>
+</td>
+<td><p>Eating under the tree</p>
+</td>
+</tr>
+</tbody>
+</table>
+<a id="problems-demo"></a>
+<p>A tree of height <span class="math notranslate nohighlight"><math><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></span> needs a ladder of
+<span class="math notranslate nohighlight"><math><semantics><msqrt><mrow><msup><mi>h</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{h^2 + 1}</annotation></semantics></math></span> metres.</p>
+</div>
+</div>
+<p>This site is built by rinx, too.</p>
+<h2 id="where-to-go">Where to go</h2>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-column docutils">
+<p class="rubric"><a href="getting_started.html#getting-started">Getting started</a></p>
+<p>Your first site in a few minutes, or your Sphinx project with one command.</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p class="rubric"><a href="features/index.html#features">Features</a></p>
+<p>A page for everything you can write, each with its source beside the
+result.</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p class="rubric"><a href="compatibility.html#compatibility">Supported features</a></p>
+<p>What works, what is different from Sphinx and what is missing, in one
+table.</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p class="rubric"><a href="entities/index.html#entities">Entities</a></p>
+<p>Requirements, tests and other things of your own: listed, counted and
+drawn. For everyone who knows sphinx-needs.</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p class="rubric"><a href="rules.html#rules">Bazel rules</a></p>
+<p>The rules for your build files, and how several teams share a site.</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p class="rubric"><a href="vscode.html#vscode">VS Code Extension</a></p>
+<p>A preview while you type, and warnings before you build. There is support
+for <a href="editors.html#editors">other editors</a>, too.</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p class="rubric"><a href="showcase.html#showcase">Real projects</a></p>
+<p>The documentation of Python and of a sphinx-needs project, built by rinx.</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p class="rubric"><a href="https://github.com/nachstedt/rinx">GitHub</a></p>
+<p>The source, the issues, and the <a href="https://github.com/nachstedt/rinx/tree/main/docs/decisions">decisions</a> that made
+rinx what it is.</p>
+</div>
+</div>
+</div>
+<h2 id="why-rinx">Why rinx</h2>
+<p>A Sphinx build is a single process that reads the whole project and decides for
+itself what is out of date. rinx splits the work into small steps, each of them a
+Bazel action of its own.</p>
+<ul>
+<li><p><strong>Only what changed is rebuilt.</strong> Edit one page, and only that page is read
+again. Results come from Bazel’s cache, also from a shared one.</p>
+</li>
+<li><p><strong>Documentation is built like code.</strong> Each team has a <code>rinx_library</code>, and a
+<code>rinx_site</code> puts them together. A toctree that leads into a library you do
+not depend on fails the build.</p>
+</li>
+<li><p><strong>It is fast.</strong> The 524 documents of Python take <a href="showcase.html#showcase">half a minute</a>, all from scratch.</p>
+</li>
+<li><p><strong>It never gives up.</strong> A page with a mistake is still a page. It shows the
+mistake, and you get a warning with its line.</p>
+</li>
+</ul>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>rinx is young. The rules and the command line may still change between minor
+versions.</p>
+</div>
+
+      
+      <nav class="page-relations">
+        
+        <a class="next" href="getting_started.html">Getting started &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV tables — rinx</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../version_switcher.js"></script>
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="../index.html">Features</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Features"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="../text/index.html">Text</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="index.html">Tables</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Tables"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="tables.html">Grid tables</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="simple_tables.html">Simple tables</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="list_table.html">List tables</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="csv_table.html">CSV tables</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle CSV tables"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="csv_table.html#options">Options</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="csv_table.html#from-a-file">From a file</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="csv_table.html#commas-quotes-and-line-breaks">Commas, quotes and line breaks</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="csv_table.html#other-separators">Other separators</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="csv_table.html#header-rows-and-missing-cells">Header rows and missing cells</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="csv_table.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="csv_table.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="table_directive.html">A title for a drawn table</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../code/index.html">Code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../media/index.html">Images, diagrams and formulas</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../links/index.html">Links and references</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../boxes/index.html">Boxes and buttons</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../structure/index.html">Structure</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../domains/index.html">Describing code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../markdown/index.html">Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../problems/index.html">When something is wrong</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../search.html">Search</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="list_table.html">&larr; List tables</a>
+        <a class="next" href="table_directive.html">A title for a drawn table &rarr;</a>
+      </nav>
+      
+      <h1 id="csv-tables">CSV tables</h1>
+<p><code>.. csv-table::</code> makes a table of comma-separated values, written on the page
+or read from a file.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> csv-table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Baskets picked by <span class="hl-markup hl-italic hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span>noon<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>header<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> Fruit, Baskets</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Apples, 12</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Pears, 5</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="csv-table">
+<caption><span class="caption-number">Table 3 </span>Baskets picked by <em>noon</em></caption>
+<thead>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th><p>Baskets</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Apples</p>
+</td>
+<td><p>12</p>
+</td>
+</tr>
+<tr>
+<td><p>Pears</p>
+</td>
+<td><p>5</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Every cell is parsed like a page, so inline markup, links and more work in it.</p>
+<h2 id="options">Options</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 25.00%" />
+<col style="width: 75.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Option</p>
+</th>
+<th><p>Effect</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>:header:</code></p>
+</td>
+<td><p>A header, written as CSV.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:header-rows:</code></p>
+</td>
+<td><p>How many rows of the data are header rows, below the one <code>:header:</code>
+gives.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:stub-columns:</code></p>
+</td>
+<td><p>How many columns are the header of their row.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:file:</code></p>
+</td>
+<td><p>Reads the data from a file.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:delim:</code></p>
+</td>
+<td><p>The character between two cells: itself, <code>tab</code>, <code>space</code>, or a code
+such as <code>0x3B</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:quote:</code></p>
+</td>
+<td><p>The character around a cell, <code>"</code> by default.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:escape:</code></p>
+</td>
+<td><p>A character that escapes a quote inside a quoted cell.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:keepspace:</code></p>
+</td>
+<td><p>Keeps the spaces after a delimiter.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:encoding:</code></p>
+</td>
+<td><p>The file’s encoding.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:widths:</code>, <code>:width:</code>, <code>:align:</code>, <code>:name:</code>, <code>:class:</code></p>
+</td>
+<td><p>As for a <a class="reference internal" href="list_table.html"><span class="doc">list table</span></a>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="from-a-file">From a file</h2>
+<p><code>:file:</code> is relative to the page:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> csv-table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> What we grow</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>header<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> Fruit, Colour</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>file<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> ../data/fruits.csv</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="csv-table">
+<caption><span class="caption-number">Table 4 </span>What we grow</caption>
+<thead>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th><p>Colour</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+<tr>
+<td><p>Banana</p>
+</td>
+<td><p>Yellow</p>
+</td>
+</tr>
+<tr>
+<td><p>Grape, Concord</p>
+</td>
+<td><p>Purple</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Bazel setup:</strong> name the file in the library’s <code>parse_data</code>, or the build
+does not see it:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rinx_library</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">name</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">docs<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">srcs</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">glob</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">*.rst<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">parse_data</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">data/fruits.csv<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+<p>A file that another rule generates works the same way. Declare its target, and
+write its path as if it lay in the source tree. This table comes from a
+<code>genrule</code>:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> csv-table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>header<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> Fruit, Colour</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>file<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> ../data/generated_harvest.csv</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="csv-table">
+<thead>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th><p>Colour</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+<tr>
+<td><p>Banana</p>
+</td>
+<td><p>Yellow</p>
+</td>
+</tr>
+<tr>
+<td><p>Grape, Concord</p>
+</td>
+<td><p>Purple</p>
+</td>
+</tr>
+<tr>
+<td><p>Quince</p>
+</td>
+<td><p>Golden</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h2 id="commas-quotes-and-line-breaks">Commas, quotes and line breaks</h2>
+<p>A cell in quotes may hold commas and line breaks. Two quotes in a row stand for
+one:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> csv-table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>header<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> Name, Note</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   &quot;Apple, Braeburn&quot;, A name with a comma.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   &quot;The &quot;&quot;good&quot;&quot; pear&quot;, A name with quotes.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   &quot;Quince&quot;, &quot;Cook it.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Then cook it again.&quot;</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="csv-table">
+<thead>
+<tr>
+<th><p>Name</p>
+</th>
+<th><p>Note</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Apple, Braeburn</p>
+</td>
+<td><p>A name with a comma.</p>
+</td>
+</tr>
+<tr>
+<td><p>The “good” pear</p>
+</td>
+<td><p>A name with quotes.</p>
+</td>
+</tr>
+<tr>
+<td><p>Quince</p>
+</td>
+<td><p>Cook it.
+Then cook it again.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h2 id="other-separators">Other separators</h2>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> csv-table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>delim<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> ;</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>quote<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> &#39;</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   &#39;Apple; Braeburn&#39;; Red</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Quince; Yellow</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> csv-table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>escape<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> \</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   &quot;The \&quot;good\&quot; pear&quot;, Green</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="csv-table">
+<tbody>
+<tr>
+<td><p>Apple; Braeburn</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+<tr>
+<td><p>Quince</p>
+</td>
+<td><p>Yellow</p>
+</td>
+</tr>
+</tbody>
+</table>
+<table class="csv-table">
+<tbody>
+<tr>
+<td><p>The “good” pear</p>
+</td>
+<td><p>Green</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h2 id="header-rows-and-missing-cells">Header rows and missing cells</h2>
+<p><code>:header:</code> and <code>:header-rows:</code> add up. A row that is too short is filled
+with empty cells:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> csv-table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>header<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> Fruit, Baskets, Notes</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   :header-rows: 1</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   :stub-columns: 1</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   , by noon, for the cellar</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Apples, 12, Keep them dry.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Pears, 5</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="csv-table">
+<thead>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th><p>Baskets</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+<tr>
+<th></th>
+<th><p>by noon</p>
+</th>
+<th><p>for the cellar</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><p>Apples</p>
+</th>
+<td><p>12</p>
+</td>
+<td><p>Keep them dry.</p>
+</td>
+</tr>
+<tr>
+<th scope="row"><p>Pears</p>
+</th>
+<td><p>5</p>
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
+<ul>
+<li><p><code>:url:</code> is not supported: the build never fetches anything.</p>
+</li>
+<li><p><code>:encoding:</code> takes UTF-8 only.</p>
+</li>
+<li><p><code>:delim:</code>, <code>:quote:</code> and <code>:escape:</code> have to be ASCII characters.</p>
+</li>
+<li><p><code>:delim: tab</code> also splits what is written on the page. docutils turns its
+tabs into spaces first, and makes one column of it.</p>
+</li>
+<li><p>A <code>:file:</code> has to be declared in <code>parse_data</code>.</p>
+</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<p><a class="reference internal" href="list_table.html"><span class="doc">List tables</span></a>, for longer texts.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="list_table.html">&larr; List tables</a>
+        <a class="next" href="table_directive.html">A title for a drawn table &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
