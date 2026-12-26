@@ -1,5 +1,7 @@
 //! Reading the settings of a library or a page.
 
+use rinx_markdown::{Feature, Syntax};
+
 use super::names::{read_extensions, read_languages, read_rules};
 use super::refused::{SETTINGS, refusal};
 use super::setting::{Setting, SettingValue};
@@ -47,7 +49,11 @@ pub(crate) fn read_settings<'k, P: Copy>(
             continue;
         }
         match key {
-            "enable_extensions" => read_extensions(&setting, &mut report),
+            "enable_extensions" => {
+                if let Some(extensions) = read_extensions(&setting, &mut report) {
+                    config.extensions = extensions;
+                }
+            }
             "disable_syntax" => {
                 if let Some(rules) = read_rules(&setting, &mut report) {
                     config.disabled_syntax = rules;
@@ -84,9 +90,21 @@ fn set_value<P>(
         "heading_slug_func" => set(&mut config.heading_slug_func, read_preset(setting)),
         "heading_anchors_html_ids" => set(&mut config.heading_anchors_html_ids, read_flag(setting)),
         "all_links_external" => set(&mut config.all_links_external, read_flag(setting)),
+        "colon_fence_exact_match" => {
+            read_flag(setting).map(|on| turn(&mut config.variants, Feature::ExactColonFence, on))
+        }
         "title_to_header" => set(&mut config.title_to_header, read_flag(setting)),
         _ => return None,
     })
+}
+
+/// Adds `feature` to `syntax` if it is `on`, and takes it away if not.
+const fn turn(syntax: &mut Syntax, feature: Feature, on: bool) {
+    *syntax = if on {
+        syntax.with(feature)
+    } else {
+        syntax.without(feature)
+    };
 }
 
 /// What a file is told that sets `key`, which is none of rinx's.
@@ -200,6 +218,18 @@ mod tests {
     fn test_unknown_key_tells_a_setting_of_myst_parser_from_none() {
         assert!(unknown_key("substitutions").contains("yet"));
         assert_eq!(unknown_key("substitution"), "is no setting of MyST-Parser");
+    }
+
+    #[test]
+    fn test_turn_adds_a_feature_and_takes_it_away() {
+        // Given
+        let mut syntax = Syntax::MYST;
+
+        // When / Then
+        turn(&mut syntax, Feature::ExactColonFence, true);
+        assert_eq!(syntax, Syntax::MYST.with(Feature::ExactColonFence));
+        turn(&mut syntax, Feature::ExactColonFence, false);
+        assert_eq!(syntax, Syntax::MYST);
     }
 
     #[test]

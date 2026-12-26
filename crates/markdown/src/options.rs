@@ -97,11 +97,17 @@ pub enum Feature {
     Footnote,
     /// `[^label]`.
     FootnoteReference,
+    /// A fence of `:::`, whose content is not only code.
+    ColonFence,
+    /// That one closes only with as many colons as it opened with.
+    ExactColonFence,
+    /// `> [!NOTE]`.
+    Alert,
 }
 
 impl Feature {
     /// Every feature.
-    pub const ALL: [Self; 26] = [
+    pub const ALL: [Self; 29] = [
         Self::IndentedCode,
         Self::Fence,
         Self::BlockQuote,
@@ -128,18 +134,34 @@ impl Feature {
         Self::Role,
         Self::Footnote,
         Self::FootnoteReference,
+        Self::ColonFence,
+        Self::ExactColonFence,
+        Self::Alert,
     ];
 
-    /// The one that markdown-it's rule `name` reads. There is none for a rule
-    /// that reads nothing by itself, such as `text`.
+    /// The one with this [`name`](Self::name).
     #[must_use]
-    pub fn from_rule_name(name: &str) -> Option<Self> {
-        Self::ALL.into_iter().find(|it| it.rule_name() == name)
+    pub fn from_name(name: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|it| it.name() == name)
     }
 
-    /// The name of the rule that reads it.
+    /// The one that the rule of markdown-it called `name` reads. There is none
+    /// for a rule that reads nothing by itself, such as `text`.
     #[must_use]
-    pub const fn rule_name(self) -> &'static str {
+    pub fn from_rule_name(name: &str) -> Option<Self> {
+        Self::from_name(name).filter(|it| it.is_rule())
+    }
+
+    /// Whether a rule of markdown-it reads it, and not just reads otherwise
+    /// with it.
+    const fn is_rule(self) -> bool {
+        !matches!(self, Self::ExactColonFence | Self::Alert)
+    }
+
+    /// The name of the rule of markdown-it that reads it, or MyST-Parser's for
+    /// what changes how one reads.
+    #[must_use]
+    pub const fn name(self) -> &'static str {
         match self {
             Self::IndentedCode => "code",
             Self::Fence => "fence",
@@ -167,6 +189,9 @@ impl Feature {
             Self::Role => "myst_role",
             Self::Footnote => "footnote_def",
             Self::FootnoteReference => "footnote_ref",
+            Self::ColonFence => "colon_fence",
+            Self::ExactColonFence => "colon_fence_exact_match",
+            Self::Alert => "alert",
         }
     }
 
@@ -229,6 +254,12 @@ impl Syntax {
     #[must_use]
     pub const fn without(self, feature: Feature) -> Self {
         Self(self.0 & !feature.bit())
+    }
+
+    /// This syntax and all that `other` has.
+    #[must_use]
+    pub const fn with_all(self, other: Self) -> Self {
+        Self(self.0 | other.0)
     }
 
     /// This syntax without all that `other` has.
@@ -295,6 +326,7 @@ mod tests {
             // Then
             assert_eq!(Syntax::from_iter([feature]), alone);
             assert_eq!(others, Syntax::from_iter(Feature::ALL).without_all(alone));
+            assert_eq!(others.with_all(alone), Syntax::from_iter(Feature::ALL));
             for other in Feature::ALL {
                 assert_eq!(alone.has(other), other == feature);
                 assert_eq!(others.has(other), other != feature);
@@ -303,15 +335,30 @@ mod tests {
     }
 
     #[test]
-    fn test_each_feature_has_a_bit_and_a_rule_of_its_own() {
+    fn test_each_feature_has_a_bit_and_a_name_of_its_own() {
         for feature in Feature::ALL {
             // Given
             let is_its_bit = |other: &Feature| other.bit() == feature.bit();
 
             // When / Then
             assert_eq!(Feature::ALL.iter().filter(|it| is_its_bit(it)).count(), 1);
-            assert_eq!(Feature::from_rule_name(feature.rule_name()), Some(feature));
+            assert_eq!(Feature::from_name(feature.name()), Some(feature));
         }
-        assert_eq!(Feature::from_rule_name("text"), None);
+        assert_eq!(Feature::from_name("text"), None);
+    }
+
+    #[test]
+    fn test_from_rule_name_knows_nothing_that_only_changes_a_rule() {
+        // Given
+        let rule = Feature::from_rule_name;
+
+        // When / Then
+        assert_eq!(rule("blockquote"), Some(Feature::BlockQuote));
+        assert_eq!(rule("colon_fence"), Some(Feature::ColonFence));
+        let others = [Feature::Alert, Feature::ExactColonFence];
+        for other in others {
+            assert_eq!(rule(other.name()), None, "{other:?}");
+            assert_eq!(Feature::from_name(other.name()), Some(other));
+        }
     }
 }

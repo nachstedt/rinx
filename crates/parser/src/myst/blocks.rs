@@ -8,8 +8,8 @@ use rinx_ast::{
     InlineNode, Node, TokenKind, TokenModifier, TokenModifiers,
 };
 use rinx_markdown::{
-    Block, BlockKind, Delimiter, Document, Feature, Fence, Inlines, LinkDefinitions, List,
-    ListItem, ListKind, Options, Text, ZeroBasedPosition,
+    Block, BlockKind, Delimiter, Document, Feature, Fence, FenceCharacter, Inlines,
+    LinkDefinitions, List, ListItem, ListKind, Options, Text, ZeroBasedPosition,
 };
 
 use super::inlines::{lower_markup, read_markup};
@@ -256,7 +256,11 @@ impl Lowering<'_, '_> {
             BlockKind::Heading { level, text } => self.heading(block, *level, text, ctx),
             BlockKind::ThematicBreak => Node::Transition { block: None },
             BlockKind::IndentedCode(text) => self.indented_code(block, text, ctx),
+            BlockKind::Fence(fence) if fence.character == FenceCharacter::Colon => {
+                self.colon_container(fence, ctx)
+            }
             BlockKind::Fence(fence) => self.fence(block, fence, ctx),
+            BlockKind::Alert(alert) => self.alert(block, alert, ctx),
             BlockKind::BlockQuote(content) => Node::BlockQuote {
                 content: self.contained(content, block.lines.end, ctx),
                 attribution: None,
@@ -287,7 +291,12 @@ impl Lowering<'_, '_> {
     ///
     /// The grammar was given the levels left and puts nothing but a
     /// [`BlockKind::TooDeep`] below the last, so there is one to enter.
-    fn contained(&mut self, blocks: &[Block], end: usize, ctx: &ParseCtx<'_>) -> Vec<Node> {
+    pub(super) fn contained(
+        &mut self,
+        blocks: &[Block],
+        end: usize,
+        ctx: &ParseCtx<'_>,
+    ) -> Vec<Node> {
         let deeper = ctx.one_level_deeper();
         let inner = deeper.as_ref().unwrap_or(ctx).without_section_titles();
         self.blocks(blocks, end, &inner)

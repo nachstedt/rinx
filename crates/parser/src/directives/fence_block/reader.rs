@@ -44,6 +44,12 @@ impl FenceLine {
         }
     }
 
+    /// The column of its first character, and the index of the character
+    /// written there.
+    const fn written_at(&self) -> (usize, usize) {
+        (self.start.0, self.start.1 + self.cut)
+    }
+
     /// `line` of a fence's content. A blank one is empty.
     fn of(line: &TextLine<'_>) -> Self {
         let written = line.slice.text;
@@ -58,6 +64,19 @@ impl FenceLine {
             cut: 0,
         }
     }
+}
+
+/// The lines of `fence`'s content, the first of them `first_line`, and how far
+/// they stand from where their number says, under `ctx`.
+pub(super) fn content_lines(
+    fence: &Fence<'_>,
+    first_line: usize,
+    ctx: &ParseCtx<'_>,
+) -> (Vec<String>, LineShifts) {
+    let lines: Vec<FenceLine> = fence.content.lines().iter().map(FenceLine::of).collect();
+    let shifts = ctx.line_shifts(first_line, lines.iter().map(FenceLine::written_at));
+    let lines = lines.into_iter().map(|line| line.text).collect();
+    (lines, shifts)
 }
 
 /// A directive written as a fence.
@@ -146,10 +165,7 @@ impl<'f> FenceBlock<'f> {
     /// How far the lines stand from where their number says, under `ctx`, the
     /// context of the fence.
     pub(super) fn shifts(&self, ctx: &ParseCtx<'_>) -> LineShifts {
-        let starts = self
-            .lines
-            .iter()
-            .map(|line| (line.start.0, line.start.1 + line.cut));
+        let starts = self.lines.iter().map(FenceLine::written_at);
         ctx.line_shifts(self.fence.marker.line, starts)
     }
 

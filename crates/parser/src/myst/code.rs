@@ -11,7 +11,7 @@ use crate::context::ParseCtx;
 impl Lowering<'_, '_> {
     /// The code between two fences.
     pub(super) fn fence(&self, block: &Block, fence: &Fence, ctx: &ParseCtx<'_>) -> Node {
-        let language = language_name(fence.info.text);
+        let language = first_word(fence.info.text);
         let numbered = &ctx.myst_config().number_code_blocks;
         // What no name was written for counts by the language it gets.
         let is_numbered = !numbered.is_empty()
@@ -59,7 +59,7 @@ impl Lowering<'_, '_> {
 }
 
 /// What `info`, the text behind an opening fence, names: its first word.
-fn language_name(info: &str) -> &str {
+pub(super) fn first_word(info: &str) -> &str {
     info.split_whitespace().next().unwrap_or_default()
 }
 
@@ -91,7 +91,7 @@ mod tests {
         assert_eq!(code("~~~  C++ title=\"x\"\na\n~~~\n").0, named("c++"));
         assert_eq!(code("```\na\n```\n").0, CodeLanguage::Inherit);
         assert_eq!(code("    a\n").0, CodeLanguage::None);
-        assert_eq!(language_name(" \u{a0}"), "");
+        assert_eq!(first_word(" \u{a0}"), "");
     }
 
     #[test]

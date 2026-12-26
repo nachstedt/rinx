@@ -296,3 +296,195 @@ paragraph 8-9 "(d)="
 = "(d)="
 .
 
+A fence of colons in and around other blocks (+colon_fence)
+.
+a
+:::b c
+*d*
+
+::::
+e
+
+> :::{f}
+> g
+:::
+
+- ::::
+  :::h
+  i
+  :::
+j
+
+[k]: /k
+:::
+l
+```
+:::
+m
+```
+.
+paragraph 0-1 "a"
+= "a"
+fence ":::b c" 1-5 "*d*\n"
+paragraph 5-6 "e"
+= "e"
+quote 7-9
+ fence ":::{f}" 7-9 "g"
+fence ":::" 9-15 "\n- ::::\n  :::h\n  i"
+paragraph 15-16 "j"
+= "j"
+fence ":::" 18-22 "l\n```"
+paragraph 22-23 "m"
+= "m"
+fence "```" 23-24 ""
+definition 17-18 "K" "/k" ""
+.
+
+Fences of colons within each other close by their length (+colon_fence +colon_fence_exact_match)
+.
+:::{a}
+::::{b}
+::::
+c
+:::::
+:::
+
+::: d
+.
+fence ":::{a}" 0-6 "::::{b}\n::::\nc\n:::::"
+fence "::: d" 7-8 ""
+.
+
+Without the option, a longer one closes too (+colon_fence)
+.
+:::{a}
+::::{b}
+::::
+c
+:::
+.
+fence ":::{a}" 0-3 "::::{b}"
+paragraph 3-4 "c"
+= "c"
+fence ":::" 4-5 ""
+.
+
+No fence of colons without the extension
+.
+:::{a}
+b
+:::
+.
+paragraph 0-3 ":::{a}\nb\n:::"
+= ":::{a}" soft "b" soft ":::"
+.
+
+Alerts, and quotes that are none (+alert)
+.
+> [!NOTE]
+> *a*
+>
+> - b
+
+> [!tIp]	 
+c
+
+> [!WARNING] d
+> e
+
+> [!NOTES]
+
+> f
+> [!NOTE]
+
+>
+> [!NOTE]
+.
+alert note 0-4
+ paragraph 1-2 "*a*"
+ = em( "a" )
+ list - 3-4
+  item - 3-4
+   text 3-4 "b"
+   = "b"
+alert tip 5-6
+paragraph 6-7 "c"
+= "c"
+quote 8-10
+ paragraph 8-10 "[!WARNING] d\ne"
+ = "[!WARNING] d" soft "e"
+quote 11-12
+ paragraph 11-12 "[!NOTES]"
+ = "[!NOTES]"
+quote 13-15
+ paragraph 13-15 "f\n[!NOTE]"
+ = "f" soft "[!NOTE]"
+quote 16-18
+ paragraph 17-18 "[!NOTE]"
+ = "[!NOTE]"
+.
+
+An alert may hold others, and stand in a list (+alert)
+.
+- > [!NOTE]
+  > > [!TIP]
+  > > a
+  > > # b
+  > c
+
+> > [!IMPORTANT]
+> [!CAUTION]
+
+    > [!NOTE]
+.
+list - 0-6
+ item - 0-6
+  alert note 0-5
+   alert tip 1-4
+    paragraph 2-3 "a"
+    = "a"
+    heading1 3-4 "b"
+    = "b"
+   paragraph 4-5 "c"
+   = "c"
+quote 6-8
+ alert important 6-7
+ paragraph 7-8 "[!CAUTION]"
+ = "[!CAUTION]"
+code 9-10 "> [!NOTE]"
+.
+
+An alert ends where a quote does (+alert +colon_fence)
+.
+> [!CAUTION]
+> a
+b
+:::
+> [!NOTE]
+:::
+.
+alert caution 0-3
+ paragraph 1-3 "a\nb"
+ = "a" soft "b"
+fence ":::" 3-6 "> [!NOTE]"
+.
+
+No alert without the extension
+.
+> [!NOTE]
+> a
+.
+quote 0-2
+ paragraph 0-2 "[!NOTE]\na"
+ = "[!NOTE]" soft "a"
+.
+
+No alert without quotes (+alert -blockquote)
+.
+> [!NOTE]
+> a
+.
+paragraph 0-2 "> [!NOTE]\n> a"
+= "> [!NOTE]" soft "> a"
+.
+

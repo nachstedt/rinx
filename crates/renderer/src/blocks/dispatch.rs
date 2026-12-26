@@ -514,6 +514,9 @@ fn render_directive(html: &mut String, directive: &Directive, ctx: &mut RenderCt
             body,
         } => render_version_change(html, *kind, version, body, ctx),
         Directive::SeeAlso { body } => render_seealso(html, body, ctx),
+        Directive::Container { classes, body } => {
+            super::container::render_container(html, classes, body, ctx);
+        }
         Directive::Dropdown(dropdown) => {
             super::dropdown::render_dropdown(html, dropdown, ctx);
         }

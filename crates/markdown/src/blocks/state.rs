@@ -6,7 +6,7 @@ use super::quoted_lines::{Layers, Surroundings};
 use super::rule::{Interrupted, Rule};
 use crate::characters::{is_space, tab_width};
 use crate::definitions::LinkDefinition;
-use crate::options::{Feature, Options};
+use crate::options::{Feature, Options, Syntax};
 use crate::text::{Slice, Text, TextLine, ZeroBasedSpan};
 
 /// The state of reading one text.
@@ -30,8 +30,8 @@ pub(super) struct State<'a> {
     pub(super) list_indent: Option<usize>,
     /// How many quotes, list items and footnotes may still nest here.
     pub(super) nesting_left: usize,
-    /// Whether indentation makes code (`_code_enabled`).
-    reads_code: bool,
+    /// What is read.
+    pub(super) syntax: Syntax,
     /// The rules of the syntax being read, in the order they are tried.
     pub(super) rules: Vec<Rule>,
     /// The link definitions read so far.
@@ -66,7 +66,7 @@ impl<'a> State<'a> {
             block_indent: 0,
             list_indent: None,
             nesting_left: options.nesting_left,
-            reads_code: options.syntax.has(Feature::IndentedCode),
+            syntax: options.syntax,
             rules: Rule::all_in(options.syntax),
             definitions: Vec::new(),
             refused_destinations: Vec::new(),
@@ -99,7 +99,7 @@ impl<'a> State<'a> {
     /// Whether `line` is indented so far that it is code, if there is any
     /// (`is_code_block`).
     pub(super) fn is_code(&self, line: usize) -> bool {
-        self.reads_code && self.is_far_indented(line)
+        self.syntax.has(Feature::IndentedCode) && self.is_far_indented(line)
     }
 
     /// Whether `line` is indented as far as code is.
@@ -229,7 +229,6 @@ pub(super) fn trailing_run(text: &str, byte: u8) -> (usize, usize) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::Syntax;
     use crate::blocks::test_support::{slice, state};
 
     #[test]

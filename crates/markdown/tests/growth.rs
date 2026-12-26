@@ -3,7 +3,7 @@
 
 use std::time::{Duration, Instant};
 
-use rinx_markdown::{BlockKind, LinkDefinitions, Options, parse, parse_inline};
+use rinx_markdown::{BlockKind, Feature, LinkDefinitions, Options, parse, parse_inline};
 
 /// The longer text is this many times as long as the shorter one.
 const FACTOR: u32 = 8;
@@ -33,7 +33,11 @@ fn shortest_times(texts: &[String; 2], limit: u32, read: impl Fn(&str)) -> [Dura
 
 /// Reads the blocks of `text`.
 fn read_blocks(text: &str) {
-    let document = parse(text, &Options::myst(32));
+    let options = Options {
+        nesting_left: 32,
+        syntax: Feature::ALL.into_iter().collect(),
+    };
+    let document = parse(text, &options);
     assert!(!document.blocks.is_empty() || !document.definitions.is_empty());
 }
 
@@ -136,6 +140,17 @@ fn test_time_grows_with_the_length_of_the_text() {
             "[^a]: > ```\n> ```\nb\n",
         ),
         ("one quote of many footnotes", "", "> [^a]: > ```\n"),
+        ("open fences of colons", "", ":::: a\n:::\n"),
+        ("open fences of colons in list items", "", "- :::\n"),
+        ("quotes that end early at colons", "", "> :::\nb\n"),
+        ("alerts", "", "> [!NOTE]\n> a\n\n"),
+        ("alerts that end early", "", "> [!NOTE]\na\n"),
+        (
+            "nested alerts that end early",
+            "",
+            "> > [!NOTE]\n> > ```\nb\n",
+        ),
+        ("an alert that is none", "> [!NOTE", " "),
     ];
 
     for (name, start, repeated) in cases {

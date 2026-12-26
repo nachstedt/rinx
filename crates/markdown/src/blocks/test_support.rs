@@ -2,9 +2,9 @@
 
 use super::state::State;
 use super::tokenize::parse;
-use crate::options::Options;
+use crate::options::{Options, Syntax};
 use crate::text::{Slice, Text};
-use crate::tree::{Block, BlockKind, Footnote, ListKind, TableRow};
+use crate::tree::{Alert, Block, BlockKind, Footnote, ListKind, TableRow};
 
 /// How deep blocks may nest in the tests, unless one is about that.
 pub(super) const NESTING: usize = 32;
@@ -22,7 +22,16 @@ pub(super) const fn slice(line: usize, column: usize, text: &str) -> Slice<'_> {
 /// The blocks and definitions of `text`, one per line, each indented below
 /// the block around it, with the lines it covers and its text.
 pub(super) fn outline(text: &str) -> Vec<String> {
-    let document = parse(text, &Options::myst(NESTING));
+    outline_with(text, Syntax::MYST)
+}
+
+/// The same for `text` read with `syntax`.
+pub(super) fn outline_with(text: &str, syntax: Syntax) -> Vec<String> {
+    let options = Options {
+        nesting_left: NESTING,
+        syntax,
+    };
+    let document = parse(text, &options);
     let mut outline = Vec::new();
     add_blocks(&document.blocks, 0, &mut outline);
     for found in &document.definitions {
@@ -51,6 +60,9 @@ fn add_blocks(blocks: &[Block], depth: usize, outline: &mut Vec<String>) {
                 with_text(&format!("fence {:?}", fence.info.text), &fence.content)
             }
             BlockKind::BlockQuote(_) => format!("quote {lines}"),
+            BlockKind::Alert(found) => {
+                format!("alert {:?} {:?} {lines}", found.kind, found.marker.text)
+            }
             BlockKind::List(list) => {
                 let marker = match list.kind {
                     ListKind::Bullet(bullet) => bullet.as_char().to_string(),
@@ -79,7 +91,9 @@ fn add_blocks(blocks: &[Block], depth: usize, outline: &mut Vec<String>) {
         };
         outline.push(" ".repeat(depth) + &line);
         match &block.kind {
-            BlockKind::BlockQuote(blocks) | BlockKind::Footnote(Footnote { blocks, .. }) => {
+            BlockKind::BlockQuote(blocks)
+            | BlockKind::Alert(Alert { blocks, .. })
+            | BlockKind::Footnote(Footnote { blocks, .. }) => {
                 add_blocks(blocks, depth + 1, outline);
             }
             BlockKind::List(list) => {

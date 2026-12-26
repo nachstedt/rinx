@@ -727,6 +727,8 @@ refused field is reported and left out rather than failing.
 36. `number_code_blocks` takes a fence without a language for `default` where no
     `{highlight}` stands above it. Sphinx takes the project's
     `highlight_language`, which is in the `rinx.toml` that no parser sees.
+37. A fence of colons that names no directive may start with `---`, as the
+    content of a directive may (22).
 
 ## Alternatives considered
 

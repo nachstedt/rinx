@@ -1,10 +1,12 @@
 # The syntax of MyST
 
-`tables.md` is from
+`tables.md`, `alerts.md` and `disable_code_block.md` are from
 [markdown-it-py](https://github.com/executablebooks/markdown-it-py) 4.4.0
-(`tests/test_port/fixtures/`), `myst_block.md` and `myst_role.md` are from
+(`tests/test_port/fixtures/`), `myst_block.md`, `myst_role.md` and
+`colon_fence.md` are from
 [mdit-py-plugins](https://github.com/executablebooks/mdit-py-plugins) 0.8.0
-(`tests/fixtures/`), all unchanged and under the MIT licence, but for the cases
+(`tests/fixtures/`), all unchanged, but for the settings in the titles of
+`disable_code_block.md`, and under the MIT licence, but for the cases
 of `tables.md` that are from the GFM specification: these are under CC-BY-SA 4.0
 (`THIRD_PARTY.md`).
 Each case is a title, a text and its HTML, with a `.` on the lines around and
@@ -121,6 +123,7 @@ def outline(text, title="", max_nesting=1000):
     env = {}
     lines = []
     texts = ""
+    title = False
     depth = 0
 
     def add(kind, token, content=None):
@@ -141,6 +144,8 @@ def outline(text, title="", max_nesting=1000):
         elif kind in ("th_open", "td_open"):
             align = token.attrs.get("style", "").removeprefix("text-align:")
             texts = f"cell {align}".rstrip()
+        elif kind == "inline" and title:
+            pass
         elif kind == "inline":
             add(texts, token, token.content)
             lines.append(f"{' ' * depth}= {markup(token.children)}".rstrip())
@@ -150,7 +155,7 @@ def outline(text, title="", max_nesting=1000):
             add(BLOCKS[kind], token, content if kind == "code_block" or kind == "html_block" else token.content)
         elif kind in NAMES:
             add(f"{NAMES[kind]} {quoted(token.content)}", token)
-        elif kind == "fence":
+        elif kind in ("fence", "colon_fence"):
             add(f"fence {quoted(token.markup + token.info)}", token, content)
         elif kind == "table_open":
             add("table", token)
@@ -161,6 +166,11 @@ def outline(text, title="", max_nesting=1000):
         elif kind == "blockquote_open":
             add("quote", token)
             depth += 1
+        elif kind == "alert_open":
+            add(f"alert {token.info.lower()}", token)
+            depth += 1
+        elif kind in ("alert_title_open", "alert_title_close"):
+            title = kind.endswith("open")
         elif kind == "footnote_reference_open":
             add(f"footnote {quoted(token.meta['label'])}", token)
             depth += 1

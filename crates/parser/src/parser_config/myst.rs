@@ -26,6 +26,10 @@ use crate::SlugPreset;
 /// How the Markdown documents of a library are read.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MystConfig {
+    /// `enable_extensions`: what is read besides what always is.
+    pub extensions: Syntax,
+    /// `colon_fence_exact_match`: what changes how an extension reads.
+    pub variants: Syntax,
     /// `disable_syntax`: what is not read, by the names of markdown-it's rules.
     pub disabled_syntax: Syntax,
     /// `heading_anchors`: which headings get a slug.
@@ -50,13 +54,18 @@ impl MystConfig {
     /// What the grammar reads.
     #[must_use]
     pub const fn syntax(&self) -> Syntax {
-        Syntax::MYST.without_all(self.disabled_syntax)
+        Syntax::MYST
+            .with_all(self.extensions)
+            .with_all(self.variants)
+            .without_all(self.disabled_syntax)
     }
 }
 
 impl Default for MystConfig {
     fn default() -> Self {
         Self {
+            extensions: Syntax::NONE,
+            variants: Syntax::NONE,
             disabled_syntax: Syntax::NONE,
             heading_anchors: AnchorDepth::default(),
             heading_slug_func: SlugPreset::default(),
@@ -137,12 +146,15 @@ mod tests {
         let text = "heading_anchors = 2\nheading_slug_func = \"gitlab\"\n\
                     heading_anchors_html_ids = false\nall_links_external = true\n\
                     disable_syntax = [\"table\"]\nnumber_code_blocks = [\"python\"]\n\
-                    title_to_header = true\nenable_extensions = []\n";
+                    title_to_header = true\nenable_extensions = [\"alert\"]\n\
+                    colon_fence_exact_match = true\n";
 
         // When / Then
         assert_eq!(
             read(text),
             Ok(MystConfig {
+                extensions: Syntax::NONE.with(Feature::Alert),
+                variants: Syntax::NONE.with(Feature::ExactColonFence),
                 disabled_syntax: Syntax::NONE.with(Feature::Table),
                 heading_anchors: AnchorDepth(2),
                 heading_slug_func: SlugPreset::Gitlab,
@@ -166,6 +178,20 @@ mod tests {
         assert_eq!(MystConfig::default().syntax(), Syntax::MYST);
         let expected = Syntax::MYST.without(Feature::Table);
         assert_eq!(syntax, expected.without(Feature::Emphasis));
+    }
+
+    #[test]
+    fn test_syntax_has_the_extensions_that_are_not_disabled() {
+        // Given
+        let text = "enable_extensions = [\"colon_fence\", \"alert\"]\n\
+                    colon_fence_exact_match = true\ndisable_syntax = [\"colon_fence\"]\n";
+
+        // When
+        let syntax = read(text).expect("valid").syntax();
+
+        // Then
+        let expected = Syntax::MYST.with(Feature::ExactColonFence);
+        assert_eq!(syntax, expected.with(Feature::Alert));
     }
 
     #[test]

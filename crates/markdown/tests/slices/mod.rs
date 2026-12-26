@@ -123,6 +123,12 @@ impl<'a> Source<'a> {
                 assert_eq!(first, Some('>'));
                 self.check_blocks(blocks);
             }
+            BlockKind::Alert(found) => {
+                assert_eq!(first, Some('>'));
+                self.check_between("", found.marker, "");
+                assert!(found.marker.text.starts_with("[!") && found.marker.text.ends_with(']'));
+                self.check_blocks(&found.blocks);
+            }
             BlockKind::List(list) => {
                 assert_eq!(block.start(), list.items[0].marker.start());
                 for item in &list.items {

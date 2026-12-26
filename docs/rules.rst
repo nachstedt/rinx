@@ -244,8 +244,23 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
    ``myst_line_comment``, ``myst_role``, ``myst_target``, ``newline``,
    ``reference``, ``table``. ``["code"]``, for example, lets text be indented by
    four spaces or more.
+``enable_extensions``
+   Syntax that is not read by default, as a list of these names:
 
-Any other setting of MyST-Parser fails the build, which says why.
+   ``alert``
+      A quote starting with ``> [!NOTE]`` is a note, as on GitHub. ``TIP``,
+      ``IMPORTANT``, ``WARNING`` and ``CAUTION`` are the others. The line holds
+      nothing else.
+   ``colon_fence``
+      A directive may stand between colons, ``:::{note}`` to ``:::``, so that an
+      editor shows its content as text. One around others needs more colons than
+      they have. ``:::name`` without braces puts its content in a ``<div>`` with
+      the class ``name``. ``{eval-rst}`` needs backticks.
+``colon_fence_exact_match``
+   Set to ``true``, a fence of colons ends only at a line with as many colons as
+   it began with. By default a longer one ends it too.
+
+Any other setting or extension of MyST-Parser fails the build, which says why.
 
 A page may set these itself, under ``myst`` in its front matter, but for
 ``heading_slug_func``:

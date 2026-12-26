@@ -6,9 +6,9 @@
 mod plain_text;
 
 use rinx_markdown::{
-    Alignment, Block, BlockKind, Document, Inline, InlineKind, Link, LinkDefinitions, List,
-    ListKind, Options, Table, TableRow, Text, normalize, normalize_link, normalize_link_text,
-    parse, parse_inline,
+    Alert, Alignment, Block, BlockKind, Document, FenceCharacter, Inline, InlineKind, Link,
+    LinkDefinitions, List, ListKind, Options, Table, TableRow, Text, normalize, normalize_link,
+    normalize_link_text, parse, parse_inline,
 };
 
 /// The HTML of `source`, read with `options`.
@@ -68,13 +68,20 @@ impl Writer<'_> {
                 BlockKind::IndentedCode(text) => self.code("", text),
                 BlockKind::Fence(fence) => {
                     let info = unescaped(fence.info.text);
-                    self.code(info.split_whitespace().next().unwrap_or(""), &fence.content);
+                    let prefix = match fence.character {
+                        FenceCharacter::Colon => "block",
+                        FenceCharacter::Backtick | FenceCharacter::Tilde => "language",
+                    };
+                    let name = info.split_whitespace().next();
+                    let class = name.map(|name| format!("{prefix}-{name}"));
+                    self.code(class.as_deref().unwrap_or(""), &fence.content);
                 }
                 BlockKind::BlockQuote(blocks) => {
                     self.write(&["<blockquote>\n"]);
                     self.blocks(blocks, false);
                     self.write(&["</blockquote>\n"]);
                 }
+                BlockKind::Alert(found) => self.alert(found),
                 BlockKind::List(list) => self.list(list),
                 BlockKind::Html(text) => self.write(&[&text.joined(), "\n"]),
                 BlockKind::FrontMatter(_) => {}
@@ -94,6 +101,19 @@ impl Writer<'_> {
                 BlockKind::TooDeep(text) => panic!("too deep: {text:?}"),
             }
         }
+    }
+
+    fn alert(&mut self, alert: &Alert) {
+        let name = format!("{:?}", alert.kind);
+        let class = name.to_lowercase();
+        self.write(&[
+            "<div class=\"markdown-alert markdown-alert-",
+            &class,
+            "\">\n",
+        ]);
+        self.write(&["<p class=\"markdown-alert-title\">", &name, "</p>\n"]);
+        self.blocks(&alert.blocks, false);
+        self.write(&["</div>\n"]);
     }
 
     fn list(&mut self, list: &List) {
@@ -151,10 +171,10 @@ impl Writer<'_> {
         self.write(&["</tr>\n"]);
     }
 
-    fn code(&mut self, language: &str, text: &Text) {
+    fn code(&mut self, class: &str, text: &Text) {
         self.write(&["<pre><code"]);
-        if !language.is_empty() {
-            self.write(&[" class=\"language-", &escaped(language), "\""]);
+        if !class.is_empty() {
+            self.write(&[" class=\"", &escaped(class), "\""]);
         }
         let end = if text.lines().is_empty() { "" } else { "\n" };
         self.write(&[">", &escaped(&text.joined()), end, "</code></pre>\n"]);

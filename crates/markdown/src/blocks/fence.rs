@@ -1,21 +1,28 @@
-//! Code between lines of backticks or tildes.
+//! What stands between lines of backticks, tildes or colons. The latter are
+//! `MyST`'s `colon_fence`, which markdown-it's `make_fence_rule` makes too.
 
 use super::state::State;
 use crate::characters::is_space;
+use crate::options::Feature;
 use crate::text::{Slice, Text};
 use crate::tree::{BlockKind, Fence, FenceCharacter};
 
 /// The fewest characters of a fence.
 const SHORTEST: usize = 3;
 
-/// Whether an opening fence is on `line`.
-pub(super) fn starts(state: &State, line: usize) -> bool {
-    opening(state, line).is_some()
+/// Whether an opening fence of one of the `characters` is on `line`.
+pub(super) fn starts(state: &State, line: usize, characters: &[FenceCharacter]) -> bool {
+    opening(state, line, characters).is_some()
 }
 
-/// Reads the fence at line `start` and its content.
-pub(super) fn read<'a>(state: &mut State<'a>, start: usize, end: usize) -> Option<BlockKind<'a>> {
-    let (character, length) = opening(state, start)?;
+/// Reads the fence of one of the `characters` at line `start` and its content.
+pub(super) fn read<'a>(
+    state: &mut State<'a>,
+    start: usize,
+    end: usize,
+    characters: &[FenceCharacter],
+) -> Option<BlockKind<'a>> {
+    let (character, length) = opening(state, start, characters)?;
     let opening = state.marks(start);
     let info_start = opening.content + length;
     let marker = state.slice(start, opening.content, info_start);
@@ -42,8 +49,13 @@ pub(super) fn read<'a>(state: &mut State<'a>, start: usize, end: usize) -> Optio
     }))
 }
 
-/// What the opening fence on `line` is made of, and its length.
-fn opening(state: &State, line: usize) -> Option<(FenceCharacter, usize)> {
+/// Which of the `characters` the opening fence on `line` is made of, and its
+/// length.
+fn opening(
+    state: &State,
+    line: usize,
+    characters: &[FenceCharacter],
+) -> Option<(FenceCharacter, usize)> {
     if state.is_code(line) {
         return None;
     }
@@ -54,13 +66,15 @@ fn opening(state: &State, line: usize) -> Option<(FenceCharacter, usize)> {
         // Text like ```` ```a``` ```` is code within a line.
         b'`' if !content[length..].contains('`') => FenceCharacter::Backtick,
         b'~' => FenceCharacter::Tilde,
+        b':' => FenceCharacter::Colon,
         _ => return None,
     };
-    (length >= SHORTEST).then_some((character, length))
+    (length >= SHORTEST && characters.contains(&character)).then_some((character, length))
 }
 
 /// The fence on `line` if it closes the one opened by `opening`: of the same
-/// character, at least as long, and alone on its line.
+/// character, at least as long, and alone on its line. One of colons may have to
+/// be exactly as long.
 fn closing_on<'a>(state: &State<'a>, line: usize, opening: Slice) -> Option<Slice<'a>> {
     let marker = state.first_byte(line)?;
     if opening.text.as_bytes().first() != Some(&marker) || state.is_code(line) {
@@ -69,7 +83,13 @@ fn closing_on<'a>(state: &State<'a>, line: usize, opening: Slice) -> Option<Slic
     let content = state.content(line);
     let length = run_length(content, marker);
     let start = state.marks(line).content;
-    (length >= opening.text.len() && content[length..].bytes().all(is_space))
+    let is_exact = marker == b':' && state.syntax.has(Feature::ExactColonFence);
+    let is_long_enough = if is_exact {
+        length == opening.text.len()
+    } else {
+        length >= opening.text.len()
+    };
+    (is_long_enough && content[length..].bytes().all(is_space))
         .then(|| state.slice(line, start, start + length))
 }
 
@@ -81,7 +101,11 @@ fn run_length(text: &str, marker: u8) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::blocks::test_support::{outline, slice, state};
+    use crate::Syntax;
+    use crate::blocks::test_support::{outline, outline_with, slice, state};
+
+    /// What fences of code are made of.
+    const CODE: [FenceCharacter; 2] = [FenceCharacter::Backtick, FenceCharacter::Tilde];
 
     #[test]
     fn test_starts_for_three_backticks_or_tildes() {
@@ -93,12 +117,13 @@ mod tests {
             ("``` a`b", false),
             ("    ```", false),
             ("--- a", false),
+            (":::", false),
             ("", false),
         ];
 
         for (line, expected) in lines {
             // When
-            let found = starts(&state(&format!("{line}\nx")), 0);
+            let found = starts(&state(&format!("{line}\nx")), 0, &CODE);
 
             // Then
             assert_eq!(found, expected, "{line}");
@@ -169,10 +194,14 @@ mod tests {
     fn test_opening_gives_the_character_and_length_of_the_fence() {
         // Given / When / Then
         assert_eq!(
-            opening(&state("````` a"), 0),
+            opening(&state("````` a"), 0, &CODE),
             Some((FenceCharacter::Backtick, 5))
         );
-        assert_eq!(opening(&state("a"), 0), None);
+        assert_eq!(opening(&state("a"), 0, &CODE), None);
+        assert_eq!(
+            opening(&state(":::a:"), 0, &[FenceCharacter::Colon]),
+            Some((FenceCharacter::Colon, 3))
+        );
     }
 
     #[test]
@@ -186,6 +215,25 @@ mod tests {
 
         // Then
         assert_eq!(closing, [false, false, false, false, true]);
+    }
+
+    #[test]
+    fn test_a_fence_of_colons_may_need_as_many_to_close() {
+        // Given
+        let text = "::::a\n:::\n:::::\n::::\nb";
+        let myst = Syntax::MYST.with(Feature::ColonFence);
+
+        // When
+        let any = outline_with(text, myst);
+        let exact = outline_with(text, myst.with(Feature::ExactColonFence));
+
+        // Then
+        assert_eq!(any[0], "fence \"a\" 0-3 \":::\"");
+        assert_eq!(exact[0], "fence \"a\" 0-4 \":::\\n:::::\"");
+        assert_eq!(
+            outline(text),
+            ["paragraph 0-5 \"::::a\\n:::\\n:::::\\n::::\\nb\""]
+        );
     }
 
     #[test]

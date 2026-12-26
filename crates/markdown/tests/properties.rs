@@ -112,6 +112,7 @@ fn inline_depth(inlines: &[Inline]) -> usize {
 fn depth(blocks: &[Block]) -> usize {
     let inside = |block: &Block| match &block.kind {
         BlockKind::BlockQuote(blocks) => 1 + depth(blocks),
+        BlockKind::Alert(alert) => 1 + depth(&alert.blocks),
         BlockKind::Footnote(footnote) => 1 + depth(&footnote.blocks),
         BlockKind::List(list) => {
             let items = list.items.iter().map(|item| depth(&item.blocks));

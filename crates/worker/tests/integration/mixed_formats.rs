@@ -172,6 +172,39 @@ fn test_every_phase_gets_the_same_from_either_format() {
     }
 }
 
+/// [`ALL_MARKDOWN`] with fences of colons but for reStructuredText, which such
+/// a fence does not hold.
+fn all_with_colons() -> String {
+    let mut rst_open = false;
+    let lines = ALL_MARKDOWN.lines().map(|line| {
+        let embedded = rst_open || line.starts_with("```{eval-rst}");
+        rst_open = embedded && line != "```";
+        let rest = line.trim_start_matches('`');
+        let backticks = line.len() - rest.len();
+        if embedded || backticks < 3 {
+            format!("{line}\n")
+        } else {
+            format!("{}{rest}\n", ":".repeat(backticks))
+        }
+    });
+    lines.collect()
+}
+
+#[test]
+fn test_every_phase_gets_the_same_from_a_fence_of_colons() {
+    // Given
+    let extension = "---\nmyst:\n  enable_extensions: [colon_fence]\n---\n";
+    let text = format!("{extension}{}", all_with_colons());
+
+    // When
+    let backticks = outputs("backticks", "md", ALL_MARKDOWN);
+    let colons = outputs("colons", "md", &text);
+
+    // Then
+    assert!(!text.contains("```{note}") && text.contains(":::{testcode}"));
+    assert_eq!(colons, backticks);
+}
+
 #[test]
 fn test_an_edit_of_the_text_of_markdown_changes_nothing_a_costly_step_reads() {
     // Given — front matter, a comment and text, all of which move the rest down,

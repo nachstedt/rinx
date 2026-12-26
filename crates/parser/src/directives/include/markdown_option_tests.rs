@@ -1,6 +1,6 @@
 //! The options that `{include}` has in Markdown alone.
 
-use rinx_ast::{DiagnosticCode, InlineNode};
+use rinx_ast::{DiagnosticCode, Directive, InlineNode, Node, walk_nodes};
 
 use super::test_support::{codes, headings, inlines, parse_at, parse_document, parse_markdown};
 
@@ -60,6 +60,32 @@ fn test_a_heading_offset_is_added_in_the_file_alone() {
         expected.map(|(level, text)| (level, text.to_string()))
     );
     assert_eq!(codes(&document), []);
+}
+
+#[test]
+fn test_a_heading_offset_leaves_what_a_fence_holds_alone() {
+    // Given headings that start no section, of which those of one `#` get a slug
+    let settings = "---\nmyst: {enable_extensions: [colon_fence], heading_anchors: 1}\n---\n";
+    let page = format!("{settings}```{{include}} part.md\n:heading-offset: 1\n```\n");
+    let has_slug = |part: &str| {
+        let document = parse_markdown(&[("part.md", part)], &page);
+        let mut slugs = Vec::new();
+        walk_nodes(&document.nodes, &mut |node| {
+            if let Node::Directive {
+                directive: Directive::Rubric(rubric),
+                ..
+            } = node
+            {
+                slugs.push(rubric.slug.is_some());
+            }
+        });
+        slugs
+    };
+
+    // When / Then
+    assert_eq!(has_slug("> # a\n"), [false]);
+    assert_eq!(has_slug(":::name\n# a\n:::\n"), [true]);
+    assert_eq!(has_slug("```{note}\n# a\n```\n"), [true]);
 }
 
 #[test]

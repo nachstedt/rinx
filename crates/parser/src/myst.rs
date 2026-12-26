@@ -10,6 +10,7 @@
 
 mod blocks;
 mod code;
+mod containers;
 mod directives;
 mod front_matter;
 mod headings;

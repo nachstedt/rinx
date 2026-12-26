@@ -28,7 +28,7 @@ fn syntax_of(title: &str) -> Syntax {
     let changes = changes.map_or("", |(_, changes)| changes).split(' ');
     changes.fold(Syntax::MYST, |syntax, change| {
         let name = change.get(1..).unwrap_or_default();
-        match (Feature::from_rule_name(name), change.as_bytes().first()) {
+        match (Feature::from_name(name), change.as_bytes().first()) {
             (Some(feature), Some(b'+')) => syntax.with(feature),
             (Some(feature), Some(b'-')) => syntax.without(feature),
             _ if title.ends_with("DISABLE-CODEBLOCKS") => syntax.without(Feature::IndentedCode),
@@ -66,24 +66,35 @@ fn test_the_blocks_and_markup_are_those_of_myst_parser() {
 fn test_the_html_is_that_of_the_plugins() {
     // Given
     let files = [
-        include_str!("myst/tables.md"),
-        include_str!("myst/myst_block.md"),
-        include_str!("myst/myst_role.md"),
+        (include_str!("myst/tables.md"), None),
+        (include_str!("myst/myst_block.md"), None),
+        (include_str!("myst/myst_role.md"), None),
+        (include_str!("myst/alerts.md"), Some(Feature::Alert)),
+        (
+            include_str!("myst/colon_fence.md"),
+            Some(Feature::ColonFence),
+        ),
+        (include_str!("myst/disable_code_block.md"), None),
     ];
+    let cases = files.iter().flat_map(|(file, feature)| {
+        let cases = cases(file).into_iter();
+        cases.map(move |case| (feature, case))
+    });
     let mut compared = 0;
 
-    for (title, source, expected) in files.iter().flat_map(|file| cases(file)) {
+    for (feature, (title, source, expected)) in cases {
         // When
         let options = Options {
             nesting_left: 1000,
-            syntax: syntax_of(title),
+            syntax: feature.iter().copied().fold(syntax_of(title), Syntax::with),
         };
         let html = html::html(&source, options);
 
         // Then
         let html = html.replace(" />", ">");
+        let expected = expected.replace("\" >", "\">");
         assert_eq!(html.trim_end(), expected.trim_end(), "{title}");
         compared += 1;
     }
-    assert_eq!(compared, 74);
+    assert_eq!(compared, 128);
 }

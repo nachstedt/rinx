@@ -6,7 +6,9 @@ use super::{
     lheading, line_comment, list, paragraph, reference, table, target,
 };
 use crate::options::{Feature, Syntax};
-use crate::tree::BlockKind;
+use crate::tree::{BlockKind, FenceCharacter};
+
+use FenceCharacter::{Backtick, Colon, Tilde};
 
 /// A block rule, by markdown-it's name for it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -14,6 +16,7 @@ pub(super) enum Rule {
     FrontMatter,
     Table,
     Code,
+    ColonFence,
     Fence,
     LineComment,
     Blockquote,
@@ -61,10 +64,11 @@ impl<'a> From<Option<BlockKind<'a>>> for Read<'a> {
 
 impl Rule {
     /// The rules, in the order they are tried.
-    const ALL: [Self; 16] = [
+    const ALL: [Self; 17] = [
         Self::FrontMatter,
         Self::Table,
         Self::Code,
+        Self::ColonFence,
         Self::Fence,
         Self::LineComment,
         Self::Blockquote,
@@ -92,6 +96,7 @@ impl Rule {
             Self::FrontMatter => Feature::FrontMatter,
             Self::Table => Feature::Table,
             Self::Code => Feature::IndentedCode,
+            Self::ColonFence => Feature::ColonFence,
             Self::Fence => Feature::Fence,
             Self::LineComment => Feature::LineComment,
             Self::Blockquote => Feature::BlockQuote,
@@ -113,7 +118,8 @@ impl Rule {
     /// of a table.
     pub(super) const fn can_end(self, interrupted: Interrupted) -> bool {
         match self {
-            Self::Fence
+            Self::ColonFence
+            | Self::Fence
             | Self::Blockquote
             | Self::Hr
             | Self::LineComment
@@ -138,6 +144,7 @@ impl Rule {
     pub(super) const fn can_start_with(self, first: u8) -> bool {
         match self {
             Self::FrontMatter => first == b'-',
+            Self::ColonFence => first == b':',
             Self::Fence => matches!(first, b'`' | b'~'),
             Self::LineComment => first == b'%',
             Self::Blockquote => first == b'>',
@@ -159,7 +166,8 @@ impl Rule {
     pub(super) fn starts(self, state: &State, line: usize, interrupted: Interrupted) -> bool {
         match self {
             Self::Table => table::starts(state, line),
-            Self::Fence => fence::starts(state, line),
+            Self::ColonFence => fence::starts(state, line, &[Colon]),
+            Self::Fence => fence::starts(state, line, &[Backtick, Tilde]),
             Self::LineComment => line_comment::starts(state, line),
             Self::Blockquote => blockquote::starts(state, line),
             Self::BlockBreak => block_break::starts(state, line),
@@ -182,7 +190,8 @@ impl Rule {
             Self::FrontMatter => front_matter::read(state, start, end).into(),
             Self::Table => table::read(state, start, end).into(),
             Self::Code => code::read(state, start, end).into(),
-            Self::Fence => fence::read(state, start, end).into(),
+            Self::ColonFence => fence::read(state, start, end, &[Colon]).into(),
+            Self::Fence => fence::read(state, start, end, &[Backtick, Tilde]).into(),
             Self::LineComment => line_comment::read(state, start, end).into(),
             Self::Blockquote => blockquote::read(state, start, end).into(),
             Self::BlockBreak => block_break::read(state, start).into(),
@@ -225,6 +234,7 @@ mod tests {
 
         // When / Then
         let any = [
+            Rule::ColonFence,
             Rule::Fence,
             Rule::LineComment,
             Rule::Blockquote,
@@ -246,14 +256,15 @@ mod tests {
 
     #[test]
     fn test_all_in_a_syntax_leaves_out_what_it_lacks() {
-        // Given
-        let without_front_matter = Syntax::MYST.without(Feature::FrontMatter);
-
-        // When / Then
+        // Given / When / Then
         assert_eq!(Rule::all_in(Syntax::NONE), [Rule::Paragraph]);
         assert_eq!(Rule::all_in(Syntax::COMMONMARK).len(), 10);
-        assert_eq!(Rule::all_in(Syntax::MYST), Rule::ALL);
-        assert_eq!(Rule::all_in(without_front_matter), Rule::ALL[1..]);
+        let all = Syntax::from_iter(Feature::ALL);
+        assert_eq!(Rule::all_in(all), Rule::ALL);
+        assert_eq!(
+            Rule::all_in(all.without(Feature::FrontMatter)),
+            Rule::ALL[1..]
+        );
     }
 
     #[test]
@@ -261,6 +272,7 @@ mod tests {
         // Given
         let cases = [
             ("a|b\n-|-", Rule::Table),
+            (":::", Rule::ColonFence),
             ("```", Rule::Fence),
             ("% a", Rule::LineComment),
             ("> a", Rule::Blockquote),
@@ -297,6 +309,7 @@ mod tests {
             "a",
             "``",
             "~~",
+            "::",
             "--",
             "**",
             "__",

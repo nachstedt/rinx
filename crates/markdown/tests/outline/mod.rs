@@ -65,6 +65,7 @@ impl Outline {
                     (format!("fence {opening}"), Some(&fence.content))
                 }
                 BlockKind::BlockQuote(_) => ("quote".to_string(), None),
+                BlockKind::Alert(found) => (format!("alert {:?}", found.kind).to_lowercase(), None),
                 BlockKind::List(list) => (format!("list {}", marker(list.kind)), None),
                 BlockKind::Html(text) => ("html".to_string(), Some(text)),
                 BlockKind::FrontMatter(found) => ("front_matter".to_string(), Some(&found.content)),
@@ -83,6 +84,7 @@ impl Outline {
                     self.add_markup(text, depth);
                 }
                 BlockKind::BlockQuote(blocks) => self.add_blocks(blocks, false, depth + 1),
+                BlockKind::Alert(found) => self.add_blocks(&found.blocks, false, depth + 1),
                 BlockKind::Footnote(found) => self.add_blocks(&found.blocks, false, depth + 1),
                 BlockKind::List(list) => self.add_items(list, depth + 1),
                 BlockKind::Table(table) => {
