@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project settings — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="settings.html">Project settings</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Project settings"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="settings.html#available-settings-fields">Available settings fields</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="settings.html#markdown-parsing-settings">Markdown Parsing Settings</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="settings.html#latex-rendering-settings">LaTeX Rendering Settings</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="settings.html#error-rules">Error Rules</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="frontmatter.html">&larr; Content frontmatter options</a>
+        <a class="next" href="table-of-contents.html">Table of Contents &rarr;</a>
+      </nav>
+      
+      <h1 id="project-settings">Project settings</h1>
+<p>The <code>settings</code> field in the project or page frontmatter allows you to change how the parsing, transforms, plugins, or other behaviors of mystmd.</p>
+<p>Here’s an example of settings specified in <strong>project frontmatter</strong></p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">settings</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">output_matplotlib_strings</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">remove</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">output_stderr</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">remove-warn</span></span></pre></div>
+</div>
+<p>Here’s an example of settings in <strong>page frontmatter</strong></p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">settings</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">output_matplotlib_strings</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">remove</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">output_stderr</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">remove-warn</span></span></pre></div>
+</div>
+<a id="project-settings-1"></a>
+<h2 id="available-settings-fields">Available settings fields</h2>
+<a id="setting-output-stderr"></a>
+<dl class="simple myst">
+<dt>output_stderr</dt>
+<dd><p>Remove, warn or error on stderr outputs. (e.g. DeprecationWarnings, RuntimeWarnings)</p>
+<ul>
+<li><p><code>"show"</code>: (default): show all stderr (unless a <code>remove-stderr</code> tag is present on the cell)</p>
+</li>
+<li><p><code>"remove"</code>: remove all stderr outputs</p>
+</li>
+<li><p><code>"remove-warn"</code> or <code>"remove-error"</code>: remove all stderr, and log a warning or error</p>
+</li>
+<li><p><code>"warn"</code> or “error”: log a warning or error if a stderr is found</p>
+</li>
+</ul>
+</dd>
+<dd><p>Can be controlled or overridden by a <a href="#tbl:notebook-cell-tags" class="broken-link">notebook cell tag</a>.</p>
+</dd>
+</dl>
+<a id="setting-output-stdout"></a>
+<dl class="simple myst">
+<dt>output_stdout</dt>
+<dd><p>Remove, warn or error on stdout outputs. (e.g. long text outputs, like text-based progress bars)</p>
+<ul>
+<li><p><code>"show"</code>: (default): show all stdout (unless a <code>remove-stdout</code> tag is present on the cell)</p>
+</li>
+<li><p><code>"remove"</code>: remove all stdout outputs</p>
+</li>
+<li><p><code>"remove-warn"</code> or <code>"remove-error"</code>: remove all stdout, and log a warning or error</p>
+</li>
+<li><p><code>"warn"</code> or “error”: log a warning or error if a stdout is found</p>
+</li>
+</ul>
+</dd>
+<dd><p>Can be controlled or overridden by a <a href="#tbl:notebook-cell-tags" class="broken-link">notebook cell tag</a>.</p>
+</dd>
+</dl>
+<a id="setting-output-matplotlib-strings"></a>
+<dl class="simple myst">
+<dt>output_matplotlib_strings</dt>
+<dd><p>Remove, warn, or error on cell outputs that return a string-based Python object (e.g., matplotlib strings outputs, such as <code>&lt;Figure size 720x576 with 1 Axes&gt;</code> or <code>Text(0.5, 0.98, 'Test 1')</code>). These can also be suppressed by ending your cell content with a semicolon in Jupyter Notebooks. The default is to remove these and warn (<code>"remove-warn"</code>).</p>
+<ul>
+<li><p><code>"show"</code>: show all matplotlib strings in outputs</p>
+</li>
+<li><p><code>"remove"</code>: remove all matplotlib strings in outputs</p>
+</li>
+<li><p><code>"remove-warn"</code> (default) or <code>"remove-error"</code>: remove all matplotlib strings in outputs, and log a warning or error</p>
+</li>
+<li><p><code>"warn"</code> or “error”: log a warning or error if matplotlib strings in outputs</p>
+</li>
+</ul>
+</dd>
+</dl>
+<h2 id="markdown-parsing-settings">Markdown Parsing Settings</h2>
+<p>Adding an object of <code>parser</code> to the settings will allow you to control various parser behaviors.
+For example:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">settings</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">parser</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> Turn off dollar math syntax</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">dollarmath</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-language hl-boolean hl-yaml">false</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> Turn on strikethrough syntax</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">strikethrough</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-language hl-boolean hl-yaml">true</span></span></pre></div>
+</div>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>Markdown parsing settings currently only work on the <code>myst.yml</code> project settings, not the page frontmatter.</p>
+</div>
+<a id="setting-parser-dollarmath"></a>
+<dl class="simple myst">
+<dt>dollarmath</dt>
+<dd><p>Enable or disable inline dollar math parsing (e.g., <code>$x^2$</code> syntax).</p>
+<ul>
+<li><p><code>true</code> (default): Enable inline dollar math parsing</p>
+</li>
+<li><p><code>false</code>: Disable inline dollar math parsing</p>
+</li>
+</ul>
+<p>When disabled, dollar signs (<code>$</code>) will be treated as regular text characters and not parsed as math delimiters. This can be useful if you have frequent uses of dollar signs, such as currency, in your content that are not meant to be math.</p>
+</dd>
+</dl>
+<a id="setting-parser-strikethrough"></a>
+<dl class="simple myst">
+<dt>strikethrough</dt>
+<dd><p>Enable or disable strikethrough parsing with double tildes (e.g., <code>~~text~~</code>).</p>
+<ul>
+<li><p><code>false</code> (default): Treat tildes as regular text characters</p>
+</li>
+<li><p><code>true</code>: Parse text between double tildes as strikethrough</p>
+</li>
+</ul>
+<p>This can be useful for content that people also open in Jupyter or Colab, which show <code>~~text~~</code> as strikethrough.</p>
+</dd>
+</dl>
+<a id="setting-infer-dois-from-urls"></a>
+<dl class="simple myst">
+<dt>infer_dois_from_urls</dt>
+<dd><p>Infer DOIs from non-doi.org link URLs (for example, publisher article pages, biorxiv, or zenodo).</p>
+<ul>
+<li><p><code>false</code> (default): Only <code>doi.org</code> links, raw DOI strings, and <code>doi:</code> links are recognized</p>
+</li>
+<li><p><code>true</code>: infer DOIs from all links that end in a valid DOI (legacy behavior)</p>
+</li>
+</ul>
+</dd>
+</dl>
+<h2 id="latex-rendering-settings">LaTeX Rendering Settings</h2>
+<p>Adding an object of <code>myst_to_tex</code> to the settings will allow you to control various default parts of how the LaTeX renderer behaves.</p>
+<a id="setting-myst-to-tex-code-style"></a>
+<dl class="simple myst">
+<dt>code_style</dt>
+<dd><p>Change the code rendering when writing code.</p>
+<ul>
+<li><p><code>"verbatim"</code> (default): Use the <code>\begin{verbatim}</code> environment</p>
+</li>
+<li><p><code>"minted"</code>: Use the <code>\begin{minted}</code> environment with the language of the code block used</p>
+</li>
+<li><p><code>"listings"</code>: Use the <code>\begin{listings}</code> environment with the language of the code block used</p>
+</li>
+</ul>
+</dd>
+</dl>
+<a id="setting-myst-to-tex-beamer"></a>
+<dl class="simple myst">
+<dt>beamer</dt>
+<dd><p>Indicate you are building a beamer presentation.</p>
+<ul>
+<li><p><code>true</code>: Add <code>\begin{frame}</code> environment for each block, delimited by <code>+++</code>, and enable presentation outline with block metadata <code>+++ {"outline":true}</code></p>
+</li>
+<li><p><code>false</code> (default): No extra <code>\begin{frame}</code> environment will be used</p>
+</li>
+</ul>
+</dd>
+</dl>
+<a id="setting-error-rules"></a>
+<h2 id="error-rules">Error Rules</h2>
+<p>The <code>error_rules</code> list in the project configuration can be used to disable or modify logging rules in the CLI:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">error_rules</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">rule</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">math-eqnarray-replaced</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">severity</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">ignore</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">rule</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">link-resolves</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">severity</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">ignore</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">keys</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">/known-internal-link</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">https://flaky-connection.com</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>https://example.org/**<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>https://*.example.com/**<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span></pre></div>
+</div>
+<p>The <code>severity</code> of each rule can be set to <code>ignore</code>, <code>warn</code>, or <code>error</code>. If the rule is triggered, then the severity listed will be adopted rather than the default log message severity. For example, the above configuration updates will no longer warn on <code>math-eqnarray-replaced</code> and will also ignore the two explicit links and the two link patterns listed in the configuration when running <code>myst build --check-links --strict</code>.</p>
+<p><strong>The default severity is <code>ignore</code></strong>. Simply listing the rule IDs as strings will ignore those rules.</p>
+<p><strong>To discover the rule ID</strong>, run myst in debug mode (i.e. <code>myst --debug build</code>) to get the error (and optional key) printed to the console.</p>
+<p>Some error rules support a <code>key</code> field that identifies specific instances of the error. This allows you to target particular cases rather than all instances of a rule. For example, the <code>link-resolves</code> rule uses the URL as the key, allowing you to ignore specific broken links while still checking others. Similarly, the <code>doi-link-valid</code> rule uses the DOI value as the key, so you can ignore specific invalid DOIs while still validating others. When a rule supports keys, you can provide a list of keys (or key patterns) in the <code>keys</code> field to match multiple specific instances.</p>
+<div class="{seealso docutils">
+<p>The full list of errors and warnings used across MyST with their defaults shown.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'myst:error-rules-list'</p>
+<pre class="directive-error-source">```{myst:error-rules-list}
+
+```</pre>
+</div>
+</div>
+<h3 id="keys-for-directive-options-and-frontmatter">Keys for directive options and frontmatter</h3>
+<p>Two common sources of noisy warnings also provide keys, so you can ignore specific instances without silencing the whole rule. This is handy for notebooks round-tripped through Jupyter, which carry extra metadata that MyST does not use.</p>
+<ul>
+<li><p><code>directive-options-correct</code> uses <code>&lt;directive&gt;.&lt;option&gt;</code> as the key, e.g. <code>code-cell.cell_style</code> for <code>unexpected option "cell_style" provided (in code-cell)</code>.</p>
+</li>
+<li><p><code>valid-page-frontmatter</code> uses the dot-separated path of an ignored (unknown) frontmatter key, e.g. <code>jupytext.encoding</code> or <code>language_info</code>.</p>
+</li>
+</ul>
+<p>Use a glob such as <code>code-cell.*</code> to ignore every unexpected option of one directive. See the example below, which also shows how to combine keys with <code>paths</code>. Run myst with <code>--debug</code> to see the exact rule and key for any message.</p>
+<h3 id="restrict-rules-to-certain-files-with-paths">Restrict rules to certain files with <code>paths</code></h3>
+<p>A rule can also be limited to the files where the issue is reported, using <code>paths</code>. Each entry is a glob pattern that MyST matches against the file path relative to the folder that contains <code>myst.yml</code>, with <code>/</code> separators. When a rule has both <code>keys</code> and <code>paths</code>, both must match. The first matching rule wins, so put more specific rules first.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">error_rules</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> Ignore broken links in the meeting notes (paths only: any link in these files)</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">rule</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">link-resolves</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">paths</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>meeting-notes/**/*<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">severity</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">ignore</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> Downgrade the remaining ones for these URLs to warnings (keys only: any file)</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">rule</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">link-resolves</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">keys</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>https://github.com/**<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">severity</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">warn</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> Ignore unexpected cell options, but only in the notebooks folder (keys AND paths)</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">rule</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">directive-options-correct</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">keys</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>code-cell.cell_style<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>code-cell.scrolled<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">paths</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>notebooks/**/*<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span>
+<span class="hl-source hl-yaml">    <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> Ignore Jupytext metadata in the frontmatter of every page</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">rule</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">valid-page-frontmatter</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">keys</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>jupytext.*<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>language_info<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span></pre></div>
+</div>
+<p>Some messages are about a file that is not a source page, such as a config file or an image being converted. These messages use the path of that file. Messages without any file never match a rule that has <code>paths</code>. Run myst with <code>--debug</code> to see the file path attached to each message.</p>
+<h3 id="pattern-matching-in-keys">Pattern Matching in Keys</h3>
+<p>Keys support glob patterns, allowing you to match multiple URLs or paths with a single pattern. Patterns use the same glob syntax as many modern build tools. Matching is case-sensitive, for both <code>keys</code> and <code>paths</code>, and:</p>
+<ul>
+<li><p><code>*</code> matches any characters except <code>/</code> (e.g., <code>https://example.com/*</code> matches <code>https://example.com/page</code> but not <code>https://example.com/path/to/page</code>)</p>
+</li>
+<li><p><code>**</code> matches any characters including <code>/</code> (e.g., <code>https://example.org/**</code> matches all URLs under <code>example.org</code>)</p>
+</li>
+<li><p><code>?</code> matches a single character (e.g., <code>page?</code> matches <code>page1</code>, <code>page2</code>, etc.)</p>
+</li>
+<li><p><code>*.example.com</code> matches any subdomain (e.g., <code>www.example.com</code>, <code>blog.example.com</code>)</p>
+</li>
+<li><p>Brace expansion like <code>{www,blog}.example.com</code> matches either <code>www.example.com</code> or <code>blog.example.com</code></p>
+</li>
+<li><p>Use <code>{http,https}://</code> to match both HTTP and HTTPS protocols (e.g., <code>{http,https}://api.example.com/**</code> matches both protocol variants)</p>
+</li>
+</ul>
+<div class="{note docutils">
+<p>The following domains are automatically skipped by the link checker and do not need to be added to error_rules:</p>
+<ul>
+<li><p><code>example.com</code>, <code>example.org</code>, <code>example.net</code> (and their <code>www.</code> variants) - Reserved for documentation per RFC 2606</p>
+</li>
+<li><p><code>linkedin.com</code>, <code>twitter.com</code>, <code>medium.com</code>, <code>wikipedia.org</code> - Block automated access from CI environments</p>
+</li>
+</ul>
+</div>
+<h3 id="fail-builds-with-broken-links">Fail builds with broken links</h3>
+<p>To fail CI when there are broken external links, combine <code>--check-links</code> with <code>--strict</code>:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">$</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> myst build<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>check-links</span><span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>strict</span></span></span></pre></div>
+</div>
+<p>Both flags are needed:</p>
+<ul>
+<li><p><code>--check-links</code> checks every external link and reports broken ones in the build log, but on its own does not cause the build to fail.</p>
+</li>
+<li><p><code>--strict</code> exits non-zero on any errors reported during the build.</p>
+</li>
+</ul>
+<p>Together they will cause a build to fail if any links are broken.</p>
+<h4 id="ignore-specific-urls">Ignore specific URLs</h4>
+<p>To skip some URL patterns (e.g. if you know they are flaky), add those URLs as <code>keys</code> under the <code>link-resolves</code> rule in your <code>myst.yml</code> with <code>severity: ignore</code>.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">error_rules</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">rule</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">link-resolves</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">severity</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">ignore</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">keys</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>{http,https}://legacy-api.mysite.com/**<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span>
+<span class="hl-source hl-yaml">        <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>{http,https}://staging.mysite.com/**<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span></pre></div>
+</div>
+<p>The <code>keys</code> values support glob patterns - see <a class="reference internal" href="#pattern-matching-in-keys">Pattern Matching in Keys</a> above.</p>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>Omitting <code>severity:</code> has the same effect as <code>severity: ignore</code></p>
+<p>Entries listed under <code>error_rules</code> default to <code>severity: ignore</code> (see <a class="reference internal" href="#setting-error-rules">the error rules section</a>). Setting it explicitly makes the intent obvious at a glance.</p>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="frontmatter.html">&larr; Content frontmatter options</a>
+        <a class="next" href="table-of-contents.html">Table of Contents &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

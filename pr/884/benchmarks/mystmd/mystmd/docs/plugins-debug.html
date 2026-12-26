@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Debug plugins — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="plugins.html">Plugins</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Plugins"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="plugins.html#overview-of-a-plugin">Overview of a Plugin</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="plugins.html#write-a-plugin">Write a Plugin</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="plugins.html#package-and-distribute-plugins">Package and distribute plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="plugins.html#use-plugins-in-your-myst-project">Use plugins in your MyST project</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Use plugins in your MyST project"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="javascript-plugins.html">JavaScript Plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-distribute.html">Package and distribute plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="executable-plugins.html">Write plugins in other languages</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="widgets.html">Widgets</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="plugins-debug.html">Debug plugins</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Debug plugins"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="plugins-debug.html#debug-mode">Debug mode</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="plugins-debug.html#use-console-log-to-debug-javascript-plugins">Use console.log to debug JavaScript plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="plugins-debug.html#debug-executable-plugins-by-printing-to-stderr">Debug executable plugins by printing to stderr</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-ast.html">Generate MyST AST with Plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-dry.html">Reusable and custom document elements with plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-reference.html">Plugin API reference</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="widgets.html">&larr; Widgets</a>
+        <a class="next" href="plugins-ast.html">Generate MyST AST with Plugins &rarr;</a>
+      </nav>
+      
+      <h1 id="debug-plugins">Debug plugins</h1>
+<p>This section describes a few ways to debug MyST plugins.</p>
+<h2 id="debug-mode">Debug mode</h2>
+<p>You can run MyST in <strong>debug mode</strong> to print a lot more information about what happens under the hood.
+This is useful for printing status messages in your plugins for debugging purposes.</p>
+<p><strong>To run MyST in debug mode</strong>, use the <code>--debug</code> flag like so:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">$</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> myst<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>debug</span> start</span></span></pre></div>
+</div>
+<a id="use-consolelog-to-debug-javascript-plugins"></a>
+<h2 id="use-console-log-to-debug-javascript-plugins">Use <code>console.log</code> to debug JavaScript plugins</h2>
+<p>The easiest way to debug your MyST plugin is to use <code>console.log</code> statements in JavaScript to print the contents of variables in your plugin.
+This allows you to inspect things at build time.</p>
+<p>For example, if you put the following in the <code>run(data)</code> function of a directive, it will show you the metadata in <code>data</code> as part of the output of <code>myst build</code> or <code>myst start</code>.</p>
+<div class="highlight-javascript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-js"><span class="hl-meta hl-function-call hl-method hl-js"><span class="hl-support hl-type hl-object hl-console hl-js">console</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-support hl-function hl-console hl-js">log</span><span class="hl-meta hl-group hl-js"><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-variable hl-other hl-readwrite hl-js">data</span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></pre></div>
+</div>
+<p>Make sure to <a class="reference internal" href="#debug-mode">run MyST in debug mode</a>.</p>
+<p>You should see the contents of <code>data</code> printed in your MyST build log.</p>
+<h3 id="show-the-full-depth-of-a-myst-object-in-javascript-logs">Show the full depth of a MyST object in JavaScript logs</h3>
+<p><code>console.log</code> will only show you the first layer of depth, but you may want to inspect <em>all</em> layers of a MyST object or AST node.
+This command will display all layers of an AST node at once:</p>
+<div class="highlight-javascript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-js"><span class="hl-meta hl-function-call hl-method hl-js"><span class="hl-support hl-type hl-object hl-console hl-js">console</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-support hl-function hl-console hl-js">dir</span><span class="hl-meta hl-group hl-js"><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-variable hl-other hl-readwrite hl-js">node</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span> <span class="hl-meta hl-mapping hl-key hl-js">depth</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-constant hl-language hl-null hl-js">null</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-mapping hl-key hl-js">colors</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-constant hl-language hl-boolean hl-true hl-js">true</span> <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></pre></div>
+</div>
+<h2 id="debug-executable-plugins-by-printing-to-stderr">Debug executable plugins by printing to <code>stderr</code></h2>
+<p>Executable plugins are more complex to debug because of the need to send data back and forth with the MyST build process.
+Because MyST relies on reading <code>stdout</code> to retrieve the output of an executable plugin, we cannot debug with normal print statements.</p>
+<p>Instead, print to <code>stderr</code>, which will still be displayed in MyST when run under <a class="reference internal" href="#debug-mode">debug mode</a>.</p>
+<p>For example, here’s how you’d print to <code>stderr</code> in Python:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">A message to stderr.<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">file</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">stderr</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+<p>Or if you wanted to prettify the output of a MyST object (e.g. in a directive) you could use a module like <a href="https://docs.python.org/3/library/pprint.html">pretty print</a>.</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">pprint</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">pprint</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pprint</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">data</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">stream</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">stderr</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+<p>This will show up in your MyST build if you <a class="reference internal" href="#debug-mode">run MyST in debug mode</a>.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="widgets.html">&larr; Widgets</a>
+        <a class="next" href="plugins-ast.html">Generate MyST AST with Plugins &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

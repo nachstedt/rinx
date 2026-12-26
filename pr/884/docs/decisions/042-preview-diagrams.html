@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>42. The preview draws diagrams with PlantUML’s JavaScript build — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 42. Diagrams in the preview"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="042-preview-diagrams.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="042-preview-diagrams.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="042-preview-diagrams.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="042-preview-diagrams.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="042-preview-diagrams.html#alternatives-considered">Alternatives considered</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="041-dependency-quick-fix.html">&larr; 41. A quick fix adding the missing deps entry</a>
+        <a class="next" href="043-directive-table.html">43. The directives are a table, and one reader splits every block &rarr;</a>
+      </nav>
+      
+      <h1 id="the-preview-draws-diagrams-with-plantuml-s-javascript-build">42. The preview draws diagrams with PlantUML’s JavaScript build</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>The build compiles every diagram with the PlantUML jar, in a per-document
+action after rendering (ADR-012 §4), and the page links the SVG as
+<code>_images/&lt;hash&gt;.svg</code>. The language server compiles nothing: ADR-038 §9 keeps
+the JVM out of the editor, for its start-up time and for the Java an editor
+user may not have. Up to roadmap #24 the preview therefore showed a broken
+image for every diagram, and nothing at all for a diagram that could not be
+expanded.</p>
+<p>Roadmap #24 put a diagram’s <em>template</em> errors in the editor: an unknown entity,
+a <code>filter()</code> the build cannot evaluate, an unknown <code>:config:</code>, an empty
+result, and a Jinja mistake, now placed on its own line of the template. Only
+<code>rinx_uml</code> can find those, and it needs no JVM. A PlantUML <em>syntax</em> error is a
+different thing: only PlantUML can find it, and the build finds it when its
+compile action exits non-zero.</p>
+<p>Two questions followed. Can the preview show the picture without a JVM? And
+can the editor report a syntax error?</p>
+<h2 id="decision">Decision</h2>
+<h3 id="the-webview-draws-the-picture">The webview draws the picture</h3>
+<p>PlantUML publishes <code>@plantuml/core</code>: its own engine compiled to JavaScript
+with TeaVM, with Graphviz (Viz.js) as WebAssembly, MIT-licensed from 1.2026.6
+on. The VS Code extension depends on it, pinned to the version the build’s
+jar is (<code>MODULE.bazel</code>’s <code>plantuml_jar</code>, 1.2026.8), and
+<code>scripts/copy-plantuml.mjs</code> copies what drawing needs into <code>dist/plantuml/</code>
+when the extension is bundled: the engine, Graphviz, and the themes and icons
+it reads as globals, with its licence. The 1.8 MB of emoji and the demo pages
+are left out. The VSIX grows by 1.7 MB.</p>
+<p>The server puts each diagram’s expanded PlantUML text in the picture’s place,
+as <code>&lt;pre class="plantuml-source" data-rinx-plantuml&gt;</code>. It does so under
+<code>rinx_renderer::DiagramPictures::Source</code>, which <code>PageAssets</code> carries next to
+#23’s <code>ImageLocator</code>. The preview passes it exactly when the request names a
+<code>resourceRoot</code>, so a request without one still gets the build’s own page,
+which the parity test compares. The renderer still runs nothing and knows no
+address. A diagram that could not be expanded shows the build’s warning in
+its place, quoting the template, where the build’s page shows nothing.</p>
+<p>The page loads the engine from the extension (<code>diagrams.ts</code>), and a drawer
+replaces each <code>pre</code> with the picture. It draws one text at a time, because
+drawing is asynchronous. It keeps each result by its text, so a page swapped
+in after every pause in typing redraws only what changed. Any other reader of
+the page, such as a client without the script, sees the text.</p>
+<h3 id="a-syntax-error-shows-in-the-picture-not-in-the-problems-list">A syntax error shows in the picture, not in the problems list</h3>
+<p>PlantUML answers a syntax error as the jar does, with a picture of the error
+naming its line (<code>Syntax Error?</code>). That picture is what the preview shows, so
+the author sees PlantUML’s own words, from PlantUML’s own code. The editor
+does not underline it: the server, which publishes diagnostics, never runs the
+engine. How to change that is left open (see Consequences).</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>No JVM runs, in the server or the extension, and the server is unchanged
+but for the markup. ADR-038 §9 holds.</p>
+</li>
+<li><p>The engine lays a diagram out with Graphviz. The build uses ELK
+(<code>-Playout=elk</code>, ADR-012 §8), so a picture in the preview may be arranged
+differently from the published one. Its content does not differ.</p>
+</li>
+<li><p>Only VS Code draws diagrams. The other editors have no preview at all.</p>
+</li>
+<li><p>A new PlantUML version needs the extension’s pin raised with the build’s.
+If the two drift apart, the preview may accept text the build refuses, or
+the other way round.</p>
+</li>
+<li><p>PlantUML’s standard library (<code>!include &lt;C4/C4_Context&gt;</code>, the sprite sets)
+is not in the package; the engine fetches it from an address the page would
+have to name, so a diagram including it does not draw in the preview.</p>
+</li>
+<li><p>A syntax error reaches the problems list only through more work. The
+options are a jar the client grants, as <code>conf.py</code>’s interpreter is granted
+(ADR-038 §4, which would amend §9), a Rust reimplementation once one is
+mature, or the extension running the engine and reporting back. Each would
+map PlantUML’s line back to the document through the template’s position
+(<code>Uml::template_span</code>).</p>
+</li>
+</ul>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<ul>
+<li><p><strong>Show the text alone.</strong> Correct, and no larger VSIX, but an author
+writing a diagram wants to see it. This was the first plan for #24, and the
+text is still what a client without the script shows.</p>
+</li>
+<li><p><strong>Run the jar in the server, given one.</strong> Exact, ELK included. But it
+needs Java and a JVM per compile, or a long-running one. It contradicts
+ADR-038 §9, and it would serve only the users who configure it.</p>
+</li>
+<li><p><strong>A Rust reimplementation in the server.</strong> <code>plantuml-little</code> is the most
+complete one, but it matches upstream only as of 1.2026.2, has few users and
+two maintainers, and links a native Graphviz that the hermetic Bazel build
+and the release binaries (#39) would both have to carry. <code>puml</code> and
+<code>plantuml.rs</code> are partial. A reimplementation would also accept and refuse
+text differently from the jar the build runs, which the parity promise
+(ADR-038) forbids for anything the editor reports.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="041-dependency-quick-fix.html">&larr; 41. A quick fix adding the missing deps entry</a>
+        <a class="next" href="043-directive-table.html">43. The directives are a table, and one reader splits every block &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

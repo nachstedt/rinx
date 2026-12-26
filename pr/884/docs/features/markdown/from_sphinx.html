@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coming from Sphinx — rinx</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../version_switcher.js"></script>
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="../index.html">Features</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Features"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="../text/index.html">Text</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../tables/index.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../code/index.html">Code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../media/index.html">Images, diagrams and formulas</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../links/index.html">Links and references</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../boxes/index.html">Boxes and buttons</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../structure/index.html">Structure</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../domains/index.html">Describing code</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="index.html">Markdown</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Markdown"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="index.html#adding-a-markdown-page">Adding a Markdown page</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="index.html#together-with-restructuredtext">Together with reStructuredText</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="index.html#what-you-have-to-turn-on">What you have to turn on</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="index.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="text.html">Text and blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="directives.html">Directives and roles</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="links.html">Links and targets</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="extensions.html">Optional syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="other_text.html">Includes and reStructuredText</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="from_sphinx.html">Coming from Sphinx</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Coming from Sphinx"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="from_sphinx.html#settings">Settings</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="from_sphinx.html#settings-that-rinx-does-not-have">Settings that rinx does not have</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="from_sphinx.html#what-to-check-first">What to check first</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../problems/index.html">When something is wrong</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../search.html">Search</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../decisions/index.html">Decision records</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="other_text.html">&larr; Includes and reStructuredText</a>
+        <a class="next" href="../problems/index.html">When something is wrong &rarr;</a>
+      </nav>
+      
+      <a id="markdown-from-sphinx"></a>
+<h1 id="coming-from-sphinx">Coming from Sphinx</h1>
+<p>The pages of a project with MyST-Parser stay as they are. In the directory with your
+<code>conf.py</code>, run:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">rinx</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> init<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>from-sphinx</span> .</span></span></pre></div>
+</div>
+<p>It writes the <a href="../../getting_started.html#init-from-sphinx">build files</a>: a library with your <code>.md</code> and <code>.rst</code>
+documents and all files that they read, show or link to, and a <code>rinx_parser.toml</code> with
+what <code>conf.py</code> says about Markdown. It names what <code>conf.py</code> says about Markdown that
+it cannot carry over, with the line. This page explains what it writes, and what is left for you.</p>
+<h2 id="settings">Settings</h2>
+<p>The names are the same, without <code>myst_</code> in front, and they stand under <code>[myst]</code>:</p>
+<table>
+<thead>
+<tr>
+<th><p>In <code>conf.py</code></p>
+</th>
+<th><p>In rinx</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>extensions = ["myst_parser"]</code></p>
+</td>
+<td><p>Nothing. rinx reads <code>.md</code> files by itself. Without it in <code>extensions</code>, <code>rinx init</code> leaves <code>.md</code> files out.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>source_suffix</code></p>
+</td>
+<td><p>Nothing. The end of the name decides: <code>.rst</code> or <code>.md</code>. Rename files that end otherwise, such as <code>.txt</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>myst_enable_extensions = ["deflist"]</code></p>
+</td>
+<td><p><code>enable_extensions = ["deflist"]</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>myst_heading_anchors = 3</code></p>
+</td>
+<td><p><code>heading_anchors = 3</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>myst_substitutions = {"a": "b"}</code></p>
+</td>
+<td><p><code>[myst.substitutions]</code>, with a line <code>a = "b"</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>myst_url_schemes = {"wiki": "…"}</code></p>
+</td>
+<td><p><code>[myst.url_schemes]</code>, with a line <code>wiki = "…"</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>myst_heading_slug_func</code></p>
+</td>
+<td><p><code>"github"</code>, <code>"gitlab"</code> or <code>"docutils"</code>. A Python function cannot be named.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>myst_sub_delimiters = ("|", "|")</code></p>
+</td>
+<td><p><code>sub_delimiters = ["|", "|"]</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>This <code>conf.py</code>:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">extensions</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">myst_parser<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">sphinx.ext.intersphinx<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst_enable_extensions</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">colon_fence<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">dollarmath<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">substitution<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst_heading_anchors</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst_dmath_double_inline</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-language hl-python">True</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst_substitutions</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">product<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">the *Acme* press<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span></pre></div>
+</div>
+<p>becomes this <code>rinx_parser.toml</code>, which the library names in <code>parse_config</code>:</p>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-begin hl-toml">[</span><span class="hl-meta hl-tag hl-table hl-toml"><span class="hl-entity hl-name hl-table hl-toml">myst</span></span><span class="hl-punctuation hl-definition hl-table hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">enable_extensions</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>colon_fence<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>dollarmath<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>substitution<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">heading_anchors</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-numeric hl-integer hl-toml">3</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">dmath_double_inline</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-begin hl-toml">[</span><span class="hl-meta hl-tag hl-table hl-toml"><span class="hl-entity hl-name hl-table hl-toml">myst</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">substitutions</span></span><span class="hl-punctuation hl-definition hl-table hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">product</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>the *Acme* press<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span></pre></div>
+</div>
+<p>The settings below <code>myst</code> in the front matter of a page need no change.</p>
+<h2 id="settings-that-rinx-does-not-have">Settings that rinx does not have</h2>
+<p><code>rinx init</code> leaves them out and says so, unless they have MyST-Parser’s default. In a <code>rinx_parser.toml</code>, they fail the build with
+the reason, so that you do not miss them:</p>
+<table>
+<thead>
+<tr>
+<th><p>In <code>conf.py</code></p>
+</th>
+<th><p>Why not, or what instead</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>myst_commonmark_only</code>, <code>myst_gfm_only</code></p>
+</td>
+<td><p>A page could use nothing of rinx without directives and roles.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>myst_ref_domains</code></p>
+</td>
+<td><p>Not needed: a link that could mean several things is reported with the roles that tell them apart.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>myst_html_meta</code></p>
+</td>
+<td><p>rinx writes no <code>&lt;meta&gt;</code> elements of your own.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>myst_footnote_sort</code>, <code>myst_footnote_transition</code></p>
+</td>
+<td><p>rinx has no footnotes yet.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>myst_words_per_minute</code></p>
+</td>
+<td><p>rinx counts no words.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>myst_update_mathjax</code>, <code>myst_mathjax_classes</code></p>
+</td>
+<td><p>Formulas become MathML, which needs no MathJax.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>suppress_warnings = ["myst.…"]</code>, <code>myst_suppress_warnings</code></p>
+</td>
+<td><p>Write a comment <code>% noqa: code</code> above the block, see <a class="reference internal" href="text.html#comments">Comments</a>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>myst_highlight_code_blocks</code>, <code>myst_inventories</code></p>
+</td>
+<td><p>Only for MyST-Parser without Sphinx. For links into other sites, see <a href="../../intersphinx.html#intersphinx">Linking between documentation sites</a>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>The extensions <code>fieldlist</code> and <code>section_ref</code> are refused as well.</p>
+<h2 id="what-to-check-first">What to check first</h2>
+<ol class="arabic period">
+<li><p>Remove the footnotes. rinx shows them as you wrote them, and reports each.</p>
+</li>
+<li><p>Look for lists of fields, such as <code>:param x:</code>. rinx shows them as text.</p>
+</li>
+<li><p>When a page names a new file later, add it to the library: one it links to in
+<code>downloads</code>, one it shows in <code>images</code>, and one it includes in <code>parse_data</code>.</p>
+</li>
+<li><p>Build. What is different is reported with the file and the line. <a href="../../diagnostics.html#diagnostics">Diagnostic codes</a>
+explains every code.</p>
+</li>
+<li><p>Set <code>strict_links = True</code> on the site when no warning about a link is left.</p>
+</li>
+</ol>
+<p>With MyST-NB (<code>myst_nb</code>), rinx reads your <code>.md</code> pages as MyST Markdown. It runs no code
+cells and reads no notebooks (<code>.ipynb</code>).</p>
+<p><a href="../../compatibility.html#compatibility-myst">MyST Markdown</a> lists everything that is different.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="other_text.html">&larr; Includes and reStructuredText</a>
+        <a class="next" href="../problems/index.html">When something is wrong &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

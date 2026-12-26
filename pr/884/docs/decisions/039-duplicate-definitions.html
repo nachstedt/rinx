@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>39. A definition claimed twice defines nothing — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 39. Duplicate definitions"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="039-duplicate-definitions.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="039-duplicate-definitions.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="039-duplicate-definitions.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="039-duplicate-definitions.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="039-duplicate-definitions.html#alternatives-considered">Alternatives considered</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="038-language-server.html">&larr; 38. A language server, for rinx projects and plain Sphinx ones</a>
+        <a class="next" href="040-rst-prolog.html">40. rst_prolog and rst_epilog &rarr;</a>
+      </nav>
+      
+      <h1 id="a-definition-claimed-twice-defines-nothing">39. A definition claimed twice defines nothing</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>Several documents can define the same name: a label, a glossary term, an
+equation label, a domain object, an entity id. Sphinx warns (“duplicate
+label %s, other instance in %s”, “duplicate object description of %s, other
+instance in %s, use :no-index: for one of them”) and keeps whichever
+definition it read <strong>last</strong>. Until now rinx did the same without the
+warning for most of these: <code>ProjectIndex::merge</code> extended its maps, so the
+last document merged won, and only entity ids and glossary terms were
+reported — as “the latter definition wins”.</p>
+<p>“Last” is the order of the index action’s <code>--inputs</code>, or of the documents an
+editor happens to have analysed. The language server (ADR-038, roadmap #4)
+folds a per-document map in whatever order edits arrive, so the same project
+would resolve a reference to one definition in the build and to the other in
+the editor. A result must not depend on the order its inputs arrive in.</p>
+<p>Measured before the change, CPython’s docs held 33 domain objects described in
+two documents and one external hyperlink name with different URLs per page.
+All of them were artefacts of other bugs — <code>:noindex:</code> ignored (#259), wrapped
+signatures split into junk names, external targets indexed project-wide
+(#261) — and are gone; neither benchmark corpus defines anything twice now.</p>
+<h2 id="decision">Decision</h2>
+<ol class="arabic period">
+<li><p><strong>A name claimed by two or more documents defines nothing.</strong> The merge
+removes it from its family’s map and records every claimant in
+<code>ProjectIndex::ambiguous_definitions</code> (<code>rinx_index::AmbiguousDefinitions</code>),
+one map per family, since each family is its own namespace. The merge rule
+is a union of claimants per key — commutative and associative — so any
+order of documents gives a byte-identical index. A definition from the
+document already holding the key <em>replaces</em> it: that is a fresh analysis
+of the same document (the live preview), not a second claimant. A domain
+object is keyed by name and object type, so a function and a class of one
+name do not contest each other, and neither do two glossary terms that
+differ in case (ADR 051).</p>
+</li>
+<li><p><strong>Every claimant is warned, each naming the others</strong>, under a code naming
+the construct: <code>target.duplicate-name</code>, <code>glossary.duplicate-term</code>,
+<code>object.duplicate-description</code> (advising <code>:no-index:</code>, as Sphinx does),
+<code>math.duplicate-label</code> and <code>entity.duplicate-id</code>. A contested entity id
+also contests its <code>:ref:</code> target and is reported once, as the entity.
+The warnings have no position: what is wrong is the existence of another
+definition, in another file.</p>
+</li>
+<li><p><strong>A reference to a contested name is <code>link.ambiguous-target</code></strong>, naming the
+claimants, from every role that resolves through these families (<code>:ref:</code>,
+<code>:term:</code>, <code>:eq:</code>, <code>:numref:</code>, domain roles, <code>:option:</code>, entity roles,
+<code>:any:</code>). It is never looked up in another site’s inventory instead: this
+site does define the name, twice, and linking elsewhere would hide that.</p>
+</li>
+<li><p><strong>A named reference (<code>name_</code>) still reaches its own document’s label</strong>
+when another document defines the label too. It resolves within its
+document only, as in docutils (#261), so the clash is not its
+concern.</p>
+</li>
+<li><p><strong>The accumulated lists are put in document order</strong> after the fold:
+general-index entries by document (each document’s own in written order),
+redirects sorted. They were the remaining input-order dependence in the
+index.</p>
+</li>
+</ol>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>The build and the language server agree on every resolution, whatever
+order documents arrive in; the server’s per-document fold can be checked
+against <code>build_project_index</code> byte for byte.</p>
+</li>
+<li><p>A project that relied on “last wins” now gets warnings and broken links
+where Sphinx linked silently to one definition. That is deliberate: the
+author is told which documents to settle between.</p>
+</li>
+<li><p>The serialized index gains a field only when something is contested.</p>
+</li>
+<li><p>Within one document, an explicit target name defined twice defines
+nothing either (#260). <code>rinx_ast::duplicate_explicit_targets</code> decides which
+names that is for every phase — a label, an inline target, a <code>:name:</code>, an
+entity id, an external target and an embedded <code>`text &lt;url&gt;`_</code> share docutils’ one
+namespace, and one URL repeated under one name is no clash. The parse
+reports <code>target.duplicate-name</code> at each later definition, where the
+editor shows it; the analysis records the name as contested with its
+document the one claimant, so <code>:ref:</code> reports <code>link.ambiguous-target</code> as for
+a cross-document clash, and the index phase does not warn a second time.
+The renderer writes the name’s anchor <code>id</code> once.
+A label chained to the target below it (<code>.. _a:</code> above <code>.. _b: url</code>) is
+compared as the label it is written as, before it takes that destination, as
+in docutils: giving <code>a</code> the same URL elsewhere is a clash. An alias of one of
+the document’s own places is a <code>:ref:</code> target, as in Sphinx, so two documents
+defining one contest it like any label.</p>
+</li>
+<li><p>So do a glossary term, an equation label, a domain object and an entity id
+defined twice in one document (#479). The indexing walk records every
+definition under the key the index names it by (<code>DefinitionSpans</code>), after
+scope qualification and <code>:no-index:</code>, and a key recorded twice is
+contested by its document alone. Several signatures of one name in one
+directive are one definition, as in Sphinx’s <code>ObjectDescription.run</code>. A
+domain object’s key needs <code>rinx_scope</code>, which the parser may not depend on.
+So the warnings, at each later definition under the family’s code, come
+from <code>rinx_analyzer::report_duplicate_definitions</code>, which <code>rinx parse</code> and
+the language server both call with the parse’s source map. The index
+phase warns only about a name several documents claim. A later definition
+renders without the anchor <code>id</code>, except that an entity type’s template gets
+a numbered one (<code>entity-REQ_001-1</code>, as docutils numbers a taken id): it may
+write <code>id="{{ anchor }}"</code> and links to it unconditionally, so an empty value
+would leave the page invalid.</p>
+</li>
+</ul>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<ul>
+<li><p><strong>Keep Sphinx’s last-wins.</strong> Rejected: “last” is an accident of input
+order, and the editor and the build would disagree.</p>
+</li>
+<li><p><strong>First-wins in path order.</strong> Deterministic, but arbitrary: a rename of an
+unrelated file could move a link, and the author is not told.</p>
+</li>
+<li><p><strong>Resolve to the definition nearest the referencing document.</strong> No rule
+for “nearest” survives a large project, and it still hides the clash.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="038-language-server.html">&larr; 38. A language server, for rinx projects and plain Sphinx ones</a>
+        <a class="next" href="040-rst-prolog.html">40. rst_prolog and rst_epilog &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

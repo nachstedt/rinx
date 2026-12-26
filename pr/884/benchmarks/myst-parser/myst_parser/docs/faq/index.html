@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ — MyST Parser</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">MyST Parser</h2>
+        
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../intro.html">🚀 Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../live-preview.html">⚡ Live Preview</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">✏️ Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../syntax/typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/admonitions.html">Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/images_and_figures.html">Images and figures</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/code_and_apis.html">Source code and APIs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/cross-referencing.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/math.html">Math and equations</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📚 Guides</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../configuration.html">Configuration</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/organising_content.html">Organising content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/optional.html">Syntax Extensions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/roles-and-directives.html">Roles and Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../docutils.html">Single Page Builds</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="index.html">FAQ</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle FAQ"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="index.html#how-tos">How-tos</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="index.html#disable-markdown-syntax-for-the-parser">Disable Markdown syntax for the parser</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="index.html#common-errors-and-questions">Common errors and questions</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📖 Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../develop/_changelog.html">Changelog</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/index.html">Contribute</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/reference.html">Syntax tokens</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/background.html">Background</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../apidocs/index.html">API reference</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="../docutils.html">&larr; Single Page Builds</a>
+        <a class="next" href="../develop/_changelog.html">Changelog &rarr;</a>
+      </nav>
+      
+      <a id="myst-sphinx"></a>
+<h1 id="faq">FAQ</h1>
+<h2 id="how-tos">How-tos</h2>
+<p>These sections describe some common scenarios and use-cases for writing MyST with Sphinx.</p>
+<a id="howto-include-rst"></a>
+<h3 id="include-rst-files-into-a-markdown-file">Include rST files into a Markdown file</h3>
+<p>As explained in <a class="reference internal" href="../syntax/roles-and-directives.html#syntax-directives-parsing">this section</a>, all MyST directives will parse their content as Markdown.
+Therefore, using the conventional <code>include</code> directive, will parse the file contents as Markdown:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{include} snippets/include-md.md</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<p>Hallo I’m from a Markdown file, <a class="reference internal" href="#howto-autodoc">with a reference</a>.</p>
+<p>To include rST, we must first “wrap” the directive in the <a class="reference internal" href="../syntax/roles-and-directives.html#syntax-directives-parsing">eval-rst directive</a>:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{eval-rst}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">.. include:: snippets/include-rst.rst</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<p>Hallo I’m from an rST file, <a href="index.html#howto-autodoc">with a reference</a>.</p>
+<a id="howto-include-md"></a>
+<h3 id="include-markdown-files-into-an-rst-file">Include Markdown files into an rST file</h3>
+<p>To include a MyST file within a ReStructuredText file, we can use the <code>parser</code> option of the <code>include</code> directive:</p>
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> include<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> include.md</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>parser<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> myst_parser.<span class="hl-meta hl-link hl-reference"><span class="hl-string hl-other hl-link hl-title hl-restructuredtext">sphinx</span><span class="hl-punctuation hl-definition hl-link hl-restructuredtext">_</span></span></span></span></pre></div>
+</div>
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<p>The <code>parser</code> option requires <code>docutils&gt;=0.17</code></p>
+</div>
+<h3 id="use-myst-in-jupyter-notebooks">Use MyST in Jupyter Notebooks</h3>
+<p>The <a href="https://myst-nb.readthedocs.io">MyST-NB</a> tool provides a Sphinx extension for parsing <strong>Jupyter Notebooks written with MyST Markdown</strong>. It includes features like automatically executing notebooks during documentation builds, storing notebook cell outputs in order to insert them elsewhere in your documentation, and more. See the <a href="https://myst-nb.readthedocs.io">MyST-NB documentation</a> for more information.</p>
+<a id="howto-include-readme"></a>
+<h3 id="include-a-file-from-outside-the-docs-folder-like-readme-md">Include a file from outside the docs folder (like <a href="http://README.md">README.md</a>)</h3>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../syntax/organising_content.html#organising-content-include">Inserting other documents directly into the current document</a></p>
+</div>
+<p>You can include a file, including one from outside the project using e.g.:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{include} ../README.md</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<p><strong>However</strong>, including a file will not usually resolve local links correctly, like <code>![](my-image.png)</code>, since it treats the text as if it originated from the “including file”.</p>
+<p>As of myst-parser version 0.12.7, a new, experimental feature has been added to resolve such links.
+You can now use for example:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Source:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{literalinclude} ../../example.md</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:language: md</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Included:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{include} ../../example.md</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:relative-docs: docs/</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:relative-images:</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<p>Source:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Used in how-to</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">docs/faq/index.md</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-begin hl-markdown">![</span></span><span class="hl-meta hl-image hl-inline hl-description hl-markdown">alt</span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-end hl-markdown">]</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-image hl-markdown">docs/_static/logo-wide.svg</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+<p>Included:</p>
+<p><a class="reference internal" href="index.html">Used in how-to</a>
+<img src="../../../_images/myst_parser/docs/_static/logo-wide.svg" alt="alt" /></p>
+<p>The include here attempts to re-write local links, to reference them from the correct location!
+The <code>relative-docs</code> must be given the prefix of any links to re-write, to distinguish them from sphinx cross-references.</p>
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<p>The current functionality only works for Markdown style images and links.</p>
+<p>If you encounter any issues with this feature, please don’t hesitate to report it.</p>
+</div>
+<a id="howto-autodoc"></a>
+<h3 id="use-sphinx-ext-autodoc-in-markdown-files">Use <code>sphinx.ext.autodoc</code> in Markdown files</h3>
+<p>See <a class="reference internal" href="../syntax/code_and_apis.html#syntax-apis">Documenting whole APIs</a> for this information.</p>
+<a id="howto-autosectionlabel"></a>
+<h3 id="automatically-create-targets-for-section-headers">Automatically create targets for section headers</h3>
+<div class="versionadded">
+  <p class="versionmodified added"><span class="versionmodified-label">New in version 0.13.0:</span></p>
+<p>See <a class="reference internal" href="../syntax/cross-referencing.html#syntax-implicit-targets">Implicit targets</a> for this information.</p>
+</div>
+<h3 id="suppress-warnings">Suppress warnings</h3>
+<p>See <a class="reference internal" href="../configuration.html#myst-warnings">Build Warnings</a> for this information.</p>
+<h3 id="sphinx-specific-page-front-matter">Sphinx-specific page front matter</h3>
+<p>Sphinx intercepts front matter and stores them within the global environment
+(as discussed in the <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/field-lists.html" title="(in Sphinx v9.3.0)">sphinx documentation</a>).
+There are certain front-matter keys (or their translations) that are also recognised specifically by docutils and parsed to inline Markdown:</p>
+<ul>
+<li><p><code>author</code></p>
+</li>
+<li><p><code>authors</code></p>
+</li>
+<li><p><code>organization</code></p>
+</li>
+<li><p><code>address</code></p>
+</li>
+<li><p><code>contact</code></p>
+</li>
+<li><p><code>version</code></p>
+</li>
+<li><p><code>revision</code></p>
+</li>
+<li><p><code>status</code></p>
+</li>
+<li><p><code>date</code></p>
+</li>
+<li><p><code>copyright</code></p>
+</li>
+<li><p><code>dedication</code></p>
+</li>
+<li><p><code>abstract</code></p>
+</li>
+</ul>
+<p>A classic use-case is to specify ‘orphan’ documents, that are not specified in any toctrees.
+For example, inserting the following syntax at the top of a page will cause Sphinx to treat it as an orphan page:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-separator hl-thematic-break hl-markdown"><span class="hl-punctuation hl-definition hl-thematic-break hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">orphan: true</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-heading hl-2 hl-setext hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-setext hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is an orphan document, not specified in any toctrees.</span></span></pre></div>
+</div>
+<h3 id="migrate-pre-existing-rst-into-myst">Migrate pre-existing rST into MyST</h3>
+<p>If you’ve already got some reStructuredText files that you’d like to convert into MyST Markdown, try the <a href="https://github.com/executablebooks/rst-to-myst"><code>rst-to-myst</code></a> tool, which allows you to convert single rST files to MyST markdown documents.</p>
+<h2 id="disable-markdown-syntax-for-the-parser">Disable Markdown syntax for the parser</h2>
+<p>If you’d like to either enable or disable custom markdown syntax, use <code>myst_disable_syntax</code>.
+Anything in this list will no longer be parsed by the MyST parser.</p>
+<p>For example, to disable the <code>emphasis</code> in-line syntax, use this configuration:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst_disable_syntax</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">emphasis<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
+</div>
+<p>emphasis syntax will now be disabled. For example, the following will be rendered
+<em>without</em> any italics:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>emphasis is now disabled<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span></span></span></pre></div>
+</div>
+<p>For a list of all the syntax elements you can disable, see the <a class="reference external" href="https://markdown-it-py.readthedocs.io/en/latest/using.html" title="(in markdown-it-py)">markdown-it parser guide</a>.</p>
+<h2 id="common-errors-and-questions">Common errors and questions</h2>
+<p>These are common issues and gotchas that people may experience when using the MyST Sphinx extension.</p>
+<h3 id="what-markup-language-should-i-use-inside-directives">What markup language should I use inside directives?</h3>
+<p>If you need to parse content <em>inside</em> of another block of content (for example, the
+content inside a <strong>note directive</strong>), note that the MyST parser will be used for this
+nested parsing as well.</p>
+<h3 id="why-doesnt-my-role-directive-recognize-markdown-link-syntax">Why doesn’t my role/directive recognize markdown link syntax?</h3>
+<p>There are some roles/directives that <em>hard-code</em> syntax into
+their behavior. For example, many roles allow you to supply titles for links like so:
+<code>{role}`My title &lt;myref&gt;`</code>. While this looks like reStructuredText, the role may
+be explicitly expecting the <code>My title &lt;myref&gt;</code> structure, and so MyST will behave the same way.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="../docutils.html">&larr; Single Page Builds</a>
+        <a class="next" href="../develop/_changelog.html">Changelog &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
