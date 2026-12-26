@@ -78,6 +78,24 @@ fn parsed_and_read_back(document: &Path) -> (Document, Document) {
 }
 
 #[test]
+fn test_directives_in_markdown_read_back_as_they_were_parsed() {
+    // Given directives as Markdown writes them, one that is wrong and one in
+    // reStructuredText
+    let text = "````{admonition} *A*\n---\nclass: b\n---\n[c]\n\n[c]: https://d.org\n\n\
+                ```{list-table}\n* - a\n  - b\n```\n````\n\n> ```{none} d\n> :e: f\n> ```\n\n\
+                ```{eval-rst}\n.. py:function:: f(a)\n\n   *g*\n```\n";
+    let parsed = rinx_parser::parse("a.md", text, &ParseCtx::default()).document;
+    assert_eq!(parsed.nodes.len(), 3);
+
+    // When
+    let ast = serde_json::to_string(&parsed).expect("the document serializes");
+    let read_back: Document = serde_json::from_str(&ast).expect("the `.ast` deserializes");
+
+    // Then
+    assert_eq!(read_back, parsed);
+}
+
+#[test]
 fn test_every_corpus_document_reads_back_from_its_ast_as_it_was_parsed() {
     // Given
     let root = repository_root();

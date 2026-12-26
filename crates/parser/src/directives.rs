@@ -1,6 +1,7 @@
 //! Directive parsing: every directive, whatever syntax it is written in.
 //!
-//! [`rst_block`] reads a directive as reStructuredText writes it; [`dispatch`]
+//! [`rst_block`] reads a directive as reStructuredText writes it and
+//! [`fence_block`] as Markdown does; [`dispatch`]
 //! says what its name means and routes it by that. [`spec`] is the table of
 //! every directive this build implements by a fixed name — each one's spec
 //! lives in the module that parses it — and what [`dispatch`] matches a name's
@@ -71,6 +72,7 @@ mod entity_spec;
 mod entity_table;
 mod entity_update;
 mod error_node;
+mod fence_block;
 mod filter_option;
 mod glossary;
 mod grid;
@@ -104,6 +106,7 @@ mod uml;
 
 pub use dispatch::directive_spelling;
 pub use entity_spec::EntitySpec;
+pub(super) use fence_block::{FenceMarker, parse_fence_directive, read_fence_marker};
 // An RST comment is the same `.. ` explicit-markup construct as a directive,
 // and its body ends by exactly the same rule.
 pub(super) use rst_block::{collect_directive_body, opens_directive, try_parse_directive};

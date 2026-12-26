@@ -33,9 +33,16 @@ fn shortest_times(texts: &[String; 2]) -> [Duration; 2] {
     shortest
 }
 
+/// `text` written `count` times, with the number of the copy for the `#`
+/// of each `a#`.
+fn numbered(text: &str, count: usize) -> String {
+    let copy = |number: usize| text.replace("a#", &format!("a{number}"));
+    (0..count).map(copy).collect()
+}
+
 #[test]
 fn test_time_grows_with_the_length_of_the_text() {
-    // Given — what is repeated, and what stands once before it
+    // Given — what is repeated, `a#` numbered, and what stands once before it
     let cases = [
         ("refused links on one line", "", "[a](b) "),
         ("refused roles on several lines", "", "{a}`b`\n"),
@@ -72,13 +79,49 @@ fn test_time_grows_with_the_length_of_the_text() {
             "|a|\n|-|\n",
             "|b\\|c [d\\|e](f)|\n",
         ),
-        ("directives", "", "```{a}\nb\n```\n"),
+        ("unknown directives", "", "```{a}\nb\n```\n"),
+        ("directives", "", "```{note}\nb\n```\n"),
+        (
+            "directives defining a link each",
+            "",
+            "```{note}\n[a#]: /b\n[a#]\n```\n",
+        ),
+        (
+            "quoted directives defining a link each",
+            "",
+            "> ```{note}\n> [a#]: /b\n> ```\n",
+        ),
+        (
+            "directives in one another defining a link each",
+            "",
+            "````{note}\n[a#]: /b\n```{note}\n[ca#]: /b\n```\n````\n",
+        ),
+        ("options", "```{note}\n", ":a#: b\n"),
+        ("options in a block", "```{note}\n---\n", "a#: b\n"),
+        ("a folded value", "```{note}\n---\na: >\n", "  b\n\n"),
+        ("a value on many lines", "```{note}\n---\na: b\n", "  c\n"),
+        ("a quoted value", "```{note}\n---\na: \"", "\\n\\\n "),
+        ("comments among the options", "```{note}\n---\n", "# a\n"),
+        ("wrapped titles", "```{table} a\n", "b *c*\n"),
+        ("terms", "```{glossary}\n", "a#\n  b\n\n"),
+        ("rows", "```{list-table}\n", "* - a\n  - b\n"),
+        (
+            "blocks of reStructuredText",
+            "",
+            "```{eval-rst}\n.. |a#| replace:: b\n```\n",
+        ),
+        ("tabs in reStructuredText", "```{eval-rst}\n", "a\t*b*\n"),
+        (
+            "tabs in quoted reStructuredText",
+            "> ```{eval-rst}\n",
+            ">\ta\t:b:`c`\n",
+        ),
     ];
 
     for (name, before, repeated) in cases {
         let length = 1500 / repeated.len();
         let texts = [length, length * FACTOR as usize]
-            .map(|count| format!("{before}{}", repeated.repeat(count)));
+            .map(|count| format!("{before}{}", numbered(repeated, count)));
 
         // When
         let [short, long] = shortest_times(&texts);

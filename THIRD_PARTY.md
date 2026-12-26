@@ -132,6 +132,16 @@ Copyright (c) 2015 Vitaly Puzrin, Alex Kocharin, (c) 2021 Taneli Hukkinen, and
 Joyent, Inc. and other Node contributors). The notices are in
 `crates/markdown/LICENSE-markdown-it`, which the published crate contains.
 
+## MyST-Parser and PyYAML
+
+The reader of the options of a directive in Markdown
+(`crates/parser/src/directives/fence_block/`) is a Rust port of the one in
+[MyST-Parser](https://github.com/executablebooks/MyST-Parser) 5.2.1 (MIT,
+Copyright (c) 2020 ExecutableBookProject), itself adapted from
+[PyYAML](https://github.com/yaml/pyyaml) (MIT, Copyright (c) 2017-2021 Ingy döt
+Net, (c) 2006-2016 Kirill Simonov). The notices are in
+`crates/parser/LICENSE-myst-parser`, which the published crate contains.
+
 ## CommonMark specification examples
 
 `crates/markdown/tests/spec/` holds the examples of the
@@ -160,8 +170,8 @@ crate leaves them out.
 
 ## Test data of MyST-Parser
 
-`docutil_syntax_elements.md` and `tables.md` in `crates/parser/tests/myst/` are
-unchanged test fixtures of
+The files in `crates/parser/tests/myst/`, but for its `README.md`, are unchanged
+test fixtures of
 [MyST-Parser](https://github.com/executablebooks/MyST-Parser) 5.2.1 (MIT,
 Copyright (c) 2020 ExecutableBookProject). They are test data only: no binary
 contains them, and the published crate leaves them out.

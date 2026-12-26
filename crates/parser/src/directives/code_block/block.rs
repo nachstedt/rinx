@@ -74,7 +74,11 @@ pub(in crate::directives) fn parse_code_block(
 
     let options = parse_code_block_options(source, &invocation.options, diagnostics, ctx);
 
-    let content = invocation.content();
+    let content = if highlighter_keeps_blank_start(invocation.argument(0)) {
+        invocation.verbatim_content()
+    } else {
+        invocation.content()
+    };
     let content = apply_dedent(&content, options.dedent);
 
     let line_count = if content.is_empty() {
@@ -106,10 +110,46 @@ pub(in crate::directives) fn parse_code_block(
     })
 }
 
+/// Whether Sphinx shows the blank lines a block in `language` starts with, so
+/// that they are numbered: Pygments drops them, but Sphinx turns that off for
+/// the languages of its `lexer_classes`.
+///
+/// A block that names no language is taken to be in Sphinx's default, and one in
+/// a language Pygments does not know to be in one it does.
+fn highlighter_keeps_blank_start(language: &str) -> bool {
+    matches!(
+        language.trim().to_lowercase().as_str(),
+        "" | "default"
+            | "none"
+            | "py"
+            | "python"
+            | "py3"
+            | "python3"
+            | "pycon"
+            | "pycon3"
+            | "rest"
+            | "c"
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::super::test_support::{parse, parse_as};
+    use super::highlighter_keeps_blank_start;
     use rinx_ast::{CodeBlockSource, CodeLanguage, LanguageName};
+
+    #[test]
+    fn test_highlighter_keeps_blank_start_in_sphinx_own_lexers() {
+        // Given / When / Then
+        assert_eq!(
+            ["", "Python", "c", "none"].map(highlighter_keeps_blank_start),
+            [true; 4]
+        );
+        assert_eq!(
+            ["text", "bash", "rst"].map(highlighter_keeps_blank_start),
+            [false; 3]
+        );
+    }
 
     #[test]
     fn test_parse_code_block_keeps_the_body_verbatim() {

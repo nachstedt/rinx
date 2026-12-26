@@ -77,7 +77,7 @@ pub(crate) fn parse_doctest_directive(
     // The directive's line, for the diagnostics that are about the block
     // rather than about one option line.
     let block_span = invocation.span;
-    let content = invocation.content();
+    let content = invocation.verbatim_content();
     let content_lines: Vec<&str> = content.lines.iter().map(String::as_str).collect();
     let content_text = strip_common_indent(&content_lines);
 

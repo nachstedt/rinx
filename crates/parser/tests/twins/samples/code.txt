@@ -1,0 +1,245 @@
+Code, its files and the tests in it.
+
+%%% a code block
+.. code-block:: python
+   :caption: A *caption*
+   :name: code
+   :linenos:
+   :lineno-start: 3
+   :emphasize-lines: 1,3-4
+
+   def f():
+       # a comment
+
+       return 1
+   x = f()
+%%%
+```{code-block} python
+:caption: A *caption*
+:name: code
+:linenos:
+:lineno-start: 3
+:emphasize-lines: 1,3-4
+
+def f():
+    # a comment
+
+    return 1
+x = f()
+```
+
+%%% names and languages
+.. code:: rst
+
+   .. note:: *a*
+
+.. code-block::
+
+   no *language*
+
+.. highlight:: c
+   :linenothreshold: 5
+   :force:
+
+.. code-block::
+
+   int x;
+%%%
+```{code} rst
+.. note:: *a*
+```
+
+```{code-block}
+no *language*
+```
+
+```{highlight} c
+:linenothreshold: 5
+:force:
+```
+
+```{code-block}
+int x;
+```
+
+%%% dedent
+.. code-block:: text
+   :dedent: 2
+
+     two
+       four
+%%%
+```{code-block} text
+:dedent: 2
+
+  two
+    four
+```
+
+%%% a file of code
+.. literalinclude:: a.py
+   :language: python
+   :lines: 2
+   :caption:
+
+.. literalinclude:: missing.py
+%%%
+```{literalinclude} a.py
+:language: python
+:lines: 2
+:caption:
+```
+
+```{literalinclude} missing.py
+```
+
+%%% a fence of backticks shows one of tildes
+.. code-block:: md
+
+   ~~~{note}
+   text
+   ~~~
+%%%
+```{code-block} md
+~~~{note}
+text
+~~~
+```
+
+%%% doctests
+.. testsetup:: group
+
+   import a
+
+.. testcleanup::
+
+   pass
+
+.. doctest:: group
+   :pyversion: > 3.3
+   :hide:
+
+   >>> 1 + 1
+   2
+
+.. testcode::
+
+   print(1)
+
+.. testoutput::
+   :options: +ELLIPSIS
+
+   1
+%%%
+```{testsetup} group
+import a
+```
+
+```{testcleanup}
+pass
+```
+
+```{doctest} group
+:pyversion: "> 3.3"
+:hide:
+
+>>> 1 + 1
+2
+```
+
+```{testcode}
+print(1)
+```
+
+```{testoutput}
+:options: +ELLIPSIS
+
+1
+```
+
+%%% math
+.. math::
+   :label: eq
+
+   a = b \\
+   c = d
+
+.. math:: x^2
+
+.. math::
+   :nowrap:
+
+   \begin{eqnarray}
+      y
+   \end{eqnarray}
+%%%
+```{math}
+:label: eq
+
+a = b \\
+c = d
+```
+
+```{math} x^2
+```
+
+```{math}
+:nowrap:
+
+\begin{eqnarray}
+   y
+\end{eqnarray}
+```
+
+%%% diagrams
+.. uml::
+   :caption: A *diagram*
+   :align: left
+
+   @startuml
+   A -> B
+     note right: x
+   @enduml
+
+.. plantuml:: a.puml
+
+.. entity-diagram::
+
+   A -> B
+%%%
+```{uml}
+:caption: A *diagram*
+:align: left
+
+@startuml
+A -> B
+  note right: x
+@enduml
+```
+
+```{plantuml} a.puml
+```
+
+```{entity-diagram}
+A -> B
+```
+
+%%% an example of reStructuredText
+.. rst-example:: A *title*
+   :output-prefix: Becomes
+   :emphasize-lines: 2
+
+   Some *text*
+     and ``more``.
+
+   .. note:: a
+%%%
+```{rst-example} A *title*
+:output-prefix: Becomes
+:emphasize-lines: 2
+
+Some *text*
+  and ``more``.
+
+.. note:: a
+```

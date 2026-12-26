@@ -1,0 +1,39 @@
+# The entity types the twins use.
+
+[[entity_type]]
+name = "req"
+label = "Requirement"
+argument = { fields = ["title"] }
+id = { prefix = "REQ_" }
+
+[[entity_type.attribute]]
+name = "title"
+type = "string"
+
+[[entity_type.attribute]]
+name = "status"
+type = "enum"
+values = ["open", "closed"]
+default = "open"
+
+[[entity_type.attribute]]
+name = "tags"
+type = "list<string>"
+
+[[entity_type.attribute]]
+name = "effort"
+type = "int"
+
+[[entity_type.attribute]]
+name = "done"
+type = "bool"
+
+[[entity_type.section]]
+name = "verification-criteria"
+label = "Verification criteria"
+
+[[entity_type.relation]]
+name = "links"
+multiple = true
+incoming = "linked_by"
+incoming_label = "Linked by"

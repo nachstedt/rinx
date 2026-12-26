@@ -623,7 +623,22 @@ directive.flag-with-value
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A flag option written with a value, which docutils refuses. The flag applies
-and the value is ignored.
+and the value is ignored. In Markdown, where ``hidden: true`` is usual, only a
+value that says no is reported.
+
+directive.invalid-options
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The options of a directive in Markdown are not YAML of the kind allowed there:
+a ``:name value`` without its second colon, a quote that is not closed. All
+options of that directive are ignored.
+
+directive.option-comment
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+A ``#`` among the options of a directive in Markdown, after a blank or at the
+start of a line. It starts a comment, so ``:caption: Issue #5`` is only
+``Issue``. A value holding one needs quotes: ``:caption: "Issue #5"``.
 
 directive.missing-argument
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

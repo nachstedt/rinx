@@ -1,0 +1,271 @@
+Admonitions, version changes and the like.
+
+%%% an admonition with content below, beside and both
+.. note::
+
+   Some *text*.
+
+.. warning:: Beside the name
+
+.. tip:: Both
+   in one paragraph.
+
+   And more.
+%%%
+```{note}
+Some *text*.
+```
+
+```{warning} Beside the name
+```
+
+```{tip} Both
+in one paragraph.
+
+And more.
+```
+
+%%% every kind of content
+.. note::
+
+   * one
+
+     .. code-block:: py
+
+        a
+
+   * two
+
+   1. three
+
+   ..
+
+      A quote.
+
+   .. rubric:: A rubric
+
+   ``code``
+%%%
+~~~~{note}
+* one
+
+  ```{code-block} py
+  a
+  ```
+
+* two
+
+1. three
+
+% comment
+
+> A quote.
+
+```{rubric} A rubric
+```
+
+`code`
+~~~~
+
+%%% a title and a custom title
+.. admonition:: A *title*
+   :class: a b
+   :name: here
+
+   Text.
+%%%
+```{admonition} A *title*
+:class: a b
+:name: here
+
+Text.
+```
+
+%%% options between dashes, quoted and folded
+.. admonition:: Title
+   :class: a b
+   :name: one two
+
+   Text.
+%%%
+```{admonition} Title
+---
+class: "a
+  b"
+name: >-
+  one
+  two
+---
+Text.
+```
+
+%%% nested in one another
+.. note::
+
+   Outer.
+
+   .. tip::
+
+      Inner.
+
+      .. hint:: Innermost.
+%%%
+`````{note}
+Outer.
+
+````{tip}
+Inner.
+
+```{hint} Innermost.
+```
+````
+`````
+
+%%% in a list and a quote
+* item
+
+  .. note::
+
+     Text
+
+     more
+
+..
+
+   .. note::
+
+      quoted
+
+      * a
+%%%
+* item
+
+  ```{note}
+  Text
+
+  more
+  ```
+
+% comment
+
+> ```{note}
+> quoted
+>
+> * a
+> ```
+
+%%% see also
+.. seealso:: Beside
+   it.
+
+.. seealso::
+
+   Below.
+%%%
+```{seealso} Beside
+it.
+```
+
+```{seealso}
+Below.
+```
+
+%%% version changes
+.. versionadded:: 1.2
+
+.. versionchanged:: 1.3 with *text*
+
+.. deprecated:: 1.4
+
+   A paragraph.
+
+   And another.
+
+%%%
+```{versionadded} 1.2
+```
+
+```{versionchanged} 1.3 with *text*
+```
+
+```{deprecated} 1.4
+A paragraph.
+
+And another.
+```
+
+%%% a dropdown
+.. dropdown:: The *title*
+   :open:
+   :color: info
+   :icon: alert
+   :animate: fade-in
+
+   Text.
+
+   .. note:: a
+%%%
+````{dropdown} The *title*
+:open:
+:color: info
+:icon: alert
+:animate: fade-in
+
+Text.
+
+```{note} a
+```
+````
+
+%%% a rubric
+.. rubric:: A *rubric*
+   :name: r
+   :class: c
+   :heading-level: 2
+%%%
+```{rubric} A *rubric*
+:name: r
+:class: c
+:heading-level: 2
+```
+
+%%% errors and an unknown directive
+.. nonesuch:: with an argument
+
+   and *content*
+
+.. note::
+
+.. rubric::
+
+.. admonition::
+
+   Text.
+
+.. note::
+   :nonesuch: x
+   :class: a
+
+   Text.
+%%%
+```{nonesuch} with an argument
+
+and *content*
+```
+
+```{note}
+```
+
+```{rubric}
+```
+
+```{admonition}
+Text.
+```
+
+```{note}
+:nonesuch: x
+:class: a
+
+Text.
+```

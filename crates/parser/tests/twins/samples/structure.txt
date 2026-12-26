@@ -1,0 +1,172 @@
+What organizes a document or tells something about it.
+
+%%% a table of contents
+.. toctree::
+   :maxdepth: 2
+   :caption: A caption
+   :hidden:
+   :glob:
+
+   a
+   A title <b/c>
+   https://example.org/
+   self
+   d*
+%%%
+```{toctree}
+:maxdepth: 2
+:caption: A caption
+:hidden:
+:glob:
+
+a
+A title <b/c>
+https://example.org/
+self
+d*
+```
+
+%%% contents and numbers
+.. contents:: On *this* page
+   :depth: 2
+   :local:
+
+.. sectnum::
+   :depth: 2
+   :start: 3
+%%%
+```{contents} On *this* page
+:depth: 2
+:local:
+```
+
+```{sectnum}
+:depth: 2
+:start: 3
+```
+
+%%% an index entry
+.. index:: single: a; b, pair: c; d
+
+.. index:: ! main, other
+   :name: ix
+%%%
+```{index} single: a; b, pair: c; d
+```
+
+```{index} ! main, other
+:name: ix
+```
+
+%%% a glossary
+.. glossary::
+   :sorted:
+
+   b term
+   another : key
+      Its definition.
+
+      * with a list
+
+   a *term*
+      More.
+%%%
+```{glossary}
+:sorted:
+
+b term
+another : key
+   Its definition.
+
+   * with a list
+
+a *term*
+   More.
+```
+
+%%% a glossary with comments
+.. glossary::
+
+   .. comment
+
+   a
+      A
+%%%
+```{glossary}
+.. comment
+
+a
+   A
+```
+
+%%% an included file
+.. include:: a.txt
+
+.. include:: a.txt
+   :literal:
+
+.. include:: a.py
+   :code: python
+
+.. include:: missing.txt
+%%%
+```{include} a.txt
+```
+
+```{include} a.txt
+:literal:
+```
+
+```{include} a.py
+:code: python
+```
+
+```{include} missing.txt
+```
+
+%%% roles
+.. role:: mark
+   :class: a
+
+.. role:: py(code)
+   :language: python
+
+.. default-role:: emphasis
+
+.. default-role::
+%%%
+```{role} mark
+:class: a
+```
+
+```{role} py(code)
+:language: python
+```
+
+```{default-role} emphasis
+```
+
+```{default-role}
+```
+
+%%% content for one builder
+.. if-builder:: html
+
+   Shown.
+
+   .. note:: a
+
+.. if-builder:: simplepdf
+
+   Hidden.
+%%%
+````{if-builder} html
+Shown.
+
+```{note} a
+```
+````
+
+```{if-builder} simplepdf
+Hidden.
+```

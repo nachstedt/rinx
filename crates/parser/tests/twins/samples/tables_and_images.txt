@@ -1,0 +1,235 @@
+Tables, images, figures and sphinx-design's layout.
+
+%%% a list table
+.. list-table:: A *title*
+   :header-rows: 1
+   :widths: 1 2
+   :name: t
+
+   * - a
+     - b
+   * - *c*
+     - d
+
+       e
+   * -
+     - f
+%%%
+```{list-table} A *title*
+:header-rows: 1
+:widths: 1 2
+:name: t
+
+* - a
+  - b
+* - *c*
+  - d
+
+    e
+* -
+  - f
+```
+
+%%% a list table that is none
+.. list-table::
+
+   Text.
+
+.. list-table::
+
+   * - a
+     - b
+   * - c
+%%%
+```{list-table}
+Text.
+```
+
+```{list-table}
+* - a
+  - b
+* - c
+```
+
+%%% a table of comma-separated values
+.. csv-table:: A title
+   :header: "a", "b, *c*"
+   :widths: 1, 2
+
+   1, "2
+   3"
+   *4*, 5
+
+.. csv-table::
+   :file: a.csv
+   :header-rows: 1
+%%%
+```{csv-table} A title
+:header: '"a", "b, *c*"'
+:widths: 1, 2
+
+1, "2
+3"
+*4*, 5
+```
+
+```{csv-table}
+:file: a.csv
+:header-rows: 1
+```
+
+%%% a table with a title over two lines
+.. table:: A title
+   that *goes* on
+   :align: left
+
+   = =
+   a b
+   = =
+   1 2
+   = =
+%%%
+```{table} A title
+:align: left
+that *goes* on
+
+|a|b|
+|-|-|
+|1|2|
+```
+
+%%% a table that is none
+.. table:: A title
+
+   Text.
+%%%
+```{table} A title
+Text.
+```
+
+%%% an image
+.. image:: a.png
+   :alt: An image
+   :width: 50%
+   :align: center
+   :target: https://example.org/
+   :class: a
+
+.. image::
+%%%
+```{image} a.png
+:alt: An image
+:width: 50%
+:align: center
+:target: https://example.org/
+:class: a
+```
+
+```{image}
+```
+
+%%% a figure
+.. figure:: a.png
+   :figclass: a
+   :figwidth: 40%
+   :name: fig
+
+   The *caption*
+
+   The legend.
+
+   * more
+
+.. figure:: a.png
+%%%
+```{figure} a.png
+:figclass: a
+:figwidth: 40%
+:name: fig
+
+The *caption*
+
+The legend.
+
+* more
+```
+
+```{figure} a.png
+```
+
+%%% a figure without a caption
+.. figure:: a.png
+
+   ..
+
+   A legend.
+%%%
+```{figure} a.png
+
+%
+
+A legend.
+```
+
+%%% a figure whose caption is none
+.. figure:: a.png
+
+   * a
+
+   Text.
+%%%
+```{figure} a.png
+
+* a
+
+Text.
+```
+
+%%% a grid
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item::
+      :columns: 6
+
+      A
+
+   .. grid-item::
+
+      B *c*
+
+.. grid::
+
+   Text.
+%%%
+````{grid} 1 2 3 3
+:gutter: 2
+
+```{grid-item}
+:columns: 6
+
+A
+```
+
+```{grid-item}
+B *c*
+```
+````
+
+```{grid}
+Text.
+```
+
+%%% a button
+.. button-link:: https://example.org/
+   :color: primary
+   :expand:
+
+   To the *site*
+%%%
+```{button-link} https://example.org/
+:color: primary
+:expand:
+
+To the *site*
+```

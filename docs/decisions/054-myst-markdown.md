@@ -143,7 +143,13 @@ do:
 - The reader records where each option's name and value stand (`OptionLine`).
   Computing it from the RST spelling `:name:` would be wrong for `name: value`.
 - For a directive without arguments, text on the opening line is the start of
-  the content. One blank line above the content is dropped.
+  the content. The first blank line above the content is dropped. Any further
+  one is a line of code, counted by `:emphasize-lines:` and `:lineno-start:`,
+  unless Pygments drops it, as it does for most languages but Python and C.
+  Other content does not show them.
+- Options that are no YAML of the subset are all ignored, with
+  `directive.invalid-options`. A `#` that starts a comment among them is
+  reported (`directive.option-comment`), as `:caption: Issue #5` loses text.
 - Shape errors and unknown options have the codes ADR-043 gave them.
 
 **Roles.** A `RoleInvocation` holds the name as written, the text, and the
@@ -165,7 +171,7 @@ tabs are expanded by column, so another indentation can.
 `InlineNode::RefusedRole` already does.
 
 What is recognised but not implemented (a footnote, and until the roadmap gets
-there directives, roles, front matter, targets and links into the project) is
+there roles, front matter, targets and links into the project) is
 shown as written as well: a block as `Directive::RefusedSource`, a piece of a
 text as `InlineNode::RefusedRole`. Footnotes have a diagnostic code of their own,
 `footnote.unsupported`, the others share `markdown.unsupported` for as long as
@@ -193,8 +199,11 @@ by the `SyntaxRecorder`). `parse_blocks` and `scan_inline_text` dispatch on it.
 The second lies below every function reading inline text, those for titles
 included, which also need their text from before smart typography. An
 interpreter keeps calling them for its content, title or caption, and gets the
-syntax it was written in. No directive is implemented twice. Only `{include}`
-asks which format it is in, for the options that Markdown alone has.
+syntax it was written in. No directive is implemented twice. An interpreter asks
+which format it is in only where the text itself differs: `{include}` for the
+options that Markdown alone has, code for the indentation a fence need not have,
+`{figure}` for an empty comment in place of a caption, and `{table}` for a title
+going on below the opening line.
 
 The format changes in three places only:
 
@@ -227,7 +236,9 @@ deeply) is kept in the document's `MarkdownState`, beside the link definitions,
 and reported after the block it stands in.
 
 **Messages** name a construct in the format of the text: `{rubric}`, not
-`.. rubric::`. One helper on `ParseCtx` spells it. The renderer, which suggests
+`.. rubric::`. One helper on `ParseCtx` spells it, through `SourceFormat`, and
+fixed texts such as an option's advice name a directive by its bare name. The
+renderer, which suggests
 a role for an ambiguous reference, makes the same choice by the document's
 format.
 
@@ -259,9 +270,9 @@ Markdown text is **not** tab-expanded before it is read, unlike RST: a tab in
 code is content, and Markdown's tab stops are 4 apart, not 8. The content of an
 `{eval-rst}` is expanded when it is entered, as an included file is. A tab stop
 there counts from the start of the fence's content, not of the line in the
-file. A column is therefore taken back through the expansion first, and moved
-by the line's shift afterwards. `ParseCtx::position` does it the other way
-round today, which is right only while the two never meet.
+file. A column is therefore taken back through the expansion first, and only
+then placed in the text around, with the shift of its line there
+(`EmbeddedText`).
 
 As in RST, where something was written is recorded in the source map beside the
 document. Only the spans a later phase reports at stay in the `.ast`.
@@ -597,6 +608,18 @@ refused field is reported and left out rather than failing.
     a table has no column, and a destination no link may lead to.
 18. A transition in a quote or a list is not reported, as in RST. docutils calls
     it an error there, and draws it all the same.
+19. An option's name may be in any case, as in RST, where docutils lowers it.
+    MyST-Parser refuses `:Name:`.
+20. Text beside the name of a directive without arguments ends a paragraph when
+    options follow it. MyST-Parser lets that go on in the content below, and
+    warns. rinx keeps the option lines as blank ones, so that each line of the
+    content has the number it has in the source, by which problems are placed.
+21. A block value (`|`, `>`) has no line ending at its end. MyST-Parser hands it
+    over, which gives a CSV header an empty row, as further blank lines above
+    the data of a `{csv-table}` do.
+22. The content of a directive may start with `---`, below a blank line or the
+    options. MyST-Parser takes that for front matter and drops all up to the next
+    `---` without a word.
 
 ## Alternatives considered
 

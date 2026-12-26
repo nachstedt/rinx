@@ -123,6 +123,7 @@ fn joined_value(lines: &[ValueLine]) -> Option<(String, SourceMap)> {
 mod tests {
     use super::*;
     use crate::diagnostics::Diagnostics;
+    use crate::directives::options::ValueJump;
     use crate::directives::rst_block::scan_option_lines;
     use crate::directives::rst_block::test_invocation;
     use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
@@ -164,6 +165,38 @@ mod tests {
         let lines: Vec<String> = block.iter().map(ToString::to_string).collect();
         let (options, _) = scan_option_lines(&lines);
         parse_option_text(&options[0], &ParseCtx::default())
+    }
+
+    #[test]
+    fn test_joined_value_knows_where_each_piece_is_written() {
+        // Given a line in two pieces, a blank one and one more
+        let value_line = |text: &str, line_index, jumps| ValueLine {
+            text: text.to_string(),
+            line_index,
+            column: 3,
+            jumps,
+        };
+        let jump = ValueJump {
+            offset: 2,
+            line_index: 1,
+            column: 7,
+        };
+        let lines = [
+            value_line("a *b*", 0, vec![jump]),
+            value_line(" ", 2, Vec::new()),
+            value_line(" *c*", 3, Vec::new()),
+        ];
+
+        // When
+        let (text, map) = joined_value(&lines).expect("a value");
+
+        // Then
+        assert_eq!(text, "a *b*\n*c*");
+        let ctx = ParseCtx::default();
+        let at = |offset| map.position(offset, &ctx).map(|point| point.position);
+        assert_eq!(at(2), Some(Position::new(2, 8)));
+        assert_eq!(at(6), Some(Position::new(4, 5)));
+        assert!(joined_value(&lines[1..2]).is_none());
     }
 
     #[test]

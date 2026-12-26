@@ -30,8 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9.
-- **Next: #10, directives.**
+- **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9, #10.
+- **Next: #11, roles, comments and `noqa`.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -132,7 +132,7 @@ its `.ast` but the positions allowed there. Until step 12, markup that is not
 lowered yet (roles, front matter, `(label)=`, links to pages) is shown as
 written and reported, never dropped.
 
-### 9. Plain Markdown pages, end to end ✅ (PR #750, PR #751 and the three after them)
+### 9. Plain Markdown pages, end to end ✅ (PR #750, PR #751, PR #755, PR #756, PR #757)
 
 Five pull requests:
 
@@ -148,13 +148,13 @@ Five pull requests:
   - `for_each_image` sees `InlineImage`, so that `![a](x.png)` is checked,
     bundled and embedded
   - A broken reference inside a link keeps the `broken-link` class
-- **Section levels, third:** `SectionLevels`, one type for the levels of the
+- **Section levels, third (PR #755):** `SectionLevels`, one type for the levels of the
   titles in either format. It knows RST's adornments so far
-- **The lowering, fourth**, in the parser alone: `crates/parser/src/myst/`. What
+- **The lowering, fourth (PR #756)**, in the parser alone: `crates/parser/src/myst/`. What
   is not implemented yet is `markdown.unsupported`, footnotes for good
   `footnote.unsupported`. `scan_inline_text` reads Markdown already, for the
   directives of step 10
-- **`.md` files accepted, fifth:** by `rinx_library`, the search, the tests over
+- **`.md` files accepted, fifth (PR #757):** by `rinx_library`, the search, the tests over
   this repository's documents and the `parse_markdown` fuzz target. What an
   author's raw HTML says to Pagefind is taken out of the file it reads
   (ADR-053 §5). `crates/parser/tests/myst_fixtures.rs` lists the fixtures of
@@ -191,15 +191,20 @@ The lowering and what follows it:
   and why. Each later step shortens the list and adds the files about its syntax
 - The CPython benchmark shows RST is no slower
 
-### 10. Directives
+### 10. Directives ✅
 
 - Backtick and tilde fences; `:option:` lines and `---` blocks, ported from
   `options.py`; nesting; `{eval-rst}`, whose positions are right with tabs
   inside a quote
 - One helper on `ParseCtx` spells a construct in a message by the format of the
   text; the renderer does the same for the role it suggests
-- The twin test, driven by the registry. Its samples have no roles or targets
-  until steps 11 and 12 add them
+- The twin test, driven by the registry: `crates/parser/tests/twins/`. Its
+  samples, texts in both formats, have no roles or targets until steps 11 and 12
+  add them; the generated half needs nothing for a new directive
+- A snapshot of the link definitions is cheap (`LinkDefinitions`), so that many
+  directives defining links take linear time
+- MyST-Parser's fixtures for directives and options run in
+  `crates/parser/tests/myst_fixtures.rs` and `fence_block/fixture_tests.rs`
 
 ### 11. Roles, comments and `noqa`
 

@@ -14,7 +14,46 @@ Text with ä and 😀 before {ref}`a role` and [a link](page.md), then
 | a   | b   | c |
 
 ```{note}
-Not a box yet.
+:no-such-option: 1
+
+A role {ref}`in a box`, and
+
+> ~~~~{list-table} A *title* with {doc}`one`
+> ---
+> header-rows: ä
+> widths: 1 2 # not a comment
+> ---
+> * - a
+>   - b
+> * - ```{no-such-directive} c
+>     ```
+> ~~~~
+```
+
+- ```{image} a.png
+  ---
+  width: [
+  class
+  ---
+  ```
+
+```{eval-rst}
+A table	with a tab, :nonesuch:`a` and
+
+* .. image:: a.png
+     :nonesuch: 1
+
+.. include:: fragments/broken.rst
+```
+
+```{include} fragments/broken.rst
+```
+
+```{code-block} python
+:caption: Some {nonesuch}`code`
+:lineno-start: x
+
+a
 ```
 
 (label)=
