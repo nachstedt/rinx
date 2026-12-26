@@ -142,7 +142,8 @@ Other separators
 ----------------
 
 The ``delim``, ``quote`` and ``escape`` options change the special characters. In
-Markdown, a ``'`` as the value needs quotation marks:
+Markdown, a ``'``, ``"`` or ``|`` as the value needs quotation marks around it, such
+as ``"|"``:
 
 .. markup-example::
 

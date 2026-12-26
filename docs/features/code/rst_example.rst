@@ -141,11 +141,10 @@ Emphasis
 What does not fit in an example
 -------------------------------
 
-Section titles cannot be written in an example, nor in any other directive,
-unless it has :ref:`no result <markup-example>`. A heading in Markdown becomes a
-:ref:`rubric <rubric>` there. And
-what changes the rest of a page, such as ``highlight``, changes it from
-within an example too.
+Section titles cannot be written in an example, nor in any other directive, unless
+it has :ref:`no result <markup-example>`. In reStructuredText, a title is reported;
+in Markdown, it becomes a :ref:`rubric <rubric>`. What changes the rest of a page,
+such as ``highlight``, changes it from within an example too.
 
 Differences from the Sphinx extensions
 --------------------------------------

@@ -46,8 +46,8 @@ A file extension names a language too: ``py`` is ``python`` and ``rs`` is
 Options
 -------
 
-A fence in Markdown takes no options by itself. For these, write
-``{code-block}`` with the braces:
+In Markdown, a fence with only a language takes no options. Write ``{code-block}``,
+with the braces, and the language behind it:
 
 .. list-table::
    :header-rows: 1

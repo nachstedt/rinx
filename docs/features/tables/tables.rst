@@ -27,9 +27,10 @@ need not line up:
       | Apple  | Red    | 12      |
       | Quince | Yellow | 3       |
 
-The rest of this page is about reStructuredText. A table drawn in Markdown always has
-one header row, its cells hold one line of text each, and none spans another. For more,
-use a :doc:`list table <list_table>`, though its cells cannot span either.
+The rest of this page is about reStructuredText. A table drawn in Markdown always
+has one header row, its cells hold one line of text each, and none spans another.
+For more, use a :doc:`list table <list_table>`. To join cells, draw a grid table in
+:doc:`{eval-rst} <../markdown/other_text>`.
 
 Without a line of ``=``, every row is an ordinary one:
 

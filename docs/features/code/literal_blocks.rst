@@ -15,7 +15,8 @@ text is shown exactly as typed, with every space, and no markup in it is read.
               *wasps*
 
 Markdown has no such colons. There, the text stands between two lines of three
-backquotes, and need not be indented:
+backquotes, and need not be indented. The word ``text`` turns off highlighting;
+:doc:`code_blocks` lists other names:
 
 .. myst-example::
 

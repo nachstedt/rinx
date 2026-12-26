@@ -26,8 +26,8 @@ to line up:
       | Pear  | Eat it the day you pick it. |
 
 A table drawn in Markdown always has one header row, its cells hold one line of text
-each, and none spans another. For more, use a :doc:`list table <list_table>`, though its
-cells cannot span either.
+each, and none spans another. For more, use a :doc:`list table <list_table>`. To
+join cells, draw a grid table in :doc:`{eval-rst} <../markdown/other_text>`.
 
 Without a header
 ----------------

@@ -26,10 +26,10 @@ it, and ``bazel test`` runs it and compares.
       'QUINCE'
       ```
 
-In reStructuredText, an example without a directive is tested as well. It starts with
-``>>>`` and ends at the first blank line. In Markdown, only an example in
-``{doctest}`` is tested. In both, write ``<BLANKLINE>`` where the output has a blank
-line:
+In reStructuredText, an example without a directive is tested as well. It starts
+with ``>>>`` and ends at the first blank line. In Markdown, ``>>>`` needs the
+``doctest`` directive to be tested. In both, write ``<BLANKLINE>`` where the output
+has a blank line:
 
 .. rst-example::
 

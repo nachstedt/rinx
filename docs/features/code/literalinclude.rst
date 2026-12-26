@@ -72,9 +72,9 @@ Options
 Between two markers
 -------------------
 
-Put comments around the part you want to show. Unlike line numbers, they stay
-right when the file changes above them. In Markdown, a value that starts with ``#``
-needs quotation marks:
+Put comments around the part you want to show. Unlike line numbers, they stay right
+when the file changes above them. In Markdown, a value needs quotation marks if it
+starts with ``#`` or has one after a space:
 
 .. markup-example::
 
