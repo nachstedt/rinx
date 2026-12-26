@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organising content — MyST-Parser 5.2.1</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">MyST-Parser 5.2.1</h2>
+        
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../intro.html">🚀 Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../live-preview.html">⚡ Live Preview</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">✏️ Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="images_and_figures.html">Images and figures</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code_and_apis.html">Source code and APIs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-referencing.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and equations</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📚 Guides</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../configuration.html">Configuration</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="organising_content.html">Organising content</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Organising content"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="organising_content.html#document-structure">Document structure</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="organising_content.html#inserting-other-documents-directly-into-the-current-document">Inserting other documents directly into the current document</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="organising_content.html#using-toctree-to-include-other-documents-as-children">Using toctree to include other documents as children</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="optional.html">Syntax Extensions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles-and-directives.html">Roles and Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../docutils.html">Single Page Builds</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../faq/index.html">FAQ</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📖 Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../develop/_changelog.html">Changelog</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/index.html">Contribute</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reference.html">Syntax tokens</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/background.html">Background</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../apidocs/index.html">API reference</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="../configuration.html">&larr; Configuration</a>
+        <a class="next" href="examples/content_child1.html">Content child 1 &rarr;</a>
+      </nav>
+      
+      <h1 id="organising-content">Organising content</h1>
+<p>Sphinx allows you to organise your content into multiple documents, and to include content from other documents.</p>
+<p>This section describes how to do this with MyST Markdown.</p>
+<a id="hiya"></a>
+<h2 id="document-structure">Document structure</h2>
+<p>Single MyST Markdown documents are structured using <a class="reference internal" href="typography.html#headings">headings</a>.</p>
+<p>All headings at the root level of the document are included in the Table of Contents (ToC) for that page.</p>
+<p>Many HTML themes will already include this ToC in a sidebar, but you can also include it in the main content of the page using the contents <a class="reference internal" href="roles-and-directives.html#syntax-directives">directive</a>:</p>
+<div class="highlight-myst notranslate">
+<div class="highlight hl-code"><pre>
+```{contents} Table of Contents
+:depth: 3
+```</pre></div>
+</div>
+<div class="contents topic" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul>
+<li><a id="toc-entry-1" href="#document-structure">Document structure</a></li>
+<li><a id="toc-entry-2" href="#inserting-other-documents-directly-into-the-current-document">Inserting other documents directly into the current document</a></li>
+<li><a id="toc-entry-3" href="#using-toctree-to-include-other-documents-as-children">Using toctree to include other documents as children</a></li>
+</ul>
+</div>
+<p>Options:</p>
+<p>:depth: Can be used to specify the depth of the ToC.
+:local: Can be used to only include headings in the current section of the document.
+:backlinks: Can be used to include a link to the ToC at the end of each section.
+:class: Is available to add a custom CSS class to the ToC.</p>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>Because the structure of the document is determined by the headings, it is problematic to have “non-consecutive” headings in a document, such as:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-1 hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">#</span> </span><span class="hl-markup hl-heading hl-1 hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">Heading 1</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">###</span> </span><span class="hl-markup hl-heading hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">Heading 3</span></span></span></span></pre></div>
+</div>
+<p>If you wish to include such a heading, you can use the <a class="reference internal" href="optional.html#syntax-attributes-block">attrs_block</a> extension to wrap the heading in a <code>div</code>, so that it is not included in the ToC:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-1 hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">#</span> </span><span class="hl-markup hl-heading hl-1 hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">Heading 1</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">###</span> </span><span class="hl-markup hl-heading hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">Heading 3</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+</div>
+<details class="admonition admonition tip dropdown">
+  <summary class="admonition-title">Setting a title in front-matter</summary>
+<div class="versionadded">
+  <p class="versionmodified added"><span class="versionmodified-label">New in version 0.17.0:</span></p>
+</div>
+<p>The <code class="code highlight python highlight-python hl-code"><span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst_title_to_header</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-language hl-python">True</span></span></code> <a class="reference internal" href="../configuration.html#sphinx-config-options">configuration</a>
+allows for a <code>title</code> key to be present in the <a class="reference internal" href="../configuration.html#syntax-frontmatter">document front matter</a>.</p>
+<p>This will then be used as the document’s header (parsed as Markdown).
+For example:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-separator hl-thematic-break hl-markdown"><span class="hl-punctuation hl-definition hl-thematic-break hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">title: My Title with <span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>emphasis<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-heading hl-2 hl-setext hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-setext hl-markdown">---</span></span></span></span></pre></div>
+</div>
+<p>would be equivalent to:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-1 hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">#</span> </span><span class="hl-markup hl-heading hl-1 hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">My Title with <span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>emphasis<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span></span></span></span></span></pre></div>
+</div>
+</details>
+<a id="organising-content-include"></a>
+<h2 id="inserting-other-documents-directly-into-the-current-document"><a class="toc-backref" href="#toc-entry-2">Inserting other documents directly into the current document</a></h2>
+<p>The <code>include</code> directive allows you to insert the contents of another document directly into the flow of the current document.</p>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="code_and_apis.html#syntax-literalinclude"><code>literalinclude</code> directive</a>, for including source code from files.</p>
+</div>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{literalinclude} example.txt</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{include} example.txt</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Hallo</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">there</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">you</span></span>!</span></pre></div>
+</div>
+<p>Hallo
+there
+you!</p>
+</div>
+</div>
+<p>The following options allow you to include only part of a document:</p>
+<p>:start-line: Only the content starting from this line number will be included (numbering starts at 1, and negative count from the end)
+:end-line: Only the content up to (but excluding) this line will be included.
+:start-after: Only the content after the first occurrence of the specified text will be included.
+:end-before: Only the content before the first occurrence of the specified text (but after any after text) will be included.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{literalinclude} example.txt</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{include} example.txt</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:start-line: 1</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:end-line: 2</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{include} example.txt</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:start-after: Hallo</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:end-before: you!</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Hallo</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">there</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">you</span></span>!</span></pre></div>
+</div>
+<p>there</p>
+<p>there</p>
+</div>
+</div>
+<p>The following options allow you to modify the content of the included document,
+to make it relative to the location that it is being inserted:</p>
+<p>:heading-offset: Offset all the heading levels by this positive integer, e.g. changing <code>#</code> to <code>####</code>
+:relative-docs: Make Markdown file references, relative to the current document, if they start with a certain prefix
+:relative-images: Make Markdown image references, relative to the current document</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{literalinclude} examples/example_relative_include.txt</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{include} examples/example_relative_include.txt</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:heading-offset: 3</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:relative-docs: ..</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:relative-images:</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> My heading</span></span>
+<span class="hl-source hl-python"></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-empty hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span>..<span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">typography</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">md</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+<span class="hl-source hl-python">!<span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">alt</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span>..<span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">img</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fun</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fish</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">png</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-mapping-or-set hl-python"><span class="hl-punctuation hl-section hl-mapping-or-set hl-begin hl-python">{</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">w</span></span>=<span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">50</span><span class="hl-punctuation hl-section hl-mapping-or-set hl-end hl-python">}</span></span></span></pre></div>
+</div>
+<p class="rubric" id="my-heading">My heading</p>
+<p><a class="reference internal" href="typography.html"><span class="doc">Typography</span></a>
+<img src="../../../_images/myst_parser/docs/syntax/img/fun-fish.png" alt="alt" style="width: 50px" /></p>
+</div>
+</div>
+<p>Additional options:
+:encoding: The text encoding of the external file</p>
+<details class="admonition admonition tip dropdown">
+  <summary class="admonition-title">Including to/from reStructuredText files</summary>
+<p>As explained in <a class="reference internal" href="roles-and-directives.html#syntax-directives-parsing">this section</a>, all MyST directives will parse their content as Markdown.
+So to include rST, we must first “wrap” the directive in the <a class="reference internal" href="roles-and-directives.html#syntax-directives-parsing">eval-rst directive</a>:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{eval-rst}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">.. include:: ../faq/snippets/include-rst.rst</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>Hallo I’m from an rST file, <a href="../faq/index.html#howto-autodoc">with a reference</a>.</p>
+</div>
+</div>
+<p>To include a MyST file within a ReStructuredText file, we can use the <code>parser</code> option of the <code>include</code> directive:</p>
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> include<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> include.md</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>parser<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> myst_parser.<span class="hl-meta hl-link hl-reference"><span class="hl-string hl-other hl-link hl-title hl-restructuredtext">sphinx</span><span class="hl-punctuation hl-definition hl-link hl-restructuredtext">_</span></span></span></span></pre></div>
+</div>
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<p>The <code>parser</code> option requires <code>docutils&gt;=0.17</code></p>
+</div>
+</details>
+<a id="syntax-toctree"></a>
+<h2 id="using-toctree-to-include-other-documents-as-children"><a class="toc-backref" href="#toc-entry-3">Using <code>toctree</code> to include other documents as children</a></h2>
+<p>To structure a project, with multiple documents, the <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#directive-toctree" title="(in Sphinx v9.3.0)">toctree directive</a> is utilised.</p>
+<p>The designate documents as children of the current document,
+building up a nested hierarchy of documents starting from a <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-root_doc" title="(in Sphinx v9.3.0)"><code>root_doc</code></a>.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{toctree}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">examples/content_child1.md</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">examples/content_child2.md</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<ul>
+  <li><a href="examples/content_child1.html">Content child 1</a>
+<ul>
+  <li><a href="examples/content_child1.html#content-child-1">Content child 1</a>
+<ul>
+  <li><a href="examples/content_child1.html#sub-heading">Sub heading</a></li>
+</ul>
+  </li>
+  <li><a href="examples/content_child1.html#other">Other</a></li>
+</ul>
+  </li>
+  <li><a href="examples/content_child2.html">Content child 2</a>
+<ul>
+  <li><a href="examples/content_child2.html#sub-heading">Sub heading</a></li>
+</ul>
+  </li>
+</ul>
+</div>
+</div>
+<p>The <code>toctree</code> has options:</p>
+<p>:glob: Indicates that all entries are then matched against the list of available documents,
+and matches are inserted into the list alphabetically</p>
+<p>The following options to control how it is displayed within the document:</p>
+<p>:caption: A title for this toctree
+:hidden: Do not show within the document
+:includehidden: Included child hidden <code>toctree</code> entries
+:maxdepth: The depth of document sub-headings shown
+:titlesonly: Only show the first top-level heading
+:reversed: Reverse the order of the entries in the list</p>
+<p>Additional options:</p>
+<p>:name: Allow the <code>toctree</code> to be referenced
+:numbered: Number all headings in children. If an integer is specified, then this is the depth to number down to</p>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>Sub-toctrees are automatically numbered, so don’t give the <code>:numbered:</code> flag to those</p>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="../configuration.html">&larr; Configuration</a>
+        <a class="next" href="examples/content_child1.html">Content child 1 &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Executable Markdown Files — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Executable Markdown Files"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="notebooks-with-markdown.html#kernel-specification">Kernel specification</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="notebooks-with-markdown.html#code-cells-with-the-myst-directive-code-cell-directive">Code cells with the {myst:directive}`code-cell` directive</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="notebooks-with-markdown.html#inline-expressions-with-the-myst-role-eval-role">Inline expressions with the {myst:role}`eval` role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="notebooks-with-markdown.html#markdown-cells-with-block-breaks">Markdown cells with block breaks</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="notebooks-with-markdown.html#compatibility-with-jupytext">Compatibility with jupytext</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="notebooks-with-markdown.html#control-of-execution">Control of execution</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="execute-notebooks.html">&larr; Execute Notebooks at Build Time</a>
+        <a class="next" href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs &rarr;</a>
+      </nav>
+      
+      <h1 id="executable-markdown-files">Executable Markdown Files</h1>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'code-cell'</p>
+<pre class="directive-error-source">```{code-cell} python
+:tag: remove-cell
+
+import matplotlib.pyplot as plt
+import numpy as np
+```</pre>
+</div>
+<p>Execution information can be added to MyST Markdown files, which allows you to perform computation using <a class="reference internal" href="execute-notebooks.html">MyST’s notebook execution engine</a>. First, you will need to <a class="reference internal" href="#kernel-specification">define a kernel specification</a>, after which you can introduce Markdown-based computation in several ways:</p>
+<ul>
+<li><p><a class="reference internal" href="#code-cell">Code cells</a> for block-level content.</p>
+</li>
+<li><p><a class="reference internal" href="quickstart-jupyter-lab-myst.html#inline-expressions">Inline expressions</a> for content inline with surrounding text.</p>
+</li>
+</ul>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>Install Jupyter Server</p>
+<p>To execute your code you will need to <a class="reference internal" href="execute-notebooks.html#install-jupyter-server">Install Jupyter Server</a>.</p>
+</details>
+<h2 id="kernel-specification">Kernel specification</h2>
+<p>Defining a kernel specification (<code>kernelspec</code>) informs the Jupyter server of the name of the kernel that should execute your code. When you call <code>myst build --execute</code> or <code>myst start --execute</code>, the MyST CLI starts a Jupyter kernel to execute your code and gather the execution results. Defining different <code>kernelspec</code>s in each notebook makes it possible to flexibly switch the package environment and programming language (e.g. to use R in one notebook, and Julia in another).</p>
+<p>The <code>kernelspec</code> configuration should be defined in the <em>page-level</em> frontmatter of each executable Markdown file (see <a class="reference internal" href="configuration.html#field-behavior">How project and page frontmatter interact</a> for more information), and supports the same content that is validated by <a href="https://github.com/jupyter/nbformat/blob/main/nbformat/v4/nbformat.v4.5.schema.json"><code>nbformat</code>’s schema</a>:</p>
+<table class="list-table">
+<caption>A list of available kernelspec fields</caption>
+<thead>
+<tr>
+<th><p>field</p>
+</th>
+<th><p>description</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>name</code></p>
+</td>
+<td><p>name of the kernel, e.g. <code>python3</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>display_name</code></p>
+</td>
+<td><p>human-readable name for the kernel, e.g. “Python 3.12”</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>The following content is a frontmatter that defines a document that uses the <code>python</code> kernel:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">kernelspec</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">python3</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">display_name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>Python 3<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<p>After we declare the frontmatter, the contents of each {myst:directive}`code-cell` directive and {myst:role}`eval` role will be executed by the <code>python</code> kernel during the building process.</p>
+<h3 id="use-a-different-kernel">Use a different kernel</h3>
+<p>Furthermore, you can build MyST Markdown content with other programming languages like JavaScript, R, and Julia by installing the corresponding kernel. For example, to build a page that uses JavaScript in the {myst:directive}`code-cell`, we could:</p>
+<ol class="arabic period">
+<li><p>Install a JavaScript kernel, e.g. <a href="https://github.com/n-riesco/ijavascript">ijavascript</a>.</p>
+</li>
+<li><p>Retrieve the kernel name with <code>jupyter kernelspec list</code>.
+In the default installation, the kernel name is <code>javascript</code>.</p>
+</li>
+<li><p>Set the kernelspec in your document’s frontmatter:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">kernelspec</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">javascript</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">display_name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">JavaScript</span></span></pre></div>
+</div>
+</li>
+<li><p>Define a code cell that uses the new kernel:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{code-cell} javascript</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">console.log(&quot;hello javascript kernel&quot;);</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+</li>
+</ol>
+<a id="code-cell"></a>
+<a id="code-cells-with-the--directive"></a>
+<h2 id="code-cells-with-the-myst-directive-code-cell-directive">Code cells with the {myst:directive}`code-cell` directive</h2>
+<p>You can use the {myst:directive}`code-cell` directive to create block-level computational outputs in MyST Markdown.</p>
+<p>{myst:directive}`code-cell` directives have the following form:</p>
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python">```<span class="hl-meta hl-set hl-python"><span class="hl-punctuation hl-section hl-set hl-begin hl-python">{</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">code</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cell</span></span><span class="hl-punctuation hl-section hl-set hl-end hl-python">}</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">LANGUAGE</span></span></span>
+<span class="hl-source hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">key</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">value</span></span></span>
+<span class="hl-source hl-python"></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">CODE</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">TO</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">BE</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">EXECUTED</span></span></span>
+<span class="hl-source hl-python">```</span></pre></div>
+</div>
+<ul>
+<li><p><code>LANGUAGE</code> defines the language to be used in executing the code.</p>
+</li>
+<li><p><code>:key: value</code> pairs will be treated as cell-level metadata.</p>
+</li>
+<li><p><code>CODE TO BE EXECUTED</code> will be executed by the <code>LANGUAGE</code> kernel at build time.</p>
+</li>
+</ul>
+<p>For example, the following directive inserts a code cell into the page, and will be executed if you specify <code>--execute</code> with your MyST build.</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{code-cell} python</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">hello = &quot;hello&quot;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">there = &quot;there&quot;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">phrase = f&quot;{hello}, {there}!&quot;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">print(phrase)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'code-cell'</p>
+<pre class="directive-error-source">```{code-cell} python
+hello = "hello"
+there = "there"
+phrase = f"{hello}, {there}!"
+print(phrase)
+```</pre>
+</div>
+<a id="add-tags-to--directives"></a>
+<h3 id="add-tags-to-myst-directive-code-cell-directives">Add tags to {myst:directive}`code-cell` directives</h3>
+<p>You can add tags to the {myst:directive}`code-cell` directive.
+They will be parsed and used in the same way that cell tag metadata is used in <code>.ipynb</code> files.</p>
+<p>For example, the following code defines a <code>remove-input</code> tag (See all <a href="#tbl:notebook-cell-tags" class="broken-link">notebook tag options</a>):</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{code-cell} python</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:tags: [remove-input]</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">print(&quot;This will show output with no input!&quot;)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<p>and results in the following:</p>
+<blockquote>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'code-cell'</p>
+<pre class="directive-error-source">```{code-cell} python
+:tags: [remove-input]
+print("This will show output with no input!")
+```</pre>
+</div>
+</blockquote>
+<p>This can be particularly helpful for showing the output of a calculation or plot, which is reproducible in the <a class="reference download internal" download="" href="../../_downloads/mystmd/docs/notebooks-with-markdown.md"><code class="xref download docutils literal notranslate"><span class="pre">source</span> <span class="pre">code</span></code></a>, but not shown to the user like this <code>matplotlib</code> plot:</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'code-cell'</p>
+<pre class="directive-error-source">```{code-cell} python
+:tags: [remove-input]
+# Data for plotting
+t = np.arange(0.0, 2.0, 0.01)
+s = 1 + np.sin(2 * np.pi * t)
+
+fig, ax = plt.subplots()
+ax.plot(t, s)
+
+ax.set(xlabel='time (s)', ylabel='voltage (mV)',
+       title='Waves in Time')
+ax.grid()
+
+fig.savefig("test.png")
+plt.show()
+```</pre>
+</div>
+<p>For <strong>multiple tags</strong> you have two ways to provide them:</p>
+<ul>
+<li><p>If you specify argument options with <code>:</code>, tags will be parsed as a comma-separated list of strings.
+For example:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{code-cell} python</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:tags: [tag1, tag2,tag3]</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"># Note that whitespace is removed from tags!</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">print(&quot;howdy!&quot;)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+</li>
+<li><p>If you specify argument options with YAML, tags should be given as a YAML list.
+For example:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{code-cell} python</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">---</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">tags:</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">- tag1</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">- tag2</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">---</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">print(&quot;howdy!&quot;)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+</li>
+</ul>
+<p>For more about how to specify directive options, see <a class="reference internal" href="syntax-overview.html"><span class="doc">MyST Syntax Overview</span></a>.</p>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>Controlling cell visibility with tags
+See <a href="#notebooks:cell-visibility" class="broken-link">#notebooks:cell-visibility</a> for more information.</p>
+</div>
+<a id="code-cell-linenos"></a>
+<a id="add-line-numbers-and-highlighting-to--directives"></a>
+<h3 id="add-line-numbers-and-highlighting-to-myst-directive-code-cell-directives">Add line numbers and highlighting to {myst:directive}`code-cell` directives</h3>
+<p>You can add line numbers and emphasize specific lines in code cells, just like in <a class="reference internal" href="code.html#numbering-and-highlighting">code blocks</a>.</p>
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python">```<span class="hl-meta hl-set hl-python"><span class="hl-punctuation hl-section hl-set hl-begin hl-python">{</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">code</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cell</span></span><span class="hl-punctuation hl-section hl-set hl-end hl-python">}</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">python</span></span></span>
+<span class="hl-source hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">linenos</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
+<span class="hl-source hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">emphasize</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">lines</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span>,<span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span></span>
+<span class="hl-source hl-python"></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">hello</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">hello<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">there</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">there<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">phrase</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">hello</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python">, </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">there</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python">!<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">phrase</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+<span class="hl-source hl-python">```</span></pre></div>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'code-cell'</p>
+<pre class="directive-error-source">```{code-cell} python
+:linenos:
+:emphasize-lines: 2,3
+
+hello = "hello"
+there = "there"
+phrase = f"{hello}, {there}!"
+print(phrase)
+```</pre>
+</div>
+<p>You can also use {myst:directive}`code.lineno-start` to start numbering from a specific line, and {myst:directive}`code.filename` to display a filename.</p>
+<a id="myst-inline-expressions"></a>
+<a id="inline-expressions-with-the--role"></a>
+<h2 id="inline-expressions-with-the-myst-role-eval-role">Inline expressions with the {myst:role}`eval` role</h2>
+<p>You can use the {myst:role}`eval` role to evaluate code that is surrounded by text.
+This allows you to quickly insert its output in a way that flows with the text around it.</p>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>You can use inline expressions in the Markdown cells of an <code>.ipynb</code> file as well.</p>
+</div>
+<p>For example, the following MyST Markdown would re-use the variable defined above.</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">The phrase is: {eval}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>phrase<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>.</span></span></pre></div>
+</div>
+<p>This results in the following:</p>
+<blockquote>
+<p>The phrase is: {eval}`phrase`.</p>
+</blockquote>
+<p>You can also modify the expression at the time of computation, for example:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">The phrase manually computed is: {eval}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>f&quot;{hello}, {there} everybody!&quot;<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+<p>This results in the following:</p>
+<blockquote>
+<p>The phrase manually computed is: {eval}`f"{hello}, {there} everybody!"`</p>
+</blockquote>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>Also works in JupyterLab
+See <a class="reference internal" href="quickstart-jupyter-lab-myst.html"><span class="doc">MyST with Jupyter Interfaces</span></a> for how these eval statements also work in JupyterLab.
+{embed}`#fig:eval-array`</p>
+</div>
+<h2 id="markdown-cells-with-block-breaks">Markdown cells with block breaks</h2>
+<p>In <a class="reference internal" href="#compatibility-jupytext">Compatibility with jupytext</a>, the <code>jupytext</code> tool for integrating text-based notebooks with existing Jupyter tools like JupyterLab is discussed. By default, when reading a MyST Markdown document, <code>jupytext</code> creates a single Markdown cell between adjacent code cells. The block-break (<code>+++</code>) syntax described in <a class="reference internal" href="blocks.html"><span class="doc">Blocks and Comments</span></a> can be used to separate blocks of Markdown into distinct Markdown cells.</p>
+<a id="compatibility-jupytext"></a>
+<h2 id="compatibility-with-jupytext">Compatibility with <code>jupytext</code></h2>
+<p><a href="https://github.com/mwouts/jupytext">jupytext</a> is a Python package that converts between Jupyter Notebooks (ipynb files) and plain text documents (like MyST Markdown files). It provides both a commandline tool to perform these conversions, and an extension for JupyterLab to facilitate opening text-based notebooks with the Notebook viewer. MyST Markdown is understood by jupytext, which defines a <code>md:myst</code> format for reading from / writing to MyST Markdown.</p>
+<p>The following command will convert a MyST Markdown file <code>example.md</code> to the <code>.ipynb</code> notebook:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">$</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> jupytext<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>from</span> md:myst<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>to</span> notebook example.md</span></span></pre></div>
+</div>
+<a id="execute-config"></a>
+<h2 id="control-of-execution">Control of execution</h2>
+<p>The top-level <code>execute</code> page frontmatter block accepts several properties for controlling build-time execution of the given page:</p>
+<dl class="simple myst">
+<dt><code>skip</code></dt>
+<dd><p>Skip execution of this notebook, even though it has a kernelspec.</p>
+</dd>
+<dt><code>depends_on_env</code></dt>
+<dd><p>Define the environment variables upon which this notebook depends. Changes to these variables will invalidate the execution cache.</p>
+</dd>
+<dt><code>cache</code></dt>
+<dd><p>Disable the execution cache for this notebook.</p>
+</dd>
+</dl>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="execute-notebooks.html">&larr; Execute Notebooks at Build Time</a>
+        <a class="next" href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The MyST implementation architecture — MyST-Parser 5.2.1</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">MyST-Parser 5.2.1</h2>
+        
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../intro.html">🚀 Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../live-preview.html">⚡ Live Preview</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">✏️ Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../syntax/typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/admonitions.html">Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/images_and_figures.html">Images and figures</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/code_and_apis.html">Source code and APIs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/cross-referencing.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/math.html">Math and equations</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📚 Guides</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../configuration.html">Configuration</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/organising_content.html">Organising content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/optional.html">Syntax Extensions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/roles-and-directives.html">Roles and Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../docutils.html">Single Page Builds</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../faq/index.html">FAQ</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📖 Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="_changelog.html">Changelog</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Contribute</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Contribute"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="index.html#code-of-conduct">Code of Conduct</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contributing.html">Contributing</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="architecture.html">The MyST implementation architecture</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle The MyST implementation architecture"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="architecture.html#a-renderer-for-markdown-it-tokens">A Renderer for markdown-it tokens</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="architecture.html#a-docutils-renderer">A docutils renderer</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="architecture.html#a-sphinx-parser">A Sphinx parser</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="test_infrastructure.html">Testing Infrastructure</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/reference.html">Syntax tokens</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">Background</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../apidocs/index.html">API reference</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="contributing.html">&larr; Contributing</a>
+        <a class="next" href="test_infrastructure.html">Testing Infrastructure &rarr;</a>
+      </nav>
+      
+      <h1 id="the-myst-implementation-architecture">The MyST implementation architecture</h1>
+<p>This page describes implementation details to help you understand the structure
+of the project.</p>
+<h2 id="a-renderer-for-markdown-it-tokens">A Renderer for markdown-it tokens</h2>
+<p>At a high level, the MyST parser is an extension of the Markdown-It-Py project. Markdown-It-Py
+is a well-structured Python parser for CommonMark text. It also defines an extension
+point to include more syntax in parsed files. The MyST parser uses this extension
+point to define its own syntax options (e.g., for Sphinx roles and directives).</p>
+<p>The result of this parser is a markdown-it token stream.</p>
+<h2 id="a-docutils-renderer">A docutils renderer</h2>
+<p>The MyST parser also defines a docutils renderer for the markdown-it token stream.
+This allows us to convert parsed elements of a MyST markdown file into docutils.</p>
+<h2 id="a-sphinx-parser">A Sphinx parser</h2>
+<p>Finally, the MyST parser provides a parser for Sphinx, the documentation generation
+system. This parser does the following:</p>
+<ul>
+<li><p>Parse markdown files with the markdown-it parser, including MyST specific plugins</p>
+</li>
+<li><p>Convert these files into docutils objects using the MyST docutils renderer</p>
+</li>
+<li><p>Provide these to Sphinx in order to use in building your site.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="contributing.html">&larr; Contributing</a>
+        <a class="next" href="test_infrastructure.html">Testing Infrastructure &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

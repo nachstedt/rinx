@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generate MyST AST with Plugins — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="plugins.html">Plugins</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Plugins"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="plugins.html#overview-of-a-plugin">Overview of a Plugin</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="plugins.html#write-a-plugin">Write a Plugin</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="plugins.html#package-and-distribute-plugins">Package and distribute plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="plugins.html#use-plugins-in-your-myst-project">Use plugins in your MyST project</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Use plugins in your MyST project"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="javascript-plugins.html">JavaScript Plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-distribute.html">Package and distribute plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="executable-plugins.html">Write plugins in other languages</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="widgets.html">Widgets</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-debug.html">Debug plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="plugins-ast.html">Generate MyST AST with Plugins</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Generate MyST AST with Plugins"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="plugins-ast.html#parse-myst-markdown-to-ast-in-a-directive-or-role">Parse MyST markdown to AST in a directive or role</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="plugins-ast.html#use-the-myst-sandbox-to-identify-ast-structure">Use the MyST Sandbox to identify AST structure</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-dry.html">Reusable and custom document elements with plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-reference.html">Plugin API reference</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="plugins-debug.html">&larr; Debug plugins</a>
+        <a class="next" href="plugins-dry.html">Reusable and custom document elements with plugins &rarr;</a>
+      </nav>
+      
+      <h1 id="generate-myst-ast-with-plugins">Generate MyST AST with Plugins</h1>
+<p>A common use case with plugins involves generating <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a> and inserting it into the document.
+This page covers a few ways that you can do so.</p>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>New to the MyST AST?
+Start with the <a href="xref:spec/ast-primer" class="broken-link">AST primer</a> for an overview of how MyST documents are structured at a high- and low-level.</p>
+</div>
+<a id="plugins-ctx"></a>
+<h2 id="parse-myst-markdown-to-ast-in-a-directive-or-role">Parse MyST markdown to AST in a directive or role</h2>
+<h3 id="with-a-function-call">With a function call</h3>
+<p>The <code>parseMyst</code> function (available in the <code>ctx</code> variable) provides an explicit method to parse MyST text into <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a>.
+Here’s an example of using the <code>parseMyst</code> function within a directive plugin to parse the <em>body</em> of the directive into MyST AST:</p>
+<div class="highlight-javascript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-js"><span class="hl-storage hl-type hl-js">const</span> <span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-other hl-readwrite hl-js">myDirective</span></span> <span class="hl-keyword hl-operator hl-assignment hl-js">=</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">name</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>mydirective<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">doc</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>My new directive!<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-comment hl-line hl-double-slash hl-js"><span class="hl-punctuation hl-definition hl-comment hl-js">//</span> Here the body is passed as a string</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">body</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span> <span class="hl-meta hl-mapping hl-key hl-js">type</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-support hl-class hl-builtin hl-js">String</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-mapping hl-key hl-js">doc</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>To be parsed into MyST AST.<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span> <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-function hl-js"></span><span class="hl-meta hl-function hl-declaration hl-js"><span class="hl-entity hl-name hl-function hl-js">run</span><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-parameter hl-function hl-js">data</span></span><span class="hl-punctuation hl-separator hl-parameter hl-function hl-js">,</span> <span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-parameter hl-function hl-js">vfile</span></span><span class="hl-punctuation hl-separator hl-parameter hl-function hl-js">,</span> <span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-parameter hl-function hl-js">ctx</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span><span class="hl-meta hl-function hl-js"> <span class="hl-meta hl-block hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">    <span class="hl-comment hl-line hl-double-slash hl-js"><span class="hl-punctuation hl-definition hl-comment hl-js">//</span> Here we parse the body into MyST AST</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">    <span class="hl-storage hl-type hl-js">const</span> <span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-other hl-readwrite hl-js">ast</span></span> <span class="hl-keyword hl-operator hl-assignment hl-js">=</span> <span class="hl-meta hl-function-call hl-method hl-js"><span class="hl-variable hl-other hl-readwrite hl-js">ctx</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-variable hl-function hl-js">parseMyst</span><span class="hl-meta hl-group hl-js"><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-variable hl-other hl-readwrite hl-js">data</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">body</span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">    <span class="hl-keyword hl-control hl-flow hl-return hl-js">return</span> <span class="hl-variable hl-other hl-readwrite hl-js">ast</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">children</span><span class="hl-meta hl-brackets hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-js">0</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">  <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></pre></div>
+</div>
+<p><code>ctx.parseMyst</code> returns a <a class="reference internal" href="glossary.html#term-Root-AST-node"><span class="xref std std-term">root node</span></a> which contains the parsed MyST as children.
+The directive plugin example above returns <code>ast.children[0]</code> (the first child of the root node) to avoid creating a malformed document (there can only be one “root”).</p>
+<p>You can use the <code>parseMyst</code> function to construct MyST outputs from text generated with string interpolation, for example:</p>
+<div class="highlight-javascript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-js"><span class="hl-storage hl-type hl-js">const</span> <span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-other hl-readwrite hl-js">myDirective</span></span> <span class="hl-keyword hl-operator hl-assignment hl-js">=</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">name</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>justacard<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">doc</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>Basically does what a card directive does!<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">arg</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span> <span class="hl-meta hl-mapping hl-key hl-js">type</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-support hl-class hl-builtin hl-js">String</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-mapping hl-key hl-js">doc</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>To be parsed into MyST AST.<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span> <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">body</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span> <span class="hl-meta hl-mapping hl-key hl-js">type</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-support hl-class hl-builtin hl-js">String</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-mapping hl-key hl-js">doc</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>The body of the directive.<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span> <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-function hl-js"></span><span class="hl-meta hl-function hl-declaration hl-js"><span class="hl-entity hl-name hl-function hl-js">run</span><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-parameter hl-function hl-js">data</span></span><span class="hl-punctuation hl-separator hl-parameter hl-function hl-js">,</span> <span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-parameter hl-function hl-js">vfile</span></span><span class="hl-punctuation hl-separator hl-parameter hl-function hl-js">,</span> <span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-parameter hl-function hl-js">ctx</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span><span class="hl-meta hl-function hl-js"> <span class="hl-meta hl-block hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">    <span class="hl-comment hl-line hl-double-slash hl-js"><span class="hl-punctuation hl-definition hl-comment hl-js">//</span> Here we parse a string that defines a multi-line card directive</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">    <span class="hl-storage hl-type hl-js">const</span> <span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-other hl-readwrite hl-js">ast</span></span> <span class="hl-keyword hl-operator hl-assignment hl-js">=</span> <span class="hl-meta hl-function-call hl-method hl-js"><span class="hl-variable hl-other hl-readwrite hl-js">ctx</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-variable hl-function hl-js">parseMyst</span><span class="hl-meta hl-group hl-js"><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-other hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">`</span>:::{card} </span><span class="hl-meta hl-interpolation hl-js"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-js">${</span></span><span class="hl-meta hl-interpolation hl-js"><span class="hl-source hl-js hl-embedded"><span class="hl-variable hl-other hl-readwrite hl-js">data</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">arg</span></span><span class="hl-punctuation hl-section hl-interpolation hl-end hl-js">}</span></span><span class="hl-string hl-quoted hl-other hl-js"><span class="hl-constant hl-character hl-escape hl-js">\n</span></span><span class="hl-meta hl-interpolation hl-js"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-js">${</span></span><span class="hl-meta hl-interpolation hl-js"><span class="hl-source hl-js hl-embedded"><span class="hl-variable hl-other hl-readwrite hl-js">data</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">body</span></span><span class="hl-punctuation hl-section hl-interpolation hl-end hl-js">}</span></span><span class="hl-string hl-quoted hl-other hl-js"><span class="hl-constant hl-character hl-escape hl-js">\n</span>:::<span class="hl-punctuation hl-definition hl-string hl-end hl-js">`</span></span></span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">    <span class="hl-keyword hl-control hl-flow hl-return hl-js">return</span> <span class="hl-variable hl-other hl-readwrite hl-js">ast</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">children</span><span class="hl-meta hl-brackets hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-js">0</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">  <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></pre></div>
+</div>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>If you need to use multi-line strings you must dedent them</p>
+<p>The example above puts a multi-line string onto one line by manually coding the <code>\n</code> characters.
+If you instead want to show a multi-line string in your code, you will need to remove the indentation manually, for example like the following:</p>
+<div class="highlight-javascript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-js"><span class="hl-storage hl-type hl-js">const</span> <span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-other hl-readwrite hl-js">myDirective</span></span> <span class="hl-keyword hl-operator hl-assignment hl-js">=</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">name</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>justacard<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">doc</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>Basically does what a card directive does!<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">arg</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span> <span class="hl-meta hl-mapping hl-key hl-js">type</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-support hl-class hl-builtin hl-js">String</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-mapping hl-key hl-js">doc</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>To be parsed into MyST AST.<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span> <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">body</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span> <span class="hl-meta hl-mapping hl-key hl-js">type</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-support hl-class hl-builtin hl-js">String</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-mapping hl-key hl-js">doc</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>The body of the directive.<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span> <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-function hl-js"></span><span class="hl-meta hl-function hl-declaration hl-js"><span class="hl-entity hl-name hl-function hl-js">run</span><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-parameter hl-function hl-js">data</span></span><span class="hl-punctuation hl-separator hl-parameter hl-function hl-js">,</span> <span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-parameter hl-function hl-js">vfile</span></span><span class="hl-punctuation hl-separator hl-parameter hl-function hl-js">,</span> <span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-parameter hl-function hl-js">ctx</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span><span class="hl-meta hl-function hl-js"> <span class="hl-meta hl-block hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">    <span class="hl-comment hl-line hl-double-slash hl-js"><span class="hl-punctuation hl-definition hl-comment hl-js">//</span> By removing the indentation white-space the string is correctly parsed</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">    <span class="hl-storage hl-type hl-js">const</span> <span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-other hl-readwrite hl-js">ast</span></span> <span class="hl-keyword hl-operator hl-assignment hl-js">=</span> <span class="hl-meta hl-function-call hl-method hl-js"><span class="hl-variable hl-other hl-readwrite hl-js">ctx</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-variable hl-function hl-js">parseMyst</span><span class="hl-meta hl-group hl-js"><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-other hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">`</span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-function-call hl-method hl-js"><span class="hl-meta hl-group hl-js"><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-other hl-js">:::{card} </span><span class="hl-meta hl-interpolation hl-js"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-js">${</span></span><span class="hl-meta hl-interpolation hl-js"><span class="hl-source hl-js hl-embedded"><span class="hl-variable hl-other hl-readwrite hl-js">data</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">arg</span></span><span class="hl-punctuation hl-section hl-interpolation hl-end hl-js">}</span></span><span class="hl-string hl-quoted hl-other hl-js"></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-function-call hl-method hl-js"><span class="hl-meta hl-group hl-js"><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-other hl-js"></span><span class="hl-meta hl-interpolation hl-js"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-js">${</span></span><span class="hl-meta hl-interpolation hl-js"><span class="hl-source hl-js hl-embedded"><span class="hl-variable hl-other hl-readwrite hl-js">data</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">body</span></span><span class="hl-punctuation hl-section hl-interpolation hl-end hl-js">}</span></span><span class="hl-string hl-quoted hl-other hl-js"></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-function-call hl-method hl-js"><span class="hl-meta hl-group hl-js"><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-other hl-js">:::<span class="hl-punctuation hl-definition hl-string hl-end hl-js">`</span></span></span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">    <span class="hl-keyword hl-control hl-flow hl-return hl-js">return</span> <span class="hl-variable hl-other hl-readwrite hl-js">ast</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">children</span><span class="hl-meta hl-brackets hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-js">0</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">  <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></pre></div>
+</div>
+</details>
+<h3 id="with-automatic-parsing">With automatic parsing</h3>
+<p>You can define a plugin’s argument or body as <code>{type: 'myst'}</code> instead of <code>{type: String}</code> to enable those parameters to be autuomatically parsed into <a class="reference internal" href="glossary.html#term-AST-node"><span class="xref std std-term">AST nodes</span></a>.
+In this case, <code>data.body</code> will be a list of AST nodes instead of text:</p>
+<div class="highlight-javascript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-js"><span class="hl-storage hl-type hl-js">const</span> <span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-other hl-readwrite hl-js">myDirective</span></span> <span class="hl-keyword hl-operator hl-assignment hl-js">=</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">name</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>mydirective<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">doc</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>My new directive!<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-comment hl-line hl-double-slash hl-js"><span class="hl-punctuation hl-definition hl-comment hl-js">//</span> By defining type: &#39;myst&#39;, the directive body will automatically be parsed into MyST AST</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">body</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-mapping hl-js">    <span class="hl-meta hl-mapping hl-key hl-js">type</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>myst<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-mapping hl-js">    <span class="hl-meta hl-mapping hl-key hl-js">doc</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>Pre-parsed and immediately usable as MyST AST.<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-function hl-js"></span><span class="hl-meta hl-function hl-declaration hl-js"><span class="hl-entity hl-name hl-function hl-js">run</span><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-parameter hl-function hl-js">data</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span><span class="hl-meta hl-function hl-js"> <span class="hl-meta hl-block hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">    <span class="hl-keyword hl-control hl-flow hl-return hl-js">return</span> <span class="hl-variable hl-other hl-readwrite hl-js">data</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">body</span><span class="hl-meta hl-brackets hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-js">0</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">  <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></pre></div>
+</div>
+<h2 id="use-the-myst-sandbox-to-identify-ast-structure">Use the MyST Sandbox to identify AST structure</h2>
+<p>The <a href="https://mystmd.org/sandbox">MyST interactive sandbox</a> is a great way to explore what MyST looks like when it is rendered, and what its underlying AST structure looks like. This is particularly useful if you’re generating MyST AST from scratch. For example, as part of a <a class="reference internal" href="plugins.html">plugin role or directive</a>.</p>
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<p>Plugins must return “POST” AST, so ensure that the “POST” option at the top-right of the sandbox interface is selected!</p>
+</div>
+<figure>
+<img src="../../_images/mystmd/docs/videos/sandbox-demo.mp4" alt="videos/sandbox-demo.mp4" />
+<figcaption>
+<p>Here’s how you can use <a href="https://mystmd.org/sandbox">the MyST sandbox</a> to explore the structure of a <code>card</code> directive and preview its AST.</p>
+</figcaption>
+</figure>
+<details class="admonition note dropdown">
+  <summary class="admonition-title">Note</summary>
+<p>Click here to see the full output of the MyST sandbox</p>
+<p>The output of the sandbox AST generator can be seen in @code:ast. The highlighted outer <code>root</code> and <code>block</code> nodes are always included in the output, and contain the interesting AST (in this case, a <code>card</code>).</p>
+<div class="highlight-json notranslate">
+<div class="code-block-caption"><span class="caption-text">The AST of a card directive, produced by the MyST sandbox.</span></div>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-json">{</span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-json">  </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>type<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>root<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json">  </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>children<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-json">[</span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json">    <span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-json">{</span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-json">      </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>type<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>block<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json">      </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>children<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-json">[</span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json">        <span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-json">{</span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-json">          </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>type<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>card<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json">          </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>children<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-json">[</span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json">            <span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-json">{</span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-json">              </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>type<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>cardTitle<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json">              </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>children<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-json">[</span></span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json">                <span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-json">{</span></span></span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-json">                  </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>type<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>text<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span></span></span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json">                  </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>value<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>My title<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span></span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json">                <span class="hl-punctuation hl-section hl-mapping hl-end hl-json">}</span></span></span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json">              <span class="hl-punctuation hl-section hl-sequence hl-end hl-json">]</span></span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json">            <span class="hl-punctuation hl-section hl-mapping hl-end hl-json">}</span></span><span class="hl-punctuation hl-separator hl-sequence hl-json">,</span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json">            <span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-json">{</span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-json">              </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>type<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>paragraph<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json">              </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>children<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-json">[</span></span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json">                <span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-json">{</span></span></span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-json">                  </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>type<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>text<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span><span class="hl-punctuation hl-separator hl-mapping hl-pair hl-json">,</span></span></span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json">                  </span><span class="hl-meta hl-mapping hl-key hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>value<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-json">:</span> </span><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-string hl-quoted hl-double hl-json"><span class="hl-punctuation hl-definition hl-string hl-begin hl-json">&quot;</span>My card body.<span class="hl-punctuation hl-definition hl-string hl-end hl-json">&quot;</span></span></span></span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json">                <span class="hl-punctuation hl-section hl-mapping hl-end hl-json">}</span></span></span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json">              <span class="hl-punctuation hl-section hl-sequence hl-end hl-json">]</span></span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json">            <span class="hl-punctuation hl-section hl-mapping hl-end hl-json">}</span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json">          <span class="hl-punctuation hl-section hl-sequence hl-end hl-json">]</span></span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json">        <span class="hl-punctuation hl-section hl-mapping hl-end hl-json">}</span></span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json">      <span class="hl-punctuation hl-section hl-sequence hl-end hl-json">]</span></span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json"><span class="hl-meta hl-mapping hl-value hl-json">    <span class="hl-punctuation hl-section hl-mapping hl-end hl-json">}</span></span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-meta hl-sequence hl-json">  <span class="hl-punctuation hl-section hl-sequence hl-end hl-json">]</span></span></span></span>
+<span class="hl-source hl-json"><span class="hl-meta hl-mapping hl-value hl-json"><span class="hl-punctuation hl-section hl-mapping hl-end hl-json">}</span></span></span></pre></div>
+</div>
+</details>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="plugins-debug.html">&larr; Debug plugins</a>
+        <a class="next" href="plugins-dry.html">Reusable and custom document elements with plugins &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

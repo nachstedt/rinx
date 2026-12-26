@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration — MyST-Parser 5.2.1</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">MyST-Parser 5.2.1</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="intro.html">🚀 Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="live-preview.html">⚡ Live Preview</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">✏️ Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="syntax/typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/admonitions.html">Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/images_and_figures.html">Images and figures</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/code_and_apis.html">Source code and APIs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/cross-referencing.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/math.html">Math and equations</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📚 Guides</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 current has-children">
+            <a href="configuration.html">Configuration</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Configuration"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="configuration.html#global-configuration">Global configuration</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="configuration.html#frontmatter-local-configuration">Frontmatter (local) configuration</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="configuration.html#list-of-syntax-extensions">List of syntax extensions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="configuration.html#build-warnings">Build Warnings</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/organising_content.html">Organising content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/optional.html">Syntax Extensions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/roles-and-directives.html">Roles and Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="docutils.html">Single Page Builds</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="faq/index.html">FAQ</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📖 Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="develop/_changelog.html">Changelog</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="develop/index.html">Contribute</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax/reference.html">Syntax tokens</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="develop/background.html">Background</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="apidocs/index.html">API reference</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="syntax/math.html">&larr; Math and equations</a>
+        <a class="next" href="syntax/organising_content.html">Organising content &rarr;</a>
+      </nav>
+      
+      <a id="sphinx-config-options"></a>
+<h1 id="configuration">Configuration</h1>
+<p>MyST parsing can be configured at both the global and individual document level,
+with the most specific configuration taking precedence.</p>
+<h2 id="global-configuration">Global configuration</h2>
+<p>Overriding the default configuration at the global level is achieved by specifying variables in the Sphinx <code>conf.py</code> file.
+All <code>myst_parser</code> global configuration variables are prefixed with <code>myst_</code>, e.g.</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst_enable_extensions</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">deflist<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
+</div>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>Configuration in Docutils, in the <a class="reference internal" href="docutils.html"><span class="doc">Single Page Builds</span></a> section.</p>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'myst-config'</p>
+<pre class="directive-error-source">```{myst-config}
+:sphinx:
+:scope: global
+```</pre>
+</div>
+<h3 id="extensions">Extensions</h3>
+<p>Configuration specific to syntax extensions:</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'myst-config'</p>
+<pre class="directive-error-source">```{myst-config}
+:sphinx:
+:extensions:
+:scope: global
+```</pre>
+</div>
+<a id="syntax-frontmatter"></a>
+<h2 id="frontmatter-local-configuration">Frontmatter (local) configuration</h2>
+<p>Frontmatter allows you to specify metadata and options about how a single document should behave or render.
+It is a <a href="https://en.wikipedia.org/wiki/YAML">YAML</a> block at the start of the document, as used for example in <a href="https://jekyllrb.com/docs/front-matter/">jekyll</a>.
+The document should start with three or more <code>---</code> markers, and YAML is parsed until a closing <code>---</code> marker is found:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">key1</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">value</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">key2</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-meta hl-flow-sequence hl-yaml"><span class="hl-punctuation hl-definition hl-sequence hl-begin hl-yaml">[</span><span class="hl-string hl-unquoted hl-plain hl-in hl-yaml">value1</span><span class="hl-punctuation hl-separator hl-sequence hl-yaml">,</span> <span class="hl-string hl-unquoted hl-plain hl-in hl-yaml">value2</span><span class="hl-punctuation hl-definition hl-sequence hl-end hl-yaml">]</span></span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">key3</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">subkey1</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">value</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>Frontmatter is also used for the <a class="reference internal" href="syntax/optional.html#syntax-substitutions">substitution syntax extension</a>,
+and can be used to store information for blog posting (see <a href="https://ablog.readthedocs.io/en/latest/manual/markdown.html">ablog’s myst-parser support</a>).</p>
+</div>
+<p>The following configuration variables are available to be set in the document frontmatter.
+These can be set in the document <a class="reference internal" href="#syntax-frontmatter">front matter</a>, under the <code>myst</code> key, e.g.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">myst</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">enable_extensions</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-meta hl-flow-sequence hl-yaml"><span class="hl-punctuation hl-definition hl-sequence hl-begin hl-yaml">[</span><span class="hl-string hl-quoted hl-double hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&quot;</span>deflist<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&quot;</span></span><span class="hl-punctuation hl-definition hl-sequence hl-end hl-yaml">]</span></span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'myst-config'</p>
+<pre class="directive-error-source">```{myst-config}
+:sphinx:
+:scope: local
+```</pre>
+</div>
+<a id="syntax-html-meta"></a>
+<h3 id="setting-html-metadata">Setting HTML Metadata</h3>
+<p>The front-matter can contain the special key <code>html_meta</code>; a dict with data to add to the generated HTML as <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta"><code>&lt;meta&gt;</code> elements</a>.
+This is equivalent to using the <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html#html-meta" title="(in Sphinx v9.3.0)">meta directive</a>.</p>
+<p>HTML metadata can also be added globally in the <code>conf.py</code> <em>via</em> the <code>myst_html_meta</code> variable, in which case it will be added to all MyST documents.
+For each document, the <code>myst_html_meta</code> dict will be updated by the document level front-matter <code>html_meta</code>, with the front-matter taking precedence.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'tab-set'</p>
+<pre class="directive-error-source">::::{tab-set}
+:::{tab-item} Sphinx Configuration
+
+```python
+language = "en"
+myst_html_meta = {
+    "description lang=en": "metadata description",
+    "description lang=fr": "description des métadonnées",
+    "keywords": "Sphinx, MyST",
+    "property=og:locale": "en_US",
+}
+```
+
+:::
+
+:::{tab-item} MyST Front-Matter
+
+```yaml
+---
+myst:
+  html_meta:
+    "description lang=en": "metadata description"
+    "description lang=fr": "description des métadonnées"
+    "keywords": "Sphinx, MyST"
+    "property=og:locale": "en_US"
+---
+```
+
+:::
+
+:::{tab-item} RestructuredText
+
+```restructuredtext
+.. meta::
+   :description lang=en: metadata description
+   :description lang=fr: description des métadonnées
+   :keywords: Sphinx, MyST
+   :property=og:locale: en_US
+```
+
+:::
+
+:::{tab-item} HTML Output
+
+```html
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta content="metadata description" lang="en" name="description" xml:lang="en" /&gt;
+    &lt;meta content="description des métadonnées" lang="fr" name="description" xml:lang="fr" /&gt;
+    &lt;meta name="keywords" content="Sphinx, MyST"&gt;
+    &lt;meta content="en_US" property="og:locale" /&gt;
+```
+
+:::
+::::</pre>
+</div>
+<h3 id="extensions-1">Extensions</h3>
+<p>Configuration specific to syntax extensions:</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'myst-config'</p>
+<pre class="directive-error-source">```{myst-config}
+:sphinx:
+:extensions:
+:scope: local
+```</pre>
+</div>
+<h2 id="list-of-syntax-extensions">List of syntax extensions</h2>
+<p>Full details in the <a class="reference internal" href="syntax/optional.html#syntax-extensions">Syntax Extensions</a> section.</p>
+<dl class="simple myst">
+<dt>amsmath</dt>
+<dd><p>enable direct parsing of <a href="https://ctan.org/pkg/amsmath">amsmath</a> LaTeX equations</p>
+</dd>
+<dt>attrs_inline</dt>
+<dd><p>Enable inline attribute parsing, <a class="reference internal" href="syntax/optional.html#syntax-attributes">see here</a> for details</p>
+</dd>
+<dt>colon_fence</dt>
+<dd><p>Enable code fences using <code>:::</code> delimiters, <a class="reference internal" href="syntax/optional.html#syntax-colon-fence">see here</a> for details</p>
+</dd>
+<dt>deflist</dt>
+<dd><p>Enable definition lists, <a class="reference internal" href="syntax/optional.html#syntax-definition-lists">see here</a> for details</p>
+</dd>
+<dt>dollarmath</dt>
+<dd><p>Enable parsing of dollar <code>$</code> and <code>$$</code> encapsulated math</p>
+</dd>
+<dt>fieldlist</dt>
+<dd><p>Enable field lists, <a class="reference internal" href="syntax/optional.html#syntax-fieldlists">see here</a> for details</p>
+</dd>
+<dt>html_admonition</dt>
+<dd><p>Convert <code>&lt;div class="admonition"&gt;</code> elements to sphinx admonition nodes, see the <a class="reference internal" href="syntax/optional.html#syntax-html-admonition">HTML admonition syntax</a> for details</p>
+</dd>
+<dt>html_image</dt>
+<dd><p>Convert HTML <code>&lt;img&gt;</code> elements to sphinx image nodes, <a class="reference internal" href="syntax/optional.html#syntax-images">see here</a> for details</p>
+</dd>
+<dt>linkify</dt>
+<dd><p>Automatically identify “bare” web URLs and add hyperlinks</p>
+</dd>
+<dt>replacements</dt>
+<dd><p>Automatically convert some common typographic texts</p>
+</dd>
+<dt>section_ref</dt>
+<dd><p>Resolve section-sign references such as <code>§1.1</code> to internal links, <a class="reference internal" href="syntax/optional.html#syntax-section-ref">see here</a> for details</p>
+</dd>
+<dt>smartquotes</dt>
+<dd><p>Automatically convert standard quotations to their opening/closing variants</p>
+</dd>
+<dt>strikethrough</dt>
+<dd><p>Enable strikethrough syntax, <a class="reference internal" href="syntax/optional.html#syntax-strikethrough">see here</a> for details</p>
+</dd>
+<dt>substitution</dt>
+<dd><p>Substitute keys, <a class="reference internal" href="syntax/optional.html#syntax-substitutions">see here</a> for details</p>
+</dd>
+<dt>tasklist</dt>
+<dd><p>Add check-boxes to the start of list items, <a class="reference internal" href="syntax/optional.html#syntax-tasklists">see here</a> for details</p>
+</dd>
+</dl>
+<a id="howto-warnings"></a>
+<a id="myst-warnings"></a>
+<h2 id="build-warnings">Build Warnings</h2>
+<p>Below lists the MyST specific warnings that may be emitted during the build process. These will be prepended to the end of the warning message (see also <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-show_warning_types" title="(in Sphinx v9.3.0)"><code class="xref any docutils literal">show_warning_types</code></a>), e.g.</p>
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">WARNING</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Non</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">consecutive</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">header</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">level</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">increase</span></span><span class="hl-punctuation hl-terminator hl-statement hl-python">;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">H1</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">to</span></span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">H3</span></span></span> <span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">header</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span></pre></div>
+</div>
+<p>In general, if your build logs any warnings, you should either fix them or <a href="https://github.com/executablebooks/MyST-Parser/issues/new/choose">raise an Issue</a> if you think the warning is erroneous.</p>
+<p>However, in some circumstances if you wish to suppress the warning you can use the <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-suppress_warnings" title="(in Sphinx v9.3.0)"><code class="xref any docutils literal">suppress_warnings</code></a> configuration option, e.g.</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">suppress_warnings</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">myst.header<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
+</div>
+<p>Or use <code>--myst-suppress-warnings="myst.header"</code> for the <a class="reference internal" href="docutils.html#myst-docutils">docutils CLI</a>.</p>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Two known limitations apply to the source lines reported by warnings:
+warnings for inline syntax (such as roles and links) report the first line of the enclosing paragraph,
+rather than the exact line of the syntax,
+and warnings within the rendered output of a <a class="reference internal" href="syntax/optional.html#syntax-substitutions">substitution</a> may map beyond the substitution’s own location,
+if that output spans more lines than the source.</p>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'myst-warnings'</p>
+<pre class="directive-error-source">```{myst-warnings}
+```</pre>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="syntax/math.html">&larr; Math and equations</a>
+        <a class="next" href="syntax/organising_content.html">Organising content &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

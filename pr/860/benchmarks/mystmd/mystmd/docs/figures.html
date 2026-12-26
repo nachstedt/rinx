@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Images, Figures and Videos — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Images, Figures and Videos"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="figures.html#simple-images">Simple images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="figures.html#image-directive">Image directive</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="figures.html#figure-directive">Figure directive</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="figures.html#subfigures">Subfigures</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="figures.html#supported-image-formats">Supported Image Formats</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="figures.html#videos">Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="figures.html#embedding-from-video-platforms">Embedding from video platforms</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="figures.html#provide-light-and-dark-mode-images">Provide Light and Dark Mode images</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="admonitions.html">&larr; Callouts &amp; Admonitions</a>
+        <a class="next" href="math.html">Math and Equations &rarr;</a>
+      </nav>
+      
+      <h1 id="images-figures-and-videos">Images, Figures and Videos</h1>
+<p>MyST Markdown can be used to include images and figures in your documents as well as referencing those images easily throughout your website, article or paper.</p>
+<h2 id="simple-images">Simple images</h2>
+<p>The simplest way to include an image is to use the standard Markdown syntax:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-begin hl-markdown">![</span></span><span class="hl-meta hl-image hl-inline hl-description hl-markdown">alt</span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-end hl-markdown">]</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-image hl-markdown">link</span><span class="hl-string hl-other hl-link hl-description hl-title hl-markdown"> <span class="hl-punctuation hl-definition hl-string hl-begin hl-markdown">&#39;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-markdown">&#39;</span></span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+<p>You can explore a <a class="reference internal" href="commonmark.html#md-image">demo of images</a> in the discussion of <a class="reference internal" href="commonmark.html"><span class="doc">CommonMark</span></a> features of MyST.</p>
+<p>Using standard markdown to create an image will render across all output formats (HTML, TeX, Word, PDF, etc).
+However, this markdown syntax is limited in the configuration that can be applied beyond <code>alt</code> text and an optional <code>title</code>.</p>
+<p>There are two directives that can be used to add additional information about the layout and metadata associated with an image.
+For example, {myst:directive}`image.width`, {myst:directive}`alignment &lt;image.align&gt;` or a {myst:directive}`figure caption &lt;figure.body&gt;`.</p>
+<dl class="simple myst">
+<dt><strong>image</strong></dt>
+<dd><p>The {myst:directive}`image` directive allows you to customize {myst:directive}`image.width`, {myst:directive}`alignment &lt;image.align&gt;`, and other {myst:directive}`classes &lt;image.class&gt;` to add to the image.</p>
+</dd>
+<dt><strong>figure</strong></dt>
+<dd><p>The {myst:directive}`figure` directive can contain a {myst:directive}`figure caption &lt;figure.body&gt;` and allows you to cross-reference this in other parts of your document.</p>
+</dd>
+</dl>
+<h2 id="image-directive">Image directive</h2>
+<p>The <code>{image}</code> directive lets you include a simple image on your page.
+You can control the alt-text, style, etc.
+Here’s an example:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{image} https://github.com/rowanc1/pics/blob/main/grapes-wide.png?raw=true</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:alt: Grapes on a vineyard</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:width: 500px</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:align: center</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<img src="https://github.com/rowanc1/pics/blob/main/grapes-wide.png?raw=true" alt="Grapes on a vineyard" class="align-center" style="width: 500px" />
+</div>
+</div>
+<h2 id="figure-directive">Figure directive</h2>
+<p>Figures can wrap one-or-more images.
+They’ll be <em>numbered</em>, so referencing them creates links like <code>Figure 1</code>.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{figure} https://github.com/rowanc1/pics/blob/main/sunset.png?raw=true</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:label: myFigure</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:alt: Sunset at the beach</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:align: center</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">Relaxing at the beach 🏝 🌊 😎</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<figure class="align-center">
+<img src="https://github.com/rowanc1/pics/blob/main/sunset.png?raw=true" alt="Sunset at the beach" />
+<figcaption>
+<p>Relaxing at the beach 🏝 🌊 😎</p>
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>You may also embed <a class="reference internal" href="cross-references.html#targeting-cells">notebook cell outputs as images or figures</a>.</p>
+</div>
+<h2 id="subfigures">Subfigures</h2>
+<p>Subfigures are created by putting one or more images in the <strong>directive body</strong> instead of as an argument.
+These will be numbered as <code>Figure 1a</code> and <code>Figure 1b</code>, etc. For example:</p>
+<div class="directive-error">
+<p class="directive-error-message">figure: the directive needs an image path or URL as its argument</p>
+<pre class="directive-error-source">:::{figure}
+:label: subFigure
+:align: left
+
+![Banff, Canada](https://github.com/rowanc1/pics/blob/main/banff-wide.png)
+![Golden Gate Bridge, San Francisco](https://github.com/rowanc1/pics/blob/main/sfo-wide.png)
+
+We saw some great things on our trips this year to Banff, Canada 🇨🇦 and San Francisco, USA 🌉.
+:::</pre>
+</div>
+<p>You can cross-reference either the whole figure [@subFigure], or an individual subfigure [@subFigure-a] or [@subFigure-b].
+Each subfigure is given an implicit reference that matches the figure label with a suffix of their letter. For example, let’s say you have a parent figure and give it a label <code>my-figure</code>, and it has two sub-figures. Each subfigure can be referred to as <code>#my-figure-a</code> and <code>#my-figure-b</code>, respectively.</p>
+<p>If you provide a <a class="reference internal" href="cross-references.html#label-anything">label for a specific subfigure</a>, that label will be used instead of the implicit label.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{figure}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: my-figure</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:align: left</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">(my-figure-fruit)=</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-begin hl-markdown">![</span></span><span class="hl-meta hl-image hl-inline hl-description hl-markdown">Here is some fruit 🍏</span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-end hl-markdown">]</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-image hl-markdown">https://github.com/rowanc1/pics/blob/main/apples-wide.png?raw=true</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-begin hl-markdown">![</span></span><span class="hl-meta hl-image hl-inline hl-description hl-markdown">My vacation pics! 🏝</span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-end hl-markdown">]</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-image hl-markdown">https://github.com/rowanc1/pics/blob/main/ocean-wide.png?raw=true</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Some pictures of fruit and the ocean!</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">See <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#my-figure-fruit</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span> for the fruit, and <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#my-figure</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span> to reference both subfigures.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">figure: the directive needs an image path or URL as its argument</p>
+<pre class="directive-error-source">:::{figure}
+:label: my-figure
+:align: left
+
+(my-figure-fruit)=
+![Here is some fruit 🍏](https://github.com/rowanc1/pics/blob/main/apples-wide.png?raw=true)
+
+![My vacation pics! 🏝](https://github.com/rowanc1/pics/blob/main/ocean-wide.png?raw=true)
+
+Some pictures of fruit and the ocean!
+:::</pre>
+</div>
+<p>See <a href="#my-figure-fruit" class="broken-link">#my-figure-fruit</a> for the fruit, and <a href="#my-figure" class="broken-link">#my-figure</a> to reference both subfigures.</p>
+</div>
+</div>
+<p>When referring to subfigures, the <code>{number}</code> that is used includes the parent enumerator by default (that is: <code>1a</code> rather than just <code>a</code>).
+To use the sub-enumerator only, you can use the syntax <code>{subEnumerator}</code> in your text link which will be replaced with the sub-enumerator (that is: <code>a</code> rather than <code>1a</code>).</p>
+<p>CSS classes can be applied to make subfigures appear side-by-side or in a grid layout.
+<code>:class: grid grid-cols-2 items-end gap-4</code>
+can be used to create a two-column grid of images with aligned bottoms and a gap between them.</p>
+<div class="directive-error">
+<p class="directive-error-message">figure: the directive needs an image path or URL as its argument</p>
+<pre class="directive-error-source">::::{figure}
+:class: grid grid-cols-2 items-end gap-4
+:label: fig_combined2
+:width: 100%
+
+![Banff, Canada](https://github.com/rowanc1/pics/blob/main/banff-wide.png)
+![Golden Gate Bridge, San Francisco](https://github.com/rowanc1/pics/blob/main/sfo-wide.png)
+
+Some lovely pictures
+::::</pre>
+</div>
+<h3 id="control-sub-figure-layout-with-a-grid">Control sub-figure layout with a grid</h3>
+<p>For responsive layouts, wrap the content in a <code>{grid}</code> directive.
+In this case, the figure has a <em>single entry</em>, representing the grid of images that you provide.
+It will not create implicit references for sub-figures as desecribed above.
+The example below uses one column on narrow screens and two on wide ones (<code>1 1 2 2</code>).</p>
+<div class="directive-error">
+<p class="directive-error-message">figure: the directive needs an image path or URL as its argument</p>
+<pre class="directive-error-source">::::{figure}
+:label: fig-grid
+
+:::{grid} 1 1 2 2
+
+![Here is some fruit 🍏](https://github.com/rowanc1/pics/blob/main/apples-wide.png?raw=true)
+
+![My vacation pics! 🏝](https://github.com/rowanc1/pics/blob/main/ocean-wide.png?raw=true)
+:::
+
+Pictures of fruit and the ocean.
+::::</pre>
+</div>
+<h2 id="supported-image-formats">Supported Image Formats</h2>
+<p>MyST supports many images formats including <code>.png</code>, <code>.jpg</code>, <code>.gif</code>, <code>.tiff</code>, <code>.svg</code>, <code>.pdf</code>, and <code>.eps</code>.
+Many of these image formats are easily supported for HTML themes including <code>.png</code>, <code>.jpg</code> and <code>.gif</code>.
+However, the raster image formats can be further optimized to <a class="reference internal" href="accessibility-and-performance.html">improve site performance</a>, MyST translates these to the modern <code>.webp</code> format while the site is building.
+The original file-format is also included your site, with a <code>srcset</code> and fallback for older web-browsers.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'tab-set'</p>
+<pre class="directive-error-source">`````{tab-set}
+````{tab-item} PNG
+:::{figure} ./images/myst-image.png
+:width: 50%
+`.png` is natively supported in all exports. The image is converted to `.webp` for web-browsers.
+:::
+````
+
+````{tab-item} JPG
+:::{figure} ./images/myst-image.jpg
+:width: 50%
+`.jpg` or `.jpeg` is natively supported in all exports. The image is converted to `.webp` for web-browsers.
+:::
+````
+
+````{tab-item} GIF
+:::{figure} ./images/myst-image.gif
+:width: 50%
+`.gif` is supported web-browsers and Microsoft Word, the first frame is extracted for $\LaTeX$ and PDF exports. The image is converted to `.webp` for web-browsers.
+:::
+````
+
+````{tab-item} TIFF
+:::{figure} ./images/myst-image.tiff
+:width: 50%
+`.tiff` is not supported by most web-browsers, and is converted to `.png`. Microsoft Word, $\LaTeX$ and PDF exports can work with these `.png` images, which are also converted to `.webp` for web-browsers.
+:::
+````
+
+````{tab-item} SVG
+:::{figure} ./images/myst-image.svg
+:width: 50%
+`.svg` is supported by web-browsers and is not further optimized or rasterized. When exporting to $\LaTeX$ and PDF the images are translated to `.pdf` using `inkscape` or as a fallback to `.png` using `imagemagick`. Microsoft Word requires the `.png` export.
+:::
+````
+
+````{tab-item} PDF
+:::{figure} ./images/myst-image.pdf
+:width: 50%
+A `.pdf` image is not supported by web-browsers or Microsoft Word. The images are translated to `.png` using `imagemagick`. $\LaTeX$ and PDF use the `.pdf` image directly.
+:::
+````
+
+````{tab-item} EPS
+:::{figure} ./images/myst-image.eps
+:width: 50%
+An `.eps` image is not supported by web-browsers or Microsoft Word. The images are translated to `.png` using `imagemagick`. $\LaTeX$ and PDF use the `.eps` image directly.
+:::
+````
+`````</pre>
+</div>
+<h3 id="image-transformers">Image Transformers</h3>
+<p>There are formats that are not supported by web-browsers but are common in scientific writing like <code>.tiff</code>, <code>.pdf</code> and <code>.eps</code>.
+For site builds, these are converted to <code>.svg</code> or <code>.png</code> as appropriate and available.
+For export to <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span>, PDF or Microsoft Word, the files are converted to an appropriate format that the export can handle (e.g. <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> can work directly with <code>.pdf</code> images).
+For animated images, <code>.gif</code>, the first frame is extracted for static exports.</p>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>Installing Image Converters</p>
+<p>The image transforms and optimizations requires you to have the following packages installed:</p>
+<ul>
+<li><p><a href="https://imagemagick.org/">ImageMagick</a> for conversion between raster formats</p>
+</li>
+<li><p><a href="https://inkscape.org/">inkscape</a> for conversion between some vector formats</p>
+</li>
+<li><p><a href="https://developers.google.com/speed/webp">webp</a> for image optimizations</p>
+</li>
+</ul>
+</details>
+<a id="figures-multiple-images"></a>
+<h3 id="multiple-images">Multiple Images</h3>
+<p>If you have manually converted your images or have different images for different formats, use an asterisk (<code>*</code>) as the extension.
+All images matching the provided pattern will be found and the best image available will be used for the export:</p>
+<div class="highlight-none notranslate">
+<div class="highlight hl-code"><pre>
+![](./images/myst-image.*)</pre></div>
+</div>
+<p>For example, when exporting to <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> the best format is a <code>.pdf</code> (if available); in a web export, a <code>.webp</code> or <code>.svg</code> will be chosen before a <code>.png</code>.
+In all cases, if an appropriate format is not available the image will be converted.</p>
+<h2 id="videos">Videos</h2>
+<p>You can embed a video file (like an <code>.mp4</code>) or use a <a class="reference internal" href="#video-embed-platforms">video platform’s embed URL</a> with the {myst:directive}`iframe` directive.
+Embedding a video file copies it to your static files and embeds a video in your HTML output.</p>
+<div class="highlight-markdown notranslate">
+<div class="code-block-caption"><span class="caption-text">Embed a video with Markdown image syntax</span></div>
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-begin hl-markdown">![</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-end hl-markdown">]</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-image hl-markdown">./videos/links.mp4</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+<div class="highlight-markdown notranslate">
+<div class="code-block-caption"><span class="caption-text">Embed a video with the figure directive</span></div>
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{figure} ./videos/links.mp4</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">An embedded video with a caption!</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="highlight-markdown notranslate">
+<div class="code-block-caption"><span class="caption-text">Embed a remote video, which MyST downloads into your static files</span></div>
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{figure} <span class="hl-markup hl-underline hl-link hl-markdown-gfm">https://example.com</span><span class="hl-markup hl-underline hl-link hl-markdown-gfm">/video</span><span class="hl-markup hl-underline hl-link hl-markdown-gfm">.</span><span class="hl-markup hl-underline hl-link hl-markdown-gfm">mp4</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">A remote video with a caption!</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<figure>
+<img src="../../_images/mystmd/docs/videos/links.mp4" alt="./videos/links.mp4" />
+<figcaption>
+<p>An embedded video with a caption!</p>
+</figcaption>
+</figure>
+<p>If you have <a href="https://www.ffmpeg.org/">ffmpeg</a> installed, you may also include <code>.mov</code> and <code>.avi</code> video files, and MyST will convert them to <code>.mp4</code> and include them.
+Remote <code>.mov</code> files aren’t supported, so use <code>.mp4</code>, <code>.webm</code>, or <code>.avi</code> for remote videos.
+Videos can also be used in the <a class="reference internal" href="#image-directive">image</a> or even in simple <a class="reference internal" href="commonmark.html#md-image">Markdown image</a>.</p>
+<h3 id="use-an-image-in-place-of-a-video-for-static-exports">Use an image in place of a video for static exports</h3>
+<p>If you’d like an image to display for static exports (like PDFs), use the asterisk (<code>*</code>) wildcard matching described in <a class="reference internal" href="#figures-multiple-images">Multiple Images</a>.</p>
+<p>For example, if you had the following two files:</p>
+<div class="highlight-none notranslate">
+<div class="highlight hl-code"><pre>
+myvideo.mp4  &lt;-- A video of something
+myvideo.png &lt;-- A frame of the video as an image</pre></div>
+</div>
+<p>Then you could link them both with:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-begin hl-markdown">![</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-end hl-markdown">]</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-image hl-markdown">myvideo.*</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+<p>When you build an HTML output, the video will be used, and when you build a PDF output, the image will be used.</p>
+<a id="video-embed-platforms"></a>
+<h2 id="embedding-from-video-platforms">Embedding from video platforms</h2>
+<p>Many video platforms can provide you an “embed link” that will more natively insert their video into your page.
+Below is an example for YouTube, but you can try any platform’s embed URL with <code>iframe</code> and it may work!</p>
+<a id="video-embed-youtube"></a>
+<h3 id="youtube-videos">YouTube Videos</h3>
+<p>If your video is on a platform like YouTube or Vimeo, you can use the {myst:directive}`iframe` directive that takes the URL of the video.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{iframe} <span class="hl-markup hl-underline hl-link hl-markdown-gfm">https://www.youtube.com</span><span class="hl-markup hl-underline hl-link hl-markdown-gfm">/embed/F3st8X0L1Ys</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:width: 100%</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Get up and running with MyST in Jupyter!</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'iframe'</p>
+<pre class="directive-error-source">:::{iframe} https://www.youtube.com/embed/F3st8X0L1Ys
+:width: 100%
+Get up and running with MyST in Jupyter!
+:::</pre>
+</div>
+</div>
+</div>
+<p>You can find this URL when clicking share &gt; embed on various platforms. You can also give the {myst:directive}`iframe` directive {myst:directive}`iframe.width`, {myst:directive}`iframe.height`, {myst:directive}`iframe.title` (for accessibility), and a {myst:directive}`caption &lt;iframe.body&gt;`.</p>
+<h2 id="provide-light-and-dark-mode-images">Provide Light and Dark Mode images</h2>
+<p>To provide images for light and dark mode, use <a class="reference internal" href="website-style.html#light-dark-css">Tailwind CSS classes for light and dark mode</a>.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="admonitions.html">&larr; Callouts &amp; Admonitions</a>
+        <a class="next" href="math.html">Math and Equations &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

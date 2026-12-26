@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog — MyST-Parser 5.2.1</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">MyST-Parser 5.2.1</h2>
+        
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../intro.html">🚀 Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../live-preview.html">⚡ Live Preview</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">✏️ Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../syntax/typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/admonitions.html">Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/images_and_figures.html">Images and figures</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/code_and_apis.html">Source code and APIs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/cross-referencing.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/math.html">Math and equations</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📚 Guides</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../configuration.html">Configuration</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/organising_content.html">Organising content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/optional.html">Syntax Extensions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/roles-and-directives.html">Roles and Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../docutils.html">Single Page Builds</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../faq/index.html">FAQ</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📖 Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 current has-children">
+            <a href="_changelog.html">Changelog</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Changelog"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-1">5.2.1 - 2026-12-17</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-2">5.2.0 - 2026-11-10</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-3">5.1.0 - 2026-05-13</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-4">5.0.0 - 2026-01-15</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-5">4.0.1 - 2025-02-12</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-6">4.0.0 - 2024-08-05</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-7">3.0.1 - 2024-04-28</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-8">3.0.0 - 2024-04-23</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-9">2.0.0 - 2023-06-13</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-10">1.0.0 - 2023-03-07</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-11">0.19.2 - 2023-03-02</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-12">0.19.1 - 2023-03-07</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-13">0.19.0 - 2023-03-01</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-14">0.18.1 - 2022-27-09</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-15">0.18.0 - 2022-06-07</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-16">0.17.2 - 2022-04-17</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-17">0.17.1 - 2022-04-15</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-18">0.17.0 - 2022-02-11</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-19">0.16.1 - 2021-12-16</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-20">0.16.0 - 2021-12-06</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-21">0.15.2 - 2021-08-26</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-22">0.15.1 - 2021-06-18</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-23">0.15.0 - 2021-06-13</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-24">0.14.0 - 2021-05-04</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-25">0.13.7 - 2021-04-25</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-26">0.13.6 - 2021-04-10</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-27">0.13.5 - 2021-02-15</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-28">0.13.3 - 2021-01-20</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-29">0.13.2 - 2021-01-20</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-30">0.13.1 - 2020-12-31</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-31">0.13.0 - 2020-12-18</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-32">0.12.10 - 2020-09-21</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-33">0.12.9 - 2020-09-08</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-34">0.12.7 - 2020-08-31</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-35">0.12.5 - 2020-08-28</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-36">0.12.4 - 2020-08-27</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-37">0.12.3 - 2020-08-26</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-38">0.12.2 - 2020-08-25</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-39">0.12.1 - 2020-08-19</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-40">0.12.0 - 2020-08-19</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-41">0.11.2 - 2020-07-13</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-42">0.11.1 - 2020-07-12</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-43">0.11.0 - 2020-07-12</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#section-44">0.10.0 - 2020-07-08</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="_changelog.html#past-releases">Past Releases</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="index.html">Contribute</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax/reference.html">Syntax tokens</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">Background</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../apidocs/index.html">API reference</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="../faq/index.html">&larr; FAQ</a>
+        <a class="next" href="index.html">Contribute &rarr;</a>
+      </nav>
+      
+      <h1 id="changelog">Changelog</h1>
+<a id="521---2026-12-17"></a>
+<h2 id="section-1">5.2.1 - 2026-12-17</h2>
+<p>This patch release fixes quadratic-time deduplication of heading anchors (security),
+and requires the markdown-it-py and mdit-py-plugins releases that fix crashes and slow inputs of their own.
+It also fixes links (unresolved path links, named links in <code>{eval-rst}</code>, links to documents that are symlinks),
+translated builds, footnotes with <code>myst_gfm_only</code>, <code>{eval-rst}</code> warning locations and pickled doctrees,
+block quote directives, and installing myst-docutils on its own.
+Python 3.15 is now tested and listed as supported.</p>
+<p>markdown-it-py is raised to <code>~=4.4</code> (it was <code>~=4.2</code>), mdit-py-plugins to <code>~=0.8</code> (it was <code>~=0.7</code>),
+the <code>linkify</code> extra to <code>linkify-it-py&gt;=2.2.2,&lt;3</code> (it was <code>~=2.0</code>), and myst-docutils now requires docutils.
+Python <code>&gt;=3.11</code>, Sphinx <code>&gt;=8,&lt;10</code> and docutils <code>&gt;=0.20,&lt;0.24</code> are unchanged for myst-parser.
+Some of these fixes change the output of a project that built before, so please read the upgrade notes.</p>
+<h3 id="security">🔒 Security</h3>
+<ul>
+<li><p>🐛 Deduplicate heading anchors in linear time: with <code>myst_heading_anchors</code>, headings that share a title took quadratic time to get their unique slugs (48 KB of <code>## a</code> took about 4 s to parse, and 96 KB about 15 s, which now takes about 1.5 s); the anchors are identical to before. <code>myst_parser.slugs.unique_slug</code> and <code>myst_parser.mdit_to_docutils.base.compute_unique_slug</code> take a new optional keyword argument, <code>next_suffix</code>, for this. The <code>myst-anchors</code> CLI is linear through the mdit-py-plugins 0.8 requirement below, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1265#">PR #1265</a></p>
+</li>
+<li><p>⬆️ Require <code>markdown-it-py~=4.4</code> and <code>mdit-py-plugins~=0.8</code>. With older releases, a file that ends with <code>&gt; - &lt;!--</code> and then <code>&gt;</code> (with no final newline) aborts the build with an <code>IndexError</code> on markdown-it-py 4.3.0, and so does a file that ends with <code>&gt; % comment</code> and then <code>&gt;</code> on mdit-py-plugins 0.7.0, through MyST’s default syntax; with the <code>amsmath</code> extension, 140 KB of unclosed <code>\begin{equation}</code> took about 8 s (0.24 s now). markdown-it-py 4.4.0 also fixes exponential-time matching of HTML tags that hold a no-break space between attributes, which MyST’s default syntax reaches: a 171-byte line took about 5 s with markdown-it-py 4.3.0, and every two more attributes made it about four times slower. Both releases fix further quadratic-time inputs, see their changelogs. Raising the requirements also means that <code>pip install -U myst-parser</code> upgrades them, which pip’s default upgrade strategy otherwise does not, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1268#">PR #1268</a></p>
+</li>
+<li><p>⬆️ The <code>linkify</code> extra now requires <code>linkify-it-py&gt;=2.2.2,&lt;3</code>: linkify-it-py 2.2.1 and earlier take exponential time on host names with repeated <code>xn--</code> labels; with the <code>linkify</code> extension, a single 164-byte line took about 21 s with 2.2.1, and every two more labels made it about four times slower; linkify-it-py 2.1.0 and earlier also take quadratic time on lines with many email addresses (480 KB of such lines took about 27 s, about 3 s with 2.2.2). If you install linkify-it-py yourself, upgrade it too, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1268#">PR #1268</a></p>
+</li>
+</ul>
+<h3 id="upgrade-notes">‼️ Upgrade notes</h3>
+<ul>
+<li><p><strong>Unresolved links</strong> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1269#">PR #1269</a>): a link that warns <code>myst.xref_missing</code> now points to its destination as written, as documented,
+instead of to a non-existent anchor in the same page: <code>[text](missing.md)</code> gives <code>href="missing.md"</code> (it gave <code>#missing.md</code>),
+<code>[api](other.html#foo)</code> gives <code>href="other.html#foo"</code>, and a bare name that matches no target, such as a misspelt label
+<code>[text](instalation)</code>, gives <code>href="instalation"</code>.
+<code>#</code> destinations, and destinations that name an id in the page being written (such as <code>[text](my-heading)</code>), are unchanged. As a consequence:</p>
+<ul>
+<li><p><code>sphinx-build -b linkcheck</code> now checks such a destination as a path in the source directory and reports it as broken when there is
+no such source file (<code>[broken] missing.md</code>), even when the link works in the HTML output, as a link to a built page
+(<code>[api](other.html)</code>) or to a file copied by <code>html_extra_path</code> does;
+<strong>it then exits with status 1 where 5.2.0 exited with 0</strong> (Sphinx 8 and 9): fix or remove the link, or add it to <code>linkcheck_ignore</code>
+(for example <code>linkcheck_ignore = [r".*other\.html", r".*report\.pdf"]</code> for links to a built page and to an extra file;
+each pattern is matched from the start of the link as written, so the <code>.*</code> also covers <code>../other.html</code> from a page in a subdirectory);</p>
+</li>
+<li><p>builders that print link targets (man, texinfo) now show the destination;</p>
+</li>
+<li><p>a bare name of an anchor that exists only in raw HTML (<code>[x](anchor)</code> for <code>&lt;a name="anchor"&gt;</code>) now links to <code>anchor</code>: write <code>[x](#anchor)</code>;</p>
+</li>
+<li><p>a destination with a scheme MyST does not handle (such as <code>tel:</code>), or beginning with <code>//</code>, now becomes a live link;</p>
+</li>
+<li><p>in the doctree as read, the <code>pending_xref</code> node of every link whose destination is neither a file nor a <code>#</code> anchor now carries <code>myst_link_uri="True"</code>,
+so snapshots of unresolved doctrees change;</p>
+</li>
+<li><p>doctrees cached by an earlier version keep the old fallback until their document is read again.</p>
+</li>
+</ul>
+</li>
+<li><p><strong>Translated builds</strong> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1231#">PR #1231</a>): a page’s front-matter <code>myst:</code> configuration now also applies to its translated text, so rendering follows the page’s own settings
+(for example, <code>dollarmath</code> math is rendered instead of a literal <code>$x^2$</code>, front-matter <code>substitutions</code> are substituted, and <code>footnote_transition: false</code> is kept);
+the <code>wordcount</code> metadata is the source page’s, where it was that of the last translated message;
+with <code>myst_html_meta</code> set in <code>conf.py</code>, pages are now translated, where every MyST page’s text stayed untranslated;
+a link to an anchor that only existed in a translated title now warns;
+and a link without text to a heading in another page, where it warned <code>local id not found</code> and showed the bare anchor, now shows that heading’s title (in the source language).</p>
+</li>
+<li><p><strong>Gettext</strong> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1258#">PR #1258</a>): <code>.pot</code> files gain the cells of Markdown tables inside directives (such as <code>{note}</code>, or sphinx-design’s <code>{tab-item}</code>);
+the <code>#:</code> locations of body-row cells in top-level tables move to the row’s own line (for example <code>index.md:20</code> becomes <code>index.md:22</code>),
+those of cells in <code>{include}</code>d Markdown files name the included file (for example <code>inc.md:5</code> rather than <code>index.md:3</code>),
+and <code>myst.xref_missing</code> warnings from table cells report the row’s line.</p>
+</li>
+<li><p><strong>Rendered output</strong>:</p>
+<ul>
+<li><p>named hyperlinks inside <code>{eval-rst}</code> (<code>`guide`_</code> with <code>.. _guide: https://example.org/guide</code>) link to their URL, where they linked to an empty <code>#guide</code> anchor
+or failed with “Unknown target name”; no link that worked before changes (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1252#">PR #1252</a>);</p>
+</li>
+<li><p>in a <code>{parsed-literal}</code>, a Markdown hard break (<code>a\</code> followed by <code>b</code>) is now the line ending, where it added a <code>&lt;br /&gt;</code> (and LaTeX <code>\\</code>), which drew an empty line in the listing (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1247#">PR #1247</a>);</p>
+</li>
+<li><p><code>epigraph</code>, <code>highlights</code> and <code>pull-quote</code> split every attribution as docutils does: the lines after a first attribution, which were dropped, now form the next block quote,
+and a <code>--</code> line inside a code or directive fence no longer starts an attribution (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1248#">PR #1248</a>);</p>
+</li>
+<li><p>with <code>myst_gfm_only</code>, footnote definitions are rendered, where they were dropped with a <code>No render method for: footnote_block</code> warning and every reference was an unknown target (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1266#">PR #1266</a>).</p>
+</li>
+</ul>
+</li>
+<li><p><strong>Dependencies</strong> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1268#">PR #1268</a>): myst-parser and myst-docutils now require <code>markdown-it-py&gt;=4.4,&lt;5</code> and <code>mdit-py-plugins&gt;=0.8,&lt;1</code>,
+so an environment that pins older releases stays on 5.2.0. Both releases change some output of their own: see the upgrade notes of
+<a href="https://github.com/executablebooks/markdown-it-py/blob/master/CHANGELOG.md">markdown-it-py 4.4.0</a> and
+<a href="https://github.com/executablebooks/mdit-py-plugins/blob/master/CHANGELOG.md">mdit-py-plugins 0.8.0</a>.
+With the <code>linkify</code> extension, linkify-it-py 2.2.2 no longer links host names such as <code>xn--a-.com</code>, and if you were on linkify-it-py 2.1.0 or earlier, <code>a;b@example.com</code> is now linked as one address (2.1.1).</p>
+</li>
+<li><p><strong>myst-docutils</strong> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1267#">PR #1267</a>): <code>pip install myst-docutils</code> now also installs docutils (<code>&gt;=0.20</code>); it sets no upper bound, so it never holds docutils back.</p>
+</li>
+</ul>
+<h3 id="bug-fixes">🐛 Bug Fixes</h3>
+<ul>
+<li><p>🐛 Keep an unresolved link’s destination (such as <code>missing.md</code>) as the link, as documented, and check it again with markdown-it’s <code>validateLink</code>, so a percent-encoded <code>javascript:</code> destination stays inert (<a class="github" href="https://github.com/executablebooks/MyST-Parser/issue/1245#">Issue #1245</a>, reported by <a class="github" href="https://github.com/scmmmh">@scmmmh</a>), by <a class="github" href="https://github.com/draarivpatel-ui">@draarivpatel-ui</a> and <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1269#">PR #1269</a> (from <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1246#">PR #1246</a>)</p>
+</li>
+<li><p>🐛 Resolve named external links in <code>{eval-rst}</code> blocks, in tables, in included rST files and across blocks on a page (<a class="github" href="https://github.com/executablebooks/MyST-Parser/issue/391#">Issue #391</a>, reported by <a class="github" href="https://github.com/tucked">@tucked</a>; <a class="github" href="https://github.com/executablebooks/MyST-Parser/issue/521#">Issue #521</a>, reported by <a class="github" href="https://github.com/jborean93">@jborean93</a>), by <a class="github" href="https://github.com/AryanRG">@AryanRG</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1252#">PR #1252</a></p>
+</li>
+<li><p>🐛 Resolve links to documents that are symlinks to files outside the source directory, and links out of a symlinked directory, which warned <code>Unknown source document</code> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/issue/1055#">Issue #1055</a>, reported by <a class="github" href="https://github.com/effigies">@effigies</a>), by <a class="github" href="https://github.com/nazarli-shabnam">@nazarli-shabnam</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1227#">PR #1227</a></p>
+</li>
+<li><p>🐛 Translated text is parsed with its page’s front-matter configuration, no longer overwrites the page’s heading anchors (which gave false <code>local id not found</code> warnings) and word count, and is no longer discarded when <code>myst_html_meta</code> is set in <code>conf.py</code> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/issue/844#">Issue #844</a>, reported by <a class="github" href="https://github.com/n-peugnet">@n-peugnet</a>), by <a class="github" href="https://github.com/rahul05ranjan">@rahul05ranjan</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1231#">PR #1231</a></p>
+</li>
+<li><p>🐛 Set the source and line on Markdown table rows and cells, so that Sphinx’s gettext builder extracts and translates the cells of tables inside directives, by <a class="github" href="https://github.com/kolinabir">@kolinabir</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1258#">PR #1258</a></p>
+</li>
+<li><p>🐛 Report the right file and line for warnings on a page after an <code>{eval-rst}</code> block that uses <code>.. include::</code> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/issue/1249#">Issue #1249</a>, reported by <a class="github" href="https://github.com/jasonnicholson">@jasonnicholson</a>), by <a class="github" href="https://github.com/sniwas">@sniwas</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1250#">PR #1250</a></p>
+</li>
+<li><p>🐛 Attach every node parsed from an <code>{eval-rst}</code> block to the page’s document, so a pickled doctree no longer embeds a copy of Sphinx’s build environment (<a class="github" href="https://github.com/executablebooks/MyST-Parser/issue/1241#">Issue #1241</a>, reported by <a class="github" href="https://github.com/aequitz">@aequitz</a>), by <a class="github" href="https://github.com/dineshjingar2001">@dineshjingar2001</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1259#">PR #1259</a></p>
+</li>
+<li><p>🐛 A hard break in a <code>{parsed-literal}</code> is the line ending, not an extra line, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1247#">PR #1247</a></p>
+</li>
+<li><p>🐛 Block quote directives (<code>epigraph</code>, <code>highlights</code>, <code>pull-quote</code>) split every attribution and drop no content, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1248#">PR #1248</a></p>
+</li>
+<li><p>🐛 Keep footnotes with <code>myst_gfm_only</code>, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1266#">PR #1266</a></p>
+</li>
+<li><p>🐛 <code>myst_parser._docs</code> (and its <code>MystLexer</code>) imports again without <code>sphinx-syntax-example</code> installed, a regression in 5.2.0; <code>SyntaxExampleDocsDirective</code> is still available from it when that package is installed (<a class="github" href="https://github.com/executablebooks/MyST-Parser/issue/1255#">Issue #1255</a>, reported by <a class="github" href="https://github.com/Kamik423">@Kamik423</a>), by <a class="github" href="https://github.com/pranjalbhatia710">@pranjalbhatia710</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1256#">PR #1256</a></p>
+</li>
+<li><p>🐛 The <code>{include}</code> directive imports <code>NumberLines</code> from <code>docutils.utils.code_analyzer</code>, since the coming docutils 1.0 no longer re-exports it from the module it was imported from, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1267#">PR #1267</a></p>
+</li>
+</ul>
+<h3 id="packaging">📦 Packaging</h3>
+<ul>
+<li><p>📦 myst-docutils now requires <code>docutils&gt;=0.20</code>: before, <code>pip install myst-docutils</code> installed no docutils, and the <code>myst-docutils-*</code> commands failed with <code>ModuleNotFoundError</code>, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1267#">PR #1267</a></p>
+</li>
+<li><p>📦 Add the Python 3.15 classifier; CI now tests Python 3.15 with Sphinx 8 and 9, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1263#">PR #1263</a></p>
+</li>
+</ul>
+<h3 id="documentation">📚 Documentation</h3>
+<ul>
+<li><p>📚 Show how to mix backtick and tilde fences when nesting directives (<a class="github" href="https://github.com/executablebooks/MyST-Parser/issue/493#">Issue #493</a>, reported by <a class="github" href="https://github.com/john-hen">@john-hen</a>), by <a class="github" href="https://github.com/Akay-74">@Akay-74</a> and <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1264#">PR #1264</a> (from <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1251#">PR #1251</a>)</p>
+</li>
+<li><p>📚 Classify explicit targets as block tokens in the syntax reference (<a class="github" href="https://github.com/executablebooks/MyST-Parser/issue/346#">Issue #346</a>, reported by <a class="github" href="https://github.com/hukkin">@hukkin</a>), by <a class="github" href="https://github.com/ssyunuss">@ssyunuss</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1260#">PR #1260</a></p>
+</li>
+</ul>
+<h3 id="internal-maintenance">🔧 Internal / Maintenance</h3>
+<ul>
+<li><p>🔧 Run the test suite weekly against Sphinx’s development branch, by <a class="github" href="https://github.com/AA-Turner">@AA-Turner</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1081#">PR #1081</a>; pin the TeX Live image of the PDF docs build (<a class="github" href="https://github.com/executablebooks/MyST-Parser/issue/1156#">Issue #1156</a>), by <a class="github" href="https://github.com/jseiden12">@jseiden12</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1254#">PR #1254</a>; test each docutils series’ latest bug-fix release, and stop asking pull requests to edit the changelog, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1263#">PR #1263</a>; accept the CommonMark 0.31.2 comment grammar in the CommonMark tests, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1262#">PR #1262</a>; and dependency and pre-commit hook updates and their configuration (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1261#">PR #1261</a>, <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1238#">PR #1238</a>, <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1270#">PR #1270</a>)</p>
+</li>
+</ul>
+<p><strong>Full Changelog</strong>: <a href="https://github.com/executablebooks/MyST-Parser/compare/v5.2.0...v5.2.1">v5.2.0…v5.2.1</a></p>
+<a id="520---2026-11-10"></a>
+<h2 id="section-2">5.2.0 - 2026-11-10</h2>
+<p>Heading anchors are now stable and documented:
+one shared slug implementation with <code>"github"</code>, <code>"gitlab"</code> and <code>"docutils"</code> presets,
+slugs emitted as real HTML ids, explicit <code>(target)=</code> ids taking priority, and a versioned anchor contract.
+Warnings and other tools now get accurate source lines (also inside <code>{include}</code>d files),
+docutils 0.23 is supported, inputs that used to abort the build now warn instead,
+and many fixes land for references, images, front matter, substitutions and directives;
+a new <code>section_ref</code> extension links <code>§1.1</code>-style references to numbered headings.</p>
+<p>Nothing is dropped: Python <code>&gt;=3.11</code>, Sphinx <code>&gt;=8,&lt;10</code> and the markdown-it-py requirement are unchanged,
+mdit-py-plugins is raised to <code>~=0.7</code> (it was <code>~=0.6,&gt;=0.6.1</code>),
+and the docutils range is widened to <code>&gt;=0.20,&lt;0.24</code>.
+Some of these changes can still alter the output of a project that built before, so please read the upgrade notes.</p>
+<h3 id="upgrade-notes-1">‼️ Upgrade notes</h3>
+<ul>
+<li><p><strong>Heading anchors</strong> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1158#">PR #1158</a>, <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1168#">PR #1168</a>), see <a class="reference internal" href="../syntax/optional.html#syntax-header-anchors">Auto-generated header anchors</a>:</p>
+<ul>
+<li><p>Duplicate heading slugs now get fixed-base suffixes, <code>x</code>, <code>x-1</code>, <code>x-2</code>, as on GitHub;
+the third and later duplicates used to get <code>x-1-2</code>, <code>x-1-2-3</code>, …
+<strong>So a link that uses the old slug of a third or later duplicate, such as <code>[](#x-1-2)</code>, no longer resolves
+and warns (<code>myst.xref_missing</code>, which fails a <code>-W</code> build): change it to <code>[](#x-2)</code>.</strong>
+Links to the first two duplicates are unchanged, and every HTML id a heading had before is kept.</p>
+</li>
+<li><p>Slugs are also emitted as secondary HTML <code>id</code>s on the rendered headings, so <code>#slug</code> links work in the published HTML.
+The docutils id stays the primary (first) id, so existing fragment links keep working.
+Set <code>myst_heading_anchors_html_ids = False</code> to emit only the docutils id.</p>
+</li>
+<li><p>An explicit <code>(target)=</code> placed before a heading becomes the section’s primary id,
+which tocs, permalinks and <code>objects.inv</code> use; the implicit heading id is kept as a secondary anchor.</p>
+</li>
+<li><p>A heading whose slug is empty (a punctuation-only title, or any non-Latin title with the <code>"docutils"</code> preset) gets no anchor,
+and an empty fragment, <code>[](#)</code>, now warns as unresolved.</p>
+</li>
+<li><p>Links that used to warn now resolve when the anchor exists:
+same-document links to implicit ids (such as headings deeper than <code>myst_heading_anchors</code>; under Sphinx only as a last resort),
+and cross-document links to label ids and to the implicit ids of headings within the <code>myst_heading_anchors</code> depth.
+<code>[](doc.md#label)</code> takes the target’s title as its text (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1207#">PR #1207</a>).</p>
+</li>
+<li><p>These rules (slug presets, deduplication, empty slugs, explicit-id priority and HTML ids) are now a documented contract,
+pinned by a versioned, language-agnostic corpus (<code>tests/fixtures/slugs.json</code>).
+<code>myst_parser.mdit_to_docutils.base.default_slugify</code> is deprecated in favour of <code>myst_parser.slugs.github_slugify</code>.</p>
+</li>
+</ul>
+</li>
+<li><p><strong>Directive option warnings</strong> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1164#">PR #1164</a>): each warning now points at the offending option’s line,
+and unknown options are reported one per warning, as <code>Unknown option key: 'x' (allowed: [...])</code>,
+instead of one aggregate <code>Unknown option keys: [...]</code>.
+The <code>myst.directive_option</code> subtype is unchanged, so <code>suppress_warnings</code> keeps working,
+but tests that match the old message need updating.</p>
+</li>
+<li><p><strong>Directive API</strong> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1164#">PR #1164</a>): directives now receive the full fenced text as <code>block_text</code>, as in reStructuredText,
+so errors that echo it show the whole fence;
+and <code>content_offset</code> is <code>-1</code> when the body starts on the opening line.</p>
+</li>
+<li><p><strong>Source lines</strong> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1164#">PR #1164</a>, <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1169#">PR #1169</a>, <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1179#">PR #1179</a>): lines in warnings and nodes change where they were wrong.
+Text nodes no longer take the line of the most recent directive (so gettext <code>.pot</code> locations change),
+lines inside <code>{include}</code>d files are no longer one late,
+and the body of a directive with options and a trailing blank line is no longer one line off.</p>
+</li>
+<li><p><strong>Front matter</strong> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1197#">PR #1197</a>): options that can only be set globally
+(<code>heading_slug_func</code>, <code>update_mathjax</code>, <code>mathjax_classes</code>, <code>suppress_warnings</code>, <code>inventories</code>)
+now warn (<code>myst.topmatter</code>) and are ignored in a document’s front matter.
+This removes the undocumented per-document effect of <code>inventories</code> (docutils) and <code>update_mathjax</code> (Sphinx).</p>
+</li>
+<li><p><strong>Rendered output</strong>:</p>
+<ul>
+<li><p><code>parsed-literal</code> keeps each line’s indentation, and two trailing spaces no longer make a hard line break (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1176#">PR #1176</a>);</p>
+</li>
+<li><p><code>$$</code> math blocks lose the blank lines at the start and end of their content, which broke LaTeX output (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1224#">PR #1224</a>);</p>
+</li>
+<li><p><code>myst_links_external_new_tab</code> writes <code>rel="noreferrer"</code> (it was misspelt <code>noreferer</code>),
+and no longer overwrites an authored <code>target</code> or <code>rel</code> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1200#">PR #1200</a>);</p>
+</li>
+<li><p>image alt text keeps backslash escapes and entities (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1211#">PR #1211</a>),
+an HTML <code>&lt;img&gt;</code> keeps its alt text exactly, and a valueless <code>alt</code> is now empty rather than <code>None</code> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1214#">PR #1214</a>);</p>
+</li>
+<li><p>link titles are kept on links that go through cross-reference resolution (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1196#">PR #1196</a>);</p>
+</li>
+<li><p>a footnote whose label equals a heading’s name is now kept, rather than dropped with a warning (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1157#">PR #1157</a>).</p>
+</li>
+</ul>
+</li>
+<li><p><strong>Packaging</strong> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1221#">PR #1221</a>): the distributions are now built with <code>python -m build</code>,
+so the sdists hold only the package, <code>pyproject.toml</code>, <code>README.md</code> and <code>LICENSE</code>
+(no longer <code>CHANGELOG.md</code>, <code>tox.ini</code> or <code>.github/</code>); the wheels are unaffected.</p>
+</li>
+<li><p><strong>mdit-py-plugins 0.7</strong> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1170#">PR #1170</a>): myst-parser and myst-docutils now require <code>mdit-py-plugins&gt;=0.7,&lt;1</code>.</p>
+</li>
+</ul>
+<h3 id="new-features">✨ New Features</h3>
+<ul>
+<li><p>✨ Stable heading anchors: one shared slug module (<code>myst_parser.slugs</code>), named presets for <code>myst_heading_slug_func</code> (<code>"github"</code>, <code>"gitlab"</code>), slugs emitted as HTML ids (<code>myst_heading_anchors_html_ids</code>), explicit-id priority, fewer false warnings for working links, and <code>myst-anchors --slug-func</code>, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1158#">PR #1158</a></p>
+</li>
+<li><p>✨ Add the <code>"docutils"</code> heading slug preset (byte-identical to <code>docutils.nodes.make_id</code>) and a versioned anchor contract, see <a class="reference internal" href="../syntax/optional.html#syntax-header-anchors">Auto-generated header anchors</a>, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1168#">PR #1168</a></p>
+</li>
+<li><p>✨ Add the <code>"section_ref"</code> syntax extension: section-sign references such as <code>§1</code>, <code>§1.1</code> and <code>§2.3.4</code> link to the correspondingly numbered heading of the current document (numbered the same in docutils and Sphinx), with a suppressible <code>myst.section_ref</code> warning when no heading matches, see <a class="reference internal" href="../syntax/optional.html#syntax-section-ref">Section references</a>, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1170#">PR #1170</a></p>
+</li>
+</ul>
+<h3 id="improvements">👌 Improvements</h3>
+<ul>
+<li><p>👌 Report accurate source lines: directive option warnings point at their option, unknown options warn per key, first-line directive content is no longer one line off, text nodes get their own lines (<a class="github" href="https://github.com/executablebooks/MyST-Parser/issue/546#">Issue #546</a>), directives receive the full <code>block_text</code> (superseding <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1048#">PR #1048</a>, thanks to <a class="github" href="https://github.com/kdeldycke">@kdeldycke</a>), and an <code>include</code> with <code>:literal:</code> gets its true line, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1164#">PR #1164</a></p>
+</li>
+<li><p>👌 Allow a <code>{table}</code> caption to wrap onto the following lines, by <a class="github" href="https://github.com/BetterAndBetterII">@BetterAndBetterII</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1195#">PR #1195</a></p>
+</li>
+<li><p>👌 Make a document’s own front matter available to its substitutions, as <code>env.metadata[env.docname]</code>, by <a class="github" href="https://github.com/holmboe">@holmboe</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1171#">PR #1171</a></p>
+</li>
+</ul>
+<h3 id="bug-fixes-1">🐛 Bug Fixes</h3>
+<ul>
+<li><p>🐛 Warn instead of aborting the build on hostile input (deeply nested HTML, malformed or hostile YAML front matter, YAML alias bombs), and keep a footnote whose label equals a heading’s name, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1157#">PR #1157</a></p>
+</li>
+<li><p>🐛 Fix small docutils renderer bugs: field bodies get source lines, a definition without a term no longer crashes, and <code>linkify</code> without <code>linkify-it-py</code> installed is disabled with a <code>myst.linkify</code> warning instead of crashing, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1153#">PR #1153</a></p>
+</li>
+<li><p>🐛 Resolve <code>[](doc.md#label)</code> links to explicit targets in other documents without a false <code>myst.xref_missing</code> warning (<a class="github" href="https://github.com/executablebooks/MyST-Parser/issue/1151#">Issue #1151</a>, reported by <a class="github" href="https://github.com/kdeldycke">@kdeldycke</a>), using the target’s title as the link text, by <a class="github" href="https://github.com/dstrodtman">@dstrodtman</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1207#">PR #1207</a></p>
+</li>
+<li><p>🐛 Keep link titles through cross-reference resolution, by <a class="github" href="https://github.com/dylanpulver">@dylanpulver</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1196#">PR #1196</a></p>
+</li>
+<li><p>🐛 Report exact source lines in <code>{include}</code>d files (also with <code>:start-after:</code> and a negative <code>:start-line:</code>), by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a>, <a class="github" href="https://github.com/dchaudhari7177">@dchaudhari7177</a>, <a class="github" href="https://github.com/vishalkaay">@vishalkaay</a> and <a class="github" href="https://github.com/Sanjays2402">@Sanjays2402</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1169#">PR #1169</a></p>
+</li>
+<li><p>🐛 Keep validated front matter config values (<code>enable_extensions</code>, <code>fence_as_directive</code>, <code>url_schemes</code>), and reject <code>global_only</code> options in front matter, by <a class="github" href="https://github.com/dchaudhari7177">@dchaudhari7177</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1197#">PR #1197</a></p>
+</li>
+<li><p>🐛 Fix a directive’s body offset when its body ends in blank lines, by <a class="github" href="https://github.com/dchaudhari7177">@dchaudhari7177</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1179#">PR #1179</a></p>
+</li>
+<li><p>🐛 Don’t crash on nested YAML dates in front matter, by <a class="github" href="https://github.com/00200200">@00200200</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1205#">PR #1205</a></p>
+</li>
+<li><p>🐛 Fix sorting of mixed manual and auto-numbered footnotes, by <a class="github" href="https://github.com/Sanjays2402">@Sanjays2402</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1178#">PR #1178</a></p>
+</li>
+<li><p>🐛 Keep backslash escapes and entities in image alt text, by <a class="github" href="https://github.com/Cherith1222">@Cherith1222</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1211#">PR #1211</a></p>
+</li>
+<li><p>🐛 Keep the literal alt text of HTML images (<code>html_image</code>), so a newline in an attribute can no longer inject a directive option, by <a class="github" href="https://github.com/AryanRG">@AryanRG</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1214#">PR #1214</a></p>
+</li>
+<li><p>🐛 Preserve line indentation in <code>parsed-literal</code> directives, by <a class="github" href="https://github.com/deepakganesh78">@deepakganesh78</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1176#">PR #1176</a></p>
+</li>
+<li><p>🐛 Allow substitution keys that are not Jinja2 identifiers, such as <code>{{foo-bar}}</code>, by <a class="github" href="https://github.com/agu2347">@agu2347</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1172#">PR #1172</a></p>
+</li>
+<li><p>🐛 attrs: warn instead of raising on an invalid aliased image attribute (<code>{w=…}</code>) or a duplicate heading <code>{#id}</code>, and fix the new-tab link attributes, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1200#">PR #1200</a></p>
+</li>
+<li><p>🐛 Strip blank boundary lines from <code>$$</code> math blocks, which broke LaTeX output, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1224#">PR #1224</a></p>
+</li>
+<li><p>🐛 Send a User-Agent when fetching remote inventories, which Read the Docs rejected with HTTP 403, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1223#">PR #1223</a></p>
+</li>
+<li><p>🐛 Allow <code>setup_sphinx</code> to run twice, so <code>myst_parser</code> and <code>myst_nb</code> can both be listed in <code>extensions</code>, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1222#">PR #1222</a></p>
+</li>
+</ul>
+<h3 id="dependency-upgrades">⬆️ Dependency Upgrades</h3>
+<ul>
+<li><p>⬆️ Require <code>mdit-py-plugins~=0.7</code>, for its <code>section_ref</code> plugin, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1170#">PR #1170</a></p>
+</li>
+<li><p>⬆️ Allow docutils 0.23 (<code>docutils&gt;=0.20,&lt;0.24</code>), reported by <a class="github" href="https://github.com/befeleme">@befeleme</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/issue/1152#">Issue #1152</a>, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1157#">PR #1157</a></p>
+</li>
+<li><p>⬆️ Update the <code>testing</code> extra’s pygments requirement from <code>&lt;2.21</code> to <code>&lt;2.22</code> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1191#">PR #1191</a></p>
+</li>
+<li><p>⬆️ Allow flit_core 4 as the build backend (<code>flit_core&gt;=3.4,&lt;5</code>) in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1185#">PR #1185</a></p>
+</li>
+</ul>
+<h3 id="documentation-1">📚 Documentation</h3>
+<ul>
+<li><p>📚 Document percent-encoding spaces in inventory object names, by <a class="github" href="https://github.com/sapunyangkut">@sapunyangkut</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1163#">PR #1163</a></p>
+</li>
+<li><p>📚 Drop the unsupported <code>\[...\]</code> and <code>\(...\)</code> math delimiters from the syntax reference, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1220#">PR #1220</a></p>
+</li>
+<li><p>📚 Link to <code>auto_mode</code> in sphinx-autodoc2, by <a class="github" href="https://github.com/nerdoc">@nerdoc</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1157#">PR #1157</a> (from <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1032#">PR #1032</a>)</p>
+</li>
+<li><p>📚 Render the docs’ syntax examples with <code>sphinx-syntax-example</code>, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1181#">PR #1181</a></p>
+</li>
+</ul>
+<h3 id="internal-maintenance-1">🔧 Internal / Maintenance</h3>
+<ul>
+<li><p>🔧 Publish to PyPI with trusted publishing, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1140#">PR #1140</a>, from distributions built and checked in CI, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1221#">PR #1221</a></p>
+</li>
+</ul>
+<p><strong>Full Changelog</strong>: <a href="https://github.com/executablebooks/MyST-Parser/compare/v5.1.0...v5.2.0">v5.1.0…v5.2.0</a></p>
+<a id="510---2026-05-13"></a>
+<h2 id="section-3">5.1.0 - 2026-05-13</h2>
+<h3 id="new-features-1">✨ New Features</h3>
+<ul>
+<li><p>✨ Add <code>"alert"</code> syntax extension for <a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts">GFM alerts</a> (e.g. <code>&gt; [!NOTE]</code>), see <a class="reference internal" href="../syntax/optional.html#syntax-alerts">Alerts (GitHub-style callouts)</a> by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1128#">PR #1128</a></p>
+</li>
+<li><p>✨ Add <code>"gfm_autolink"</code> syntax extension for <a href="https://github.github.com/gfm/#autolinks-extension-">GFM autolinks</a>, see <a class="reference internal" href="../syntax/optional.html#syntax-gfm-autolink">GFM Autolinks</a> by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1128#">PR #1128</a></p>
+</li>
+<li><p>✨ Add <code>myst_strikethrough_single_tilde</code> <a class="reference internal" href="../configuration.html#sphinx-config-options">config option</a> to allow single tilde (<code>~</code>) for strikethrough by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1128#">PR #1128</a></p>
+</li>
+<li><p>✨ Add <code>myst_colon_fence_exact_match</code> <a class="reference internal" href="../configuration.html#sphinx-config-options">config option</a> to require the closing colon fence to have exactly the same number of colons as the opening, see <a class="reference internal" href="../syntax/optional.html#syntax-colon-fence">Code fences using colons</a> by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1128#">PR #1128</a></p>
+</li>
+</ul>
+<h3 id="improvements-1">👌 Improvements</h3>
+<ul>
+<li><p>👌 Update <a class="reference internal" href="../configuration.html#sphinx-config-options"><code>myst_gfm_only</code></a> mode to use the unified <code>gfm_plugin</code>, which now includes GFM autolinks, alerts, and improved strikethrough/tasklist handling by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1128#">PR #1128</a></p>
+</li>
+<li><p>👌 Improve MathJax 4 compatibility for Sphinx 9 by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1110#">PR #1110</a></p>
+</li>
+<li><p>👌 Stop directive-option parsing at colon fences, fixing nested colon fence directives by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1133#">PR #1133</a></p>
+</li>
+</ul>
+<h3 id="bug-fixes-2">🐛 Bug Fixes</h3>
+<ul>
+<li><p>🐛 Use docname instead of source path in warning locations by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1114#">PR #1114</a></p>
+</li>
+<li><p>🐛 Correctly encode <code>&amp;</code> in Markdown URLs by not HTML-escaping <code>refuri</code> by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1126#">PR #1126</a></p>
+</li>
+<li><p>🐛 Fix <code>RemovedInSphinx10Warning</code> for inventory item iteration by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1129#">PR #1129</a></p>
+</li>
+<li><p>🐛 Pin <code>mdit-py-plugins&gt;=0.6.1</code> for nested field list fix by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1134#">PR #1134</a></p>
+</li>
+</ul>
+<h3 id="dependency-upgrades-1">⬆️ Dependency Upgrades</h3>
+<ul>
+<li><p>⬆️ Upgrade to <code>markdown-it-py~=4.2</code> and <code>mdit-py-plugins~=0.6</code> by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1128#">PR #1128</a></p>
+</li>
+<li><p>⬆️ Update pygments requirement from <code>&lt;2.20</code> to <code>&lt;2.21</code> by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1117#">PR #1117</a></p>
+</li>
+</ul>
+<p><strong>Full Changelog</strong>: <a href="https://github.com/executablebooks/MyST-Parser/compare/v5.0.0...v5.1.0">v5.0.0…v5.1.0</a></p>
+<a id="500---2026-01-15"></a>
+<h2 id="section-4">5.0.0 - 2026-01-15</h2>
+<p>This release significantly bumps the supported versions of core dependencies:</p>
+<h3 id="breaking-changes">‼️ Breaking Changes</h3>
+<p>This release updates the minimum supported versions:</p>
+<ul>
+<li><p><strong>Python</strong>: <code>&gt;=3.11</code> (dropped Python 3.10, tests up to 3.14)</p>
+</li>
+<li><p><strong>Sphinx</strong>: <code>&gt;=8,&lt;10</code> (dropped Sphinx 7, added Sphinx 9)</p>
+</li>
+<li><p><strong>Docutils</strong>: <code>&gt;=0.20,&lt;0.23</code> (dropped docutils 0.19, added docutils 0.22)</p>
+</li>
+<li><p><strong>markdown-it-py</strong>: <code>~=4.0</code> (upgraded from v3)</p>
+</li>
+</ul>
+<h3 id="dependency-upgrades-2">⬆️ Dependency Upgrades</h3>
+<ul>
+<li><p>⬆️ Upgrade to markdown-it-py v4 by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1060#">PR #1060</a></p>
+</li>
+<li><p>⬆️ Drop Python 3.10 and Sphinx 7 by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1059#">PR #1059</a></p>
+</li>
+<li><p>⬆️ Drop docutils 0.19 by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1061#">PR #1061</a></p>
+</li>
+<li><p>⬆️ Add support for Python 3.14 by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1075#">PR #1075</a></p>
+</li>
+<li><p>⬆️ Support Sphinx v9 by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1076#">PR #1076</a></p>
+</li>
+<li><p>⬆️ Allow docutils 0.22 by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1084#">PR #1084</a></p>
+</li>
+</ul>
+<h3 id="improvements-2">👌 Improvements</h3>
+<ul>
+<li><p>👌 Improve generation of meta nodes by <a class="github" href="https://github.com/AA-Turner">@AA-Turner</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1080#">PR #1080</a></p>
+</li>
+</ul>
+<h3 id="documentation-2">📚 Documentation</h3>
+<ul>
+<li><p>📚 Fix typo in <a href="http://tables.md">tables.md</a> by <a class="github" href="https://github.com/electricalgorithm">@electricalgorithm</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1034#">PR #1034</a></p>
+</li>
+<li><p>📚 Fix minor typo in <code>cross-referencing.md</code> by <a class="github" href="https://github.com/krassowski">@krassowski</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1036#">PR #1036</a></p>
+</li>
+</ul>
+<h3 id="internal-maintenance-2">🔧 Internal / Maintenance</h3>
+<ul>
+<li><p>🔧 Update pre-commit by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1058#">PR #1058</a></p>
+</li>
+<li><p>🔧 Add <code>AGENTS.md</code> by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1083#">PR #1083</a></p>
+</li>
+</ul>
+<p><strong>Full Changelog</strong>: <a href="https://github.com/executablebooks/MyST-Parser/compare/v4.0.1...v5.0.0">v4.0.1…v5.0.0</a></p>
+<a id="401---2025-02-12"></a>
+<h2 id="section-5">4.0.1 - 2025-02-12</h2>
+<p>🔧 Minor fix for Sphinx 8.2 compatibility (in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/1013#">PR #1013</a>)</p>
+<a id="400---2024-08-05"></a>
+<h2 id="section-6">4.0.0 - 2024-08-05</h2>
+<p>This release bumps the supported versions of:</p>
+<ul>
+<li><p>Python to <code>3.10</code> and greater</p>
+</li>
+<li><p>Sphinx to <code>&gt;=7,&lt;9</code></p>
+</li>
+<li><p>Docutils to <code>&gt;=0.19,&lt;0.22</code></p>
+</li>
+</ul>
+<p>Additionally, footnotes are now parsed similar to the corresponding reStructuredText, in that resolution (between definitions and references) and ordering is now deferred to transforms on the doctree (in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/931#">PR #931</a>).</p>
+<p>This allows for the proper interaction with other docutils/sphinx transforms, including those that perform translations,
+and logging of warnings for duplicate/unreferenced footnote definitions and also for footnote references with no definitions.</p>
+<p>See the <a class="reference internal" href="../syntax/typography.html#syntax-footnotes">footnotes guide</a> for more information.</p>
+<p><strong>Full Changelog</strong>: <a href="https://github.com/executablebooks/MyST-Parser/compare/v3.0.1...v4.0.0">v3.0.1…v4.0.0</a></p>
+<a id="301---2024-04-28"></a>
+<h2 id="section-7">3.0.1 - 2024-04-28</h2>
+<h3 id="bug-fixes-3">🐛 Bug Fixes</h3>
+<ul>
+<li><p>Account for the final directive option having an empty value, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/924#">PR #924</a></p>
+</li>
+<li><p>Re-allow indented directive option blocks, by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/925#">PR #925</a></p>
+</li>
+</ul>
+<p><strong>Full Changelog</strong>: <a href="https://github.com/executablebooks/MyST-Parser/compare/v3.0.0...v3.0.1">v3.0.0…v3.0.1</a></p>
+<a id="300---2024-04-23"></a>
+<h2 id="section-8">3.0.0 - 2024-04-23</h2>
+<h3 id="upgraded-dependencies">Upgraded dependencies</h3>
+<ul>
+<li><p>⬆️ Add support for Python 3.12 by <a class="github" href="https://github.com/hugovk">@hugovk</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/848#">PR #848</a></p>
+</li>
+<li><p>⬆️ Update docutils requirement from &gt;=0.16,&lt;0.21 to &gt;=0.18,&lt;0.22 by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/916#">PR #916</a></p>
+</li>
+</ul>
+<h3 id="new-features-2">New features</h3>
+<ul>
+<li><p>✨ Allow for use of the <code>line-block</code> directive by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/900#">PR #900</a></p>
+</li>
+<li><p>✨ Emits sphinx include-read event by <a class="github" href="https://github.com/sumezulike">@sumezulike</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/887#">PR #887</a></p>
+</li>
+</ul>
+<h3 id="improvements-3">Improvements</h3>
+<ul>
+<li><p>👌 Nested parse attribution in <code>attr_block</code> by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/831#">PR #831</a></p>
+</li>
+<li><p>👌 Directive option parsing by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in &lt;gh-pr:796</p>
+</li>
+<li><p>👌 Improve directive parsing warnings by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/893#">PR #893</a></p>
+</li>
+<li><p>👌 Allow for opening external links in new tabs (#856) by <a class="github" href="https://github.com/marjus45">@marjus45</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/857#">PR #857</a></p>
+</li>
+</ul>
+<h3 id="internal">Internal</h3>
+<ul>
+<li><p>🔧 Replace black, isort, pyupgrade with ruff formatter by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/833#">PR #833</a></p>
+</li>
+<li><p>🔧 remove redundant mypy config by <a class="github" href="https://github.com/danieleades">@danieleades</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/866#">PR #866</a></p>
+</li>
+<li><p>🔧 Add additional Ruff lints (and fix issues) by <a class="github" href="https://github.com/danieleades">@danieleades</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/862#">PR #862</a></p>
+</li>
+<li><p>🔧 mypy- disallow ‘any generics’ by <a class="github" href="https://github.com/danieleades">@danieleades</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/865#">PR #865</a></p>
+</li>
+<li><p>🔧 Fix docutils deprecation in option parsing by <a class="github" href="https://github.com/agoose77">@agoose77</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/842#">PR #842</a></p>
+</li>
+</ul>
+<h3 id="documentation-3">Documentation</h3>
+<ul>
+<li><p>📚 Fix a broken link in <a href="http://configuration.md">configuration.md</a> by <a class="github" href="https://github.com/zupo">@zupo</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/907#">PR #907</a></p>
+</li>
+<li><p>📚 Add linkify dependency to contributing docs. by <a class="github" href="https://github.com/jhcole">@jhcole</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/792#">PR #792</a></p>
+</li>
+<li><p>📚 Fix the double <code>used</code> in docs/syntax/math.md by <a class="github" href="https://github.com/ice-tong">@ice-tong</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/810#">PR #810</a></p>
+</li>
+<li><p>📚 Also add linkify to pip install command in README by <a class="github" href="https://github.com/n-peugnet">@n-peugnet</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/851#">PR #851</a></p>
+</li>
+<li><p>📚 Fix the code section title in live preview by <a class="github" href="https://github.com/BoboTiG">@BoboTiG</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/875#">PR #875</a></p>
+</li>
+<li><p>📚 Fix admonition example by <a class="github" href="https://github.com/72757373656c6c">@72757373656c6c</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/904#">PR #904</a></p>
+</li>
+<li><p>📚 Fix url for jupyter book gallery by <a class="github" href="https://github.com/72757373656c6c">@72757373656c6c</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/905#">PR #905</a></p>
+</li>
+<li><p>📚 Update theme version by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/918#">PR #918</a></p>
+</li>
+<li><p>📚 Fix typo by <a class="github" href="https://github.com/blakeNaccarato">@blakeNaccarato</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/911#">PR #911</a></p>
+</li>
+<li><p>📚 Fix architecture typo (#855) by <a class="github" href="https://github.com/72757373656c6c">@72757373656c6c</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/910#">PR #910</a></p>
+</li>
+</ul>
+<p><strong>Full Changelog</strong>: <a href="https://github.com/executablebooks/MyST-Parser/compare/v2.0.0...v3.0.0">v2.0.0…v3.0.0</a></p>
+<a id="200---2023-06-13"></a>
+<h2 id="section-9">2.0.0 - 2023-06-13</h2>
+<p>This release primarily updates core myst-parser dependencies,
+with some minor changes to parsing behaviour:</p>
+<ul>
+<li><p>⬆️ UPGRADE: <code>markdown-it-py</code> to v3 (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/773#">PR #773</a>)</p>
+<ul>
+<li><p>This is mainly a non-breaking change, fixing some edge cases in parsing</p>
+</li>
+<li><p>See: <a href="https://github.com/executablebooks/markdown-it-py/releases/tag/v3.0.0">https://github.com/executablebooks/markdown-it-py/releases/tag/v3.0.0</a>
+and <a href="https://github.com/executablebooks/mdit-py-plugins/releases/tag/v0.4.0">https://github.com/executablebooks/mdit-py-plugins/releases/tag/v0.4.0</a></p>
+</li>
+</ul>
+</li>
+<li><p>⬆️ UPGRADE: <code>linkify-it-py</code> to v2 (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/675#">PR #675</a>)</p>
+<ul>
+<li><p>Also fixes some edge cases in parsing</p>
+</li>
+<li><p>See: <a href="https://github.com/tsutsu3/linkify-it-py/blob/main/CHANGELOG.md">https://github.com/tsutsu3/linkify-it-py/blob/main/CHANGELOG.md</a></p>
+</li>
+</ul>
+</li>
+<li><p>⬆️ UPGRADE: Add support for <code>docutils</code> v0.20 (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/775#">PR #775</a>)</p>
+<ul>
+<li><p>No significant changes, see <a href="https://docutils.sourceforge.io/RELEASE-NOTES.html#release-0-20-2023-05-04">https://docutils.sourceforge.io/RELEASE-NOTES.html#release-0-20-2023-05-04</a></p>
+</li>
+</ul>
+</li>
+<li><p>⬆️ UPGRADE: Add support for <code>sphinx</code> v7, and remove v5 support (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/776#">PR #776</a>)</p>
+<ul>
+<li><p>No significant changes, see <a href="https://www.sphinx-doc.org/en/master/changes/index.html">https://www.sphinx-doc.org/en/master/changes/index.html</a></p>
+</li>
+</ul>
+</li>
+<li><p>⬆️ UPGRADE: Remove Python 3.7 support and add testing for Python 3.11 (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/772#">PR #772</a>)</p>
+</li>
+<li><p>👌 Improve default slug generation for heading anchors, thanks to <a class="github" href="https://github.com/Cimbali">@Cimbali</a> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/777#">PR #777</a>)</p>
+<ul>
+<li><p>This change makes the slug generation closer to GitHub, in that, starting/ending whitespace will not be stripped.
+For example, <code># ` a` b `c ` </code> will now correctly create the slug <code>-a-b-c-</code> and not <code>a-b-c</code></p>
+</li>
+</ul>
+</li>
+<li><p>👌 IMPROVE: Substitution extension (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/777#">PR #777</a>)</p>
+<ul>
+<li><p>Allow any value type (including dict, list, datetime) and emit a <code>myst.substitution</code> warning for errors in resolving the substitution content.</p>
+</li>
+</ul>
+</li>
+<li><p>🧪 Introduce a gate/check GHA job, thanks to <a class="github" href="https://github.com/webknjaz">@webknjaz</a> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/635#">PR #635</a>)</p>
+</li>
+</ul>
+<p><strong>Full Changelog</strong>: <a href="https://github.com/executablebooks/MyST-Parser/compare/v1.0.0...v2.0.0">v1.0.0…v2.0.0</a></p>
+<a id="100---2023-03-07"></a>
+<h2 id="section-10">1.0.0 - 2023-03-07</h2>
+<p>🎉 <strong>MyST-Parser 1.0.0</strong> 🎉</p>
+<p>This changes absolutely nothing in the code, or about the maintenance/release policy of this project.
+But it does feel about time 😄</p>
+<a id="0192---2023-03-02"></a>
+<h2 id="section-11">0.19.2 - 2023-03-02</h2>
+<p>✨ NEW: Add myst_fence_as_directive config (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/742#">PR #742</a>)</p>
+<p>Setting the following config, for example:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">extensions</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">myst_parser<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">sphinxcontrib.mermaid<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst_fence_as_directive</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">mermaid<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> optional to use directive options</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst_enable_extensions</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">attrs_block<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
+</div>
+<p>allows for one to write:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{caption=&quot;My caption&quot;}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{alt=&quot;HTML alt&quot; align=center}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span><span class="hl-constant hl-other hl-language-name hl-markdown">mermaid</span></span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">graph LR</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">a --&gt; b</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<p>and have interoperable rendering with tools like GitHub.</p>
+<p>🎉 New contributors:</p>
+<ul>
+<li><p>📚 Add <code>html_last_updated_fmt = ""</code> to <a href="http://conf.py">conf.py</a> to fix documentation footer, thanks to <a class="github" href="https://github.com/jeanas">@jeanas</a> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/691#">PR #691</a>)</p>
+</li>
+<li><p>📚 Fix the sphinx-design example, thanks to <a class="github" href="https://github.com/recfab">@recfab</a> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/738#">PR #738</a>)</p>
+</li>
+</ul>
+<a id="0191---2023-03-07"></a>
+<h2 id="section-12">0.19.1 - 2023-03-07</h2>
+<p>🐛 FIX <code>NoURI</code> error in doc reference resolution, for texinfo builds (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/734#">PR #734</a>)</p>
+<a id="0190---2023-03-01"></a>
+<h2 id="section-13">0.19.0 - 2023-03-01</h2>
+<p>This release brings a number of exciting new features, improvements, and upgrades 🎉</p>
+<p>Full Changelog: <a href="https://github.com/executablebooks/MyST-Parser/compare/v0.18.1...v0.19.0">v0.18.1…v0.19.0</a></p>
+<h3 id="rewritten-documentation">📚 Rewritten documentation</h3>
+<p>The documentation has been almost completely rewritten,
+with a clearer structure, many more examples, rich hover tips, and a new live preview page (powered by <a href="https://pyscript.readthedocs.io/">pyscript</a>, <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/717#">PR #717</a>).</p>
+<p>The code base API is also now fully documented by <a href="https://sphinx-autodoc2.readthedocs.io/">sphinx-autodoc2</a>, which even allows for MyST docstrings! (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/704#">PR #704</a>).</p>
+<h3 id="add-sphinx-6-support-drop-sphinx-4">⬆️ Add Sphinx 6 support, drop Sphinx 4</h3>
+<p>The code base has been updated to support sphinx v6, and is no longer tested against sphinx v4 (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/664#">PR #664</a>)</p>
+<h3 id="extended-docutils-single-page-support">📄 Extended docutils (single-page) support</h3>
+<p>The <code>docutils</code> parser now supports many more features, and improvements to support live previews:</p>
+<ul>
+<li><p><code>myst_suppress_warnings</code> option added, mirroring Sphinx, to suppress MyST warnings (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/655#">PR #655</a>)</p>
+</li>
+<li><p><code>myst_meta_html</code> and <code>myst_substitutions</code> options are now supported (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/672#">PR #672</a>)</p>
+</li>
+<li><p><code>myst_heading_anchors</code> option is now supported (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/678#">PR #678</a>)</p>
+</li>
+<li><p>Math block labels syntax is now supported (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/668#">PR #668</a>)</p>
+</li>
+<li><p>Missing directive/role errors errors are now suppressible warnings (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/687#">PR #687</a>)</p>
+</li>
+<li><p>Non-fatal directive parsing errors are now suppressible warnings (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/682#">PR #682</a>)</p>
+</li>
+<li><p>Most of the extended markdown syntax below is also supported</p>
+</li>
+</ul>
+<h3 id="extended-markdown-links">🔗 Extended Markdown links</h3>
+<p>See the <a class="reference internal" href="../syntax/cross-referencing.html">Extended Markdown links</a> section for the full guide.</p>
+<p>You can now use standard Markdown link syntax to reference many different types of targets, in a more consistent way.</p>
+<ul>
+<li><p><code>[text](relative/path/myfile.md)</code> work as previously, to link to files,
+but they can also be relative to source directory: <code>[text](/path/from/srcdir/myfile.md)</code>.
+You can also use <code>&lt;project:file.md&gt;</code></p>
+</li>
+<li><p><code>&lt;path:myfile.txt&gt;</code> will link specifically to a downloadable file</p>
+</li>
+<li><p><code>[text](#target)</code> or <code>&lt;project:#target&gt;</code> will link (in order of priority) to any local target, local heading anchor, target in the same project, or intersphinx (inventory) target</p>
+</li>
+<li><p><code>[text](inv:name:domain:type#target)</code> will link specifically to a Sphinx inventory target, or to any inventory <code>&lt;inv:#target&gt;</code>, and can even use <code>*</code> wildcards like <code>&lt;inv:*:*:*#*.target&gt;</code></p>
+<ul>
+<li><p>This can even be used in docutils, with the new <code>myst_inventories</code> config option</p>
+</li>
+<li><p>The <code>myst-inv</code> CLI makes it easy to find the correct inventory target</p>
+</li>
+</ul>
+</li>
+</ul>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>It is advised (although not immediately necessary) to prefix all internal references with <code>#</code>.
+For example, <code>[...](my-reference)</code>, should be changed to <code>[...](#my-reference)</code>.</p>
+</div>
+<h3 id="attributes-syntax"><code>{}</code> Attributes syntax</h3>
+<p>The <a class="reference internal" href="../syntax/optional.html#attributes"><code>attrs_inline</code> and <code>attrs_block</code></a> extensions allow for common Markdown syntaxes to be extended with greater control over the output.</p>
+<p>For example, you can now add classes, ids, and other attributes to inline code, images, and links, as well as to code blocks and directives.</p>
+<ul>
+<li><p>Inline code: <code>`a = 1`{#id .class l=python}</code></p>
+</li>
+<li><p>Images: <code>![image](image.png){#id .class width=100px}</code></p>
+</li>
+<li><p>Text spans: <code>[some text]{#id .class}</code></p>
+</li>
+</ul>
+<p>A paragraph block can have attributes too:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{#id .class}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is a paragraph with an id and class</span></span></pre></div>
+</div>
+<p>A code fence can be given line numbers and line emphasis:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{#id .class lineno-start=1 emphasize-lines=&quot;2,3&quot;}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-python hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span><span class="hl-constant hl-other hl-language-name hl-markdown">python</span></span><span class="hl-markup hl-raw hl-code-fence hl-python hl-markdown-gfm"><span class="hl-source hl-python"></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-python hl-markdown-gfm"><span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-python hl-markdown-gfm"><span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">b</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-python hl-markdown-gfm"><span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-python hl-markdown-gfm"><span class="hl-source hl-python"></span></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-python hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<p>A definition list can be turned into a glossary, with referenceable terms:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{.glossary}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">term name</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">: Definition of the term</span></span></pre></div>
+</div>
+<p>Quote blocks can be given an attribution:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{attribution=&quot;Chris Sewell&quot;}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-quote hl-markdown"><span class="hl-punctuation hl-definition hl-blockquote hl-markdown">&gt;</span> My quote</span></span></span></pre></div>
+</div>
+<h3 id="miscellaneous-improvements">👌 Miscellaneous improvements</h3>
+<ul>
+<li><p>Nested headings (e.g. inside directives) are now allowed in MyST and are correctly rendered in HTML (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/711#">PR #711</a>)</p>
+</li>
+<li><p>The <code>colon_fence</code> extension now renders internal content as MyST, rather than as a code block (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/713#">PR #713</a>)</p>
+</li>
+<li><p>The <code>include</code> directive in MyST documents now supports a <code>:heading-offset:</code> option, to offset the heading levels in the included document</p>
+</li>
+<li><p>The <code>myst_heading_slug_func</code> option now supports setting a <code>str</code> which points to a fully qualified function name, e.g. <code>"module.path.func"</code> (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/696#">PR #696</a>)</p>
+</li>
+<li><p>The <code>myst_enable_checkboxes</code> option allows for task list checkboxes to be enabled/disabled (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/686#">PR #686</a>)</p>
+</li>
+</ul>
+<h3 id="additional-contributions">Additional contributions</h3>
+<ul>
+<li><p>🐛 FIX: Remove unnecessary assert in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/659#">PR #659</a>, thanks to <a class="github" href="https://github.com/n-peugnet">@n-peugnet</a></p>
+</li>
+<li><p>🔧 ci(deps): setup dependabot (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/669#">PR #669</a>), thanks to <a class="github" href="https://github.com/mmorel-35">@mmorel-35</a></p>
+</li>
+<li><p>🔧: Depend on typing_extensions only on <code>Python&lt;3.8</code> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/642#">PR #642</a>, thanks to <a class="github" href="https://github.com/hukkin">@hukkin</a></p>
+</li>
+</ul>
+<a id="0181---2022-27-09"></a>
+<h2 id="section-14">0.18.1 - 2022-27-09</h2>
+<p>Full Changelog: <a href="https://github.com/executablebooks/MyST-Parser/compare/v0.18.0...v0.18.1">v0.18.0…v0.18.1</a></p>
+<ul>
+<li><p>⬆️ UPGRADE: docutils 0.19 support in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/611#">PR #611</a></p>
+</li>
+<li><p>✨ NEW: Add <code>attrs_image</code> (experimental) extension in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/620#">PR #620</a></p>
+<ul>
+<li><p>e.g. <code>![image](image.png){#id .class width=100px}</code></p>
+</li>
+<li><p>See: <a class="reference internal" href="../syntax/optional.html">Optional syntax section</a></p>
+</li>
+<li><p><strong>Important</strong>: This is an experimental extension, and may change in future releases</p>
+</li>
+</ul>
+</li>
+</ul>
+<a id="0180---2022-06-07"></a>
+<h2 id="section-15">0.18.0 - 2022-06-07</h2>
+<p>Full Changelog: <a href="https://github.com/executablebooks/MyST-Parser/compare/v0.17.2...v0.18.0">v0.17.2…v0.18.0</a></p>
+<p>This release adds support for Sphinx v5 (dropping v3), restructures the code base into modules, and also restructures the documentation, to make it easier for developers/users to follow.</p>
+<p>It also introduces <strong>document-level configuration</strong>  <em>via</em> the Markdown front-matter, under the <code>myst</code> key.
+See the <a class="reference internal" href="../configuration.html">Local configuration</a> section for more information.</p>
+<h3 id="breaking-changes-1">Breaking changes</h3>
+<p>This should not be breaking, for general users of the sphinx extension (with <code>sphinx&gt;3</code>),
+but will be for anyone directly using the Python API, mainly just requiring changes in import module paths.</p>
+<p>The <code>to_docutils</code>, <code>to_html</code>, <code>to_tokens</code> (from <code>myst_parser/main.py</code>) and <code>mock_sphinx_env</code>/<code>parse</code> (from <code>myst_parser.sphinx_renderer.py</code>) functions have been removed, since these were primarily for internal testing.
+Instead, for single page builds, users should use the docutils parser API/CLI (see <a class="reference internal" href="../docutils.html"><span class="doc">Single Page Builds</span></a>),
+and for testing, functionality has been moved to <a href="https://github.com/chrisjsewell/sphinx-pytest">https://github.com/chrisjsewell/sphinx-pytest</a>.</p>
+<p>The top-level <code>html_meta</code> and <code>substitutions</code> front-matter keys have also been deprecated (i.e. they will still work but will emit a warning), as they now form part of the <code>myst</code> config, e.g.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">html_meta</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-quoted hl-double hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&quot;</span>description lang=en<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&quot;</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-quoted hl-double hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&quot;</span>metadata description<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&quot;</span></span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">substitutions</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">key1</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">I&#39;m a **substitution**</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<p>is replaced by:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">myst</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">html_meta</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-quoted hl-double hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&quot;</span>description lang=en<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&quot;</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-quoted hl-double hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&quot;</span>metadata description<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&quot;</span></span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">substitutions</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">key1</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">I&#39;m a **substitution**</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<h3 id="key-prs">Key PRs</h3>
+<ul>
+<li><p>♻️📚 Restructure code base and documentation (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/566#">PR #566</a>)</p>
+</li>
+<li><p>⬆️ Drop Sphinx 3 and add Sphinx 5 support (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/579#">PR #579</a>)</p>
+</li>
+<li><p>🐛 FIX: <code>parse_directive_text</code> when body followed by options (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/580#">PR #580</a>)</p>
+</li>
+<li><p>🐛 FIX: floor table column widths to integers (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/568#">PR #568</a>), thanks to <a class="github" href="https://github.com/Jean-Abou-Samra">@Jean-Abou-Samra</a>!</p>
+</li>
+</ul>
+<a id="0172---2022-04-17"></a>
+<h2 id="section-16">0.17.2 - 2022-04-17</h2>
+<p>Full Changelog: <a href="https://github.com/executablebooks/MyST-Parser/compare/v0.17.1...v0.17.2">v0.17.1…v0.17.2</a></p>
+<ul>
+<li><p>♻️ REFACTOR: Replace <code>attrs</code> by <code>dataclasses</code> for configuration (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/557#">PR #557</a>)</p>
+</li>
+</ul>
+<a id="0171---2022-04-15"></a>
+<h2 id="section-17">0.17.1 - 2022-04-15</h2>
+<p>Full Changelog: <a href="https://github.com/executablebooks/MyST-Parser/compare/v0.17.0...v0.17.1">v0.17.0…v0.17.1</a></p>
+<ul>
+<li><p>🐛 FIX: Heading anchor resolution for parallel builds (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/525#">PR #525</a>)</p>
+</li>
+<li><p>🔧 MAINTAIN: Move packaging from setuptools to flit (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/553#">PR #553</a>)</p>
+</li>
+<li><p>🔧 MAINTAIN: Directly specify attrs dependency (<a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/555#">PR #555</a>)</p>
+</li>
+</ul>
+<a id="0170---2022-02-11"></a>
+<h2 id="section-18">0.17.0 - 2022-02-11</h2>
+<p>This release contains a number of breaking improvements.</p>
+<p>Full Changelog: <a href="https://github.com/executablebooks/MyST-Parser/compare/v0.16.1...v0.17.0">v0.16.1…v0.17.0</a></p>
+<h3 id="markdown-link-resolution-improvements">‼️ Markdown link resolution improvements</h3>
+<p><strong>WARNING: This is a breaking change for links that rely on auto-generated anchor links</strong>. You should now <a href="https://myst-parser.readthedocs.io/en/latest/syntax/optional.html?highlight=anchor#auto-generated-header-anchors">manually enable auto-generated anchor links</a> if you see errors like <code>WARNING reference target not found</code>.</p>
+<p>Markdown links are of the format <code>[text](link)</code>.
+MyST-Parser looks to smartly resolve such links, by identifying if they are:</p>
+<ol class="arabic period">
+<li><p>A link to an external resource, e.g. <code>[text](http://example.com)</code></p>
+</li>
+<li><p>A link to another source document, e.g. <code>[text](file.md)</code></p>
+<ul>
+<li><p>If <code>header-anchors</code> are enabled, anchor links are also supported, e.g. <code>[text](file.md#anchor)</code></p>
+</li>
+</ul>
+</li>
+<li><p>A link to an internal sphinx cross-reference, e.g. <code>[text](my-reference)</code></p>
+</li>
+</ol>
+<p>an additional situation is now supported:</p>
+<ol class="arabic period" start="4">
+<li><p>A link to a source file, which is not a document, e.g. <code>[text](file.js)</code>. This behaves similarly to the sphinx <code>download</code> role.</p>
+</li>
+</ol>
+<p>In addition, configuration to more finely tune this behaviour has been added.</p>
+<ul>
+<li><p><code>myst_all_links_external=True</code>, will make all links be treated as (1)</p>
+</li>
+<li><p><code>myst_url_schemes=("http", "https")</code>, sets what URL schemes are treated as (1)</p>
+</li>
+<li><p><code>myst_ref_domains=("std", "py")</code>, sets what Sphinx reference domains are checked, when handling (3)</p>
+</li>
+</ul>
+<p>See <a class="reference internal" href="../syntax/cross-referencing.html">Markdown Links and Referencing</a> for more information.</p>
+<h3 id="dollarmath-is-now-disabled-by-default">‼️ Dollarmath is now disabled by default</h3>
+<p><strong>WARNING: This is a breaking change for dollar math</strong>. You should now manually enable dollar math (see below).</p>
+<p>The default configuration is now <code>myst_enable_extensions=()</code>, instead of <code>myst_enable_extensions=("dollarmath",)</code>.
+If you are using math enclosed in <code>$</code> or <code>$$</code> in your documents, you should enable <code>dollarmath</code> explicitly.</p>
+<p>See <a class="reference internal" href="../syntax/optional.html#math-shortcuts">Dollar delimited math</a> for more information.</p>
+<h3 id="drop-python-3-6-support">⬆️ Drop Python 3.6 support</h3>
+<p>MyST-Parser now supports, and is tested against, Python 3.7 to 3.10.</p>
+<h3 id="add-the-strikethrough-extension-and-myst-gfm-only-configuration">✨ Add the <code>strikethrough</code> extension and <code>myst_gfm_only</code> configuration</h3>
+<p>The <code>strikethrough</code> extension allows text within <code>~~</code> delimiters to have a strike-through (horizontal line) placed over it.
+For example, <code>~~strikethrough with *emphasis*~~</code> renders as: <s>strikethrough with <em>emphasis</em></s>.</p>
+<p><strong>Important</strong>: This extension is currently only supported for HTML output.</p>
+<p>See <a class="reference internal" href="../syntax/optional.html#strikethrough">Strikethrough</a> for more information.</p>
+<p>The <code>myst_gfm_only=True</code> configuration sets up specific configuration, to enable compliance only with <a href="https://github.github.com/gfm/">GitHub-flavored Markdown</a>, including enabling the <code>strikethrough</code>, <code>tasklist</code> and <code>linkify</code> extensions, but disabling support for roles and directives.</p>
+<h3 id="add-myst-title-to-header-configuration">✨ Add <code>myst_title_to_header</code> configuration</h3>
+<p>Setting <code>myst_title_to_header=True</code>, allows for a <code>title</code> key in the frontmatter to be used as the document title.
+for example:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-separator hl-thematic-break hl-markdown"><span class="hl-punctuation hl-definition hl-thematic-break hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">title: My Title with <span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>emphasis<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-heading hl-2 hl-setext hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-setext hl-markdown">---</span></span></span></span></pre></div>
+</div>
+<p>would be equivalent to:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-1 hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">#</span> </span><span class="hl-markup hl-heading hl-1 hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">My Title with <span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>emphasis<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span></span></span></span></span></pre></div>
+</div>
+<p>See <a class="reference internal" href="../configuration.html">Front matter</a> for more information.</p>
+<h3 id="internal-improvements">👌 Internal improvements</h3>
+<p>👌 IMPROVE: Convert nested headings to rubrics.
+Headings within directives are not directly supported by sphinx, since they break the structure of the document. Previously myst-parser would emit a <code>myst.nested_header</code> warning, but still generate the heading, leading to unexpected outcomes.
+Now the warning is still emitted, but also the heading is rendered as a <a href="https://docutils.sourceforge.io/docs/ref/rst/directives.html#rubric">rubric</a> non-structural heading (i.e. it will not show in the ToC).</p>
+<p>Other internal improvements primarily focused in improving support for the for “docutils-only” use, introduced in <code>v0.16</code>:</p>
+<ul>
+<li><p>♻️ REFACTOR: <code>default_parser</code> -&gt; <code>create_md_parser</code> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/474#">PR #474</a></p>
+</li>
+<li><p>👌 IMPROVE: Add <code>bullet</code> attribute to <code>bullet_list</code> node in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/465#">PR #465</a></p>
+</li>
+<li><p>👌 IMPROVE: Use correct renderer for <code>state.inline_text</code> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/466#">PR #466</a></p>
+</li>
+<li><p>👌 IMPROVE: Docutils parser settings in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/476#">PR #476</a></p>
+</li>
+<li><p>🐛 FIX: front-matter rendering with docutils in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/477#">PR #477</a></p>
+</li>
+<li><p>👌 IMPROVE: Code block highlighting in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/478#">PR #478</a></p>
+</li>
+<li><p>👌 IMPROVE: <code>note_refname</code> for docutils internal links in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/481#">PR #481</a></p>
+</li>
+<li><p>🐛 FIX: Ordered list starting number in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/483#">PR #483</a></p>
+</li>
+<li><p>👌 IMPROVE: Propagate enumerated list suffix in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/484#">PR #484</a></p>
+</li>
+<li><p>👌 IMPROVE: <code>DocutilsRenderer.create_highlighted_code_block</code> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/488#">PR #488</a></p>
+</li>
+<li><p>🐛 FIX: Source line reporting for nested parsing in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/490#">PR #490</a></p>
+</li>
+<li><p>🔧 MAINTAIN: Implement <code>MockInliner.parse</code> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/504#">PR #504</a></p>
+</li>
+</ul>
+<a id="0161---2021-12-16"></a>
+<h2 id="section-19">0.16.1 - 2021-12-16</h2>
+<p>✨ NEW: Add <code>myst_linkify_fuzzy_links</code> option.
+When using the <a class="reference internal" href="../syntax/optional.html#linkify"><code>linkify</code> extension</a>, this option can be used to disable matching of links that do not contain a schema (such as <code>http://</code>).</p>
+<a id="0160---2021-12-06"></a>
+<h2 id="section-20">0.16.0 - 2021-12-06</h2>
+<p>This release contains a number of exciting improvements:</p>
+<h3 id="upgrade-of-markdown-parser">Upgrade of Markdown parser</h3>
+<p><code>markdown-it-py</code> has been upgraded to <a href="https://github.com/executablebooks/markdown-it-py/releases/tag/v2.0.0">v2.0.0</a>.
+This upgrade brings full compliance with the <a href="https://spec.commonmark.org/0.30/">CommonMark v0.30 specification</a>.</p>
+<p>Additionally, <code>mdit-py-plugins</code> has been upgraded to <a href="https://github.com/executablebooks/mdit-py-plugins/releases/tag/v0.3.0">v0.3.0</a>.
+This improves the parsing of the MyST target syntax, to allow for spaces and additional special characters in the target name,
+for example this is now valid:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header hl-markdown-gfm">(a bc   <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span>@<span class="hl-meta hl-other hl-valid-bracket hl-markdown">&lt;</span>&gt;<span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>./_-+:)=</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header hl-markdown-gfm"><span class="hl-markup hl-italic hl-markdown"></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header-separator hl-markdown-gfm"># Header</span><span class="hl-meta hl-table hl-markdown-gfm"></span></span></span></pre></div>
+</div>
+<p>Also MyST role syntax now supports unlimited length in the role name and new lines in the content.
+For example, this is now valid:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{abc}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>xy</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-inline hl-markdown">new line<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+<h3 id="improvements-for-docutils-only-use">Improvements for Docutils-only use</h3>
+<p>MyST now allows for Docutils-only use (outside of Sphinx), that allows for MyST configuration options to be set via the <code>docutils.conf</code> file, or on the command line.</p>
+<p>On installing MyST-Parser, the following CLI-commands are made available:</p>
+<ul>
+<li><p><code>myst-docutils-html</code>: converts MyST to HTML</p>
+</li>
+<li><p><code>myst-docutils-html5</code>: converts MyST to HTML5</p>
+</li>
+<li><p><code>myst-docutils-latex</code>: converts MyST to LaTeX</p>
+</li>
+<li><p><code>myst-docutils-xml</code>: converts MyST to docutils-native XML</p>
+</li>
+<li><p><code>myst-docutils-pseudoxml</code>: converts MyST to pseudo-XML (to visualise the AST structure)</p>
+</li>
+</ul>
+<p>You can also install the <a href="https://pypi.org/project/myst-docutils/">myst-docutils</a> package from <code>pip</code>,
+which includes no direct install requirements on docutils or sphinx.</p>
+<p>See <a class="reference internal" href="../docutils.html">MyST with Docutils</a> for more information.</p>
+<p>Thanks to help from <a class="github" href="https://github.com/cpitclaudel">@cpitclaudel</a>!</p>
+<h3 id="include-myst-files-in-rst-files">Include MyST files in RST files</h3>
+<p>With <code>docutils&gt;=0.17</code>, the <code>include</code> directive has a <code>parser</code> option.
+This can be used with myst-parser to include MyST files in RST files.</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Parse using the docutils only parser:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">.. include:: include.md</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">   :parser: myst_parser.docutils_</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Parse using the sphinx parser:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">.. include:: include.md</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">   :parser: myst_parser.sphinx_</span></span></pre></div>
+</div>
+<h3 id="addition-of-the-fieldlist-syntax-extension">Addition of the <code>fieldlist</code> syntax extension</h3>
+<p>Field lists are mappings from field names to field bodies, based on the <a href="https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html#field-lists">reStructureText syntax</a>:</p>
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>name only<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>name<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> body</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>name<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span><span class="hl-meta hl-paragraph hl-restructuredtext">  Multiple</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">  Paragraphs</span></span></pre></div>
+</div>
+<p>This should eventually allow for MyST Markdown docstrings! (see <a href="https://github.com/executablebooks/MyST-Parser/issues/228">https://github.com/executablebooks/MyST-Parser/issues/228</a>)</p>
+<p>See <a class="reference internal" href="../syntax/optional.html#field-lists">Field Lists syntax</a> for more information.</p>
+<h3 id="improvements-to-table-rendering">Improvements to table rendering</h3>
+<p>Tables with no body are now allowed, for example:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> abc <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> def <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header-separator hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span><span class="hl-meta hl-table hl-markdown-gfm"></span></span></span></pre></div>
+</div>
+<p>Also cell alignment HTML classes have now been changed to: <code>text-left</code>, <code>text-center</code>, or <code>text-right</code>, for example:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> left <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> center <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> right <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header-separator hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-definition hl-table-cell-alignment hl-markdown">:</span><span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-definition hl-table-cell-alignment hl-markdown">:</span><span class="hl-punctuation hl-section hl-table-header hl-markdown">----</span><span class="hl-punctuation hl-definition hl-table-cell-alignment hl-markdown">:</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">----</span><span class="hl-punctuation hl-definition hl-table-cell-alignment hl-markdown">:</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span><span class="hl-meta hl-table hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> a    <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> b      <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> c     <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span></pre></div>
+</div>
+<p>is converted to:</p>
+<div class="highlight-html notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-basic"><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">table</span> <span class="hl-meta hl-attribute-with-value hl-class hl-html"><span class="hl-entity hl-other hl-attribute-name hl-class hl-html">class</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-meta hl-class-name hl-html">colwidths-auto</span><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">  <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">thead</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">  <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">    <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span> <span class="hl-meta hl-attribute-with-value hl-class hl-html"><span class="hl-entity hl-other hl-attribute-name hl-class hl-html">class</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-meta hl-class-name hl-html">text-left</span> <span class="hl-meta hl-class-name hl-html">head</span><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>left<span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">    <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span> <span class="hl-meta hl-attribute-with-value hl-class hl-html"><span class="hl-entity hl-other hl-attribute-name hl-class hl-html">class</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-meta hl-class-name hl-html">text-center</span> <span class="hl-meta hl-class-name hl-html">head</span><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>center<span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">    <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span> <span class="hl-meta hl-attribute-with-value hl-class hl-html"><span class="hl-entity hl-other hl-attribute-name hl-class hl-html">class</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-meta hl-class-name hl-html">text-right</span> <span class="hl-meta hl-class-name hl-html">head</span><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>right<span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">  <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">  <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">thead</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">  <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tbody</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">  <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">    <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-class hl-html"><span class="hl-entity hl-other hl-attribute-name hl-class hl-html">class</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-meta hl-class-name hl-html">text-left</span><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>a<span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">    <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-class hl-html"><span class="hl-entity hl-other hl-attribute-name hl-class hl-html">class</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-meta hl-class-name hl-html">text-center</span><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>b<span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">    <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-class hl-html"><span class="hl-entity hl-other hl-attribute-name hl-class hl-html">class</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-meta hl-class-name hl-html">text-right</span><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>c<span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">  <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">  <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tbody</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic"><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">table</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></pre></div>
+</div>
+<p>These classes should be supported by most sphinx HTML themes.</p>
+<p>See <a class="reference internal" href="../syntax/tables.html">Tables syntax</a> for more information.</p>
+<h3 id="pull-requests">Pull Requests</h3>
+<ul>
+<li><p>🐛 FIX: Add mandatory attributes on <code>enumerated_list</code> by <a class="github" href="https://github.com/cpitclaudel">@cpitclaudel</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/418#">PR #418</a></p>
+</li>
+<li><p>📚 DOCS: Add reference to MySTyc in landing page by <a class="github" href="https://github.com/astrojuanlu">@astrojuanlu</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/413#">PR #413</a></p>
+</li>
+<li><p>⬆️ UPGRADE: markdown-it-py v2, mdit-py-plugins v0.3 by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/449#">PR #449</a></p>
+</li>
+<li><p>👌 IMPROVE: Table rendering by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/450#">PR #450</a></p>
+</li>
+<li><p>🐛 FIX: Ensure parent files are re-built if <code>include</code> file changes by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/451#">PR #451</a></p>
+</li>
+<li><p>🐛 FIX: Convert empty directive option to <code>None</code> by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/452#">PR #452</a></p>
+</li>
+<li><p>👌 IMPROVE: Add <code>\\</code> for hard-breaks in latex by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/453#">PR #453</a></p>
+</li>
+<li><p>🔧 MAINTAIN: Remove empty “sphinx” extra by <a class="github" href="https://github.com/hukkin">@hukkin</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/350#">PR #350</a></p>
+</li>
+<li><p>✨ NEW: Add <code>fieldlist</code> extension by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/455#">PR #455</a></p>
+</li>
+<li><p>✨ NEW: Add Docutils MyST config and CLI by <a class="github" href="https://github.com/cpitclaudel">@cpitclaudel</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/426#">PR #426</a></p>
+</li>
+<li><p>🔧 MAINTAIN: Add publishing job for <code>myst-docutils</code> by <a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/456#">PR #456</a></p>
+</li>
+<li><p>🧪 TESTS: Add for <code>gettext_additional_targets</code> by <a class="github" href="https://github.com/jpmckinney">@jpmckinney</a> in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/459#">PR #459</a></p>
+</li>
+</ul>
+<h3 id="new-contributors">New Contributors</h3>
+<ul>
+<li><p><a class="github" href="https://github.com/cpitclaudel">@cpitclaudel</a> made their first contribution in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/418#">PR #418</a></p>
+</li>
+<li><p><a class="github" href="https://github.com/astrojuanlu">@astrojuanlu</a> made their first contribution in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/413#">PR #413</a></p>
+</li>
+</ul>
+<p><strong>Full Changelog</strong>: <a href="https://github.com/executablebooks/MyST-Parser/compare/v0.15.2...v0.16.0">https://github.com/executablebooks/MyST-Parser/compare/v0.15.2...v0.16.0</a></p>
+<a id="0152---2021-08-26"></a>
+<h2 id="section-21">0.15.2 - 2021-08-26</h2>
+<p>This is mainly a maintenance release that fixes some incompatibilities with <code>sphinx&lt;3.1</code>, improvements for compatibility
+with <code>docutils=0.17</code>, and improvements to robustness.</p>
+<a id="0151---2021-06-18"></a>
+<h2 id="section-22">0.15.1 - 2021-06-18</h2>
+<p>👌 IMPROVE: MathJax compatibility with <code>nbsphinx</code></p>
+<p><code>nbsphinx</code> also overrides the MathJax configuration.
+For compatibility, <code>output_area</code> is added to the list of default processed classes, and the override warning is allowed to be suppressed with <code>suppress_warnings = ["myst.mathjax"]</code>.</p>
+<a id="0150---2021-06-13"></a>
+<h2 id="section-23">0.15.0 - 2021-06-13</h2>
+<h3 id="upgraded-to-sphinx-v4">Upgraded to <code>sphinx</code> v4 ⬆️</h3>
+<p>A principe change in this release is to updates the requirements of myst-parser from <code>sphinx&gt;=2,&lt;4</code> to <code>sphinx&gt;=3,&lt;5</code>.</p>
+<h3 id="changed-mathjax-handling">Changed MathJax handling ♻️</h3>
+<p>Instead of removing all <code>$</code> processing for the whole project,
+during MyST document parsing, the top-level section is now given the classes <code>tex2jax_ignore</code> and <code>mathjax_ignore</code> (turning off default MathJax processing of all HTML elements)
+and MathJax is then configured to process elements with the <code>tex2jax_process|mathjax_process|math</code> classes.</p>
+<p>See <a class="reference internal" href="../syntax/optional.html#math-shortcuts">the math syntax guide</a> for further information.</p>
+<h3 id="set-url-scheme-defaults">Set URL scheme defaults ‼️</h3>
+<p>The <code>myst_url_schemes</code> default is now: <code>("http", "https", "mailto", "ftp")</code>.
+This means that only these URL will be considered as external (e.g. <code>[](https://example.com)</code>),
+and references like <code>[](prefix:main)</code> will be considered as internal references.
+Set <code>myst_url_schemes = None</code>, to revert to the previous default.</p>
+<h3 id="added-myst-heading-slug-func-option">Added <code>myst_heading_slug_func</code> option 👌</h3>
+<p>Use this option to specify a custom function to auto-generate heading anchors (see <a class="reference internal" href="../syntax/optional.html#auto-generated-header-anchors">Auto-generated header anchors</a>).</p>
+<p>Thanks to <a class="github" href="https://github.com/jpmckinney">@jpmckinney</a>!</p>
+<a id="0140---2021-05-04"></a>
+<h2 id="section-24">0.14.0 - 2021-05-04</h2>
+<h3 id="upgrade-to-markdown-it-py-v1-0">Upgrade to <code>markdown-it-py</code> v1.0 ⬆️</h3>
+<p>This release updates the code-base to fully support the <a href="https://markdown-it-py.readthedocs.io">markdown-it-py</a> <code>v1.0.0</code> release.
+In particular for users, this update alters the parsing of tables to be consistent with the <a href="https://github.github.com/gfm/#tables-extension-">Github Flavoured Markdown (GFM) specification</a>.</p>
+<h3 id="new-features-3">New Features ✨</h3>
+<ul>
+<li><p><strong>Task lists</strong> utilise the <a class="reference external" href="https://markdown-it-py.readthedocs.io/en/latest/plugins.html#md-plugins" title="(in markdown-it-py)">markdown-it-py tasklists plugin</a>, and are applied to Markdown list items starting with <code>[ ]</code> or <code>[x]</code>.</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"> <span class="hl-meta hl-paragraph hl-list hl-markdown">[ ] An item that needs doing</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> [x] An item that is complete</span></span></span></pre></div>
+</div>
+<p>Add “tasklist” to the <code>myst_enable_extensions</code> configuration to enable.</p>
+<p>See <a class="reference internal" href="../syntax/optional.html#task-lists">the optional syntax guide</a> for further information.</p>
+</li>
+<li><p>The <strong><code>sub-ref</code></strong> role has been added for use identical to ReST’s <code>|name|</code> syntax.</p>
+<p>This allows one to access Sphinx’s built-in <code>|today|</code>, <code>|release|</code> and <code>|version|</code> substitutions, and also introduces two new substitutions: <code>wordcount-words</code> and <code>wordcount-minutes</code>, computed by the markdown-it-py <a href="https://github.com/executablebooks/mdit-py-plugins/pull/20"><code>wordcount_plugin</code></a>.</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-quote hl-markdown"><span class="hl-punctuation hl-definition hl-blockquote hl-markdown">&gt;</span> {sub-ref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>today<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span> | {sub-ref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>wordcount-words<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span> words | {sub-ref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>wordcount-minutes<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span> min read</span></span></span></pre></div>
+</div>
+<p>See <a class="reference internal" href="../syntax/roles-and-directives.html">the roles syntax guide</a> for further information.</p>
+</li>
+<li><p>The <strong><code>dmath_double_inline</code></strong> configuration option allows display math (i.e. <code>$$</code>) within an inline context.
+See <a class="reference internal" href="../syntax/optional.html#math-shortcuts">the math syntax guide</a> for further information.</p>
+</li>
+</ul>
+<h3 id="remove-v0-13-deprecations">Remove v0.13 deprecations ‼️</h3>
+<p>The deprecations made to extension configurations and colon fences in <code>0.13.0</code> (see below) have now been removed:</p>
+<ul>
+<li><p>Configuration variables: <code>myst_admonition_enable</code>, <code>myst_figure_enable</code>, <code>myst_dmath_enable</code>, <code>myst_amsmath_enable</code>, <code>myst_deflist_enable</code>, <code>myst_html_img_enable</code></p>
+</li>
+<li><p><code>:::{admonition,class}</code> -&gt; <code>:::{admonition}\n:class: class</code></p>
+</li>
+<li><p><code>:::{figure}</code> -&gt; <code>:::{figure-md}</code></p>
+</li>
+</ul>
+<h3 id="fix-extraction-of-nested-footnotes">Fix extraction of nested footnotes 🐛</h3>
+<p>Previously footnote definitions in block elements like lists would crash the parsing:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"> <span class="hl-meta hl-paragraph hl-list hl-markdown"><span class="hl-meta hl-link hl-reference hl-footnote hl-markdown-extra"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[^</span><span class="hl-meta hl-link hl-reference hl-literal hl-footnote-id hl-markdown">e</span><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span>: footnote definition in a block element</span></span></span></pre></div>
+</div>
+<p>These are now correctly extracted.</p>
+<a id="0137---2021-04-25"></a>
+<h2 id="section-25">0.13.7 - 2021-04-25</h2>
+<p>👌 IMPROVE: Add warning for nested headers:</p>
+<p>Nested headers are not supported within most elements (this is a limitation of the docutils/sphinx document structure), and can lead to unexpected outcomes.
+For example in admonitions:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{note}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"># Unsupported Header</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<p>A warning (of type <code>myst.nested_header</code>) is now emitted when this occurs.</p>
+<p>🔧 MAINTAIN: Python 3.9 is now officially supported.</p>
+<a id="0136---2021-04-10"></a>
+<h2 id="section-26">0.13.6 - 2021-04-10</h2>
+<p>🐛 FIX: docutils <code>v0.17</code> compatibility</p>
+<a id="0135---2021-02-15"></a>
+<h2 id="section-27">0.13.5 - 2021-02-15</h2>
+<ul>
+<li><p>⬆️ UPGRADE: required markdown-it-py to <code>v0.6.2</code>:
+In particular, this fixes missing source line mappings for table rows and their children</p>
+</li>
+<li><p>👌 IMPROVE: Store <code>rawtext</code> in AST nodes:
+We now ensure that the raw text is propagated from the Markdown tokens to the Sphinx AST.
+In particular, this is required by the <code>gettext</code> builder, to generate translation POT templates.
+Thanks to <a class="github" href="https://github.com/jpmckinney">@jpmckinney</a>!</p>
+</li>
+<li><p>✨ NEW: Add warning types <code>myst.subtype</code>:
+All parsing warnings are assigned a type/subtype, and also the messages are appended with them.
+These warning types can be suppressed with the sphinx <code>suppress_warnings</code> config option.
+See <a class="reference internal" href="../configuration.html#myst-warnings">How-to suppress warnings</a> for more information.</p>
+</li>
+</ul>
+<a id="0133---2021-01-20"></a>
+<h2 id="section-28">0.13.3 - 2021-01-20</h2>
+<p>Minor fixes:</p>
+<ul>
+<li><p>🐛 FIX: front-matter parsing for bibliographic keys</p>
+</li>
+<li><p>🐛 FIX: directive/role name translations</p>
+</li>
+<li><p>👌 IMPROVE: Add warning for multiple footnote definitions</p>
+</li>
+</ul>
+<a id="0132---2021-01-20"></a>
+<h2 id="section-29">0.13.2 - 2021-01-20</h2>
+<dl class="simple myst">
+<dt>✨ NEW: Add <code>html_admonition</code> extension</dt>
+<dd><p>By adding <code>"html_admonition"</code> to <code>myst_enable_extensions</code>, you can enable parsing of <code>&lt;div class="admonition"&gt;</code> HTML blocks to sphinx admonitions.</p>
+</dd>
+<dd><p>This is helpful when you care about viewing the “source” Markdown, such as in Jupyter Notebooks.</p>
+</dd>
+<dd><p>For example:</p>
+<div class="highlight-html notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-basic"><span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">div</span> <span class="hl-meta hl-attribute-with-value hl-class hl-html"><span class="hl-entity hl-other hl-attribute-name hl-class hl-html">class</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-meta hl-class-name hl-html">admonition</span> <span class="hl-meta hl-class-name hl-html">note</span><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">name</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>html-admonition<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic"><span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span> <span class="hl-meta hl-attribute-with-value hl-class hl-html"><span class="hl-entity hl-other hl-attribute-name hl-class hl-html">class</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-meta hl-class-name hl-html">title</span><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>This is the **title**<span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span>
+<span class="hl-text hl-html hl-basic">This is the *content*</span>
+<span class="hl-text hl-html hl-basic"><span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">div</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></pre></div>
+</div>
+</dd>
+<dd><p>See <a class="reference internal" href="../syntax/optional.html">the optional syntax guide</a> for further information.</p>
+</dd>
+<dt>👌 IMPROVE: Footnotes</dt>
+<dd><p>If the label is an integer, then it will always use this integer for the rendered label (i.e. they are manually numbered).</p>
+</dd>
+<dd><p>Add <code>myst_footnote_transition</code> configuration, to turn on/off transition line.</p>
+</dd>
+<dd><p>Add <code>footnotes</code> class to transition <code>&lt;hr&gt;</code> in HTML.</p>
+</dd>
+<dd><p>See <a class="reference internal" href="../syntax/typography.html">the typography guide</a> for further information.</p>
+</dd>
+<dt>👌 IMPROVE: <code>substitution</code> extension logic</dt>
+<dd><p>Parse inline substitutions without block rules, unless the substitution starts with a directive.</p>
+</dd>
+<dt>🐛 FIX: Render front-matter as <code>field_list</code></dt>
+<dd><p>To improve use by sphinx extensions).</p>
+</dd>
+<dt>👌 IMPROVE: Code quality</dt>
+<dd><p>Add isort and mypy type checking to code base.</p>
+</dd>
+</dl>
+<p>(thanks to contributors <a class="github" href="https://github.com/akhmerov">@akhmerov</a>, <a class="github" href="https://github.com/tfiers">@tfiers</a>)</p>
+<a id="0131---2020-12-31"></a>
+<h2 id="section-30">0.13.1 - 2020-12-31</h2>
+<p>👌 Directives can now be used for inline substitutions, e.g.</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-separator hl-thematic-break hl-markdown"><span class="hl-punctuation hl-definition hl-thematic-break hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">substitutions:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">  key: |</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm">    <span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{image} img/fun-fish.png</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">    :alt: fishy</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">    :height: 20px</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm">    <span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-heading hl-2 hl-setext hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-setext hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">An inline image: {{ key }}</span></span></pre></div>
+</div>
+<a id="0130---2020-12-18"></a>
+<h2 id="section-31">0.13.0 - 2020-12-18</h2>
+<p>This release makes some major updates to the optional syntaxes.
+For full details see <a class="reference internal" href="../syntax/optional.html">Optional MyST Syntaxes</a>.</p>
+<h3 id="deprecations">🗑 Deprecations</h3>
+<p><code>myst_enable_extensions = ["dollarmath", ...]</code> now replaces and deprecates individual enable configuration variables: <code>admonition_enable</code> -&gt; <code>"colon_fence"</code>, <code>figure_enable</code> -&gt; <code>"colon_fence"</code>, <code>dmath_enable</code> -&gt; <code>"dollarmath"</code>, <code>amsmath</code> -&gt; <code>"colon_fence"</code>, <code>deflist_enable</code> -&gt; <code>"deflist"</code>, <code>html_img_enable</code> -&gt; <code>"html_image"</code>.</p>
+<p>The <code>colon_fence</code> extension (replacing <code>admonition_enable</code>) now works exactly the same as normal <code>```</code> code fences, but using <code>:::</code> delimiters. This is helpful for directives that contain Markdown text, for example:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{admonition} The title</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:class: note</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This note contains <span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>Markdown<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<h3 id="new">✨ New</h3>
+<p>The <code>smartquotes</code> extension will automatically convert standard quotations to their opening/closing variants:</p>
+<ul>
+<li><p><code>'single quotes'</code>: ‘single quotes’</p>
+</li>
+<li><p><code>"double quotes"</code>:  “double quotes”</p>
+</li>
+</ul>
+<p>The <code>linkify</code> extension will automatically identify “bare” web URLs, like <code>www.example.com</code>,  and add hyperlinks; <a href="http://www.example.com">www.example.com</a>.
+This extension requires that <a href="https://github.com/tsutsu3/linkify-it-py">linkify-it-py</a> is installed.</p>
+<p>The <code>replacements</code> extension will automatically convert some common typographic texts, such as <code>+-</code> -&gt; <code>±</code>.</p>
+<p>The <code>substitution</code> extension allows you to specify “substitution definitions” in either the <code>conf.py</code> (as <code>myst_substitutions</code>) and/or individual file’s front-matter (front-matter takes precedence), which will then replace substitution references. For example:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-separator hl-thematic-break hl-markdown"><span class="hl-punctuation hl-definition hl-thematic-break hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">substitutions:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">  key1: definition</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-heading hl-2 hl-setext hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-setext hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{{ key1 }}</span></span></pre></div>
+</div>
+<p>The substitutions are assessed as <a href="http://jinja.palletsprojects.com/">jinja2 expressions</a> and includes the <a class="reference external" href="https://www.sphinx-doc.org/en/master/extdev/envapi.html" title="(in Sphinx v9.3.0)">Sphinx Environment</a> as <code>env</code>, so you can do powerful thinks like:</p>
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-mapping-or-set hl-python"><span class="hl-punctuation hl-section hl-mapping-or-set hl-begin hl-python">{</span><span class="hl-meta hl-mapping-or-set hl-python"><span class="hl-punctuation hl-section hl-mapping-or-set hl-begin hl-python">{</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">key1</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">env</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">docname</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">|</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">join</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">/<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-punctuation hl-section hl-mapping-or-set hl-end hl-python">}</span></span><span class="hl-punctuation hl-section hl-mapping-or-set hl-end hl-python">}</span></span></span></pre></div>
+</div>
+<p>The <code>figure-md</code> directive has been added (replacing <code>enable_figure</code>), which parses a “Markdown friendly” figure (used with the <code>colon_fence</code> extension):</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{figure-md} fig-target</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:class: myclass</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown"><span class="hl-meta hl-tag hl-inline hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-any hl-html">img</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">src</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>img/fun-fish.png<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">alt</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>fishy<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span> <span class="hl-meta hl-attribute-with-value hl-class hl-html"><span class="hl-entity hl-other hl-attribute-name hl-class hl-html">class</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-meta hl-class-name hl-html">bg-primary</span> <span class="hl-meta hl-class-name hl-html">mb-1</span><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">width</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>200px<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is a caption in <span class="hl-markup hl-bold hl-markdown"><span class="hl-punctuation hl-definition hl-bold hl-begin hl-markdown">**</span>Markdown<span class="hl-punctuation hl-definition hl-bold hl-end hl-markdown">**</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<h3 id="improvements-4">👌 Improvements</h3>
+<p>Using the <code>html_image</code> extension, HTML images are now processed for both blocks and (now) inline.</p>
+<p>So you can correctly do, for example:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">I’m an inline image: <span class="hl-meta hl-tag hl-inline hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-any hl-html">img</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">src</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>img/fun-fish.png<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">height</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>20px<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> table column                              <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header-separator hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">-----------------------------------------</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span><span class="hl-meta hl-table hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-meta hl-tag hl-inline hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-any hl-html">img</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">src</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>img/fun-fish.png<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">width</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>20px<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span></pre></div>
+</div>
+<a id="01210---2020-09-21"></a>
+<h2 id="section-32">0.12.10 - 2020-09-21</h2>
+<dl class="simple myst">
+<dt>🐛 FIX: allow dates to be parsed in frontmatter.</dt>
+<dd><p>This fixes a bug that would raise errors at parse time if non-string date objects were in front-matter YAML. See <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/253#">PR #253</a></p>
+</dd>
+</dl>
+<a id="0129---2020-09-08"></a>
+<h2 id="section-33">0.12.9 - 2020-09-08</h2>
+<dl class="simple myst">
+<dt>✨ NEW: Auto-generate heading anchors.</dt>
+<dd><p>This utilises <code>markdown-it-py</code>’s <code>anchors-plugin</code>, to generate unique anchor “slugs” for each header (up to a certain level),
+and allows them to be referenced <em>via</em> a relative path, e.g. <code>[](./file.md#header-anchor)</code>, or in the same document, e.g. <code>[](#header-anchor)</code>.</p>
+<p>Slugs are generated in the GitHub style (<a href="https://github.com/Flet/github-slugger">see here</a>); lower-case text, removing punctuation, replacing spaces with <code>-</code>, enforce uniqueness <em>via</em> suffix enumeration <code>-1</code>.</p>
+<p>It is enabled in your <code>conf.py</code> <em>via</em> <code>myst_heading_anchors = 2</code> (sets maximum heading level).</p>
+<p>See <a class="reference internal" href="../syntax/optional.html#auto-generated-header-anchors">the documentation here</a>.</p>
+</dd>
+<dt>🐛 FIX: doc reference resolution for singlehtml/latex.</dt>
+<dd><p>These reference resolutions are passed to the “missing-reference” event, and require the <code>node["refdoc"]</code> attribute to be available, which was missing for <code>[text](./path/to/file.md)</code> type references.</p>
+</dd>
+</dl>
+<a id="0127---2020-08-31"></a>
+<h2 id="section-34">0.12.7 - 2020-08-31</h2>
+<dl class="simple myst">
+<dt>✨ NEW: Want to include your <a href="http://README.md">README.md</a> in the documentation?</dt>
+<dd><p>See <a class="reference internal" href="../faq/index.html#howto-include-readme">including a file from outside the docs folder</a>.</p>
+</dd>
+</dl>
+<p>(👌 added <code>relative-docs</code> option in 0.12.8)</p>
+<a id="0125---2020-08-28"></a>
+<h2 id="section-35">0.12.5 - 2020-08-28</h2>
+<dl class="simple myst">
+<dt>✨ NEW: Add Markdown figure syntax</dt>
+<dd><p>Setting <code>myst_figure_enable = True</code> in your sphinx <code>conf.py</code>, combines the above two extended syntaxes,
+to create a fully Markdown compliant version of the <code>figure</code> directive.
+See <a class="reference internal" href="../syntax/optional.html#markdown-figures">Markdown Figures</a> for details.</p>
+</dd>
+</dl>
+<p>(👌 formatting of caption improved in 0.12.6)</p>
+<a id="0124---2020-08-27"></a>
+<h2 id="section-36">0.12.4 - 2020-08-27</h2>
+<p>👌 IMPROVE: the mathjax extension is now only overridden if strictly necessary (to support dollar and ams math), and the override is more precise, to mitigate any unwanted side-effects</p>
+<a id="0123---2020-08-26"></a>
+<h2 id="section-37">0.12.3 - 2020-08-26</h2>
+<dl class="simple myst">
+<dt>✨ NEW: Add definition lists.</dt>
+<dd><p>This addition, enabled by <code>myst_deflist_enable = True</code>, allows for “Pandoc style” definition lists to be parsed and rendered, e.g.</p>
+</dd>
+</dl>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Term 1</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">: Definition</span></span></pre></div>
+</div>
+<p>See the <a href="https://myst-parser.readthedocs.io/en/latest/syntax/optional.html#definition-lists">Definition Lists documentation</a> for further details.</p>
+<dl class="simple myst">
+<dt>👌 IMPROVE: mathjax_config override.</dt>
+<dd><p>Only <code>mathjax_config["tex2jax"]</code> will now be overridden, in order to not interfere with other user configurations, such as adding TeX macros.
+The configuration name has also changed from <code>myst_override_mathjax</code> to <code>myst_update_mathjax</code>.
+See <a href="https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#mathjax-and-math-parsing">Mathjax and math parsing</a> for further details.</p>
+</dd>
+</dl>
+<a id="0122---2020-08-25"></a>
+<h2 id="section-38">0.12.2 - 2020-08-25</h2>
+<dl class="simple myst">
+<dt>✨ NEW: Add the <code>eval-rst</code> directive</dt>
+<dd><p>This directive parses its contents as ReStructuredText, which integrates back into the rest of the document, e.g. for cross-referencing. See <a href="https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#how-directives-parse-content">this documentation</a> for further explanation.</p>
+<p>In particular, this addition solves some outstanding user requests:</p>
+<ul>
+<li><p>How-to <a href="https://myst-parser.readthedocs.io/en/latest/using/howto.html#include-rst-files-into-a-markdown-file">include rST files into a Markdown file</a></p>
+</li>
+<li><p>How-to <a href="https://myst-parser.readthedocs.io/en/latest/using/howto.html#use-sphinx-ext-autodoc-in-markdown-files">Use sphinx.ext.autodoc in Markdown files</a></p>
+</li>
+</ul>
+<p>Thanks to <a class="github" href="https://github.com/stephenroller">@stephenroller</a> for the contribution 🎉</p>
+</dd>
+</dl>
+<a id="0121---2020-08-19"></a>
+<h2 id="section-39">0.12.1 - 2020-08-19</h2>
+<p>✨ NEW: Add <code>myst_commonmark_only</code> config option, for restricting the parser to strict CommonMark (no extensions).</p>
+<a id="0120---2020-08-19"></a>
+<h2 id="section-40">0.12.0 - 2020-08-19</h2>
+<h3 id="breaking">‼️ BREAKING</h3>
+<p>If you are using math in your documents, be sure to read the updated <a href="https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#math-shortcuts">Math syntax guide</a>!
+In particular, the Mathjax configuration is now overridden, such that LaTeX environments will only be rendered if <code>myst_amsmath_enable=True</code> is set.</p>
+<p>The <code>myst_math_delimiters</code> option has also been removed (please open an issue if you would like brackets math parsing to be re-implemented).</p>
+<p>In addition the <code>myst_html_img</code> option name has been changed to <code>myst_html_img_enable</code>.</p>
+<p>Some underlying code has also been refactored, to centralise handling of configuration options (see <a href="https://github.com/executablebooks/MyST-Parser/commit/98573b9c6e3602ab31d627b5266ae5c1ba2c9e5f">commit 98573b9</a>).</p>
+<h3 id="improved">Improved 👌</h3>
+<p>More configuration options for math parsing (see <a href="https://myst-parser.readthedocs.io/en/latest/using/intro.html#myst-configuration-options">MyST configuration options</a>).</p>
+<a id="0112---2020-07-13"></a>
+<h2 id="section-41">0.11.2 - 2020-07-13</h2>
+<h3 id="added">Added ✨</h3>
+<ul>
+<li><p><code>&lt;img src="file.png" width="200px"&gt;</code> tag parsing to sphinx representation, see <a href="https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#images">the image syntax guide</a></p>
+</li>
+</ul>
+<h3 id="improved-1">Improved 👌</h3>
+<ul>
+<li><p><code>[title](link)</code> syntax now works with intersphinx references.
+Recognised URI schemas can also be configured, see the <a href="https://myst-parser.readthedocs.io/en/latest/using/intro.html#myst-configuration-options">configuration options</a></p>
+</li>
+</ul>
+<a id="0111---2020-07-12"></a>
+<h2 id="section-42">0.11.1 - 2020-07-12</h2>
+<h3 id="fix">Fix</h3>
+<ul>
+<li><p>Correctly pin required minimum markdown-it-py version</p>
+</li>
+</ul>
+<a id="0110---2020-07-12"></a>
+<h2 id="section-43">0.11.0 - 2020-07-12</h2>
+<h3 id="added-1">Added ✨</h3>
+<ul>
+<li><p>Special admonition directive syntax (optional):</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{note}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This text is <span class="hl-markup hl-bold hl-markdown"><span class="hl-punctuation hl-definition hl-bold hl-begin hl-markdown">**</span>standard<span class="hl-punctuation hl-definition hl-bold hl-end hl-markdown">**</span></span> <span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">_</span>Markdown<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">_</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<p>See <a href="https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#admonition-directives-special-syntax-optional">the syntax guide section</a> for details.</p>
+</li>
+<li><p>Direct parsing of <a href="https://ctan.org/pkg/amsmath">amsmath</a> LaTeX equations (optional).
+See <a href="https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#direct-latex-math-optional">the syntax guide section</a> for details.</p>
+</li>
+</ul>
+<h3 id="breaking-1">Breaking ‼️</h3>
+<ul>
+<li><p>Sphinx configuration options are now set as separate variables, rather than a single dict.
+See <a href="https://myst-parser.readthedocs.io/en/latest/using/intro.html#myst-configuration-options">MyST configuration options</a> for details.</p>
+</li>
+</ul>
+<a id="0100---2020-07-08"></a>
+<h2 id="section-44">0.10.0 - 2020-07-08</h2>
+<p>(<a href="https://github.com/executablebooks/MyST-Parser/compare/v0.9.1...aaed58808af485c29bbbf73c5aac10697bfa08b9">full changelog</a>)</p>
+<h3 id="improved-2">Improved 👌</h3>
+<ul>
+<li><p>Support Sphinx version 3 in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/197#">PR #197</a> (<a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a>)</p>
+</li>
+<li><p>Update Trove Classifiers in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/192#">PR #192</a> (<a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a>)</p>
+</li>
+<li><p>Add functionality to use docutils specialized role in <a class="github" href="https://github.com/executablebooks/MyST-Parser/pull/189#">PR #189</a> (<a class="github" href="https://github.com/chrisjsewell">@chrisjsewell</a>)</p>
+</li>
+</ul>
+<h3 id="contributors-to-this-release">Contributors to this release</h3>
+<p>(<a href="https://github.com/executablebooks/MyST-Parser/graphs/contributors?from=2020-07-20&amp;to=2020-08-07&amp;type=c">GitHub contributors page for this release</a>)</p>
+<p><a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3AAakashGfude+updated%3A2020-07-20..2020-08-07&amp;type=Issues">@AakashGfude</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Aasmeurer+updated%3A2020-07-20..2020-08-07&amp;type=Issues">@asmeurer</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Acholdgraf+updated%3A2020-07-20..2020-08-07&amp;type=Issues">@choldgraf</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Achrisjsewell+updated%3A2020-07-20..2020-08-07&amp;type=Issues">@chrisjsewell</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Acodecov+updated%3A2020-07-20..2020-08-07&amp;type=Issues">@codecov</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Awebknjaz+updated%3A2020-07-20..2020-08-07&amp;type=Issues">@webknjaz</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Awelcome+updated%3A2020-07-20..2020-08-07&amp;type=Issues">@welcome</a></p>
+<h2 id="past-releases">Past Releases</h2>
+<h3 id="contributors">Contributors</h3>
+<p>(<a href="https://github.com/executablebooks/MyST-Parser/graphs/contributors?from=2020-01-01&amp;to=2020-07-20&amp;type=c">GitHub contributors page for these releases</a>)</p>
+<p><a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Aakhmerov+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@akhmerov</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Aasmeurer+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@asmeurer</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Acertik+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@certik</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Acholdgraf+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@choldgraf</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Achrisjsewell+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@chrisjsewell</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Acodecov+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@codecov</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Adhermes+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@dhermes</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Afilippo82+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@filippo82</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Ajlperla+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@jlperla</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Ajstac+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@jstac</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Amartinagvilas+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@martinagvilas</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Amlncn+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@mlncn</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Ammcky+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@mmcky</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Amoorepants+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@moorepants</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Anajuzilu+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@najuzilu</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Anathancarter+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@nathancarter</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Apauleveritt+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@pauleveritt</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Aphaustin+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@phaustin</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Arossbar+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@rossbar</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Arowanc1+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@rowanc1</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Asbliven+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@sbliven</a> | <a href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Awebknjaz+updated%3A2020-01-01..2020-07-20&amp;type=Issues">@webknjaz</a></p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="../faq/index.html">&larr; FAQ</a>
+        <a class="next" href="index.html">Contribute &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
