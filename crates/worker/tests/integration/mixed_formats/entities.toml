@@ -1,0 +1,16 @@
+[[entity_type]]
+name = "req"
+argument = { fields = ["title"] }
+
+[[entity_type.attribute]]
+name = "title"
+type = "string"
+
+[[entity_type.relation]]
+name = "links"
+to = ["req"]
+multiple = true
+
+[[role]]
+name = "req"
+types = ["req"]

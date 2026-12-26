@@ -24,22 +24,27 @@ BAZEL=${BAZEL:-bazel}
 # same-document one the .ast would absorb anyway.
 DIAGRAM_DOC=examples/team_a/index.rst
 OTHER_DOC=examples/team_b/index.rst
+# The same in Markdown.
+MARKDOWN_DIAGRAM_DOC=examples/team_b/checks/index.md
+MARKDOWN_OTHER_DOC=examples/team_b/maintenance.md
 # A document declaring entities a flowchart draws, in yet another library.
 ENTITY_DOC=docs/entities/writing.rst
 TARGET=//examples:site
 
-cp "$DIAGRAM_DOC" "$DIAGRAM_DOC.bak"
-cp "$OTHER_DOC" "$OTHER_DOC.bak"
-restore() {
-    mv "$DIAGRAM_DOC.bak" "$DIAGRAM_DOC"
-    mv "$OTHER_DOC.bak" "$OTHER_DOC"
+DOCS=("$DIAGRAM_DOC" "$OTHER_DOC" "$MARKDOWN_DIAGRAM_DOC" "$MARKDOWN_OTHER_DOC" "$ENTITY_DOC")
+set_aside() {
+    for doc in "${DOCS[@]}"; do cp "$doc" "$doc.bak"; done
 }
+restore() {
+    for doc in "${DOCS[@]}"; do mv "$doc.bak" "$doc"; done
+}
+set_aside
 trap restore EXIT
 
 # Warm the cache so the baseline is a known-built state.
 $BAZEL build "$TARGET" > /dev/null 2>&1
 
-# Builds and reports whether PlantUML ran, keeping a build failure
+# Builds and reports whether PlantUML ran, leaving in $build_output for what, keeping a build failure
 # distinguishable from a cache miss: under `pipefail` a failed build and a
 # genuine miss would both make a piped `grep` non-zero, so the caller would
 # blame the firewall for either.
@@ -60,6 +65,9 @@ plantuml_ran() {
 
 echo "=== Testing that an edit in another document does NOT recompile diagrams ==="
 printf '\nAn added paragraph, in a document with no diagrams.\n' >> "$OTHER_DOC"
+printf '\nAn added *paragraph*, in a document with no diagrams.\n' >> "$MARKDOWN_OTHER_DOC"
+# And one beside a diagram, which its picture has nothing to do with.
+printf '\nAn added *paragraph*, below the diagram.\n' >> "$MARKDOWN_DIAGRAM_DOC"
 
 if plantuml_ran; then
     echo "ERROR: PlantUML re-ran after an edit to an unrelated document."
@@ -74,32 +82,30 @@ fi
 
 echo "=== Testing that editing a diagram DOES recompile it ==="
 restore
-cp "$DIAGRAM_DOC" "$DIAGRAM_DOC.bak"
-cp "$OTHER_DOC" "$OTHER_DOC.bak"
+set_aside
 # `Alice -> Bob` appears in the first diagram; changing it changes the text
 # that gets compiled, and so the hash the SVG is named by.
 sed -i 's/Alice -> Bob: Auth Request/Alice -> Bob: Authentication Request/' "$DIAGRAM_DOC"
+sed -i 's/^Team -> Mail: test mail$/Team -> Mail: another test mail/' "$MARKDOWN_DIAGRAM_DOC"
 
-if plantuml_ran; then
-    echo "SUCCESS: PlantUML re-ran after the diagram's source changed."
-else
-    echo "ERROR: The diagram was not recompiled even though its source changed."
-    echo "       Its page now points at an SVG nothing produced."
+if ! plantuml_ran; then
+    echo "ERROR: The diagrams were not recompiled even though their sources changed."
+    echo "       Their pages now point at SVGs nothing produced."
     exit 1
 fi
+for page in team_a/index team_b/checks/index; do
+    if ! grep -q "^SUBCOMMAND.*Generating diagrams for examples/$page" <<<"$build_output"; then
+        echo "ERROR: The diagram of $page was not recompiled even though its source changed."
+        exit 1
+    fi
+done
+echo "SUCCESS: PlantUML re-ran after the sources of the diagrams changed."
 
 echo "=== Testing that editing an entity a flowchart draws DOES recompile it ==="
 restore
 TARGET=//docs:site
 $BAZEL build "$TARGET" > /dev/null 2>&1
-cp "$DIAGRAM_DOC" "$DIAGRAM_DOC.bak"
-cp "$OTHER_DOC" "$OTHER_DOC.bak"
-cp "$ENTITY_DOC" "$ENTITY_DOC.bak"
-restore() {
-    mv "$DIAGRAM_DOC.bak" "$DIAGRAM_DOC"
-    mv "$OTHER_DOC.bak" "$OTHER_DOC"
-    mv "$ENTITY_DOC.bak" "$ENTITY_DOC"
-}
+set_aside
 # The flowchart in docs/entities/flowcharts.rst draws this requirement's
 # title, and that document does not mention this one at all — the picture is
 # derived from the project index, which is exactly what has to be caught here.

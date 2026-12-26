@@ -44,6 +44,9 @@ their code. The project in `examples/
        BUILD.bazel        the library of team B
        index.rst
        maintenance.md     a page in Markdown
+       checks/
+         BUILD.bazel      a library with other settings
+         index.md
 
 Each team has a library, with the settings that it likes:
 

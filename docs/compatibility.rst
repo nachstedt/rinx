@@ -961,6 +961,13 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
          option and reads Markdown all the same.
        - With ``:relative-images:`` or ``:relative-docs:``, the paths in an include
          within the file are right as well.
+   * - Pages as :doc:`Jinja templates <features/structure/jinja/index>`, examples
+       run as :doc:`tests <features/code/doctests>`, :doc:`diagrams
+       <features/media/diagrams>`, :doc:`entities <entities/index>`
+     - ✅
+     - - ``rst_prolog`` and ``rst_epilog`` do not apply, as in Sphinx.
+       - An example starting with ``>>>`` is only a test in ``{doctest}``, as in
+         Sphinx.
    * - Roles, such as ``{ref}`name```
      - ✅ ℹ️
      - - Every role of the tables above works, to the extent they say.

@@ -1,0 +1,20 @@
+# The entity types of the example site: something the team checks.
+
+[[entity_type]]
+name = "check"
+label = "Check"
+argument = { fields = ["title"] }
+
+[[entity_type.attribute]]
+name = "title"
+label = "Title"
+type = "string"
+
+[[entity_type.attribute]]
+name = "machine"
+label = "Machine"
+type = "string"
+
+[[role]]
+name = "check"
+types = ["check"]

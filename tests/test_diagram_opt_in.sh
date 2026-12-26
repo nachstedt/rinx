@@ -19,36 +19,44 @@ set -euo pipefail
 
 BAZEL=${BAZEL:-bazel}
 BUILD_FILE=examples/team_a/BUILD.bazel
+# The library of a diagram in Markdown.
+MARKDOWN_BUILD_FILE=examples/team_b/checks/BUILD.bazel
 TARGET=//examples:site
 
 cp "$BUILD_FILE" "$BUILD_FILE.bak"
-restore() { mv "$BUILD_FILE.bak" "$BUILD_FILE"; }
+cp "$MARKDOWN_BUILD_FILE" "$MARKDOWN_BUILD_FILE.bak"
+restore() {
+    mv "$BUILD_FILE.bak" "$BUILD_FILE"
+    mv "$MARKDOWN_BUILD_FILE.bak" "$MARKDOWN_BUILD_FILE"
+}
 trap restore EXIT
 
-echo "=== Testing that a library with diagrams builds when it opts in ==="
+echo "=== Testing that the libraries with diagrams build when they opt in ==="
 if $BAZEL build "$TARGET" > /dev/null 2>&1; then
-    echo "SUCCESS: The opted-in library built."
+    echo "SUCCESS: The opted-in libraries built."
 else
-    echo "ERROR: The site failed to build with team_a opted in to diagrams."
+    echo "ERROR: The site failed to build with its libraries opted in to diagrams."
     exit 1
 fi
 
-echo "=== Testing that the same library fails without the opt-in ==="
+echo "=== Testing that the same libraries fail without the opt-in ==="
 # Removing the attribute changes the parse action's arguments, so Bazel re-runs
 # the parse — no need to also touch the .rst, unlike the image tests.
-sed -i '/^    diagrams = True,$/d' "$BUILD_FILE"
-if grep -q "diagrams = True" "$BUILD_FILE"; then
-    echo "ERROR: could not remove the attribute from $BUILD_FILE; the test is broken."
+sed -i '/^    diagrams = True,$/d' "$BUILD_FILE" "$MARKDOWN_BUILD_FILE"
+if grep "diagrams = True" "$BUILD_FILE" "$MARKDOWN_BUILD_FILE"; then
+    echo "ERROR: could not remove the attribute from the files above; the test is broken."
     exit 1
 fi
 
-if build_output=$($BAZEL build "$TARGET" 2>&1); then
-    echo "ERROR: The build succeeded although team_a holds diagrams and no longer opts in."
+# `--keep_going`, since Bazel otherwise stops at whichever library fails first.
+if build_output=$($BAZEL build --keep_going "$TARGET" 2>&1); then
+    echo "ERROR: The build succeeded although two libraries hold diagrams and no longer opt in."
     exit 1
 fi
-if grep -q "uml.diagrams-disabled" <<<"$build_output" \
+if grep -q "team_a/index.rst:[0-9:]* uml.diagrams-disabled" <<<"$build_output" \
+    && grep -q "checks/index.md:[0-9:]* uml.diagrams-disabled" <<<"$build_output" \
     && grep -q "diagrams = True" <<<"$build_output"; then
-    echo "SUCCESS: The build failed, naming the attribute to set."
+    echo "SUCCESS: The build failed for each format, naming the attribute to set."
 else
     echo "ERROR: The build failed, but not with the opt-in error."
     echo "$build_output" | tail -20

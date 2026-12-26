@@ -13,6 +13,8 @@ rinx_library(
 rinx_site(
     name = "site",
     config = "rinx.toml",
+    # Those of one library, which the site needs as well.
+    entity_schema = "//examples/team_b/checks:entities.toml",
     strict_links = True,
     # The libraries of the teams come along with this one.
     deps = [":root_docs"],
