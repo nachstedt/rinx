@@ -95,8 +95,12 @@ pub(super) fn collect_nav_diagnostics(
         }
     }
 
+    let included: BTreeSet<&String> = analyses
+        .values()
+        .flat_map(|analysis| &analysis.included_pages)
+        .collect();
     for (path, analysis) in analyses {
-        if is_orphan_warning_warranted(path, analysis, index) {
+        if !included.contains(path) && is_orphan_warning_warranted(path, analysis, index) {
             by_document
                 .entry(path.clone())
                 .or_default()
@@ -302,6 +306,27 @@ mod tests {
             ),
             Document::new("a.rst".to_string(), vec![]),
             stray,
+        ];
+
+        // When
+        let reported = diagnose(&docs);
+
+        // Then
+        assert!(!codes(&reported).contains(&DiagnosticCode::ToctreeOrphanDocument));
+    }
+
+    #[test]
+    fn test_a_document_that_another_includes_is_no_orphan() {
+        // Given
+        let mut index = Document::new(
+            "index.rst".to_string(),
+            vec![toctree_node(vec![document("a")], false)],
+        );
+        index.source_files = vec!["part.md".to_string()];
+        let docs = vec![
+            index,
+            Document::new("a.rst".to_string(), vec![]),
+            Document::new("part.md".to_string(), vec![]),
         ];
 
         // When

@@ -113,7 +113,8 @@ only needed for the sidebar:
 Pages in no list
 ----------------
 
-A page that no list names is reported, since nobody would find it. If that is
+A page that no list names is reported, since nobody would find it, unless another
+page :doc:`includes <../includes>` it. If that is
 what you want, write ``:orphan:`` at the very top of the page, as :doc:`this one
 <unlisted>` does:
 

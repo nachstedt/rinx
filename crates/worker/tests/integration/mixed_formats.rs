@@ -430,3 +430,41 @@ fn test_toctrees_lead_through_pages_of_both_formats_alike() {
         assert!(rst[2].contains(shown), "{}", rst[2]);
     }
 }
+
+#[test]
+fn test_a_page_that_another_includes_is_no_orphan() {
+    // Given: each format includes a page of the other, and one is only shown
+    let home =
+        "Home\n====\n\n.. toctree::\n\n   guide\n\n.. include:: extra.md\n   :parser: myst\n";
+    let guide =
+        "# Guide\n\n```{include} rest.rst\n:parser: rst\n```\n\n```{literalinclude} b.rst\n```\n";
+    let folder = Folder::new(
+        "included_pages",
+        &[
+            ("index.rst", home),
+            ("guide.md", guide),
+            ("extra.md", "Text\n"),
+            ("rest.rst", "Text\n"),
+            ("b.rst", "Shown\n=====\n"),
+        ],
+    );
+    let files = "--parse-file extra.md extra.md --parse-file rest.rst rest.rst \
+                 --parse-file b.rst b.rst";
+    let pages = ["index.rst", "guide.md", "extra.md", "rest.rst", "b.rst"];
+    for (number, page) in pages.iter().enumerate() {
+        folder.rinx(&format!(
+            "parse --input {page} --output {number}.ast {files}"
+        ));
+    }
+
+    // When
+    let said = folder.rinx("index --output site.index --inputs 0.ast 1.ast 2.ast 3.ast 4.ast");
+
+    // Then
+    let orphans: Vec<&str> = said
+        .lines()
+        .filter(|line| line.contains("toctree.orphan-document"))
+        .collect();
+    assert_eq!(orphans.len(), 1, "{said}");
+    assert!(orphans[0].contains("'b.rst'"), "{said}");
+}

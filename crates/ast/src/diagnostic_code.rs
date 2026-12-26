@@ -743,7 +743,8 @@ diagnostic_codes! {
     /// navigation and only the first position orders it.
     ToctreeDuplicateEntry => "toctree.duplicate-entry",
     /// A document no toctree reaches, so a reader can only arrive at it by
-    /// following a cross-reference. Suppress with a leading `:orphan:` field.
+    /// following a cross-reference. One that another document includes is not
+    /// reported. Suppress with a leading `:orphan:` field.
     ToctreeOrphanDocument => "toctree.orphan-document",
     /// An entry naming a document of no library in its own library's `deps`.
     /// In a Bazel build a toctree is a dependency, so this fails the build

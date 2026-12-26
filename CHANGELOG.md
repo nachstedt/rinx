@@ -214,6 +214,8 @@ incompatible ways.
 - The language server and `rinx init` no longer warn about a setting of `conf.py`,
   such as `smartquotes`, that a `rinx_parser.toml` decides, and read a `conf.py`
   that starts with a byte order mark.
+- A page that another page includes is no longer reported as
+  `toctree.orphan-document`, as in Sphinx.
 - A pattern in a `.. toctree::` with `:glob:` no longer lists a page a second time
   that stands above it in the same toctree.
 - A figure with `:align: center` has its picture in the middle, not only its caption.

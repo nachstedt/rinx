@@ -31,7 +31,7 @@ A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
 - **Done:** #1 to #23. Phases A to F are complete.
-- **Next: #24**, the parity audit.
+- **In progress: #24**, the parity audit.
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -380,7 +380,7 @@ are the index's `linked_files`.
   `BlockKind::Region` is what only Markdown folds
 - `{{ name }}` shows its value and leads to the front matter
 
-### 23. VS Code, Neovim, Emacs and Helix ✅
+### 23. VS Code, Neovim, Emacs and Helix ✅ (PR #875 and PR #876)
 
 - Activation, preview and scroll sync for Markdown; the snippets, their tests
   and the pages about them
@@ -396,10 +396,12 @@ are the index's `linked_files`.
 
 ## G. Closing the gaps
 
-### 24. Parity audit
+### 24. Parity audit 🔶
 
 As many pull requests as it needs.
 
 - Go through the list at the top and both corpora, and fix every gap RST does
   not share; file an issue for each of the rest
-- Decide on `{figure-md}`, `{sub-ref}` and the `section_ref` extension
+- Decided: `{figure-md}` works. `{sub-ref}` (#838) and the `section_ref` extension stay
+  out, ADR-054 says why
+- A page that another includes is no orphan, in either format (#839)

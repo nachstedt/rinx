@@ -14,7 +14,9 @@
 //! language server keeps no closed document's AST, so this is the one place
 //! a definition's line survives for it.
 
-use rinx_ast::{Document, SourceMap};
+use std::collections::BTreeSet;
+
+use rinx_ast::{Document, SourceFormat, SourceMap};
 use rinx_index::{DefinitionSites, ProjectIndex};
 
 use super::document_index::analyze_with_sites;
@@ -30,6 +32,8 @@ pub struct DocumentAnalysis {
     pub(crate) index: ProjectIndex,
     /// Whether the document opens with `:orphan:`.
     pub(crate) orphan: bool,
+    /// The files in the format of a page whose text the document includes.
+    pub(crate) included_pages: BTreeSet<String>,
     /// The fingerprint of the entity schema the document was parsed against.
     pub(crate) entity_schema_hash: Option<String>,
     /// What the document's Markdown links name in other files.
@@ -50,6 +54,7 @@ impl DocumentAnalysis {
         Self {
             index,
             orphan: doc.metadata.contains_key(ORPHAN_FIELD),
+            included_pages: included_pages(doc),
             entity_schema_hash: doc.entity_schema_hash.clone(),
             markdown_links: MarkdownLinks::of(doc),
             sites,
@@ -78,9 +83,20 @@ impl DocumentAnalysis {
     pub fn folds_like(&self, other: &Self) -> bool {
         self.index == other.index
             && self.orphan == other.orphan
+            && self.included_pages == other.included_pages
             && self.entity_schema_hash == other.entity_schema_hash
             && self.markdown_links == other.markdown_links
     }
+}
+
+/// The files that `doc` includes, directly or not, and that may be pages of
+/// their own by their names.
+fn included_pages(doc: &Document) -> BTreeSet<String> {
+    let files = doc.source_files.iter();
+    files
+        .filter(|path| SourceFormat::of_path(path).is_some())
+        .cloned()
+        .collect()
 }
 
 #[cfg(test)]
@@ -176,6 +192,22 @@ mod tests {
         // When / Then
         assert_ne!(original, moved);
         assert!(original.folds_like(&moved));
+    }
+
+    #[test]
+    fn test_included_pages_are_the_files_named_as_pages_are() {
+        // Given
+        let (plain, _) = noted(1);
+        let (mut including, _) = noted(1);
+        including.source_files = ["b.md", "a.rst", "part.txt"].map(str::to_string).to_vec();
+
+        // When
+        let analysis = DocumentAnalysis::of(&including, None);
+
+        // Then
+        let expected = ["a.rst", "b.md"].map(str::to_string);
+        assert_eq!(analysis.included_pages, BTreeSet::from(expected));
+        assert!(!analysis.folds_like(&DocumentAnalysis::of(&plain, None)));
     }
 
     #[test]
