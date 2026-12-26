@@ -104,6 +104,7 @@ pub(super) fn try_parse_bullet_list(
         Node::BulletList {
             bullet: current_bullet.unwrap(),
             items,
+            classes: Vec::new(),
         },
     ))
 }
@@ -119,7 +120,7 @@ mod tests {
         let input = "* Item 1\n* Item 2";
         let doc = parse_document("test.rst", input);
         assert_eq!(doc.nodes.len(), 1);
-        if let Node::BulletList { bullet, items } = &doc.nodes[0] {
+        if let Node::BulletList { bullet, items, .. } = &doc.nodes[0] {
             assert_eq!(*bullet, '*');
             assert_eq!(items.len(), 2);
             assert_eq!(items[0].nodes.len(), 1);
@@ -139,7 +140,7 @@ mod tests {
         let input = "* Item 1\n\n  * Subitem 1\n\n* Item 2";
         let doc = parse_document("test.rst", input);
         assert_eq!(doc.nodes.len(), 1);
-        if let Node::BulletList { bullet, items } = &doc.nodes[0] {
+        if let Node::BulletList { bullet, items, .. } = &doc.nodes[0] {
             assert_eq!(*bullet, '*');
             assert_eq!(items.len(), 2);
             // Item 1 should have 2 nodes: Paragraph "Item 1" and BulletList
@@ -155,7 +156,7 @@ mod tests {
         let input = "* Item 1\n  * Subitem 1\n* Item 2";
         let doc = parse_document("test.rst", input);
         assert_eq!(doc.nodes.len(), 1);
-        if let Node::BulletList { bullet, items } = &doc.nodes[0] {
+        if let Node::BulletList { bullet, items, .. } = &doc.nodes[0] {
             assert_eq!(*bullet, '*');
             assert_eq!(items.len(), 2);
             // Item 1 should have 1 node: Paragraph "Item 1\n* Subitem 1"

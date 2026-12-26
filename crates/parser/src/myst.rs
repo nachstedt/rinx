@@ -9,6 +9,7 @@
 //! reported.
 
 mod attributes;
+mod block_attributes;
 mod blocks;
 mod code;
 mod containers;
@@ -33,6 +34,8 @@ mod transitions;
 
 #[cfg(test)]
 mod attribute_pipeline_tests;
+#[cfg(test)]
+mod block_attribute_pipeline_tests;
 #[cfg(test)]
 mod directive_position_tests;
 #[cfg(test)]

@@ -110,6 +110,7 @@ fn test_download_paths_find_a_role_nested_in_a_container() {
                 nodes: vec![Node::paragraph(vec![download("../data/a.csv", 3)])],
                 block: None,
             }],
+            classes: Vec::new(),
         }],
     );
 

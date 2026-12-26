@@ -8,15 +8,21 @@ use std::fmt::Write as _;
 use rinx_ast::{InlineNode, Node};
 
 use crate::RenderCtx;
+use crate::class_attribute::class_attribute;
 use crate::inline::render_inline;
 
 pub(super) fn render_block_quote(
     html: &mut String,
     content: &[Node],
     attribution: Option<&[InlineNode]>,
+    classes: &[String],
     ctx: &mut RenderCtx<'_>,
 ) {
-    let _ = writeln!(html, "<blockquote>");
+    let _ = writeln!(
+        html,
+        "<blockquote{}>",
+        class_attribute(classes.iter().map(String::as_str))
+    );
     super::render_nodes(html, content, ctx);
     if let Some(attribution) = attribution {
         let _ = write!(html, "<p class=\"attribution\">\u{2014}");
@@ -51,6 +57,7 @@ mod tests {
                 )])],
                 attribution: None,
                 block: None,
+                classes: Vec::new(),
             }],
         );
 
@@ -73,6 +80,7 @@ mod tests {
                 )])],
                 attribution: Some(vec![InlineNode::Text("Sherlock Holmes".to_string())]),
                 block: None,
+                classes: Vec::new(),
             }],
         );
 
@@ -95,9 +103,11 @@ mod tests {
                     )])],
                     attribution: None,
                     block: None,
+                    classes: Vec::new(),
                 }],
                 attribution: None,
                 block: None,
+                classes: Vec::new(),
             }],
         );
 

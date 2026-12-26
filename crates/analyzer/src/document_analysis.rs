@@ -101,6 +101,7 @@ mod tests {
                 level: 1,
                 text: vec![InlineNode::Text("Notes".to_string())],
                 block: None,
+                classes: Vec::new(),
             }],
         );
         doc.metadata.insert(ORPHAN_FIELD.to_string(), String::new());
@@ -155,6 +156,7 @@ mod tests {
                 level: 1,
                 text: vec![InlineNode::Text("Notes".to_string())],
                 block: Some(title),
+                classes: Vec::new(),
             }],
         );
         (doc, map)
@@ -191,6 +193,7 @@ mod tests {
                 level: 1,
                 text: vec![InlineNode::Text("Diary".to_string())],
                 block: None,
+                classes: Vec::new(),
             }],
         );
         let original = noted_analysis(1);

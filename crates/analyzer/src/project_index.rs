@@ -269,6 +269,7 @@ mod tests {
             level: 1,
             text: vec![rinx_ast::InlineNode::Text("Title".to_string())],
             block: None,
+            classes: Vec::new(),
         };
         let docs = [Document::new("a.rst".to_string(), vec![heading])];
 
@@ -557,6 +558,7 @@ mod tests {
                     level: 1,
                     text: vec![InlineNode::Text(path.to_string())],
                     block: None,
+                    classes: Vec::new(),
                 },
                 Node::Target {
                     name: TargetName::new(name).into(),

@@ -260,6 +260,10 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
       An environment of LaTeX on lines of its own is a formula, from
       ``\begin{align}`` to ``\end{align}``. It has a number, unless a ``*`` ends its
       name, but nothing links to it: ``dollarmath`` has labels.
+   ``attrs_block``
+      A line of its own such as ``{#name .class}`` gives the block below it a name to
+      link to and classes for a stylesheet, and some blocks take options there. See
+      :ref:`markdown-attributes`.
    ``attrs_inline``
       Text in braces directly behind an image, code or a link says more about it:
       ``#name`` gives it a name to link to, ``.class`` a class for a stylesheet, and
@@ -380,6 +384,39 @@ quotation marks. What an element takes besides a name and classes is:
 - A link: ``title``, and to an address ``target`` and ``rel``. With the class
   ``external``, a link leads to its address as written, whatever that names in the
   project.
+
+With the extension ``attrs_block``, a line of its own in such braces is about the
+block below it. There may be several, whose classes add up:
+
+.. code-block:: markdown
+
+   {#emergency .important}
+   Press the red button and leave the hall.
+
+   {.compact}
+   {style=lower-alpha start=3}
+   1. third step
+   2. fourth step
+
+   {lineno-start=10 emphasize-lines="2-3"}
+   ```python
+   stop()
+   call("fire brigade")
+   leave()
+   ```
+
+A name and classes are for paragraphs, headings, lists, quotes, tables, code and
+fences of colons without a directive. What some take besides is:
+
+- Code between fences: ``lineno-start``, the number of the first line, and
+  ``emphasize-lines``.
+- A numbered list: ``start``, and ``style``, which is ``decimal``, ``lower-alpha``,
+  ``upper-alpha``, ``lower-roman`` or ``upper-roman``.
+- A quote: ``attribution``, who said it, which may hold markup.
+
+A directive has options of its own for this, such as ``:class:`` and ``:name:``. In
+the content of ``{table}`` and ``{figure}``, a name above the table or the caption is
+that of the whole.
 
 Anything else is reported as ``attribute.unused``.
 

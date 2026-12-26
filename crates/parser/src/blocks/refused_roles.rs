@@ -287,6 +287,7 @@ mod tests {
             )])],
             attribution: None,
             block: None,
+            classes: Vec::new(),
         }];
         let mut diagnostics = Diagnostics::default();
 

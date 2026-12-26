@@ -271,7 +271,7 @@ fn parse(path: &str, text: &str) -> Parsed {
 /// The same with `values`, lines of the table of substitutions.
 fn parse_with(values: &str, path: &str, text: &str) -> Parsed {
     let schema = schema();
-    let extensions = "[myst]\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_inline\", \"colon_fence\", \"deflist\", \
+    let extensions = "[myst]\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \"deflist\", \
                       \"dollarmath\", \"gfm_autolink\", \"linkify\", \
                       \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
                       \"tasklist\"]\n[myst.substitutions]\n";

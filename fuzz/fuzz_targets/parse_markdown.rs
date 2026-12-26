@@ -21,7 +21,7 @@ static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
     let extensions = "[myst]\nenable_checkboxes = true\nstrikethrough_single_tilde = true\n\
                       dmath_double_inline = true\n\
                       title_to_header = true\n\
-                      enable_extensions = [\"alert\", \"amsmath\", \"attrs_inline\", \"colon_fence\", \"deflist\", \
+                      enable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \"deflist\", \
                       \"dollarmath\", \"gfm_autolink\", \"linkify\", \
                       \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
                       \"tasklist\"]\n\

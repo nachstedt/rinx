@@ -36,6 +36,7 @@ fn test_a_section_is_identified_by_its_written_name() {
         name: Some("What's new".to_string()),
         text: vec![InlineNode::Text("What\u{2019}s new".to_string())],
         block: None,
+        classes: Vec::new(),
     }];
 
     // When
@@ -87,6 +88,7 @@ fn quoted_rubric(title: &str, is_heading: bool) -> Node {
         })))],
         attribution: None,
         block: None,
+        classes: Vec::new(),
     }
 }
 
@@ -135,11 +137,13 @@ fn test_a_slug_is_an_anchor_unless_something_has_its_id() {
         text: vec![InlineNode::Text(title.to_string())],
         slug: HeadingSlug::new(slug, in_page),
         block: None,
+        classes: Vec::new(),
     };
     let nested = Node::BlockQuote {
         content: vec![heading("In", "in", false)],
         attribution: None,
         block: None,
+        classes: Vec::new(),
     };
     let nodes = vec![
         heading("One", "one", true),

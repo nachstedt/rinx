@@ -30,7 +30,7 @@ fn test_parser_step() {
             ast::Position::new(1, 6)
         ))
     );
-    let ast::Node::Paragraph { content, block } = &ast.nodes[1] else {
+    let ast::Node::Paragraph { content, block, .. } = &ast.nodes[1] else {
         panic!("expected a paragraph, found {:?}", ast.nodes[1]);
     };
     assert_eq!(
@@ -59,6 +59,7 @@ fn test_renderer_step() {
                 level: 1,
                 text: vec![ast::InlineNode::Text("Section".to_string())],
                 block: None,
+                classes: Vec::new(),
             },
             ast::Node::paragraph(vec![ast::InlineNode::Text("A line of text.".to_string())]),
         ],

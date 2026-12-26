@@ -103,6 +103,7 @@ fn split_into_block_quotes(
             content,
             attribution,
             block: None,
+            classes: Vec::new(),
         });
 
         start = attribution_match.map_or(dedented.len(), |m| m.end);
@@ -304,6 +305,7 @@ mod tests {
                 )])],
                 attribution: None,
                 block: None,
+                classes: Vec::new(),
             }]
         );
         assert!(diagnostics.is_empty());
@@ -331,6 +333,7 @@ mod tests {
                     )])],
                     attribution: None,
                     block: None,
+                    classes: Vec::new(),
                 },
             ]
         );
@@ -389,6 +392,7 @@ mod tests {
                 )])],
                 attribution: Some(vec![InlineNode::Text("Sherlock Holmes".to_string())]),
                 block: None,
+                classes: Vec::new(),
             }]
         );
     }
@@ -517,6 +521,7 @@ mod tests {
                 )])],
                 attribution: None,
                 block: None,
+                classes: Vec::new(),
             }]
         );
     }

@@ -1029,12 +1029,13 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
          with the reason.
    * - The optional syntax of MyST-Parser (``myst_enable_extensions``)
      - 🔶
-     - - ``alert``, ``amsmath``, ``attrs_image``, ``attrs_inline``, ``colon_fence``, ``deflist``, ``dollarmath``,
+     - - ``alert``, ``amsmath``, ``attrs_block``, ``attrs_image``, ``attrs_inline``,
+         ``colon_fence``, ``deflist``, ``dollarmath``,
          ``gfm_autolink``, ``linkify``, ``replacements``, ``smartquotes``,
          ``strikethrough``, ``substitution`` and ``tasklist``. Any other is refused with
          the reason.
        - An attribute that changes nothing is reported, such as ``{foo=1}`` behind a
-         link.
+         link, or one above a formula or a directive.
        - Content between colons may start with ``---``, a line or a heading.
          Sphinx takes it for front matter and leaves it out.
        - ``strikethrough`` gives no warning. Sphinx warns at each struck text

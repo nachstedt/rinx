@@ -7,7 +7,7 @@ The files beside this one are from
 nodes, with a `.` on the lines around and between the last two.
 `syntax_extensions.md` has the cases of `docutil_syntax_extensions.txt` about the
 extensions rinx has, `settings.md` cases of `myst-config.txt` about the settings and
-about attributes. `amsmath.md`, `containers.md`, `definition_lists.md` and
+about attributes. `amsmath.md`, `attributes.md`, `containers.md`, `definition_lists.md` and
 `dollarmath.md` are about one each.
 
 `../myst_fixtures.rs` compares them with the nodes of rinx, and lists the cases

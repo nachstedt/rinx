@@ -7,10 +7,10 @@
 //! caption writes an empty comment (`..`) first, which is the one piece of
 //! markup this parser consumes rather than parses.
 
-use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
+use crate::directives::invocation::{DirectiveInvocation, ParseState};
 use crate::directives::option_value::Classes;
 use crate::directives::spec::{Arguments, DirectiveSpec};
-use rinx_ast::{Directive, Figure, FigureWidth, InlineNode, Node};
+use rinx_ast::{Diagnostic, DiagnosticCode, Directive, Figure, FigureWidth, InlineNode, Node};
 
 use crate::blocks::{parse_blocks, starts_with_empty_comment};
 use crate::context::ParseCtx;
@@ -19,6 +19,7 @@ use crate::directives::error_node::malformed_node;
 use crate::directives::options::{
     DirectiveOptions, OptionLine, classify_options, directive_options,
 };
+use crate::directives::targets_above::take_targets_above;
 use crate::section_levels::SectionLevels;
 
 use super::image_directive::{image_uri, report_option_conflicts};
@@ -83,6 +84,8 @@ fn parse_figure_options(
 
 /// The caption and legend a figure's body content splits into.
 struct FigureBody {
+    /// The targets above the caption.
+    targets: Vec<Node>,
     caption: Option<Vec<InlineNode>>,
     legend: Vec<Node>,
 }
@@ -101,6 +104,7 @@ fn split_caption_and_legend(
     let first_content = lines.iter().position(|line| !line.trim().is_empty());
     let Some(first_content) = first_content else {
         return FigureBody {
+            targets: Vec::new(),
             caption: None,
             legend: Vec::new(),
         };
@@ -116,6 +120,7 @@ fn split_caption_and_legend(
     if starts_with_empty_comment(&content_lines, ctx) {
         nodes.remove(0);
         return FigureBody {
+            targets: Vec::new(),
             caption: None,
             legend: nodes,
         };
@@ -124,22 +129,34 @@ fn split_caption_and_legend(
     // Only a *paragraph* becomes the caption. A body opening with a list or a
     // table is all legend, which is docutils' rule and not an approximation of
     // it: a figure whose first block is a table has no caption at all.
-    if matches!(nodes.first(), Some(Node::Paragraph { .. })) {
-        let Node::Paragraph {
-            content: caption, ..
-        } = nodes.remove(0)
-        else {
-            unreachable!("just matched a paragraph")
-        };
-        FigureBody {
-            caption: Some(caption),
-            legend: nodes,
+    let is_target = |node: &Node| matches!(node, Node::Target { .. });
+    let first = nodes.iter().find(|node| !is_target(node));
+    let has_caption = matches!(first, Some(Node::Paragraph { .. }));
+    let targets = take_targets_above(&mut nodes, ctx.format(), |node| {
+        has_caption && matches!(node, Node::Paragraph { .. })
+    });
+    let caption = match nodes.first_mut() {
+        Some(Node::Paragraph {
+            content, classes, ..
+        }) => {
+            for class in classes {
+                diagnostics.push(Diagnostic::at(
+                    DiagnosticCode::AttributeUnused,
+                    format!("`.{class}` has no effect on a caption; `:figclass:` sets one"),
+                    content_ctx.lines_span(0, 0, content_lines[0]),
+                ));
+            }
+            Some(std::mem::take(content))
         }
-    } else {
-        FigureBody {
-            caption: None,
-            legend: nodes,
-        }
+        _ => None,
+    };
+    if caption.is_some() {
+        nodes.remove(0);
+    }
+    FigureBody {
+        targets,
+        caption,
+        legend: nodes,
     }
 }
 
@@ -159,14 +176,14 @@ pub(in crate::directives) fn interpret_figure(
     input: &DirectiveInvocation<'_, '_>,
     state: &mut ParseState<'_>,
 ) -> Vec<rinx_ast::Node> {
-    single(parse_figure_directive(
-        input,
-        state.section_levels,
-        state.diagnostics,
-    ))
+    let (mut nodes, figure) =
+        parse_figure_directive(input, state.section_levels, state.diagnostics);
+    nodes.push(Node::directive(figure));
+    nodes
 }
 
-/// Parses a `.. figure::` directive into a [`Directive::Figure`].
+/// Parses a `.. figure::` directive into a [`Directive::Figure`]. The targets
+/// that the content has above the caption come with it.
 ///
 /// A missing argument degrades to [`Directive::Malformed`] for the same reason
 /// `.. image::`'s does: there is no URI to show, and the body alone is not a
@@ -175,17 +192,18 @@ pub(in crate::directives) fn parse_figure_directive(
     invocation: &DirectiveInvocation<'_, '_>,
     section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
-) -> Directive {
+) -> (Vec<Node>, Directive) {
     let ctx = &invocation.ctx;
     let option_lines = &invocation.options;
     let (common, figure_options) = parse_figure_options(option_lines, diagnostics, ctx);
 
     let Some(uri) = image_uri(invocation) else {
         // The reader has reported the missing argument.
-        return malformed_node(
+        let malformed = malformed_node(
             invocation,
             "figure: the directive needs an image path or URL as its argument".to_string(),
         );
+        return (Vec::new(), malformed);
     };
 
     let mut image = common.with_uri(uri);
@@ -195,13 +213,14 @@ pub(in crate::directives) fn parse_figure_directive(
     let content = invocation.content();
     let body = split_caption_and_legend(&content.lines, section_levels, diagnostics, &content.ctx);
 
-    Directive::Figure(Box::new(Figure {
+    let figure = Directive::Figure(Box::new(Figure {
         image,
         figwidth: figure_options.figwidth,
         figclasses: figure_options.figclasses,
         caption: body.caption,
         legend: body.legend,
-    }))
+    }));
+    (body.targets, figure)
 }
 
 #[cfg(test)]
@@ -209,7 +228,7 @@ mod tests {
     use super::*;
     use crate::context::ParseCtx;
     use rinx_ast::AssetUri;
-    use rinx_ast::{DiagnosticCode, Domain, ImageAlign, inline_plain_text};
+    use rinx_ast::{Domain, ImageAlign, inline_plain_text};
 
     fn parse(argument: &str, body: &[&str]) -> (Directive, Diagnostics) {
         let mut diagnostics = Diagnostics::default();
@@ -224,7 +243,8 @@ mod tests {
             &mut diagnostics,
             &ctx,
         );
-        let directive = parse_figure_directive(&invocation, &mut section_levels, &mut diagnostics);
+        let (_, directive) =
+            parse_figure_directive(&invocation, &mut section_levels, &mut diagnostics);
         (directive, diagnostics)
     }
 

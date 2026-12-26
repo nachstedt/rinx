@@ -130,6 +130,7 @@ mod tests {
                 content: vec![Node::paragraph([too_deep(), too_deep()].concat())],
                 attribution: None,
                 block: None,
+                classes: Vec::new(),
             },
         ];
         let mut diagnostics = Diagnostics::default();

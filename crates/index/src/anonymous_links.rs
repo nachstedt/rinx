@@ -230,6 +230,7 @@ mod tests {
                 content: vec![target("https://nested.example")],
                 attribution: None,
                 block: None,
+                classes: Vec::new(),
             },
             target("https://top.example"),
             Node::paragraph(vec![reference("a"), reference("b")]),

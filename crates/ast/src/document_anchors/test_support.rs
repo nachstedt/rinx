@@ -9,6 +9,7 @@ pub(super) fn heading(title: &str) -> Node {
         level: 2,
         text: vec![InlineNode::Text(title.to_string())],
         block: None,
+        classes: Vec::new(),
     }
 }
 
