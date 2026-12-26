@@ -8,14 +8,14 @@
 **rinx** is a Rust re-implementation of (a subset of) the
 [Sphinx](https://www.sphinx-doc.org/) documentation generator, built to be a
 first-class [Bazel](https://bazel.build/) build step rather than an external
-tool wrapped by one. It turns reStructuredText into an HTML site with
+tool wrapped by one. It turns reStructuredText and Markdown into an HTML site with
 cross-references, toctree navigation, syntax highlighting, math and diagrams,
 and it models requirements and other project-specific constructs the way
 [sphinx-needs](https://sphinx-needs.com/) does.
 
 > **Status:** early and pre-1.0. The rule and CLI interfaces may still change.
 > The [supported features](https://nachstedt.github.io/rinx/latest/docs/compatibility.html)
-> page lists which reStructuredText and Sphinx features are supported, and
+> page lists which reStructuredText, Markdown and Sphinx features are supported, and
 > where rinx deliberately deviates.
 
 ## Why
@@ -42,9 +42,9 @@ action. So:
 - reStructuredText: sections, lists, tables (grid, simple, `list-table`,
   `csv-table`), admonitions, substitutions,
   `.. include::`, `.. literalinclude::`, images and figures.
-- MyST Markdown, beside reStructuredText in one site: CommonMark, links between pages, and all
-  directives and roles, see
-  [what works](https://nachstedt.github.io/rinx/latest/docs/compatibility.html#compatibility-myst).
+- MyST Markdown, beside reStructuredText in one site: CommonMark, links between
+  pages, all directives and roles, and the optional syntax of MyST-Parser. See
+  [Markdown](https://nachstedt.github.io/rinx/latest/docs/features/markdown/index.html).
 - Sphinx: `toctree`, `:ref:`/`:doc:`/`:term:`, glossaries, the Python, C and
   standard domains, the general index, `objects.inv` output and
   [intersphinx](https://nachstedt.github.io/rinx/latest/docs/intersphinx.html) linking between sites.
@@ -76,7 +76,7 @@ load("@rinx//:defs.bzl", "rinx_library", "rinx_site")
 
 rinx_library(
     name = "docs",
-    srcs = glob(["**/*.rst"]),
+    srcs = glob(["**/*.rst", "**/*.md"]),
 )
 
 rinx_site(

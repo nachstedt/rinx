@@ -7,6 +7,17 @@ diagrams, ...) has a package of its own below this one.
 
 load("//:defs.bzl", "rinx_doctest_tests", "rinx_library")
 
+# Files the pages about Markdown show, link and include as well.
+exports_files(
+    [
+        "data/apple.svg",
+        "data/fruits.csv",
+        "shared/picking_rules.rst",
+        "shared/storing.md",
+    ],
+    visibility = ["//docs/features/markdown:__pkg__"],
+)
+
 rinx_library(
     name = "features",
     srcs = [
@@ -57,6 +68,7 @@ rinx_library(
         ":doctests",
         "//docs/features/domains/function_parentheses_off:docs",
         "//docs/features/links/intersphinx:docs",
+        "//docs/features/markdown:docs",
         "//docs/features/problems/ignored_roles:docs",
         "//docs/features/structure/generated:docs",
         "//docs/features/structure/jinja:docs",

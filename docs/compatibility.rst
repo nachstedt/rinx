@@ -556,11 +556,11 @@ always available, and its name cannot be used by an entity schema.
      - - An unknown builder name warns, and so does an empty block.
    * - .. _compatibility-rst-example:
 
-       :doc:`features/code/rst_example` (``.. rst-example::`` of
-       sphinx-immaterial, ``.. rest-example::`` of sphinx-toolbox)
+       :doc:`features/code/rst_example` (``.. rst-example::`` and ``..
+       myst-example::`` of sphinx-immaterial, ``.. rest-example::`` of sphinx-toolbox)
      - ✅ ℹ️
-     - - ``:tab-width:``, ``.. myst-example::``, and the other directives and
-         roles of both extensions, are not supported.
+     - - ``:tab-width:``, and the other directives and roles of both extensions,
+         are not supported.
    * - .. _compatibility-simplepdf:
 
        ``.. ifinclude::``, ``.. pdfinclude::`` (sphinx-simplepdf)
@@ -913,6 +913,7 @@ A document whose name ends in ``.md`` is read as `MyST Markdown
 <https://myst-parser.readthedocs.io/>`__, as MyST-Parser reads it for Sphinx. It
 can stand beside ``.rst`` documents, in the same library and in the same toctree.
 This is new. What is missing is reported, and shown on the page as you wrote it.
+:ref:`features-markdown` shows how it is written.
 
 .. list-table::
    :header-rows: 1
@@ -921,31 +922,31 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
    * - Feature
      - Status
      - Notes
-   * - Headings, paragraphs, emphasis, lists, quotes, code, line breaks and
-       transitions
+   * - :ref:`Headings, paragraphs, emphasis, lists, quotes, code, line breaks and
+       transitions <markdown-text>`
      - ✅ ℹ️
      - - Every example of the `CommonMark specification
          <https://spec.commonmark.org/0.31.2/>`__ is read as it says.
        - A heading more than one level below the last is reported.
-   * - Tables
+   * - :ref:`Tables <markdown-text>`
      - ✅ ℹ️
      - - A cell for which there is no column is reported.
-   * - Links to web and mail addresses
+   * - :ref:`Links to web and mail addresses <markdown-links>`
      - ✅ ℹ️
      - - A link to a script or a file of the reader's computer is reported.
-   * - Images
+   * - :ref:`Images <markdown-text>`
      - ✅ ℹ️
      - - The path is taken as written, and the title is shown.
    * - Raw HTML
      - ✅ ℹ️
      - - What it says to the search is ignored.
-   * - Comments (``% text``) and block breaks (``+++``)
+   * - :ref:`Comments <markdown-comments>` (``% text``) and block breaks (``+++``)
      - ✅
      -
    * - Full-text search, navigation, and links from other pages with ``:doc:``
      - ✅
      -
-   * - Directives (a code fence with a name in braces, such as ``{note}``)
+   * - :ref:`Directives <markdown-directives>` (a code fence with a name in braces, such as ``{note}``)
      - ✅ ℹ️
      - - Every directive of the tables above works, with the options and to the
          extent they say.
@@ -958,10 +959,10 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
        - Fields such as ``:param x:`` are no fields, as in Sphinx unless
          ``fieldlist`` is enabled. Directly below the fence, one is read as an
          option and reported; below a blank line, it is shown as text.
-   * - reStructuredText in a Markdown page (``{eval-rst}``)
+   * - :ref:`reStructuredText in a Markdown page <markdown-includes>` (``{eval-rst}``)
      - ✅ ℹ️
      - - A substitution defined in one can be used there and in later ones.
-   * - :doc:`Text from another file <features/structure/includes>`
+   * - :ref:`Text from another file <markdown-includes>`
        (``{include}``), also of the other format
      - ✅ ℹ️
      - - ``:parser: rst`` reads the file as reStructuredText. MyST-Parser takes the
@@ -975,7 +976,7 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
      - - ``rst_prolog`` and ``rst_epilog`` do not apply, as in Sphinx.
        - An example starting with ``>>>`` is only a test in ``{doctest}``, as in
          Sphinx.
-   * - Roles, such as ``{ref}`name```
+   * - :ref:`Roles <markdown-directives>`, such as ``{ref}`name```
      - ✅ ℹ️
      - - Every role of the tables above works, to the extent they say.
        - A backslash in the text of a role is a character like any other.
@@ -986,7 +987,7 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
        (``% noqa: code``)
      - ✅
      - - An addition of rinx. An HTML comment suppresses nothing.
-   * - Front matter
+   * - :ref:`Front matter <front-matter>`
      - 🔶
      - - Its fields are what a field list at the head of a reStructuredText
          document is: ``orphan: true`` or ``no-search: true`` works.
@@ -1002,12 +1003,12 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
          on at the start of a line (indent that line), ``[a]#comment``, and an
          emoji written as two ``\u`` escapes. A few things only YAML 1.2 allows
          are read, such as a tab between two values.
-   * - Targets (``(name)=``)
+   * - :ref:`Targets <markdown-targets>` (``(name)=``)
      - ✅ ℹ️
      - - They label what follows them, as ``.. _name:`` does.
        - A heading in a quote or a list item starts no section, but can be linked
          to: from its own page by its id, from others by its slug.
-   * - Links to pages, headings, labels and files (``[](page.md#heading)``,
+   * - :ref:`Links to pages, headings, labels and files <markdown-links>` (``[](page.md#heading)``,
        ``[](#label)``, ``<project:…>``, ``<path:…>``)
      - ✅ ℹ️
      - - A heading is linked by its slug, where ``heading_anchors`` under
@@ -1019,7 +1020,7 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
        - A page or name that is missing is reported, and the text stays.
        - The text of a heading in lower case (``[](<#my heading>)``) is no address
          for it, as it is with Sphinx. Use its slug or id.
-   * - Links into other sites (``<inv:key:domain:type#name>``, with ``*`` in any
+   * - :ref:`Links into other sites <markdown-links>` (``<inv:key:domain:type#name>``, with ``*`` in any
        part)
      - ✅ ℹ️
      - - Matches with different addresses lead to none of them. Sphinx takes the
@@ -1028,50 +1029,156 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
    * - Footnotes
      - ❌
      - - Not in reStructuredText either.
-   * - The settings of MyST-Parser (``myst_…`` in ``conf.py``)
-     - 🔶
-     - - Those in the :ref:`rinx_parser.toml <parser-config>`. Any other is refused
-         with the reason.
-       - ``myst_url_schemes`` takes no ``javascript``, ``vbscript``, ``data`` or
-         ``file``, and a link that a template leads there is reported.
-   * - The optional syntax of MyST-Parser (``myst_enable_extensions``)
-     - 🔶
-     - - ``alert``, ``amsmath``, ``attrs_block``, ``attrs_image``, ``attrs_inline``,
-         ``colon_fence``, ``deflist``, ``dollarmath``,
-         ``gfm_autolink``, ``html_admonition``, ``html_image``, ``linkify``, ``replacements``, ``smartquotes``,
-         ``strikethrough``, ``substitution`` and ``tasklist``. Any other is refused with
-         the reason.
-       - An attribute that changes nothing is reported, such as ``{foo=1}`` behind a
-         link, or one above a formula or a directive
-         in braces.
-       - ``html_admonition`` reads a ``<div>`` that has its ``</div>`` before the next
-         blank line. Any other stays HTML, which Sphinx ends at the blank line.
-       - Content between colons may start with ``---``, a line or a heading.
-         Sphinx takes it for front matter and leaves it out.
-       - ``strikethrough`` gives no warning. Sphinx warns at each struck text
-         that only HTML shows it, and puts the warning into the id of a heading.
-       - ``smartquotes`` leaves an address in an autolink as written.
-       - ``substitution`` evaluates expressions with MiniJinja, which has most of the
-         filters and tests of Jinja. ``tojson``, ``urlencode``, ``center``,
-         ``wordwrap``, ``xmlattr`` and a few others are missing, and ``truncate``
-         takes its options by name. ``*`` repeats a text but no list, and an
-         expression has at most 1,000 characters. ``strftime`` writes English
-         names. Of ``env`` there are ``docname`` and ``metadata``, the latter for the page itself.
-       - What cannot be put in place is shown as written. Sphinx leaves it out.
-       - A directive that a substitution puts into a sentence ends the paragraph,
-         as it does in a browser with Sphinx' page. In a heading or in emphasis it
-         is refused.
-       - The description of an image shows the text of a substitution in it. Sphinx
-         leaves it out.
-       - A link to an equation shows the text it has. Sphinx shows the number.
-       - Of the environments of ``amsmath``, ``alignat``, ``flalign``, ``eqnarray`` and
-         the matrices with a ``*`` are shown as LaTeX, with a warning, as in
-         ``.. math::``.
    * - Markdown in the language server and the VS Code extension
      - 🔶
      - - The server checks the documents of a ``rinx_library``. In a project
          without Bazel it finds only ``.rst`` ones.
        - The extension does not start for a Markdown file.
+
+The optional syntax, which :ref:`markdown-extensions` shows. The names are those of
+MyST-Parser's ``myst_enable_extensions``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 8 52
+
+   * - Extension
+     - Status
+     - Notes
+   * - ``alert``
+     - ✅
+     -
+   * - ``amsmath``
+     - ✅ ℹ️
+     - - ``alignat``, ``flalign``, ``eqnarray`` and the matrices with a ``*`` are shown as
+         LaTeX, with a warning, as in ``.. math::``.
+       - The page shows a number, one for the whole environment.
+   * - ``attrs_block``
+     - ✅ ℹ️
+     - - An attribute that changes nothing is reported, such as ``{foo=1}`` behind a
+         link, or one above a formula or a directive in braces.
+       - A wrong entry of ``emphasize-lines`` leaves out only itself.
+   * - ``attrs_inline``
+     - ✅ ℹ️
+     - - An attribute that changes nothing is reported, such as ``{foo=1}`` behind a
+         link, or one above a formula or a directive in braces.
+   * - ``attrs_image``
+     - ✅ ℹ️
+     - - As ``attrs_inline``, for images alone.
+   * - ``colon_fence``
+     - ✅ ℹ️
+     - - Content between colons may start with ``---``, a line or a heading. Sphinx
+         takes it for front matter and leaves it out.
+   * - ``deflist``
+     - ✅
+     -
+   * - ``dollarmath``
+     - ✅ ℹ️
+     - - A link to an equation shows the text it has. Sphinx shows the number.
+   * - ``fieldlist``
+     - ❌
+     - - Refused with the reason, as is ``section_ref``.
+   * - ``gfm_autolink``
+     - ✅
+     -
+   * - ``html_admonition``
+     - ✅ ℹ️
+     - - Reads a ``<div>`` that has its ``</div>`` before the next blank line. Any other
+         stays HTML, which Sphinx ends at the blank line.
+   * - ``html_image``
+     - ✅ ℹ️
+     - - An ``<img>`` without ``src`` is reported and stays HTML.
+   * - ``linkify``
+     - ✅
+     -
+   * - ``replacements``
+     - ✅
+     -
+   * - ``section_ref``
+     - ❌
+     -
+   * - ``smartquotes``
+     - ✅ ℹ️
+     - - Leaves an address in an autolink as written.
+   * - ``strikethrough``
+     - ✅ ℹ️
+     - - Gives no warning. Sphinx warns at each struck text that only HTML shows it,
+         and puts the warning into the id of a heading.
+   * - ``substitution``
+     - ✅ ℹ️
+     - - Expressions are evaluated with MiniJinja, which has most of the filters and
+         tests of Jinja. ``tojson``, ``urlencode``, ``center``, ``wordwrap``, ``xmlattr`` and a few
+         others are missing, and ``truncate`` takes its options by name.
+       - ``*`` repeats a text but no list, and an expression has at most 1,000
+         characters. ``strftime`` writes English names. Of ``env`` there are ``docname`` and
+         ``metadata``, the latter for the page itself.
+       - What cannot be put in place is shown as written. Sphinx leaves it out.
+       - A directive that a substitution puts into a sentence ends the paragraph, as it
+         does in a browser with Sphinx' page. In a heading or in emphasis it is refused.
+       - The description of an image shows the text of a substitution in it. Sphinx
+         leaves it out.
+   * - ``tasklist``
+     - ✅
+     -
+
+The settings, which are ``myst_…`` in a ``conf.py`` and stand under ``[myst]`` in the
+:ref:`rinx_parser.toml <parser-config>`:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 8 52
+
+   * - Setting
+     - Status
+     - Notes
+   * - ``enable_extensions``
+     - ✅ ℹ️
+     - - Of a list with a wrong name in front matter, the others apply. Sphinx ignores
+         the whole list.
+   * - ``disable_syntax``
+     - ✅ ℹ️
+     - - A wrong name is reported. Sphinx says nothing.
+   * - ``heading_anchors``, ``heading_anchors_html_ids``
+     - ✅
+     -
+   * - ``heading_slug_func``
+     - ✅ ℹ️
+     - - Takes ``github``, ``gitlab`` or ``docutils``, and no Python function.
+   * - ``all_links_external``, ``links_external_new_tab``
+     - ✅
+     -
+   * - ``url_schemes``
+     - ✅ ℹ️
+     - - Takes no ``javascript``, ``vbscript``, ``data`` or ``file``, and a link that a
+         template leads there is reported.
+   * - ``fence_as_directive``
+     - ✅ ℹ️
+     - - An attribute above such a fence that has no effect is reported.
+   * - ``number_code_blocks``
+     - ✅ ℹ️
+     - - A fence without a language counts as ``default``, also in a site that sets
+         ``highlight_language``.
+   * - ``title_to_header``
+     - ✅
+     -
+   * - ``colon_fence_exact_match``, ``dmath_allow_labels``, ``dmath_allow_space``,
+       ``dmath_allow_digits``, ``enable_checkboxes``, ``linkify_fuzzy_links``,
+       ``strikethrough_single_tilde``
+     - ✅
+     -
+   * - ``dmath_double_inline``
+     - ✅ ℹ️
+     - - The formula is a part of the paragraph. Sphinx writes a block into it, which
+         HTML does not allow.
+   * - ``substitutions``, ``sub_delimiters``
+     - ✅ ℹ️
+     - - Between the delimiters stands one expression, whatever they are.
+   * - ``commonmark_only``, ``gfm_only``, ``ref_domains``, ``html_meta``,
+       ``footnote_sort``, ``footnote_transition``, ``words_per_minute``,
+       ``update_mathjax``, ``mathjax_classes``, ``suppress_warnings``,
+       ``highlight_code_blocks``, ``inventories``
+     - ❌
+     - - Refused with the reason. :ref:`markdown-from-sphinx` says what to do instead.
 
 Diagnostics
 -----------

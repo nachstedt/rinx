@@ -300,6 +300,20 @@ A -> B
 A -> B
 ```
 
+%%% an example of Markdown
+.. myst-example:: A *title*
+   :output-prefix:
+
+   Some **text**
+   1. a
+%%%
+```{myst-example} A *title*
+:output-prefix:
+
+Some **text**
+1. a
+```
+
 %%% an example of reStructuredText
 .. rst-example:: A *title*
    :output-prefix: Becomes

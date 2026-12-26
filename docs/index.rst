@@ -4,9 +4,9 @@
 rinx
 ####
 
-**rinx** turns reStructuredText into a website, as `Sphinx
-<https://www.sphinx-doc.org/>`__ does, and is built for `Bazel
-<https://bazel.build/>`__. You write the upper half, your readers see the lower
+**rinx** turns reStructuredText and :ref:`Markdown <features-markdown>` into a
+website, as `Sphinx <https://www.sphinx-doc.org/>`__ does, and is built for
+`Bazel <https://bazel.build/>`__. You write the upper half, your readers see the lower
 one:
 
 .. rst-example::

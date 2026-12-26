@@ -117,8 +117,9 @@ pub enum Directive {
     /// missing `dropdown` silently swallows every construct written inside
     /// one — targets, sections and entities alike.
     Dropdown(Box<Dropdown>),
-    /// `.. rst-example::`, and sphinx-toolbox's `.. rest-example::` — a piece
-    /// of reStructuredText, shown as written and as rendered.
+    /// `.. rst-example::`, `.. myst-example::` and sphinx-toolbox's
+    /// `.. rest-example::` — a piece of markup, shown as written and as
+    /// rendered.
     ///
     /// Boxed like [`Self::Dropdown`], for the same reason.
     RstExample(Box<RstExample>),

@@ -1,4 +1,4 @@
-//! `.. rst-example::` rendering: the source, then what it renders to.
+//! `.. rst-example::` and `.. myst-example::` rendering: the source, then what it renders to.
 //!
 //! The element is sphinx-immaterial's, class for class, so a site styled for
 //! it keeps its appearance:

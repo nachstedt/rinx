@@ -1,20 +1,20 @@
-//! `.. rst-example::` — reStructuredText shown as its source and as what it
-//! renders to, written once.
+//! `.. rst-example::` and `.. myst-example::` — markup shown as its source and
+//! as what it renders to, written once.
 //!
-//! The name, the argument and `:output-prefix:`, `:class:` and `:name:` are
+//! The names, the argument and `:output-prefix:`, `:class:` and `:name:` are
 //! sphinx-immaterial's (`theme_result.py`). `.. rest-example::` is
 //! sphinx-toolbox's name for the same construct (`rest_example.py`), whose
 //! options shape the source block as they would a `.. code-block::`'s. Either
 //! name takes either's options.
 //!
 //! The body is parsed as any container's is, without section titles: both
-//! extensions read it with docutils' plain `nested_parse`. In a Markdown
-//! document it is reStructuredText all the same, as the name says. The
-//! extensions would show the source as such and parse it as Markdown.
+//! extensions read it with docutils' plain `nested_parse`. The name says which
+//! markup it is in, also in a document of the other. The extensions would
+//! parse it as the document is.
 
 use rinx_ast::{
     CodeBlock, CodeBlockSource, CodeLanguage, Directive, InlineNode, Named, RstExample,
-    RstExampleSource, TargetName,
+    RstExampleSource, SourceFormat, TargetName,
 };
 
 use crate::diagnostics::Diagnostics;
@@ -31,8 +31,13 @@ use super::spec::{Arguments, DirectiveSpec};
 /// words.
 const DEFAULT_OUTPUT_PREFIX: &str = "Which renders the following content:";
 
-/// The language the source is highlighted as.
-const LANGUAGE: &str = "rst";
+/// The language the source, written in `format`, is highlighted as.
+const fn language(format: SourceFormat) -> &'static str {
+    match format {
+        SourceFormat::Rst => "rst",
+        SourceFormat::Markdown => "markdown",
+    }
+}
 
 directive_options! {
     /// The options `.. rst-example::` takes: sphinx-immaterial's three, then
@@ -65,8 +70,14 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     accepts_further: false,
 };
 
-/// Interprets `.. rst-example::` or `.. rest-example::`, recording which was
-/// written.
+/// The entry of `.. myst-example::`, the same for Markdown.
+pub(in crate::directives) const MYST_SPEC: DirectiveSpec = DirectiveSpec {
+    names: &["myst-example"],
+    doc: "MyST Markdown shown as its source and as what it renders to.",
+    ..SPEC
+};
+
+/// Interprets a directive of either entry, recording which was written.
 pub(in crate::directives) fn interpret_rst_example(
     input: &DirectiveInvocation<'_, '_>,
     state: &mut ParseState<'_>,
@@ -82,7 +93,7 @@ pub(in crate::directives) fn interpret_rst_example(
     ))
 }
 
-/// Parses either name into a [`Directive::RstExample`].
+/// Parses any of the names into a [`Directive::RstExample`].
 fn parse_rst_example(
     source: RstExampleSource,
     invocation: &DirectiveInvocation<'_, '_>,
@@ -128,7 +139,7 @@ fn parse_rst_example(
         source,
         code: CodeBlock {
             source: CodeBlockSource::CodeBlock,
-            language: CodeLanguage::parse(LANGUAGE),
+            language: CodeLanguage::parse(language(source.format())),
             content: written,
             caption,
             name: None,
@@ -142,7 +153,7 @@ fn parse_rst_example(
         output_prefix,
         classes,
         name,
-        body: content.parse_as_rst(section_levels, diagnostics),
+        body: content.parse_as(source.format(), section_levels, diagnostics),
         span: invocation.span,
     }))
 }
@@ -154,7 +165,12 @@ mod tests {
 
     /// The one example of `input`, with what the document reports.
     fn parse_example(input: &str) -> (RstExample, Vec<Diagnostic>) {
-        let document = crate::parse_document("test.rst", input);
+        parse_example_in("test.rst", input)
+    }
+
+    /// [`parse_example`] for the document at `path`.
+    fn parse_example_in(path: &str, input: &str) -> (RstExample, Vec<Diagnostic>) {
+        let document = crate::parse_document(path, input);
         let example = document
             .nodes
             .iter()
@@ -290,5 +306,58 @@ mod tests {
         assert_eq!(example.code.emphasize_lines, []);
         let codes: Vec<_> = diagnostics.iter().map(|finding| finding.code).collect();
         assert_eq!(codes, [DiagnosticCode::CodeBlockEmphasizeLinesInvalid]);
+    }
+
+    #[test]
+    fn test_the_language_is_that_of_the_format() {
+        // Given / When
+        let languages = SourceFormat::ALL.map(language);
+
+        // Then
+        assert_eq!(languages, ["rst", "markdown"]);
+    }
+
+    #[test]
+    fn test_a_myst_example_is_markdown_in_a_document_of_either_format() {
+        // Given
+        let content = "[site]: https://example.org\n\n**Go** to [it][site].";
+        let rst = format!(
+            ".. myst-example::\n\n   {}\n\nA [text][site].\n",
+            content.replace("\n\n", "\n\n   ")
+        );
+        let markdown = format!("```{{myst-example}}\n{content}\n```\n");
+
+        // When
+        let (in_rst, of_rst) = parse_example(&rst);
+        let (in_markdown, of_markdown) = parse_example_in("test.md", &markdown);
+
+        // Then
+        for example in [&in_rst, &in_markdown] {
+            assert_eq!(example.source, RstExampleSource::MystExample);
+            assert_eq!(example.code.content, content);
+            assert_eq!(example.code.language, CodeLanguage::parse("markdown"));
+            let [Node::Paragraph { content, .. }] = example.body.as_slice() else {
+                panic!("{:?}", example.body);
+            };
+            assert_eq!(inline_plain_text(content), "Go to it.");
+        }
+        assert_eq!((of_rst, of_markdown), (Vec::new(), Vec::new()));
+    }
+
+    #[test]
+    fn test_a_finding_in_markdown_in_rst_is_reported_at_its_own_place() {
+        // Given
+        let input = ".. myst-example::\n\n   ---\n   a: b\n\n   ```{nonesuch}\n   ```\n";
+
+        // When
+        let (_, diagnostics) = parse_example(input);
+
+        // Then
+        let [finding] = diagnostics.as_slice() else {
+            panic!("{diagnostics:?}");
+        };
+        assert_eq!(finding.code, DiagnosticCode::DirectiveUnknown);
+        let start = finding.span.expect("a span").start;
+        assert_eq!((start.line, start.column), (6, 4));
     }
 }

@@ -1,4 +1,4 @@
-# 52. `.. rst-example::`: source and result, written once
+# 52. `.. rst-example::` and `.. myst-example::`: source and result, written once
 
 ## Status
 
@@ -30,8 +30,12 @@ structure and class names. `.. rest-example::` is an alias. One node,
 options of both, as `.. entity-table::` and `.. needtable::` do.
 
 - `rst-example` is preferred over `rest-example` for its interface: a caption
-  and a label are what documentation of a syntax needs. Its sibling
-  `myst-example` is what a Markdown front end would add.
+  and a label are what documentation of a syntax needs.
+- `myst-example`, added with Markdown (ADR-054), is the same node with a third
+  `RstExampleSource`. That says which format the content is parsed in and
+  highlighted as, whatever the format of the page: a page about both can show
+  both. In an RST page its content has link definitions of its own, as an
+  included file has.
 - `example` is not taken. The name is too general: a built-in directive's name
   cannot be used by a project's entity schema.
 - `rstdemo` offers nothing the others do not.
@@ -50,14 +54,13 @@ sphinx-immaterial's is, which wraps it with Sphinx's `container_wrapper`.
   headings, or about a directive acting on the whole document
   (`.. highlight::`, `.. default-role::`, `.. sectnum::`), shows its own source
   with `.. literalinclude::` instead.
-- `rst-example` and `rest-example` are no longer available as names of entity
-  types and sections.
+- `rst-example`, `rest-example` and `myst-example` are not available as names of
+  entity types and sections.
 
 ## Deviations
 
-1. The source is always highlighted as `rst`. sphinx-immaterial takes the
-   language from the document's file name, and every document here is
-   reStructuredText.
+1. The name of the directive decides the format of the content and the language
+   it is highlighted as. sphinx-immaterial takes both from the document.
 2. `.. rest-example::` also gets the classes `results` and `result`, beside
    sphinx-toolbox's `rest-example`, so one stylesheet serves both names.
 3. `:tab-width:` is reported as unsupported: tabs are expanded before any

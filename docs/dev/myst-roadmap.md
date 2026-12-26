@@ -312,13 +312,14 @@ The lowering and what follows it:
 
 ## E. Documentation, examples and measurement
 
-### 18. Example project and feature pages 🔶
+### 18. Example project and feature pages ✅
 
-- Done: a third team in `examples/`, written in MyST, linking to the RST teams and
+- A third team in `examples/`, written in MyST, linking to the RST teams and
   linked from them; `ast_round_trip.rs` covers its `.md` files
 - `docs/features/markdown/`, itself in MyST, with every variant beside its
   result, for which `myst-example` joins `rst-example`
-- A MyST section in `docs/compatibility.rst`; `.md` in getting started and the
+- One section in `docs/compatibility.rst` with every extension and setting, which a
+  test checks; `.md` in getting started and the
   rules page
 
 ### 19. The decision records on the site

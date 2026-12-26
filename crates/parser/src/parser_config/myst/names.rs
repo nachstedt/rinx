@@ -152,6 +152,9 @@ fn named<'s, T, C: FromIterator<T>, P: Copy + 's>(
 
 #[cfg(test)]
 mod tests {
+    use std::path::Path;
+
+    use super::super::refused::SETTINGS;
     use super::*;
 
     /// The list of `names`, the first at 1, the second at 2 and so on.
@@ -201,6 +204,73 @@ mod tests {
             unknown,
             ["1 names `a`, which is no extension of MyST-Parser"]
         );
+    }
+
+    /// The page `name` of rinx's documentation, from behind `start`, up to
+    /// `end` or its own end.
+    fn part_of_page(name: &str, start: &str, end: &str) -> String {
+        let page = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../docs")
+            .join(name);
+        let page = std::fs::read_to_string(page).expect("the page");
+        let (_, part) = page.split_once(start).expect("the start");
+        let (part, _) = part.split_once(end).unwrap_or((part, ""));
+        part.to_string()
+    }
+
+    #[test]
+    fn test_part_of_page_is_what_stands_between() {
+        // Given / When
+        let part = part_of_page("rules.rst", ".. _parser-", "\n");
+
+        // Then
+        assert_eq!(part, "config:");
+    }
+
+    #[test]
+    fn test_every_extension_and_setting_stands_on_the_compatibility_page() {
+        // Given — the settings that exist are the arms in which they are read
+        let refused = [EXTENSIONS, SETTINGS].concat();
+        let extensions = EXTENSIONS_READ.map(|(name, _)| name);
+        let arms = include_str!("settings.rs").lines().filter_map(|line| {
+            let (name, _) = line.trim().strip_prefix('"')?.split_once("\" =>")?;
+            Some(name)
+        });
+        let mut names: Vec<&str> = refused.iter().map(|(name, _)| *name).collect();
+        names.extend(extensions);
+        names.extend(arms);
+
+        // When
+        let section = part_of_page(
+            "compatibility.rst",
+            ".. _compatibility-myst:",
+            "\nDiagnostics\n---",
+        );
+        names.retain(|name| !section.contains(&format!("``{name}``")));
+
+        // Then
+        assert_eq!(names, [""; 0]);
+    }
+
+    #[test]
+    fn test_every_extension_has_an_example_in_the_documentation() {
+        // Given — `attrs_image` is a part of `attrs_inline`, which has one
+        let names = EXTENSIONS_READ.map(|(name, _)| name);
+        let page = part_of_page("features/markdown/extensions.md", "# Optional syntax", "\0");
+
+        // When
+        let missing: Vec<&str> = names
+            .into_iter()
+            .filter(|name| *name != "attrs_image")
+            .filter(|name| {
+                let section = page.split_once(&format!("\n## {name}\n"));
+                let section = section.and_then(|(_, rest)| rest.split("\n## ").next());
+                !section.is_some_and(|text| text.contains("{myst-example}"))
+            })
+            .collect();
+
+        // Then
+        assert_eq!(missing, [""; 0]);
     }
 
     #[test]

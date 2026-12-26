@@ -151,9 +151,10 @@ const DIRECTIVES: &[RegisteredDirective] = &[
     entry(&doctest::TEST_SETUP_SPEC, doctest::interpret_doctest),
     // sphinx-design's `.. dropdown::`.
     entry(&dropdown::SPEC, dropdown::interpret_dropdown),
-    // sphinx-immaterial's `.. rst-example::`, sphinx-toolbox's
-    // `.. rest-example::`.
+    // sphinx-immaterial's `.. rst-example::` and `.. myst-example::`,
+    // sphinx-toolbox's `.. rest-example::`.
     entry(&rst_example::SPEC, rst_example::interpret_rst_example),
+    entry(&rst_example::MYST_SPEC, rst_example::interpret_rst_example),
     // `.. rubric::`.
     entry(&rubric::SPEC, rubric::interpret_rubric),
     // sphinx-design's `.. grid::`.

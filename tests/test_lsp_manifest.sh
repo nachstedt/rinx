@@ -61,7 +61,7 @@ check(manifest["site"]["entity_schema"] == {"source": "docs/entities/entities.to
       "the site's schema is not recorded")
 check(manifest["site"]["search"] is True, "the site's search is not recorded")
 check([inv["name"] for inv in manifest["inventories"]] == ["python"], "the inventories are not recorded")
-check(all(name.endswith(".rst") for library in manifest["libraries"] for name in library["allowed_docs"]),
+check(all(name.endswith((".rst", ".md")) for library in manifest["libraries"] for name in library["allowed_docs"]),
       "a declared document is named without its suffix")
 check(list(libraries) == sorted(libraries), "the libraries are not sorted by label")
 

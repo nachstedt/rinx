@@ -79,8 +79,8 @@ teams, so it depends on their libraries. The site needs only this one:
 rinx_library
 ------------
 
-Parses a set of documents, in reStructuredText or :ref:`MyST Markdown
-<compatibility-myst>`. Its output is a parsed form of each document that a
+Parses a set of documents, in reStructuredText or :ref:`Markdown
+<features-markdown>`. Its output is a parsed form of each document that a
 ``rinx_site`` renders, not HTML.
 
 .. list-table::
@@ -268,100 +268,17 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
    ``gfm_autolink_www``, ``gfm_autolink_protocol`` and ``gfm_autolink_email`` a part of
    ``gfm_autolink``. ``attr`` and ``span`` are the halves of ``attrs_inline``.
 ``enable_extensions``
-   Syntax that is not read by default, as a list of these names:
+   Syntax that is not read by default, as a list of names: ``alert``, ``amsmath``,
+   ``attrs_block``, ``attrs_image``, ``attrs_inline``, ``colon_fence``, ``deflist``,
+   ``dollarmath``, ``gfm_autolink``, ``html_admonition``, ``html_image``, ``linkify``,
+   ``replacements``, ``smartquotes``, ``strikethrough``, ``substitution`` and
+   ``tasklist``. :ref:`markdown-extensions` shows what each reads.
 
-   ``alert``
-      A quote starting with ``> [!NOTE]`` is a note, as on GitHub. ``TIP``,
-      ``IMPORTANT``, ``WARNING`` and ``CAUTION`` are the others. The line holds
-      nothing else.
-   ``amsmath``
-      An environment of LaTeX on lines of its own is a formula, from
-      ``\begin{align}`` to ``\end{align}``. It has a number, unless a ``*`` ends its
-      name, but nothing links to it: ``dollarmath`` has labels.
-   ``attrs_block``
-      A line of its own such as ``{#name .class}`` gives the block below it a name to
-      link to and classes for a stylesheet, and some blocks take options there. See
-      :ref:`markdown-attributes`.
-   ``attrs_inline``
-      Text in braces directly behind an image, code or a link says more about it:
-      ``#name`` gives it a name to link to, ``.class`` a class for a stylesheet, and
-      ``key=value`` sets one of the options below. ``[text]{.class}`` does the same for
-      any text. See :ref:`markdown-attributes`. ``attrs_image``, the older extension
-      for images alone, works too.
-   ``colon_fence``
-      A directive may stand between colons, ``:::{note}`` to ``:::``, so that an
-      editor shows its content as text. One around others needs more colons than
-      they have. ``:::name`` without braces puts its content in a ``<div>`` with
-      the class ``name``. ``{eval-rst}`` needs backticks.
-   ``deflist``
-      A line followed by one starting with ``:`` or ``~`` and a space is a term
-      with its definition. A term may have several. A definition goes on in the
-      lines indented as far as its text.
-   ``dollarmath``
-      LaTeX between dollar signs is a formula: ``$x^2$`` in a sentence, and
-      ``$$x^2$$`` on lines of its own, where ``$$ (name)`` at the end numbers it
-      for ``{eq}`name``` and ``[](#name)``. A ``\$`` is a dollar sign. In
-      ``$5 and $10`` the ``5 and`` would be a formula, but for the settings below.
-   ``gfm_autolink``
-      An address is a link without angle brackets, as on GitHub: ``www.example.org``,
-      ``https://example.org``, ``me@example.org`` and those starting with ``mailto:``
-      or ``xmpp:``. It ends at the next space or before punctuation at its end.
-      Before it stands a space, ``(``, ``*``, ``_`` or ``~``.
-   ``html_admonition``
-      ``<div class="admonition">`` is an admonition, and Markdown is read in it. A
-      ``<p class="title">`` that comes first is its title. No blank line may stand
-      before the ``</div>``.
-   ``html_image``
-      ``<img src="a.png">`` is an image like ``![](a.png)``, which the build checks
-      and copies. ``alt``, ``title``, ``width``, ``height``, ``align``, ``class`` and
-      ``name`` or ``id`` count.
-   ``linkify``
-      The same for more addresses, and next to most punctuation: also ``ftp:``,
-      ``//example.org`` and, without any scheme, ``example.org/page``. The last
-      needs one of a few common endings, such as ``.org`` and ``.info``, or one of
-      two letters for a country, so ``README.md`` and ``build.rs`` are links as well.
-      ``linkify_fuzzy_links`` turns these off.
-   ``replacements``
-      A few characters stand for a sign: ``(c)``, ``(r)`` and ``(tm)`` for ©, ® and
-      ™, ``+-`` for ±, and ``..`` and more periods for …. Of ``????`` and ``,,`` three
-      question marks and one comma stay.
-   ``smartquotes``
-      Quotes are curly where one opens and another closes, in the same text and
-      markup. rinx sets quotes in all documents without it, unless ``smartquotes
-      = false`` stands above ``[myst]``. That looks only at the characters beside
-      each quote, so few pages need this extension.
-   ``strikethrough``
-      Text between ``~~`` is struck out.
-   ``substitution``
-      ``{{ name }}`` stands for a value of ``substitutions``. See
-      :ref:`markdown-substitutions`.
-   ``tasklist``
-      An item of a list may start with a box, ``- [ ]`` or ``- [x]``.
-``colon_fence_exact_match``
-   Set to ``true``, a fence of colons ends only at a line with as many colons as
-   it began with. By default a longer one ends it too.
-``dmath_allow_labels``, ``dmath_allow_space``, ``dmath_allow_digits``
-   What ``dollarmath`` reads as formulas, all ``true`` by default. Set to
-   ``false``, ``$$x$$ (name)`` names nothing, ``$ x $`` with a space inside a dollar
-   sign is text, and so is ``1$x$2`` with a digit outside one. The last two
-   leave amounts of money alone.
-``dmath_double_inline``
-   Set to ``true``, ``$$x$$`` within a sentence is a formula too, set on a line of
-   its own. The default is ``false``.
-``linkify_fuzzy_links``
-   Set to ``false``, ``linkify`` leaves ``example.org`` alone, but not
-   ``me@example.org`` and ``//example.org``. The default is ``true``.
-``substitutions``
-   The values that ``substitution`` puts into a page, by name.
-``sub_delimiters``
-   What stands twice on either side of the name, as a list of two characters.
-   The default is ``["{", "}"]``.
-``strikethrough_single_tilde``
-   Set to ``true``, ``strikethrough`` takes one ``~`` for ``~~`` as well, and
-   three or more are text.
-``enable_checkboxes``
-   Set to ``true``, a reader can click the boxes of ``tasklist``. The page does
-   not remember it. The default is ``false``.
+These settings belong to an extension and are described there:
+``colon_fence_exact_match``, ``dmath_allow_labels``, ``dmath_allow_space``,
+``dmath_allow_digits``, ``dmath_double_inline``, ``enable_checkboxes``,
+``linkify_fuzzy_links``, ``strikethrough_single_tilde``, ``sub_delimiters`` and
+``substitutions``.
 
 Any other setting or extension of MyST-Parser fails the build, which says why.
 
@@ -378,150 +295,10 @@ A page may set these itself, under ``myst`` in its front matter, but for
    ---
 
 What it sets replaces what the library says, a list as a whole, for the page and
-the Markdown it includes. Only its ``substitutions`` are added to the library's. A setting under ``myst`` in an included file has no
-effect, and neither has one of the page for Markdown that is included in
+the Markdown it includes. Only its ``substitutions`` are added to the library's.
+A setting under ``myst`` in an included file has no effect, and neither has one of the page for Markdown that is included in
 reStructuredText. The former is reported as ``front-matter.invalid-setting``, as
 is what is wrong in those of a page, whose other settings apply.
-
-.. _markdown-url-schemes:
-
-.. rubric:: Schemes of your own
-
-With ``url_schemes`` a short address in Markdown can stand for a long one, such as
-one of an issue tracker:
-
-.. code-block:: toml
-
-   [myst.url_schemes]
-   https = {}
-   wiki = "https://en.wikipedia.org/wiki/{{path}}#{{fragment}}"
-
-   [myst.url_schemes.issue]
-   url = "https://issues.example.org/{{path}}"
-   title = "Issue {{path}}"
-   classes = ["issue"]
-
-``[Rust](wiki:Rust#History)`` then leads to
-``https://en.wikipedia.org/wiki/Rust#History``, and ``<issue:12>`` shows
-"Issue 12".
-
-- A template on its own is the ``url``. With ``{}``, or ``null`` in front matter,
-  the address stays as written.
-- ``title`` is what a link shows that has no text of its own: ``<issue:12>`` or
-  ``[](issue:12)``.
-- ``classes`` are for a stylesheet.
-- In a template stand ``{{uri}}``, the address as a whole, and its parts
-  ``{{scheme}}``, ``{{netloc}}``, ``{{path}}``, ``{{params}}``, ``{{query}}`` and
-  ``{{fragment}}``.
-- The table replaces the schemes above, so list ``https`` if you use it.
-
-No link leads to ``javascript:``, ``vbscript:``, ``data:`` or ``file:``. These are
-refused as schemes, and a link that a template makes one of them is reported and
-shown as written. Pictures in ``data:``, such as ``data:image/png;``, are the
-exception, as they are without this setting.
-
-.. _markdown-attributes:
-
-Attributes in Markdown
-~~~~~~~~~~~~~~~~~~~~~~
-
-With the extension ``attrs_inline``, braces directly behind some markup hold its
-attributes, separated by spaces:
-
-.. code-block:: markdown
-
-   Press the [red button]{#stop .danger}, see `print("off")`{l=python} and
-   ![the press](press.png){width="50%" align=center}.
-
-   [The manual](https://example.org/manual.pdf){target=_blank rel=noopener}
-
-   [What stops it?](#stop)
-
-A value with other characters than letters, digits, ``_``, ``-`` and ``:`` needs
-quotation marks. What an element takes besides a name and classes is:
-
-- Code: ``language``, also written ``lexer`` or ``l``, which colours it.
-- An image: ``width`` and ``height``, also ``w`` and ``h``, a length such as ``10em``,
-  and for the width also a percentage; ``align``, also ``a``, which is ``left``,
-  ``center`` or ``right``; and ``title``.
-- A link: ``title``, and to an address ``target`` and ``rel``. With the class
-  ``external``, a link leads to its address as written, whatever that names in the
-  project.
-
-With the extension ``attrs_block``, a line of its own in such braces is about the
-block below it. There may be several, whose classes add up:
-
-.. code-block:: markdown
-
-   {#emergency .important}
-   Press the red button and leave the hall.
-
-   {.compact}
-   {style=lower-alpha start=3}
-   1. third step
-   2. fourth step
-
-   {lineno-start=10 emphasize-lines="2-3"}
-   ```python
-   stop()
-   call("fire brigade")
-   leave()
-   ```
-
-A name and classes are for paragraphs, headings, lists, quotes, tables, code and
-fences of colons without a directive. What some take besides is:
-
-- Code between fences: ``lineno-start``, the number of the first line, and
-  ``emphasize-lines``.
-- A numbered list: ``start``, and ``style``, which is ``decimal``, ``lower-alpha``,
-  ``upper-alpha``, ``lower-roman`` or ``upper-roman``.
-- A quote: ``attribution``, who said it, which may hold markup.
-
-A directive has options of its own for this, such as ``:class:`` and ``:name:``. In
-the content of ``{table}`` and ``{figure}``, a name above the table or the caption is
-that of the whole.
-
-Anything else is reported as ``attribute.unused``.
-
-.. _markdown-substitutions:
-
-Substitutions in Markdown
-~~~~~~~~~~~~~~~~~~~~~~~~~
-
-With the extension ``substitution``, a page can use values that stand in the
-library's ``rinx_parser.toml`` or in its own front matter:
-
-.. code-block:: toml
-
-   [myst]
-   enable_extensions = ["substitution"]
-
-   [myst.substitutions]
-   product = "the *Acme* press"
-   released = 2026-03-01
-   warning = """
-   ```{warning}
-   Unplug {{ product }} first.
-   ```
-   """
-
-.. code-block:: markdown
-
-   {{ warning }}
-
-   We ship {{ product }} since {{ released.strftime("%B %Y") }}.
-
-A value is read as Markdown where it is used, and may use others. Alone on a line it
-may hold any blocks, and within a text only markup, or a single directive.
-Between the braces stands an expression of Jinja, such as ``{{ name | upper }}``,
-``{{ list | join(", ") }}`` or ``{{ table.key }}``, but no statement (``{% … %}``).
-``env.docname`` is the name of the page and ``env.metadata[env.docname]`` holds the
-fields of its front matter. Nothing is replaced in code, in a formula or behind a
-backslash.
-
-What cannot be put in place is shown as written and reported, with a code that
-starts with ``substitution.``: a name without a value, an expression with a
-mistake, or a value that uses itself.
 
 The language server reads the same file beside a Sphinx project's ``conf.py``
 (see :ref:`vscode`).
