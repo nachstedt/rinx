@@ -207,16 +207,12 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
                 .pop()
                 .map(LinkedThing::Named)
                 .ok_or(BrokenLinkKind::Link),
-            AnyResolution::Local(hits) => {
-                let format =
-                    SourceFormat::of_path(self.written_in).unwrap_or(SourceFormat::Markdown);
-                Err(BrokenLinkKind::AmbiguousLink {
-                    candidates: hits
-                        .iter()
-                        .map(|hit| hit.disambiguating_role(name, format))
-                        .collect(),
-                })
-            }
+            AnyResolution::Local(hits) => Err(BrokenLinkKind::AmbiguousLink {
+                candidates: hits
+                    .iter()
+                    .map(|hit| hit.disambiguating_role(name, SourceFormat::Markdown))
+                    .collect(),
+            }),
             AnyResolution::Contested(documents) => {
                 Err(BrokenLinkKind::AmbiguousTarget { documents })
             }

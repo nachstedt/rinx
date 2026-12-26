@@ -81,7 +81,7 @@ impl SyntaxRecorder {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{Position, SyntaxTable, TokenModifier};
+    use rinx_ast::{Position, SourceFormat, SyntaxTable, TokenModifier};
 
     #[test]
     fn test_recorder_hands_each_name_the_id_its_span_is_found_by() {
@@ -120,6 +120,7 @@ mod tests {
         let site = SuppressionSite {
             block: span(3),
             comment: Some(span(1)),
+            format: SourceFormat::Rst,
         };
 
         // When

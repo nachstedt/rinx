@@ -147,6 +147,7 @@ impl SourceMap {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::source_format::SourceFormat;
     use crate::span::{FileId, Position};
     use std::path::Path;
 
@@ -185,6 +186,7 @@ mod tests {
         let site = |line| SuppressionSite {
             block: Span::new(Position::new(line, 1), Position::new(line, 9)),
             comment: None,
+            format: SourceFormat::Rst,
         };
 
         // When

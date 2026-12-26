@@ -47,6 +47,8 @@ mod markdown_completion_tests;
 #[cfg(test)]
 mod markdown_link_tests;
 #[cfg(test)]
+mod markdown_noqa_tests;
+#[cfg(test)]
 mod markdown_project_tests;
 #[cfg(test)]
 mod markdown_rename_tests;
