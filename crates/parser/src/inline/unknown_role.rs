@@ -9,7 +9,9 @@
 
 use rinx_ast::{Domain, InlineNode, RoleRefusal, did_you_mean};
 
-use super::regexes::{EXTERNAL_PREFIX_REGEX, ROLES};
+use super::escapes::MarkedText;
+use super::role_name::split_external_prefix;
+use super::role_table::ROLES;
 
 /// The roles docutils and Sphinx define that this build does not implement,
 /// each with the domain its name may be qualified with.
@@ -84,11 +86,9 @@ fn is_unsupported_role(name: &str, default_domain: Domain) -> bool {
 /// the default one are written anywhere: `c:macro` for `macro`, and
 /// `external:c:macro` for `external:macro`.
 fn qualified_spellings(name: &str) -> Vec<String> {
-    let written = format!(":{name}");
-    let prefix = EXTERNAL_PREFIX_REGEX
-        .find(&written)
-        .map_or("", |prefix| &prefix.as_str()[":".len()..]);
-    let bare = name[prefix.len()..].to_lowercase();
+    let bare = split_external_prefix(name).map_or(name, |(_, rest)| rest);
+    let prefix = &name[..name.len() - bare.len()];
+    let bare = bare.to_lowercase();
     let implemented = ROLES
         .iter()
         .filter(|role| role.spec.names.contains(&bare.as_str()))
@@ -123,7 +123,11 @@ pub fn unsupported_role_names() -> impl Iterator<Item = String> {
 /// `source`, a role named `name` that nothing answers to, refused as
 /// unsupported or unknown in a document whose default domain is
 /// `default_domain`.
-pub(super) fn refused_unknown_role(source: &str, name: &str, default_domain: Domain) -> InlineNode {
+pub(super) fn refused_unknown_role(
+    source: &MarkedText<'_>,
+    name: &str,
+    default_domain: Domain,
+) -> InlineNode {
     let name = name.to_string();
     let refusal = if is_unsupported_role(&name, default_domain) {
         RoleRefusal::UnsupportedRole { name }
@@ -131,7 +135,7 @@ pub(super) fn refused_unknown_role(source: &str, name: &str, default_domain: Dom
         RoleRefusal::UnknownRole { name }
     };
     InlineNode::RefusedRole {
-        text: source.to_string(),
+        text: source.marked().to_string(),
         refusal,
         span: None,
     }
@@ -201,8 +205,9 @@ mod tests {
     #[test]
     fn test_refused_unknown_role_tells_an_unsupported_role_from_an_unknown_one() {
         // Given / When
-        let unsupported = refused_unknown_role(":kbd:`C-x`", "kbd", Domain::Py);
-        let unknown = refused_unknown_role(":kdb:`C-x`", "kdb", Domain::Py);
+        let unsupported =
+            refused_unknown_role(&MarkedText::verbatim(":kbd:`C-x`"), "kbd", Domain::Py);
+        let unknown = refused_unknown_role(&MarkedText::verbatim(":kdb:`C-x`"), "kdb", Domain::Py);
 
         // Then
         assert_eq!(

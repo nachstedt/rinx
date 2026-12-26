@@ -1,141 +1,66 @@
 //! The inline roles a schema declares, plus the built-in `:entity:`.
 //!
 //! Unlike every other role in this crate, these have no fixed spelling: a
-//! project names them. So the scan matches the *shape* of any role and
-//! this module decides, against the schema, whether the name it captured is
-//! one — which keeps the role table static.
+//! project names them. Whether a name is one is decided against the schema, by
+//! [`resolve_role`](crate::inline::role_invocation::resolve_role), which keeps
+//! the role table static.
 //!
 //! A role is never required for an entity to be linkable: every entity
 //! registers an ordinary target name, so `:ref:` reaches one regardless. What a
 //! declared role adds is the type check on the link, and the spelling an
 //! existing sphinx-needs project already writes.
 
-use crate::inline::backquotes::backquoted_text;
 use rinx_ast::InlineNode;
-use rinx_entity::EntitySchema;
 
 use crate::explicit_title::split_display_and_target;
+use crate::inline::escapes::MarkedText;
 
-use super::super::named_role::written_role_name;
-
-/// Builds an entity reference, or `None` when the role is not declared. It
-/// names the role as the schema does, whatever letter case it was written in.
+/// Builds the entity reference of the role the schema declares as `role`,
+/// whatever letter case it was written in.
 ///
-/// A miss is not a diagnostic: the scan matches any ``:word:`text` `` at
-/// all, including a role the document defined with `.. role::`, the many role
-/// spellings this build does not implement, and the occasional false positive
-/// in ordinary prose. The caller decides what a miss becomes; the diagnostics
-/// belong to roles that *are* declared and fail to resolve, which is a
+/// Whether the entity exists, and is of a type the role accepts, is a
 /// render-time question.
-pub(in crate::inline) fn handle_entity_role_match(
-    m_str: &str,
-    schema: &EntitySchema,
-) -> Option<InlineNode> {
-    let role = schema.role(written_role_name(m_str))?.name;
-
-    let (display, target) = split_display_and_target(backquoted_text(m_str));
-    Some(InlineNode::EntityReference {
+pub(in crate::inline) fn handle_entity_role(role: String, text: &MarkedText<'_>) -> InlineNode {
+    let (display, target) = split_display_and_target(text.marked());
+    InlineNode::EntityReference {
         role,
         target,
         display,
         span: None,
-    })
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_entity::{NoReservedNames, load_schema};
 
-    fn schema() -> EntitySchema {
-        load_schema(
-            r#"
-            [[entity_type]]
-            name = "req"
-
-            [[role]]
-            name = "req"
-            types = ["req"]
-            "#,
-            &NoReservedNames,
-        )
-        .unwrap()
+    fn reference(display: &str, target: &str) -> InlineNode {
+        InlineNode::EntityReference {
+            role: "req".to_string(),
+            target: target.to_string(),
+            display: display.to_string(),
+            span: None,
+        }
     }
 
     #[test]
-    fn test_a_declared_role_becomes_an_entity_reference() {
-        // Given
-        let schema = schema();
-
-        // When
-        let node = handle_entity_role_match(":req:`REQ_001`", &schema).unwrap();
+    fn test_handle_entity_role_shows_a_bare_id_as_written() {
+        // Given / When
+        let node = handle_entity_role("req".to_string(), &MarkedText::verbatim("REQ_001"));
 
         // Then
-        assert_eq!(
-            node,
-            InlineNode::EntityReference {
-                role: "req".to_string(),
-                target: "REQ_001".to_string(),
-                display: "REQ_001".to_string(),
-                span: None,
-            }
+        assert_eq!(node, reference("REQ_001", "REQ_001"));
+    }
+
+    #[test]
+    fn test_handle_entity_role_splits_display_from_target() {
+        // Given / When
+        let node = handle_entity_role(
+            "req".to_string(),
+            &MarkedText::verbatim("the boot rule <REQ_001>"),
         );
-    }
-
-    #[test]
-    fn test_the_builtin_entity_role_needs_no_declaration() {
-        // Given
-        let schema = schema();
-
-        // When
-        let node = handle_entity_role_match(":entity:`REQ_001`", &schema).unwrap();
 
         // Then
-        assert!(matches!(node, InlineNode::EntityReference { .. }));
-    }
-
-    #[test]
-    fn test_an_explicit_title_splits_display_from_target() {
-        // Given
-        let schema = schema();
-
-        // When
-        let node = handle_entity_role_match(":req:`the boot rule <REQ_001>`", &schema).unwrap();
-
-        // Then
-        let InlineNode::EntityReference {
-            display, target, ..
-        } = node
-        else {
-            panic!("expected an entity reference");
-        };
-        assert_eq!(display, "the boot rule");
-        assert_eq!(target, "REQ_001");
-    }
-
-    #[test]
-    fn test_an_undeclared_role_is_not_an_entity_reference() {
-        // Given — the scan matches any `:word:`text``, most of which is not markup
-        let schema = schema();
-
-        // When
-        let node = handle_entity_role_match(":nonsense:`whatever`", &schema);
-
-        // Then
-        assert_eq!(node, None);
-    }
-
-    #[test]
-    fn test_every_role_degrades_without_a_schema() {
-        // Given
-        let empty = EntitySchema::empty();
-
-        // When
-        let declared = handle_entity_role_match(":req:`REQ_001`", &empty);
-        let builtin = handle_entity_role_match(":entity:`REQ_001`", &empty);
-
-        // Then — the built-in still works; a project-specific spelling does not
-        assert_eq!(declared, None);
-        assert!(matches!(builtin, Some(InlineNode::EntityReference { .. })));
+        assert_eq!(node, reference("the boot rule", "REQ_001"));
     }
 }

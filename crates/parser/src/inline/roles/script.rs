@@ -10,8 +10,7 @@
 
 use rinx_ast::{InlineNode, ScriptPosition};
 
-use crate::inline::backquotes::backquoted_text;
-use crate::inline::regexes::SCRIPT_ROLE_REGEX;
+use crate::inline::escapes::MarkedText;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:sub:`/`:subscript:` and `:sup:`/`:superscript:`: one spec, since they
@@ -24,25 +23,16 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Show text as a subscript or superscript.",
 };
 
-/// Builds the `InlineNode` for a matched `:sub:`, `:subscript:`, `:sup:` or
-/// `:superscript:` role, carrying no classes of its own.
-pub(crate) fn handle_script_match(m_str: &str) -> InlineNode {
-    let caps = SCRIPT_ROLE_REGEX.captures(m_str).unwrap();
-    let position = ScriptPosition::from_role_name(&caps["role"].to_ascii_lowercase())
-        .expect("the regex matches only the four script role names");
-    script_node(position, backquoted_text(m_str), Vec::new())
-}
-
 /// The node a script role — built in or derived with `.. role::` — shows
 /// `text` as.
 pub(crate) fn script_node(
     position: ScriptPosition,
-    text: &str,
+    text: &MarkedText<'_>,
     classes: Vec<String>,
 ) -> InlineNode {
     InlineNode::Script {
         position,
-        text: text.to_string(),
+        text: text.marked().to_string(),
         classes,
     }
 }
@@ -50,6 +40,8 @@ pub(crate) fn script_node(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inline::test_support::role_node;
+    use rinx_ast::Domain;
 
     fn script(position: ScriptPosition, text: &str) -> InlineNode {
         InlineNode::Script {
@@ -60,39 +52,39 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_script_match_reads_every_spelling() {
+    fn test_handle_script_role_reads_every_spelling() {
         // Given / When / Then
         assert_eq!(
-            handle_script_match(":sub:`2`"),
+            role_node(":sub:`2`", Domain::Py),
             script(ScriptPosition::Subscript, "2")
         );
         assert_eq!(
-            handle_script_match(":subscript:`2`"),
+            role_node(":subscript:`2`", Domain::Py),
             script(ScriptPosition::Subscript, "2")
         );
         assert_eq!(
-            handle_script_match(":sup:`2`"),
+            role_node(":sup:`2`", Domain::Py),
             script(ScriptPosition::Superscript, "2")
         );
         assert_eq!(
-            handle_script_match(":superscript:`2`"),
+            role_node(":superscript:`2`", Domain::Py),
             script(ScriptPosition::Superscript, "2")
         );
     }
 
     #[test]
-    fn test_handle_script_match_keeps_surrounding_whitespace() {
+    fn test_handle_script_role_keeps_surrounding_whitespace() {
         // Given text padded inside the backticks
-        let result = handle_script_match(":sup:` th `");
+        let result = role_node(":sup:` th `", Domain::Py);
 
         // Then every character between the backticks is content
         assert_eq!(result, script(ScriptPosition::Superscript, " th "));
     }
 
     #[test]
-    fn test_handle_script_match_does_not_split_an_angle_bracket_as_a_title() {
+    fn test_handle_script_role_does_not_split_an_angle_bracket_as_a_title() {
         // Given text that looks like an explicit-title override
-        let result = handle_script_match(":sub:`a <b>`");
+        let result = role_node(":sub:`a <b>`", Domain::Py);
 
         // Then the whole thing is the text
         assert_eq!(result, script(ScriptPosition::Subscript, "a <b>"));
@@ -101,7 +93,11 @@ mod tests {
     #[test]
     fn test_script_node_keeps_the_classes() {
         // Given / When
-        let result = script_node(ScriptPosition::Subscript, "2", vec!["chem".to_string()]);
+        let result = script_node(
+            ScriptPosition::Subscript,
+            &MarkedText::verbatim("2"),
+            vec!["chem".to_string()],
+        );
 
         // Then
         assert_eq!(

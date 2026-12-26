@@ -338,6 +338,27 @@ fn test_parse_reads_a_role_prefix_right_after_a_reference_as_one_anywhere() {
 }
 
 #[test]
+fn test_parse_reports_a_role_named_like_an_inventory_prefix_right_after_markup() {
+    // Given — `external+py:` before no role is no prefix, but a name, as
+    // docutils reads it
+    for before in ["*x* ", "*x*", "a_"] {
+        let input = format!("{before}:external+py:`ref` end");
+
+        // When
+        let (inlines, diagnostics) = parse_with_diagnostics(&input);
+
+        // Then
+        let codes: Vec<_> = diagnostics.iter().map(|(code, _, _)| *code).collect();
+        assert_eq!(codes, [DiagnosticCode::InterpretedUnknownRole], "{input}");
+        assert_eq!(
+            inlines[inlines.len() - 2..],
+            [text(":external+py:`ref`"), text(" end")],
+            "{input}"
+        );
+    }
+}
+
+#[test]
 fn test_parse_reads_a_doubled_bar_as_text() {
     // Given — docutils' substitution start-string is a `|` no other follows
     for input in ["a ||b", "a (||) b", "a ||b|| c", "||"] {

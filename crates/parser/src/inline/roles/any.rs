@@ -9,7 +9,7 @@
 use rinx_ast::{InlineNode, InventorySelector};
 
 use crate::explicit_title::split_optional_title;
-use crate::inline::backquotes::backquoted_text;
+use crate::inline::escapes::MarkedText;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// The role this module reads, as the role table lists it.
@@ -20,14 +20,14 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Reference whatever one target names: a label, a document, a term, an option or a domain object.",
 };
 
-/// Builds the `InlineNode` for a matched `:any:` role.
+/// Builds the `InlineNode` for an `:any:` role.
 ///
 /// A leading `!` is consumed before the explicit title is split, as Sphinx's
 /// `XRefRole` does it, and turns the reference into a literal that is never
 /// looked up. A `~` gets no such treatment: Sphinx's `:any:` does not shorten
 /// (it looks `~pkg.run` up verbatim, and finds nothing), so neither does this.
-pub(crate) fn handle_any_match(m_str: &str) -> InlineNode {
-    let content = backquoted_text(m_str);
+pub(crate) fn handle_any_role(text: &MarkedText<'_>) -> InlineNode {
+    let content = text.marked();
     let (link, content) = match content.strip_prefix('!') {
         Some(rest) => (false, rest),
         None => (true, content),
@@ -45,6 +45,8 @@ pub(crate) fn handle_any_match(m_str: &str) -> InlineNode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inline::test_support::role_node;
+    use rinx_ast::Domain;
 
     fn any(display: Option<&str>, target: &str, link: bool) -> InlineNode {
         InlineNode::AnyReference {
@@ -57,47 +59,47 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_any_match_leaves_a_bare_target_untitled() {
+    fn test_handle_any_role_leaves_a_bare_target_untitled() {
         // Given / When
-        let node = handle_any_match(":any:`pkg.run`");
+        let node = role_node(":any:`pkg.run`", Domain::Py);
 
         // Then
         assert_eq!(node, any(None, "pkg.run", true));
     }
 
     #[test]
-    fn test_handle_any_match_splits_an_explicit_title() {
+    fn test_handle_any_role_splits_an_explicit_title() {
         // Given / When
-        let node = handle_any_match(":any:`Installing <install>`");
+        let node = role_node(":any:`Installing <install>`", Domain::Py);
 
         // Then
         assert_eq!(node, any(Some("Installing"), "install", true));
     }
 
     #[test]
-    fn test_handle_any_match_turns_a_bang_prefix_into_an_unlinked_literal() {
+    fn test_handle_any_role_turns_a_bang_prefix_into_an_unlinked_literal() {
         // Given / When
-        let node = handle_any_match(":any:`!pkg.run`");
+        let node = role_node(":any:`!pkg.run`", Domain::Py);
 
         // Then
         assert_eq!(node, any(None, "pkg.run", false));
     }
 
     #[test]
-    fn test_handle_any_match_strips_the_bang_before_splitting_a_title() {
+    fn test_handle_any_role_strips_the_bang_before_splitting_a_title() {
         // Given / When
-        let node = handle_any_match(":any:`!Run it <pkg.run>`");
+        let node = role_node(":any:`!Run it <pkg.run>`", Domain::Py);
 
         // Then
         assert_eq!(node, any(Some("Run it"), "pkg.run", false));
     }
 
     #[test]
-    fn test_handle_any_match_keeps_a_tilde_and_call_parens_in_the_target() {
+    fn test_handle_any_role_keeps_a_tilde_and_call_parens_in_the_target() {
         // Given — neither is markup to `:any:` itself
         // When
-        let tilde = handle_any_match(":any:`~pkg.run`");
-        let parens = handle_any_match(":any:`run()`");
+        let tilde = role_node(":any:`~pkg.run`", Domain::Py);
+        let parens = role_node(":any:`run()`", Domain::Py);
 
         // Then
         assert_eq!(tilde, any(None, "~pkg.run", true));

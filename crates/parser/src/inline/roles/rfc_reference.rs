@@ -9,8 +9,7 @@
 
 use rinx_ast::{DocutilsRfcNumber, InlineNode, RoleRefusal};
 
-use crate::inline::backquotes::backquoted_text;
-use crate::inline::escapes::unescape;
+use crate::inline::escapes::MarkedText;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// docutils' `:rfc-reference:`, `:rfc:`'s plain sibling, for the same reason
@@ -22,19 +21,22 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Link an RFC by its number, without indexing it.",
 };
 
-/// Builds the `InlineNode` for a matched `:rfc-reference:` role.
+/// Builds the `InlineNode` for an `:rfc-reference:` role.
 ///
 /// The target is unescaped first, as docutils does before splitting off the
 /// section and handing the rest to `int()`: there is no `Title <2822>` form,
 /// so such a target is refused like any other text whose number is not at
 /// least 1, and becomes an [`InlineNode::RefusedRole`] showing the role's
 /// source.
-pub(crate) fn handle_rfc_reference_match(m_str: &str) -> InlineNode {
-    let target = unescape(backquoted_text(m_str));
+pub(crate) fn handle_rfc_reference_role(
+    text: &MarkedText<'_>,
+    source: &MarkedText<'_>,
+) -> InlineNode {
+    let target = text.unescaped();
     match DocutilsRfcNumber::parse(&target) {
         Ok(number) => InlineNode::DocutilsRfcReference { number, span: None },
         Err(_) => InlineNode::RefusedRole {
-            text: m_str.to_string(),
+            text: source.marked().to_string(),
             refusal: RoleRefusal::DocutilsRfcNumber { target },
             span: None,
         },
@@ -44,6 +46,8 @@ pub(crate) fn handle_rfc_reference_match(m_str: &str) -> InlineNode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inline::test_support::role_node;
+    use rinx_ast::Domain;
 
     fn refused(text: &str, target: &str) -> InlineNode {
         InlineNode::RefusedRole {
@@ -56,9 +60,9 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_rfc_reference_match_reads_a_number_and_a_section() {
+    fn test_handle_rfc_reference_role_reads_a_number_and_a_section() {
         // Given / When
-        let node = handle_rfc_reference_match(":rfc-reference:`2822#section-3`");
+        let node = role_node(":rfc-reference:`2822#section-3`", Domain::Py);
 
         // Then
         assert_eq!(
@@ -71,18 +75,18 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_rfc_reference_match_refuses_an_explicit_title() {
+    fn test_handle_rfc_reference_role_refuses_an_explicit_title() {
         // Given / When
-        let node = handle_rfc_reference_match(":rfc-reference:`Mail <2822>`");
+        let node = role_node(":rfc-reference:`Mail <2822>`", Domain::Py);
 
         // Then
         assert_eq!(node, refused(":rfc-reference:`Mail <2822>`", "Mail <2822>"));
     }
 
     #[test]
-    fn test_handle_rfc_reference_match_refuses_zero() {
+    fn test_handle_rfc_reference_role_refuses_zero() {
         // Given / When
-        let node = handle_rfc_reference_match(":rfc-reference:`0`");
+        let node = role_node(":rfc-reference:`0`", Domain::Py);
 
         // Then
         assert_eq!(node, refused(":rfc-reference:`0`", "0"));

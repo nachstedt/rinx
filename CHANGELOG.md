@@ -116,6 +116,11 @@ incompatible ways.
   inventories. So terms that differ only in case are no longer duplicates; a
   `:term:` that matches several of them only in another case reports
   `link.ambiguous-target`.
+- Roles are found in one pass instead of one per role, so `rinx parse` takes
+  about a third less time on CPython's documentation (4.1 s to 2.6 s for its 528
+  documents). A paragraph with many roles glued to other markup
+  (``*x*:sup:`2` ``) is no longer searched to its end at each of them: 500 lines
+  of them take 16 ms instead of 1.4 s.
 
 ### Removed
 
@@ -250,6 +255,8 @@ incompatible ways.
   `:2py:`: `.. role::` defines it, `ignored_roles` lists it, and an unknown one
   is reported rather than silently shown as text. A name ending in a joiner,
   as in ``` :s-:`x` ```, is text before interpreted text.
+  ``:external+py:`x` ``, which names no role after the inventory, is reported
+  right after other markup too.
 - A `.. ` line is a directive only when a directive's name stands before its
   `::`, as in docutils, so `.. see std::vector` and `.. For example::` are
   comments and `.. _std::vector: https://…` is a target, rather than unknown

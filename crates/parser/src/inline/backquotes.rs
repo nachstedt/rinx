@@ -12,12 +12,6 @@ pub(super) fn backquotes(construct: &str) -> Option<(usize, usize)> {
     (close > open).then_some((open, close))
 }
 
-/// What `construct`, as the scan matched it, holds between its backquotes:
-/// nothing when it has none.
-pub(super) fn backquoted_text(construct: &str) -> &str {
-    backquotes(construct).map_or("", |(open, close)| &construct[open + 1..close])
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -27,13 +21,5 @@ mod tests {
         // When / Then
         assert_eq!(backquotes("a`b`c"), Some((1, 3)));
         assert_eq!(backquotes("a`b"), None);
-    }
-
-    #[test]
-    fn test_backquoted_text_keeps_the_backquotes_inside() {
-        // When / Then
-        assert_eq!(backquoted_text(":t:`a ` b`"), "a ` b");
-        assert_eq!(backquoted_text("`a`:t:"), "a");
-        assert_eq!(backquoted_text("a"), "");
     }
 }

@@ -2,19 +2,16 @@
 //! match among every role and markup candidate, and stripping escape
 //! markers off the nodes on the way out.
 
-use regex::Regex;
 use rinx_ast::{Domain, InlineNode, Named, RoleRefusal, inline_plain_text};
 
-use super::anchored::{AnchoredPatterns, RoleOpening};
-use super::dispatch::handle_inline_match;
+use super::dispatch::handle_role;
 use super::escapes::{EscapedText, unescape, unescape_keeping_backslashes};
 use super::interpreted::{
     handle_interpreted_text, is_prefix_role, opens_role_text, read_role_text, refused,
 };
 use super::markup::{Closes, InlineMarkup, find_inline_markup, inline_markup_at};
-use super::named_role::find_named_role;
-use super::punctuation::may_open_markup_at;
-use super::regexes::{Reads, scan_patterns};
+use super::role_invocation::RoleInvocation;
+use super::role_opening::{find_role_opening, role_opening_at};
 use super::scan_ahead::Ahead;
 use super::simple_reference::{find_simple_reference, simple_reference_at};
 use super::source_map::SourceMap;
@@ -105,7 +102,7 @@ fn scan_inline_text(
     let escaped = EscapedText::new(raw_text);
     let paragraph_text = escaped.as_str();
 
-    let mut finders = Finders::new(paragraph_text, AnchoredPatterns::shared());
+    let mut finders = Finders::new(paragraph_text);
     let mut inlines = Vec::new();
     // Where the plain text not yet pushed starts, and where the scan resumes:
     // apart while start-strings that stay text are passed over, so the text
@@ -128,14 +125,17 @@ fn scan_inline_text(
                 ..
             }) => refused(&paragraph_text[start..end], refusal),
             Candidate::Role(RoleMatch {
-                kind,
+                opened,
                 refusal: None,
-            }) => handle_inline_match(kind, &paragraph_text[start..end], None, default_domain, ctx),
+            }) => {
+                let role = prefix_role_invocation(&escaped, start, opened, end);
+                handle_role(&role, default_domain, ctx)
+            }
             Candidate::Markup(InlineMarkup::Node(node)) => node,
             Candidate::Markup(InlineMarkup::Interpreted { body, suffix_role }) => {
                 handle_interpreted_text(
-                    &paragraph_text[start..end],
-                    &body,
+                    escaped.slice(start..end),
+                    escaped.slice(body),
                     suffix_role.as_deref(),
                     default_domain,
                     ctx,
@@ -164,22 +164,35 @@ fn scan_inline_text(
     inlines
 }
 
+/// The role written ``:name:`text` `` at `start` of `escaped`, its text
+/// starting at `opened` and its closing backquote ending at `end`.
+fn prefix_role_invocation(
+    escaped: &EscapedText,
+    start: usize,
+    opened: usize,
+    end: usize,
+) -> RoleInvocation<'_> {
+    RoleInvocation {
+        name: &escaped.as_str()[start + ":".len()..opened - ":`".len()],
+        text: escaped.slice(opened..end - "`".len()),
+        source: escaped.slice(start..end),
+    }
+}
+
 /// Every finder the scan asks, with what each found ahead of it (see
 /// [`super::scan_ahead`]) and the paragraph's end-strings.
-struct Finders<'p> {
+struct Finders {
     closes: Closes,
-    anchored: &'p AnchoredPatterns,
-    roles: Vec<Ahead<RoleMatch>>,
+    roles: Ahead<RoleMatch>,
     markup: Ahead<InlineMarkup>,
     references: Ahead<InlineNode>,
 }
 
-impl<'p> Finders<'p> {
-    fn new(text: &str, anchored: &'p AnchoredPatterns) -> Self {
+impl Finders {
+    fn new(text: &str) -> Self {
         Self {
             closes: Closes::find(text),
-            anchored,
-            roles: scan_patterns().map(|_| Ahead::new()).collect(),
+            roles: Ahead::new(),
             markup: Ahead::new(),
             references: Ahead::new(),
         }
@@ -193,36 +206,24 @@ impl<'p> Finders<'p> {
     /// nothing before `from`: the position after whatever the scan consumed —
     /// a construct, or a start-string it refused — counts as a text start.
     fn earliest(&mut self, text: &str, from: usize) -> Option<(usize, usize, Candidate)> {
-        let rest = &text[from..];
-        let opening = RoleOpening::read(rest);
         let closes = self.closes.interpreted();
         let mut all_matches = Vec::new();
-        for (index, (pattern, ahead)) in scan_patterns().zip(&mut self.roles).enumerate() {
-            let kind = pattern.kind;
-            let found = ahead.find(
-                from,
-                || {
-                    let opened = from + self.anchored.find(index, &pattern, opening, rest)?;
-                    if !opens_role_text(text, opened) {
-                        return None;
-                    }
-                    let (end, refusal) = read_role_text(text, opened, closes)?;
-                    Some((from, end, RoleMatch { kind, refusal }))
-                },
-                || {
-                    let (start, opened) = match pattern.reads {
-                        Reads::RolesNamed { names, regex } => writes_role(names, &text[from..])
-                            .then(|| find_role_opening(regex, text, from))
-                            .flatten(),
-                        Reads::AnyRole => find_named_role(text, from),
-                    }?;
-                    let (end, refusal) = read_role_text(text, opened, closes)?;
-                    Some((start, end, RoleMatch { kind, refusal }))
-                },
-            );
-            if let Some((start, end, role)) = found {
-                all_matches.push((start, end, Candidate::Role(role)));
-            }
+        let read_role = |start, opened| {
+            let (end, refusal) = read_role_text(text, opened, closes)?;
+            Some((start, end, RoleMatch { opened, refusal }))
+        };
+        let found = self.roles.find(
+            from,
+            || {
+                let opened = from + role_opening_at(&text[from..])?;
+                opens_role_text(text, opened)
+                    .then(|| read_role(from, opened))
+                    .flatten()
+            },
+            || find_role_opening(text, from).and_then(|(start, opened)| read_role(start, opened)),
+        );
+        if let Some((start, end, role)) = found {
+            all_matches.push((start, end, Candidate::Role(role)));
         }
         // A backquote read as opening bare text is a role's, once the scan
         // resumed right at the role: `x_:a.b:` before it.
@@ -250,46 +251,7 @@ impl<'p> Finders<'p> {
     }
 }
 
-/// Whether `text` holds the end of a role of one of `names`, ``name:` ``, in
-/// any letter case.
-///
-/// Asked before a role's pattern is searched for: a pattern is compiled when
-/// first used, and compiling those of roles a document never writes costs a
-/// `rinx parse` process more than parsing a short document does.
-fn writes_role(names: &[&str], text: &str) -> bool {
-    text.match_indices(":`").any(|(end, _)| {
-        let before = &text.as_bytes()[..end];
-        names.iter().any(|name| {
-            before
-                .len()
-                .checked_sub(name.len())
-                .is_some_and(|start| before[start..].eq_ignore_ascii_case(name.as_bytes()))
-        })
-    })
-}
-
-/// The earliest role `pattern` finds in `text` at or after byte `from`, where
-/// the scan resumed, as where it starts and where its text does: one starting
-/// where docutils' start-string context allows markup to open — `from` itself
-/// always does — whose backquote [`opens_role_text`].
-///
-/// The role patterns are matched against the text itself, so they cannot see
-/// what surrounds them; asked here, ``word:func:`x` `` and ``:func:` x` ``
-/// stay text, as `mid*word*` and `* x*` do.
-fn find_role_opening(pattern: &Regex, text: &str, from: usize) -> Option<(usize, usize)> {
-    let mut search_from = from;
-    loop {
-        let found = pattern.find_at(text, search_from)?;
-        if may_open_markup_at(&text[from..], found.start() - from)
-            && opens_role_text(text, found.end())
-        {
-            return Some((found.start(), found.end()));
-        }
-        search_from = found.start() + text[found.start()..].chars().next()?.len_utf8();
-    }
-}
-
-/// One construct the scan could read next: a role from the role table, or
+/// One construct the scan could read next: a role written before its text, or
 /// what the markup scan found.
 #[derive(Debug, PartialEq, Eq)]
 enum Candidate {
@@ -297,12 +259,12 @@ enum Candidate {
     Markup(InlineMarkup),
 }
 
-/// A role written before its text: its `kind` tag, and why it is refused when
-/// what follows its text is something a role cannot also have — see
-/// [`read_role_text`].
+/// A role written before its text: the byte offset its text starts at, and why
+/// it is refused when what follows its text is something a role cannot also
+/// have — see [`read_role_text`].
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct RoleMatch {
-    kind: &'static str,
+    opened: usize,
     refusal: Option<RoleRefusal>,
 }
 
@@ -315,6 +277,10 @@ struct RoleMatch {
 /// exhaustive, so a variant added later cannot quietly start leaking markers
 /// into the rendered HTML.
 ///
+/// A node built from text without escapes, as a Markdown role's is
+/// ([`MarkedText::verbatim`](super::escapes::MarkedText::verbatim)), holds no
+/// marker, and comes out as it went in.
+///
 /// Smart typography has already run by this point, and deliberately so — it
 /// sees the escaped form, which is why `\-\-` stays two hyphens instead of
 /// becoming an en dash, matching docutils' smartquotes transform.
@@ -324,7 +290,7 @@ struct RoleMatch {
 /// markers turn back into backslashes; every other field —
 /// [`InlineNode::Code`]'s included — takes the display form, in which an
 /// escaped space disappears entirely.
-fn unescape_node(mut node: InlineNode) -> InlineNode {
+pub(super) fn unescape_node(mut node: InlineNode) -> InlineNode {
     match &mut node {
         InlineNode::Literal(content) => *content = unescape_keeping_backslashes(content),
         // A refusal shows the source as it is written. Its own fields were
@@ -491,54 +457,17 @@ mod tests {
     }
 
     #[test]
-    fn test_writes_role_looks_for_a_name_before_a_backquote() {
+    fn test_prefix_role_invocation_splits_what_the_scan_matched() {
         // Given
-        let names = ["pep", "rfc"];
+        let escaped = EscapedText::new(r"a :py:func:`f\`g` b");
 
-        // When / Then
-        assert!(writes_role(&names, "See :pep:`8`."));
-        assert!(writes_role(&names, "é :RFC:`1`"));
-        assert!(!writes_role(&names, "See :ref:`a` and pep:8"));
-        assert!(!writes_role(&names, "p:`x`"));
-        assert!(!writes_role(&names, ""));
-    }
+        // When
+        let role = prefix_role_invocation(&escaped, 2, 12, 17);
 
-    #[test]
-    fn test_find_role_opening_skips_a_role_glued_to_a_word() {
-        // Given — a non-ASCII letter, so the retry steps a whole character
-        let pattern = Regex::new(":r:`").unwrap();
-
-        // When / Then
-        assert_eq!(
-            find_role_opening(&pattern, "a:r:`x` b :r:`y`", 0),
-            Some((10, 14))
-        );
-        assert_eq!(
-            find_role_opening(&pattern, "\u{e9}:r:`x` and b:r:`y`", 0),
-            None
-        );
-    }
-
-    #[test]
-    fn test_find_role_opening_skips_a_backquote_that_opens_no_text() {
-        // Given
-        let pattern = Regex::new(":r:`").unwrap();
-        let text = ":r:` x` :r:``y`` :r:`z`";
-
-        // When / Then
-        assert_eq!(find_role_opening(&pattern, text, 0), Some((17, 21)));
-    }
-
-    #[test]
-    fn test_find_role_opening_reads_from_as_a_text_start() {
-        // Given — the scan resumed right after a word
-        let pattern = Regex::new(":r:`").unwrap();
-
-        // When / Then
-        assert_eq!(
-            find_role_opening(&pattern, "word:r:`x` (:r:`y`)", 4),
-            Some((4, 8))
-        );
+        // Then
+        assert_eq!(role.name, "py:func");
+        assert_eq!(role.text.marked(), "f\0`g");
+        assert_eq!(role.source.marked(), ":py:func:`f\0`g`");
     }
 
     #[test]
@@ -546,7 +475,7 @@ mod tests {
         // Given — read by searching on, and right where the scan resumed
         for text in ["a :title:`b`:sup:", "*:title:`b`:sup:"] {
             let from = 1;
-            let mut finders = Finders::new(text, AnchoredPatterns::shared());
+            let mut finders = Finders::new(text);
             finders.earliest(text, 0);
 
             // When
@@ -571,10 +500,32 @@ mod tests {
     }
 
     #[test]
+    fn test_finders_earliest_searches_once_for_what_a_long_paragraph_lacks() {
+        // Given — roles only a scan resuming right at them sees, so that a
+        // search for one from anywhere reads the rest of the paragraph
+        for repeated in ["*x*:a:`y` ", "`x`:a: ", "a_:b:`y` "] {
+            let text = repeated.repeat(200);
+            let mut finders = Finders::new(&text);
+
+            // When
+            let mut from = 0;
+            let mut found = 0;
+            while let Some((_, end, _)) = finders.earliest(&text, from) {
+                from = end;
+                found += 1;
+            }
+
+            // Then
+            assert!(found >= 200, "{repeated}: {found}");
+            assert_eq!(finders.roles.searches, 1, "{repeated}");
+        }
+    }
+
+    #[test]
     fn test_finders_earliest_prefers_the_earliest_then_the_longest() {
         // Given — a role, and an emphasis before it
         let text = "*a* :title:`b`";
-        let mut finders = Finders::new(text, AnchoredPatterns::shared());
+        let mut finders = Finders::new(text);
 
         // When / Then
         assert_eq!(
@@ -595,7 +546,7 @@ mod tests {
     fn test_finders_earliest_reads_a_role_right_where_the_scan_resumed() {
         // Given — glued to an asterisk that opens nothing
         let text = "*:title:`b`";
-        let mut finders = Finders::new(text, AnchoredPatterns::shared());
+        let mut finders = Finders::new(text);
 
         // When
         let first = finders.earliest(text, 0);
@@ -613,29 +564,5 @@ mod tests {
             matches!(second, Some((1, 11, Candidate::Role(_)))),
             "{second:?}"
         );
-    }
-
-    #[test]
-    fn test_finders_earliest_compiles_an_anchored_copy_only_for_a_role_it_reads() {
-        // Given — plain text, a construct a colon or a backquote follows, and
-        // a role right after one: a process parses one document, so every
-        // copy compiled is startup time each document of a build pays
-        for (text, compiled) in [
-            ("Hello.", vec![]),
-            ("*a* and :sup:`2` or ``b``: `c`.", vec![]),
-            ("``a``:sup:`2`", vec!["script"]),
-        ] {
-            let anchored = AnchoredPatterns::new();
-            let mut finders = Finders::new(text, &anchored);
-
-            // When
-            let mut from = 0;
-            while let Some((_, end, _)) = finders.earliest(text, from) {
-                from = end;
-            }
-
-            // Then
-            assert_eq!(anchored.compiled_kinds(), compiled, "{text}");
-        }
     }
 }

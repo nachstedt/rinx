@@ -1,5 +1,4 @@
-//! Per-role-type handlers for the C-only inline roles. Dispatched to from
-//! [`crate::inline::dispatch::handle_inline_match`].
+//! The C-only inline roles, whose text [`super::target`] reads.
 
 pub(crate) mod macro_;
 pub(crate) mod struct_;

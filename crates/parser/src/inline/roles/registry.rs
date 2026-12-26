@@ -11,9 +11,7 @@
 use rinx_ast::{InlineNode, Registry, RegistryTarget, RoleRefusal};
 
 use crate::explicit_title::split_optional_title;
-use crate::inline::backquotes::backquoted_text;
-use crate::inline::escapes::unescape;
-use crate::inline::regexes::REGISTRY_ROLE_REGEX;
+use crate::inline::escapes::{MarkedText, unescape};
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:pep:`, `:rfc:`, `:cve:` and `:cwe:`, the registry roles: one spec,
@@ -27,17 +25,19 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Link a PEP, an RFC, a CVE or a CWE by its number, and index it.",
 };
 
-/// Builds the `InlineNode` for a matched registry role.
+/// Builds the `InlineNode` for the role of `registry`, written as `source`.
 ///
 /// The target is unescaped before it is read, since Sphinx hands `int()` the
 /// text docutils already unescaped. A target its registry cannot link
 /// becomes an [`InlineNode::RefusedRole`] showing the role's source, which
 /// the whole-document pass reports at this role's span. There is no `!`
 /// form: Sphinx's roles have none, and `!8` is not a number.
-pub(crate) fn handle_registry_match(m_str: &str) -> InlineNode {
-    let caps = REGISTRY_ROLE_REGEX.captures(m_str).unwrap();
-    let registry = registry_named(&caps["role"]);
-    let (display, target) = split_optional_title(backquoted_text(m_str));
+pub(crate) fn handle_registry_role(
+    registry: Registry,
+    text: &MarkedText<'_>,
+    source: &MarkedText<'_>,
+) -> InlineNode {
+    let (display, target) = split_optional_title(text.marked());
     let target = unescape(&target);
     match RegistryTarget::parse(registry, &target) {
         Ok(target) => InlineNode::RegistryReference {
@@ -47,25 +47,18 @@ pub(crate) fn handle_registry_match(m_str: &str) -> InlineNode {
             span: None,
         },
         Err(_) => InlineNode::RefusedRole {
-            text: m_str.to_string(),
+            text: source.marked().to_string(),
             refusal: RoleRefusal::RegistryTarget { registry, target },
             span: None,
         },
     }
 }
 
-/// The registry whose role is named `name`, as [`REGISTRY_ROLE_REGEX`]
-/// captured it, in any letter case.
-fn registry_named(name: &str) -> Registry {
-    Registry::ALL
-        .into_iter()
-        .find(|registry| registry.role_name().eq_ignore_ascii_case(name))
-        .unwrap_or_else(|| unreachable!("the registry regex matched an unknown name {name:?}"))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inline::test_support::role_node;
+    use rinx_ast::Domain;
 
     #[test]
     fn test_spec_names_every_registry() {
@@ -95,27 +88,27 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_registry_match_reads_a_bare_number() {
+    fn test_handle_registry_role_reads_a_bare_number() {
         // Given / When
-        let node = handle_registry_match(":pep:`8`");
+        let node = role_node(":pep:`8`", Domain::Py);
 
         // Then
         assert_eq!(node, reference(Registry::Pep, "8", None));
     }
 
     #[test]
-    fn test_handle_registry_match_keeps_a_fragment_in_the_target() {
+    fn test_handle_registry_role_keeps_a_fragment_in_the_target() {
         // Given / When
-        let node = handle_registry_match(":rfc:`2324#section-2.3`");
+        let node = role_node(":rfc:`2324#section-2.3`", Domain::Py);
 
         // Then
         assert_eq!(node, reference(Registry::Rfc, "2324#section-2.3", None));
     }
 
     #[test]
-    fn test_handle_registry_match_splits_an_explicit_title() {
+    fn test_handle_registry_role_splits_an_explicit_title() {
         // Given / When
-        let node = handle_registry_match(":cwe:`Out-of-bounds Write <787>`");
+        let node = role_node(":cwe:`Out-of-bounds Write <787>`", Domain::Py);
 
         // Then
         assert_eq!(
@@ -125,45 +118,37 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_registry_match_reads_a_cve_identifier() {
+    fn test_handle_registry_role_reads_a_cve_identifier() {
         // Given / When
-        let node = handle_registry_match(":cve:`2024-3094`");
+        let node = role_node(":cve:`2024-3094`", Domain::Py);
 
         // Then
         assert_eq!(node, reference(Registry::Cve, "2024-3094", None));
     }
 
     #[test]
-    fn test_handle_registry_match_refuses_by_the_registry_rules() {
+    fn test_handle_registry_role_refuses_by_the_registry_rules() {
         // Given / When / Then — the target kept for the diagnostic
         assert_eq!(
-            handle_registry_match(":pep:`Style <abc>`"),
+            role_node(":pep:`Style <abc>`", Domain::Py),
             refused(":pep:`Style <abc>`", Registry::Pep, "abc")
         );
         assert_eq!(
-            handle_registry_match(":cve:`CVE-2024-3094`"),
+            role_node(":cve:`CVE-2024-3094`", Domain::Py),
             refused(":cve:`CVE-2024-3094`", Registry::Cve, "CVE-2024-3094")
         );
         assert_eq!(
-            handle_registry_match(":rfc:`HTTP`"),
+            role_node(":rfc:`HTTP`", Domain::Py),
             refused(":rfc:`HTTP`", Registry::Rfc, "HTTP")
         );
     }
 
     #[test]
-    fn test_handle_registry_match_has_no_bang_form() {
+    fn test_handle_registry_role_has_no_bang_form() {
         // Given / When
-        let node = handle_registry_match(":pep:`!8`");
+        let node = role_node(":pep:`!8`", Domain::Py);
 
         // Then
         assert!(matches!(node, InlineNode::RefusedRole { .. }), "{node:?}");
-    }
-
-    #[test]
-    fn test_registry_named_finds_each_registry() {
-        // Given / When / Then
-        for registry in Registry::ALL {
-            assert_eq!(registry_named(registry.role_name()), registry);
-        }
     }
 }

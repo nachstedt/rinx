@@ -1,13 +1,9 @@
-use regex::Captures;
-use rinx_ast::{Domain, InlineNode, ObjectType};
+use rinx_ast::Domain;
 
-use crate::inline::backquotes::backquoted_text;
-use crate::inline::regexes::{C_MEMBER_ROLE_REGEX, PY_DATA_ROLE_REGEX};
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
-use super::super::target::{parse_domain_object_target, written_domain};
-
-/// `py`'s `:data:`, also spelled `:const:`.
+/// `py`'s `:data:`, also spelled `:const:`: Sphinx has no `py:const`
+/// directive, so both name a [`rinx_ast::PyObjectType::Data`].
 pub(crate) const PY_SPEC: RoleSpec = RoleSpec {
     names: &["data", "const"],
     domains: &[Domain::Py],
@@ -15,7 +11,9 @@ pub(crate) const PY_SPEC: RoleSpec = RoleSpec {
     doc: "Reference a module-level variable or constant.",
 };
 
-/// `c`'s `:member:`, also spelled `:data:` and `:var:`.
+/// `c`'s `:member:`, also spelled `:data:` and `:var:`, which Sphinx's C
+/// domain documents as equivalent: all name a [`rinx_ast::CObjectType::Member`],
+/// so `:c:data:` and `:c:var:` link to the same definition.
 pub(crate) const C_SPEC: RoleSpec = RoleSpec {
     names: &["member", "data", "var"],
     domains: &[Domain::C],
@@ -23,54 +21,14 @@ pub(crate) const C_SPEC: RoleSpec = RoleSpec {
     doc: "Reference a C struct member or variable.",
 };
 
-/// Builds the `InlineNode` for a matched `:data:`/`:py:data:`/`:const:`/
-/// `:py:const:` role — or a bare `:data:` in a `c` document, which
-/// [`C_SPEC`] names too and the default domain decides — falling back to
-/// plain text if the role doesn't resolve for the given domain (`const` is
-/// Python-only). `data`/`const` resolve to the same
-/// [`rinx_ast::PyObjectType::Data`] in the `py` domain.
-pub(crate) fn handle_data_match(m_str: &str, default_domain: Domain) -> Option<InlineNode> {
-    data_reference(
-        &PY_DATA_ROLE_REGEX.captures(m_str).unwrap(),
-        m_str,
-        default_domain,
-    )
-}
-
-/// Builds the `InlineNode` for a matched `:member:`/`:c:member:`/
-/// `:c:data:`/`:var:`/`:c:var:` role, or `None` if the
-/// role doesn't resolve for the given domain (`var`/`member` are C-only).
-/// `data`/`var`/`member` all resolve to the same
-/// [`rinx_ast::CObjectType::Member`] in the `c` domain — matching real
-/// Sphinx's C domain docs, which describe `:c:member:`/`:c:data:`/`:c:var:`
-/// as equivalent role spellings — so e.g. `:c:data:` and `:c:var:` targeting
-/// the same name link to the same `.. c:member::`/`.. c:var::` definition.
-pub(crate) fn handle_member_match(m_str: &str, default_domain: Domain) -> Option<InlineNode> {
-    data_reference(
-        &C_MEMBER_ROLE_REGEX.captures(m_str).unwrap(),
-        m_str,
-        default_domain,
-    )
-}
-
-/// The reference the role `caps` matched in `m_str` makes: of the object type
-/// its name means in its domain, or `None` when that domain has no such role.
-fn data_reference(caps: &Captures<'_>, m_str: &str, default_domain: Domain) -> Option<InlineNode> {
-    let domain = written_domain(caps, default_domain);
-    let object_type = ObjectType::from_role_name(domain, &caps["role"].to_ascii_lowercase())?;
-    Some(parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type))
-}
-
 #[cfg(test)]
 mod tests {
-    use super::*;
-    use crate::context::ParseCtx;
-    use crate::inline::dispatch::handle_inline_match;
-    use rinx_ast::TargetSearchOrder;
+    use crate::inline::test_support::{domain_role_node, role_node};
+    use rinx_ast::{Domain, InlineNode, ObjectType, TargetSearchOrder};
 
     #[test]
-    fn test_handle_data_match_resolves_data_role() {
-        let result = handle_data_match(":data:`DEFAULT_TIMEOUT`", Domain::Py).unwrap();
+    fn test_handle_data_role_resolves_data_role() {
+        let result = domain_role_node(":data:`DEFAULT_TIMEOUT`", Domain::Py).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -85,18 +43,18 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_data_match_resolves_const_role_to_same_object_type_as_data() {
+    fn test_handle_data_role_resolves_const_role_to_same_object_type_as_data() {
         // Given — real Sphinx has no separate `py:const` directive; `:const:`
         // is just an alternate role spelling for a `py:data` object.
-        let data_result = handle_data_match(":data:`DEFAULT_TIMEOUT`", Domain::Py).unwrap();
-        let const_result = handle_data_match(":const:`DEFAULT_TIMEOUT`", Domain::Py).unwrap();
+        let data_result = domain_role_node(":data:`DEFAULT_TIMEOUT`", Domain::Py).unwrap();
+        let const_result = domain_role_node(":const:`DEFAULT_TIMEOUT`", Domain::Py).unwrap();
 
         // Then
         assert_eq!(data_result, const_result);
     }
     #[test]
-    fn test_handle_data_match_resolves_data_role_for_c_domain() {
-        let result = handle_data_match(":data:`Py_mod_exec`", Domain::C).unwrap();
+    fn test_handle_data_role_resolves_data_role_for_c_domain() {
+        let result = domain_role_node(":data:`Py_mod_exec`", Domain::C).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -111,52 +69,46 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_data_match_resolves_var_role_to_same_object_type_as_data_for_c_domain() {
+    fn test_handle_data_role_resolves_var_role_to_same_object_type_as_data_for_c_domain() {
         // Given — real Sphinx documents `:c:member:`/`:c:data:`/`:c:var:` as
         // equivalent role spellings for the same object.
-        let data_result = handle_data_match(":data:`errno`", Domain::C).unwrap();
-        let var_result = handle_member_match(":var:`errno`", Domain::C).unwrap();
+        let data_result = domain_role_node(":data:`errno`", Domain::C).unwrap();
+        let var_result = domain_role_node(":var:`errno`", Domain::C).unwrap();
 
         // Then
         assert_eq!(data_result, var_result);
     }
     #[test]
-    fn test_handle_data_match_resolves_member_role_to_same_object_type_as_data_for_c_domain() {
+    fn test_handle_data_role_resolves_member_role_to_same_object_type_as_data_for_c_domain() {
         // Given — `:c:member:` is the canonical spelling; `:c:data:`/`:c:var:`
         // are equivalent alternates.
-        let data_result = handle_data_match(":data:`count`", Domain::C).unwrap();
-        let member_result = handle_member_match(":member:`count`", Domain::C).unwrap();
+        let data_result = domain_role_node(":data:`count`", Domain::C).unwrap();
+        let member_result = domain_role_node(":member:`count`", Domain::C).unwrap();
 
         // Then
         assert_eq!(data_result, member_result);
     }
     #[test]
-    fn test_handle_data_match_answers_none_when_domain_lacks_member_role() {
+    fn test_handle_data_role_answers_none_when_domain_lacks_member_role() {
         // Given — `member` is C-only, so it doesn't resolve for `py`.
-        let result = handle_member_match(":member:`count`", Domain::Py);
+        let result = domain_role_node(":member:`count`", Domain::Py);
         assert_eq!(result, None);
     }
     #[test]
-    fn test_handle_data_match_answers_none_when_domain_lacks_const_role() {
+    fn test_handle_data_role_answers_none_when_domain_lacks_const_role() {
         // Given — `const` is Python-only, so it doesn't resolve for `c`.
-        let result = handle_data_match(":const:`DEFAULT_TIMEOUT`", Domain::C);
+        let result = domain_role_node(":const:`DEFAULT_TIMEOUT`", Domain::C);
         assert_eq!(result, None);
     }
     #[test]
-    fn test_handle_data_match_answers_none_when_domain_lacks_var_role() {
+    fn test_handle_data_role_answers_none_when_domain_lacks_var_role() {
         // Given — `var` is C-only, so it doesn't resolve for `py`.
-        let result = handle_member_match(":var:`errno`", Domain::Py);
+        let result = domain_role_node(":var:`errno`", Domain::Py);
         assert_eq!(result, None);
     }
     #[test]
-    fn test_handle_inline_match_data_variant_bare_uses_default_domain() {
-        let result = handle_inline_match(
-            "data",
-            ":data:`DEFAULT_TIMEOUT`",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+    fn test_handle_role_data_variant_bare_uses_default_domain() {
+        let result = role_node(":data:`DEFAULT_TIMEOUT`", Domain::Py);
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -171,14 +123,8 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_data_variant_const_spelling_explicit_py_domain() {
-        let result = handle_inline_match(
-            "data",
-            ":py:const:`DEFAULT_TIMEOUT`",
-            None,
-            Domain::C,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+    fn test_handle_role_data_variant_const_spelling_explicit_py_domain() {
+        let result = role_node(":py:const:`DEFAULT_TIMEOUT`", Domain::C);
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -193,14 +139,8 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_data_variant_bang_prefix_suppresses_link() {
-        let result = handle_inline_match(
-            "data",
-            ":data:`!SECRET_KEY`",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+    fn test_handle_role_data_variant_bang_prefix_suppresses_link() {
+        let result = role_node(":data:`!SECRET_KEY`", Domain::Py);
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -215,14 +155,8 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_data_variant_tilde_prefix_shortens_display() {
-        let result = handle_inline_match(
-            "data",
-            ":data:`~pkg.CONST`",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+    fn test_handle_role_data_variant_tilde_prefix_shortens_display() {
+        let result = role_node(":data:`~pkg.CONST`", Domain::Py);
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -237,33 +171,21 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_data_variant_is_refused_when_unresolvable() {
+    fn test_handle_role_data_variant_is_refused_when_unresolvable() {
         // Given — `data`/`const` roles are Python-only, so a bare `:const:`
         // role in a library whose default domain is `c` doesn't resolve.
-        let result = handle_inline_match(
-            "data",
-            ":const:`DEFAULT_TIMEOUT`",
-            None,
-            Domain::C,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+        let result = role_node(":const:`DEFAULT_TIMEOUT`", Domain::C);
         assert!(
             matches!(&result, InlineNode::RefusedRole { text, .. } if text == ":const:`DEFAULT_TIMEOUT`"),
             "{result:?}"
         );
     }
     #[test]
-    fn test_handle_inline_match_data_variant_explicit_c_domain() {
+    fn test_handle_role_data_variant_explicit_c_domain() {
         // Given — the confirmed docs/dev/known_bugs.md regression: `:c:data:` must
         // resolve with `domain = Some("c")`, not fall through to a truncated
         // bare `:data:` match with `domain = None`.
-        let result = handle_inline_match(
-            "member",
-            ":c:data:`Py_mod_exec`",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+        let result = role_node(":c:data:`Py_mod_exec`", Domain::Py);
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -278,14 +200,8 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_data_variant_var_spelling_explicit_c_domain() {
-        let result = handle_inline_match(
-            "member",
-            ":c:var:`errno`",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+    fn test_handle_role_data_variant_var_spelling_explicit_c_domain() {
+        let result = role_node(":c:var:`errno`", Domain::Py);
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -300,14 +216,8 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_data_variant_bare_role_uses_default_c_domain() {
-        let result = handle_inline_match(
-            "data",
-            ":data:`Py_tp_bases`",
-            None,
-            Domain::C,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+    fn test_handle_role_data_variant_bare_role_uses_default_c_domain() {
+        let result = role_node(":data:`Py_tp_bases`", Domain::C);
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -322,16 +232,10 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_data_variant_bare_var_is_refused_under_py_domain() {
+    fn test_handle_role_data_variant_bare_var_is_refused_under_py_domain() {
         // Given — `var` is C-only, so a bare `:var:` role in a library whose
         // default domain is `py` doesn't resolve.
-        let result = handle_inline_match(
-            "member",
-            ":var:`errno`",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+        let result = role_node(":var:`errno`", Domain::Py);
         assert!(
             matches!(&result, InlineNode::RefusedRole { text, .. } if text == ":var:`errno`"),
             "{result:?}"

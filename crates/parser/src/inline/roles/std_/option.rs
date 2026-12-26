@@ -1,7 +1,7 @@
 use rinx_ast::{Domain, InlineNode};
 
 use crate::explicit_title::split_display_and_target;
-use crate::inline::backquotes::backquoted_text;
+use crate::inline::escapes::MarkedText;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:option:`, also spelled `:std:option:`.
@@ -12,13 +12,11 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Reference a command-line option of a program.",
 };
 
-/// Builds the `InlineNode` for a matched `:option:` (or `:std:option:`)
+/// Builds the `InlineNode` for an `:option:` (or `:std:option:`)
 /// role. Unlike the `py`/`c` domain-object roles, `:option:` does no per-domain resolution —
-/// there is only one `std`-domain object type it can mean — so, unlike
-/// [`super::super::py::func::handle_func_match`] and friends, this takes no
-/// `default_domain` parameter.
-pub(crate) fn handle_option_match(m_str: &str) -> InlineNode {
-    let (display, target) = split_display_and_target(backquoted_text(m_str));
+/// there is only one `std`-domain object type it can mean.
+pub(crate) fn handle_option_role(text: &MarkedText<'_>) -> InlineNode {
+    let (display, target) = split_display_and_target(text.marked());
     InlineNode::OptionReference {
         display,
         target,
@@ -30,10 +28,11 @@ pub(crate) fn handle_option_match(m_str: &str) -> InlineNode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inline::test_support::role_node;
 
     #[test]
-    fn test_handle_option_match_basic() {
-        let result = handle_option_match(":option:`-m`");
+    fn test_handle_option_role_basic() {
+        let result = role_node(":option:`-m`", Domain::Py);
         assert_eq!(
             result,
             InlineNode::OptionReference {
@@ -45,8 +44,8 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_option_match_explicit_title_splits_display_from_target() {
-        let result = handle_option_match(":option:`the module flag <-m>`");
+    fn test_handle_option_role_explicit_title_splits_display_from_target() {
+        let result = role_node(":option:`the module flag <-m>`", Domain::Py);
         assert_eq!(
             result,
             InlineNode::OptionReference {

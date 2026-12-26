@@ -9,7 +9,7 @@
 
 use rinx_ast::InlineNode;
 
-use crate::inline::backquotes::backquoted_text;
+use crate::inline::escapes::MarkedText;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:title-reference:`, also spelled `:title:` and `:t:`. No `:external:`
@@ -21,28 +21,24 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Show the title of a work, in italics.",
 };
 
-/// Builds the `InlineNode` for a matched `:title-reference:`, `:title:` or
-/// `:t:` role.
-pub(crate) fn handle_title_reference_match(m_str: &str) -> InlineNode {
-    title_reference_node(backquoted_text(m_str))
-}
-
 /// The node a title — written with its role or as bare interpreted text —
 /// shows `text` as.
-pub(crate) fn title_reference_node(text: &str) -> InlineNode {
-    InlineNode::TitleReference(text.to_string())
+pub(crate) fn handle_title_reference_role(text: &MarkedText<'_>) -> InlineNode {
+    InlineNode::TitleReference(text.marked().to_string())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inline::test_support::role_node;
+    use rinx_ast::Domain;
 
     #[test]
-    fn test_handle_title_reference_match_reads_every_spelling() {
+    fn test_handle_title_reference_role_reads_every_spelling() {
         // Given / When / Then
         for role in [":title-reference:`Dune`", ":title:`Dune`", ":t:`Dune`"] {
             assert_eq!(
-                handle_title_reference_match(role),
+                role_node(role, Domain::Py),
                 InlineNode::TitleReference("Dune".to_string()),
                 "{role}"
             );

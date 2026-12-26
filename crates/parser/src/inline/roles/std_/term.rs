@@ -3,7 +3,7 @@
 use rinx_ast::{Domain, InlineNode, InventorySelector};
 
 use crate::explicit_title::split_display_and_target;
-use crate::inline::backquotes::backquoted_text;
+use crate::inline::escapes::MarkedText;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:term:`, also spelled `:std:term:`.
@@ -14,10 +14,10 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Link a term of a glossary.",
 };
 
-/// Builds the `InlineNode` for a matched `:term:` (or `:std:term:`) role. Whether a glossary
+/// Builds the `InlineNode` for a `:term:` (or `:std:term:`) role. Whether a glossary
 /// defines the term is decided while rendering.
-pub(crate) fn handle_term_match(m_str: &str) -> InlineNode {
-    let (display, term) = split_display_and_target(backquoted_text(m_str));
+pub(crate) fn handle_term_role(text: &MarkedText<'_>) -> InlineNode {
+    let (display, term) = split_display_and_target(text.marked());
     InlineNode::TermReference {
         display,
         term,
@@ -29,12 +29,13 @@ pub(crate) fn handle_term_match(m_str: &str) -> InlineNode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inline::test_support::role_node;
 
     #[test]
-    fn test_handle_term_match_splits_an_explicit_title_from_the_term() {
+    fn test_handle_term_role_splits_an_explicit_title_from_the_term() {
         // Given / When
-        let bare = handle_term_match(":term:`bytecode`");
-        let titled = handle_term_match(":std:term:`compiled code <bytecode>`");
+        let bare = role_node(":term:`bytecode`", Domain::Py);
+        let titled = role_node(":std:term:`compiled code <bytecode>`", Domain::Py);
 
         // Then
         assert_eq!(

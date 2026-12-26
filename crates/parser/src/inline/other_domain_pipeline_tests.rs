@@ -4,7 +4,7 @@
 
 use rinx_ast::{DiagnosticCode, Domain, InlineNode, ObjectType};
 
-use super::regexes::ROLES;
+use super::role_table::ROLES;
 use crate::{IgnoredRoles, ParseCtx, ParserConfig};
 
 /// The first paragraph's inline nodes and the reports of `input`, in a

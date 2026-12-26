@@ -8,7 +8,7 @@
 use rinx_ast::{Domain, InlineNode, InventorySelector};
 
 use crate::explicit_title::split_optional_title;
-use crate::inline::backquotes::backquoted_text;
+use crate::inline::escapes::MarkedText;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:doc:`, also spelled `:std:doc:`.
@@ -19,7 +19,7 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Link a document by its name.",
 };
 
-/// Builds the `InlineNode` for a matched `:doc:` (or `:std:doc:`) role.
+/// Builds the `InlineNode` for a `:doc:` (or `:std:doc:`) role.
 ///
 /// A leading `!` turns the reference into text that is never looked up, and
 /// — as Sphinx's `XRefRole` does it — that text is everything after the `!`,
@@ -27,8 +27,8 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// will not be a link. The target is otherwise kept as written, relative or
 /// `/`-absolute, because resolving it needs the referencing document's path,
 /// which the renderer has.
-pub(crate) fn handle_doc_match(m_str: &str) -> InlineNode {
-    let content = backquoted_text(m_str);
+pub(crate) fn handle_doc_role(text: &MarkedText<'_>) -> InlineNode {
+    let content = text.marked();
     if let Some(text) = content.strip_prefix('!') {
         return InlineNode::DocReference {
             display: None,
@@ -51,6 +51,7 @@ pub(crate) fn handle_doc_match(m_str: &str) -> InlineNode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inline::test_support::role_node;
 
     fn doc(display: Option<&str>, target: &str, link: bool) -> InlineNode {
         InlineNode::DocReference {
@@ -63,28 +64,28 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_doc_match_leaves_a_bare_target_untitled() {
+    fn test_handle_doc_role_leaves_a_bare_target_untitled() {
         // Given / When
-        let node = handle_doc_match(":doc:`guide/intro`");
+        let node = role_node(":doc:`guide/intro`", Domain::Py);
 
         // Then
         assert_eq!(node, doc(None, "guide/intro", true));
     }
 
     #[test]
-    fn test_handle_doc_match_splits_an_explicit_title() {
+    fn test_handle_doc_role_splits_an_explicit_title() {
         // Given / When
-        let node = handle_doc_match(":doc:`the introduction <../intro>`");
+        let node = role_node(":doc:`the introduction <../intro>`", Domain::Py);
 
         // Then
         assert_eq!(node, doc(Some("the introduction"), "../intro", true));
     }
 
     #[test]
-    fn test_handle_doc_match_turns_a_bang_prefix_into_unlinked_text() {
+    fn test_handle_doc_role_turns_a_bang_prefix_into_unlinked_text() {
         // Given / When
-        let bare = handle_doc_match(":doc:`!intro`");
-        let titled = handle_doc_match(":doc:`!Intro <intro>`");
+        let bare = role_node(":doc:`!intro`", Domain::Py);
+        let titled = role_node(":doc:`!Intro <intro>`", Domain::Py);
 
         // Then — Sphinx 9.1 shows `Intro <intro>` whole for the second
         assert_eq!(bare, doc(None, "intro", false));
@@ -92,19 +93,19 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_doc_match_accepts_the_std_domain_spelling() {
+    fn test_handle_doc_role_accepts_the_std_domain_spelling() {
         // Given / When
-        let node = handle_doc_match(":std:doc:`/index`");
+        let node = role_node(":std:doc:`/index`", Domain::Py);
 
         // Then
         assert_eq!(node, doc(None, "/index", true));
     }
 
     #[test]
-    fn test_handle_doc_match_keeps_a_tilde_in_the_target() {
+    fn test_handle_doc_role_keeps_a_tilde_in_the_target() {
         // Given — `~` is markup only to the domain-object roles
         // When
-        let node = handle_doc_match(":doc:`~intro`");
+        let node = role_node(":doc:`~intro`", Domain::Py);
 
         // Then
         assert_eq!(node, doc(None, "~intro", true));

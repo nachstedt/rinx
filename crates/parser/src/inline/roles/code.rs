@@ -10,7 +10,7 @@
 
 use rinx_ast::{InlineNode, ResolvedLanguage};
 
-use crate::inline::backquotes::backquoted_text;
+use crate::inline::escapes::MarkedText;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:code:`. No `:external:` prefix and no domain: it is markup, not a
@@ -23,11 +23,11 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Show inline code.",
 };
 
-/// Builds the `InlineNode` for a matched `:code:` role: unhighlighted, with
+/// Builds the `InlineNode` for a `:code:` role: unhighlighted, with
 /// no classes of its own.
-pub(crate) fn handle_code_match(m_str: &str) -> InlineNode {
+pub(crate) fn handle_code_role(text: &MarkedText<'_>) -> InlineNode {
     InlineNode::Code {
-        text: backquoted_text(m_str).to_string(),
+        text: text.marked().to_string(),
         language: ResolvedLanguage::None,
         classes: Vec::new(),
         span: None,
@@ -37,6 +37,8 @@ pub(crate) fn handle_code_match(m_str: &str) -> InlineNode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inline::test_support::role_node;
+    use rinx_ast::Domain;
 
     fn code(text: &str) -> InlineNode {
         InlineNode::Code {
@@ -48,27 +50,27 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_code_match_reads_the_text() {
+    fn test_handle_code_role_reads_the_text() {
         // Given / When
-        let result = handle_code_match(":code:`x = 1`");
+        let result = role_node(":code:`x = 1`", Domain::Py);
 
         // Then
         assert_eq!(result, code("x = 1"));
     }
 
     #[test]
-    fn test_handle_code_match_keeps_surrounding_whitespace() {
+    fn test_handle_code_role_keeps_surrounding_whitespace() {
         // Given code padded inside the backticks
-        let result = handle_code_match(":code:` x `");
+        let result = role_node(":code:` x `", Domain::Py);
 
         // Then every character between the backticks is content
         assert_eq!(result, code(" x "));
     }
 
     #[test]
-    fn test_handle_code_match_does_not_split_an_angle_bracket_as_a_title() {
+    fn test_handle_code_role_does_not_split_an_angle_bracket_as_a_title() {
         // Given code that looks like an explicit-title override
-        let result = handle_code_match(":code:`a <b>`");
+        let result = role_node(":code:`a <b>`", Domain::Py);
 
         // Then the whole thing is code
         assert_eq!(result, code("a <b>"));

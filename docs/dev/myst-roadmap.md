@@ -30,8 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1, #2.
-- **Next: #3, roles without RST spelling.**
+- **Done:** #1, #2, #3.
+- **Next: #4, directives without RST spelling.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -46,7 +46,7 @@ Steps 2 to 5 leave the HTML of both sites byte-identical.
 - ADR-054 and this file
 - Issues for footnotes (#708), field lists (#709) and `raw` (#710)
 
-### 2. Source formats and docnames ✅ (this pull request)
+### 2. Source formats and docnames ✅ (PR #713)
 
 - `SourceFormat` in `rinx_ast`: the format of a path, and its docname
 - It replaces the `.rst` checks in `toctree`, `analyzer`, `renderer` and `lsp`
@@ -56,10 +56,11 @@ Steps 2 to 5 leave the HTML of both sites byte-identical.
 - The index phase refuses `a.rst` beside `a.md`, naming both
   (`document.duplicate-name`)
 
-### 3. Roles without RST spelling
+### 3. Roles without RST spelling ✅ (this pull request)
 
-- `RoleInvocation`, built by the RST scanner and read by every handler in
-  `inline/roles/`, in place of regular expressions over ``:name:`text` ``
+- `RoleInvocation`, built by the RST scanner, in place of regular expressions
+  over ``:name:`text` `` in every handler in `inline/roles/`
+- `resolve_role` looks a name up in the role table, the schema and the document
 
 ### 4. Directives without RST spelling
 
@@ -139,6 +140,10 @@ written and reported, never dropped.
 ### 11. Roles, comments and `noqa`
 
 - All roles, through the twin test
+- A role's name follows MyST's grammar, `[a-zA-Z0-9_\-+:]+`: `resolve_role`
+  must not apply RST's, by which `a__b` finds no entity role
+- The lowering records a role's tokens and the ignored roles itself:
+  `record_inline_syntax` reads them off the RST markup
 - `% noqa: code`
 - Front matter as document metadata (`orphan`, …), and the YAML reader
 

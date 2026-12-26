@@ -13,7 +13,7 @@
 
 use rinx_ast::InlineNode;
 
-use crate::inline::backquotes::backquoted_text;
+use crate::inline::escapes::MarkedText;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:math:`, as the role table lists it.
@@ -32,27 +32,27 @@ pub(crate) const EQ_SPEC: RoleSpec = RoleSpec {
     doc: "Reference a labelled equation by its number.",
 };
 
-/// Builds the `InlineNode` for a matched `:math:` role.
+/// Builds the `InlineNode` for a `:math:` role.
 ///
 /// The LaTeX is taken verbatim — no trimming, no title split — because every
 /// character between the backticks is content. Escape markers are still
 /// present at this point and are turned back into backslashes later, by
 /// `unescape_node`'s verbatim branch.
-pub(crate) fn handle_math_match(m_str: &str) -> InlineNode {
+pub(crate) fn handle_math_role(text: &MarkedText<'_>) -> InlineNode {
     InlineNode::Math {
-        latex: backquoted_text(m_str).to_string(),
+        latex: text.marked().to_string(),
         span: None,
     }
 }
 
-/// Builds the `InlineNode` for a matched `:eq:` role.
+/// Builds the `InlineNode` for an `:eq:` role.
 ///
 /// The label *is* trimmed, unlike `:math:`'s LaTeX: it is an identifier being
 /// looked up, not content, and surrounding whitespace would silently break the
 /// lookup.
-pub(crate) fn handle_eq_match(m_str: &str) -> InlineNode {
+pub(crate) fn handle_eq_role(text: &MarkedText<'_>) -> InlineNode {
     InlineNode::EquationReference {
-        label: backquoted_text(m_str).trim().to_string(),
+        label: text.marked().trim().to_string(),
         span: None,
     }
 }
@@ -60,11 +60,13 @@ pub(crate) fn handle_eq_match(m_str: &str) -> InlineNode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inline::test_support::role_node;
+    use rinx_ast::Domain;
 
     #[test]
-    fn test_handle_math_match_keeps_latex_verbatim() {
+    fn test_handle_math_role_keeps_latex_verbatim() {
         // Given / When
-        let result = handle_math_match(r":math:`a^2 + b^2 = c^2`");
+        let result = role_node(r":math:`a^2 + b^2 = c^2`", Domain::Py);
 
         // Then
         assert_eq!(
@@ -77,10 +79,10 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_math_match_does_not_split_an_angle_bracket_as_a_title() {
+    fn test_handle_math_role_does_not_split_an_angle_bracket_as_a_title() {
         // Given LaTeX that looks like an explicit-title override but is an
         // inequality
-        let result = handle_math_match(r":math:`a <b>`");
+        let result = role_node(r":math:`a <b>`", Domain::Py);
 
         // Then the whole thing is kept as LaTeX
         assert_eq!(
@@ -93,9 +95,9 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_math_match_keeps_surrounding_whitespace() {
+    fn test_handle_math_role_keeps_surrounding_whitespace() {
         // Given LaTeX padded inside the backticks
-        let result = handle_math_match(r":math:` x `");
+        let result = role_node(r":math:` x `", Domain::Py);
 
         // Then it is preserved, since every character between backticks is content
         assert_eq!(
@@ -108,9 +110,9 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_eq_match_reads_the_label() {
+    fn test_handle_eq_role_reads_the_label() {
         // Given / When
-        let result = handle_eq_match(":eq:`euler`");
+        let result = role_node(":eq:`euler`", Domain::Py);
 
         // Then
         assert_eq!(
@@ -123,9 +125,9 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_eq_match_trims_the_label() {
+    fn test_handle_eq_role_trims_the_label() {
         // Given a label written with padding
-        let result = handle_eq_match(":eq:` euler `");
+        let result = role_node(":eq:` euler `", Domain::Py);
 
         // Then the lookup key is trimmed
         assert_eq!(

@@ -11,7 +11,7 @@
 use rinx_ast::{AssetUri, InlineNode};
 
 use crate::explicit_title::split_optional_title;
-use crate::inline::backquotes::backquoted_text;
+use crate::inline::escapes::MarkedText;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:download:`. No `:external:` prefix: it names a file this site serves,
@@ -23,14 +23,14 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Link a file of the project for download.",
 };
 
-/// Builds the `InlineNode` for a matched `:download:` role.
+/// Builds the `InlineNode` for a `:download:` role.
 ///
 /// A leading `!` turns the role into text that is neither linked nor copied,
 /// and — as Sphinx's `XRefRole` does it — that text is everything after the
 /// `!`. The target is otherwise kept as written, relative or `/`-absolute,
 /// because resolving it needs the referencing document's path.
-pub(crate) fn handle_download_match(m_str: &str) -> InlineNode {
-    let content = backquoted_text(m_str);
+pub(crate) fn handle_download_role(text: &MarkedText<'_>) -> InlineNode {
+    let content = text.marked();
     if let Some(text) = content.strip_prefix('!') {
         return InlineNode::DownloadReference {
             display: None,
@@ -51,6 +51,8 @@ pub(crate) fn handle_download_match(m_str: &str) -> InlineNode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inline::test_support::role_node;
+    use rinx_ast::Domain;
 
     fn download(display: Option<&str>, target: &str, link: bool) -> InlineNode {
         InlineNode::DownloadReference {
@@ -62,36 +64,36 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_download_match_leaves_a_bare_target_untitled() {
+    fn test_handle_download_role_leaves_a_bare_target_untitled() {
         // Given / When
-        let node = handle_download_match(":download:`data/sample.csv`");
+        let node = role_node(":download:`data/sample.csv`", Domain::Py);
 
         // Then
         assert_eq!(node, download(None, "data/sample.csv", true));
     }
 
     #[test]
-    fn test_handle_download_match_splits_an_explicit_title() {
+    fn test_handle_download_role_splits_an_explicit_title() {
         // Given / When
-        let node = handle_download_match(":download:`the data <../data/sample.csv>`");
+        let node = role_node(":download:`the data <../data/sample.csv>`", Domain::Py);
 
         // Then
         assert_eq!(node, download(Some("the data"), "../data/sample.csv", true));
     }
 
     #[test]
-    fn test_handle_download_match_keeps_a_source_root_path_as_written() {
+    fn test_handle_download_role_keeps_a_source_root_path_as_written() {
         // Given / When
-        let node = handle_download_match(":download:`/examples/data/sample.csv`");
+        let node = role_node(":download:`/examples/data/sample.csv`", Domain::Py);
 
         // Then
         assert_eq!(node, download(None, "/examples/data/sample.csv", true));
     }
 
     #[test]
-    fn test_handle_download_match_reads_a_url_as_external() {
+    fn test_handle_download_role_reads_a_url_as_external() {
         // Given / When
-        let node = handle_download_match(":download:`https://example.com/tool.zip`");
+        let node = role_node(":download:`https://example.com/tool.zip`", Domain::Py);
 
         // Then
         assert!(matches!(
@@ -105,10 +107,10 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_download_match_turns_a_bang_prefix_into_unlinked_text() {
+    fn test_handle_download_role_turns_a_bang_prefix_into_unlinked_text() {
         // Given / When
-        let bare = handle_download_match(":download:`!sample.csv`");
-        let titled = handle_download_match(":download:`!Data <sample.csv>`");
+        let bare = role_node(":download:`!sample.csv`", Domain::Py);
+        let titled = role_node(":download:`!Data <sample.csv>`", Domain::Py);
 
         // Then — the whole text after the `!`, as for `:doc:`
         assert_eq!(bare, download(None, "sample.csv", false));

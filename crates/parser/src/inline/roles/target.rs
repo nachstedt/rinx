@@ -1,21 +1,12 @@
 use crate::ParserConfig;
 use crate::explicit_title::split_explicit_title;
-use crate::inline::escapes::unescape;
-use regex::Captures;
+use crate::inline::escapes::MarkedText;
 use rinx_ast::{Domain, InlineNode, ObjectType, TargetSearchOrder};
-
-/// The domain the role `caps` matched is qualified with, in any letter case, or
-/// `default_domain` when it is written bare.
-pub(super) fn written_domain(caps: &Captures<'_>, default_domain: Domain) -> Domain {
-    caps.name("domain")
-        .and_then(|written| written.as_str().to_ascii_lowercase().parse().ok())
-        .unwrap_or(default_domain)
-}
 
 /// The name/display/link-behavior of a domain-object role target, after
 /// stripping the optional `!` (suppress link), `~` (shorten display to the
 /// last dotted component) and `.` (search the enclosing scope first) prefixes.
-pub(super) struct DomainObjectTarget {
+pub(in crate::inline) struct DomainObjectTarget {
     pub(super) name: String,
     pub(super) display: String,
     pub(super) link: bool,
@@ -24,9 +15,9 @@ pub(super) struct DomainObjectTarget {
 
 impl DomainObjectTarget {
     /// Builds the reference node for this target under `object_type`. Every
-    /// role handler ends this way, so the node's shape is spelled out once
+    /// such role ends this way, so the node's shape is spelled out once
     /// here rather than once per role.
-    pub(super) fn into_inline_node(self, object_type: ObjectType) -> InlineNode {
+    pub(in crate::inline) fn into_inline_node(self, object_type: ObjectType) -> InlineNode {
         InlineNode::DomainObjectReference {
             object_type,
             name: self.name,
@@ -70,8 +61,11 @@ impl DomainObjectTarget {
 /// it but with different strictness, which is why `domain` has to be known
 /// here; see [`strip_trailing_call_parens`]. A `!`-suppressed target is
 /// excluded along with everything else, since it is never looked up.
-pub(super) fn parse_domain_object_target(raw: &str, domain: Domain) -> DomainObjectTarget {
-    parse_target_titled_with(raw, domain, str::to_string)
+pub(in crate::inline) fn parse_domain_object_target(
+    text: &MarkedText<'_>,
+    domain: Domain,
+) -> DomainObjectTarget {
+    parse_target_titled_with(text, domain, str::to_string)
 }
 
 /// Parses the target of a role naming something to call, `:func:` or `:meth:`,
@@ -81,12 +75,12 @@ pub(super) fn parse_domain_object_target(raw: &str, domain: Domain) -> DomainObj
 /// `()` counts for a section's id or a glossary term made of the text.
 ///
 /// Behind a `!` even `title <target>` gets it: Sphinx shows all of that text.
-pub(super) fn parse_callable_target(
-    raw: &str,
+pub(in crate::inline) fn parse_callable_target(
+    text: &MarkedText<'_>,
     domain: Domain,
     config: &ParserConfig,
 ) -> DomainObjectTarget {
-    parse_target_titled_with(raw, domain, |name| {
+    parse_target_titled_with(text, domain, |name| {
         let bare = name.strip_suffix("()").unwrap_or(name);
         if config.add_function_parentheses {
             format!("{bare}()")
@@ -99,7 +93,7 @@ pub(super) fn parse_callable_target(
 /// Parses a target whose display, where the author gave it no title, is
 /// `title_of` the name otherwise shown.
 fn parse_target_titled_with(
-    raw: &str,
+    text: &MarkedText<'_>,
     domain: Domain,
     title_of: impl Fn(&str) -> String,
 ) -> DomainObjectTarget {
@@ -109,7 +103,7 @@ fn parse_target_titled_with(
     // target, and a `\~` genuinely does act as the shorten sigil. Matching on
     // the escaped form and un-escaping here (rather than earlier) is what
     // keeps an escaped backtick from ending the role's content too soon.
-    let unescaped = unescape(raw);
+    let unescaped = text.unescaped();
     let raw = unescaped.as_str();
 
     if let Some(name) = raw.strip_prefix('!') {
@@ -200,9 +194,8 @@ pub(super) fn strip_trailing_call_parens(name: &str, domain: Domain) -> &str {
         Domain::Py if head.ends_with(char::is_whitespace) => return name,
         Domain::Py => head,
         // Only ever reached via a role's explicit `py:`/`c:` prefix or
-        // `default_domain` — the role regexes never capture `std` as an
-        // explicit prefix, and `default_domain` is restricted to `py`/`c` at
-        // the CLI/Bazel-attribute boundary (`parse_default_domain_flag`,
+        // `default_domain` — no such role takes `std` as an explicit prefix,
+        // and `default_domain` is restricted to `py`/`c` at the CLI/Bazel-attribute boundary (`parse_default_domain_flag`,
         // `rules/library.bzl`'s `values = ["py", "c"]`) precisely because
         // other bare-role code paths make the same assumption. `:option:`
         // (the one `std`-domain role) has its own `InlineNode::OptionReference`
@@ -215,41 +208,39 @@ pub(super) fn strip_trailing_call_parens(name: &str, domain: Domain) -> &str {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inline::escapes::EscapedText;
     use rinx_ast::TargetSearchOrder;
 
-    /// Escapes `raw` the way `parse_inline_text` does before any of the
-    /// helpers below see it, so a unit test exercises the form those helpers
-    /// are actually handed rather than a raw backslash they never meet.
-    fn escaped(raw: &str) -> String {
-        crate::inline::escapes::EscapedText::new(raw)
-            .as_str()
-            .to_string()
+    /// The target read from `raw`, a role's text as RST writes it.
+    fn target(raw: &str, domain: Domain) -> DomainObjectTarget {
+        let escaped = EscapedText::new(raw);
+        parse_domain_object_target(&escaped.slice(0..raw.len()), domain)
     }
 
     #[test]
     fn test_parse_domain_object_target_plain_name() {
-        let target = parse_domain_object_target("foo", Domain::Py);
+        let target = target("foo", Domain::Py);
         assert_eq!(target.name, "foo");
         assert_eq!(target.display, "foo");
         assert!(target.link);
     }
     #[test]
     fn test_parse_domain_object_target_bang_prefix_suppresses_link() {
-        let target = parse_domain_object_target("!foo", Domain::Py);
+        let target = target("!foo", Domain::Py);
         assert_eq!(target.name, "foo");
         assert_eq!(target.display, "foo");
         assert!(!target.link);
     }
     #[test]
     fn test_parse_domain_object_target_tilde_prefix_shortens_dotted_name() {
-        let target = parse_domain_object_target("~pkg.mod.foo", Domain::Py);
+        let target = target("~pkg.mod.foo", Domain::Py);
         assert_eq!(target.name, "pkg.mod.foo");
         assert_eq!(target.display, "foo");
         assert!(target.link);
     }
     #[test]
     fn test_parse_domain_object_target_tilde_prefix_on_bare_name_is_a_no_op() {
-        let target = parse_domain_object_target("~foo", Domain::Py);
+        let target = target("~foo", Domain::Py);
         assert_eq!(target.name, "foo");
         assert_eq!(target.display, "foo");
         assert!(target.link);
@@ -258,7 +249,7 @@ mod tests {
     #[test]
     fn test_parse_domain_object_target_plain_name_searches_least_qualified_first() {
         // Given / When — no leading dot, Sphinx's default order.
-        let target = parse_domain_object_target("open", Domain::Py);
+        let target = target("open", Domain::Py);
 
         // Then
         assert_eq!(target.search_order, TargetSearchOrder::LeastQualifiedFirst);
@@ -266,7 +257,7 @@ mod tests {
     #[test]
     fn test_parse_domain_object_target_dot_prefix_reverses_search_order() {
         // Given / When — the `:py:func:`.open`` form from the Sphinx docs.
-        let target = parse_domain_object_target(".open", Domain::Py);
+        let target = target(".open", Domain::Py);
 
         // Then — the dot is markup: it drives the order and is shown to
         // nobody.
@@ -279,7 +270,7 @@ mod tests {
     fn test_parse_domain_object_target_dot_prefix_keeps_inner_dots() {
         // Given / When — only the *leading* dot is a modifier; the ones
         // inside the name are what make it dotted at all.
-        let target = parse_domain_object_target(".datetime.strptime", Domain::Py);
+        let target = target(".datetime.strptime", Domain::Py);
 
         // Then
         assert_eq!(target.name, "datetime.strptime");
@@ -290,7 +281,7 @@ mod tests {
     fn test_parse_domain_object_target_strips_every_leading_dot() {
         // Given / When — degenerate input; an empty leading segment can
         // never match an index key, so no dot may survive.
-        let target = parse_domain_object_target("..foo", Domain::Py);
+        let target = target("..foo", Domain::Py);
 
         // Then
         assert_eq!(target.name, "foo");
@@ -301,7 +292,7 @@ mod tests {
     fn test_parse_domain_object_target_combines_tilde_and_dot_prefixes() {
         // Given / When — `~` shortens the display, `.` reverses the search
         // order, and they compose in that written order.
-        let target = parse_domain_object_target("~.pkg.mod.foo", Domain::Py);
+        let target = target("~.pkg.mod.foo", Domain::Py);
 
         // Then
         assert_eq!(target.name, "pkg.mod.foo");
@@ -313,7 +304,7 @@ mod tests {
     fn test_parse_domain_object_target_bang_prefix_shows_remaining_prefixes_verbatim() {
         // Given / When — real Sphinx turns a `!` target into a plain literal
         // before it ever looks at `~`/`.`, so those are just text here.
-        let target = parse_domain_object_target("!.foo", Domain::Py);
+        let target = target("!.foo", Domain::Py);
 
         // Then
         assert_eq!(target.name, ".foo");
@@ -324,7 +315,7 @@ mod tests {
     #[test]
     fn test_parse_domain_object_target_explicit_title_splits_display_from_target() {
         // Given / When — Sphinx's `Display text <target>` syntax.
-        let target = parse_domain_object_target("spawn text <spawnl>", Domain::Py);
+        let target = target("spawn text <spawnl>", Domain::Py);
 
         // Then
         assert_eq!(target.name, "spawnl");
@@ -336,7 +327,7 @@ mod tests {
         // Given / When — the confirmed docs/dev/known_bugs.md example:
         // `:func:`spawn\* <spawnl>`` displays "spawn*", resolves "spawnl".
         // The role content arrives escaped, as it does from `parse_inline_text`.
-        let target = parse_domain_object_target(&escaped(r"spawn\* <spawnl>"), Domain::Py);
+        let target = target(r"spawn\* <spawnl>", Domain::Py);
 
         // Then
         assert_eq!(target.name, "spawnl");
@@ -346,7 +337,7 @@ mod tests {
     fn test_parse_domain_object_target_explicit_title_keeps_dotted_target_unshortened() {
         // Given / When — an explicit title is given, so `name`'s dots are
         // never used to shorten the display (there's nothing to shorten).
-        let target = parse_domain_object_target("compat32 <email.policy.Compat32>", Domain::Py);
+        let target = target("compat32 <email.policy.Compat32>", Domain::Py);
 
         // Then
         assert_eq!(target.name, "email.policy.Compat32");
@@ -356,7 +347,7 @@ mod tests {
     fn test_parse_domain_object_target_explicit_title_overrides_tilde_shortening() {
         // Given / When — `~` still strips from the target for `name`, but
         // the explicit title always wins for `display`.
-        let target = parse_domain_object_target("Custom <~pkg.mod.foo>", Domain::Py);
+        let target = target("Custom <~pkg.mod.foo>", Domain::Py);
 
         // Then
         assert_eq!(target.name, "pkg.mod.foo");
@@ -371,7 +362,7 @@ mod tests {
                 add_function_parentheses,
                 ..ParserConfig::default()
             };
-            parse_callable_target(raw, Domain::Py, &config).display
+            parse_callable_target(&MarkedText::verbatim(raw), Domain::Py, &config).display
         })
     }
     #[test]
@@ -411,7 +402,11 @@ mod tests {
     #[test]
     fn test_parse_callable_target_adds_nothing_to_the_name_looked_up() {
         // Given / When
-        let target = parse_callable_target("~pkg.foo", Domain::Py, ParserConfig::empty_ref());
+        let target = parse_callable_target(
+            &MarkedText::verbatim("~pkg.foo"),
+            Domain::Py,
+            ParserConfig::empty_ref(),
+        );
 
         // Then
         assert_eq!(target.name, "pkg.foo");
@@ -504,7 +499,7 @@ mod tests {
         // Given / When — the bug's own reproducer: :c:func:`Py_TYPE()`
         // must reach the plain `.. c:function:: ... Py_TYPE(...)`
         // declaration.
-        let target = parse_domain_object_target("Py_TYPE()", Domain::C);
+        let target = target("Py_TYPE()", Domain::C);
 
         // Then — the parens are markup for the reader, not part of the key.
         assert_eq!(target.name, "Py_TYPE");
@@ -515,7 +510,7 @@ mod tests {
     fn test_parse_domain_object_target_call_parens_survive_tilde_shortening() {
         // Given / When — `~` shortens the *display*, which still has to end
         // in the parens the author wrote.
-        let target = parse_domain_object_target("~pkg.mod.foo()", Domain::Py);
+        let target = target("~pkg.mod.foo()", Domain::Py);
 
         // Then
         assert_eq!(target.name, "pkg.mod.foo");
@@ -526,7 +521,7 @@ mod tests {
         // Given / When — the two sigils sit at opposite ends and are
         // independent: the dot picks the search order, the parens are
         // display-only.
-        let target = parse_domain_object_target(".open()", Domain::Py);
+        let target = target(".open()", Domain::Py);
 
         // Then
         assert_eq!(target.name, "open");
@@ -538,7 +533,7 @@ mod tests {
         // Given / When — `!` short-circuits before any target processing in
         // Sphinx's `XRefRole.run`, and the target is never looked up, so
         // there is nothing to strip them *for*.
-        let target = parse_domain_object_target("!foo()", Domain::Py);
+        let target = target("!foo()", Domain::Py);
 
         // Then
         assert_eq!(target.name, "foo()");
@@ -549,7 +544,7 @@ mod tests {
     fn test_parse_domain_object_target_explicit_title_keeps_its_own_parens_out_of_it() {
         // Given / When — the strip applies to the target inside the angle
         // brackets; the title is whatever the author wrote.
-        let target = parse_domain_object_target("the type getter <Py_TYPE()>", Domain::C);
+        let target = target("the type getter <Py_TYPE()>", Domain::C);
 
         // Then
         assert_eq!(target.name, "Py_TYPE");
@@ -560,7 +555,7 @@ mod tests {
         // Given / When — docutils un-escapes interpreted text before the role
         // ever sees it, so `foo\(\)` reaches Sphinx as `foo()` and strips
         // like any other call-shaped target.
-        let target = parse_domain_object_target(&escaped(r"foo\(\)"), Domain::Py);
+        let target = target(r"foo\(\)", Domain::Py);
 
         // Then
         assert_eq!(target.name, "foo");

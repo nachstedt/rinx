@@ -7,8 +7,7 @@
 
 use rinx_ast::{DocutilsPepNumber, InlineNode, RoleRefusal};
 
-use crate::inline::backquotes::backquoted_text;
-use crate::inline::escapes::unescape;
+use crate::inline::escapes::MarkedText;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// docutils' `:pep-reference:`, `:pep:`'s plain sibling. No `:external:`
@@ -20,18 +19,21 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Link a PEP by its number, without indexing it.",
 };
 
-/// Builds the `InlineNode` for a matched `:pep-reference:` role.
+/// Builds the `InlineNode` for a `:pep-reference:` role.
 ///
 /// The whole target is the number, unescaped first as docutils does before
 /// handing it to `int()`: there is no `Title <8>` form, so such a target is
 /// refused like any other text that is not a number from 0 to 9999, and
 /// becomes an [`InlineNode::RefusedRole`] showing the role's source.
-pub(crate) fn handle_pep_reference_match(m_str: &str) -> InlineNode {
-    let target = unescape(backquoted_text(m_str));
+pub(crate) fn handle_pep_reference_role(
+    text: &MarkedText<'_>,
+    source: &MarkedText<'_>,
+) -> InlineNode {
+    let target = text.unescaped();
     match DocutilsPepNumber::parse(&target) {
         Ok(number) => InlineNode::DocutilsPepReference { number, span: None },
         Err(_) => InlineNode::RefusedRole {
-            text: m_str.to_string(),
+            text: source.marked().to_string(),
             refusal: RoleRefusal::DocutilsPepNumber { target },
             span: None,
         },
@@ -41,6 +43,8 @@ pub(crate) fn handle_pep_reference_match(m_str: &str) -> InlineNode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inline::test_support::role_node;
+    use rinx_ast::Domain;
 
     fn refused(text: &str, target: &str) -> InlineNode {
         InlineNode::RefusedRole {
@@ -53,9 +57,9 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_pep_reference_match_reads_a_number() {
+    fn test_handle_pep_reference_role_reads_a_number() {
         // Given / When
-        let node = handle_pep_reference_match(":pep-reference:`08`");
+        let node = role_node(":pep-reference:`08`", Domain::Py);
 
         // Then
         assert_eq!(
@@ -68,27 +72,27 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_pep_reference_match_refuses_an_explicit_title() {
+    fn test_handle_pep_reference_role_refuses_an_explicit_title() {
         // Given / When
-        let node = handle_pep_reference_match(":pep-reference:`Style <8>`");
+        let node = role_node(":pep-reference:`Style <8>`", Domain::Py);
 
         // Then
         assert_eq!(node, refused(":pep-reference:`Style <8>`", "Style <8>"));
     }
 
     #[test]
-    fn test_handle_pep_reference_match_refuses_a_fragment() {
+    fn test_handle_pep_reference_role_refuses_a_fragment() {
         // Given / When
-        let node = handle_pep_reference_match(":pep-reference:`8#naming`");
+        let node = role_node(":pep-reference:`8#naming`", Domain::Py);
 
         // Then
         assert_eq!(node, refused(":pep-reference:`8#naming`", "8#naming"));
     }
 
     #[test]
-    fn test_handle_pep_reference_match_refuses_a_number_out_of_range() {
+    fn test_handle_pep_reference_role_refuses_a_number_out_of_range() {
         // Given / When
-        let node = handle_pep_reference_match(":pep-reference:`10000`");
+        let node = role_node(":pep-reference:`10000`", Domain::Py);
 
         // Then
         assert_eq!(node, refused(":pep-reference:`10000`", "10000"));

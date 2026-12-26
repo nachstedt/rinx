@@ -261,25 +261,6 @@ should have its own unit test) is only exercised indirectly through
 full-document `render()` tests, and is exactly the function with the bug in
 finding #7.
 
-### 26. Role-dispatch `.captures(m_str).unwrap()` calls document their safety invariant inconsistently
-`crates/parser/src/inline.rs:146, 167, 193, 221, 225, 232, 250, 265, 273, 285`
-— ten call sites re-match `m_str` against the same regex that already found
-it in `parse_inline_text`'s `kind`-tagged dispatch (`"func"` →
-`FUNC_ROLE_REGEX`, `"ref"` → `REF_REGEX`, etc.), then bare-`.unwrap()` the
-resulting `Option<Captures>`. This can't panic today — the `kind` tag is
-always paired with the regex that produced `m_str` — but that's an implicit
-invariant enforced by convention across ~10 separate branches, not by the
-type system, and none of the ten sites say so. Contrast with
-`handle_func_match` two lines below one of them (line 154 in the same file),
-which documents an analogous guaranteed-safe unwrap explicitly: `.expect("every
-domain defines a 'func' role")`. A future contributor adding an eleventh
-role/regex pair and mismatching the `kind` string would get a bare "unwrap on
-a `None` value" panic with no hint that the real bug is a tag/regex mismatch.
-
-**Fix:** replace the ten bare `.unwrap()`s with `.expect("kind dispatch
-guarantees this regex already matched m_str")` (or equivalent), matching the
-self-documenting convention already used at line 154.
-
 ## Nit
 
 ### 27. `merge`'s glossary loop does a `get` then an unconditional `insert`

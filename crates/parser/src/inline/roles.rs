@@ -1,11 +1,13 @@
-//! Per-domain-family role handlers dispatched to from
-//! [`super::handle_inline_match`]: the Python-only roles (`:func:`/`:mod:`/
-//! `:data:`/`:meth:`/`:class:`/`:attr:`/`:exc:`), the C-only roles
-//! (`:macro:`/`:struct:`/`:union:`/`:type:`), and the `std`-domain roles
-//! naming a target of their own kind (`:ref:`/`:term:`/`:option:`/
-//! `:program:`), plus the domain-agnostic target-parsing logic shared by all
-//! of them. Each handler's module also holds its role's [`spec::RoleSpec`],
-//! the data `super::regexes` builds its pattern from and completion lists.
+//! The roles, one module each: a role's [`spec::RoleSpec`], the data
+//! `super::role_table` finds it by and completion lists, and its handler,
+//! which [`super::dispatch::handle_role`] calls. A handler is given the text of
+//! the role, never its markup.
+//!
+//! The Python-only roles (`:func:`/`:mod:`/`:data:`/`:meth:`/`:class:`/
+//! `:attr:`/`:exc:`) and the C-only ones (`:macro:`/`:struct:`/`:union:`/
+//! `:type:`) differ in the object type their name means only, so [`target`]
+//! reads the text of them all. The `std`-domain roles name a target of their
+//! own kind (`:ref:`/`:term:`/`:option:`/`:program:`).
 //!
 //! [`math`], [`code`], [`script`], [`title_reference`], [`custom`], [`any`],
 //! [`doc`], [`download`], [`registry`], [`pep_reference`], [`rfc_reference`]

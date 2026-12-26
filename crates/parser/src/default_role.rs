@@ -9,7 +9,7 @@
 use std::fmt;
 
 use crate::context::ParseCtx;
-use crate::inline::{find_role_kind, meant_role_question};
+use crate::inline::{is_known_role, is_title_reference_role, meant_role_question};
 
 /// A role a bare `` `text` `` is read as, already known to this build.
 ///
@@ -63,12 +63,14 @@ impl DefaultRole {
     ///
     /// [`UnknownRole`] when no role answers to `name`.
     pub fn parse(name: &str, ctx: &ParseCtx<'_>) -> Result<Self, UnknownRole> {
-        match find_role_kind(name, ctx) {
-            None => Err(UnknownRole {
+        if is_title_reference_role(name, ctx) {
+            Ok(Self::TITLE_REFERENCE)
+        } else if is_known_role(name, ctx) {
+            Ok(Self(Kind::Role(name.to_string())))
+        } else {
+            Err(UnknownRole {
                 name: name.to_string(),
-            }),
-            Some("title-reference") => Ok(Self::TITLE_REFERENCE),
-            Some(_) => Ok(Self(Kind::Role(name.to_string()))),
+            })
         }
     }
 

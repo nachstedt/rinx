@@ -1,10 +1,6 @@
-use rinx_ast::{Domain, InlineNode, ObjectType};
+use rinx_ast::Domain;
 
-use crate::inline::backquotes::backquoted_text;
-use crate::inline::regexes::CLASS_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
-
-use super::super::target::{parse_domain_object_target, written_domain};
 
 /// The role this module reads, as the role table lists it.
 pub(crate) const SPEC: RoleSpec = RoleSpec {
@@ -14,24 +10,14 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Reference a Python class.",
 };
 
-/// Builds the `InlineNode` for a matched `:class:`/`:py:class:` role, or
-/// `None` if the role doesn't resolve for the given domain
-/// (`class` is Python-only, like `mod`/`data`/`meth`).
-pub(crate) fn handle_class_match(m_str: &str, default_domain: Domain) -> Option<InlineNode> {
-    let caps = CLASS_ROLE_REGEX.captures(m_str).unwrap();
-    let domain = written_domain(&caps, default_domain);
-    let object_type = ObjectType::from_role_name(domain, "class")?;
-    Some(parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type))
-}
-
 #[cfg(test)]
 mod tests {
-    use super::*;
-    use rinx_ast::TargetSearchOrder;
+    use crate::inline::test_support::domain_role_node;
+    use rinx_ast::{Domain, InlineNode, ObjectType, TargetSearchOrder};
 
     #[test]
-    fn test_handle_class_match_resolves_class_role() {
-        let result = handle_class_match(":class:`Greeter`", Domain::Py).unwrap();
+    fn test_handle_class_role_resolves_class_role() {
+        let result = domain_role_node(":class:`Greeter`", Domain::Py).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -46,8 +32,8 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_class_match_answers_none_when_domain_lacks_class_role() {
-        let result = handle_class_match(":class:`Greeter`", Domain::C);
+    fn test_handle_class_role_answers_none_when_domain_lacks_class_role() {
+        let result = domain_role_node(":class:`Greeter`", Domain::C);
         assert_eq!(result, None);
     }
 }

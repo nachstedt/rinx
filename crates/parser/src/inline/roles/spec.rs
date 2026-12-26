@@ -3,11 +3,9 @@
 //!
 //! A leaf, as `directives/spec/vocabulary.rs` is for directives: it names no
 //! role, so every role module builds its spec from it beside its handler, and
-//! which roles exist is the table's to say (`inline/regexes.rs`'s `ROLES`).
-//! It says nothing about how a role is written down either — the
-//! ``:name:`text` `` pattern each spec is matched by is built from it in
-//! `inline/regexes.rs` — so a reader of another syntax could name the same
-//! roles.
+//! which roles exist is the table's to say (`inline/role_table.rs`'s `ROLES`).
+//! It says nothing about how a role is written down either, so a reader of
+//! another syntax names the same roles.
 
 use rinx_ast::Domain;
 
@@ -46,7 +44,7 @@ pub enum ExternalPrefix {
 }
 
 impl ExternalPrefix {
-    /// Whether the role's pattern reads the prefix.
+    /// Whether the role's name is read with the prefix.
     #[must_use]
     pub const fn is_read(self) -> bool {
         !matches!(self, Self::Unread)

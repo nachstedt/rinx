@@ -124,6 +124,17 @@ impl ObjectType {
         }
     }
 
+    /// Whether an object of this type is something to call, whose role shows
+    /// the name with a `()` after it.
+    #[must_use]
+    pub const fn is_callable(&self) -> bool {
+        matches!(
+            self,
+            Self::Py(PyObjectType::Function | PyObjectType::Method)
+                | Self::C(CObjectType::Function)
+        )
+    }
+
     /// Parses a role-style abbreviation (e.g. `"func"` from `:func:`) within
     /// a known domain. Roles use different (often abbreviated) names than
     /// their directive counterparts, matching real Sphinx. Note `"data"` and
@@ -758,6 +769,19 @@ mod tests {
         for object_type in ALL_OBJECT_TYPES {
             assert_listed_in_all_object_types(*object_type);
         }
+    }
+
+    #[test]
+    fn test_is_callable_is_true_of_functions_and_methods_only() {
+        // Given / When
+        let callable: Vec<_> = ALL_OBJECT_TYPES
+            .iter()
+            .filter(|object_type| object_type.is_callable())
+            .map(ObjectType::domain_qualified_str)
+            .collect();
+
+        // Then
+        assert_eq!(callable, ["py:function", "py:method", "c:function"]);
     }
 
     #[test]
