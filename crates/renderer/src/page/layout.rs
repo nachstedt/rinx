@@ -5,6 +5,7 @@ use crate::nav::{PageLink, ResolvedNavEntry, SidebarGroup, page_neighbors};
 use anyhow::{Context, Result};
 use minijinja::value::Serde;
 use rinx_index::ProjectIndex;
+use rinx_template::template_environment;
 
 /// Computes the relative path from a document at `doc_path` to a file
 /// at the site output root (e.g., `default.css`).
@@ -132,7 +133,7 @@ pub fn render_page(
         .flat_map(|group| &group.entries)
         .collect();
 
-    let mut env = minijinja::Environment::new();
+    let mut env = template_environment();
     env.add_template("page.html", template_str)
         .context("Failed to parse template")?;
     let tmpl = env

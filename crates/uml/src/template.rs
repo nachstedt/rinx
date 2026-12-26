@@ -30,6 +30,7 @@
 use std::sync::{Arc, Mutex};
 
 use minijinja::{Environment, Error, ErrorKind, Value};
+use rinx_template::template_environment;
 
 use crate::error::UmlError;
 use crate::node::{node_for, quote_safe};
@@ -116,7 +117,7 @@ fn render_with(
     extra: &std::collections::BTreeMap<String, String>,
     enclosing: Option<&str>,
 ) -> Result<String, UmlError> {
-    let mut env = Environment::new();
+    let mut env = template_environment();
     add_need(&mut env, snapshot, failure);
     add_filter(&mut env, snapshot, failure);
     add_flow(&mut env, snapshot, failure);

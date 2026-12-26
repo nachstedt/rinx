@@ -62,7 +62,13 @@
 //! the parser reads as Markdown. [`ExpressionEvaluator`] gives that value, as
 //! the text Python has for it. What an expression can take is bounded, see
 //! `expression_limits`.
+//!
+//! # Other templates
+//!
+//! Those of pages, diagrams and entities are rendered by the crates they belong
+//! to, in a [`template_environment`].
 
+mod environment;
 mod error;
 mod expression;
 mod expression_limits;
@@ -75,6 +81,7 @@ mod python_text;
 mod render;
 mod scan;
 
+pub use environment::template_environment;
 pub use error::{TemplateError, TemplateErrorKind};
 pub use expression::{EvaluatedExpression, ExpressionEvaluator, PageFacts, TemplateValue};
 pub use loader::{LoadedTemplate, RejectTemplates, TemplateLoader};

@@ -279,6 +279,25 @@ fn test_render_page_does_not_escape_nav_entry_href_slashes() {
 }
 
 #[test]
+fn test_render_page_reports_a_key_to_format_that_is_not_ascii() {
+    // Given — a key on which MiniJinja's own filter panics
+    let template = "{{ '%(é)s'|format(a=1) }}";
+
+    // When
+    let result = render_page(
+        "body",
+        template,
+        &SiteConfig::default(),
+        &PageMeta::default(),
+    );
+
+    // Then
+    let error = format!("{:#}", result.unwrap_err());
+    assert!(error.contains("page.html"), "{error}");
+    assert!(error.contains("the key 'é'"), "{error}");
+}
+
+#[test]
 fn test_render_page_returns_error_for_invalid_template() {
     // Given
     let template = "{% if unclosed";
