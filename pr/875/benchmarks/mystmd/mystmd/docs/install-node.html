@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install NodeJS — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 current has-children">
+            <a href="install-node.html">Install NodeJS</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Install NodeJS"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="install-node.html#manual-installation-all-platforms">Manual Installation (all platforms)</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="install-node.html#node-via-conda-mamba-all-platforms">node via conda &#x2f; mamba (all platforms)</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="install-node.html#nodeenv-via-pip-all-platforms">nodeenv via pip (all platforms)</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="install-node.html#node-version-manager-linux-macos-nvm">Node Version Manager - Linux&#x2f;MacOS (nvm)</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="plugins-reference.html">&larr; Plugin API reference</a>
+        <a class="next" href="update-myst.html">Update the MyST Markdown Command Line Interface &rarr;</a>
+      </nav>
+      
+      <h1 id="install-nodejs">Install NodeJS</h1>
+<p>The MyST Command Line Interface (CLI) is built on <a href="https://nodejs.org/en/about">NodeJS</a> (<code>node</code>), a JavaScript runtime that is widely used in many projects including well-known Python projects such as Jupyter Lab. <code>node</code> comes with its own package manager called <code>npm</code>.</p>
+<p>There are a number of ways to install <code>node</code> and you can choose one that is suitable depending on your platform and preferences.</p>
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<p>Node Versions</p>
+<p>MyST currently supports <code>node</code> v22+. Note that odd-numbered releases of <code>node</code> are not long-lived and you should prefer even-numbered releases when installing (see <a href="https://nodejs.org/en/about/previous-releases">Node release schedule</a>).</p>
+</div>
+<p>Following any of the install methods below, verify your installation and ensure that <code>node</code> and <code>npm</code> are available on your system <em>PATH</em> by opening a new terminal window or command line prompt and typing:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell"><span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> node<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>v</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">vX.Y.Z</span></span></span></pre></div>
+</div>
+<h2 id="manual-installation-all-platforms">Manual Installation (all platforms)</h2>
+<p>You can download an appropriate installer package for your platform by visiting <a href="https://nodejs.org/">https://nodejs.org/</a>. <em>LTS</em> refers to the current <em>Long Term Support</em> version of <code>nodejs</code> and is the best choice for use with MyST.</p>
+<p>Download the installer package, and follow instructions to execute the installer for your platform. The installer will automatically add <code>node</code> and <code>npm</code> to your system PATH.</p>
+<p>🛠️ Next, up <a class="reference internal" href="installing.html">Installing MyST</a></p>
+<a id="node-via-conda--mamba-all-platforms"></a>
+<h2 id="node-via-conda-mamba-all-platforms"><code>node</code> via <code>conda</code> / <code>mamba</code> (all platforms)</h2>
+<p><code>nodejs</code> is available as a package on <code>conda-forge</code>, although a limited number of versions are available on that channel. If you are a <code>conda</code> user, installation is straightforward but please note that MyST requires even-numbered node versions, and odd-numbered releases can be found on <code>conda-forge</code>.</p>
+<p>🛠️ The following command can be used to lock down the version you are installing, adjust as necessary for the even-numbered version you are targeting:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-punctuation hl-definition hl-compound hl-begin hl-shell">(</span><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">my-conda-env</span></span><span class="hl-punctuation hl-definition hl-compound hl-end hl-shell">)</span><span class="hl-meta hl-function-call hl-arguments hl-shell"><span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span></span> conda install<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>c</span> conda-forge <span class="hl-string hl-quoted hl-single hl-shell"><span class="hl-punctuation hl-definition hl-string hl-begin hl-shell">&#39;</span>nodejs=24.*<span class="hl-punctuation hl-definition hl-string hl-end hl-shell">&#39;</span></span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-punctuation hl-definition hl-compound hl-begin hl-shell">(</span><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">my-conda-env</span></span><span class="hl-punctuation hl-definition hl-compound hl-end hl-shell">)</span><span class="hl-meta hl-function-call hl-arguments hl-shell"><span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span></span> node<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>v</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">v24.YY.Z</span></span></span></pre></div>
+</div>
+<p>💡 Alternatively, you can create a new <code>conda</code> environment directly as a <code>node</code> environment:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell"><span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> conda create<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>yn</span> my-node-env <span class="hl-string hl-quoted hl-single hl-shell"><span class="hl-punctuation hl-definition hl-string hl-begin hl-shell">&#39;</span>nodejs&gt;=20,&lt;21<span class="hl-punctuation hl-definition hl-string hl-end hl-shell">&#39;</span></span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell"><span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> ....</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> To activate this environment, use</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell">     $ conda activate my-node-env</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> To deactivate an active environment, use</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell">     $ conda deactivate</span></span></pre></div>
+</div>
+<p>🛠️ Next, up <a class="reference internal" href="installing.html">Installing MyST</a></p>
+<h2 id="nodeenv-via-pip-all-platforms"><code>nodeenv</code> via pip (all platforms)</h2>
+<p><code>nodeenv</code> is a python package allowing you to create and manage <code>node</code> installations on your system via virtual environments. If you want to work in virtual environments for <code>node</code> alongside your python <code>virtualenv</code> this is the way to go.</p>
+<p>🛠️ Install <code>nodeenv</code>:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell"><span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> pip install nodeenv</span></span></pre></div>
+</div>
+<p>🛠️ Query available node versions:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell"><span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> nodeenv<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>list</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell"><span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> ... XX.YY.Z ...</span></span></pre></div>
+</div>
+<p>🛠️ Create a new environment based on a specific <code>node</code> version, and activate it:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell"><span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> nodeenv<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>n</span> XX.YY.Z node_env</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell"><span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> . node_env/bin/activate</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-punctuation hl-definition hl-compound hl-begin hl-shell">(</span><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">node_env</span></span><span class="hl-punctuation hl-definition hl-compound hl-end hl-shell">)</span><span class="hl-meta hl-function-call hl-arguments hl-shell"> <span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span></span> node<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>v</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">vXX.YY.Z</span></span></span></pre></div>
+</div>
+<p>Read more about <code>nodeenv</code> in <a href="https://ekalinin.github.io/nodeenv/">their docs</a>.</p>
+<p>🛠️ Next, up <a class="reference internal" href="installing.html">Installing MyST</a></p>
+<a id="node-version-manager---linuxmacos-nvm"></a>
+<h2 id="node-version-manager-linux-macos-nvm">Node Version Manager - Linux/MacOS (<code>nvm</code>)</h2>
+<p><code>nvm</code> is a convenient way to manage multiple node installations on a POSIX compatible system.</p>
+<p>🛠️ Install <code>nvm</code> using the install script (<a href="https://github.com/nvm-sh/nvm#installing-and-updating">docs</a>):</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell"><span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> curl<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>o-</span> https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.8/install.sh</span> <span class="hl-keyword hl-operator hl-logical hl-pipe hl-shell">|</span> <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">bash</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell"><span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> nvm<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>v</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">0.40.8</span></span></span></pre></div>
+</div>
+<p>💡 Note: on MacOS you can also install <code>nvm</code> via <code>brew</code></p>
+<p>🛠️ Next, install an initial (default) version of <code>node</code>:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell"><span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> nvm install 24</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">Downloading</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> and installing node v24.YY.Z...</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">...</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">Now</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> using node v24.YY.Z (npm vXX.YY.Z</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell"><span class="hl-meta hl-group hl-expansion hl-job hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-job hl-shell">%</span></span></span></span></span></pre></div>
+</div>
+<p>Read more about <code>nvm</code> in <a href="https://github.com/nvm-sh/nvm">their docs</a>.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="plugins-reference.html">&larr; Plugin API reference</a>
+        <a class="next" href="update-myst.html">Update the MyST Markdown Command Line Interface &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

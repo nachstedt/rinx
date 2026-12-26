@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>19. .. entity-update::: a project-wide, non-destructive mutation — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 19. Entity updates"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="019-entity-update.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="019-entity-update.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="019-entity-update.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="019-entity-update.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="019-entity-update.html#not-done">Not done</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="018-button-link.html">&larr; 18. .. button-link::: one of a pair, shaped for the other</a>
+        <a class="next" href="020-entity-sequence.html">20. Sequence diagrams of the entity graph &rarr;</a>
+      </nav>
+      
+      <h1 id="entity-update-a-project-wide-non-destructive-mutation">19. <code>.. entity-update::</code>: a project-wide, non-destructive mutation</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>ADR-016’s own “Not done” section named this directly: <code>needextend</code> “<em>modifies</em>
+entities other documents declared, which is a project-wide operation with no
+obvious phase.” Every later ADR that mentions it (017, 018) repeats that
+verdict without revisiting it. This is that decision.</p>
+<p>sphinx-needs’ <code>.. needextend::</code> lets an author mutate the fields of one or
+many already-declared needs — from any document — after the fact: set,
+append to, or remove from an attribute or a relation, targeted either by a
+single id or by a filter over the whole project. The construct is small; what
+makes it worth an ADR is the same thing that stalled it for three prior
+decisions — where in the pipeline a project-wide mutation belongs — plus one
+deliberate addition beyond upstream: <strong>applying an update is never
+destructive</strong>. It never overwrites an entity’s as-authored data; it builds a
+separate, derived audit trail beside it, which every reader (built-in
+rendering, a custom template, a filter, a diagram) reads through instead of
+the raw record.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="own-name-entity-update-with-needextend-as-the-alias">1. Own name: <code>entity-update</code>, with <code>needextend</code> as the alias</h3>
+<p>Unlike <code>.. needimport::</code> (ADR-016 §2), this reverses back to the ordinary
+interoperability rule: this project’s own name, with sphinx-needs’ spelling
+accepted alongside it — the same pairing <code>entity-table</code>/<code>needtable</code>,
+<code>entity-flow</code>/<code>needflow</code> and <code>entity-pie</code>/<code>needpie</code> already use. ADR-016’s
+test for the <em>other</em> rule (“no name of this build’s beside it”) is whether
+the construct “reads another tool’s file format, carries that format’s
+limitations… and exists to keep an existing project building.” Nothing
+about <code>needextend</code> does: its argument is this project’s own filter grammar
+(<code>rinx_filter</code>), and its field vocabulary is this project’s own typed
+attribute/relation model. There is no foreign format to bridge to and no
+richer future construct whose name needs protecting. The diagnostic family is
+<code>entity-update.*</code> regardless of which spelling was written, both are reserved
+against entity schemas, and both parse to one <code>EntityUpdateSource</code>-tagged
+node — <code>crates/ast/src/entity_update/source.rs</code>, the exact shape
+<code>EntityTableSource</code> already has.</p>
+<h3 id="the-phase-a-derived-overlay-applied-between-merge-and-back-links-never-a-mutation-of-entities">2. The phase: a derived overlay, applied between merge and back-links — never a mutation of <code>entities</code></h3>
+<p><code>rinx_analyzer::apply_entity_updates</code> runs inside
+<code>build_project_index_reporting</code>, <strong>between</strong> <code>merge_document_analyses</code> and
+<code>derive_entity_backlinks</code>. It needs the whole merged graph, exactly as
+back-link derivation does, but must run <em>before</em> it: an update can change an
+entity’s effective outgoing edges, and back-links must be derived from those,
+not from the as-authored ones.</p>
+<p>The choice that resolves ADR-016’s “no obvious phase” complaint is narrower
+than just picking a phase: <strong>the phase never mutates <code>ProjectIndex::entities</code>
+at all.</strong> It builds a new, separate structure —
+<code>ProjectIndex::entity_update_history</code>, a <code>BTreeMap&lt;EntityId, EntityFieldHistory&gt;</code> — recording, per touched field, the entity’s original
+value, every applied change (with its source document, span, mode and
+resulting value), and the current value. This was not the first design
+considered; an earlier draft had the phase write straight into
+<code>EntityRecord.attributes</code>/<code>.outgoing</code>, which would have been this project’s
+first case of a project-wide phase rewriting already-merged entity data,
+breaking the rule every other entity mechanism follows (<code>derive_entity_backlinks</code>,
+<code>collect_entity_diagnostics</code>: read the merged graph, write only <em>beside</em> it).
+The overlay design instead <strong>preserves</strong> that rule: <code>entities</code> stays exactly
+what documents wrote, and a derived, additive structure sits next to it —
+the same shape <code>entity_backlinks</code> already has, just carrying more than one
+kind of fact.</p>
+<p>The corollary is <code>ProjectIndex::effective_attribute</code>/
+<code>effective_relation_targets</code>: two new accessors that fold the history over
+the original, and the <strong>one choke point</strong> every reader must go through
+instead of <code>entities</code> directly:</p>
+<div class="highlight-rust notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-rust"><span class="hl-meta hl-function hl-rust"><span class="hl-meta hl-function hl-rust"><span class="hl-storage hl-modifier hl-rust">pub</span> <span class="hl-storage hl-type hl-function hl-rust">fn</span> </span><span class="hl-entity hl-name hl-function hl-rust">effective_attribute</span></span><span class="hl-meta hl-function hl-rust"><span class="hl-meta hl-function hl-parameters hl-rust"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-rust">(</span><span class="hl-keyword hl-operator hl-rust">&amp;</span><span class="hl-variable hl-parameter hl-rust">self</span>, <span class="hl-variable hl-parameter hl-rust">id</span><span class="hl-punctuation hl-separator hl-rust">:</span> <span class="hl-keyword hl-operator hl-rust">&amp;</span>EntityId, <span class="hl-variable hl-parameter hl-rust">field</span><span class="hl-punctuation hl-separator hl-rust">:</span> <span class="hl-keyword hl-operator hl-rust">&amp;</span><span class="hl-storage hl-type hl-rust">str</span></span><span class="hl-meta hl-function hl-rust"><span class="hl-meta hl-function hl-parameters hl-rust"><span class="hl-punctuation hl-section hl-parameters hl-end hl-rust">)</span></span></span></span><span class="hl-meta hl-function hl-rust"> <span class="hl-meta hl-function hl-return-type hl-rust"><span class="hl-punctuation hl-separator hl-rust">-&gt;</span> <span class="hl-meta hl-generic hl-rust"><span class="hl-support hl-type hl-rust">Option</span><span class="hl-punctuation hl-definition hl-generic hl-begin hl-rust">&lt;</span><span class="hl-keyword hl-operator hl-rust">&amp;</span>AttributeValue<span class="hl-punctuation hl-definition hl-generic hl-end hl-rust">&gt;</span></span></span> </span><span class="hl-meta hl-function hl-rust"><span class="hl-meta hl-block hl-rust"><span class="hl-punctuation hl-section hl-block hl-begin hl-rust">{</span></span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-function hl-rust"><span class="hl-meta hl-block hl-rust">    <span class="hl-keyword hl-control hl-rust">if</span> <span class="hl-storage hl-type hl-rust">let</span> <span class="hl-support hl-type hl-rust">Some</span><span class="hl-meta hl-group hl-rust"><span class="hl-punctuation hl-section hl-group hl-begin hl-rust">(</span>history</span><span class="hl-meta hl-group hl-rust"><span class="hl-punctuation hl-section hl-group hl-end hl-rust">)</span></span> <span class="hl-keyword hl-operator hl-assignment hl-rust">=</span> <span class="hl-variable hl-language hl-rust">self</span><span class="hl-punctuation hl-accessor hl-dot hl-rust">.</span>entity_update_history<span class="hl-punctuation hl-accessor hl-dot hl-rust">.</span><span class="hl-support hl-function hl-rust">get</span><span class="hl-meta hl-group hl-rust"><span class="hl-punctuation hl-section hl-group hl-begin hl-rust">(</span>id</span><span class="hl-meta hl-group hl-rust"><span class="hl-punctuation hl-section hl-group hl-end hl-rust">)</span></span><span class="hl-punctuation hl-accessor hl-dot hl-rust">.</span><span class="hl-support hl-function hl-rust">and_then</span><span class="hl-meta hl-group hl-rust"><span class="hl-punctuation hl-section hl-group hl-begin hl-rust">(</span><span class="hl-meta hl-function hl-closure hl-rust"><span class="hl-meta hl-function hl-parameters hl-rust"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-rust">|</span></span></span><span class="hl-meta hl-function hl-closure hl-rust"><span class="hl-meta hl-function hl-parameters hl-rust"><span class="hl-variable hl-parameter hl-rust">h</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-rust">|</span></span> </span><span class="hl-meta hl-function hl-closure hl-rust">h<span class="hl-punctuation hl-accessor hl-dot hl-rust">.</span>attributes<span class="hl-punctuation hl-accessor hl-dot hl-rust">.</span><span class="hl-support hl-function hl-rust">get</span><span class="hl-meta hl-group hl-rust"><span class="hl-punctuation hl-section hl-group hl-begin hl-rust">(</span>field</span><span class="hl-meta hl-group hl-rust"><span class="hl-punctuation hl-section hl-group hl-end hl-rust">)</span></span></span></span><span class="hl-meta hl-group hl-rust"><span class="hl-punctuation hl-section hl-group hl-end hl-rust">)</span></span> <span class="hl-meta hl-block hl-rust"><span class="hl-punctuation hl-section hl-block hl-begin hl-rust">{</span></span></span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-function hl-rust"><span class="hl-meta hl-block hl-rust"><span class="hl-meta hl-block hl-rust">        <span class="hl-keyword hl-control hl-rust">return</span> history<span class="hl-punctuation hl-accessor hl-dot hl-rust">.</span>current<span class="hl-punctuation hl-accessor hl-dot hl-rust">.</span><span class="hl-support hl-function hl-rust">as_ref</span><span class="hl-meta hl-group hl-rust"><span class="hl-punctuation hl-section hl-group hl-begin hl-rust">(</span></span><span class="hl-meta hl-group hl-rust"><span class="hl-punctuation hl-section hl-group hl-end hl-rust">)</span></span><span class="hl-punctuation hl-terminator hl-rust">;</span></span></span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-function hl-rust"><span class="hl-meta hl-block hl-rust"><span class="hl-meta hl-block hl-rust">    </span><span class="hl-meta hl-block hl-rust"><span class="hl-punctuation hl-section hl-block hl-end hl-rust">}</span></span></span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-function hl-rust"><span class="hl-meta hl-block hl-rust">    <span class="hl-variable hl-language hl-rust">self</span><span class="hl-punctuation hl-accessor hl-dot hl-rust">.</span>entities<span class="hl-punctuation hl-accessor hl-dot hl-rust">.</span><span class="hl-support hl-function hl-rust">get</span><span class="hl-meta hl-group hl-rust"><span class="hl-punctuation hl-section hl-group hl-begin hl-rust">(</span>id</span><span class="hl-meta hl-group hl-rust"><span class="hl-punctuation hl-section hl-group hl-end hl-rust">)</span></span><span class="hl-keyword hl-operator hl-rust">?</span><span class="hl-punctuation hl-accessor hl-dot hl-rust">.</span>attributes<span class="hl-punctuation hl-accessor hl-dot hl-rust">.</span><span class="hl-support hl-function hl-rust">get</span><span class="hl-meta hl-group hl-rust"><span class="hl-punctuation hl-section hl-group hl-begin hl-rust">(</span>field</span><span class="hl-meta hl-group hl-rust"><span class="hl-punctuation hl-section hl-group hl-end hl-rust">)</span></span></span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-function hl-rust"><span class="hl-meta hl-block hl-rust"></span><span class="hl-meta hl-block hl-rust"><span class="hl-punctuation hl-section hl-block hl-end hl-rust">}</span></span></span></span></pre></div>
+</div>
+<p>Four call sites needed the swap: <code>EntitySubject::field</code> (which is what makes
+<code>entity-table</code>, <code>entity-flow</code>, <code>entity-pie</code> and every diagram’s <code>filter()</code> see
+an update’s effect automatically — all four already resolved exclusively
+through <code>EntitySubject</code>), <code>derive_entity_backlinks</code> and
+<code>collect_entity_diagnostics</code> (so a back-link and a target-validity check both
+reflect an update-appended/removed relation, not just the as-authored one),
+and — the one that would otherwise have made this whole feature invisible
+where an author would look for it first — the built-in entity rendering and
+its template escape hatch (§5).</p>
+<h3 id="the-target-an-id-wins-over-a-filter-reading-of-the-same-text-resolved-once-the-project-is-merged">3. The target: an id wins over a filter reading of the same text, resolved once the project is merged</h3>
+<p>The argument is either a filter expression or a single entity’s id, and which
+reading applies can only be decided once the whole project’s entities are
+known — a document’s own parser never sees them. <code>read_update_argument</code>
+(<code>crates/parser/src/directives/filter_option.rs</code>) computes both readings
+independently at parse time: <code>candidate_id</code> when the trimmed text is a legal
+<code>EntityId</code> spelling, <code>filter</code> when it also parses as a filter expression (a
+bare id like <code>REQ_001</code> does — it is <code>Truthy(Field("REQ_001"))</code> — while one
+containing <code>:</code>/<code>-</code>/<code>.</code> usually does not). It reports
+<code>entity-update.invalid-argument</code> only when <em>neither</em> reading survives —
+deliberately not an unknown-field diagnostic against the filter reading even
+when one is available, since which reading apply time ends up using depends
+on the whole project, and flagging a filter reading that turns out unused
+(because the argument was actually a good id) would be a false positive on
+the overwhelmingly common case.</p>
+<p><code>apply_entity_updates::resolve_targets</code> makes the actual call, once the
+project is merged: <code>candidate_id</code> wins whenever <code>index.entities</code> actually
+contains it, exactly how upstream sphinx-needs disambiguates. Only then,
+knowing the filter reading is the one actually driving selection, does it
+check the filter’s field names against the schema and defer the
+<code>entity-update.unknown-field</code> diagnostic to this point.</p>
+<h3 id="field-mutations-four-operations-value-conversion-deferred-to-the-matched-entity-s-own-type">4. Field mutations: four operations, value conversion deferred to the matched entity’s own type</h3>
+<p>Every option line other than <code>:strict:</code> is a field mutation:</p>
+<ul>
+<li><p><code>field: value</code> — <strong>Set</strong>, overwriting the effective value.</p>
+</li>
+<li><p><code>+field: value</code> — <strong>Append</strong>, to a list-valued attribute or a relation’s
+target list.</p>
+</li>
+<li><p><code>-field: value</code> — <strong>Remove</strong>, one value from a list-valued field/relation.</p>
+</li>
+<li><p><code>-field:</code>, written with no value — <strong>Clear</strong>, the field entirely.</p>
+</li>
+</ul>
+<p><code>FieldMutationMode</code> folds the value into the mode as one four-variant enum
+(<code>Set(String) | Append(String) | Remove(String) | Clear</code>) rather than a
+3-mode enum plus a separate <code>Option&lt;String&gt;</code>, so <code>-field:</code> and <code>-field: value</code>
+are distinct variants an exhaustive match must handle, instead of one
+operation whose optional argument silently means two different things.</p>
+<p>The field name is checked against the schema’s <em>full</em> vocabulary — every
+type’s fields, unioned, via <code>EntitySchema::declares_field</code> — at parse time,
+since a filter target may match several types at once and the parser cannot
+yet know which. What cannot be checked that early is whether the value fits:
+the <code>AttributeType</code> a <code>Set</code>’s text must parse against belongs to the matched
+entity’s own declared type, known only once a specific entity is matched, at
+apply time. So a <code>FieldMutation</code> stores its value as raw, unconverted text,
+and <code>apply_attribute_mutation</code>/<code>apply_relation_mutation</code> do the actual
+conversion — through the <strong>same</strong> <code>rinx_entity::parse_attribute_value</code>/
+<code>split_list</code> funnel a written <code>.. req::</code> and <code>.. needimport::</code> already share,
+so none of the three can validate a value differently.</p>
+<p>Two identity fields are refused outright, at parse time, as
+<code>entity-update.protected-field</code>: the entire
+<code>rinx_entity::field::BUILTIN_FIELDS</code> set (<code>id</code>, <code>type</code>, <code>type_name</code>,
+<code>docname</code>) plus <code>title</code>. <code>title</code> is the one addition beyond the built-in set,
+and the reason is a real desync risk, not a style preference:
+<code>EntityRecord</code> keeps a <strong>denormalized</strong> <code>title: Option&lt;String&gt;</code> separate from
+<code>attributes["title"]</code>, read directly by nav/listing code and by
+<code>EntitySubject</code>’s own <code>"title"</code> arm. Allowing <code>Set</code> on the attribute alone
+would leave <code>record.title</code> stale with no dual-write code to keep the two in
+sync — no other field has this duplication, so no other field needs the
+protection. This is a deliberate divergence from upstream, which does allow
+editing a need’s title.</p>
+<h3 id="sections-are-explicitly-out-of-scope">5. Sections are explicitly out of scope</h3>
+<p>Unlike sphinx-needs’ needs, this project’s entities can carry named
+<strong>sections</strong> — fully-parsed, arbitrary nested RST content declared via
+<code>SectionSpec</code>, not scalar/list values (ADR-009). “Override a section from
+another document” is new territory this feature could reach into, and
+deliberately does not.</p>
+<p>The deciding fact is architectural, not a matter of taste: <strong>sections are
+excluded from <code>ProjectIndex</code> by design</strong> (ADR-009 — “sections are documents…
+not indexed,” specifically to bound index size), while everything §2’s
+overlay is built on works <em>because</em> attributes and relations already are
+index data. Extending to sections would mean either breaking that size bound
+(indexing section content after all, unpredictably — only once some other
+document happens to override it) or inventing a second, parallel
+cross-document content channel this feature doesn’t otherwise need, plus a
+much harder conflict model — diffing two RST trees is not like comparing two
+<code>AttributeValue</code>s — and a genuinely open question about what re-render
+invalidation even means once any document might override any entity’s
+section. None of that reuses a single piece of the machinery attributes and
+relations already get for free. Weighed against a use case with no
+corpus-backed demand (sphinx-needs itself has no analog at all — this would
+be a from-scratch design, not a bridge), the cost is not justified now. If a
+real need for cross-document prose contribution appears later, it deserves
+its own purpose-built construct — the same call already made once for
+<code>entity-import</code> (ADR-016 §2) — rather than stretching a single option line’s
+text value, a poor fit for multi-line nested RST regardless.</p>
+<p>An option naming a declared section is rejected at parse time with its own
+code, <code>entity-update.section-not-supported</code>, distinct from
+<code>entity-update.unknown-field</code> so the message can say plainly why rather than
+reading like the name was simply not recognized. The directive’s own
+justification body (§6) already gives an author a place to attach
+explanatory prose to a <em>specific change</em>, covering a good part of the
+practical motivation for this at a fraction of the cost.</p>
+<h3 id="a-body-rendered-by-default-the-one-deliberate-divergence-in-visibility">6. A body, rendered by default — the one deliberate divergence in visibility</h3>
+<p><code>.. entity-update::</code> accepts a body: ordinary RST prose, parsed exactly as
+<code>.. dropdown::</code>’s is (<code>parse_blocks</code> under <code>ctx.nested(...)</code>, after the
+option block). It is the justification for the change, and — because
+<code>EntityUpdate</code> therefore carries real block content — it needed the same
+traversal arms a container gets (<code>walk_nodes</code>, <code>resolve_nodes</code>,
+<code>assign_index_ids</code>, <code>collect_anonymous_targets</code>, <code>document_index::index_nodes</code>),
+not the leaf treatment a content-free directive like <code>Highlight</code> gets.</p>
+<p>The directive <strong>renders its own visible box by default</strong>: its target, its
+field mutations, and its justification prose — controlled by
+<code>SiteConfig::show_entity_updates</code>. This is the one deliberate divergence from
+sphinx-needs, whose <code>needextend</code> produces no output at all. The audit trail
+is the whole point of §2’s non-destructive design; an audit trail nobody can
+see on the page is not much of one. A site that wants the mutation applied
+silently sets <code>show_entity_updates = false</code>.</p>
+<p>The history built in §2 is also exposed to a <strong>custom entity template</strong>
+(<code>crates/renderer/src/blocks/entity/template.rs</code>) as a <code>history</code> namespace —
+<code>history.attributes.&lt;field&gt;.original</code>/<code>.current</code>/<code>.applied[]</code> (each entry’s
+<code>doc_path</code>, <code>mode</code>, resulting value, and a <code>justification</code> string, the
+directive’s body pre-rendered to HTML, looked up by the entry’s
+<code>update_index</code> into <code>ProjectIndex::entity_updates</code>) — so a template author can
+build their own changelog/audit UI without new renderer code. That
+string is a <em>copy</em>, often on another document’s page, and says what the
+original does (<code>crates/renderer/src/copied_content.rs</code>): <code>EntityUpdateRecord</code>
+carries the scope the body is written in, its hyperlink references with the
+URIs they lead to and the count of captions before it, since only the writing
+document knows them. The ids and index entries stay the original’s, unless
+the site hides it. The diagnostics always do: a hidden box is still rendered
+for them, and nothing else of it reaches the page, so a mistake is reported
+once, at the line it is written on and where its <code>.. noqa:</code> applies — also in
+a justification no template shows, which would otherwise be wrong unnoticed.
+Empty namespaces stand in for an entity nothing ever touched, rather than an
+absent <code>history</code> variable, so <code>history.attributes.status.current</code> reads
+unconditionally.</p>
+<h3 id="conflicting-updates-detected-but-never-blamed-on-one-side">7. Conflicting updates: detected, but never blamed on one side</h3>
+<p>A <strong>conflict</strong> is a <code>Set</code>/<code>Clear</code> from one directive overwriting a field
+whose current value was already established by a <code>Set</code>/<code>Clear</code> from a
+<em>different</em> directive, with a <em>different</em> resulting value.</p>
+<p><code>Append</code>/<code>Remove</code> are deliberately excluded: they are explicitly incremental
+— building a tag list a piece at a time across several directives is the
+normal, intended use, not a disagreement — and two <code>Set</code>s that happen to
+agree are not a conflict either, since nothing is actually in dispute. The
+check (<code>conflicting_attribute_update</code>/<code>conflicting_relation_update</code>) walks a
+field’s <code>applied</code> entries backward for the most recent <code>Set</code>/<code>Clear</code>; if one
+exists from a different <code>update_index</code> and its resulting value differs, the
+new entry records <code>conflicts_with: Some(that entry's update_index)</code> — pure
+bookkeeping, a side effect of the deterministic application order (below),
+never surfaced to an author as “later wins.”</p>
+<p><strong>Reporting is symmetric.</strong> <code>.. noqa:</code> matches a diagnostic only against its
+own file’s span (<code>Suppression::suppresses</code> refuses a positionless diagnostic
+outright, and never crosses files), so attributing one shared
+<code>entity-update.conflicting-update</code> diagnostic to whichever directive happens
+to sort later would leave the <em>other</em> author with no way to suppress it, and
+no way to even know a side was picked — “later” here is only an artifact of
+the tie-break order below, not a real precedence either author could act on.
+<code>apply_entity_updates</code> therefore pushes <strong>two</strong> diagnostics per detected
+conflict, one per involved directive, each carrying that directive’s own span
+in its own file and naming the other’s location. Either author can
+independently silence their own copy; if only one does, the other’s still
+shows — the right default, since suppressing a disagreement between two
+documents should not be something either side can do unilaterally on the
+other’s behalf.</p>
+<p>The conflict is also made <strong>visible in the rendered output</strong>, not just
+logged: the entity’s own attribute/relation row (<code>crates/renderer/src/blocks/entity.rs</code>)
+carries a distinct <code>entity-conflict</code> class and a title naming the reason
+whenever its current value’s last-applied entry is flagged. The directive’s
+own box (§6) does <em>not</em> additionally re-mark the specific mutation — a
+filter-targeted update can match many entities at once, and whether <em>this</em>
+mutation conflicted is then a fact per matched entity, not one the directive
+itself can summarize in one marker without either picking an arbitrary entity
+or listing all of them; the entity-side marker is the well-defined place to
+show it. The <code>history</code> template namespace carries <code>conflicts_with</code> per
+applied entry regardless, so a template-driven audit UI can still build its
+own per-entity view with no conflict-detection logic of its own.</p>
+<h3 id="deterministic-application-order-and-why-a-phase-at-all">8. Deterministic application order, and why a phase at all</h3>
+<p><code>index.entity_updates</code> is sorted <strong>in place</strong>, once, by <code>(doc_path, span start line)</code> ascending (stable, so ties keep merge order) — the directive’s
+canonical order, and what every <code>AppliedFieldUpdate</code>/<code>AppliedRelationUpdate</code>’s
+<code>update_index</code> is simply a position in.</p>
+<p>Why a dedicated phase rather than computing effective values on demand,
+lazily, from every reader: not primarily performance, though avoiding a full
+re-walk of every update on every single field lookup during rendering is a
+real secondary win. It is structurally required, for reasons a lazy design
+has no answer to:</p>
+<ol class="arabic period">
+<li><p>The id-vs-filter disambiguation (§3) needs the whole merged project, which
+exists only once <code>merge_document_analyses</code> has run — nothing shy of a
+phase running after that point can answer it, and every caller would
+otherwise have to re-answer the same question independently.</p>
+</li>
+<li><p>Diagnostics must be computed exactly once, at a point already wired into
+the existing warning pipeline (<code>build_project_index_reporting</code>’s
+<code>Vec&lt;DocumentDiagnostics&gt;</code>, which <code>--warnings-output</code> and <code>.. noqa:</code>
+suppression already consume) — there is no principled place for a
+render call over one page to discover “did this directive’s target match
+zero entities.”</p>
+</li>
+<li><p>The traceable history itself (§2) is the artifact a phase produces — there
+is no such thing as lazily exposing a fold nobody has computed yet to a
+template.</p>
+</li>
+<li><p>One canonical, ordered pass avoids the built-in renderer, a custom
+template, <code>EntitySubject</code>’s filter evaluation, and this phase’s own later
+iterations each re-implementing the same fold over the same update list,
+which would risk them silently disagreeing about which update “wins” a
+conflict.</p>
+</li>
+</ol>
+<h3 id="live-preview-stale-not-blank-and-needs-no-new-code-to-be-so">9. Live preview: stale, not blank — and needs no new code to be so</h3>
+<p><code>crates/worker/src/commands/preview.rs::process_preview</code> calls only
+per-document <code>analyzer::analyze</code> + <code>ProjectIndex::merge</code>, never
+<code>build_project_index_reporting</code>’s phases. So <code>entity_update_history</code> in
+preview is whatever the last full <code>index</code> build computed — <strong>stale, not
+blank</strong>, exactly like <code>entity_backlinks</code>/<code>page_order</code>/section numbers already
+are, per this project’s own documented live-preview limitation (“titles/
+cross-refs go stale until a manual rebuild”).</p>
+<p>Verified directly against <code>ProjectIndex::merge</code>: its entity handling always
+does <code>self.entities.insert(id, record)</code> with <code>record</code> coming from the fresh
+local analysis, so a live-edited document’s own entity attributes still show
+correctly in preview — ordinary edits are unaffected. The one real, narrower
+caveat: <code>effective_attribute</code>/<code>effective_relation_targets</code> prefer
+<code>entity_update_history</code> (from the stale index) over <code>entities</code> (which now
+holds the fresh edit) <em>whenever a history entry exists for that field</em> — so
+editing a field that also has needextend history elsewhere can leave the
+stale historical <code>current</code> value masking the fresh edit in preview until the
+next rebuild. This is a sharper version of the same staleness every other
+cross-document fact already has, not a new category of bug, and needs no new
+gating code: rebuilding is already the prescribed remedy for a stale fact in
+this preview design.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p><strong><code>ProjectIndex</code> gained two fields and two accessor methods</strong> —
+<code>entity_updates: Vec&lt;EntityUpdateRecord&gt;</code> (accumulated across documents like
+<code>genindex_entries</code>, never merged-with-dedup) and
+<code>entity_update_history: BTreeMap&lt;EntityId, EntityFieldHistory&gt;</code> (recomputed
+globally, never merged, like <code>entity_backlinks</code>), plus
+<code>effective_attribute</code>/<code>effective_relation_targets</code>. Every reader of an
+entity’s attribute or outgoing-relation <em>value</em> now goes through the latter
+two rather than <code>entities</code> directly.</p>
+</li>
+<li><p><strong><code>rinx_analyzer</code> gained a dependency on <code>rinx_filter</code></strong>,
+needed for <code>Expr</code>/<code>FieldName</code> in target resolution;
+<code>rinx_index::EntitySubject</code> was already reachable.</p>
+</li>
+<li><p><strong>No Bazel changes at all.</strong> <code>ProjectIndex</code> was already the sole input every
+render action’s cache key is built from; an edit to an
+<code>.. entity-update::</code> directive, or to an attribute it targets, already
+changes the serialized index the same way an ordinary attribute edit does.</p>
+</li>
+<li><p><strong><code>EntityMultipleRelationTargets</code> is reused</strong>, not duplicated, for a
+cardinality violation an <code>Append</code> produces onto a non-<code>multiple</code> relation —
+a code names the construct’s fault, not the phase that found it.</p>
+</li>
+<li><p><strong>Relation-target existence/type-acceptance is not re-validated inside
+<code>apply_entity_updates</code>.</strong> <code>collect_entity_diagnostics</code>, switched (§2) to
+read effective outgoing edges, already catches a bad id an <code>Append</code> just
+wrote, for free.</p>
+</li>
+</ul>
+<h2 id="not-done">Not done</h2>
+<p><code>.. needservice::</code>, the remaining sphinx-needs entity-mutating directive,
+stays unimplemented: it calls out to external systems, which a sandboxed
+build cannot do at all, for the reason ADR-016 §5 gives for refusing a
+<code>needimport</code> URL. It is refused by name as <code>needservice.unsupported</code>, pointing
+at a <code>needs.json</code> snapshot read by <code>.. needimport::</code>.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="018-button-link.html">&larr; 18. .. button-link::: one of a pair, shaped for the other</a>
+        <a class="next" href="020-entity-sequence.html">20. Sequence diagrams of the entity graph &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

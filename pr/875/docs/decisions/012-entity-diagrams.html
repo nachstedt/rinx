@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12. Diagrams over the entity graph, and moving compilation behind the index — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 12. Entity diagrams"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="012-entity-diagrams.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="012-entity-diagrams.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="012-entity-diagrams.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="012-entity-diagrams.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="011-entity-listing.html">&larr; 11. Listing entities: a directive of our own, and a filter language of our own</a>
+        <a class="next" href="013-source-templating.html">13. Templated sources: rendering an .rst as Jinja before parsing it &rarr;</a>
+      </nav>
+      
+      <h1 id="diagrams-over-the-entity-graph-and-moving-compilation-behind-the-index">12. Diagrams over the entity graph, and moving compilation behind the index</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>ADR-011 gave the entity model a way to <em>list</em> the graph. It could not draw it.
+The entity benchmark measured what that cost: after <code>needtable</code> was covered,
+the largest remaining unsupported construct in useblocks’ demo corpus was
+<code>uml: 21</code>, followed by <code>needflow: 12</code>.</p>
+<p>sphinx-needs’ answer is <code>.. needuml::</code> — PlantUML source run through Jinja with
+the need graph in scope — and <code>.. needarch::</code>, its form written inside a need.
+Supporting them is not another directive. It is the first construct whose
+<strong>content depends on the global entity index</strong>, and PlantUML was compiled in
+Phase 1 (<code>rules/library.bzl</code>), per library, before any index exists.</p>
+<p>So the pipeline had to move, and that move is the bulk of this change.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="one-node-for-all-six-spellings-and-one-hash-population">1. One node for all six spellings, and one hash population</h3>
+<p><code>Directive::PlantUml(HashedContent)</code> became <code>Directive::Uml(Box&lt;Uml&gt;)</code>, carrying
+the diagram’s <em>template</em> rather than its finished text. Six spellings parse to
+it:</p>
+<table>
+<thead>
+<tr>
+<th><p>ours</p>
+</th>
+<th><p>sphinx-needs / sphinxcontrib-plantuml</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>.. plantuml::</code></p>
+</td>
+<td><p><code>.. uml::</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>.. entity-diagram::</code></p>
+</td>
+<td><p><code>.. needuml::</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>.. entity-arch::</code></p>
+</td>
+<td><p><code>.. needarch::</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Our name is primary and the other is a reserved alias, following ADR-011’s
+<code>entity-table</code>/<code>needtable</code> precedent: a migrating project keeps its documents,
+a new one need not adopt another tool’s vocabulary.</p>
+<p>Keeping the plain PlantUML pair on a <em>second</em>, earlier path was considered and
+declined. It would have avoided all the Bazel churn below, and it would have
+meant two hash populations with nothing keeping the compiled set and the
+validated set in step — which is the one failure <code>commands/diagrams.rs</code> exists
+to prevent, and which had already shipped once as a nested diagram rendering a
+broken <code>&lt;img&gt;</code> that validation did not catch.</p>
+<p>A plain <code>.. plantuml::</code> is simply a template with nothing to expand, so it
+flows through the identical path and keeps the hash it has always had. That is
+what made the move provably behaviour-preserving: the example site’s compiled
+SVGs kept their filenames.</p>
+<h3 id="the-diagnostic-family-is-uml-not-entity-diagram">2. The diagnostic family is <code>uml.*</code>, not <code>entity-diagram.*</code></h3>
+<p>A code names the construct, per ADR-011. But once one node covers plain
+PlantUML too, <code>entity-diagram.invalid-align</code> on a <code>.. plantuml::</code> names an
+entity that is not there. <code>uml.*</code> names what all six spellings actually are.</p>
+<h3 id="the-render-action-expands-and-writes-what-it-expanded">3. The render action expands, and writes what it expanded</h3>
+<p>Two things need a diagram’s finished text: the page’s <code>&lt;img&gt;</code>, which names the
+SVG by the text’s hash, and the compile action, which needs the text itself.</p>
+<p>The obvious shape is the one the embedded-image assets use (ADR-007): one
+action computes and writes a sidecar, the other reads it. The first version of
+this change did something close to it — a per-document <code>expand_diagrams</code>
+action wrote the <code>.puml</code> files, and the renderer independently re-expanded
+every diagram to learn its hash. That was duplicate work, and it had to be
+kept byte-identical across two processes or a page would point at an SVG
+nothing compiled.</p>
+<p>So the render action does both. It already loads the index and walks the
+document, so <code>rinx_uml::expand</code> is called once per diagram, the
+<code>&lt;img&gt;</code> is built from the result’s hash, and the text goes back in
+<code>RenderOutput::diagram_sources</code> for <code>cmd_render</code> to write as <code>&lt;hash&gt;.puml</code>. The
+renderer crate still performs no I/O. The page and the file it names come from
+one call in one process, so they agree by construction.</p>
+<p>The expander must still be <strong>deterministic</strong> — every iteration is over a
+<code>BTreeMap</code> — because an unchanged diagram must hash the same on the next build,
+or its compile action misses the cache.</p>
+<p>The enclosing entity travels on the node, not in <code>UmlContext</code>: it is recorded
+by the parser, the only phase that still knows it, so no caller has to
+rediscover it by walking outwards from the node.</p>
+<p>Diagnostics come from the renderer, which holds the directive’s span — so
+template errors get positions, <code>.. noqa:</code> suppression and the standard
+<code>warning: path:line:col: code: message</code> shape for free. A Jinja error the
+engine places on a line of the template is reported on that line of the
+document, through the template’s own position (<code>Uml::template_span</code>); one
+inside an imported diagram names the import instead, since its line is
+another template’s. The language server renders against the project’s
+current index, so the editor reports every one of these failures, graph
+included, and its preview draws the picture itself (ADR-042).</p>
+<h3 id="diagrams-are-opt-in-per-library-and-compiled-by-the-site">4. Diagrams are opt-in per library, and compiled by the site</h3>
+<p><code>rinx_library</code> gained <code>diagrams</code>, <strong>off by default</strong>. Only documents of a
+library that sets it get diagram actions; <code>RinxInfo.diagram_ast_files</code>
+tells the site which ones. For each, the render declares a <code>&lt;doc&gt;</code> puml
+directory and a per-document <code>PlantUMLCompile</code> consumes it.</p>
+<p><strong>Why opt-in.</strong> Bazel creates actions before it reads any document, so it
+cannot know which documents hold a diagram. The first version of this change
+therefore gave <em>every</em> document an expansion action and a compile action. On
+CPython’s docs — roughly five hundred documents and not one diagram — that
+measured as a cold build of <strong>15.6s before, 20.4s after</strong>: a third slower for a
+project that draws nothing. Two ways to claw it back were tried and rejected:</p>
+<ul>
+<li><p><strong>Batching the expansion into one action</strong> with an output directory per
+document measured <em>slower</em>, at 24s — Bazel runs five hundred small actions in
+parallel better than one action declaring five hundred tree artifacts.</p>
+</li>
+<li><p><strong>Batching the compilation</strong> would remove the cost and also mean one
+diagram’s edit recompiles every diagram in the site, defeating the firewall
+below.</p>
+</li>
+</ul>
+<p>The principle that settled it is “pay only for what you use”: if the build
+cannot discover usage, the library declares it — the same shape <code>images</code> and
+<code>parse_data</code> already have. With the opt-in and expansion folded into the
+render, CPython builds in <strong>15.5–15.7s</strong> again, and the example site declares
+two compile actions (one per document that draws something) where it declared
+about seventy.</p>
+<p><strong>Why the default is off</strong>, even though it made existing <code>.. plantuml::</code> users
+add a line: a default-on attribute would leave every project that never heard
+of it paying the cost, which is the problem being solved. The forgotten case
+fails loudly: <code>cmd_parse</code> rejects a diagram in a library without the attribute
+as <code>uml.diagrams-disabled</code>, on the directive’s own line, naming the attribute.
+It is the parse <em>subcommand</em> that is strict — the parser crate stays
+resilient and unaware of build configuration, so live preview parses a diagram
+like any other construct. <code>tests/test_diagram_opt_in.sh</code> covers both halves.</p>
+<p><strong>Keep diagram documents in a library of their own</strong> to keep the cost narrow —
+<code>examples/entities/BUILD.bazel</code>’s <code>diagram_docs</code> does, exactly as
+<code>doctest_docs</code> isolates doctests (ADR-002).</p>
+<p><strong>The cache firewall is the puml directory.</strong> The index is an input to every
+render, so any edit anywhere re-runs them all — but for a document whose
+diagrams did not change the <code>.puml</code> bytes are identical, so the compile
+action’s key is unchanged and no JVM starts. Compilation stays per document
+within an opted-in library, so a diagram edit recompiles only its own
+document’s diagrams. <code>tests/test_diagram_cache_firewall.sh</code> asserts both
+directions.</p>
+<p><code>validate_images</code> no longer expands anything: it checks each <code>&lt;hash&gt;.puml</code> a
+render wrote has its <code>&lt;hash&gt;.svg</code> in the bundle — the one thing that can still
+go wrong is the compile in between (and, since §8, that the <code>.svg</code> is not an
+error picture PlantUML drew while exiting 0).</p>
+<p><strong>What is genuinely lost</strong> by compiling at the site rather than the library:
+two sites sharing a library each compile the same diagram, and building a
+library alone produces no SVGs. The compile action’s output path is
+site-namespaced, so even a remote cache will not dedupe them. Accepted, as the
+price of one hash population.</p>
+<h3 id="the-template-surface-and-what-it-reuses">5. The template surface, and what it reuses</h3>
+<table>
+<thead>
+<tr>
+<th><p>written</p>
+</th>
+<th><p>what it does</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>needs</code></p>
+</td>
+<td><p>every entity, by id</p>
+</td>
+</tr>
+<tr>
+<td><p><code>need</code></p>
+</td>
+<td><p>the entity an <code>.. entity-arch::</code> sits inside</p>
+</td>
+</tr>
+<tr>
+<td><p><code>need(id)</code></p>
+</td>
+<td><p>one entity’s fields</p>
+</td>
+</tr>
+<tr>
+<td><p><code>filter(expr)</code></p>
+</td>
+<td><p>the entities matching a filter, in id order</p>
+</td>
+</tr>
+<tr>
+<td><p><code>flow(id)</code></p>
+</td>
+<td><p>a clickable PlantUML node</p>
+</td>
+</tr>
+<tr>
+<td><p><code>ref(id, text)</code></p>
+</td>
+<td><p>a PlantUML link</p>
+</td>
+</tr>
+<tr>
+<td><p><code>uml(id, key)</code></p>
+</td>
+<td><p>another entity’s diagram, expanded here</p>
+</td>
+</tr>
+<tr>
+<td><p><code>imports(id, rel…)</code></p>
+</td>
+<td><p>the diagrams of everything <code>id</code> points at</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing here is a second implementation of something the build already had:</p>
+<ul>
+<li><p><code>filter()</code> is <code>rinx_filter</code>, the same crate and the same refusals a
+listing directive’s <code>:filter:</code> goes through. It is parsed at <em>render</em> time
+rather than parse time only because the text does not exist until the
+template runs.</p>
+</li>
+<li><p><code>flow()</code> and <code>ref()</code> build hrefs from <code>relative_doc_href</code> and
+<code>entity_anchor</code>, so a clickable node lands exactly where a <code>:ref:</code> to the
+same entity would. Both moved out of the renderer, into <code>rinx_index</code> and
+<code>rinx_ast</code>, to make that possible.</p>
+</li>
+<li><p><code>EntitySubject</code> — what a field <em>name</em> is worth — likewise moved into
+<code>rinx_index</code>. A filter meaning one thing in a table and another in a
+diagram would be a bug neither crate’s tests could see.</p>
+</li>
+</ul>
+<p><code>imports()</code> takes an explicit id where sphinx-needs’ takes only relation names
+and assumes the current need. The explicit form works outside an architecture
+diagram too, which is strictly more useful.</p>
+<h3 id="key-templates-live-on-the-entity-record">6. <code>:key:</code> templates live on the entity record</h3>
+<p><code>EntityRecord</code> gained <code>uml: BTreeMap&lt;String, String&gt;</code>. This knowingly relaxes
+that type’s “no prose” rule, and the trade is deliberate: <code>uml('REQ_001')</code>
+imports a template from an entity declared in a document the importing one has
+never seen, and only the project index spans documents. The alternative was a
+second, diagram-shaped index. Growth is bounded by what an author actually
+writes inside an entity.</p>
+<p>Recursion is guarded by a shared import chain rather than a depth counter, so a
+genuine cycle is reported exactly — with the route it took — while a diamond
+(importing one picture twice, side by side) is correctly <em>not</em> a cycle. A depth
+cap remains as a backstop against a long non-repeating chain.</p>
+<h3 id="startuml-is-added-when-it-is-missing-save-is-refused">7. <code>@startuml</code> is added when it is missing; <code>:save:</code> is refused</h3>
+<p>Both sphinxcontrib-plantuml and sphinx-needs wrap a bare fragment, and here it
+earns its place twice: PlantUML refuses a file without the markers outright, so
+without it a fragment fails the build with a message about the <em>compiler</em>
+rather than the document — and a fragment is exactly what a <code>:key:</code> diagram is.
+A diagram that already opens with the marker is untouched, so no existing hash
+moves.</p>
+<p>An expansion that draws <em>nothing</em> is refused the same way, as
+<code>uml.empty-result</code>, and no <code>.puml</code> is written. It has to be: <code>PlantUML</code> rejects
+an empty diagram, so compiling one fails the whole build with a syntax error
+naming a generated file the author never wrote — while the real cause is
+usually a <code>filter()</code> that matched nothing, which is a content problem and
+belongs in a warning beside the directive, exactly as
+<code>entity-table.empty-result</code> already is. This surfaced from CI, where dropping a
+library’s <code>entity_schema</code> left every entity unknown and one diagram’s filter
+matching nothing.</p>
+<p><code>:save:</code> cannot work as sphinx-needs spells it: a sandboxed action may only
+write files declared at analysis time, and the path is written inside the
+document. It is reported as <code>uml.save-unsupported</code> rather than silently
+ignored, and the site’s <code>diagram_sources</code> output group carries every diagram’s
+expanded source instead — sphinx-needs’ <code>needs_build_needumls</code>, as an output
+group rather than a config flag.</p>
+<h3 id="diagrams-are-laid-out-by-elk-never-by-a-host-dot">8. Diagrams are laid out by ELK, never by a host <code>dot</code></h3>
+<p>Every layout except a sequence diagram’s (class, component, deployment, a
+flowchart of rectangles — anything with more than one node to place) needs a
+layout engine, and by default PlantUML runs the Graphviz <code>dot</code> executable it
+finds on the host. When there is none it does not fail: it draws a “Cannot find
+Graphviz” picture in place of the diagram and <strong>exits 0</strong>. The compile action’s
+key does not include the host’s <code>dot</code>, so the same key yields a diagram on a
+developer’s machine and an error picture on a runner without Graphviz — and
+whichever reaches a shared cache first is served to both. That is how GitHub’s
+<code>ubuntu-24.04</code> runners published error pictures for six of the example site’s
+diagrams and nearly all of the sphinx-needs demo’s, while a local build looked
+fine.</p>
+<p>So the compile passes <code>-Playout=elk</code>: the Eclipse Layout Kernel, bundled in the
+jar the build already pins by hash. The output then depends only on declared
+inputs, a consumer of <code>@rinx</code> needs no system package, and the change of
+command line gave every compile action a new key, so no cached error picture
+survives it. It applies to every diagram — a diagram’s own <code>!pragma layout</code>
+does not override the command line. ELK needs a recent PlantUML: 1.2024.4
+still drew error pictures for most of the example site’s diagrams under it, so
+the jar moved to 1.2026.8 with it.</p>
+<p>That jar’s ELK classes are compiled for Java 21, while a tool runs on
+<code>--tool_java_runtime_version</code>, which defaults to JDK 11 and is set by the
+<em>consuming</em> build — a <code>.bazelrc</code> line here would never reach a module depending
+on rinx. So <code>//:plantuml_tool</code> is a <code>plantuml_tool</code> rule (<code>rules/plantuml.bzl</code>)
+whose transition runs the PlantUML <code>java_binary</code> on <code>remotejdk_21</code>. The
+transition sits on that one edge, so no other target’s configuration changes.</p>
+<p>The same tool brings the DejaVu fonts PlantUML measures text with, since the
+host’s would be an undeclared input of every diagram. Pointing Java at them
+works on Linux only: on macOS the JDK hard-codes its logical fonts to CoreText’s
+and ignores <code>fontconfig.properties</code>, and <code>GraphicsEnvironment.registerFont</code>
+cannot replace a logical font and refuses a family the host has. So
+<code>rules/plantuml/</code> replaces <code>FontStack</code>, the one PlantUML class that turns a name
+into a Java font, with one that loads the bundled files. Java draws a font
+loaded from a file with its own FreeType on every platform. The cost is a class
+that must follow PlantUML’s upgrades; it is used on Linux too, so a pull request
+that breaks it fails there rather than in the nightly macOS run.</p>
+<p>Two alternatives were rejected:</p>
+<ul>
+<li><p><strong>Smetana</strong>, PlantUML’s Java port of Graphviz, was the first choice, being
+the closest to <code>dot</code>’s output. It crashes (<code>ArrayIndexOutOfBoundsException</code>,
+in 1.2024.4 and 1.2026.8 alike) on the example site’s generated flowchart of
+every entity — a graph with cycles, which is exactly what an entity graph
+produces.</p>
+</li>
+<li><p><strong>Installing Graphviz on the runners</strong> keeps the build non-hermetic, leaves
+every consumer to install it too, and leaves the key unchanged, so the cached
+error pictures would have kept being served.</p>
+</li>
+</ul>
+<p>What it costs: ELK routes edges orthogonally and places nodes differently from
+<code>dot</code>, so a diagram ported from a Sphinx build looks different, though no less
+readable. Sequence diagrams never used a layout engine and are unaffected.</p>
+<p>As a backstop, <code>validate_assets</code> also fails when a compiled <code>.svg</code> is one of
+PlantUML’s exit-0 error pictures (the Graphviz one, or the crash report a
+throwing layout draws). A syntax error needs no such check: it exits non-zero
+and fails the compile itself.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>A <code>rinx_site</code> now needs the PlantUML tool; a <code>rinx_library</code>
+no longer does. It never needs Graphviz (§8).</p>
+</li>
+<li><p>A library with diagrams must set <code>diagrams = True</code>. This is the one change an
+existing <code>.. plantuml::</code> user has to make, and the parse error says so.</p>
+</li>
+<li><p><code>validate_images</code> takes the puml directories (<code>--diagram-dirs</code>) rather than
+re-deriving diagrams from the index.</p>
+</li>
+<li><p><code>uml_configs</code> is a new <code>rinx.toml</code> table. It holds preamble <em>text</em>,
+not a path, so it respects ADR-001.</p>
+</li>
+<li><p>The snapshot a template is expanded against is built per templated diagram
+and is linear in the size of the project. A project with thousands of
+entities and hundreds of diagrams would want it hoisted per document; the
+untemplated case never builds one at all.</p>
+</li>
+<li><p><code>needflow</code>, <code>needpie</code>, <code>needbar</code> and <code>needsequence</code> remain unimplemented.
+(All have since been answered, by ADR-014, ADR-017, ADR-020 and
+ADR-021.)
+Each is the same question with a different presentation, and each can now
+reuse both the filter language and this expander.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="011-entity-listing.html">&larr; 11. Listing entities: a directive of our own, and a filter language of our own</a>
+        <a class="next" href="013-source-templating.html">13. Templated sources: rendering an .rst as Jinja before parsing it &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

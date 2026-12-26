@@ -1,0 +1,169 @@
+=== rinx Markdown benchmark: MyST-Parser 5.2.1 ===
+
+29 documents of https://github.com/executablebooks/MyST-Parser.git at 5b70dbfbbff3afaae0823621f65e322076e55ec8.
+
+Built differently from the documentation's own build:
+- 126 directives {syntax-example} are read as rinx's {myst-example}, which does the same.
+- apidocs/index.rst, written by autodoc2 from the source code, is one sentence.
+- 1 paths from the root of the documentation are written as relative ones.
+- The theme and the other extensions of conf.py are not used.
+- Inventories of conf.py that no page links into, left out: python.
+- Left out by rinx init: conf.py:18: `version` is computed in conf.py or has a value rinx does not take, so the written files leave it at its default; set it in rinx.toml, or run init with --python
+
+Warnings By Code:
+-----------------
+directive.unknown: 33
+directive.unknown-option: 12
+footnote.unsupported: 6
+code-role.unknown-language: 5
+interpreted.unknown-role: 3
+interpreted.unsupported-role: 2
+toctree.orphan-document: 2
+link.broken-markdown: 2
+setting: 1
+substitution.undefined: 1
+attribute.unused: 1
+image.scale-no-dimensions: 1
+grid.unexpected-child: 1
+link.broken-object: 1
+code-block.unknown-language: 1
+
+Directives (33):
+----------------
+    5  directive.unknown: tab-set [unsupported in reStructuredText too, #841] in myst_parser/docs/configuration.md and 3 more
+    4  directive.unknown: myst-config [out of scope by a decision] in myst_parser/docs/configuration.md
+    3  directive.unknown: figure-md [a filed issue, #840] in myst_parser/docs/syntax/images_and_figures.md and 1 more
+    3  directive.unknown: grid-item-card [unsupported in reStructuredText too, #841] in myst_parser/docs/index.md
+    3  directive.unknown: myst-to-html [out of scope by a decision] in myst_parser/docs/intro.md
+    2  directive.unknown: autodoc2-object [out of scope by a decision] in myst_parser/docs/syntax/code_and_apis.md
+    2  directive.unknown: card [unsupported in reStructuredText too, #841] in myst_parser/docs/intro.md and 1 more
+    2  directive.unknown: raw [unsupported in reStructuredText too, #710] in myst_parser/docs/live-preview.md
+    1  directive.unknown: autodoc2-summary [out of scope by a decision] in myst_parser/docs/syntax/code_and_apis.md
+    1  directive.unknown: autofunction [out of scope by a decision] in myst_parser/docs/syntax/code_and_apis.md
+    1  directive.unknown: autosummary [out of scope by a decision] in myst_parser/docs/syntax/code_and_apis.md
+    1  directive.unknown: div [unsupported in reStructuredText too, #841] in myst_parser/docs/index.md
+    1  directive.unknown: docutils-cli-help [out of scope by a decision] in myst_parser/docs/docutils.md
+    1  directive.unknown: line-block [unsupported in reStructuredText too, #842] in myst_parser/docs/syntax/typography.md
+    1  directive.unknown: myst-admonitions [out of scope by a decision] in myst_parser/docs/syntax/admonitions.md
+    1  directive.unknown: myst-warnings [out of scope by a decision] in myst_parser/docs/configuration.md
+    1  directive.unknown: py-script [out of scope by a decision] in myst_parser/docs/live-preview.md
+
+Links (3):
+----------
+    1  link.broken-markdown: #fig-target [a filed issue, #840] in myst_parser/docs/syntax/optional.md
+    1  link.broken-markdown: #myst_parser.sphinx_ext.main.setup_sphinx [out of scope by a decision] in myst_parser/docs/syntax/code_and_apis.md
+    1  link.broken-object: myst_parser.parsers.docutils_.Parser [out of scope by a decision] in myst_parser/docs/docutils.md
+
+Options (12):
+-------------
+   11  directive.unknown-option: myst-example :highlight: [out of scope by a decision] in myst_parser/docs/syntax/images_and_figures.md and 2 more
+    1  directive.unknown-option: myst-example :alt-output: [out of scope by a decision] in myst_parser/docs/syntax/typography.md
+
+Other syntax (18):
+------------------
+    6  footnote.unsupported: (all) [unsupported in reStructuredText too, #708] in myst_parser/docs/syntax/typography.md
+    5  code-role.unknown-language: myst [out of scope by a decision] in myst_parser/docs/syntax/cross-referencing.md
+    1  attribute.unused: style=background: lightgreen; padding: 10px [out of scope by a decision] in myst_parser/docs/syntax/optional.md
+    1  code-block.unknown-language: myst [out of scope by a decision] in myst_parser/docs/syntax/organising_content.md
+    1  grid.unexpected-child: grid [unsupported in reStructuredText too, #841] in myst_parser/docs/index.md
+    1  image.scale-no-dimensions: figure [out of scope by a decision] in myst_parser/docs/syntax/images_and_figures.md
+    1  substitution.undefined: env.config.version [out of scope by a decision] in myst_parser/docs/syntax/optional.md
+    1  toctree.orphan-document: myst_parser/docs/faq/snippets/include-md.md [unsupported in reStructuredText too, #839] in myst_parser/docs/faq/snippets/include-md.md
+    1  toctree.orphan-document: myst_parser/docs/faq/snippets/include-rst.rst [unsupported in reStructuredText too, #839] in myst_parser/docs/faq/snippets/include-rst.rst
+
+Roles (5):
+----------
+    3  interpreted.unknown-role: sub-ref [a filed issue, #838] in myst_parser/docs/syntax/roles-and-directives.md
+    1  interpreted.unsupported-role: math:numref [unsupported in reStructuredText too, #571] in myst_parser/docs/syntax/roles-and-directives.md
+    1  interpreted.unsupported-role: py:obj [unsupported in reStructuredText too, #843] in myst_parser/docs/syntax/code_and_apis.md
+
+Settings and extensions (1):
+----------------------------
+    1  setting: enable_extensions: fieldlist [unsupported in reStructuredText too, #709]
+
+Directives supported: 181 of 231 uses (78 %)
+
+Supported Directives:
+---------------------
+note: 21
+versionadded: 21
+admonition: 21
+seealso: 16
+warning: 10
+include: 9
+important: 9
+versionchanged: 9
+list-table: 8
+toctree: 6
+literalinclude: 6
+tip: 6
+eval-rst: 5
+grid-item: 4
+image: 4
+code-block: 4
+grid: 3
+rubric: 3
+math: 3
+table: 3
+dropdown: 2
+figure: 2
+deprecated: 1
+py:class: 1
+caution: 1
+py:function: 1
+contents: 1
+csv-table: 1
+
+Unsupported Directives:
+-----------------------
+tab-item: 13
+tab-set: 5
+myst-config: 4
+grid-item-card: 3
+myst-to-html: 3
+raw: 3
+figure-md: 3
+button-ref: 2
+card: 2
+autodoc2-object: 2
+myst-warnings: 1
+docutils-cli-help: 1
+div: 1
+admonition: 1
+py-script: 1
+myst-admonitions: 1
+autodoc2-summary: 1
+autofunction: 1
+autosummary: 1
+line-block: 1
+
+Roles supported: 49 of 55 uses (89 %)
+
+Supported Roles:
+----------------
+ref: 28
+py:class: 3
+term: 3
+eq: 3
+doc: 2
+download: 2
+external:class: 2
+external+sphinx:ref: 2
+math: 2
+sub: 1
+sup: 1
+
+Unsupported Roles:
+------------------
+sub-ref: 3
+sup: 1
+py:obj: 1
+math:numref: 1
+
+72 warning occurrence(s) suppressed by whitelist (36 entr(y/ies)).
+
+Stale Whitelist Entries:
+------------------------
+- setting: footnote_transition
+
+Removed 1 stale entr(y/ies) from scripts/myst_parser_warnings_whitelist.json.

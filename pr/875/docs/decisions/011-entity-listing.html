@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11. Listing entities: a directive of our own, and a filter language of our own — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 11. Entity tables"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="011-entity-listing.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="011-entity-listing.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="011-entity-listing.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="011-entity-listing.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="011-entity-listing.html#narrowings">Narrowings</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="010-entity-export.html">&larr; 010 — Exporting the entity graph, and where validation belongs</a>
+        <a class="next" href="012-entity-diagrams.html">12. Diagrams over the entity graph, and moving compilation behind the index &rarr;</a>
+      </nav>
+      
+      <h1 id="listing-entities-a-directive-of-our-own-and-a-filter-language-of-our-own">11. Listing entities: a directive of our own, and a filter language of our own</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>The entity model (ADR-009) could declare, parse, index, cross-reference and
+render entities, but a project could not <em>ask the graph a question</em>. That is
+half of what sphinx-needs is for, and the benchmark measured the cost: of the
+73 unsupported directive uses in useblocks’ demo corpus, <code>needtable</code> was 17 —
+the largest single construct after <code>uml</code>.</p>
+<p>Reading those 17 settled what the feature actually is. <strong>Every one of them
+carries a <code>:filter:</code></strong>, and the filters are Python expressions:</p>
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-builtin hl-python">type</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">fsr<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">and</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">docname</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-constant hl-language hl-python">None</span> <span class="hl-keyword hl-operator hl-logical hl-python">and</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">safety_example<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">docname</span></span></span>
+<span class="hl-source hl-python">  <span class="hl-keyword hl-operator hl-logical hl-python">and</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Process<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">title</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">or</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Component<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">title</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span></span></pre></div>
+</div>
+<p>The rest of the option surface is small — <code>:columns:</code> in 15, <code>:style: table</code> in
+15, <code>:colwidths:</code> in 2, <code>:sort:</code> in 1, and nothing else at all. A listing
+directive without filters would therefore have rendered an unfiltered table for
+100% of real uses and called it support.</p>
+<p>ADR-009 decision 9 had already declined Python and planned “a small typed
+expression language, evaluated against <code>EntityRecord</code>” for a later increment.
+This is that increment.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="the-filter-language-is-ours-hand-rolled-in-its-own-crate">1. The filter language is ours, hand-rolled, in its own crate</h3>
+<p><code>rinx_filter</code> is a leaf crate depending on nothing of ours, because two
+phases that may not depend on each other both need it: the <strong>parser</strong> parses a
+filter and the <strong>renderer</strong> evaluates one. What it knows about the thing being
+filtered arrives through an injected <code>FilterSubject</code> trait — the same seam
+<code>ParseFileLoader</code> uses for the filesystem — so the crate has never heard of an
+entity.</p>
+<p>Three families of library were considered and declined:</p>
+<ul>
+<li><p><strong>Ready-made expression languages</strong> (<code>evalexpr</code>, <code>cel-interpreter</code>) bring
+their own syntax: <code>&amp;&amp;</code>/<code>||</code>, no <code>is not None</code>, and CEL’s <code>in</code> is list
+membership only, so <code>"Power" in title</code> over a string is a type error there.
+Every corpus filter would fail to parse, which defeats the whole
+compatibility argument below. <code>rhai</code> is a full interpreter, which ADR-009
+decision 9 declined on its own terms.</p>
+</li>
+<li><p><strong><code>pest</code></strong> is cheap in dependencies (five crates) but not in fit: it yields
+<code>Pairs&lt;Rule&gt;</code> rather than our <code>Expr</code>, so the left-associative fold is still
+hand-written; its idiomatic walker is <code>unwrap</code>-shaped where this parser must
+never panic; the rejection messages below would still be ours to write; and a
+<code>#[grammar = "…"]</code> file needs <code>compile_data</code> in Bazel, whose failure mode is a
+green <code>cargo build</code> and a red <code>bazel build</code>.</p>
+</li>
+<li><p><strong><code>rustpython-parser</code></strong> was the strongest runner-up — sphinx-needs filters
+<em>are</em> Python, so parsing the real thing and lowering a subset would give the
+best rejection messages for free. Declined on weight: roughly fifteen crates
+including a bignum library and LALRPOP tables, in every sandboxed build, for a
+twelve-rule language. (<code>ruff</code>’s parser is not an option; <code>ruff_python_parser</code>
+on crates.io is a placeholder.)</p>
+</li>
+</ul>
+<p>So the front end is a hand-written tokenizer and recursive descent, as
+<code>rinx_cdecl</code> already is for a <em>harder</em> grammar, with no dependency at
+all beyond <code>serde</code>.</p>
+<h3 id="unsupported-python-is-refused-by-name-not-as-syntax-error">2. Unsupported Python is refused by name, not as “syntax error”</h3>
+<p>This is what makes the hand-rolled choice cost little, because these messages
+have to be written by hand under any front end — and it is the concrete form of
+ADR-009 decision 9’s promise that unsupported syntax would be “diagnosed rather
+than silently matching nothing”.</p>
+<table>
+<thead>
+<tr>
+<th><p>written</p>
+</th>
+<th><p>reported</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>len(mitigates) &gt; 0</code></p>
+</td>
+<td><p>function calls are not supported, pointing at <code>len</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>[[copy('id')]]</code></p>
+</td>
+<td><p>dynamic functions are not supported</p>
+</td>
+</tr>
+<tr>
+<td><p><code>[n for n in needs]</code></p>
+</td>
+<td><p>comprehensions are not supported</p>
+</td>
+</tr>
+<tr>
+<td><p><code>status != None</code></p>
+</td>
+<td><p>comparing to <code>None</code>; use <code>is not None</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>a &amp;&amp; b</code></p>
+</td>
+<td><p>use <code>and</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>priority &gt; 2</code></p>
+</td>
+<td><p>ordering comparisons are not supported</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Ordering is absent deliberately rather than accidentally: no corpus filter
+orders, and admitting <code>&lt;</code> would mean deciding how text compares to a number,
+which this language has no reason to answer.</p>
+<h3 id="the-filter-is-parsed-at-parse-time-and-stored-in-the-ast">3. The filter is parsed at parse time and stored in the <code>.ast</code></h3>
+<p>ADR-009 decision 2’s argument applies unchanged: the parser is the only phase
+still holding the source position of the option line, so <code>type == "fsr</code> is
+reported at the column it breaks at. The renderer then only evaluates, and
+evaluation is total — every operator has an answer for a missing value — so it
+cannot fail.</p>
+<p>This is a deliberate departure from the <code>.. math::</code> precedent, which stores
+LaTeX verbatim and converts while rendering. The difference is ownership: LaTeX
+is a <em>backend’s</em> notation and must not leak into a cache artefact, whereas this
+expression tree is our own type, and parsing it early is what buys the
+diagnostic.</p>
+<p>A filter that fails to parse leaves the table listing <strong>everything</strong>. The
+diagnostic already says what is wrong; an empty table on top of it would hide
+what the author was reaching for.</p>
+<h3 id="the-directive-s-own-name-is-entity-table-needtable-is-an-alias">4. The directive’s own name is <code>entity-table</code>; <code>needtable</code> is an alias</h3>
+<p>The entity model’s claim is that <em>sphinx-needs is a schema, not a feature</em>. A
+core directive called <code>needtable</code> would contradict it, so the canonical name is
+<code>.. entity-table::</code> and <code>.. needtable::</code> is accepted as a second spelling of the
+same directive — which is what lets a migrating project choose a schema rather
+than edit every document.</p>
+<p>Consequences, all deliberate:</p>
+<ul>
+<li><p><strong>Both names are reserved</strong> against entity schemas, since this build has no
+<code>extensions =</code> config and a supported extension directive is simply always
+available.</p>
+</li>
+<li><p><strong>They parse to one node</strong>, recording which was written — the shape
+<code>TableSource</code> already uses for <code>list-table</code>/<code>csv-table</code>. The spelling is kept
+only so a diagnostic can quote what the author wrote; it changes nothing about
+the rendering, because two documents using different names for one directive
+should not look different.</p>
+</li>
+<li><p><strong>One diagnostic family covers both.</strong> A <code>.. needtable::</code> author suppresses
+with <code>entity-table.invalid-filter</code>, because a code names the construct, not
+the spelling it was written under.</p>
+</li>
+</ul>
+<h3 id="which-fields-exist-is-schema-knowledge-what-they-are-worth-is-index-knowledge">5. Which fields exist is schema knowledge; what they are worth is index knowledge</h3>
+<p>The vocabulary is split across two crates on purpose, because two phases must
+agree about it exactly. <code>rinx_entity::field</code> owns <em>which</em> names resolve
+— the five built-ins plus every attribute, relation and derived back-link any
+type declares — because the parser must check a column without an index in
+hand. <code>renderer</code>’s <code>entity_table/subject.rs</code> owns what each is <em>worth</em>, because
+that needs a record. A second copy of either list would drift, and the drift
+would surface as a column that validated and then rendered empty.</p>
+<p>The <code>type</code>/<code>type_name</code> pair reads backwards — <code>type</code> is the directive name,
+<code>type_name</code> the human label — and is kept because it is sphinx-needs’ own, so a
+migrating project’s filters mean here what they meant there.</p>
+<h3 id="rows-are-ordered-by-id-when-nothing-says-otherwise">6. Rows are ordered by id when nothing says otherwise</h3>
+<p><code>ProjectIndex::entities</code> is a <code>BTreeMap</code>, so this is free. It matters because a
+rendered page is a build artefact cached on its inputs: the default order has to
+be deterministic, not merely stable within one run.</p>
+<h3 id="an-empty-result-is-a-diagnostic-and-only-the-renderer-can-raise-it">7. An empty result is a diagnostic, and only the renderer can raise it</h3>
+<p>Whether a filter selects anything depends on every document in the project, so
+the parser — which sees one — cannot know. <code>entity-table.empty-result</code> follows
+<code>.. literalinclude::</code>’s rule that every way of selecting nothing is its own
+diagnostic: an empty table is far more often a filter that no longer matches
+than a deliberate statement that there is nothing to show.</p>
+<p>Measured against the benchmark corpus before being kept unnarrowed, per the
+guideline: all 17 corpus tables match, and the run reports zero
+<code>entity-table.*</code> warnings of any kind.</p>
+<p>The live preview stays quiet about it when no project index is available. There
+the graph is unknown, so every table would be empty through no fault of the
+author — the one case this diagnostic must not fire in.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>The benchmark’s unsupported-directive count drops from 73 uses to 56,
+exactly the 17 <code>needtable</code> uses, with no new warnings.</p>
+</li>
+<li><p><strong>A page’s content now depends on the whole project.</strong> No new caching problem
+arises, because the index is already an input to every render action; but it
+is now true that an entity edited anywhere changes what another page <em>shows</em>,
+not just what it links to.</p>
+</li>
+<li><p><code>needlist</code>, <code>needflow</code>, <code>needpie</code> and <code>needbar</code> are the same question with a
+different presentation. Each reuses this filter language unchanged, which is
+why the language and the directive are separate crates.</p>
+</li>
+<li><p>ADR-010’s tiering is unaffected but slightly clarified: this language
+evaluates against the index, so a constraint expressed in it would be a
+<strong>tier-2</strong> check, exactly as decision 6 of that ADR predicted. Nothing here
+moves a check into the parser that the parser does not need.</p>
+</li>
+</ul>
+<h2 id="narrowings">Narrowings</h2>
+<ul>
+<li><p><code>:style:</code> accepts only <code>table</code>. <code>datatables</code> is a JavaScript grid, and is
+reported rather than silently downgraded: the author asked for browser-side
+sorting and would otherwise get a static table with no sign that they did not.</p>
+</li>
+<li><p><code>:show_filters:</code>, <code>:show_parts:</code>, <code>:layout:</code> and <code>:filter-func:</code> are
+unimplemented. The last is Python by definition.</p>
+</li>
+<li><p>Arithmetic, ordering, attribute access and every call into Python are refused
+by name, per decision 2.</p>
+</li>
+<li><p>A list-valued column becomes links only when every item names an entity the
+index knows, so a <code>tags</code> column stays text while a <code>verifies</code> column links.
+The two are indistinguishable by name — only the index can tell them apart —
+so the decision is made per cell. An id naming no entity stays text rather
+than becoming a dead link, since the index phase already reported it as
+<code>entity.unknown-target</code>; reporting it again from every table that lists it
+would multiply one fault by its readers.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="010-entity-export.html">&larr; 010 — Exporting the entity graph, and where validation belongs</a>
+        <a class="next" href="012-entity-diagrams.html">12. Diagrams over the entity graph, and moving compilation behind the index &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
