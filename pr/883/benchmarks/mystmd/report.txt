@@ -1,0 +1,348 @@
+=== rinx Markdown benchmark: mystmd (2026-12-08) ===
+
+90 documents of https://github.com/jupyter-book/mystmd.git at 171a7ff3aad0f7ae78b635f64b779edf15639c88.
+
+Built differently from the documentation's own build:
+- 115 directives {myst} are read as rinx's {myst-example}, which does the same.
+- 45 embeds, ![](#label) and {figure} #label, are written as {embed}, mystmd's other name.
+- 2 paths from the root of the documentation are written as relative ones.
+- 7 videos are empty files, as rinx shows them as images.
+- The navigation of myst.yml is appended to its pages as hidden toctrees.
+- Pages rinx cannot read: interactive-notebooks.ipynb.
+- Files outside the navigation, so no pages: README.md.
+- The plugins, references and abbreviations of myst.yml are not read.
+
+Warnings By Code:
+-----------------
+directive.unknown-option: 225
+interpreted.unknown-role: 206
+directive.unknown: 168
+footnote.unsupported: 118
+link.broken-markdown: 88
+math.invalid-latex: 60
+glossary.separated-terms: 25
+interpreted.unsupported-role: 19
+link.ambiguous-target: 15
+directive.missing-argument: 6
+grid.unexpected-child: 6
+link.broken-ref: 5
+glossary.duplicate-term: 4
+link.broken-numref: 4
+target.duplicate-name: 3
+code-block.unknown-language: 3
+directive.invalid-options: 2
+table.directive.not-a-table: 2
+directive.option-comment: 1
+table.data.row-cell-count: 1
+
+Directives (177):
+-----------------
+   28  directive.unknown: myst:directive [another dialect] in mystmd/docs/directives.md and 3 more
+   24  directive.unknown: card [unsupported in reStructuredText too, #841] in mystmd/docs/accessibility-and-performance.md and 9 more
+   18  directive.unknown: tab-set [unsupported in reStructuredText too, #841] in mystmd/docs/admonitions.md and 9 more
+   17  directive.unknown: myst:role [another dialect] in mystmd/docs/roles.md
+   11  directive.unknown: code-cell [another dialect] in mystmd/docs/notebooks-with-markdown.md and 1 more
+   10  directive.unknown: embed [another dialect] in mystmd/docs/cross-references.md and 3 more
+   10  directive.unknown: mermaid [unsupported in reStructuredText too, #846] in mystmd/docs/contribute-add-feature.md and 8 more
+    6  directive.missing-argument: figure [another dialect] in mystmd/docs/figures.md and 2 more
+    6  directive.unknown: toc [another dialect] in mystmd/docs/deployment.md and 2 more
+    5  directive.unknown: iframe [another dialect] in mystmd/docs/contribute-templates.md and 4 more
+    3  directive.unknown: div [unsupported in reStructuredText too, #841] in mystmd/docs/blocks.md and 1 more
+    3  directive.unknown: exercise [another dialect] in mystmd/docs/exercises.md
+    3  directive.unknown: proof:example [another dialect] in mystmd/docs/embed.md and 1 more
+    3  directive.unknown: proof:theorem [another dialect] in mystmd/docs/proofs-and-theorems.md
+    2  directive.unknown: myst:template [another dialect] in mystmd/docs/website-templates.md
+    2  directive.unknown: solution [another dialect] in mystmd/docs/exercises.md
+    1  directive.invalid-options: csv-table [another dialect] in mystmd/docs/tables.md
+    1  directive.invalid-options: figure [another dialect] in mystmd/docs/deployment-gitlab.md
+    1  directive.option-comment: myst-example [another dialect] in mystmd/docs/creating-jats-xml.md
+    1  directive.unknown: .callout-tip [another dialect] in mystmd/docs/admonitions.md
+    1  directive.unknown: aside [another dialect] in mystmd/docs/asides.md
+    1  directive.unknown: myst:error-rules-list [another dialect] in mystmd/docs/settings.md
+    1  directive.unknown: myst:tex-list [another dialect] in mystmd/docs/writing-in-latex.md
+    1  directive.unknown: myst:versions [another dialect] in mystmd/docs/versions.md
+    1  directive.unknown: picsum [another dialect] in mystmd/docs/javascript-plugins.md
+    1  directive.unknown: picsum-py [another dialect] in mystmd/docs/executable-plugins.md
+    1  directive.unknown: proof [another dialect] in mystmd/docs/proofs-and-theorems.md
+    1  directive.unknown: proof:algorithm [another dialect] in mystmd/docs/proofs-and-theorems.md
+    1  directive.unknown: proof:assumption [another dialect] in mystmd/docs/proofs-and-theorems.md
+    1  directive.unknown: proof:axiom [another dialect] in mystmd/docs/proofs-and-theorems.md
+    1  directive.unknown: proof:conjecture [another dialect] in mystmd/docs/proofs-and-theorems.md
+    1  directive.unknown: proof:corollary [another dialect] in mystmd/docs/proofs-and-theorems.md
+    1  directive.unknown: proof:criterion [another dialect] in mystmd/docs/proofs-and-theorems.md
+    1  directive.unknown: proof:definition [another dialect] in mystmd/docs/proofs-and-theorems.md
+    1  directive.unknown: proof:lemma [another dialect] in mystmd/docs/proofs-and-theorems.md
+    1  directive.unknown: proof:observation [another dialect] in mystmd/docs/proofs-and-theorems.md
+    1  directive.unknown: proof:property [another dialect] in mystmd/docs/proofs-and-theorems.md
+    1  directive.unknown: proof:proposition [another dialect] in mystmd/docs/proofs-and-theorems.md
+    1  directive.unknown: proof:remark [another dialect] in mystmd/docs/proofs-and-theorems.md
+    1  directive.unknown: pull-quote [unsupported in reStructuredText too, #845] in mystmd/docs/typography.md
+    1  directive.unknown: show-index [another dialect] in mystmd/docs/glossary.md
+    1  directive.unknown: topic [unsupported in reStructuredText too, #845] in mystmd/docs/asides.md
+
+Links (112):
+------------
+    8  link.ambiguous-target: MyST [a fault of the corpus] in mystmd/docs/glossaries-and-terms.md and 1 more
+    7  link.ambiguous-target: MyST Markdown [a fault of the corpus] in mystmd/docs/glossary.md and 1 more
+    5  link.broken-markdown: xref:spec/ast-primer [another dialect] in mystmd/docs/developer.md and 4 more
+    4  link.broken-markdown: #my-theorem [another dialect] in mystmd/docs/proofs-and-theorems.md
+    4  link.broken-markdown: #tbl:notebook-cell-tags [another dialect] in mystmd/docs/execute-notebooks.md and 2 more
+    4  link.broken-markdown: xref:spec [another dialect] in mystmd/docs/document-parts.md and 2 more
+    3  link.broken-markdown: #my-exercise [another dialect] in mystmd/docs/exercises.md
+    3  link.broken-numref: my_label [another dialect] in mystmd/docs/math.md
+    2  link.broken-markdown: #my-fig [another dialect] in mystmd/docs/cross-references.md and 1 more
+    2  link.broken-markdown: #table-frontmatter [another dialect] in mystmd/docs/website-navigation.md
+    2  link.broken-markdown: wiki:Hovercraft [another dialect] in mystmd/docs/cross-references.md and 1 more
+    2  link.broken-markdown: wiki:Hyperlink [another dialect] in mystmd/docs/cross-references.md and 1 more
+    2  link.broken-markdown: xref:jtex [another dialect] in mystmd/docs/creating-pdf-documents.md
+    1  link.broken-markdown: #config-page-download [another dialect] in mystmd/docs/website-downloads.md
+    1  link.broken-markdown: #deployment-comparison [another dialect] in mystmd/docs/deployment.md
+    1  link.broken-markdown: #directives_list [another dialect] in mystmd/docs/syntax-overview.md
+    1  link.broken-markdown: #fig-altair-horsepower [another dialect] in mystmd/docs/cross-references.md
+    1  link.broken-markdown: #figure-hover [another dialect] in mystmd/docs/quickstart-myst-documents.md
+    1  link.broken-markdown: #frontmatter-before [another dialect] in mystmd/docs/quickstart.md
+    1  link.broken-markdown: #frontmatter-before-pdf [another dialect] in mystmd/docs/quickstart-myst-documents.md
+    1  link.broken-markdown: #img:mpl [another dialect] in mystmd/docs/reuse-jupyter-outputs.md
+    1  link.broken-markdown: #in-page-computation-choose-branch [another dialect] in mystmd/docs/in-page-execution.md
+    1  link.broken-markdown: #main-md [another dialect] in mystmd/docs/contribute-add-feature.md
+    1  link.broken-markdown: #matrix [another dialect] in mystmd/docs/math.md
+    1  link.broken-markdown: #maxwell [another dialect] in mystmd/docs/math.md
+    1  link.broken-markdown: #my-figure [another dialect] in mystmd/docs/figures.md
+    1  link.broken-markdown: #my-figure-fruit [another dialect] in mystmd/docs/figures.md
+    1  link.broken-markdown: #myst-xref-config [another dialect] in mystmd/docs/external-references.md
+    1  link.broken-markdown: #nfactorial [another dialect] in mystmd/docs/exercises.md
+    1  link.broken-markdown: #notebooks:cell-visibility [another dialect] in mystmd/docs/notebooks-with-markdown.md
+    1  link.broken-markdown: #one-liner [another dialect] in mystmd/docs/math.md
+    1  link.broken-markdown: #proof-list [another dialect] in mystmd/docs/proofs-and-theorems.md
+    1  link.broken-markdown: #release:notes [another dialect] in mystmd/docs/developer.md
+    1  link.broken-markdown: #render-typst [another dialect] in mystmd/docs/creating-pdf-documents.md
+    1  link.broken-markdown: #table-frontmatter-affiliations [another dialect] in mystmd/docs/authorship.md
+    1  link.broken-markdown: #tbl:data-cars [another dialect] in mystmd/docs/reuse-jupyter-outputs.md
+    1  link.broken-markdown: #template-site-myst-book-theme [another dialect] in mystmd/docs/website-landing-pages.md
+    1  link.broken-markdown: #toc-slugs [another dialect] in mystmd/docs/table-of-contents.md
+    1  link.broken-markdown: ../blocks.md [a fault of the corpus] in mystmd/docs/website-style.md
+    1  link.broken-markdown: /jtex [a fault of the corpus] in mystmd/docs/creating-pdf-documents.md
+    1  link.broken-markdown: /jtex/contribute-a-template [a fault of the corpus] in mystmd/docs/creating-pdf-documents.md
+    1  link.broken-markdown: /jtex/create-a-beamer-template [a fault of the corpus] in mystmd/docs/creating-pdf-documents.md
+    1  link.broken-markdown: /jtex/create-a-latex-template [a fault of the corpus] in mystmd/docs/creating-pdf-documents.md
+    1  link.broken-markdown: /robots.txt [a fault of the corpus] in mystmd/docs/seo-and-social.md
+    1  link.broken-markdown: /sitemap.xml [a fault of the corpus] in mystmd/docs/seo-and-social.md
+    1  link.broken-markdown: content/definition-lists [another dialect] in mystmd/docs/typography.md
+    1  link.broken-markdown: doi:10.4230/DAGMAN.1.1.41 [another dialect] in mystmd/docs/quickstart-myst-documents.md
+    1  link.broken-markdown: frontmatter#all-available-frontmatter-fields [another dialect] in mystmd/docs/table-of-contents.md
+    1  link.broken-markdown: frontmatter#in-a-myst-markdown-file [another dialect] in mystmd/docs/table-of-contents.md
+    1  link.broken-markdown: frontmatter#titles [another dialect] in mystmd/docs/table-of-contents.md
+    1  link.broken-markdown: frontmatter.md#available-frontmatter-fields [another dialect] in mystmd/docs/table-of-contents.md
+    1  link.broken-markdown: frontmatter.md#in-a-myst-yml-file [another dialect] in mystmd/docs/table-of-contents.md
+    1  link.broken-markdown: javascript-plugins.md#picsum-js-source [another dialect] in mystmd/docs/executable-plugins.md
+    1  link.broken-markdown: ror:03rmrcq20 [another dialect] in mystmd/docs/external-references.md
+    1  link.broken-markdown: rrid:SCR_008394 [another dialect] in mystmd/docs/external-references.md
+    1  link.broken-markdown: wiki:Abstract_Syntax_Tree [another dialect] in mystmd/docs/index.md
+    1  link.broken-markdown: wiki:Abstract_syntax_tree [another dialect] in mystmd/docs/glossary.md
+    1  link.broken-markdown: wiki:Digital_object_identifier [another dialect] in mystmd/docs/citations.md
+    1  link.broken-markdown: wiki:Lines_on_the_Antiquity_of_Microbes [another dialect] in mystmd/docs/typography.md
+    1  link.broken-markdown: wiki:The_Big_Bang_Theory [another dialect] in mystmd/docs/external-references.md
+    1  link.broken-markdown: wiki:Wikimedia_Foundation [another dialect] in mystmd/docs/external-references.md
+    1  link.broken-markdown: wiki:big_bang [another dialect] in mystmd/docs/external-references.md
+    1  link.broken-markdown: wiki:black_box [another dialect] in mystmd/docs/executable-plugins.md
+    1  link.broken-markdown: xref:jtex#template-yml [another dialect] in mystmd/docs/creating-pdf-documents.md
+    1  link.broken-markdown: xref:jupyterbook#content:references [another dialect] in mystmd/docs/external-references.md
+    1  link.broken-markdown: xref:jupyterbook#explain/sphinx [another dialect] in mystmd/docs/background.md
+    1  link.broken-markdown: xref:python#zipapp-specifying-the-interpreter [another dialect] in mystmd/docs/external-references.md
+    1  link.broken-markdown: xref:spec#admonition [another dialect] in mystmd/docs/cross-references.md
+    1  link.broken-markdown: xref:spec#association [another dialect] in mystmd/docs/cross-references.md
+    1  link.broken-markdown: xref:spec#overview [another dialect] in mystmd/docs/glossary.md
+    1  link.broken-markdown: xref:spec#paragraph [another dialect] in mystmd/docs/external-references.md
+    1  link.broken-numref: my-exercise [another dialect] in mystmd/docs/exercises.md
+    1  link.broken-ref: my-exercise [another dialect] in mystmd/docs/exercises.md
+    1  link.broken-ref: my-solution [another dialect] in mystmd/docs/exercises.md
+    1  link.broken-ref: nfactorial-notitle-solution [another dialect] in mystmd/docs/exercises.md
+    1  link.broken-ref: nfactorial-solution [another dialect] in mystmd/docs/exercises.md
+    1  link.broken-ref: table-pandoc-citations [another dialect] in mystmd/docs/citations.md
+
+Options (225):
+--------------
+   70  directive.unknown-option: code-block :filename: [another dialect] in mystmd/docs/authorship.md and 16 more
+   65  directive.unknown-option: code :filename: [another dialect] in mystmd/docs/citations.md and 20 more
+   28  directive.unknown-option: figure :label: [another dialect] in mystmd/docs/accessibility-and-performance.md and 13 more
+   16  directive.unknown-option: list-table :label: [another dialect] in mystmd/docs/admonitions.md and 7 more
+   14  directive.unknown-option: code :linenos: [another dialect] in mystmd/docs/code.md and 7 more
+   12  directive.unknown-option: code :emphasize-lines: [another dialect] in mystmd/docs/code.md and 6 more
+    5  directive.unknown-option: table :label: [another dialect] in mystmd/docs/deployment.md and 3 more
+    4  directive.unknown-option: code-block :label: [another dialect] in mystmd/docs/contribute-add-feature.md and 2 more
+    2  directive.unknown-option: code :label: [another dialect] in mystmd/docs/code.md and 1 more
+    2  directive.unknown-option: note :icon: [another dialect] in mystmd/docs/exercises.md
+    1  directive.unknown-option: code :lineos: [another dialect] in mystmd/docs/deployment-gitlab.md
+    1  directive.unknown-option: danger :icon: [another dialect] in mystmd/docs/admonitions.md
+    1  directive.unknown-option: important :icon: [another dialect] in mystmd/docs/plugins-dry.md
+    1  directive.unknown-option: literalinclude :label: [another dialect] in mystmd/docs/javascript-plugins.md
+    1  directive.unknown-option: math :typst: [another dialect] in mystmd/docs/math.md
+    1  directive.unknown-option: myst-example :numbering: [another dialect] in mystmd/docs/creating-jats-xml.md
+    1  directive.unknown-option: note :open: [another dialect] in mystmd/docs/admonitions.md
+
+Other syntax (222):
+-------------------
+  118  footnote.unsupported: (all) [unsupported in reStructuredText too, #708] in mystmd/docs/accessibility-and-performance.md and 33 more
+   57  math.invalid-latex: \LaTeX [unsupported in reStructuredText too, #847] in mystmd/docs/blocks.md and 14 more
+   25  glossary.separated-terms: (all) [another dialect] in mystmd/docs/glossaries-and-terms.md and 2 more
+    6  grid.unexpected-child: grid [unsupported in reStructuredText too, #841] in mystmd/docs/dropdowns-cards-and-tabs.md and 5 more
+    2  code-block.unknown-language: myst [unsupported in reStructuredText too, #848] in mystmd/docs/embed.md and 1 more
+    2  glossary.duplicate-term: MyST [a fault of the corpus] in mystmd/docs/glossaries-and-terms.md and 1 more
+    2  math.invalid-latex: \dpred [another dialect] in mystmd/docs/math.md
+    2  table.directive.not-a-table: table [another dialect] in mystmd/docs/reuse-jupyter-outputs.md and 1 more
+    2  target.duplicate-name: download-role [a fault of the corpus] in mystmd/docs/cross-references.md and 1 more
+    1  code-block.unknown-language: {important [another dialect] in mystmd/docs/index.md
+    1  glossary.duplicate-term: : Sometimes referred to simply as MyST. [a fault of the corpus] in mystmd/docs/glossary.md
+    1  glossary.duplicate-term: MyST Markdown [a fault of the corpus] in mystmd/docs/glossary.md
+    1  math.invalid-latex: \dobs [another dialect] in mystmd/docs/math.md
+    1  table.data.row-cell-count: list-table [another dialect] in mystmd/docs/in-page-execution.md
+    1  target.duplicate-name: my-section [a fault of the corpus] in mystmd/docs/cross-references.md
+
+Roles (225):
+------------
+  124  interpreted.unknown-role: myst:directive [another dialect] in mystmd/docs/admonitions.md and 20 more
+   29  interpreted.unknown-role: myst:role [another dialect] in mystmd/docs/contribute-add-feature.md and 11 more
+   25  interpreted.unknown-role: embed [another dialect] in mystmd/docs/analytics.md and 17 more
+   12  interpreted.unsupported-role: kbd [unsupported in reStructuredText too, #831] in mystmd/docs/contribute-add-feature.md and 4 more
+    7  interpreted.unknown-role: button [another dialect] in mystmd/docs/dropdowns-cards-and-tabs.md and 1 more
+    7  interpreted.unsupported-role: abbr [unsupported in reStructuredText too, #844] in mystmd/docs/external-references.md and 4 more
+    4  interpreted.unknown-role: cite:p [another dialect] in mystmd/docs/citations.md and 1 more
+    3  interpreted.unknown-role: cite [another dialect] in mystmd/docs/citations.md and 2 more
+    2  interpreted.unknown-role: del [another dialect] in mystmd/docs/typography.md
+    2  interpreted.unknown-role: eval [another dialect] in mystmd/docs/notebooks-with-markdown.md
+    2  interpreted.unknown-role: proof:ref [another dialect] in mystmd/docs/proofs-and-theorems.md
+    2  interpreted.unknown-role: sc [another dialect] in mystmd/docs/typography.md
+    2  interpreted.unknown-role: u [another dialect] in mystmd/docs/typography.md
+    2  interpreted.unknown-role: underline [another dialect] in mystmd/docs/contribute-add-feature.md
+    1  interpreted.unknown-role: abc [another dialect] in mystmd/docs/syntax-overview.md
+    1  interpreted.unknown-role: cite:t [another dialect] in mystmd/docs/citations.md
+
+Directives supported: 528 of 801 uses (66 %)
+
+Supported Directives:
+---------------------
+code: 82
+code-block: 75
+note: 64
+figure: 54
+tip: 49
+seealso: 43
+warning: 36
+list-table: 28
+important: 17
+toctree: 16
+literalinclude: 13
+grid: 8
+dropdown: 7
+caution: 5
+table: 5
+glossary: 5
+danger: 4
+math: 4
+image: 3
+admonition: 2
+grid-item: 2
+index: 2
+attention: 2
+csv-table: 1
+error: 1
+
+Unsupported Directives:
+-----------------------
+tab-item: 51
+myst:directive: 28
+card: 24
+tab-set: 18
+myst:role: 17
+mermaid: 11
+code-cell: 11
+embed: 10
+figure: 10
+math: 7
+iframe: 6
+toc: 6
+note: 5
+exercise: 5
+warning: 3
+proof:example: 3
+proof:theorem: 3
+solution: 3
+code-block: 3
+div: 3
+anywidget: 3
+code: 2
+include: 2
+tab: 2
+myst:template: 2
+myst:error-rules-list: 1
+pull-quote: 1
+important: 1
+hint: 1
+seealso: 1
+tip: 1
+attention: 1
+caution: 1
+danger: 1
+error: 1
+.callout-tip: 1
+table: 1
+literalinclude: 1
+proof: 1
+proof:axiom: 1
+proof:lemma: 1
+proof:definition: 1
+proof:criterion: 1
+proof:remark: 1
+proof:conjecture: 1
+proof:corollary: 1
+proof:algorithm: 1
+proof:property: 1
+proof:observation: 1
+proof:proposition: 1
+proof:assumption: 1
+exercise-start: 1
+exercise-end: 1
+aside: 1
+topic: 1
+myst:tex-list: 1
+picsum: 1
+picsum-py: 1
+show-index: 1
+myst:versions: 1
+
+Roles supported: 111 of 347 uses (32 %)
+
+Supported Roles:
+----------------
+term: 91
+ref: 5
+numref: 4
+math: 3
+eq: 2
+download: 2
+sub: 1
+sup: 1
+chem: 1
+index: 1
+
+Unsupported Roles:
+------------------
+myst:directive: 125
+myst:role: 32
+embed: 28
+kbd: 15
+abbr: 7
+button: 7
+cite:p: 4
+cite: 3
+del: 2
+u: 2
+sc: 2
+proof:ref: 2
+eval: 2
+underline: 2
+cite:t: 1
+ref: 1
+abc: 1
+
+961 warning occurrence(s) suppressed by whitelist (167 entr(y/ies)).

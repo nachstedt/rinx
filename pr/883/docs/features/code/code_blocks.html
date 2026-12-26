@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code blocks — rinx</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../version_switcher.js"></script>
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="../index.html">Features</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Features"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="../text/index.html">Text</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../tables/index.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="index.html">Code</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Code"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="literal_blocks.html">Literal blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="code_blocks.html">Code blocks</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Code blocks"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="code_blocks.html#options">Options</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="code_blocks.html#caption-and-label">Caption and label</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="code_blocks.html#line-numbers-and-emphasis">Line numbers and emphasis</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="code_blocks.html#indented-code">Indented code</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="code_blocks.html#one-language-for-the-whole-page">One language for the whole page</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="code_blocks.html#the-code-directive">The .. code:: directive</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="code_blocks.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="code_blocks.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="literalinclude.html">Code from a file</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="doctests.html">Tested examples</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="rst_example.html">Source and result</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../media/index.html">Images, diagrams and formulas</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../links/index.html">Links and references</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../boxes/index.html">Boxes and buttons</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../structure/index.html">Structure</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../domains/index.html">Describing code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../markdown/index.html">Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../problems/index.html">When something is wrong</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../search.html">Search</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../decisions/index.html">Decision records</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="literal_blocks.html">&larr; Literal blocks</a>
+        <a class="next" href="literalinclude.html">Code from a file &rarr;</a>
+      </nav>
+      
+      <h1 id="code-blocks">Code blocks</h1>
+<p><code>.. code-block::</code> shows code, highlighted in the language you name.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> code-block<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> python</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   def press(baskets):</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">       return baskets * 6</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   print(press(2), &quot;litres&quot;)</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">press</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">baskets</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
+<span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">baskets</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">6</span></span>
+<span class="hl-source hl-python"></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">press</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">litres<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+</div>
+</div>
+<p>A file extension names a language too: <code>py</code> is <code>python</code> and <code>rs</code> is
+<code>rust</code>. Some names are special:</p>
+<table class="list-table">
+<colgroup>
+<col style="width: 30.00%" />
+<col style="width: 70.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Language</p>
+</th>
+<th><p>Effect</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>none</code>, <code>text</code>, <code>plain</code></p>
+</td>
+<td><p>The code is not highlighted.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>default</code></p>
+</td>
+<td><p>Python, with no warning if the code turns out to be something else.</p>
+</td>
+</tr>
+<tr>
+<td><p>No language at all</p>
+</td>
+<td><p>The one the page has set: see <a href="code_blocks.html#highlight-directive">One language for the whole page</a>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="options">Options</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 30.00%" />
+<col style="width: 70.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Option</p>
+</th>
+<th><p>Effect</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>:caption:</code></p>
+</td>
+<td><p>A caption above the code. It may contain inline markup.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:name:</code></p>
+</td>
+<td><p>A label, to link to the block.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:linenos:</code></p>
+</td>
+<td><p>Numbers the lines.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:lineno-start:</code></p>
+</td>
+<td><p>Numbers the lines, starting with this number.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:emphasize-lines:</code></p>
+</td>
+<td><p>The lines to emphasise, such as <code>1,4-6,10-</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:dedent:</code></p>
+</td>
+<td><p>Removes this many spaces from the start of each line, or without a value
+the indentation that all lines share.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:class:</code></p>
+</td>
+<td><p>CSS classes for the block.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:force:</code></p>
+</td>
+<td><p>No warning if the code cannot be highlighted.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="caption-and-label">Caption and label</h2>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> code-block<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> python</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>caption<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> How much <span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">``</span>press<span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">``</span></span> makes</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>name<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> press-example</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   litres = press(baskets=2)</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">See <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>press-example<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight-python notranslate" id="press-example">
+<div class="code-block-caption"><span class="caption-number">Listing 1 </span><span class="caption-text">How much <code>press</code> makes</span></div>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">litres</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">press</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">baskets</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+<p>See <a href="code_blocks.html#press-example">How much press makes</a>.</p>
+</div>
+</div>
+<h2 id="line-numbers-and-emphasis">Line numbers and emphasis</h2>
+<p><code>:emphasize-lines:</code> counts from the first line of the block, whatever number
+that line shows:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> code-block<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> python</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   :lineno-start: 40</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   :emphasize-lines: 2,4-</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   def harvest(trees):</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">       baskets = 0</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">       for tree in trees:</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">           baskets += tree.pick()</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">       return baskets</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="linenos">40</span><span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">harvest</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">trees</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
+<span class="hll"><span class="linenos">41</span><span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">baskets</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span></span>
+</span><span class="linenos">42</span><span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">tree</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">trees</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
+<span class="hll"><span class="linenos">43</span><span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">baskets</span></span> <span class="hl-keyword hl-operator hl-assignment hl-augmented hl-python">+=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tree</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pick</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+</span><span class="hll"><span class="linenos">44</span><span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">baskets</span></span></span>
+</span></pre></div>
+</div>
+</div>
+</div>
+<h2 id="indented-code">Indented code</h2>
+<p>Code copied from inside a function needs no editing:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> code-block<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> python</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>dedent<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">       for tree in trees:</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">           baskets += tree.pick()</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">tree</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">trees</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
+<span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">baskets</span></span> <span class="hl-keyword hl-operator hl-assignment hl-augmented hl-python">+=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tree</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pick</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+</div>
+</div>
+<a id="highlight-directive"></a>
+<h2 id="one-language-for-the-whole-page">One language for the whole page</h2>
+<p><code>.. highlight::</code> sets the language for everything below it that names none:
+code blocks as well as <a class="reference internal" href="literal_blocks.html"><span class="doc">literal blocks</span></a>.
+<code>:linenothreshold:</code> numbers the lines of every block that has at least so
+many.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> highlight<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> rust</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>linenothreshold<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> 3</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> code-block<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   let baskets = 12;</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext">This one is longer<span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">::</span></span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   fn press(baskets: u32) -&gt; u32 {</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">       baskets * 6</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   }</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span>A block can still name its own language:</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> code-block<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> python</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   baskets = 12</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight-rust notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-rust"><span class="hl-storage hl-type hl-rust">let</span> baskets <span class="hl-keyword hl-operator hl-assignment hl-rust">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-rust">12</span><span class="hl-punctuation hl-terminator hl-rust">;</span></span></pre></div>
+</div>
+<p>This one is longer:</p>
+<div class="highlight hl-code"><pre>
+<span class="linenos">1</span><span class="hl-source hl-rust"><span class="hl-meta hl-function hl-rust"><span class="hl-meta hl-function hl-rust"><span class="hl-storage hl-type hl-function hl-rust">fn</span> </span><span class="hl-entity hl-name hl-function hl-rust">press</span></span><span class="hl-meta hl-function hl-rust"><span class="hl-meta hl-function hl-parameters hl-rust"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-rust">(</span><span class="hl-variable hl-parameter hl-rust">baskets</span><span class="hl-punctuation hl-separator hl-rust">:</span> <span class="hl-storage hl-type hl-rust">u32</span></span><span class="hl-meta hl-function hl-rust"><span class="hl-meta hl-function hl-parameters hl-rust"><span class="hl-punctuation hl-section hl-parameters hl-end hl-rust">)</span></span></span></span><span class="hl-meta hl-function hl-rust"> <span class="hl-meta hl-function hl-return-type hl-rust"><span class="hl-punctuation hl-separator hl-rust">-&gt;</span> <span class="hl-storage hl-type hl-rust">u32</span></span> </span><span class="hl-meta hl-function hl-rust"><span class="hl-meta hl-block hl-rust"><span class="hl-punctuation hl-section hl-block hl-begin hl-rust">{</span></span></span></span>
+<span class="linenos">2</span><span class="hl-source hl-rust"><span class="hl-meta hl-function hl-rust"><span class="hl-meta hl-block hl-rust">    baskets <span class="hl-keyword hl-operator hl-arithmetic hl-rust">*</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-rust">6</span></span></span></span>
+<span class="linenos">3</span><span class="hl-source hl-rust"><span class="hl-meta hl-function hl-rust"><span class="hl-meta hl-block hl-rust"></span><span class="hl-meta hl-block hl-rust"><span class="hl-punctuation hl-section hl-block hl-end hl-rust">}</span></span></span></span></pre></div>
+<p>A block can still name its own language:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">baskets</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">12</span></span></pre></div>
+</div>
+</div>
+</div>
+<p>The setting holds until the next <code>.. highlight::</code>. To go back to the default:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> highlight<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> default</span></span></pre></div>
+</div>
+<div class="result docutils container">
+</div>
+</div>
+<p><code>:force:</code> turns off the warnings about code that cannot be highlighted, as it
+does for a single block. The language for a whole site is
+<code>highlight_language</code> in its <a href="../../rules.html#rules">configuration</a>.</p>
+<h2 id="the-code-directive">The <code>.. code::</code> directive</h2>
+<p>docutils’ own directive does the same with fewer options: <code>:caption:</code>,
+<code>:name:</code>, <code>:class:</code>, <code>:force:</code> and <code>:number-lines:</code>, which takes the
+first number if it is not 1.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> code<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> python</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   :number-lines: 10</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   litres = press(baskets=2)</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   print(litres)</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="linenos">10</span><span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">litres</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">press</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">baskets</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+<span class="linenos">11</span><span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">litres</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+</div>
+</div>
+<p>Neither directive takes the options of the other: <code>:linenos:</code> on a
+<code>.. code::</code> is reported.</p>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
+<ul>
+<li><p>Code is highlighted by other grammars than Pygments’, so the colours differ
+in places. A language that has no grammar is shown in one colour, with the
+warning <code>code-block.unknown-language</code>.</p>
+</li>
+<li><p>Sessions and tracebacks (<code>pycon</code>, <code>console</code>, <code>pytb</code>, …) are not
+highlighted.</p>
+</li>
+<li><p>A few languages, such as <code>powershell</code>, have a grammar that fails on some
+code. It is then shown in one colour, with the warning
+<code>code-block.highlight-failed</code>.</p>
+</li>
+<li><p><code>.. highlight::</code> inside another block, such as a note, also holds for what
+follows that block.</p>
+</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><p><a class="reference internal" href="literalinclude.html"><span class="doc">Code from a file</span></a>, to show code from a file.</p>
+</li>
+<li><p><a class="reference internal" href="doctests.html"><span class="doc">Tested examples</span></a>, for examples that are tested.</p>
+</li>
+<li><p><code>numfig</code> in the site’s <a href="../../rules.html#rules">configuration</a>, to number the captions.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="literal_blocks.html">&larr; Literal blocks</a>
+        <a class="next" href="literalinclude.html">Code from a file &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Develop a MyST Web Theme — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Develop a MyST Web Theme"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="theme-developer.html#architecture-in-brief">Architecture in brief</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="theme-developer.html#theme-metadata-template-yml">Theme metadata (template.yml)</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="theme-developer.html#engine-and-theme-apis">Engine and theme APIs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="theme-developer.html#building-html">Building HTML</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="theme-developer.html#register-your-theme">Register your theme</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="developer.html">&larr; Developer Guide</a>
+        <a class="next" href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template &rarr;</a>
+      </nav>
+      
+      <h1 id="develop-a-myst-web-theme">Develop a MyST Web Theme</h1>
+<p>This document is relevant for people building or shipping a new MyST web theme (similar to the React/Remix apps behind <code>book-theme</code>, <code>article-theme</code>, etc).
+It describes what the MyST engine expects today, with links to relevant source code.
+The <a href="https://mystmd.org/jtex/">JTeX documentation</a> remains the most complete reference for shared template metadata.</p>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>This document tracks the current implementation and is in progress.
+Details may change soon.
+See this MEP for a discussion of changing terminology around themes: https://github.com/jupyter-book/myst-enhancement-proposals/pull/37</p>
+</div>
+<h2 id="architecture-in-brief">Architecture in brief</h2>
+<p>The MyST engine runs the content pipeline, while the theme is a web server that renders that content.
+Specifically:</p>
+<ul>
+<li><p>When you run <code>myst start</code>, the engine builds <code>_build/site</code> (content JSON, config, assets), serves it on <code>CONTENT_CDN_PORT</code>, and launches your theme with the template’s <code>build.start</code> command.</p>
+</li>
+<li><p>A theme should read <code>_build/site/config.json</code> first, fetch page JSON from <code>/content/{slug}.json</code>, and serve the app on <code>PORT</code> (Remix/Vite/Next-style).</p>
+</li>
+</ul>
+<p>Each page JSON contains an <code>mdast</code> field holding the resolved AST that the theme then renders - see the <a href="xref:spec/ast-primer" class="broken-link">AST primer</a> for its structure.</p>
+<p>Live reloads are facilitated by a websocket endpoint at <code>/socket</code>, which processes JSON messages. Static assets, and template options with type <code>file</code> are copied into <code>_build/site/public</code> and served from <code>/</code>.</p>
+<a id="theme-metadata-templateyml"></a>
+<h2 id="theme-metadata-template-yml">Theme metadata (<code>template.yml</code>)</h2>
+<ul>
+<li><p>Your <code>template.yml</code> must declare <code>myst: v1</code> and <code>kind: site</code>, plus human metadata like <code>title</code>, <code>description</code>, <code>version</code>, <code>license</code>, <code>authors</code>, <code>tags</code>, <code>source/github</code>, and <code>thumbnail</code> (see <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-templates/src/validators.ts">validators.ts</a>).</p>
+</li>
+<li><p>Static assets used by the theme should be listed in <code>files</code>, and the main compiled entry can override the default as <code>template</code> (optional; defaults to <code>template</code> in the archive); both must exist in the archive and are copied alongside the build.</p>
+</li>
+<li><p><code>tags</code> are surfaced by the templates API for discovery but are not consumed by the engine; use them to help users find your theme and filter, for example: <code>myst templates list --site --tag arxiv</code>.</p>
+</li>
+<li><p>Runtime hooks live in <code>build</code>: <code>install</code> runs once before start (defaults to <code>npm install</code>), and <code>start</code> runs your theme with the content server available (defaults to <code>npm run start</code>; see <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli/src/build/site/template.ts">template.ts</a>).</p>
+</li>
+<li><p>User options live in <code>options</code>/<code>parts</code>/<code>doc</code> (defined in <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-templates/src/types.ts">types.ts</a>); <code>file</code> options are copied into <code>_build/site/public</code> before being handed to the theme (see <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli/src/build/site/manifest.ts">manifest.ts</a>).</p>
+</li>
+</ul>
+<p>For shared <code>template.yml</code> fields (common to all MyST templates), see the <a href="https://mystmd.org/jtex/template-yml">JTeX template metadata docs</a>.
+See the book theme <a href="https://github.com/jupyter-book/myst-theme/blob/main/themes/book/template.yml"><code>template.yml</code></a> for a detailed example.</p>
+<h2 id="engine-and-theme-apis">Engine and theme APIs</h2>
+<p>During <code>myst start</code> the engine resolves/downloads your template (default <code>book-theme</code>), validates it as a <code>site</code> template, and installs dependencies if needed (<a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli/src/build/site/template.ts">template.ts</a>).
+It then produces <code>_build/site/config.json</code>, validates it against your <code>doc</code>/<code>options</code>, and copies any <code>file</code> options into <code>_build/site/public</code> (<a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli/src/build/site/manifest.ts">manifest.ts</a>).</p>
+<ul>
+<li><p><code>/content/{slug}.json</code> payloads (see <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli/src/transforms/crossReferences.ts">crossReferences.ts</a>); when the browser requests <code>/slug</code>, your theme should fetch <code>/content/{slug}.json</code>.</p>
+</li>
+<li><p><code>/config.json</code> (see <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-config/src/site/types.ts">types.ts</a>).</p>
+</li>
+<li><p><code>/content/{slug}.json</code> payloads (see <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli/src/transforms/crossReferences.ts">crossReferences.ts</a>); when the browser requests <code>/slug</code>, your theme should fetch <code>/content/{slug}.json</code> (and <code>/content/index.json</code> for <code>/</code>).</p>
+</li>
+<li><p>Reference and search files at <code>/objects.inv</code>, <code>/myst.xref.json</code>, <code>/myst.search.json</code>.</p>
+</li>
+<li><p>Static assets from <code>/</code> and a <code>/socket</code> websocket for <code>LOG</code> and <code>RELOAD</code> events.
+Your start script receives <code>HOST</code>, <code>CONTENT_CDN_PORT</code>, <code>PORT</code>, <code>MODE</code> (set to <code>static</code> for <code>myst build --html</code>), and optional <code>BASE_URL</code>; any framework or server is fine as long as it reads these and fetches content from the endpoints above.</p>
+</li>
+<li><p>An index of known static files is included in <code>public.json</code>, to enable the theme to retrieve <em>all</em> static files without access to the file-system of the content server.</p>
+</li>
+</ul>
+<h2 id="building-html">Building HTML</h2>
+<p>When you run <code>myst build --html</code>, the CLI starts your theme with <code>MODE=static</code>. If your theme supports static exports, it should write HTML build artifacts that the CLI can collect and bundle into <code>_build/html</code>. Only one theme can create HTML output at a time; this may change.</p>
+<h2 id="register-your-theme">Register your theme</h2>
+<ol class="arabic period">
+<li><p>Package the built theme so the archive root contains <code>template.yml</code>, compiled assets, and any files listed in <code>files</code>/<code>template</code> (see <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-templates/src/download.ts">download.ts</a>).</p>
+</li>
+<li><p>Publish that bundle to a stable zip or git URL and add it to the <a href="https://github.com/myst-templates/templates"><code>myst-templates/templates</code></a> index with <code>kind: site</code> and a <code>links.download</code> entry; the MyST API (<code>https://api.mystmd.org/templates/site/...</code>) serves that metadata to the CLI when resolving themes (also in <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-templates/src/download.ts">download.ts</a>).</p>
+</li>
+<li><p>Test registration by calling the API (<code>GET https://api.mystmd.org/templates/site</code>), listing it in the CLI (<code>myst templates list &lt;id&gt; --site</code>), or by pointing <code>site.template</code> at your name or path and running <code>myst start</code> or <code>myst build --site</code>.</p>
+</li>
+</ol>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="developer.html">&larr; Developer Guide</a>
+        <a class="next" href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Syntax tokens — MyST Parser</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">MyST Parser</h2>
+        
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../intro.html">🚀 Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../live-preview.html">⚡ Live Preview</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">✏️ Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="images_and_figures.html">Images and figures</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code_and_apis.html">Source code and APIs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-referencing.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and equations</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📚 Guides</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../configuration.html">Configuration</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="organising_content.html">Organising content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="optional.html">Syntax Extensions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles-and-directives.html">Roles and Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../docutils.html">Single Page Builds</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../faq/index.html">FAQ</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📖 Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../develop/_changelog.html">Changelog</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/index.html">Contribute</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="reference.html">Syntax tokens</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Syntax tokens"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="reference.html#block-tokens">Block Tokens</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="reference.html#span-inline-tokens">Span (Inline) Tokens</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/background.html">Background</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../apidocs/index.html">API reference</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="../develop/test_infrastructure.html">&larr; Testing Infrastructure</a>
+        <a class="next" href="../develop/background.html">Background &rarr;</a>
+      </nav>
+      
+      <h1 id="syntax-tokens">Syntax tokens</h1>
+<p>This page serves as a reference for the syntax that makes of MyST Markdown.</p>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>For more description and explanation of MyST syntax, see the <a class="reference internal" href="typography.html">syntax guide</a>.</p>
+</div>
+<a id="block-multi-line-tokens"></a>
+<h2 id="block-tokens">Block Tokens</h2>
+<p>Block tokens define the structure of a document.
+A block can occupy a single line, such as a target, or several lines, such as a list.</p>
+<ul>
+<li><p><a href="reference.html#extended-block-tokens">Extended block tokens</a> contains <em>extra</em> tokens that are not in CommonMark.</p>
+</li>
+<li><p><a href="reference.html#commonmark-block-tokens">CommonMark tokens</a> contains CommonMark tokens that also work, for reference.</p>
+</li>
+</ul>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Because MyST markdown was inspired by functionality that exists in reStructuredText,
+we have shown equivalent rST syntax for many MyST markdown features below.</p>
+</div>
+<h3 id="extended-block-tokens">Extended block tokens</h3>
+<table class="list-table">
+<colgroup>
+<col style="width: 20.00%" />
+<col style="width: 40.00%" />
+<col style="width: 40.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Token</p>
+</th>
+<th><p>Description</p>
+</th>
+<th><p>Example</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>FrontMatter</p>
+</td>
+<td><p>A YAML block at the start of the document enclosed by <code>---</code></p>
+</td>
+<td><div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">key</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">value</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>Directives</p>
+</td>
+<td><p>enclosed in 3 or more backticks followed by the directive name wrapped
+in curly brackets <code>{}</code>. See <a href="roles-and-directives.html#syntax-directives">Directives - a block-level extension point</a> for more details.</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{directive}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:option: value</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">content</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>Target</p>
+</td>
+<td><p>Place a target on its own line before the element you want to reference.
+See <a href="cross-referencing.html#syntax-targets">Creating explicit targets</a>.</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">(target)=</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-2 hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">##</span> </span><span class="hl-markup hl-heading hl-2 hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">Heading</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>Math</p>
+</td>
+<td><p><code>$$</code> characters wrapping multi-line math, or even direct <a href="https://ctan.org/pkg/amsmath">amsmath</a> LaTeX equations (optional).
+See <a href="optional.html#syntax-math">Math shortcuts</a> for more information.</p>
+</td>
+<td><div class="highlight-latex notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-tex hl-latex"><span class="hl-meta hl-environment hl-math hl-block hl-dollar hl-latex"><span class="hl-string hl-other hl-math hl-latex"><span class="hl-punctuation hl-definition hl-string hl-begin hl-latex">$$</span></span></span></span>
+<span class="hl-text hl-tex hl-latex"><span class="hl-meta hl-environment hl-math hl-block hl-dollar hl-latex"><span class="hl-variable hl-other hl-math hl-tex">a</span><span class="hl-keyword hl-operator hl-math hl-tex">=</span><span class="hl-constant hl-numeric hl-math hl-tex">1</span></span></span>
+<span class="hl-text hl-tex hl-latex"><span class="hl-meta hl-environment hl-math hl-block hl-dollar hl-latex"><span class="hl-string hl-other hl-math hl-latex"><span class="hl-punctuation hl-definition hl-string hl-end hl-latex">$$</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>Table</p>
+</td>
+<td><p>Standard markdown table style, with pipe separation.</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> a    <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> b    <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header-separator hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-definition hl-table-cell-alignment hl-markdown">:</span><span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span><span class="hl-punctuation hl-definition hl-table-cell-alignment hl-markdown">:</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span><span class="hl-meta hl-table hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> c    <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> d    <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>LineComment</p>
+</td>
+<td><p>A commented line. See <a href="typography.html#syntax-comments">Comments</a> for more information.</p>
+</td>
+<td><div class="highlight-latex notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-tex hl-latex"><span class="hl-comment hl-line hl-percentage hl-tex">% this is a comment</span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>BlockBreak</p>
+</td>
+<td><p>Define blocks of text. See <a href="typography.html#syntax-blockbreaks">Thematic breaks</a> for more information.</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">+++ {&quot;meta&quot;: &quot;data&quot;}</span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>Footnote</p>
+</td>
+<td><p>A definition for a referencing footnote, that is placed at the bottom of the document.
+See <a href="typography.html#syntax-footnotes">Footnotes</a> for more details.</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-link hl-reference hl-def hl-footnote hl-markdown-extra"><span class="hl-punctuation hl-definition hl-constant hl-begin hl-markdown">[</span><span class="hl-entity hl-name hl-reference hl-link hl-markdown">^ref</span><span class="hl-punctuation hl-definition hl-constant hl-end hl-markdown">]</span><span class="hl-punctuation hl-separator hl-key-value hl-markdown">:</span> Some footnote text</span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>Admonitions (optional)</p>
+</td>
+<td><p>An alternative approach for admonition style directives only, which has the benefit of allowing the content to be rendered in standard markdown editors.
+See <a class="reference internal" href="optional.html#syntax-admonitions">admonition directives</a> for more details.</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{note}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>content<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<a id="commonmark-block-tokens"></a>
+<h3 id="commonmark-tokens">CommonMark tokens</h3>
+<table class="list-table">
+<colgroup>
+<col style="width: 20.00%" />
+<col style="width: 40.00%" />
+<col style="width: 40.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Token</p>
+</th>
+<th><p>Description</p>
+</th>
+<th><p>Example</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>HTMLBlock</p>
+</td>
+<td><p>Any valid HTML (rendered in HTML output only)</p>
+</td>
+<td><div class="highlight-html notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-basic"><span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>some text<span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>BlockCode</p>
+</td>
+<td><p>indented text (4 spaces or a tab)</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-raw hl-block hl-markdown">    included as literal *text*</span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>Heading</p>
+</td>
+<td><p>Level 1-6 headings, denoted by number of <code>#</code></p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">###</span> </span><span class="hl-markup hl-heading hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">Heading level 3</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>SetextHeading</p>
+</td>
+<td><p>Underlined header (using multiple <code>=</code> or <code>-</code>)</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Header</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-heading hl-1 hl-setext hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-setext hl-markdown">======</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>Quote</p>
+</td>
+<td><p>Quoted text</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-quote hl-markdown"><span class="hl-punctuation hl-definition hl-blockquote hl-markdown">&gt;</span> this is a quote</span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>CodeFence</p>
+</td>
+<td><p>Enclosed in 3 or more <code>`</code> or <code>~</code> with an optional language name.
+See <a href="code_and_apis.html#syntax-code-blocks">Source code and APIs</a> for more information.</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-python hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span><span class="hl-constant hl-other hl-language-name hl-markdown">python</span></span><span class="hl-markup hl-raw hl-code-fence hl-python hl-markdown-gfm"><span class="hl-source hl-python"></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-python hl-markdown-gfm"><span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">this is python<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-python hl-markdown-gfm"><span class="hl-source hl-python"></span></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-python hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>ThematicBreak</p>
+</td>
+<td><p>Creates a horizontal line in the output</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-separator hl-thematic-break hl-markdown"><span class="hl-punctuation hl-definition hl-thematic-break hl-markdown">---</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>List</p>
+</td>
+<td><p>bullet points or enumerated.</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"> <span class="hl-meta hl-paragraph hl-list hl-markdown">item</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown">  </span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> nested item</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-numbered hl-bullet hl-markdown">1<span class="hl-punctuation hl-definition hl-list_item hl-markdown">.</span></span><span class="hl-markup hl-list hl-numbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> numbered item</span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>LinkDefinition</p>
+</td>
+<td><p>A substitution for an inline link, which can have a reference target (no spaces), and an optional title (in <code>"</code>)</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-link hl-reference hl-def hl-markdown"><span class="hl-punctuation hl-definition hl-constant hl-begin hl-markdown">[</span><span class="hl-entity hl-name hl-reference hl-link hl-markdown">key</span><span class="hl-punctuation hl-definition hl-constant hl-end hl-markdown">]</span><span class="hl-punctuation hl-separator hl-key-value hl-markdown">:</span> <span class="hl-markup hl-underline hl-link hl-markdown">https://www.google.com</span><span class="hl-string hl-other hl-link hl-description hl-title hl-markdown"> <span class="hl-punctuation hl-definition hl-string hl-begin hl-markdown">&quot;</span>a title<span class="hl-punctuation hl-definition hl-string hl-end hl-markdown">&quot;</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>Paragraph</p>
+</td>
+<td><p>General inline text</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">any <span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>text<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="span-inline-tokens">Span (Inline) Tokens</h2>
+<p>Inline tokens occur within a block, such as a paragraph or heading.
+Some inline tokens, such as code spans, can cross a line break.</p>
+<ul>
+<li><p><a href="reference.html#extended-span-tokens">Extended inline tokens</a> contains <em>extra</em> tokens that are not in CommonMark.</p>
+</li>
+<li><p><a href="reference.html#commonmark-span-tokens">CommonMark inline tokens</a> contains CommonMark tokens that also work, for reference.</p>
+</li>
+</ul>
+<a id="extended-span-tokens"></a>
+<h3 id="extended-inline-tokens">Extended inline tokens</h3>
+<table class="list-table">
+<colgroup>
+<col style="width: 20.00%" />
+<col style="width: 40.00%" />
+<col style="width: 40.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Token</p>
+</th>
+<th><p>Description</p>
+</th>
+<th><p>Example</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Role</p>
+</td>
+<td><p>See <a href="roles-and-directives.html#syntax-roles">Roles - an in-line extension point</a> for more information.</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{rolename}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>interpreted text<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>Math</p>
+</td>
+<td><p><code>$</code> enclosed math. See
+<a href="optional.html#syntax-math">Math shortcuts</a> for more information.</p>
+</td>
+<td><div class="highlight-latex notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-tex hl-latex"><span class="hl-meta hl-environment hl-math hl-inline hl-dollar hl-latex"><span class="hl-string hl-other hl-math hl-latex"><span class="hl-punctuation hl-definition hl-string hl-begin hl-latex">$</span></span><span class="hl-variable hl-other hl-math hl-tex">a</span><span class="hl-keyword hl-operator hl-math hl-tex">=</span><span class="hl-constant hl-numeric hl-math hl-tex">1</span><span class="hl-string hl-other hl-math hl-latex"><span class="hl-punctuation hl-definition hl-string hl-end hl-latex">$</span></span></span> or <span class="hl-meta hl-environment hl-math hl-block hl-dollar hl-latex"><span class="hl-string hl-other hl-math hl-latex"><span class="hl-punctuation hl-definition hl-string hl-begin hl-latex">$$</span></span><span class="hl-variable hl-other hl-math hl-tex">a</span><span class="hl-keyword hl-operator hl-math hl-tex">=</span><span class="hl-constant hl-numeric hl-math hl-tex">1</span><span class="hl-string hl-other hl-math hl-latex"><span class="hl-punctuation hl-definition hl-string hl-end hl-latex">$$</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>FootReference</p>
+</td>
+<td><p>Reference a footnote. See <a href="typography.html#syntax-footnotes">Footnotes</a> for more details.</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-reference hl-footnote hl-markdown-extra"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[^</span><span class="hl-meta hl-link hl-reference hl-literal hl-footnote-id hl-markdown">abc</span><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<a id="commonmark-span-tokens"></a>
+<h3 id="commonmark-inline-tokens">CommonMark inline tokens</h3>
+<table class="list-table">
+<colgroup>
+<col style="width: 20.00%" />
+<col style="width: 40.00%" />
+<col style="width: 40.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Token</p>
+</th>
+<th><p>Description</p>
+</th>
+<th><p>Example</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>HTMLSpan</p>
+</td>
+<td><p>Any valid HTML (rendered in HTML output only)</p>
+</td>
+<td><div class="highlight-html notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-basic"><span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>some text<span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">p</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>EscapeSequence</p>
+</td>
+<td><p>Escaped symbols (to avoid them being interpreted as other syntax elements)</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-constant hl-character hl-escape hl-markdown">\*</span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>AutoLink</p>
+</td>
+<td><p>Link that is shown in final output</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-inet hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">&lt;</span><span class="hl-markup hl-underline hl-link hl-markdown">http://www.google.com</span><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">&gt;</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>InlineCode</p>
+</td>
+<td><p>Literal text</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>a=1<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>LineBreak</p>
+</td>
+<td><p>Soft or hard (ends with spaces or backslash)</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">A hard break\</span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>Image</p>
+</td>
+<td><p>Link to an image.
+You can also use HTML syntax, to include image size etc, <a class="reference internal" href="optional.html#syntax-images">see here</a> for details</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-begin hl-markdown">![</span></span><span class="hl-meta hl-image hl-inline hl-description hl-markdown">alt</span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-end hl-markdown">]</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-image hl-markdown">src</span><span class="hl-string hl-other hl-link hl-description hl-title hl-markdown"> <span class="hl-punctuation hl-definition hl-string hl-begin hl-markdown">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-markdown">&quot;</span></span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>Link</p>
+</td>
+<td><p>Reference <code>LinkDefinitions</code>. See <a href="cross-referencing.html#syntax-referencing">Cross-references</a> for more details.</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">text</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">target</span><span class="hl-string hl-other hl-link hl-description hl-title hl-markdown"> <span class="hl-punctuation hl-definition hl-string hl-begin hl-markdown">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-markdown">&quot;</span></span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span> or <span class="hl-meta hl-link hl-reference hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-reference hl-description hl-markdown">text</span><span class="hl-meta hl-link hl-reference hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-reference hl-markdown"><span class="hl-punctuation hl-definition hl-constant hl-begin hl-markdown">[</span><span class="hl-constant hl-other hl-reference hl-link hl-markdown">key</span><span class="hl-punctuation hl-definition hl-constant hl-end hl-markdown">]</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>Strong</p>
+</td>
+<td><p>Bold text</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-bold hl-markdown"><span class="hl-punctuation hl-definition hl-bold hl-begin hl-markdown">**</span>strong<span class="hl-punctuation hl-definition hl-bold hl-end hl-markdown">**</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>Emphasis</p>
+</td>
+<td><p>Italic text</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>emphasis<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><p>RawText</p>
+</td>
+<td><p>Any text</p>
+</td>
+<td><div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">any text</span></span></pre></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="../develop/test_infrastructure.html">&larr; Testing Infrastructure</a>
+        <a class="next" href="../develop/background.html">Background &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

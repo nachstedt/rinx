@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>26. The :doc: role: a document name, resolved while rendering — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 26. doc role"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="026-doc-role.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="026-doc-role.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="026-doc-role.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="026-doc-role.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="025-any-role.html">&larr; 25. The :any: role: one question, answered while rendering</a>
+        <a class="next" href="027-download-role.html">27. The :download: role: a declared file, copied beside the pages &rarr;</a>
+      </nav>
+      
+      <h1 id="the-doc-role-a-document-name-resolved-while-rendering">26. The <code>:doc:</code> role: a document name, resolved while rendering</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p><code>:doc:`name`</code> links a whole page. It is the most common way a Sphinx
+project links one page from another, and until now this build parsed it as
+nothing at all: the catch-all entity-role pattern matched it, found no schema
+role called <code>doc</code>, and left the markup as text. Our own guides were written
+without it for that reason.</p>
+<p>Most of what it needs already existed because of <code>:any:</code> (ADR-025), which
+counts a document among the kinds it searches: <code>rinx_toctree::resolve_document</code>
+applied a toctree’s naming rule to the target, and <code>:any:</code>’s renderer drew
+the hit. Four questions were left: where the lookup belongs, how a page with no
+title is found, what <code>!</code> shows, and whether a bare <code>:doc:</code> falls back to other
+sites’ inventories. The answers were checked against <code>sphinx-build</code> 9.1 on a
+two-site project exercising every form.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="the-ast-records-the-name-as-written">1. The AST records the name as written</h3>
+<p>The parser produces an <code>InlineNode::DocReference</code> holding the explicit title,
+the target, the <code>!</code> and the <code>:external:</code> markup. <code>:std:doc:</code> is the same node.
+The target stays relative, because resolving it needs the referencing
+document’s path and the index, both of which the renderer has — the same
+reason <code>:ref:</code> and <code>:any:</code> keep theirs.</p>
+<h3 id="every-document-is-in-the-index-titled-or-not">2. Every document is in the index, titled or not</h3>
+<p><code>ProjectIndex::document_titles</code> holds only documents that open with a heading,
+so a <code>:doc:</code> to a page without one would have been reported as broken. Sphinx
+links it and shows <code>&lt;no title&gt;</code>. The index therefore gains <code>documents</code>, every
+analyzed document’s path, per-document so it merges on the preview path.
+<code>ProjectIndex::find_document</code> is the one lookup and also accepts a document
+found only in <code>document_titles</code>, so an index written before the field existed
+still resolves. <code>:any:</code> switched to it, which means it now finds titleless pages
+as well, and the written <code>objects.inv</code> lists them.</p>
+<p>The toctree’s document universe (<code>renderer::nav::expand</code>) still reads
+<code>document_titles</code>. Sphinx gives a titleless toctree entry no link either, so
+this was left for its own change.</p>
+<h3 id="one-lookup-and-one-link-for-both-roles">3. One lookup and one link for both roles</h3>
+<p><code>renderer::resolution::resolve_document</code> resolves a name, and
+<code>inline::doc_reference::write_doc_link</code> draws the link:
+<code>&lt;a class="reference internal"&gt;&lt;span class="doc"&gt;</code> around the explicit title,
+else the document’s title, else <code>&lt;no title&gt;</code>. <code>:any:</code>’s document hit calls
+both. This keeps ADR-025 §3’s rule that a hit renders exactly as its own role
+would.</p>
+<h3 id="inventories-only-when-asked-with-the-name-as-written">4. Inventories only when asked, with the name as written</h3>
+<p>Sphinx’s <code>intersphinx_disabled_reftypes</code> defaults to <code>['std:doc']</code>, so a bare
+<code>:doc:</code> never leaves its own site. A name like <code>index</code> is too generic to guess
+at in someone else’s inventory. This build does the same: only
+<code>:external:doc:</code> and <code>:external+name:doc:</code> search inventories, and they skip
+this site entirely. The target is looked up exactly as written. Sphinx 9.1
+neither joins it to the referencing document’s directory nor strips a leading
+<code>/</code>, because another site’s document names start at that site’s root.</p>
+<p>The inventory pruning (ADR-023) keeps every name a <code>:doc:</code> writes.</p>
+<h3 id="shows-everything-after-it">5. <code>!</code> shows everything after it</h3>
+<p>In Sphinx 9.1, <code>:doc:`!Notes &lt;notes&gt;`</code> shows <code>Notes &lt;notes&gt;</code>. A disabled
+<code>XRefRole</code> renders its whole text, and no title is split off something that
+won’t be a link. This build does the same, as unlinked
+<code>&lt;span class="xref std std-doc"&gt;</code> text.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p><code>docs/compatibility.rst</code> records three deviations:</p>
+<ul>
+<li><p>A leading <code>/</code> resolves from the Bazel workspace root, because that is where every document’s path starts. This matches toctree entries here.</p>
+</li>
+<li><p>A target ending in <code>.rst</code> is found. This is inherited from the toctree naming rule; Sphinx finds nothing.</p>
+</li>
+<li><p>An unknown document is a broken link reported as <code>link.broken-doc</code>. Sphinx shows it as text.</p>
+</li>
+</ul>
+</li>
+<li><p>The user guides may now use <code>:doc:</code>.</p>
+</li>
+<li><p><code>:any:</code>’s <code>!</code> form still splits a title, where Sphinx shows the whole text.
+That is ADR-025’s role and is not changed here.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="025-any-role.html">&larr; 25. The :any: role: one question, answered while rendering</a>
+        <a class="next" href="027-download-role.html">27. The :download: role: a declared file, copied beside the pages &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

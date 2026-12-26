@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>37. Interpreted text and the default role — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="037-default-role.html">37. Default role</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 37. Default role"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="037-default-role.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="037-default-role.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="037-default-role.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="037-default-role.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="036-script-roles.html">&larr; 36. The :sub: and :sup: roles</a>
+        <a class="next" href="038-language-server.html">38. A language server, for rinx projects and plain Sphinx ones &rarr;</a>
+      </nav>
+      
+      <h1 id="interpreted-text-and-the-default-role">37. Interpreted text and the default role</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>docutils calls text between single backquotes <em>interpreted text</em>. A role may
+be written before it (<code>:sub:`2` </code>), after it (<code>`2`:sub:</code>), or not at
+all, in which case the text is read as the <em>default role</em>. Until now rinx read
+only the first form. A bare <code>`Dune`</code> and a suffix role were both left as
+text, backquotes included.</p>
+<p>What docutils 0.21 and Sphinx 9.1 do with the other two forms:</p>
+<ul>
+<li><p><strong>Recognition is the inline-markup scan’s.</strong> The backquote opens under the
+same start-string rules as <code>*</code>, and the first backquote that may close it
+does, under the end-string rules. One <code>`(?P&lt;suffix&gt;(:role:)?(__?)?)</code>
+pattern reads what follows. A closing backquote followed by <code>_</code> or <code>__</code>
+makes the whole construct a hyperlink reference, not interpreted text.</p>
+</li>
+<li><p><strong>A role on both sides is an error.</strong> docutils warns “Multiple roles in
+interpreted text”. It gives “Mismatch: both interpreted text role … and
+reference suffix” for a role together with <code>_</code>, and shows the source as a
+<code>problematic</code> node.</p>
+</li>
+<li><p><strong>The default is <code>title-reference</code></strong>, with <code>title</code> and <code>t</code> as its other
+names. It is a generic role that docutils’ and Sphinx’s HTML writers draw
+as <code>&lt;cite&gt;</code>.</p>
+</li>
+<li><p><strong>Sphinx’s <code>default_role</code> setting replaces it for every document.</strong> It is
+registered as the role named <code>''</code> at the start of each document and
+unregistered at the end. An unknown name gets the warning “default role %s
+not found”, and docutils’ own default stays.</p>
+</li>
+<li><p><strong><code>.. default-role:: name</code> replaces it for the rest of the document.</strong>
+Sphinx overrides docutils’ directive (<code>sphinx/directives/__init__.py</code>). With
+no argument, it <em>unregisters</em> the role named <code>''</code>. That leaves docutils’
+<code>title-reference</code>, not the configured default. An unknown name is an error,
+and the default stays.</p>
+</li>
+</ul>
+<h2 id="decision">Decision</h2>
+<h3 id="a-default-role-is-a-role-the-table-already-knows">A default role is a role the table already knows</h3>
+<p>Neither form gets a handler or a node of its own. <code>inline/interpreted.rs</code>
+builds the same <code>RoleInvocation</code> from both that the scan builds from the prefix
+spelling <code>:role:`text` </code>. (Until ADR-054 it rewrote them to that spelling.)
+So <code>`x`</code> under
+<code>.. default-role:: py:func</code> is exactly <code>:py:func:`x` </code>: same node, same
+default-domain resolution, same explicit-title split, same span.</p>
+<p>The same lookup also decides what a valid default role is: <code>is_known_role</code>
+asks <code>resolve_role</code>. A name the role table lacks counts only if the schema
+declares it or a <code>.. role::</code> has defined it by then. Any role rinx implements can therefore be the default,
+including an entity role or a derived one. And adding a role to the table
+makes it available as a default with no second list to update.</p>
+<h3 id="title-reference-is-a-node"><code>title-reference</code> is a node</h3>
+<p><code>InlineNode::TitleReference(String)</code> is plain text with smart typography, like
+<code>Script</code>. It renders as <code>&lt;cite&gt;</code>, and <code>inline_plain_text</code> flattens it in a
+section title. <code>DefaultRole</code> keeps <code>title-reference</code> as its own variant, built
+directly without a rewrite. <code>DefaultRole::parse</code> folds all three spellings
+into that variant, because the table maps them to one role.</p>
+<h3 id="recognition-sits-beside-emphasis">Recognition sits beside emphasis</h3>
+<p><code>markup.rs</code>’s scan opens interpreted text with a single backquote, never the
+first of two. A literal is tried first at the same position, so it wins. The
+closes are computed once per scan, as for every other marker, with what
+follows each one: nothing, a role, a reference suffix, or both. As in
+docutils’ pattern, the longest reading that ends where markup may end wins.
+So <code>`x`:sub:y</code> is bare text followed by <code>:sub:y</code>.</p>
+<p>Two cases are left to the role table:</p>
+<ul>
+<li><p><strong>The first close ends a reference</strong> (<code>`x`_</code>). This is no match, so a
+title cannot run on into the next pair of backquotes.</p>
+</li>
+<li><p><strong>A role is written right before the opener</strong>, in docutils’ wider name
+shape, as in <code>:a.b:`x` </code>. The table reads it, or leaves it as text when it
+does not know the role.</p>
+</li>
+</ul>
+<h3 id="configured-on-the-library-overridden-by-the-document">Configured on the library, overridden by the document</h3>
+<p>The configured default is the <code>default_role</code> attribute of <code>rinx_library</code>,
+passed as <code>--default-role</code>. It is not a <code>rinx.toml</code> setting, because it
+changes the <code>.ast</code>, which makes it a parse input. It is also a property of the
+library’s content, like <code>default_domain</code>.</p>
+<p>The worker validates the name against the schema. An unknown one fails the
+parse, where Sphinx only warns: it is a build-configuration fault, and with a
+mistyped default every bare <code>`text`</code> of the library would silently become
+a title instead.</p>
+<p>The document’s choice is state, so it lives in <code>DocumentRoles</code>. That is the
+table <code>.. role::</code> already fills (renamed from <code>CustomRoles</code>), with the same
+semantics:</p>
+<ul>
+<li><p>it applies from where it is written to the end of the document;</p>
+</li>
+<li><p>a choice made inside an <code>.. include::</code>d fragment carries into the including
+document;</p>
+</li>
+<li><p>an excluded <code>.. if-builder::</code> block, which is never parsed, has no effect.</p>
+</li>
+</ul>
+<p><code>ParseCtx::default_role</code> answers with the document’s choice if there is one,
+and the configured one otherwise.</p>
+<h3 id="refusals-use-the-existing-pass">Refusals use the existing pass</h3>
+<p>A role on both sides, or a role with a reference suffix, becomes an
+<code>InlineNode::RefusedRole</code> (<code>RoleRefusal::MultipleRoles</code>/<code>RoleAndReference</code>).
+<code>report_refused_roles</code> reports it as <code>interpreted.multiple-roles</code> or
+<code>interpreted.role-and-reference</code> and lowers it to its source text, as
+docutils’ <code>problematic</code> node shows it. The prefix case is detected after the
+table’s match, in <code>text.rs</code>. The suffix case is detected by the scan.</p>
+<p>The directive reports these codes:</p>
+<ul>
+<li><p><code>default-role.unknown-role</code> for a name no role answers to;</p>
+</li>
+<li><p><code>default-role.invalid-argument</code> for more than one word;</p>
+</li>
+<li><p><code>default-role.unexpected-content</code> for options or a body.</p>
+</li>
+</ul>
+<p>The first two leave the default as it was; the last one still applies the
+argument.</p>
+<h3 id="deliberate-deviations">Deliberate deviations</h3>
+<ul>
+<li><p><strong>An unknown suffix role is left as written, unreported</strong>, as an unknown
+prefix role already is. docutils reports both.</p>
+</li>
+<li><p><strong>An unknown <code>default_role</code> fails the build.</strong> Sphinx warns and falls back.</p>
+</li>
+<li><p><strong>The three title-reference names are reserved</strong>, so <code>.. role:: t(code)</code> is
+refused as <code>role.builtin-name</code>.</p>
+</li>
+<li><p><strong>A section title holding a title reference shows it as plain text</strong> in the
+navigation and the page <code>&lt;title&gt;</code>, as it does for emphasis.</p>
+</li>
+</ul>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>Two example pages, <code>examples/sectnum/prefix_suffix.rst</code> and
+<code>examples/entities/diagrams.rst</code>, had used single backquotes where they
+meant a literal. They now say so with double backquotes. A project with the
+same habit will now see citations, as it would under Sphinx.</p>
+</li>
+<li><p>Sphinx’s most common <code>default_role</code>, <code>py:obj</code>, fails with an unknown-role
+error until <code>:obj:</code> is implemented. After that it works with no further
+change.</p>
+</li>
+<li><p>The live preview accepts <code>--default-role</code> too. Like <code>--default-domain</code>, the
+VS Code extension does not yet pass it.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="036-script-roles.html">&larr; 36. The :sub: and :sup: roles</a>
+        <a class="next" href="038-language-server.html">38. A language server, for rinx projects and plain Sphinx ones &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

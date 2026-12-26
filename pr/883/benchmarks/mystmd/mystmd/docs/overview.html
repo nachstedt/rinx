@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview of the MyST stack — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 current has-children">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Overview of the MyST stack"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="overview.html#overview-of-the-myst-build-process">Overview of the MyST build process</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="overview.html#how-does-parsing-work">How does parsing work?</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="overview.html#what-is-the-myst-ast-and-specification">What is the MyST AST and Specification?</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="overview.html#how-do-myst-transformers-work">How do MyST Transformers work?</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="overview.html#how-do-myst-themes-and-templates-work">How do MyST themes and templates work?</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="overview.html#are-there-other-myst-engines">Are there other MyST engines?</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="overview.html#how-does-jupyter-book-relate-to-myst">How does Jupyter Book relate to MyST?</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="overview.html#how-do-myst-and-sphinx-compare">How do MyST and Sphinx compare?</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="versions.html">&larr; MyST Content Versions</a>
+        <a class="next" href="guiding-principles.html">Guiding principles of MyST &rarr;</a>
+      </nav>
+      
+      <h1 id="overview-of-the-myst-stack">Overview of the MyST stack</h1>
+<p>This section provides a high-level overview of the main concepts and tools in the MyST ecosystem. See the <a class="reference internal" href="guiding-principles.html">guiding principles of the MyST ecosystem</a> for some more high-level context.</p>
+<a id="overview-build-process"></a>
+<h2 id="overview-of-the-myst-build-process">Overview of the MyST build process</h2>
+<p>The MyST Build process takes input documents from authors and converts them into outputs that are meant for consumption by readers. The <a href="https://mystmd.org">MyST CLI</a> contains logic to use the MyST Document Engine, renderers, and themes to carry out this entire process. Here’s a high-level breakdown of the major steps of that process:</p>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>Phase</p>
+</th>
+<th><p>Input</p>
+</th>
+<th><p>Output</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>(1) <strong>Writing</strong>: An author writes content with <a href="#" class="broken-link"><span class="xref std std-term">MyST Markdown</span></a> in a file.</p>
+</td>
+<td><p>Ideas</p>
+</td>
+<td><p>Content (<code>.md</code>, <code>.ipynb</code>, <code>.tex</code>, etc)</p>
+</td>
+</tr>
+<tr>
+<td><p>(2) <strong>Parsing</strong>: A <a class="reference internal" href="glossary.html#term-MyST-Document-Engine"><span class="xref std std-term">MyST Document Engine</span></a> parses content into structured data called the <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a>. See <a class="reference internal" href="#overview-parsing">How does parsing work?</a>.</p>
+</td>
+<td><p>Raw content (<code>.md</code>, <code>.ipynb</code>, etc)</p>
+</td>
+<td><p>Raw MyST AST</p>
+</td>
+</tr>
+<tr>
+<td><p>(3) <strong>Resolving</strong>: Transform raw MyST AST into AST that can be rendered. See <a class="reference internal" href="#overview-transformers">How do MyST Transformers work?</a>.</p>
+</td>
+<td><p>Raw MyST AST</p>
+</td>
+<td><p>Resolved / Processed MyST AST</p>
+</td>
+</tr>
+<tr>
+<td><p>(4) <strong>Rendering</strong>: A <a class="reference internal" href="glossary.html#term-MyST-Renderer"><span class="xref std std-term">MyST Renderer</span></a> transforms the <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a> into components that can be used by a <a class="reference internal" href="glossary.html#term-MyST-Theme"><span class="xref std std-term">MyST Theme</span></a>.</p>
+</td>
+<td><p>Resolved MyST AST</p>
+</td>
+<td><p>Components that can be rendered into a final output with a <em>template</em> and/or <em>theme</em> (e.g., LaTeX, React, etc).</p>
+</td>
+</tr>
+<tr>
+<td><p>(5) <strong>Theming / templating</strong>: Rendered components are used by a <a class="reference internal" href="glossary.html#term-MyST-Theme"><span class="xref std std-term">MyST Theme</span></a> to generate final artifacts. See <a class="reference internal" href="#overview-themes">How do MyST themes and templates work?</a>.</p>
+</td>
+<td><p>Template components that have been rendered by a MyST renderer.</p>
+</td>
+<td><p>Output formats that are ready for final consumption (e.g., a website or PDF).</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Here is a brief overview of these steps:</p>
+<figure>
+<img src="../../_images/mystmd/docs/images/overview-diagram-build.svg" alt="images/overview-diagram-build.svg" />
+<figcaption>
+<p>An overview of the “Parsing and Resolving” phase using the MyST Document Engine.
+In this stage, a text file written in MyST Markdown is parsed by the <a class="reference internal" href="glossary.html#term-MyST-Document-Engine"><span class="xref std std-term">MyST Document Engine</span></a> which outputs <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a> that follows the <a class="reference internal" href="glossary.html#term-MyST-Specification"><span class="xref std std-term">MyST Specification</span></a>. This file undergoes a number of transformations to add metadata, resolve links, and enrich the document. The final output is MyST AST (usually a <code>.json</code> file) that can be rendered into many different kinds of outputs.</p>
+</figcaption>
+</figure>
+<figure>
+<img src="../../_images/mystmd/docs/images/overview-diagram-render.svg" alt="images/overview-diagram-render.svg" />
+<figcaption>
+<p>An overview of the “Rendering and Theming” phase using one or more MyST renderers / themes. In this stage, a resolved MyST AST is rendered into multiple components by a MyST renderer. These are building blocks that a theme knows how to convert into a final output. For example, the <a href="https://github.com/jupyter-book/myst-theme/tree/main/packages/myst-to-react">MyST React Renderer</a> and the <a href="https://github.com/jupyter-book/myst-theme/tree/main/themes">MyST React Themes</a> know how to use these React components to create a final website.</p>
+</figcaption>
+</figure>
+<a id="overview-parsing"></a>
+<h2 id="how-does-parsing-work">How does parsing work?</h2>
+<p>The MyST Document engine knows how to parse many kinds of documents into <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a>. This is most-commonly done with Markdown files (<code>.md</code>) or Jupyter Notebooks (<code>.ipynb</code>) written in <a href="#" class="broken-link"><span class="xref std std-term">MyST Markdown</span></a>, a flavor of Markdown that was designed for the MyST Document Engine.</p>
+<p>However, the MyST Engine knows how to parse other kinds of syntax into MyST AST as well. For example, <a class="reference internal" href="admonitions.html#admonition-github-compatibility">for admonition compatibility with GitHub Markdown</a>. This is because we see the <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a> as the primary point of <em>standardization</em> for the MyST ecosystem, not the Markdown flavor. Input documents may have many different forms, but once it is parsed into <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a>, the document should have a standardized structure defined by the <a class="reference internal" href="glossary.html#term-MyST-Specification"><span class="xref std std-term">MyST Specification</span></a>.</p>
+<h2 id="what-is-the-myst-ast-and-specification">What is the MyST AST and Specification?</h2>
+<p>The <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a> is a version of parsed MyST content that follows a specific structure so that Renderers can convert into different outputs. MyST AST conforms to the <a class="reference internal" href="glossary.html#term-MyST-Specification"><span class="xref std std-term">MyST Specification</span></a>. The <a class="reference internal" href="glossary.html#term-MyST-Specification"><span class="xref std std-term">MyST Specification</span></a> is a superset of <a href="https://github.com/syntax-tree/mdast">the <code>mdast</code> specification</a> (meaning that MyST includes all of the syntax that <code>mdast</code> supports, plus some extra ones like Directives).</p>
+<p>Here’s an example of MyST content, and the same content parsed as MyST AST:</p>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>Content</p>
+</th>
+<th><p>AST</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>**Hello there!**</code></p>
+</td>
+<td><div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">block</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">paragraph</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">strong</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">          <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">type</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">text</span></span>
+<span class="hl-source hl-yaml">            <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">value</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Hello there!</span></span></pre></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p>The easiest way to understand how <a href="#" class="broken-link"><span class="xref std std-term">MyST Markdown</span></a> gets converted to <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a> is to <a href="https://mystmd.org/sandbox">explore the MyST Sandbox</a>. Click the {kbd}`AST` tab to see the underlying AST structure for anything that you type. The {kbd}`PRE` tab represents the initial parsing phase, and the {kbd}`POST` tab represents the AST after the resolving phase.</p>
+<p>If you’re building your own renderer or parser, start with the <a href="xref:spec/ast-primer" class="broken-link">AST primer</a>. It walks through the node structure, the PRE/POST distinction, and what the spec formalizes vs. what’s implementation-specific.</p>
+<a id="overview-transformers"></a>
+<h2 id="how-do-myst-transformers-work">How do MyST Transformers work?</h2>
+<p>MyST Transformers are a way to convert a <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a> node into another type of node. Transformers operate on AST rather than on raw Markdown because AST has more standardized structure to work with.</p>
+<p>For example, consider a Markdown link like <code>[some text](#a-label)</code>. In MyST Markdown, this defines a <strong>cross-reference</strong> to <code>#a-label</code>, but it uses Markdown link syntax. We use a <strong>MyST Transformer</strong> to convert that Markdown to a cross-reference AST node like so:</p>
+<ul>
+<li><p>First parse the Markdown <code>[some text](#a-label)</code>.</p>
+</li>
+<li><p>The result is a MyST AST node for a <strong>Markdown link</strong>.</p>
+</li>
+<li><p>Next, search the document AST for any Markdown link nodes with a target that starts with <code>#</code>. Check if there’s <a class="reference internal" href="cross-references.html">a target</a> for the link. If so, it is meant to be a cross reference.</p>
+</li>
+<li><p>If so, converts the Markdown Link node into a Cross Reference node.</p>
+</li>
+</ul>
+<p>Some other uses for Transformers include:</p>
+<ul>
+<li><p>Lifting metadata from <code>code-cells</code> to their parent structures</p>
+</li>
+<li><p>Check that figures have alt-texts</p>
+</li>
+<li><p>Convert non-standard AST nodes (e.g., ones generated from a custom user directive) into ones that MyST knows how to render[^ex-transform-node].</p>
+</li>
+</ul>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^ex-transform-node]: For example, see [this Executable Transform example from Project Pythia](https://github.com/projectpythia-mystmd/cookbook-gallery/blob/main/pythia-gallery.py). It is an example of an [`executable transform`](#executable-plugins), which takes custom `pythia-cookbooks` nodes and converts them (via some HTTP fetches) to a grid of cards by outputting the relevant grid and card AST nodes.</pre>
+</div>
+<p>See <a class="reference internal" href="developer.html#develop-transforms">Concepts: MyST Transformers</a> for more details about how transforms operate on an AST and what intermediate steps look like.</p>
+<a id="overview-themes"></a>
+<h2 id="how-do-myst-themes-and-templates-work">How do MyST themes and templates work?</h2>
+<p>MyST <a class="reference internal" href="overview.html#term-Themes"><span class="xref std std-term">themes</span></a> and MyST <a class="reference internal" href="overview.html#term-Templates"><span class="xref std std-term">templates</span></a> are both related to <em>exporting</em> a resolved MyST AST into one or more final output formats. They differ in the amount of <em>customizability</em> that a user has in altering their behavior, but the end-result is the same (generating an export artifact).</p>
+<dl class="glossary">
+  <dt id="term-Templates">Templates</dt>
+  <dt id="term-Templates-are-usually-used-for-static-exports-like-LaTeX-or-Typst-.-The-are-structured-like-a-final-document-e.g.-a-LaTeX-template-for-a-specific-journal-but-with-fields-that-MyST-uses-to-insert-document-metadata-at-export-time-e.g.-a-doc.author-field-if-you-want-to-insert-the-author-name-.-See-the-myst-templates-GitHub-repository-for-a-list-of-templates-that-you-can-use-and-contribute-to.">: Templates are usually used for <a class="reference internal" href="documents-exports.html">static exports</a> (like LaTeX or Typst). The are structured like a final document (e.g., a LaTeX template for a specific journal), but with fields that MyST uses to insert document metadata at export time (e.g., a <code>doc.author</code> field if you want to insert the author name). See <a href="https://github.com/myst-templates">the <code>myst-templates</code> GitHub repository</a> for a list of templates that you can use and contribute to.</dt>
+  <dt id="term-Themes">Themes</dt>
+  <dt id="term-Themes-expose-more-customizability-than-a-template-which-simply-generates-static-outputs-via-a-Jinja-like-filter-but-they-function-similar-to-a-template-because-they-take-rendered-components-as-inputs-and-export-a-final-output.-Themes-are-usually-meant-for-websites-because-there-is-a-lot-more-control-a-website-exposes-compared-to-a-static-document-like-LaTeX.-Themes-have-more-complex-logic-and-thus-their-source-code-is-often-in-a-dedicated-repository.-For-examples-see-the-build-outputs-of-the-book-and-article-web-themes-are-myst-templates-but-their-source-code-is-in-myst-theme.">: Themes expose more customizability than a template (which simply generates static outputs via a Jinja-like filter), but they function similar to a template because they take rendered components as inputs and export a final output. Themes are usually meant for <em>websites</em>, because there is a lot more control a website exposes compared to a static document like LaTeX. Themes have more complex logic, and thus their source-code is often in a dedicated repository. For examples, see the <a href="https://github.com/myst-templates#templates">build outputs of the <code>book</code> and <code>article</code> web themes are <code>myst-templates</code></a>, but their <a href="https://github.com/jupyter-book/myst-theme/tree/main/themes">source code is in <code>myst-theme</code></a>.</dt>
+  <dd></dd>
+</dl>
+<p>For a more technical explanation see <a class="reference internal" href="developer.html#develop-renderers-themes">the developer guide on themes, templates, and renderers</a>.</p>
+<h2 id="are-there-other-myst-engines">Are there other MyST engines?</h2>
+<p>The <a href="https://mystmd.org/spec">MyST Specification</a> and <a href="https://mystmd.org/guide">MyST Markdown Syntax</a> was designed so that others could implement their own parsers, document engines, and renderers using MyST. Although there are presently no independent examples of a true <a class="reference internal" href="glossary.html#term-MyST-Document-Engine"><span class="xref std std-term">MyST Document Engine</span></a>, the MyST Parser for Sphinx project fulfills a similar role in the Sphinx ecosystem.</p>
+<p>The <a href="https://myst-parser.readthedocs.io">MyST Parser for Sphinx</a> is an extension for <a href="https://sphinx-doc.org">Sphinx</a> that can parse MyST Markdown into Sphinx’s internal document structure. It was created to allow users to parse MyST Markdown syntax into Sphinx for <a href="https://jupyterbook.org">V1 of Jupyter Book</a>. It now exists as an independent extension for the Sphinx community, as Jupyter Book V2 now uses the MyST Document Engine.</p>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>MyST Parser for Sphinx Compatibility
+As the MyST Parser for Sphinx does not support all of the syntax defined in the MyST Guide, or output <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a>, it’s not a true <a class="reference internal" href="glossary.html#term-MyST-Document-Engine"><span class="xref std std-term">MyST Document Engine</span></a> as defined by this project. That’s OK! Its goal is to be a useful tool for the Sphinx community that only leverages parts of the MyST ecosystem (the Markdown flavor), which for many people is “good enough.”</p>
+</div>
+<h2 id="how-does-jupyter-book-relate-to-myst">How does Jupyter Book relate to MyST?</h2>
+<p>The MyST Markdown Syntax was originally created to allow <a href="https://jupyterbook.org">Jupyter Book V1</a> to use the <a href="https://sphinx-doc.org">Sphinx Document engine</a> with Markdown content[^md], rather than the less well-known <a href="wiki:ReStructuredText">wiki:ReStructuredText</a> language.</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^md]: Specifically, the [MyST Parser for Sphinx](https://myst-parser.readthedocs.io) was created to move beyond the functionality of the [`recommonmark` project](https://github.com/readthedocs/recommonmark) in order to natively support docutils `roles` and `directives` in Markdown.</pre>
+</div>
+<p>Over time, the Jupyter Book team decided that the most sustainable path forward was to maintain its own document engine, the <a href="https://mystmd.org/guide">MyST Document Engine</a>. An early version of the MyST Document Engine was created by <a href="https://curvenote.com">Curvenote</a>. To promote its long-term sustainability, the project was open sourced and further developed in collaboration with the Jupyter Book team. It serves as the engine behind Jupyter Book V2.</p>
+<p>You can think of Jupyter Book as a <em>distribution of the MyST Document Engine</em>. In other words, Jupyter Book wraps the MyST Document Engine application, with out-of-the-box configuration that supports a multi-page community knowledge base or documentation site. MyST is created and maintained by the <a href="https://compass.jupyterbook.org">Jupyter Book team</a>.</p>
+<p>Currently, Jupyter Book and the MyST Document Engine share much of the same functionality. Over time, we imagine that the MyST Document Engine will be a more flexible tool that makes fewer assumptions about the end use-case that it’s being used for. Jupyter Book will then have “more opinions” above the base configuration of the MyST Document Engine. That said — we are still figuring this out! We aren’t sure the exact relationship the two will have, and will revisit this as we learn more. See <a href="https://next.jupyterbook.org">next.jupyterbook.org</a> for Jupyter Book V2 documentation, and <a class="reference internal" href="contribute-docs.html#jb-vs-md">see this section of the Contributing Guide</a> for our approach to documenting the two projects.</p>
+<h2 id="how-do-myst-and-sphinx-compare">How do MyST and Sphinx compare?</h2>
+<p><a href="https://www.sphinx-doc.org/">Sphinx</a> is an open-source documentation system used in many software projects, especially in the Python ecosystem. It builds an internal representation of technical documents as a tree (see <a href="https://docutils.sourceforge.io/">docutils</a>) similar to the <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a>. Whilst Sphinx partially defines a specification of sorts[^docutils], a <a class="reference internal" href="glossary.html#term-MyST-Document-Engine"><span class="xref std std-term">MyST Document Engine</span></a> explicitly publishes its <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a> for other tools to consume.</p>
+<p>The Sphinx ecosystem has excellent support for Python documentation, referencing content, as well as externally providing an inventory of references known as <a href="https://www.sphinx-doc.org/en/master/usage/extensions/intersphinx.html">intersphinx</a>. You can link to Sphinx documentation with a <a class="reference internal" href="glossary.html#term-MyST-Document-Engine"><span class="xref std std-term">MyST Document Engine</span></a> by using <a class="reference internal" href="external-references.html#intersphinx">intersphinx references</a>, and the official <a class="reference internal" href="glossary.html#term-MyST-Document-Engine"><span class="xref std std-term">MyST Document Engine</span></a> automatically exposes the information required to allow Sphinx documentation to reference your MyST project.</p>
+<p>At this time, the official <a class="reference internal" href="glossary.html#term-MyST-Document-Engine"><span class="xref std std-term">MyST Document Engine</span></a> does not support the authoring of software API documentation[^api-docs]. As such, if your project is documenting Python software we suggest that you use Sphinx. If your project is primarily tutorials, educational textbooks (including with Jupyter Notebooks), a presentation, or scientific paper, we hope that you find a better fit with the MyST stack!</p>
+<p>Sphinx and MyST take very different approaches to publishing to the web. In Sphinx, themes are used to customize the generation of HTML and JavaScript. Sites built using these themes can be deployed to static web servers like <a href="https://readthedocs.com/">ReadTheDocs</a>. In the MyST world, the equivalent to a Sphinx theme is a <a class="reference internal" href="glossary.html#term-MyST-Renderer"><span class="xref std std-term">MyST Renderer</span></a> that consumes the <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a> and outputs HTML and JavaScript for your browser. Formally separating the <a class="reference internal" href="glossary.html#term-MyST-Document-Engine"><span class="xref std std-term">MyST Document Engine</span></a> that generates <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a> and the <a class="reference internal" href="glossary.html#term-MyST-Renderer"><span class="xref std std-term">MyST Renderer</span></a> that consumes it makes it possible to create rich new experiences with MyST, such as the <a href="https://proceedings.scipy.org/">SciPy Conference Proceedings</a> website that renders <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a> on the fly.</p>
+<p>Although the official engine also supports static HTML outputs, implementing themes as applications makes it easier to build more powerful MyST viewing experiences.</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^api-docs]: In the future, `mystmd` may offer support for Python and JavaScript documentation, and if you want to contribute please discuss on [#1259](https://github.com/jupyter-book/mystmd/issues/1259) and this [video](https://www.loom.com/share/589a947389fb49829c9b712b796d8a7d).</pre>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^docutils]: The Docutils source-code _is_ the specification.</pre>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="versions.html">&larr; MyST Content Versions</a>
+        <a class="next" href="guiding-principles.html">Guiding principles of MyST &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

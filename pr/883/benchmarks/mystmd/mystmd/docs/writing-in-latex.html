@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing in LaTeX — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Writing in LaTeX"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="writing-in-latex.html#getting-started">Getting Started</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="writing-in-latex.html#approach">Approach</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="writing-in-latex.html#supported-environments-and-macros">Supported Environments and Macros</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="writing-in-latex.html#error-reporting">Error Reporting</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="glossaries-and-terms.html">&larr; Glossaries, Terms, Index Pages, and Abbreviations</a>
+        <a class="next" href="inline-options.html">Inline Options &rarr;</a>
+      </nav>
+      
+      <h1 id="writing-in-latex">Writing in LaTeX</h1>
+<p>The majority of our authoring documentation is on the MyST markup language, however, the <code>mystmd</code> CLI <em>also</em> supports the parsing and rendering of LaTeX documents and included snippets. Supporting LaTeX streamline the transition for authors who are familiar with LaTeX and allows them to publish their work in web-based formats.</p>
+<p>Authors can write and edit in LaTeX, then utilize MyST to generate dynamic web content or structured outputs without altering the original LaTeX source. This MyST parsing of LaTeX is <strong>fast</strong> compared to traditional LaTeX compilers[^speed] and this speed of rendering means instant previews and fast feedback to what you are writing. Additionally, as MyST is developed entirely in JavaScript, MyST’s LaTeX parser and renderer can operate client-side, opening new possibilities for web-based LaTeX editing and rendering applications.</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^speed]: The entire rendering process can run in a few hundred milliseconds from start to finish rather than around 3–10 seconds for small documents using common renderers. The papers we were testing while writing these docs are about ⚡️ 16 times faster ⚡️ - which is **significant**, and there is lots of room for improvement in MyST as well!</pre>
+</div>
+<h2 id="getting-started">Getting Started</h2>
+<p>To begin rendering LaTeX documents with MyST, first <a class="reference internal" href="installing.html">install the MyST CLI</a>. Navigate to your project directory containing LaTeX (<code>*.tex</code>) files and execute the commands <code>myst init</code> followed by <code>myst start</code>. This launches a dynamic web server that renders your LaTeX content in near real-time, with comprehensive error reporting for issues such as unrecognized macros or any other math rendering problems.</p>
+<figure>
+<img src="../../_images/mystmd/docs/images/latex-preview.png" alt="./images/latex-preview.png" class="framed" />
+<figcaption>
+<p>The MyST server will serve the preview of your document and show live changes.</p>
+</figcaption>
+</figure>
+<h2 id="approach">Approach</h2>
+<p>To understand the limitations of using LaTeX with MyST, here we spend some time explaining the approach. MyST is a stand-alone <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> parser and renderer. The <a href="https://github.com/siefkenj/unified-latex"><code>@unified-latex</code></a> library is used for parsing <code>*.tex</code> files, and includes rich information about source-code positions which are used in the <a class="reference internal" href="#latex-error-reporting">error messages</a>. This token stream has some information about basic commands, but is primarily focused on the structure of the markup — arguments, brackets, nesting, whitespace. The <code>parse</code> step uses <code>tex-to-myst</code> to convert this token stream into an abstract syntax tree (AST), which is transformed as usual.</p>
+<div class="directive-error">
+<p class="directive-error-message">figure: the directive needs an image path or URL as its argument</p>
+<pre class="directive-error-source">````{figure}
+:label: fig:latex-pipe
+```{mermaid}
+flowchart LR
+  TEX(LaTeX) --&gt; parse
+  parse[tex-to-myst] --&gt; AST
+  AST{AST} --&gt; React
+  React[myst-to-react] --&gt; W[Interactive HTML]
+  AST --&gt; H[Typst] --&gt; pdf[PDF]
+  AST --&gt; jats[JATS XML]
+```
+The process of parsing and rendering LaTeX with MyST. The LaTeX content can be transformed into other modern PDF renders such as Typst or rendered online with the current MyST content.
+````</pre>
+</div>
+<h3 id="limitations">Limitations</h3>
+<p>While MyST effectively handles a wide range of LaTeX documents, particularly scientific articles, it is not a full LaTeX renderer and is not aspiring to be one. As such, there will always be limitations on this approach, however, we believe supporting LaTeX is effective as a transition towards semantic and web-first authoring approaches like MyST Markdown.</p>
+<h2 id="supported-environments-and-macros">Supported Environments and Macros</h2>
+<p>The following packages are supported and includes common typography, figures, tables, code and algorithms.
+The MyST team will extend functionality for highly-used packages and conventions,
+if you have a package that you think we should support, please <a href="https://github.com/jupyter-book/mystmd/issues">open an issue</a>.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'myst:tex-list'</p>
+<pre class="directive-error-source">:::{myst:tex-list}
+:::</pre>
+</div>
+<a id="latex-error-reporting"></a>
+<h2 id="error-reporting">Error Reporting</h2>
+<p>MyST improves upon traditional LaTeX error messaging by providing specific, actionable feedback. Error messages include line and column numbers for direct navigation to issues, significantly reducing troubleshooting time. This feature, coupled with the ability to render partial documents despite errors, can ensure a smoother writing and revision process.</p>
+<figure>
+<img src="../../_images/mystmd/docs/images/latex-errors.png" alt="./images/latex-errors.png" />
+<figcaption>
+<p>Error messages and warnings are specific and actionable using MyST.</p>
+</figcaption>
+</figure>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="glossaries-and-terms.html">&larr; Glossaries, Terms, Index Pages, and Abbreviations</a>
+        <a class="next" href="inline-options.html">Inline Options &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

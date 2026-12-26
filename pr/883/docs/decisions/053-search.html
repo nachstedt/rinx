@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>53. Site search: a symbol index of our own, and Pagefind for full text — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="053-search.html">53. Site search</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 53. Site search"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="053-search.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="053-search.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="053-search.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="053-search.html#alternatives-considered">Alternatives considered</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="053-search.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="053-search.html#limitations">Limitations</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="052-rst-example.html">&larr; 52. .. rst-example:: and .. myst-example::: source and result, written once</a>
+        <a class="next" href="054-myst-markdown.html">54. MyST Markdown is a second input format &rarr;</a>
+      </nav>
+      
+      <h1 id="site-search-a-symbol-index-of-our-own-and-pagefind-for-full-text">53. Site search: a symbol index of our own, and Pagefind for full text</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>Sphinx sites have a search page and rinx sites have none, which anyone
+migrating notices at once. Readers of API documentation search in two ways:
+they type a name (<code>lru_cache</code>, <code>Popen</code>) and want its definition, or they type
+words (<code>logging to file</code>) and want the page explaining them.</p>
+<p>The numbers below come from CPython’s documentation as rinx renders it (526
+pages, 58 MB of HTML), searched in headless Chrome. The queries and their
+expected pages are in <code>scripts/search_queries.json</code>: 14 names and 8 prose
+queries known while this was designed, and 23 written down later as a check
+against overfitting. “First” means the right page is the first row, “top five”
+that it is among the first five.</p>
+<p>What Sphinx does sets the scale. Its <code>searchindex.js</code> for CPython is one file
+of 3.7 MB (0.85 MB gzipped), which a browser loads whole before the first
+answer. It works from <code>file://</code>, since a <code>&lt;script&gt;</code> may be loaded there.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="two-searches-in-one-list">1. Two searches in one list</h3>
+<ul>
+<li><p><strong>Names and titles</strong> come from <code>search_symbols.js</code>, an index rinx writes
+itself (§3). A classic <code>&lt;script&gt;</code> loads it, so it works from <code>file://</code>.</p>
+</li>
+<li><p><strong>Full text</strong> comes from <a href="https://pagefind.app">Pagefind</a> 1.6, a prebuilt,
+checksummed binary run as a build tool, the way PlantUML is (ADR 012). It
+needs a web server, because browsers refuse <code>fetch</code> and ES modules on
+<code>file://</code>. There the dialog says that only names and titles are searched.</p>
+</li>
+</ul>
+<p>Search is on by default, and <code>search = False</code> on <code>rinx_site</code> turns it off.</p>
+<p>Pagefind alone ranks names poorly: <code>getattr</code> and <code>dumps</code> don’t reach the top
+five. The one other setting of its ranking options tried lifted the names in
+the top five to 13 but lowered those first to 7. A list of names, in turn,
+cannot answer prose. Together:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><p>names, first</p>
+</th>
+<th><p>names, top five</p>
+</th>
+<th><p>prose, first</p>
+</th>
+<th><p>prose, top five</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Pagefind on the plain pages</p>
+</td>
+<td><p>8/14</p>
+</td>
+<td><p>11/14</p>
+</td>
+<td><p>5/8</p>
+</td>
+<td><p>8/8</p>
+</td>
+</tr>
+<tr>
+<td><p>Pagefind with §4’s attributes</p>
+</td>
+<td><p>11/14</p>
+</td>
+<td><p>12/14</p>
+</td>
+<td><p>3/8</p>
+</td>
+<td><p>8/8</p>
+</td>
+</tr>
+<tr>
+<td><p><strong>symbols, then Pagefind with §4’s attributes</strong></p>
+</td>
+<td><p><strong>14/14</strong></p>
+</td>
+<td><p><strong>14/14</strong></p>
+</td>
+<td><p><strong>4/8</strong></p>
+</td>
+<td><p><strong>8/8</strong></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><code>dumps</code> is also <code>marshal.dumps</code> and <code>pickle.dumps</code>. Accepting those pages too
+gives the first two rows one more name in the top five and changes nothing
+else.</p>
+<p>The queries written down later, for the combined search:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><p>first</p>
+</th>
+<th><p>top five</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>names (4 before anything ran, 4 before the revision below)</p>
+</td>
+<td><p>7/8</p>
+</td>
+<td><p>8/8</p>
+</td>
+</tr>
+<tr>
+<td><p>prose (4 and 5)</p>
+</td>
+<td><p>7/9</p>
+</td>
+<td><p>8/9</p>
+</td>
+</tr>
+<tr>
+<td><p>a name with further words (6, before the revision)</p>
+</td>
+<td><p>5/6</p>
+</td>
+<td><p>6/6</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>The one query missing from the top five is <code>catching exceptions</code>, whose
+tutorial page says “handling”. <code>Counter</code> finds <code>typing.Counter</code> before
+<code>collections.Counter</code>: both match equally well and the shorter name wins.</p>
+<p>The order of the match classes was revised once, after a first run gave 13/14:
+the heading “popen” in a release note stood above <code>subprocess.Popen</code>. A heading
+that is a name mentions the object, and the object’s own entry defines it, so a
+name typed in its own case now precedes a title. The queries marked as written
+before the revision were chosen knowing of that failure, but not run before.</p>
+<h3 id="how-names-are-matched-and-which-stand-above-full-text">2. How names are matched, and which stand above full text</h3>
+<p>The query is trimmed; enclosing quotes, a leading <code>@</code> or <code>~</code>, and a trailing <code>(</code>
+or <code>()</code> are dropped, except after the word <code>operator</code>: <code>Foo::operator()</code> is a
+name. A name’s <em>components</em> are separated by <code>.</code>, <code>::</code> or whitespace, in the
+query too, so <code>path join</code> asks for <code>os.path.join</code>. A title’s <em>words</em> are its
+runs of letters, digits, combining marks and <code>_</code>, compared without case.</p>
+<p>A query about symbols is compared with titles <strong>literally</strong>: its text, but for
+case and the width of whitespace, must be the title (class 3 or 6), start it (6)
+or be inside it (8), and class 7 doesn’t apply. By words, <code>C++</code> would be <code>c</code> and
+match every title with a word in “c”, and <code>:=</code> would be nothing. A query is
+literal if it has no word at all (<code>**</code>, <code>...</code>), or a symbol that is not directly
+between two word characters. Symbols are all characters but those of words,
+whitespace, <code>.</code>, <code>::</code>, commas, quotes, and a dash standing alone. So <code>C++</code>,
+<code>-&gt;</code>, <code>a &amp; b</code> and <code>--no-cache</code> are literal; <code>input/output</code>, <code>lru-cache</code> and
+<code>json — JSON encoder</code> are not. Names are matched the same way in either case.</p>
+<table>
+<thead>
+<tr>
+<th><p>Class</p>
+</th>
+<th><p>The query is</p>
+</th>
+<th><p>Example</p>
+</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>0</p>
+</td>
+<td><p>the full name</p>
+</td>
+<td><p><code>os.path.join</code></p>
+</td>
+<td><p>strong</p>
+</td>
+</tr>
+<tr>
+<td><p>1</p>
+</td>
+<td><p>the full name but for case</p>
+</td>
+<td><p><code>pyobject_malloc</code></p>
+</td>
+<td><p>strong</p>
+</td>
+</tr>
+<tr>
+<td><p>2</p>
+</td>
+<td><p>the name’s last component or components</p>
+</td>
+<td><p><code>Popen</code>, <code>Path.exists</code></p>
+</td>
+<td><p>strong</p>
+</td>
+</tr>
+<tr>
+<td><p>3</p>
+</td>
+<td><p>the whole title, if no other entry of that kind has the same one but for case</p>
+</td>
+<td><p><code>virtual environment</code></p>
+</td>
+<td><p>strong</p>
+</td>
+</tr>
+<tr>
+<td><p>4</p>
+</td>
+<td><p>the last components but for case</p>
+</td>
+<td><p><code>popen</code></p>
+</td>
+<td><p>strong</p>
+</td>
+</tr>
+<tr>
+<td><p>5</p>
+</td>
+<td><p>the start of the name or of a later component</p>
+</td>
+<td><p><code>lru_c</code>, <code>path ex</code></p>
+</td>
+<td><p>weak</p>
+</td>
+</tr>
+<tr>
+<td><p>6</p>
+</td>
+<td><p>the start of a title, or a whole title several entries share</p>
+</td>
+<td><p><code>examples</code></p>
+</td>
+<td><p>weak</p>
+</td>
+</tr>
+<tr>
+<td><p>7</p>
+</td>
+<td><p>words in order, each starting a part of the name between <code>.</code>, <code>_</code> and <code>-</code>; or words in any order, each starting a word of the title</p>
+</td>
+<td><p><code>lru cache</code></p>
+</td>
+<td><p>weak</p>
+</td>
+</tr>
+<tr>
+<td><p>8</p>
+</td>
+<td><p>anywhere inside</p>
+</td>
+<td><p><code>malloc</code></p>
+</td>
+<td><p>weak</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Within a class the shorter name comes first, then pages, then the order of the
+file. Two entries leading to the same page and anchor are one result, in the
+better class. A query of one character is matched by classes 0 to 4 only.</p>
+<p>Whether a title is shared goes by its text and not its words, so “C”, “C++” and
+“C#” are three titles. Kinds are told apart by their place in <code>kinds</code>, not their
+label, which a project’s entity type may share with <code>term</code>. <code>C</code> then finds all
+three in class 3, the shortest first.</p>
+<p>The list a reader sees is:</p>
+<ol class="arabic period">
+<li><p>at most <strong>five</strong> names above full text: the <strong>strong</strong> ones, or, if there is
+none and the query is a single word, those of <strong>class 5</strong> — a name still
+being typed;</p>
+</li>
+<li><p>the full-text results;</p>
+</li>
+<li><p>all remaining names.</p>
+</li>
+</ol>
+<p>So several words put a name above full text only if they <em>are</em> that name or
+title, and names never take more than five rows there. A title shared
+by several entries is not strong because it says nothing about where to go:
+CPython has over 700 of them, such as “Examples” and “Exceptions”.</p>
+<h3 id="the-contract-of-search-symbols-js">3. The contract of <code>search_symbols.js</code></h3>
+<p>One UTF-8 file at the site root, holding a single call:</p>
+<div class="highlight-js notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-js"><span class="hl-meta hl-function-call hl-js"><span class="hl-variable hl-function hl-js">rinxSearchSymbols</span><span class="hl-meta hl-group hl-js"><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-function-call hl-js"><span class="hl-meta hl-group hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js"><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>version<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span></span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-js">1</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-function-call hl-js"><span class="hl-meta hl-group hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js"><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>kinds<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span></span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>term<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>function<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>name<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>C function<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>name<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-function-call hl-js"><span class="hl-meta hl-group hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js">            <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>Requirement<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>name<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>section<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-function-call hl-js"><span class="hl-meta hl-group hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js"><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>pages<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span></span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>library/json.html<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>json — JSON encoder and decoder<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-function-call hl-js"><span class="hl-meta hl-group hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js"><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>entries<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span></span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>JSON object<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-js">0</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-js">0</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>term-JSON-object<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-function-call hl-js"><span class="hl-meta hl-group hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js">              <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>json.dumps<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-js">1</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-js">0</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>py:function:json.dumps<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-function-call hl-js"><span class="hl-meta hl-group hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js">              <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>PyJSON_Dumps<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-js">2</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-js">0</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>c:function:PyJSON_Dumps<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-function-call hl-js"><span class="hl-meta hl-group hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js">              <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>REQ_001<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-js">3</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-js">0</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>entity-REQ_001<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>Stop within 40 m<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-function-call hl-js"><span class="hl-meta hl-group hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js">              <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>Basic Usage<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-js">4</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-js">0</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>basic-usage<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-function-call hl-js"><span class="hl-meta hl-group hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></pre></div>
+</div>
+<ul>
+<li><p><strong><code>version</code></strong> is 1. A script that finds another version offers full text only.</p>
+</li>
+<li><p><strong><code>kinds</code></strong> is a list of <code>[label, style]</code>. The label is what the reader sees
+beside a result. The style says how the text is matched: <code>"name"</code> (classes 0,
+1, 2, 4, 5, 7, 8) or <code>"title"</code> (3, 6, 7, 8). The script knows no kind by
+name, so a new object type or a project’s own entity type needs no change
+there. Only kinds with entries are listed, in this order:</p>
+<ol class="arabic period">
+<li><p><code>term</code>, a title;</p>
+</li>
+<li><p>the object types, names, in the order of <code>ObjectType</code>: a Python one by its
+type (<code>function</code>), a C one with its language (<code>C function</code>), and <code>option</code>;</p>
+</li>
+<li><p>the entity types by name, names, labelled as the schema labels them;</p>
+</li>
+<li><p><code>section</code>, a title;</p>
+</li>
+<li><p><code>index entry</code>, a title.</p>
+</li>
+</ol>
+</li>
+<li><p><strong><code>pages</code></strong> is a list of <code>[path, title]</code>, sorted by path: one per document,
+but for those with <code>:no-search:</code> that define no object (§7).
+The path is that of the page below the site root, with <code>/</code> and <em>not</em>
+percent-encoded. The title is plain text, or the path without <code>.html</code> where
+the document has none. Every page is searchable by its title, as if it were
+an entry labelled <code>page</code> with no anchor; it is not repeated in <code>entries</code>.
+An <strong>empty title</strong> is that of a page listed for its objects only: it is not
+searchable, and beside its entries the reader sees its path.
+Pages no document is (<code>genindex.html</code>, <code>search.html</code>) are not listed.</p>
+</li>
+<li><p><strong><code>entries</code></strong> is a list of <code>[name, kind, page, anchor]</code>, with <code>kind</code> and
+<code>page</code> indexes into the lists above. The anchor is the element’s <code>id</code> without
+<code>#</code>, not percent-encoded and never empty. An <strong>optional fifth</strong> element is a
+title, matched like one (its uniqueness counted within the kind) and shown
+beside the name. Entries are sorted by kind, then name, page and anchor,
+comparing strings by code point, and an entry equal to another is written
+once.</p>
+</li>
+</ul>
+<p>What becomes an entry:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><p>name</p>
+</th>
+<th><p>anchor</p>
+</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>object</p>
+</td>
+<td><p>the qualified name, as defined</p>
+</td>
+<td><p><code>py:function:json.dumps</code></p>
+</td>
+<td><p>one entry per document defining it, see below</p>
+</td>
+</tr>
+<tr>
+<td><p>option</p>
+</td>
+<td><p>the qualified name (<code>trace.--file</code>)</p>
+</td>
+<td><p><code>std:cmdoption:trace.--file</code></p>
+</td>
+<td><p>each spelling is an entry</p>
+</td>
+</tr>
+<tr>
+<td><p>term</p>
+</td>
+<td><p>the term</p>
+</td>
+<td><p><code>term-…</code></p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p>entity</p>
+</td>
+<td><p>its id</p>
+</td>
+<td><p><code>rinx_ast::entity_anchor(id)</code></p>
+</td>
+<td><p>the fifth element is its title, if it has one</p>
+</td>
+</tr>
+<tr>
+<td><p>section</p>
+</td>
+<td><p>the heading as plain text</p>
+</td>
+<td><p>its id</p>
+</td>
+<td><p>not the heading that is the page’s title</p>
+</td>
+</tr>
+<tr>
+<td><p>index entry</p>
+</td>
+<td><p><code>primary</code>, or <code>primary; subentry</code></p>
+</td>
+<td><p><code>index-…</code></p>
+</td>
+<td><p>see below</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>An object two definitions claim is not in <code>ProjectIndex::domain_objects</code> but in
+<code>ambiguous_definitions</code>: a reference to it is ambiguous, but a reader searching
+for it wants to see every place. Objects come from both. An entity whose id is
+claimed twice has no record left and is omitted. An entity’s anchor is not
+looked up through <code>target_anchor</code>, which knows targets by their lowercased name
+and so confuses <code>REQ_001</code> with a label <code>req_001</code>.</p>
+<p>A document with a single level-1 heading has it as its title, and its outline
+does not hold it. With several, the first is the title: it is skipped, and the
+sections below it are kept.</p>
+<p><code>genindex_entries</code> also holds what the other rows cover. Left out are therefore
+an entry whose page and anchor are those of an object or term; one whose text,
+ignoring case, is the title of its page or a section or term on it; and those a
+registry role (<code>:pep:</code>, <code>:rfc:</code>) makes, 1,740 on CPython, which say where a
+document is cited, not where it is explained. Such an entry carries no mark, so
+the rule is: its <code>primary</code> is a registry’s <code>index_group()</code> and it has a
+subentry. One written by hand in that form is left out too. <code>see</code> and <code>seealso</code> entries lead
+nowhere and are left out as well. Labels are not entries: the reader never sees
+one, and what it marks has its own.</p>
+<p>Leaving out index entries altogether changes no score and saves 8 % of the
+file. They stay because an author who wrote <code>.. index:: garbage collection</code>
+said what readers will look for.</p>
+<p><strong>From an entry to a link.</strong> The template gets
+<code>search = {script, root, page_href}</code>, each relative to the page as <code>css_path</code>
+is, and is undefined where search is off. <code>script</code> is <code>search.js</code>, <code>page_href</code>
+is <code>search.html</code>. <code>root</code> leads to the site root and <strong>always ends in <code>/</code></strong>; for a page at the
+root it is <code>./</code>, never empty, since an empty reference means the page itself.
+The link is</p>
+<div class="highlight-js notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-js"><span class="hl-variable hl-other hl-readwrite hl-js">root</span> <span class="hl-keyword hl-operator hl-arithmetic hl-js">+</span> <span class="hl-meta hl-function-call hl-js"><span class="hl-support hl-function hl-js">encodeURI</span><span class="hl-meta hl-group hl-js"><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-variable hl-other hl-readwrite hl-js">path</span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span></span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-function-call hl-method hl-js"><span class="hl-variable hl-function hl-js">replace</span><span class="hl-meta hl-group hl-js"><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-regexp hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">/</span><span class="hl-constant hl-other hl-character-class hl-set hl-regexp"><span class="hl-punctuation hl-definition hl-character-class hl-begin hl-regexp">[</span>?#<span class="hl-punctuation hl-definition hl-character-class hl-end hl-regexp">]</span></span><span class="hl-punctuation hl-definition hl-string hl-end hl-js">/</span></span></span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-regexp hl-js"><span class="hl-keyword hl-other hl-js">g</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-support hl-function hl-js">encodeURIComponent</span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-function-call hl-method hl-js">     </span><span class="hl-keyword hl-operator hl-arithmetic hl-js">+</span> <span class="hl-meta hl-group hl-js"><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-variable hl-other hl-readwrite hl-js">anchor</span> <span class="hl-keyword hl-operator hl-ternary hl-js">?</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span>#<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-js">+</span> <span class="hl-meta hl-function-call hl-js"><span class="hl-support hl-function hl-js">encodeURI</span><span class="hl-meta hl-group hl-js"><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-variable hl-other hl-readwrite hl-js">anchor</span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span> </span><span class="hl-keyword hl-operator hl-ternary hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-double hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&quot;</span><span class="hl-punctuation hl-definition hl-string hl-end hl-js">&quot;</span></span></span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span></span></pre></div>
+</div>
+<p>The site-root files are <code>search.js</code>, <code>search_symbols.js</code>, <code>search.html</code> (the
+full list, reading <code>?q=</code>) and <code>_search/</code>, Pagefind’s bundle. <code>search.html</code>
+loads <code>search.js</code> from its own body and carries the root and its address on the
+element for the results, so it also works with a template that ignores
+<code>search</code>. With one that loads the script too, the page loads it twice.</p>
+<p>For CPython the file has 20,181 entries and 524 pages: <strong>1.29 MB, 225 KB
+gzipped</strong>. Chrome fetches and evaluates it in 40 ms and prepares it in 30 ms;
+a query takes 7 ms (median) to 16 ms, scanning every entry. That is cheap
+enough to load it when the dialog first opens and to need no index structure.
+Writing <code>$</code> for the name inside an anchor, as <code>objects.inv</code> does, would save
+44 KB gzipped, and is not worth a rule both sides must get right.</p>
+<h3 id="full-text-two-attributes-on-each-object">4. Full text: two attributes on each object</h3>
+<p>A domain object’s <code>&lt;dt&gt;</code> with an <code>id</code> names the object for Pagefind:</p>
+<div class="highlight-html notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-basic"><span class="hl-meta hl-tag hl-block hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-block hl-any hl-html">dt</span> <span class="hl-meta hl-attribute-with-value hl-id hl-html"><span class="hl-entity hl-other hl-attribute-name hl-id hl-html">id</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-meta hl-toc-list hl-id hl-html">py:function:os.path.join</span><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">data-pagefind-title</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>os.path.join<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span></span></span>
+<span class="hl-text hl-html hl-basic"><span class="hl-meta hl-tag hl-block hl-any hl-html">    <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">data-pagefind-index-attrs</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>data-pagefind-title<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></pre></div>
+</div>
+<p><code>data-pagefind-title</code> makes the object a result of its own below its page, with
+its full name as title and a link to its anchor. <code>data-pagefind-index-attrs</code>
+puts the full name into the text, where the page only says <code>join(path, …)</code>. An
+excerpt can therefore start with it. The value is the qualified name the <code>id</code>
+ends in; an object’s <code>&lt;dt&gt;</code> without an <code>id</code> gets neither attribute, and nor does
+a glossary term’s. Where one line describes several options (<code>-c, --compress</code>),
+only the first has the <code>&lt;dt&gt;</code>’s <code>id</code>; the others are found by name.</p>
+<p><strong>The script picks the sub-result to link to</strong>: one whose title, ignoring case,
+is a word of the query or ends in <code>.</code> and that word, otherwise Pagefind’s
+highest score. This matters more than any markup. For Pagefind alone, over all
+22 names, 6 names with further words and 17 prose queries:</p>
+<table>
+<thead>
+<tr>
+<th><p>Markup on <code>&lt;dt&gt;</code></p>
+</th>
+<th><p>names, first</p>
+</th>
+<th><p>names, top five</p>
+</th>
+<th><p>right page links to the object</p>
+</th>
+<th><p>mixed, first</p>
+</th>
+<th><p>prose, first</p>
+</th>
+<th><p>page growth, raw</p>
+</th>
+<th><p>gzipped</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>none</p>
+</td>
+<td><p>13</p>
+</td>
+<td><p>18</p>
+</td>
+<td><p>0</p>
+</td>
+<td><p>3</p>
+</td>
+<td><p>11</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><p>title only</p>
+</td>
+<td><p>13</p>
+</td>
+<td><p>18</p>
+</td>
+<td><p>17</p>
+</td>
+<td><p>3</p>
+</td>
+<td><p>11</p>
+</td>
+<td><p>0.99 %</p>
+</td>
+<td><p>1.06 %</p>
+</td>
+</tr>
+<tr>
+<td><p><strong>title and indexed attribute</strong></p>
+</td>
+<td><p>16</p>
+</td>
+<td><p>19</p>
+</td>
+<td><p>19</p>
+</td>
+<td><p>5</p>
+</td>
+<td><p>9</p>
+</td>
+<td><p><strong>2.05 %</strong></p>
+</td>
+<td><p><strong>1.36 %</strong></p>
+</td>
+</tr>
+<tr>
+<td><p>the same and <code>weight="10"</code></p>
+</td>
+<td><p>15</p>
+</td>
+<td><p>20</p>
+</td>
+<td><p>20</p>
+</td>
+<td><p>5</p>
+</td>
+<td><p>9</p>
+</td>
+<td><p>2.62 %</p>
+</td>
+<td><p>1.53 %</p>
+</td>
+</tr>
+<tr>
+<td><p>attribute “os.path.join join” on a weighted child</p>
+</td>
+<td><p>16</p>
+</td>
+<td><p>20</p>
+</td>
+<td><p>20</p>
+</td>
+<td><p>5</p>
+</td>
+<td><p>8</p>
+</td>
+<td><p>3.38 %</p>
+</td>
+<td><p>2.91 %</p>
+</td>
+</tr>
+<tr>
+<td><p>the name as inserted text, weight 10</p>
+</td>
+<td><p>17</p>
+</td>
+<td><p>19</p>
+</td>
+<td><p>19</p>
+</td>
+<td><p>5</p>
+</td>
+<td><p>10</p>
+</td>
+<td><p>visible text</p>
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Without the script’s rule, the bold row links to the object for 7 of the 22
+names and for none of the mixed queries.</p>
+<p>With the symbols on top all variants score alike on names and prose, except
+that inserted text loses one prose query from the top five. What the
+indexed attribute adds is the mixed query, such as <code>subprocess.run timeout</code>,
+which no name matches. Both attributes together cost 1.2 MB over all pages
+(90 KB gzipped).
+<code>data-pagefind-weight</code> is left out. Pagefind puts an indexed attribute into the
+<em>parent’s</em> text, so a weight on the same element raises the signature’s
+parameters and not the name.</p>
+<p>The attributes are on the published pages too, unless the site has no search.
+Keeping them out would mean rendering each body twice or editing the HTML
+afterwards, to save 1.4 %.</p>
+<h3 id="pagefind-s-bundle">5. Pagefind’s bundle</h3>
+<p><code>_search/</code> keeps <code>pagefind.js</code>, <code>pagefind-worker.js</code>, <code>pagefind-entry.json</code>,
+<code>*.pf_meta</code>, <code>wasm.*.pagefind</code>, <code>index/</code> and <code>fragment/</code> (and <code>filter/</code>, should
+a page ever define one). The build deletes <code>pagefind-ui.*</code>,
+<code>pagefind-modular-ui.*</code>, <code>pagefind-component-ui.*</code> and <code>pagefind-highlight.js</code>,
+434 KB nobody loads; searching works without them. It adds <code>LICENSES.txt</code>, the
+notices of the projects whose code is in the scripts and WebAssembly modules,
+as Pagefind writes none (<code>THIRD_PARTY.md</code>).</p>
+<ul>
+<li><p><code>wasm.unknown.pagefind</code> must stay. English never loads it, but a language
+Pagefind has no stemmer for loads nothing else, and fails without it.</p>
+</li>
+<li><p><code>pagefind-worker.js</code> could go, since Pagefind falls back to the page’s own
+thread. It stays so that typing doesn’t stutter.</p>
+</li>
+</ul>
+<p>The script imports <code>new URL(root + "_search/pagefind.js", location.href)</code> and
+then sets one option before <code>init()</code>:</p>
+<div class="highlight-js notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-js"><span class="hl-keyword hl-control hl-flow hl-await hl-js">await</span> <span class="hl-meta hl-function-call hl-method hl-js"><span class="hl-variable hl-other hl-readwrite hl-js">pagefind</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-variable hl-function hl-js">options</span><span class="hl-meta hl-group hl-js"><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span> <span class="hl-meta hl-mapping hl-key hl-js">baseUrl</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-keyword hl-operator hl-word hl-new hl-js">new</span><span class="hl-meta hl-function-call hl-constructor hl-js"> <span class="hl-variable hl-type hl-js">URL</span><span class="hl-meta hl-group hl-js"><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-variable hl-other hl-readwrite hl-js">root</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-variable hl-other hl-readwrite hl-js">location</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">href</span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span></span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">pathname</span> <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></pre></div>
+</div>
+<p><code>basePath</code> needs no setting, being derived from the address of <code>pagefind.js</code>.
+<code>baseUrl</code> does: Pagefind derives it only for a bundle named <code>pagefind/</code>, and
+otherwise assumes <code>/</code>, so below <code>/rinx/v1/</code> every link would miss the prefix. A
+relative <code>baseUrl</code> is mangled (<code>/../../library/…</code>). Result URLs come
+percent-encoded and are used as they are.</p>
+<p><code>--keep-index-url</code> is passed, as <code>file://</code>-style links to <code>index.html</code> are what
+rinx writes everywhere.</p>
+<p>Pagefind numbers the pages in the order the file system lists them, and the
+numbers are in the index: the same pages, copied to a <code>tmpfs</code> in two orders,
+gave different bytes. Its command line has no option for the order. The build
+therefore uses the service mode of the same binary, which Pagefind’s own
+Node.js and Python packages drive, and adds one page after the other, sorted by
+path (<code>rules/pagefind/index_pages.sh.tpl</code>). Two runs over the same pages then
+give identical bytes, whatever the file system.</p>
+<p>A site with nothing to index makes Pagefind’s command line fail, and a bundle
+without a language makes <code>pagefind.js</code> throw. The build then indexes a page
+whose only word is a letter of Linear A, so the bundle works and finds nothing.</p>
+<p><strong>What Pagefind reads</strong> is not the published page but a file <code>rinx render --search-output</code> writes beside it: the body in a bare <code>&lt;html&gt;</code>, with the page’s
+title in a <code>&lt;title data-pagefind-meta="title"&gt;</code>. This file is the cache firewall
+in front of the indexing. So it leaves out the template, and of the body what
+repeats other text or changes with the navigation: the list of a <code>toctree</code> or
+<code>contents</code> directive, the section numbers of <code>:numbered:</code>, and an equation’s
+number and permalink. The renderer notes these pieces as it writes them, so the
+body is still rendered once. The number of a figure’s caption and the text of a
+<code>:numref:</code> stay: they are what the page says. Reordering numbered chapters
+therefore builds the index again on a site with <code>numfig</code>, or with a <code>:numref:</code>
+to a numbered section, which needs no <code>numfig</code>.</p>
+<p>It leaves out three more pieces, whose markup is the same wherever it occurs:
+the line numbers of code, the TeX source inside an equation’s MathML, and the
+bytes of an embedded image. And since Pagefind joins the text of neighbouring
+inline elements, it puts a space between the type, title and id in an entity’s
+header, which only the stylesheet sets apart.</p>
+<p>Pagefind takes a section to end at the next heading. Where a page goes on behind
+an embedded text (ADR-054, section 6), the file therefore repeats the heading
+around it, empty and with its title in <code>data-pagefind-title</code>: what follows is
+found in the right section, and no word counts twice.</p>
+<p>Raw HTML, which only Markdown can hold (ADR-054), says nothing to Pagefind: a
+single <code>data-pagefind-body</code> would take every page without one out of the index.
+In this file, and never on the page, the names of such attributes are therefore
+broken, and the tags <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code> renamed: Pagefind stops
+reading at a stray one, which a browser ignores. This is done to the text of the
+raw HTML alone, wherever such a name stands in it, and not only where a tag is
+open: a comment or a quoted value may start in one piece of raw HTML and end in
+another. <code>data-pagefind-</code> becomes <code>data-pagefind&amp;#45;</code>, which shows the same in a
+text and is no attribute of Pagefind’s in a tag. Scripts, styles and comments are passed over by Pagefind
+itself, and what an unclosed one swallows cannot be read on the page either.</p>
+<p>For CPython the bundle is 8.4 MB, and a search takes 50 ms (median) on a local
+server. A search loads only the parts it needs. Indexing takes 6 s and
+about 550 MB of memory at its peak. The command line takes 3 s, as it parses
+pages in parallel: that is the price of the order.</p>
+<h3 id="one-list-from-two-searches">6. One list from two searches</h3>
+<p>Names are shown at once, and the full text is asked 100 ms after the last key.
+Its results are put between the names (§2) when they arrive:</p>
+<ul>
+<li><p>A place is one row, where it comes first. A full-text result leading where a
+name above already leads is dropped. The heading that is the page’s title
+counts as the page.</p>
+</li>
+<li><p>While better results may still come before the first row, none is selected,
+and Enter opens the search page. Once the reader has moved to one of the
+lower names, the full text goes below the names shown instead, so that the
+selected row stays where it is.</p>
+</li>
+<li><p>The dialog shows at most ten full-text results and the search page twenty at a
+time. Only the pages shown are fetched.</p>
+</li>
+<li><p>Pagefind is loaded when the search first opens. If that fails, or a page’s
+text is gone because the site was published anew, names go on working and a
+line says so. Opening the dialog again tries again.</p>
+</li>
+<li><p>Pagefind keeps quiet about a part of its index it cannot load, and finds
+nothing in it. So after an empty answer the script fetches
+<code>pagefind-entry.json</code>, which holds a hash of the index, past the cache. If it
+is gone or not the one the search was loaded with, the full text has failed.</p>
+</li>
+<li><p>A row the pointer rests on may move when the full text comes, as “All results”
+does. A click on the row now under the pointer then only selects it.</p>
+</li>
+<li><p>A query without a word (<code>:=</code>) is not given to Pagefind.</p>
+</li>
+</ul>
+<h3 id="pages-left-out-and-the-language">7. Pages left out, and the language</h3>
+<p><strong><code>:no-search:</code></strong> at the head of a document, and its older name <code>:nosearch:</code>,
+leave it out of the search, whatever value they have, but for the objects it
+defines. That is what Sphinx does: it indexes such a page as an empty document
+without a title, and lists objects apart from that. Its glossary terms are gone
+too, since Sphinx’s search doesn’t take a term for an object (<code>searchprio=-1</code>)
+and finds it as text and index entry only.</p>
+<ul>
+<li><p>Its search file is a page with no text, so Bazel gets the output it declared.
+The published page doesn’t change.</p>
+</li>
+<li><p><code>search_symbols.js</code> has its objects, options and entities, but not its title,
+sections, terms and index entries. An entity is an object of rinx’s own.
+<code>ProjectIndex::no_search_documents</code> names these documents, and is written
+only where there is one.</p>
+</li>
+</ul>
+<p><strong><code>search = false</code></strong> in a library’s <code>rinx_parser.toml</code> does the same for all its
+documents. It was added when these decision records became pages, which would
+otherwise stand above the guides: with them in the search, 37 of 38 queries
+about rinx had a record among the first five results. The parser adds the field, so
+no later step knows of the setting. Front matter in each record would have been
+a table at its top on GitHub, and easy to forget in a new one.</p>
+<p><code>Document::is_left_out_of_search</code> answers for both. The class <code>no-search</code>, with
+which Sphinx skips a part of a page, is not supported.</p>
+<p><strong><code>language</code></strong> in <code>rinx.toml</code> is the <code>lang</code> of every page and search file.
+Pagefind makes an index for each language it finds, with the stemmer of that
+language if it has one, and the script loads the one for the page’s <code>lang</code>: the
+same tag, else the tag’s first part, else the index with the most pages. So a
+template with a fixed <code>lang="en"</code> on a German site still loads the German one.
+Since all search files of a site have one language, there is only ever one.</p>
+<p>The value is checked for the form of a BCP 47 tag, after Sphinx’s <code>_</code> became
+<code>-</code>. A library for tags (<code>oxilangtag</code>, <code>icu_locale_core</code>) would add a dependency
+for a check of a few lines, and wouldn’t know Sphinx’s <code>sr@latin</code>. Labels of
+rinx’s own stay English: translating them is a feature of its own.</p>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<ul>
+<li><p><strong>Linking the <code>pagefind</code> crate.</strong> 90 new crates, among them <code>selectors</code>,
+<code>cssparser</code> and <code>dtoa-short</code> (MPL-2.0) and <code>lol_html</code> (BSD-3-Clause), against
+the rule that linked dependencies are MIT or Apache-2.0.</p>
+</li>
+<li><p><strong>MiniSearch</strong>, in the browser over an index built beforehand. One index of
+12.5 MB, 3.3 MB gzipped, loaded before the first answer — four times
+Sphinx’s. It had 9/14 names first and 14/14 in the top five, and 6/8 prose
+queries first but 7/8 in the top five, judged by slightly looser expected
+pages. Building it needs JavaScript in the
+build, or a second implementation of its format.</p>
+</li>
+<li><p><strong>A full-text index of our own.</strong> Works from <code>file://</code> if loaded by
+<code>&lt;script&gt;</code>, but then it is one file, as Sphinx’s is. Stemming for each
+language, splitting into chunks, excerpts and ranking are what Pagefind
+already is, and its results on prose left nothing to gain.</p>
+</li>
+<li><p><strong>Algolia DocSearch.</strong> Not tested. It is a hosted service: it needs an
+application per site, a crawler that reaches the published pages, and sends
+every query to a third party. It cannot serve a private site, a pull-request
+preview or a local build.</p>
+</li>
+<li><p><strong>Pagefind only</strong>, with tuned markup or its ranking options. See the tables:
+no variant reaches the combined result, and nothing works from <code>file://</code>.</p>
+</li>
+</ul>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>A published site grows: CPython from 58 MB of HTML to about 69 MB with the
+bundle (8.4 MB), the symbols (1.3 MB) and the attributes (1.2 MB).</p>
+</li>
+<li><p>The search page and dialog are rinx’s own code, as Pagefind’s UI could not
+show names first.</p>
+</li>
+<li><p>The ranking exists once, in <code>search.js</code>. The build only lists facts, so
+changing the ranking invalidates no cached action but copying that file.</p>
+</li>
+<li><p>An index rebuilt after any change of a name or title is a cheap projection of
+the project index, but Pagefind reads every page’s body. That action is
+behind a cache firewall: it sees bodies only, not templates or navigation.</p>
+</li>
+<li><p><code>scripts/search_quality.py</code> runs the queries on a built site and scores them,
+in the CPython benchmark of every pull request too. It informs only: the
+score fails nothing, as it takes a person to judge what a change is worth.</p>
+</li>
+<li><p>Bazel cannot bring a browser, so what needs one is tested outside its tests:
+<code>tests/test_search_browser.sh</code> searches the built documentation in the Chrome
+of the machine, over HTTP and from disk, and fails where there is none.</p>
+</li>
+</ul>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><p>Pagefind’s plain binary doesn’t split Chinese, Japanese or Korean text into
+words. Its <em>extended</em> build does, and is larger. Names and titles are still
+found there as substrings.</p>
+</li>
+<li><p>Pagefind drops whitespace from an <code>id</code>, so a full-text link to an option whose
+name has some (<code>&lt;file&gt; ... &lt;fileN&gt;</code>) opens the page at its top. The symbol
+index is not affected.</p>
+</li>
+<li><p>Where no page has a word, Pagefind looks for a shorter one it starts with. A
+word nobody wrote (<code>qqqq</code>) thus finds a few unrelated pages.</p>
+</li>
+<li><p>A part of the index that cannot be loaded goes unnoticed if the rest has a
+result, or if <code>pagefind-entry.json</code> is still the same, as when only some files
+of a site were copied. Those words are then not found.</p>
+</li>
+<li><p>No synonyms (<code>catching</code> for <code>handling</code>) and no typing errors in names.</p>
+</li>
+<li><p>Highlighting matches on the opened page, search across versions or sites,
+hosted or AI search, and search in the editor preview are left out.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="052-rst-example.html">&larr; 52. .. rst-example:: and .. myst-example::: source and result, written once</a>
+        <a class="next" href="054-myst-markdown.html">54. MyST Markdown is a second input format &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
