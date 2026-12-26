@@ -32,6 +32,7 @@ use super::term_reference::render_inline_term_reference;
 use super::RefText;
 use crate::RenderCtx;
 use crate::blocks::render_linked_image;
+use crate::class_attribute::class_attribute;
 use crate::link::{render_broken_link, render_link};
 use crate::resolution::AnyResolver;
 
@@ -202,9 +203,8 @@ fn render_span(
     classes: &[String],
     ctx: &mut RenderCtx<'_>,
 ) {
-    let classes = classes.join(" ");
-    let classes = html_escape::encode_double_quoted_attribute(&classes);
-    let _ = write!(html, "<span class=\"{classes}\">");
+    let classes = class_attribute(classes.iter().map(String::as_str));
+    let _ = write!(html, "<span{classes}>");
     render_inlines(html, content, ctx);
     html.push_str("</span>");
 }

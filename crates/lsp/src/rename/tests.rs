@@ -228,4 +228,14 @@ fn test_refusals_say_what_to_do() {
         .to_string(),
         "line 3 of /w/a.rst no longer reads as 'install'; save it and try again"
     );
+    assert_eq!(
+        RenameRefusal::Unplaced {
+            path: PathBuf::from("/w/a.md"),
+            line: 3,
+            name: "install".to_string(),
+        }
+        .to_string(),
+        "'install' is in what line 3 of /w/a.md writes in HTML or inserts by a substitution, \
+         which a rename does not edit; change it there by hand first"
+    );
 }

@@ -239,7 +239,7 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
    with ``uml`` behind it is read like one with ``{uml}``, and other tools that show
    Markdown take it for code in that language. With ``attrs_block``, the attributes on a
    line above such a fence are options of the directive, ``#name`` its ``:name:``. An
-   option in the fence counts more.
+   option in the fence counts more. A name with a brace or a space in it is reported.
 ``title_to_header``
    Set to ``true``, the ``title`` in the front matter of a page is also its first
    heading. It may hold markup. The default is ``false``.

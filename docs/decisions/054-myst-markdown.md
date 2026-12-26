@@ -885,10 +885,13 @@ the MiniJinja that renders templates, and the parser does the rest
 67. An `<img>` without `src` is reported and stays HTML, where MyST-Parser puts an
     error in its place. So does, without a report, one whose address no image of
     Markdown may have (`javascript:`).
-68. Attributes of these two that have no effect are reported, and `title` and `id`
-    count, which MyST-Parser leaves out. An empty title is "Note", as no title is.
+68. Attributes of these two that have no effect are reported. The `id` counts, and
+    the `title` of an `<img>`, which MyST-Parser leaves out. An empty title of an
+    admonition is "Note", as no title is.
 69. What an admonition in HTML holds is written otherwise than it is read, so all
-    reports about it point at its opening tag.
+    reports about it point at its opening tag. So do references and definitions in
+    the editor, and a name used or defined in there cannot be renamed: the rename is
+    refused, saying so, as it is for a use in what a `{{ substitution }}` inserts.
 70. `url_schemes` takes no `javascript`, `vbscript`, `data` or `file`, in whatever
     case, and says so. In MyST-Parser listing one does nothing, as markdown-it
     takes no link to it, but a template such as `{{path}}` leads to one after all:

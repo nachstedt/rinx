@@ -60,6 +60,7 @@ mod substitution_pipeline_tests;
 #[cfg(test)]
 mod test_support;
 
+pub(crate) use attributes::quoted_attribute;
 pub(crate) use blocks::parse_markdown_blocks;
 pub(crate) use inlines::{markdown_name, read_markdown_text};
 pub(crate) use refused::fence_source;

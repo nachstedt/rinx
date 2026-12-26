@@ -17,6 +17,7 @@ use rinx_markdown::{Attribute, AttributeName, ZeroBasedSpan};
 
 use super::state::MarkdownState;
 use crate::context::ParseCtx;
+use crate::front_matter::excerpt;
 
 /// The attributes of one element, taken out one by one. What is left at its
 /// [`finish`](Self::finish) is reported.
@@ -48,6 +49,11 @@ pub(super) fn refuse_attributes<'a>(
     }
 }
 
+/// `attribute` as a message quotes it: on one line, and cut short when it is long.
+pub(crate) fn quoted_attribute(attribute: &Attribute) -> String {
+    excerpt(&attribute.to_string().replace('\n', " ")).into_owned()
+}
+
 /// The report that `unused` is so for `reason`.
 fn unused_attribute(
     unused: &Attribute,
@@ -56,7 +62,7 @@ fn unused_attribute(
 ) -> Diagnostic {
     Diagnostic::at(
         DiagnosticCode::AttributeUnused,
-        format!("`{unused}` {reason}"),
+        format!("`{}` {reason}", quoted_attribute(unused)),
         place(unused.span),
     )
 }
@@ -144,7 +150,7 @@ impl<'a> Attributes<'a> {
     pub(super) fn report_value(&self, attribute: &Attribute, message: &str) {
         self.state.report(Diagnostic::at(
             DiagnosticCode::AttributeInvalidValue,
-            format!("`{attribute}`: {message}"),
+            format!("`{}`: {message}", quoted_attribute(attribute)),
             (self.place)(attribute.span),
         ));
     }
@@ -266,6 +272,23 @@ mod tests {
                 "`x=2` has no effect on a test",
             ]
         );
+    }
+
+    #[test]
+    fn test_quoted_attribute_is_one_short_line() {
+        // Given
+        let cases = [
+            ("a\nb", "k=a b".to_string()),
+            (&"é".repeat(70), format!("k={}…", "é".repeat(58))),
+        ];
+
+        for (value, expected) in cases {
+            // When
+            let quoted = quoted_attribute(&key("k", value, 0));
+
+            // Then
+            assert_eq!(quoted, expected);
+        }
     }
 
     #[test]

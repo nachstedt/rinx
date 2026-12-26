@@ -148,4 +148,19 @@ mod tests {
         );
         assert!(html.contains("style=\"width: 60%\""), "{html}");
     }
+
+    #[test]
+    fn test_a_width_without_a_unit_is_in_pixels() {
+        // Given
+        let figure = ChartFigure {
+            width: Some(LengthOrPercentage::new("300").unwrap()),
+            ..figure()
+        };
+
+        // When
+        let html = written(&figure);
+
+        // Then
+        assert!(html.contains("style=\"width: 300px\""), "{html}");
+    }
 }

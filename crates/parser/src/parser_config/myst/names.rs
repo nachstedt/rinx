@@ -102,6 +102,23 @@ pub(super) fn read_languages<P: Copy>(
     Some(named(items, report, |name| Ok(name.to_string())))
 }
 
+/// The directives named in `setting`, that a fence names without braces, or
+/// `None` when it is no list. What is wrong goes to `report`, also a name that
+/// can stand behind no fence, of which MyST-Parser says nothing.
+pub(super) fn read_bare_names<P: Copy>(
+    setting: &Setting<P>,
+    report: &mut impl FnMut(P, String),
+) -> Option<BTreeSet<String>> {
+    let is_wrong = |c: char| c.is_whitespace() || matches!(c, '{' | '}');
+    let items = listed(setting, report)?;
+    Some(named(items, report, |name| {
+        if name.is_empty() || name.contains(is_wrong) {
+            return Err("is no name of a directive, such as `note`".to_string());
+        }
+        Ok(name.to_string())
+    }))
+}
+
 const TAKES_NAMES: &str = "takes a list of names";
 
 /// The items of `setting`, which has to be a list.
@@ -249,6 +266,28 @@ mod tests {
         assert_eq!(languages, Some(BTreeSet::from(expected)));
         assert_eq!((faults.len(), none), (0, None));
         assert_eq!(refused, ["0 takes a list of names"]);
+    }
+
+    #[test]
+    fn test_read_bare_names_reports_what_no_fence_can_name() {
+        // Given
+        let names = ["{note}", "note note", "", "tip", "c:function"];
+        let names = setting(SettingValue::List(list(&names)));
+
+        // When
+        let (read, faults) = reported(|mut report| read_bare_names(&names, &mut report));
+
+        // Then
+        let expected = ["c:function", "tip"].map(str::to_string);
+        assert_eq!(read, Some(BTreeSet::from(expected)));
+        assert_eq!(
+            faults,
+            [
+                "1 names `{note}`, which is no name of a directive, such as `note`",
+                "2 names `note note`, which is no name of a directive, such as `note`",
+                "3 names ``, which is no name of a directive, such as `note`",
+            ]
+        );
     }
 
     #[test]

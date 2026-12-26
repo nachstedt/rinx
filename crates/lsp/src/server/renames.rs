@@ -225,7 +225,7 @@ impl ServerState {
             &renamed,
             site.path.clone(),
             definition_name_place(&definition, name),
-            name.start.line,
+            (name.start, name.end),
         )?;
         let mut under_cursor = cursor
             .is_on_definition(&site, name)
@@ -249,7 +249,7 @@ impl ServerState {
                 }
                 continue;
             }
-            let used = checked(&renamed, path, place, use_site.start.line)?;
+            let used = checked(&renamed, path, place, (use_site.start, use_site.end))?;
             // A use may stand within the definition, as in its title.
             if on_use {
                 under_cursor = Some(used.place.clone());
@@ -315,19 +315,25 @@ impl ServerState {
     }
 }
 
-/// `place`, found in the file at `path` for a construct starting on `line`,
-/// when it names `renamed`.
+/// `place`, found in the file at `path` for a construct from `start` to `end`,
+/// when it names `renamed`. A construct that takes no characters is one that the
+/// parser knows no place of its own for.
 fn checked(
     renamed: &Renamed,
     path: PathBuf,
     place: Option<NamePlace>,
-    line: u32,
+    (start, end): (Position, Position),
 ) -> Result<Placed, RenameRefusal> {
     match place {
         Some(place) if renamed.is_named_by(&place.written) => Ok(Placed { path, place }),
+        _ if start == end => Err(RenameRefusal::Unplaced {
+            path,
+            line: start.line,
+            name: renamed.name().to_string(),
+        }),
         _ => Err(RenameRefusal::Stale {
             path,
-            line,
+            line: start.line,
             name: renamed.name().to_string(),
         }),
     }

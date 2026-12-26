@@ -246,6 +246,35 @@ mod tests {
     }
 
     #[test]
+    fn test_write_width_style_takes_a_number_alone_for_pixels() {
+        // Given
+        let content = HashedContent::new("@startuml\nA -> B\n@enduml".to_string());
+        let figure = |width: Option<&str>| DiagramFigure {
+            content: &content,
+            classes: &[],
+            align: None,
+            width: width.map(|width| LengthOrPercentage::new(width).expect("a valid length")),
+            caption: None,
+            id: None,
+            debug: false,
+        };
+        let cases = [
+            (None, ""),
+            (Some("300"), " style=\"width: 300px\""),
+            (Some("50%"), " style=\"width: 50%\""),
+        ];
+
+        for (width, expected) in cases {
+            // When
+            let mut html = String::new();
+            write_width_style(&mut html, &figure(width));
+
+            // Then
+            assert_eq!(html, expected);
+        }
+    }
+
+    #[test]
     fn test_the_debug_block_shows_the_text_that_was_compiled() {
         // Given
         let content = HashedContent::new("@startuml\nA -> B\n@enduml".to_string());

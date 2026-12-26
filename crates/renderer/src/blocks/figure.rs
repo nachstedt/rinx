@@ -332,6 +332,10 @@ mod tests {
             "width: 5em"
         );
         assert_eq!(
+            figure_width_style(&FigureWidth::new("300").expect("valid")),
+            "width: 300px"
+        );
+        assert_eq!(
             figure_width_style(&FigureWidth::new("25%").expect("valid")),
             "width: 25%"
         );

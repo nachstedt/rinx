@@ -28,6 +28,7 @@ use std::fmt::Write as _;
 use rinx_ast::{ColumnPrefix, Grid, GridItem, SpacingKind};
 
 use crate::RenderCtx;
+use crate::class_attribute::class_attribute;
 
 use super::dispatch::render_nodes;
 
@@ -35,13 +36,13 @@ use super::dispatch::render_nodes;
 pub(super) fn render_grid(html: &mut String, grid: &Grid, ctx: &mut RenderCtx<'_>) {
     let _ = writeln!(
         html,
-        "<div class=\"{}\">",
-        class_attribute(&container_classes(grid))
+        "<div{}>",
+        class_attribute(container_classes(grid).iter().map(String::as_str))
     );
     let _ = writeln!(
         html,
-        "<div class=\"{}\">",
-        class_attribute(&row_classes(grid))
+        "<div{}>",
+        class_attribute(row_classes(grid).iter().map(String::as_str))
     );
     render_nodes(html, &grid.body, ctx);
     let _ = writeln!(html, "</div>");
@@ -52,8 +53,8 @@ pub(super) fn render_grid(html: &mut String, grid: &Grid, ctx: &mut RenderCtx<'_
 pub(super) fn render_grid_item(html: &mut String, item: &GridItem, ctx: &mut RenderCtx<'_>) {
     let _ = writeln!(
         html,
-        "<div class=\"{}\">",
-        class_attribute(&item_classes(item))
+        "<div{}>",
+        class_attribute(item_classes(item).iter().map(String::as_str))
     );
     render_nodes(html, &item.body, ctx);
     let _ = writeln!(html, "</div>");
@@ -135,11 +136,6 @@ const BORDER_CLASS: &str = "sd-border-1";
 /// Appends the class sphinx-design's own container visitor writes last.
 fn push_docutils(classes: &mut Vec<String>) {
     classes.push("docutils".to_string());
-}
-
-/// Joins classes into an escaped `class` attribute value.
-fn class_attribute(classes: &[String]) -> String {
-    html_escape::encode_double_quoted_attribute(&classes.join(" ")).into_owned()
 }
 
 #[cfg(test)]
@@ -366,18 +362,6 @@ mod tests {
                 "docutils",
             ]
         );
-    }
-
-    #[test]
-    fn test_class_attribute_escapes_an_author_written_class() {
-        // Given
-        let classes = vec!["a\"b".to_string()];
-
-        // When
-        let attribute = class_attribute(&classes);
-
-        // Then
-        assert_eq!(attribute, "a&quot;b");
     }
 
     #[test]
