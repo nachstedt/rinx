@@ -7,6 +7,7 @@
 #   ./run.sh pyconf 60
 #   ./run.sh markdown 60
 #   ./run.sh parse_markdown 60
+#   ./run.sh parse_includes 60
 #
 # New inputs collect in corpus/<target>; a crashing one lands in
 # artifacts/<target>/, and `cargo fuzz run <target> <file>` replays it.
@@ -41,6 +42,11 @@ case "$target" in
     exec cargo fuzz run --target "$host" "$target" "corpus/$target" ../docs ../crates/markdown/tests/spec \
       ../crates/markdown/tests/myst ../crates/parser/tests/myst ../crates/parser/tests/twins/samples -- \
       -dict=dictionaries/markdown.dict -max_len=4096 -max_total_time="$seconds"
+    ;;
+  # Several files in one input, which its seeds and dictionary know how to cut.
+  parse_includes)
+    exec cargo fuzz run --target "$host" parse_includes "corpus/parse_includes" seeds/parse_includes -- \
+      -dict=dictionaries/includes.dict -max_len=4096 -max_total_time="$seconds"
     ;;
   *)
     echo "unknown fuzz target '$target'" >&2

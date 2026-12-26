@@ -4,7 +4,8 @@
 //!
 //! `mixed_formats/all.rst` and `all.md` are one document in both formats. It has
 //! one of everything that a phase takes out of a document, or that the parser
-//! reads a file for.
+//! reads a file for, and it includes `part.md` and `part.rst`, which have some of
+//! it again.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -13,6 +14,8 @@ use std::process::Command;
 
 const ALL_RST: &str = include_str!("mixed_formats/all.rst");
 const ALL_MARKDOWN: &str = include_str!("mixed_formats/all.md");
+const PART_RST: &str = include_str!("mixed_formats/part.rst");
+const PART_MARKDOWN: &str = include_str!("mixed_formats/part.md");
 
 /// The files the document names.
 const FILES: &[(&str, &str)] = &[
@@ -21,6 +24,8 @@ const FILES: &[(&str, &str)] = &[
         "needs.json",
         r#"{"current_version": "1", "versions": {"1": {"needs": {"R3": {"id": "R3", "type": "req", "title": "Imported"}}}}}"#,
     ),
+    ("part.md", PART_MARKDOWN),
+    ("part.rst", PART_RST),
     ("d.csv", "a,b\n"),
     ("c.py", "def f():\n    return 1\n"),
     (
@@ -101,8 +106,14 @@ struct Outputs {
 /// Runs every phase over the document `text` in the format of `suffix`. The name
 /// of the file is as that of a `.rst` in all of them.
 fn outputs(name: &str, suffix: &str, text: &str) -> Outputs {
+    outputs_with(name, suffix, text, &[])
+}
+
+/// [`outputs`] with `files` in place of those [`FILES`] of the same names.
+fn outputs_with(name: &str, suffix: &str, text: &str, files: &[(&str, &str)]) -> Outputs {
     let document = format!("a.{suffix}");
-    let folder = Folder::new(&format!("{name}_{suffix}"), &[(&document, text)]);
+    let documents = [files, &[(&document, text)]].concat();
+    let folder = Folder::new(&format!("{name}_{suffix}"), &documents);
     let mut reports = folder.rinx(&format!(
         "parse --input {document} --output raw.ast --diagrams --entity-schema entities.toml \
          --jinja --jinja-context greeting=Hello --rst-prolog prolog.rst"
@@ -142,12 +153,20 @@ fn test_every_phase_gets_the_same_from_either_format() {
     assert_eq!(markdown.reports, "");
     assert_eq!(rst, markdown);
     let [plan, embeds, diagrams] = &markdown.costly;
-    for code in ["1 + 1", "import math", "print(3)", "in a note", "f(1)"] {
+    for code in [
+        "1 + 1",
+        "import math",
+        "print(3)",
+        "in a note",
+        "f(1)",
+        "2 + 2",
+        "3 + 3",
+    ] {
         assert!(plan["plan.json"].contains(code), "{plan:?}");
     }
     assert!(embeds["embeds.json"].contains("p.svg"), "{embeds:?}");
-    // Two written ones and that of the entities.
-    assert_eq!(diagrams.len(), 3);
+    // Two written ones, those of the included files and that of the entities.
+    assert_eq!(diagrams.len(), 5);
     for shown in ["Hello, reader", "Imported", "return", "<td><p>a</p>"] {
         assert!(markdown.page.contains(shown), "{shown} is not on the page");
     }
@@ -155,15 +174,22 @@ fn test_every_phase_gets_the_same_from_either_format() {
 
 #[test]
 fn test_an_edit_of_the_text_of_markdown_changes_nothing_a_costly_step_reads() {
-    // Given — front matter, a comment and text, all of which move the rest down
+    // Given — front matter, a comment and text, all of which move the rest down,
+    // here and in the files it includes
     let edited = format!(
         "---\nauthor: B\n---\n\n% a comment\n\n{}\n\nMore *text*.\n",
         ALL_MARKDOWN.replace("A block:", "A block, and `more`\nof it:")
     );
+    let part_markdown = format!("---\na: b\n---\n\n% a comment\n\nMore.\n\n{PART_MARKDOWN}");
+    let part_rst = format!(".. a comment\n\nMore.\n\n{PART_RST}");
+    let files = [
+        ("part.md", part_markdown.as_str()),
+        ("part.rst", part_rst.as_str()),
+    ];
 
     // When
     let before = outputs("edit_before", "md", ALL_MARKDOWN);
-    let after = outputs("edit_after", "md", &edited);
+    let after = outputs_with("edit_after", "md", &edited, &files);
 
     // Then
     assert_eq!(before.costly, after.costly);

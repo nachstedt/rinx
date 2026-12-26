@@ -69,6 +69,13 @@ doc = false
 bench = false
 
 [[bin]]
+name = "parse_includes"
+path = "fuzz_targets/parse_includes.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
 name = "pyconf"
 path = "fuzz_targets/pyconf.rs"
 test = false

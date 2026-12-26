@@ -74,6 +74,7 @@ impl ParseFileLoader for DocumentRelativeFiles {
                 let mut message = format!("cannot read '{id}': {error}");
                 // A file that is there but unreadable was declared.
                 if error.kind() == ErrorKind::NotFound {
+                    message.push_str(&start_in_an_included_file(path, relative_to));
                     message.push_str(
                         " — if this is a Bazel build, add the file to the library's parse_data \
                          attribute so it reaches the parse action",
@@ -88,6 +89,19 @@ impl ParseFileLoader for DocumentRelativeFiles {
     fn document_id(&self) -> Option<String> {
         let resolved = rinx_ast::normalize_path(Path::new(&self.doc_path));
         Some(resolved.to_string_lossy().into_owned())
+    }
+}
+
+/// What to say of `path`, which names no file, when the included file
+/// `written_in` names it: its author may expect it to start beside the page, as
+/// it does in MyST-Parser. Empty for a path of the page itself, and for one from
+/// the source root.
+fn start_in_an_included_file(path: &str, written_in: Option<&str>) -> String {
+    match written_in {
+        Some(file) if !path.starts_with('/') => {
+            format!("; '{path}' is looked for in the folder of '{file}', which names it")
+        }
+        _ => String::new(),
     }
 }
 
@@ -236,6 +250,33 @@ mod tests {
         let message = result.err().expect("a missing file must be an error");
         assert!(message.contains("docs/nowhere.csv"), "{message}");
         assert!(message.contains("parse_data"), "{message}");
+    }
+
+    #[test]
+    fn test_load_says_where_a_path_in_an_included_file_starts() {
+        // Given
+        let loader =
+            DocumentRelativeFiles::for_document("docs/index.md", RelocatedFiles::default());
+
+        // When
+        let message = loader
+            .load("inc/more.md", Some("docs/inc/part.md"))
+            .err()
+            .expect("an error");
+
+        // Then
+        assert!(message.starts_with("cannot read 'docs/inc/inc/more.md': "));
+        let start = "; 'inc/more.md' is looked for in the folder of 'docs/inc/part.md', \
+                     which names it — if this is a Bazel build";
+        assert!(message.contains(start), "{message}");
+    }
+
+    #[test]
+    fn test_start_in_an_included_file_is_said_only_where_it_matters() {
+        // When / Then
+        assert_ne!(start_in_an_included_file("a.md", Some("inc/b.md")), "");
+        assert_eq!(start_in_an_included_file("/a.md", Some("inc/b.md")), "");
+        assert_eq!(start_in_an_included_file("a.md", None), "");
     }
 
     #[test]
