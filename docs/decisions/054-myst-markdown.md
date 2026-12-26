@@ -171,8 +171,7 @@ place it stands in. Moving a directive up or down does not change its quote;
 tabs are expanded by column, so another indentation can.
 `InlineNode::RefusedRole` already does.
 
-What is recognised but not implemented (a footnote, and until the roadmap gets
-there targets and links into the project) is
+What is recognised but not implemented (a footnote) is
 shown as written as well: a block as `Directive::RefusedSource`, a piece of a
 text as `InlineNode::RefusedRole`. Footnotes have a diagnostic code of their own,
 `footnote.unsupported`, the others share `markdown.unsupported` for as long as
@@ -198,7 +197,7 @@ docutils and Sphinx then read as any other. rinx has the metadata of a document
 as texts, so each value becomes the text it has there: `str()` of a scalar,
 `json.dumps()` of anything else. The types are those of PyYAML, which reads YAML
 1.1: `yes` is `True`, `1.50` is `1.5` and `1:30` is `90`. `front_matter/` keeps
-them, and where each value stands, for the settings that will be read from it.
+them, and where each value stands, for the settings that are read from it.
 
 - An abstract and a dedication stay on the page, as in RST, and their text is
   Markdown.

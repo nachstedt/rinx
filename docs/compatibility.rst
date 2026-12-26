@@ -1040,11 +1040,11 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
      - ❌
      - - Not in reStructuredText either.
    * - Markdown in the language server and the VS Code extension
-     - 🔶
+     - ✅ ℹ️
      - - The server checks the documents of a ``rinx_library``, and those of a Sphinx
          project with MyST-Parser.
+         Any other Markdown file, such as a ``README.md``, is left to your editor.
        - Completion knows Markdown's spelling of everything it offers.
-       - The extension does not start for a Markdown file.
 
 The optional syntax, which :ref:`markdown-extensions` shows. The names are those of
 MyST-Parser's ``myst_enable_extensions``:

@@ -151,7 +151,7 @@ Parses a set of documents, in reStructuredText or :ref:`Markdown
        ``"py:func"`` or an entity role. Empty (the default) keeps docutils'
        ``title-reference``, shown as a citation. A ``.. default-role::``
        overrides it for the rest of its document; an unknown name fails the
-       build.
+       build. In Markdown, single backquotes are code.
    * - ``rst_prolog``
      - A reStructuredText file parsed at the start of every ``.rst`` document,
        after its leading field list, like Sphinx's ``rst_prolog`` (which is a string

@@ -9,20 +9,33 @@ not counted, is split in two.
 directives, roles, cross-references, Bazel rules, language server and preview
 it has for reStructuredText. rinx's decision records are pages of its own site.
 
-**Done when:**
+**Done when**, with where each point is checked and what remains:
 
 1. Every entry of the `DIRECTIVES` and `ROLES` registries, and every
    domain-object, scope and entity directive, gives the same AST from its RST
    and its MyST spelling, without exceptions.
+   *Checked* by `crates/parser/tests/twins`, which goes through the registries, so
+   that an entry without a sample in both formats fails it. Nothing remains.
 2. All CommonMark examples pass in `rinx_markdown`. Every MyST-Parser fixture
    passes or is listed with a reason.
+   *Checked* by `crates/markdown/tests` and `crates/parser/tests/myst_*`, with the
+   files left out named in `crates/parser/tests/myst/README.md`. Of what the lists
+   name, footnotes (#708) and field lists (#709) remain.
 3. `lsp_parity.rs` and `ast_round_trip.rs` cover `.md` files.
+   *Checked* for every `.md` page of `docs/` and `examples/` with all extensions on,
+   for a Sphinx project, a Bazel site and a preview. Nothing remains.
 4. The decision records are pages of `//docs:site`, with `strict_links = True`.
+   *Checked* by the build of `//docs:site` in CI, since `docs/decisions/BUILD.bazel`
+   takes every `.md` file there. Nothing remains.
 5. Both benchmark corpora build in CI, and every remaining warning is
    mystmd-only, unsupported in RST too, or a filed issue.
+   *Checked* by `scripts/benchmark_myst.py` against its two whitelists. What remains
+   is #571, #708, #709, #710, #831, #838 and #841 to #848; besides these the lists
+   name mistakes in the pages themselves, and what rinx leaves out by decision, such
+   as `autodoc` and directives of a project's own Python code.
 
 What rinx lacks in RST stays out and is reported by name: footnotes (#708),
-field lists (#709), `.. raw::` (#710), `:class:` on admonitions, and so on. Raw
+field lists (#709), `.. raw::` (#710), and so on. Raw
 HTML in Markdown is in, as part of CommonMark.
 
 ## Status
@@ -30,10 +43,10 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1 to #23. Phases A to F are complete.
-- **In progress: #24**, the parity audit.
+- **Done:** #1 to #24. All phases are complete.
 
-The pull request that finishes a step updates this section and the marker.
+Known gaps are GitHub issues. Those only Markdown has are small: #764, #817,
+#819, #838, #852, #853, #863, #864, #867, #868, #871 and #881.
 
 ---
 
@@ -396,7 +409,7 @@ are the index's `linked_files`.
 
 ## G. Closing the gaps
 
-### 24. Parity audit 🔶
+### 24. Parity audit ✅ (PR #877 to PR #884)
 
 As many pull requests as it needs.
 
@@ -405,3 +418,9 @@ As many pull requests as it needs.
 - Decided: `{figure-md}` works. `{sub-ref}` (#838) and the `section_ref` extension stay
   out, ADR-054 says why
 - A page that another includes is no orphan, in either format (#839)
+- The fixtures of MyST-Parser about settings, about nodes as Sphinx has them and
+  about reported lines are run whole. A preview of Markdown is compared with the
+  build's page
+- Tried on a Sphinx project of others, the documentation of nbgitpuller (seven
+  pages in Markdown, three in RST): `rinx init` writes a build that needs no edit, and
+  the pages have the content and the ids they have with Sphinx, but for `raw` (#710)
