@@ -71,7 +71,7 @@ pub(super) fn render_inline_any_reference(
         return;
     }
     let mut report = |html: &mut LinkWriter<'_>, kind| {
-        html.write_link(format_args!("href=\"#\" class=\"broken-link\""), &literal);
+        html.write_broken_link("#", &literal);
         broken_links.push(BrokenLink {
             kind,
             target: target.to_string(),

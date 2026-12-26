@@ -103,10 +103,7 @@ pub(super) fn render_inline_number_reference(
                 kind,
                 BrokenLinkKind::NumberReference | BrokenLinkKind::AmbiguousTarget { .. }
             ) {
-                html.write_link(
-                    format_args!("href=\"#\" class=\"broken-link\""),
-                    html_escape::encode_text(text),
-                );
+                html.write_broken_link("#", html_escape::encode_text(text));
             } else {
                 write_unlinked(html, text);
             }

@@ -134,6 +134,8 @@ impl BodyLinks<'_> {
                 let written = match &*target {
                     HyperlinkTarget::Reference(name) => LinkDestination::Name(name.clone()),
                     HyperlinkTarget::Embedded { destination, .. } => destination.clone(),
+                    // It leads where it says, whatever its document defines.
+                    HyperlinkTarget::Uri { .. } | HyperlinkTarget::Autolink { .. } => return,
                 };
                 if let Some(uri) = self.targets.destination_href(&written) {
                     *target = HyperlinkTarget::embedded(LinkDestination::Uri(uri.to_string()));
@@ -345,6 +347,31 @@ Last.
             }
         ));
         assert!(matches!(text[2], InlineNode::AnonymousReference { .. }));
+    }
+
+    #[test]
+    fn test_settle_leaves_a_link_that_names_nothing_as_written() {
+        // Given
+        let written = HyperlinkTarget::Uri {
+            uri: "ext".to_string(),
+            title: rinx_ast::AdvisoryTitle::new("Title"),
+        };
+        let mut nodes = vec![Node::paragraph(vec![InlineNode::Hyperlink {
+            text: vec![InlineNode::Text("ext".to_string())],
+            target: written.clone(),
+            span: None,
+        }])];
+        let as_written = nodes.clone();
+        let mut links = BodyLinks {
+            targets: &DocumentHyperlinkTargets::default(),
+            anonymous: Vec::new().into_iter(),
+        };
+
+        // When
+        links.settle(&mut nodes);
+
+        // Then
+        assert_eq!(nodes, as_written);
     }
 
     #[test]

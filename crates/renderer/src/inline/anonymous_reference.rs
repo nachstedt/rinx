@@ -18,7 +18,7 @@ pub(super) fn render_inline_anonymous_reference(
     broken_links: &mut Vec<BrokenLink>,
 ) {
     let Some(destination) = destination else {
-        write_broken_link(html, text);
+        html.write_broken_link("#", html_escape::encode_text(text));
         broken_links.push(BrokenLink {
             kind: BrokenLinkKind::AnonymousReference,
             target: text.to_string(),
@@ -73,7 +73,7 @@ fn render_destination(
         html.write_link(format_args!("href=\"{href_attr}\""), text_escaped);
         return;
     }
-    write_broken_link(html, text);
+    html.write_broken_link("#", html_escape::encode_text(text));
     let (kind, target) = match destination {
         LinkDestination::Uri(uri) => (BrokenLinkKind::Hyperlink, uri.clone()),
         LinkDestination::Name(name) => (
@@ -82,14 +82,6 @@ fn render_destination(
         ),
     };
     broken_links.push(BrokenLink { kind, target, span });
-}
-
-fn write_broken_link(html: &mut LinkWriter<'_>, text: &str) {
-    let text_escaped = html_escape::encode_text(text);
-    html.write_link(
-        format_args!("href=\"#\" class=\"broken-link\""),
-        text_escaped,
-    );
 }
 
 #[cfg(test)]

@@ -733,6 +733,7 @@ mod tests {
                 cells: vec![TableCell {
                     colspan: 1,
                     rowspan: 1,
+                    align: None,
                     content: vec![Node::paragraph(vec![InlineNode::Text("Fruit".to_string())])],
                 }],
             }],
@@ -762,6 +763,7 @@ mod tests {
                 cells: vec![TableCell {
                     colspan: 1,
                     rowspan: 1,
+                    align: None,
                     content: vec![Node::paragraph(vec![InlineNode::Text("Fruit".to_string())])],
                 }],
             }],

@@ -13,7 +13,7 @@ use rinx_ast::{AssetUri, ImageAlign, ImageLoading, ImageOptions, ImageTarget};
 
 use crate::RenderCtx;
 use crate::image_error::ImageError;
-use crate::link::render_link;
+use crate::link::{render_broken_link, render_link};
 use crate::{BrokenLink, BrokenLinkKind};
 
 use crate::asset_href::{AssetDir, relative_asset_href};
@@ -107,6 +107,11 @@ pub(crate) fn render_image_element(
 
     let _ = write!(html, "<img src=\"{src_attr}\" alt=\"{alt_attr}\"");
 
+    if let Some(title) = &options.title {
+        let title_attr = html_escape::encode_double_quoted_attribute(title.as_str());
+        let _ = write!(html, " title=\"{title_attr}\"");
+    }
+
     let classes: Vec<&str> = extra_classes
         .iter()
         .chain(&options.classes)
@@ -176,19 +181,19 @@ pub(crate) fn render_linked_image(
         return;
     };
 
-    let (href, class) = match target_href(&target, options, ctx) {
-        Ok(href) => (href, ""),
-        Err(fallback) => (fallback, " class=\"broken-link\""),
+    let image = |html: &mut String, ctx: &mut RenderCtx| {
+        render_image_element(html, options, extra_classes, ctx);
     };
-    let href_attr = html_escape::encode_double_quoted_attribute(&href);
-    render_link(
-        html,
-        &format!("href=\"{href_attr}\"{class}"),
-        ctx,
-        |html, ctx| {
-            render_image_element(html, options, extra_classes, ctx);
-        },
-    );
+    match target_href(&target, options, ctx) {
+        Ok(href) => {
+            let href_attr = html_escape::encode_double_quoted_attribute(&href);
+            render_link(html, &format!("href=\"{href_attr}\""), ctx, image);
+        }
+        Err(fallback) => {
+            let href_attr = html_escape::encode_double_quoted_attribute(&fallback);
+            render_broken_link(html, &href_attr, ctx, image);
+        }
+    }
 }
 
 /// Renders a `.. image::` directive.
@@ -220,7 +225,7 @@ pub(super) fn render_image_directive(
 mod tests {
     use super::*;
     use crate::blocks::render_test_support::render_directive_html;
-    use rinx_ast::{AssetUri, Directive, TargetName};
+    use rinx_ast::{AdvisoryTitle, AssetUri, Directive, TargetName};
     use rinx_index::ProjectIndex;
 
     /// Renders a `.. image::` built from `options` on a page at `doc_path`.
@@ -279,6 +284,22 @@ mod tests {
 
         // Then
         assert!(html.contains("alt=\"\""), "unexpected: {html}");
+    }
+
+    #[test]
+    fn test_renders_the_title_escaped() {
+        // Given
+        let mut options = image("logo.png");
+        options.title = AdvisoryTitle::new("A \"b\" & <c>");
+
+        // When
+        let html = render(options);
+
+        // Then
+        assert!(
+            html.contains(" title=\"A &quot;b&quot; &amp; &lt;c&gt;\" />"),
+            "unexpected: {html}"
+        );
     }
 
     #[test]

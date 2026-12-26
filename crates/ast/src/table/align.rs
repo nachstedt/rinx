@@ -1,7 +1,8 @@
 use serde::{Deserialize, Serialize};
 
-/// The `:align:` option of `.. list-table::` — the table's horizontal
-/// alignment on the page.
+/// The side something in a table's presentation is aligned to: the table on the
+/// page, by the `:align:` of `.. list-table::` and its siblings, or the text of
+/// one cell, by the `:-:` of its column in Markdown.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum TableAlign {

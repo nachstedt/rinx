@@ -204,6 +204,9 @@ pub(crate) fn render_nodes_with_paragraph_class(
             Node::Transition { .. } => {
                 let _ = writeln!(html, "<hr />");
             }
+            Node::RawHtml { html: raw, .. } => {
+                let _ = writeln!(html, "{raw}");
+            }
             Node::Directive { directive, .. } => {
                 render_directive(html, directive, ctx);
             }

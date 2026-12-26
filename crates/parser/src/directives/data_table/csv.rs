@@ -405,6 +405,7 @@ fn build_csv_table(
                 .map(|field| TableCell {
                     colspan: 1,
                     rowspan: 1,
+                    align: None,
                     content: parse_cell_content(&field, adornment_order, diagnostics, ctx),
                 })
                 .collect(),

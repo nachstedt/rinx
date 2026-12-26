@@ -7,6 +7,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::advisory_title::AdvisoryTitle;
 use crate::named::Named;
 use crate::span::Span;
 use crate::target_name::TargetName;
@@ -62,7 +63,7 @@ impl ImageLoading {
     }
 }
 
-/// The nine options both image directives accept.
+/// The nine options both image directives accept, and a title.
 ///
 /// `scale` is kept as written rather than folded into `width`/`height` at
 /// parse time, because the parser cannot know the image's own size and the
@@ -75,6 +76,10 @@ pub struct ImageOptions {
     pub uri: AssetUri,
     /// `:alt:` — replacement text, emitted as the `alt` attribute.
     pub alt: Option<String>,
+    /// Shown when the pointer rests on the image, as an `<img>`'s `title`.
+    /// Only Markdown writes one: `![alt](uri "title")`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<AdvisoryTitle>,
     /// `:height:` — a length; docutils accepts no percentage here.
     pub height: Option<Length>,
     /// `:width:` — a length or a percentage of the available width.
@@ -111,6 +116,7 @@ impl ImageOptions {
         Self {
             uri,
             alt: None,
+            title: None,
             height: None,
             width: None,
             scale: None,

@@ -76,7 +76,8 @@ fn mark_first_tag(html: &mut String, from: usize, attributes: &str) {
     };
     let name_end = bytes[open + 1..]
         .iter()
-        .position(|byte| !byte.is_ascii_alphanumeric())
+        // A custom element's name (`<my-tag>`) holds more than letters.
+        .position(|byte| byte.is_ascii_whitespace() || matches!(byte, b'/' | b'>'))
         .map_or(bytes.len(), |length| open + 1 + length);
     if html[name_end..].starts_with(" data-source-line=") {
         return;
@@ -110,6 +111,24 @@ mod tests {
 
         // Then
         assert_eq!(html, "<p data-source-line=\"3\" class=\"x\">Text</p>");
+    }
+
+    #[test]
+    fn test_mark_first_tag_keeps_the_name_of_a_custom_element_whole() {
+        // Given — only raw HTML has them
+        for (html, expected) in [
+            ("<my-tag>a</my-tag>", "<my-tag a=\"1\">a</my-tag>"),
+            ("<x:y\nb>", "<x:y a=\"1\"\nb>"),
+            ("<br/>", "<br a=\"1\"/>"),
+        ] {
+            let mut html = html.to_string();
+
+            // When
+            mark_first_tag(&mut html, 0, " a=\"1\"");
+
+            // Then
+            assert_eq!(html, expected);
+        }
     }
 
     #[test]

@@ -155,6 +155,7 @@ pub(crate) fn try_parse_grid_table(
                 .map(|&cell| TableCell {
                     colspan: traced.colspan(cell),
                     rowspan: traced.rowspan(cell),
+                    align: None,
                     content: cell_area(&grid, cell, start_i).parse(
                         adornment_order,
                         diagnostics,

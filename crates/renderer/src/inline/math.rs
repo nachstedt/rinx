@@ -59,10 +59,7 @@ pub(super) fn render_equation_reference(
     if let Some(location) = index.equations.get(&target_name) {
         write_equation_link(html, location, doc_path);
     } else {
-        html.write_link(
-            format_args!("href=\"#\" class=\"broken-link\""),
-            "<span class=\"eqno\">(?)</span>",
-        );
+        html.write_broken_link("#", "<span class=\"eqno\">(?)</span>");
         broken_links.push(BrokenLink {
             kind: BrokenLinkKind::EquationReference
                 .unless_contested(index.ambiguous_definitions.equations.get(&target_name)),

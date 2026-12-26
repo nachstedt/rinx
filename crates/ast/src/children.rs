@@ -99,6 +99,7 @@ macro_rules! child_walker {
                 | Node::AnonymousTarget { .. }
                 | Node::LiteralBlock { .. }
                 | Node::DoctestBlock { .. }
+                | Node::RawHtml { .. }
                 | Node::Comment
                 | Node::Transition { .. } => {}
             }

@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::TargetName;
+use crate::{AdvisoryTitle, TargetName};
 
 /// Where a hyperlink, or a hyperlink target, leads.
 ///
@@ -18,7 +18,7 @@ pub enum LinkDestination {
     Name(TargetName),
 }
 
-/// What a named hyperlink reference (`` `text`_ ``) points at.
+/// What a hyperlink (`` `text`_ ``, or `[text](uri)` in Markdown) points at.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum HyperlinkTarget {
     /// `name_` or `` `name`_ ``: whatever target the document gives this name.
@@ -32,6 +32,24 @@ pub enum HyperlinkTarget {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         name: Option<TargetName>,
         destination: LinkDestination,
+    },
+    /// `[text](uri "title")` in Markdown: the link leads there and nowhere
+    /// else can refer to it, so its text names nothing. Two links may share a
+    /// text, as in "[here](a) and [here](b)".
+    Uri {
+        /// Used as written, as [`LinkDestination::Uri`] is.
+        uri: String,
+        /// Shown when the pointer rests on the link.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        title: Option<AdvisoryTitle>,
+    },
+    /// `<https://example.org>` in Markdown: the text is the address itself, so
+    /// it is shown as written, without smart typography. It may differ from
+    /// `uri`, which is percent-encoded and has the `mailto:` of an e-mail
+    /// address.
+    Autolink {
+        /// Used as written, as [`LinkDestination::Uri`] is.
+        uri: String,
     },
 }
 
@@ -58,6 +76,17 @@ mod tests {
             HyperlinkTarget::Reference(TargetName::new("Python")),
             HyperlinkTarget::embedded(LinkDestination::Uri("#usage".to_string())),
             HyperlinkTarget::embedded(LinkDestination::Name(TargetName::new("Python"))),
+            HyperlinkTarget::Uri {
+                uri: "a.html".to_string(),
+                title: None,
+            },
+            HyperlinkTarget::Uri {
+                uri: "a.html".to_string(),
+                title: AdvisoryTitle::new("A \"b\""),
+            },
+            HyperlinkTarget::Autolink {
+                uri: "mailto:a@b.org".to_string(),
+            },
         ];
 
         // When / Then

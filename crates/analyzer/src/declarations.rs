@@ -97,8 +97,8 @@ pub fn required_declarations(doc: &Document) -> RequiredDeclarations {
     }
 }
 
-/// The project file each `.. image::`, `.. figure::` and `.. |name| image::`
-/// in `doc` shows, with where it was written, once per place.
+/// The project file each `.. image::`, `.. figure::`, `.. |name| image::` and
+/// image in a text of `doc` shows, with where it was written, once per place.
 fn image_paths(doc: &Document) -> Vec<(PathBuf, Option<Span>)> {
     let mut paths = Vec::new();
     for_each_image(doc, &mut |options, fallback| {
@@ -133,8 +133,13 @@ pub fn embedded_image_paths(doc: &Document) -> Vec<PathBuf> {
 }
 
 /// Calls `visit` with each `.. image::`, `.. figure::` and `.. |name| image::`
-/// in `doc`, however deeply nested, and the span standing in for an image
-/// written without its own: a substitution definition's.
+/// in `doc`, however deeply nested, then with each image in a text, and the span
+/// standing in for an image written without its own: a substitution
+/// definition's.
+///
+/// An image in a text of reStructuredText is a copy of the definition of the
+/// substitution that names it, its position included, so it is no other one.
+/// In Markdown (`![alt](uri)`) that is the only place it stands in.
 fn for_each_image(doc: &Document, visit: &mut dyn FnMut(&ImageOptions, Option<Span>)) {
     walk_nodes(&doc.nodes, &mut |node| match node {
         Node::Directive {
@@ -156,6 +161,13 @@ fn for_each_image(doc: &Document, visit: &mut dyn FnMut(&ImageOptions, Option<Sp
             }
         }
         _ => {}
+    });
+    for_each_inline_list(&doc.nodes, &mut |inlines| {
+        for inline in inline_nodes(inlines) {
+            if let InlineNode::InlineImage(options) = inline {
+                visit(options, None);
+            }
+        }
     });
 }
 
@@ -391,6 +403,68 @@ mod tests {
             loading: ImageLoading::Embed,
             ..ImageOptions::new(AssetUri::new(uri))
         }
+    }
+
+    #[test]
+    fn test_image_paths_find_an_image_in_a_text_at_any_depth() {
+        // Given
+        let inline = |uri, line| InlineNode::InlineImage(Box::new(image(uri, line)));
+        let doc = document(
+            "guide/intro.md",
+            vec![
+                Node::paragraph(vec![InlineNode::Strong(vec![inline("a.png", 1)])]),
+                Node::Heading {
+                    level: 1,
+                    name: None,
+                    text: vec![inline("a.png", 3), inline("https://e.example/b.png", 3)],
+                    block: None,
+                },
+            ],
+        );
+
+        // When
+        let paths = image_paths(&doc);
+
+        // Then
+        let a = PathBuf::from("guide/a.png");
+        assert_eq!(
+            paths,
+            [(a.clone(), Some(span_on(1))), (a, Some(span_on(3)))]
+        );
+    }
+
+    #[test]
+    fn test_image_paths_find_a_substituted_image_once_where_it_is_defined() {
+        // Given
+        let source = "A |logo| and *text*.\n\n.. |logo| image:: logo.png\n\nMore |logo|\n";
+        let ctx = rinx_parser::ParseCtx::default();
+        let doc = rinx_parser::parse("page.rst", source, &ctx).document;
+
+        // When
+        let paths = image_paths(&doc);
+
+        // Then
+        let [(path, Some(span))] = paths.as_slice() else {
+            panic!("one image at its place: {paths:?}");
+        };
+        assert_eq!(
+            (path.as_path(), span.start.line),
+            (Path::new("logo.png"), 3)
+        );
+    }
+
+    #[test]
+    fn test_embedded_image_paths_find_an_image_in_a_text() {
+        // Given
+        let options = ImageOptions {
+            loading: ImageLoading::Embed,
+            ..image("logo.png", 1)
+        };
+        let text = vec![InlineNode::InlineImage(Box::new(options))];
+        let doc = document("index.md", vec![Node::paragraph(text)]);
+
+        // When / Then
+        assert_eq!(embedded_image_paths(&doc), [PathBuf::from("logo.png")]);
     }
 
     #[test]

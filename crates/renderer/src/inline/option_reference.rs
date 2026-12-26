@@ -55,7 +55,7 @@ pub(super) fn render_inline_option_reference(
             write_external_link(html, &hit, doc_path, &literal);
         }
         OptionResolution::Contested { documents } => {
-            html.write_link(format_args!("href=\"#\" class=\"broken-link\""), literal);
+            html.write_broken_link("#", literal);
             broken_links.push(BrokenLink {
                 kind: BrokenLinkKind::AmbiguousTarget { documents },
                 target: target.to_string(),
@@ -63,7 +63,7 @@ pub(super) fn render_inline_option_reference(
             });
         }
         OptionResolution::NotFound => {
-            html.write_link(format_args!("href=\"#\" class=\"broken-link\""), literal);
+            html.write_broken_link("#", literal);
             broken_links.push(BrokenLink {
                 kind: unresolved_kind(
                     inventory,

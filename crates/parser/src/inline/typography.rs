@@ -67,7 +67,9 @@ fn typeset_node(node: &mut InlineNode, before: char) {
             display, target, ..
         } if display != target => typeset(display, before),
         InlineNode::Hyperlink { text, target, .. } => match target {
-            HyperlinkTarget::Reference(_) => typeset_nodes_after(text, before),
+            HyperlinkTarget::Reference(_) | HyperlinkTarget::Uri { .. } => {
+                typeset_nodes_after(text, before);
+            }
             HyperlinkTarget::Embedded { name, destination } => {
                 if !shows_uri(&inline_plain_text(text), destination) {
                     let written = named_by(text);
@@ -76,6 +78,8 @@ fn typeset_node(node: &mut InlineNode, before: char) {
                     *name = (named_by(text) != written).then_some(written);
                 }
             }
+            // An address, not prose: see `shows_uri`.
+            HyperlinkTarget::Autolink { .. } => {}
         },
         InlineNode::AnonymousHyperlink { text, target, .. } if !shows_uri(text, target) => {
             typeset(text, before);
@@ -313,7 +317,7 @@ fn is_punctuation(glyph: Glyph) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::ScriptPosition;
+    use rinx_ast::{AdvisoryTitle, ScriptPosition};
 
     #[test]
     fn test_apply_smart_typography_converts_triple_hyphen_to_em_dash() {
@@ -602,6 +606,73 @@ mod tests {
             typeset_node(&mut node, ' ');
             assert_eq!(node, set);
         }
+    }
+
+    #[test]
+    fn test_shows_uri_compares_the_text_without_its_escapes() {
+        // Given
+        let uri = LinkDestination::Uri("https://e.com/a--b".to_string());
+        let escaped = format!("https://e.com/a{MARKER}--b");
+
+        // When / Then
+        assert!(shows_uri("https://e.com/a--b", &uri));
+        assert!(shows_uri(&escaped, &uri));
+        assert!(!shows_uri("a--b", &uri));
+        assert!(!shows_uri(
+            "a",
+            &LinkDestination::Name(TargetName::new("a"))
+        ));
+    }
+
+    #[test]
+    fn test_typeset_node_sets_the_text_of_a_link_that_names_nothing() {
+        // Given
+        let link = |text: &str, target: &HyperlinkTarget| InlineNode::Hyperlink {
+            text: vec![InlineNode::Text(text.to_string())],
+            target: target.clone(),
+            span: None,
+        };
+        let written = HyperlinkTarget::Uri {
+            uri: "https://e.com/a--b".to_string(),
+            title: AdvisoryTitle::new("it's"),
+        };
+        let mail = HyperlinkTarget::Autolink {
+            uri: "mailto:a--b@e.com".to_string(),
+        };
+
+        // When / Then — an address is shown as it is, whatever its URI
+        for (text, target, set) in [
+            ("It's", written, "It’s"),
+            ("a--b@e.com", mail, "a--b@e.com"),
+        ] {
+            let mut node = link(text, &target);
+            typeset_node(&mut node, ' ');
+            assert_eq!(node, link(set, &target));
+        }
+    }
+
+    #[test]
+    fn test_typeset_nodes_after_looks_past_raw_html_for_the_character_before() {
+        // Given — `<b title="x">"a"</b><br>"c"`, with a hard line break
+        let nodes = |texts: [&str; 3]| {
+            let [a, b, c] = texts.map(|text| InlineNode::Text(text.to_string()));
+            let raw = |html: &str| InlineNode::RawHtml(html.to_string());
+            vec![
+                raw("<b title=\"x\">"),
+                a,
+                raw("</b>"),
+                b,
+                InlineNode::LineBreak,
+                c,
+            ]
+        };
+        let mut written = nodes(["\"a\"", "'s", "\"c\""]);
+
+        // When
+        typeset_nodes(&mut written);
+
+        // Then
+        assert_eq!(written, nodes(["“a”", "’s", "“c”"]));
     }
 
     #[test]

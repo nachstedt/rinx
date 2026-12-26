@@ -31,7 +31,7 @@ use super::term_reference::render_inline_term_reference;
 use super::RefText;
 use crate::RenderCtx;
 use crate::blocks::render_linked_image;
-use crate::link::render_link;
+use crate::link::{render_broken_link, render_link};
 use crate::resolution::AnyResolver;
 
 /// Renders `inlines`, one text with inline markup, in order.
@@ -117,6 +117,8 @@ pub(crate) fn render_inline(
         rinx_ast::InlineNode::InlineImage(options) => {
             render_inline_image(html, options, ctx);
         }
+        rinx_ast::InlineNode::RawHtml(raw) => ctx.links.write_raw_html(html, raw),
+        rinx_ast::InlineNode::LineBreak => html.push_str("<br />\n"),
         // A file, not something a document defines: its href follows from the
         // page's path alone, so it cannot be broken while rendering — the
         // site's validation action checks the declaration instead.
@@ -291,19 +293,18 @@ fn render_hyperlink_reference(
     match inline {
         rinx_ast::InlineNode::Hyperlink { text, target, span } => {
             let attributes = hyperlink_attributes(
-                &match target {
-                    HyperlinkTarget::Reference(_) => target.clone(),
-                    HyperlinkTarget::Embedded { destination, .. } => {
-                        HyperlinkTarget::embedded(page_destination(destination, ctx))
-                    }
-                },
+                &page_target(target, ctx),
                 *span,
                 ctx.hyperlink_targets,
                 ctx.broken_links,
             );
-            render_link(html, &attributes, ctx, |html, ctx| {
+            let content = |html: &mut String, ctx: &mut RenderCtx<'_>| {
                 render_inlines(html, text, ctx);
-            });
+            };
+            match attributes {
+                Some(attributes) => render_link(html, &attributes, ctx, content),
+                None => render_broken_link(html, "#", ctx, content),
+            }
         }
         rinx_ast::InlineNode::AnonymousReference { text, span } => {
             render_inline_anonymous_reference(
@@ -326,6 +327,21 @@ fn render_hyperlink_reference(
             );
         }
         _ => unreachable!("render_cross_reference routes only hyperlink references here"),
+    }
+}
+
+/// `target`, as the content being rendered writes it, as this page links it
+/// — see [`RenderCtx::page_uri`].
+fn page_target(target: &HyperlinkTarget, ctx: &RenderCtx<'_>) -> HyperlinkTarget {
+    match target {
+        HyperlinkTarget::Reference(_) | HyperlinkTarget::Autolink { .. } => target.clone(),
+        HyperlinkTarget::Embedded { destination, .. } => {
+            HyperlinkTarget::embedded(page_destination(destination, ctx))
+        }
+        HyperlinkTarget::Uri { uri, title } => HyperlinkTarget::Uri {
+            uri: ctx.page_uri(uri).into_owned(),
+            title: title.clone(),
+        },
     }
 }
 
@@ -428,7 +444,9 @@ fn render_cross_reference(
         | rinx_ast::InlineNode::Program(_)
         | rinx_ast::InlineNode::Script { .. }
         | rinx_ast::InlineNode::TitleReference(_)
-        | rinx_ast::InlineNode::InternalTarget { .. } => {
+        | rinx_ast::InlineNode::InternalTarget { .. }
+        | rinx_ast::InlineNode::RawHtml(_)
+        | rinx_ast::InlineNode::LineBreak => {
             unreachable!("render_inline routes only cross-reference variants here")
         }
     }
@@ -582,7 +600,41 @@ fn render_domain_object(html: &mut String, inline: &rinx_ast::InlineNode, ctx: &
 
 #[cfg(test)]
 mod tests {
+    use rinx_ast::{AdvisoryTitle, TargetName};
+
     use super::*;
+    use crate::blocks::render_test_support::with_ctx;
+    use crate::copied_content::CopiedContent;
+
+    #[test]
+    fn test_page_target_leads_a_relative_uri_from_the_page_it_is_shown_on() {
+        // Given
+        let uri = |uri: &str| HyperlinkTarget::Uri {
+            uri: uri.to_string(),
+            title: AdvisoryTitle::new("A"),
+        };
+        let embedded = |uri: &str| HyperlinkTarget::embedded(LinkDestination::Uri(uri.to_string()));
+        let name = HyperlinkTarget::Reference(TargetName::new("a.html"));
+        let address = HyperlinkTarget::Autolink {
+            uri: "mailto:a@b.org".to_string(),
+        };
+
+        with_ctx(|ctx| {
+            assert_eq!(page_target(&uri("a.html"), ctx), uri("a.html"));
+
+            ctx.copied = Some(CopiedContent::on_page_of("index.rst"));
+            ctx.original_doc_path = "specs/updates.md";
+            for (written, shown) in [
+                (uri("a.html"), uri("specs/a.html")),
+                (embedded("a.html"), embedded("specs/a.html")),
+                (name.clone(), name),
+                (address.clone(), address),
+            ] {
+                // When / Then
+                assert_eq!(page_target(&written, ctx), shown);
+            }
+        });
+    }
 
     #[test]
     fn test_render_plain_element_escapes_its_text() {

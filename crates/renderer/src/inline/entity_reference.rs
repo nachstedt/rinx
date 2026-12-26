@@ -43,8 +43,8 @@ pub(super) fn render_inline_entity_reference(
         }
         unresolved @ (EntityResolution::NotFound | EntityResolution::Contested(_)) => {
             let display_escaped = html_escape::encode_text(display);
-            html.write_link(
-                format_args!("href=\"#\" class=\"broken-link\""),
+            html.write_broken_link(
+                "#",
                 format_args!("<span class=\"xref entity\">{display_escaped}</span>"),
             );
             let kind = match unresolved {

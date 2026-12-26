@@ -99,6 +99,7 @@ impl CommonImageOptions {
         ImageOptions {
             uri,
             alt: self.alt,
+            title: None,
             height: self.height,
             width: self.width,
             scale: self.scale,

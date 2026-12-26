@@ -89,7 +89,7 @@ pub(super) fn render_inline_domain_object_reference(
     }
 
     let mut render_unresolved = |kind| {
-        html.write_link(format_args!("href=\"#\" class=\"broken-link\""), &literal);
+        html.write_broken_link("#", &literal);
         diagnostics.broken_links.push(BrokenLink {
             kind,
             target: name.to_string(),

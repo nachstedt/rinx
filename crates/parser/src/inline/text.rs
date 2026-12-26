@@ -385,7 +385,10 @@ pub(super) fn unescape_node(mut node: InlineNode) -> InlineNode {
         InlineNode::DocutilsPepReference { .. }
         | InlineNode::DocutilsRfcReference { .. }
         | InlineNode::IndexReference { .. }
-        | InlineNode::InlineImage(_) => {}
+        | InlineNode::InlineImage(_)
+        // Verbatim, and never written with a marker.
+        | InlineNode::RawHtml(_)
+        | InlineNode::LineBreak => {}
     }
     node
 }

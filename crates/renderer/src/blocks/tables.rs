@@ -71,6 +71,10 @@ pub(crate) fn render_table_cell(
     if let Some(scope) = scope {
         let _ = write!(html, " scope=\"{scope}\"");
     }
+    // The class MyST-Parser gives the cells of an aligned column.
+    if let Some(align) = cell.align {
+        let _ = write!(html, " class=\"text-{align}\"");
+    }
     let _ = write!(html, ">");
     render_nodes(html, &cell.content, ctx);
     let _ = writeln!(html, "</{tag}>");
@@ -78,8 +82,10 @@ pub(crate) fn render_table_cell(
 
 #[cfg(test)]
 mod tests {
+    use super::render_table_cell;
+    use crate::blocks::render_test_support::with_ctx;
     use crate::render;
-    use rinx_ast::{Document, InlineNode, Node};
+    use rinx_ast::{Document, InlineNode, Node, TableAlign};
     use rinx_index::ProjectIndex;
 
     #[test]
@@ -93,11 +99,13 @@ mod tests {
                         rinx_ast::TableCell {
                             colspan: 1,
                             rowspan: 1,
+                            align: None,
                             content: vec![Node::paragraph(vec![InlineNode::Text("A".to_string())])],
                         },
                         rinx_ast::TableCell {
                             colspan: 1,
                             rowspan: 1,
+                            align: None,
                             content: vec![Node::paragraph(vec![InlineNode::Text("B".to_string())])],
                         },
                     ],
@@ -107,6 +115,7 @@ mod tests {
                         rinx_ast::TableCell {
                             colspan: 1,
                             rowspan: 1,
+                            align: None,
                             content: vec![Node::paragraph(vec![InlineNode::Text(
                                 "a1".to_string(),
                             )])],
@@ -114,6 +123,7 @@ mod tests {
                         rinx_ast::TableCell {
                             colspan: 1,
                             rowspan: 1,
+                            align: None,
                             content: vec![Node::paragraph(vec![InlineNode::Text(
                                 "b1".to_string(),
                             )])],
@@ -148,6 +158,7 @@ mod tests {
                     cells: vec![rinx_ast::TableCell {
                         colspan: 1,
                         rowspan: 1,
+                        align: None,
                         content: vec![Node::paragraph(vec![InlineNode::Text("only".to_string())])],
                     }],
                 }],
@@ -177,6 +188,7 @@ mod tests {
                     cells: vec![rinx_ast::TableCell {
                         colspan: 2,
                         rowspan: 3,
+                        align: None,
                         content: vec![Node::paragraph(vec![InlineNode::Text(
                             "spanning".to_string(),
                         )])],
@@ -192,5 +204,35 @@ mod tests {
 
         // Then — attributes present with the correct values
         assert!(result.contains("<td colspan=\"2\" rowspan=\"3\"><p>spanning</p>\n</td>"));
+    }
+    #[test]
+    fn test_render_table_cell_gives_an_aligned_cell_the_class_of_its_side() {
+        for (align, attributes) in [
+            (None, " scope=\"row\""),
+            (Some(TableAlign::Left), " scope=\"row\" class=\"text-left\""),
+            (
+                Some(TableAlign::Center),
+                " scope=\"row\" class=\"text-center\"",
+            ),
+            (
+                Some(TableAlign::Right),
+                " scope=\"row\" class=\"text-right\"",
+            ),
+        ] {
+            // Given
+            let cell = rinx_ast::TableCell {
+                colspan: 1,
+                rowspan: 1,
+                align,
+                content: Vec::new(),
+            };
+            let mut html = String::new();
+
+            // When
+            with_ctx(|ctx| render_table_cell(&mut html, &cell, "th", Some("row"), ctx));
+
+            // Then
+            assert_eq!(html, format!("<th{attributes}></th>\n"));
+        }
     }
 }

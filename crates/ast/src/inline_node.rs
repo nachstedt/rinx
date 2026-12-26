@@ -79,6 +79,7 @@ pub enum NumberReferenceRefusal {
     External,
 }
 use crate::object_type::ObjectType;
+use crate::raw_html::is_start_tag;
 use crate::span::Span;
 use crate::target_name::TargetName;
 use crate::target_search_order::TargetSearchOrder;
@@ -510,6 +511,18 @@ pub enum InlineNode {
     /// [`ImageOptions`] is large, and an enum costs its largest variant on
     /// every node.
     InlineImage(Box<ImageOptions>),
+    /// A tag, comment or other piece of HTML within a text, which goes to the
+    /// page as written and is no part of the plain text.
+    ///
+    /// Only Markdown writes it. A start tag and its end tag are two nodes with
+    /// the content between them, `*a* <b>*c*</b>`, so nothing says that they
+    /// match: the authors of a site are trusted
+    /// (`docs/decisions/054-myst-markdown.md`).
+    RawHtml(String),
+    /// A line ending the author asked for, which only Markdown writes: a
+    /// backslash or two spaces at the end of a line. A line block has lines of
+    /// its own instead.
+    LineBreak,
 }
 
 impl InlineNode {
@@ -649,10 +662,12 @@ pub fn inline_plain_text(nodes: &[InlineNode]) -> String {
     inline_nodes(nodes)
         .map(|node| -> Cow<'_, str> {
             Cow::Borrowed(match node {
-                // Their content follows as nodes of its own.
+                // Their content follows as nodes of its own. Between a start
+                // tag and its end tag it does, too.
                 InlineNode::Emphasis(_)
                 | InlineNode::Strong(_)
                 | InlineNode::Hyperlink { .. } => "",
+                InlineNode::RawHtml(html) if !is_start_tag(html, "br") => "",
                 InlineNode::Text(text)
                 | InlineNode::Literal(text)
                 | InlineNode::Program(text)
@@ -715,6 +730,8 @@ pub fn inline_plain_text(nodes: &[InlineNode]) -> String {
                 // resolver and cannot know the URI's resolved form, so an unset
                 // `:alt:` contributes nothing rather than a wrong guess.
                 InlineNode::InlineImage(options) => options.alt.as_deref().unwrap_or(""),
+                // A title in the navigation or an outline is one line.
+                InlineNode::LineBreak | InlineNode::RawHtml(_) => " ",
             })
         })
         .collect()
@@ -779,6 +796,24 @@ mod tests {
     }
 
     #[test]
+    fn test_inline_plain_text_leaves_raw_html_out_and_shows_a_break_as_a_space() {
+        // Given
+        let nodes = [
+            InlineNode::Text("a".to_string()),
+            InlineNode::LineBreak,
+            InlineNode::RawHtml("<b title=\"x\">".to_string()),
+            InlineNode::Text("b".to_string()),
+            InlineNode::RawHtml("</b>".to_string()),
+            InlineNode::RawHtml("<BR/>".to_string()),
+            InlineNode::Text("c".to_string()),
+        ];
+
+        // When / Then — a break separates words, whoever writes it
+        assert_eq!(inline_plain_text(&nodes), "a b c");
+        assert_eq!(inline_plain_text(&nodes[2..3]), "");
+    }
+
+    #[test]
     fn test_renders_as_link_is_false_for_markup_that_is_not_a_link() {
         // Given
         let plain = vec![
@@ -793,6 +828,8 @@ mod tests {
                 classes: Vec::new(),
             },
             InlineNode::TitleReference("t".to_string()),
+            InlineNode::RawHtml("<a>".to_string()),
+            InlineNode::LineBreak,
         ];
 
         // When / Then

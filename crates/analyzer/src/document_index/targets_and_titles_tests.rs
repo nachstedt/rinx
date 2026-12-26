@@ -215,6 +215,7 @@ fn test_analyze_registers_target_nested_in_table_cell() {
                 cells: vec![rinx_ast::TableCell {
                     colspan: 1,
                     rowspan: 1,
+                    align: None,
                     content: vec![Node::Target {
                         name: TargetName::new("nested-target").into(),
                         destination: None,
@@ -334,6 +335,7 @@ fn test_analyze_descends_into_table_directive_header_and_body_cells() {
                 cells: vec![rinx_ast::TableCell {
                     colspan: 1,
                     rowspan: 1,
+                    align: None,
                     content: vec![Node::Target {
                         name: TargetName::new("in-header").into(),
                         destination: None,
@@ -345,6 +347,7 @@ fn test_analyze_descends_into_table_directive_header_and_body_cells() {
                 cells: vec![rinx_ast::TableCell {
                     colspan: 1,
                     rowspan: 1,
+                    align: None,
                     content: vec![Node::Target {
                         name: TargetName::new("in-body").into(),
                         destination: None,

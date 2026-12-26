@@ -308,8 +308,10 @@ New, each added by the step that first needs it:
 |---|---|
 | `Node::RawHtml`, `InlineNode::RawHtml` | HTML, passed through unchanged |
 | `InlineNode::LineBreak` | a hard line break |
-| `title` on `Hyperlink` and `ImageOptions` | `[a](b "title")` |
-| an alignment on `TableCell` | `:--:` columns |
+| `HyperlinkTarget::Uri`, with a `title` | `[a](b "title")`; unlike `` `a <b>`_ `` it names nothing |
+| `HyperlinkTarget::Autolink` | `<https://example.org>`, whose text is an address and no prose |
+| `title` on `ImageOptions` | `![a](b "title")` |
+| `align` on `TableCell` | `:--:` columns |
 | `InlineNode::MarkdownLink` | a destination only the index can resolve (section 9) |
 | `slug` on `Node::Heading` and `Rubric` | `heading_anchors` |
 | `checked` on `ListItem` | `tasklist` |
@@ -336,7 +338,12 @@ where it can:
   which MyST-Parser ignores.
 
 Raw HTML is not checked or cleaned, as in MyST-Parser: the authors of a site
-are trusted. It is left out of titles, labels and other plain text.
+are trusted. It is left out of titles, labels and other plain text, where a
+`<br>` is a space, as a hard line break is.
+
+An `<a>` in raw HTML is the author's own, so it is written even inside a link.
+Only the link rinx adds itself gives way: a heading that holds an `<a>` gets no
+link back to the `.. contents::`.
 
 ### 8. Document names
 
@@ -428,8 +435,9 @@ only the text. For a path that names no document, the message mentions
 `downloads`.
 
 A reference inside a link's text shows its title and is reported when it leads
-nowhere, but is no link of its own: the outer one stays. MyST-Parser writes an
-`<a>` inside the other, which HTML forbids and browsers take apart. Whatever
+nowhere, but is no link of its own: the outer one stays. One that leads nowhere
+is still marked as broken, in a `<span class="broken-link">`. MyST-Parser writes
+an `<a>` inside the other, which HTML forbids and browsers take apart. Whatever
 renders inline content writes its links through the renderer's `link.rs`, which
 knows whether one is open.
 
@@ -545,6 +553,11 @@ refused field is reported and left out rather than failing.
     does `a\\-b` in ordinary text. MyST-Parser drops one before `"`, `'`, `.`,
     `-`, `` ` `` and another backslash, since docutils' smart quotes read it as
     an RST escape.
+11. An image has the title the author gave it. Sphinx's HTML writer drops it.
+12. Smart quotes look past raw HTML: `<b>"x"</b>` gives “x”. Sphinx takes the
+    `>` for the character before the quote and gives ”x”.
+13. An address in an autolink is shown as written. Sphinx sets dashes in it, so
+    `<https://example.org/a--b>` shows an address that does not exist.
 
 ## Alternatives considered
 

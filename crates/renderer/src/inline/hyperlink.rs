@@ -1,4 +1,6 @@
-//! Named hyperlink rendering.
+//! Hyperlink rendering.
+
+use std::fmt::Write as _;
 
 use rinx_ast::{HyperlinkTarget, LinkDestination, NonEmptyVector, Span, TargetName};
 use rinx_index::{DocumentHyperlinkTargets, ProjectIndex};
@@ -6,46 +8,47 @@ use rinx_index::{DocumentHyperlinkTargets, ProjectIndex};
 use super::reference::label_reference_target;
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 
-/// The attributes of a named hyperlink's `<a>`, escaped: it leads to the
-/// destination written in it (`` `text <destination>`_ ``), or to the target
-/// its name stands for in this document — see [`DocumentHyperlinkTargets`]. A
-/// name that leads nowhere is a broken link, and reported.
+/// The attributes of a hyperlink's `<a>`, escaped: it leads to the destination
+/// written in it (`` `text <destination>`_ ``, `[text](uri "title")`), or to the
+/// target its name stands for in this document — see
+/// [`DocumentHyperlinkTargets`]. `None` for a name that leads nowhere, which is
+/// reported as a broken link.
 pub(super) fn hyperlink_attributes(
     target: &HyperlinkTarget,
     span: Option<Span>,
     document_targets: &DocumentHyperlinkTargets,
     broken_links: &mut Vec<BrokenLink>,
-) -> String {
-    let href = match target {
-        HyperlinkTarget::Reference(name) => document_targets.href(name),
-        HyperlinkTarget::Embedded { destination, .. } => {
-            document_targets.destination_href(destination)
-        }
-    };
-    if let Some(href) = href {
-        let href_attr = html_escape::encode_double_quoted_attribute(href);
-        return format!("href=\"{href_attr}\"");
-    }
-    let (kind, missing) = match target {
+) -> Option<String> {
+    let (href, title) = match target {
+        HyperlinkTarget::Uri { uri, title } => (uri.as_str(), title.as_ref()),
+        HyperlinkTarget::Autolink { uri }
+        | HyperlinkTarget::Embedded {
+            destination: LinkDestination::Uri(uri),
+            ..
+        } => (uri.as_str(), None),
         HyperlinkTarget::Reference(name)
         | HyperlinkTarget::Embedded {
             destination: LinkDestination::Name(name),
             ..
-        } => (
-            BrokenLinkKind::missed_hyperlink(document_targets, name),
-            name.as_str().to_string(),
-        ),
-        HyperlinkTarget::Embedded {
-            destination: LinkDestination::Uri(uri),
-            ..
-        } => (BrokenLinkKind::Hyperlink, uri.clone()),
+        } => {
+            let Some(href) = document_targets.href(name) else {
+                broken_links.push(BrokenLink {
+                    kind: BrokenLinkKind::missed_hyperlink(document_targets, name),
+                    target: name.as_str().to_string(),
+                    span,
+                });
+                return None;
+            };
+            (href, None)
+        }
     };
-    broken_links.push(BrokenLink {
-        kind,
-        target: missing,
-        span,
-    });
-    "href=\"#\" class=\"broken-link\"".to_string()
+    let href = html_escape::encode_double_quoted_attribute(href);
+    let mut attributes = format!("href=\"{href}\"");
+    if let Some(title) = title {
+        let title = html_escape::encode_double_quoted_attribute(title.as_str());
+        let _ = write!(attributes, " title=\"{title}\"");
+    }
+    Some(attributes)
 }
 
 /// Where a named reference passing through `chain` in the page at
@@ -76,7 +79,8 @@ pub(crate) fn named_reference_target(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{Document, Node, TargetName};
+    use crate::link::{LinkState, LinkWriter};
+    use rinx_ast::{AdvisoryTitle, Document, Node, TargetName};
     use rinx_index::ProjectIndex;
 
     /// Renders a reference to `target` shown as `display`, written in a
@@ -92,7 +96,13 @@ mod tests {
         let document_targets = DocumentHyperlinkTargets::collect(&doc, index, &anchors);
         let mut broken_links = Vec::new();
         let attributes = hyperlink_attributes(target, None, &document_targets, &mut broken_links);
-        (format!("<a {attributes}>{display}</a>"), broken_links)
+        let mut html = String::new();
+        let mut writer = LinkWriter::new(&mut html, LinkState::Outside);
+        match attributes {
+            Some(attributes) => writer.write_link(format_args!("{attributes}"), display),
+            None => writer.write_broken_link("#", display),
+        }
+        (html, broken_links)
     }
 
     #[test]
@@ -123,6 +133,45 @@ mod tests {
 
         // Then
         assert_eq!(html, "<a href=\"mailto:hello@example.com\">Email us</a>");
+    }
+
+    #[test]
+    fn test_hyperlink_attributes_of_a_link_that_names_nothing() {
+        // Given
+        for (title, expected) in [
+            (None, "<a href=\"/a?b&amp;c\">a</a>"),
+            (
+                Some("\"b\"\n<c>"),
+                "<a href=\"/a?b&amp;c\" title=\"&quot;b&quot;\n&lt;c&gt;\">a</a>",
+            ),
+        ] {
+            let target = HyperlinkTarget::Uri {
+                uri: "/a?b&c".to_string(),
+                title: title.and_then(AdvisoryTitle::new),
+            };
+
+            // When
+            let (html, broken) = render("a", &target, Vec::new(), &ProjectIndex::default());
+
+            // Then
+            assert_eq!(html, expected);
+            assert_eq!(broken, []);
+        }
+    }
+
+    #[test]
+    fn test_hyperlink_attributes_of_an_address() {
+        // Given
+        let target = HyperlinkTarget::Autolink {
+            uri: "mailto:a@b.org".to_string(),
+        };
+
+        // When
+        let (html, broken) = render("a@b.org", &target, Vec::new(), &ProjectIndex::default());
+
+        // Then
+        assert_eq!(html, "<a href=\"mailto:a@b.org\">a@b.org</a>");
+        assert_eq!(broken, []);
     }
 
     #[test]

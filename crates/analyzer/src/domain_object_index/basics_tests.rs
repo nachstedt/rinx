@@ -579,6 +579,7 @@ fn test_analyze_registers_domain_object_nested_in_table_cell() {
                 cells: vec![rinx_ast::TableCell {
                     colspan: 1,
                     rowspan: 1,
+                    align: None,
                     content: vec![Node::directive(Directive::DomainObject {
                         object: rinx_ast::DomainObjectBody::PyData {
                             flags: rinx_ast::DescriptionFlags::default(),
@@ -624,6 +625,7 @@ fn test_analyze_registers_domain_object_nested_in_list_table_cell() {
                 cells: vec![rinx_ast::TableCell {
                     colspan: 1,
                     rowspan: 1,
+                    align: None,
                     content: vec![Node::directive(Directive::DomainObject {
                         object: rinx_ast::DomainObjectBody::PyAttribute {
                             flags: rinx_ast::DescriptionFlags::default(),

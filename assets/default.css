@@ -1984,7 +1984,8 @@ a.reference.internal {
 }
 
 /* Broken glossary term references */
-a.broken-link {
+a.broken-link,
+a .broken-link {
   color: #ef4444 !important;
   border-bottom: 1px dashed #ef4444 !important;
   cursor: help;
@@ -1992,7 +1993,8 @@ a.broken-link {
   transition: all 0.2s;
 }
 
-a.broken-link:hover {
+a.broken-link:hover,
+a .broken-link:hover {
   border-bottom-style: solid !important;
   border-bottom-color: #dc2626 !important;
   color: #dc2626 !important;
@@ -2511,6 +2513,17 @@ table td {
   padding: 0.6rem 0.85rem;
   text-align: left;
   vertical-align: top;
+}
+
+/* The columns of a Markdown table. */
+th.text-center,
+td.text-center {
+  text-align: center;
+}
+
+th.text-right,
+td.text-right {
+  text-align: right;
 }
 
 table thead th {
