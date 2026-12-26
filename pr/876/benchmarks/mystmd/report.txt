@@ -23,8 +23,8 @@ math.invalid-latex: 60
 glossary.separated-terms: 25
 interpreted.unsupported-role: 19
 link.ambiguous-target: 15
-directive.missing-argument: 6
 grid.unexpected-child: 6
+directive.missing-argument: 6
 link.broken-ref: 5
 glossary.duplicate-term: 4
 link.broken-numref: 4
