@@ -1,0 +1,219 @@
+{
+  "entries": [
+    {
+      "kind": "attribute.unused",
+      "target": "style=background: lightgreen; padding: 10px",
+      "classification": "out-of-scope",
+      "comment": "MyST-Parser drops the style without a word, rinx reports it."
+    },
+    {
+      "kind": "code-block.unknown-language",
+      "target": "myst",
+      "classification": "out-of-scope",
+      "comment": "conf.py registers a lexer of the project's own for it; Pygments has none."
+    },
+    {
+      "kind": "code-role.unknown-language",
+      "target": "myst",
+      "classification": "out-of-scope",
+      "comment": "conf.py registers a lexer of the project's own for it; Pygments has none."
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "autodoc2-object",
+      "classification": "out-of-scope",
+      "comment": "autodoc and its like would import user code (docs/compatibility.rst)."
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "autodoc2-summary",
+      "classification": "out-of-scope",
+      "comment": "autodoc and its like would import user code (docs/compatibility.rst)."
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "autofunction",
+      "classification": "out-of-scope",
+      "comment": "autodoc and its like would import user code (docs/compatibility.rst)."
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "autosummary",
+      "classification": "out-of-scope",
+      "comment": "autodoc and its like would import user code (docs/compatibility.rst)."
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "card",
+      "classification": "rst-too",
+      "issue": 841
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "div",
+      "classification": "rst-too",
+      "issue": 841
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "docutils-cli-help",
+      "classification": "out-of-scope",
+      "comment": "A directive of the project's own Python code, which rinx does not run."
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "figure-md",
+      "classification": "filed",
+      "issue": 840
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "grid-item-card",
+      "classification": "rst-too",
+      "issue": 841
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "line-block",
+      "classification": "rst-too",
+      "issue": 842,
+      "comment": "docutils has deprecated it for `|` lines."
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "myst-admonitions",
+      "classification": "out-of-scope",
+      "comment": "A directive of the project's own Python code, which rinx does not run."
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "myst-config",
+      "classification": "out-of-scope",
+      "comment": "A directive of the project's own Python code, which rinx does not run."
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "myst-to-html",
+      "classification": "out-of-scope",
+      "comment": "A directive of the project's own Python code, which rinx does not run."
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "myst-warnings",
+      "classification": "out-of-scope",
+      "comment": "A directive of the project's own Python code, which rinx does not run."
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "py-script",
+      "classification": "out-of-scope",
+      "comment": "sphinx-pyscript runs Python in the browser: an extension of its own."
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "raw",
+      "classification": "rst-too",
+      "issue": 710
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "tab-set",
+      "classification": "rst-too",
+      "issue": 841
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "myst-example :alt-output:",
+      "classification": "out-of-scope",
+      "comment": "An option of `syntax-example`, which only the renaming brought to `myst-example`: another text as its result."
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "myst-example :highlight:",
+      "classification": "out-of-scope",
+      "comment": "An option of `syntax-example`, which only the renaming brought to `myst-example`: the language of its result."
+    },
+    {
+      "kind": "footnote.unsupported",
+      "target": "",
+      "classification": "rst-too",
+      "issue": 708
+    },
+    {
+      "kind": "grid.unexpected-child",
+      "target": "grid",
+      "classification": "rst-too",
+      "issue": 841,
+      "comment": "Its children are the cards."
+    },
+    {
+      "kind": "image.scale-no-dimensions",
+      "target": "figure",
+      "classification": "out-of-scope",
+      "comment": "`:scale:` needs a size: rinx does not read the image (docs/compatibility.rst)."
+    },
+    {
+      "kind": "interpreted.unknown-role",
+      "target": "sub-ref",
+      "classification": "filed",
+      "issue": 838,
+      "comment": "A substitution written as a role."
+    },
+    {
+      "kind": "interpreted.unsupported-role",
+      "target": "math:numref",
+      "classification": "rst-too",
+      "issue": 571
+    },
+    {
+      "kind": "interpreted.unsupported-role",
+      "target": "py:obj",
+      "classification": "rst-too",
+      "issue": 843
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#fig-target",
+      "classification": "filed",
+      "issue": 840,
+      "comment": "The name of a `figure-md`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#myst_parser.sphinx_ext.main.setup_sphinx",
+      "classification": "out-of-scope",
+      "comment": "What autodoc2 would document. autodoc and its like would import user code (docs/compatibility.rst)."
+    },
+    {
+      "kind": "link.broken-object",
+      "target": "myst_parser.parsers.docutils_.Parser",
+      "classification": "out-of-scope",
+      "comment": "What autodoc2 would document. autodoc and its like would import user code (docs/compatibility.rst)."
+    },
+    {
+      "kind": "setting",
+      "target": "enable_extensions: fieldlist",
+      "classification": "rst-too",
+      "issue": 709
+    },
+    {
+      "kind": "setting",
+      "target": "footnote_transition",
+      "classification": "rst-too",
+      "issue": 708
+    },
+    {
+      "kind": "substitution.undefined",
+      "target": "env.config.version",
+      "classification": "out-of-scope",
+      "comment": "conf.py is not read when a page is built, and this value is computed there (docs/features/markdown/extensions.md)."
+    },
+    {
+      "kind": "toctree.orphan-document",
+      "target": "myst_parser/docs/faq/snippets/include-md.md",
+      "classification": "rst-too",
+      "issue": 839,
+      "comment": "Sphinx leaves out what `{include}` reads."
+    }
+  ]
+}

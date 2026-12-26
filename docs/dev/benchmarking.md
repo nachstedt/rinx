@@ -2,28 +2,29 @@
 
 How to benchmark rinx against real Sphinx projects. What the results look like is on the documentation's [showcase page](../showcase.rst).
 
-There are two benchmarks, measuring different things:
+There are three benchmarks, measuring different things:
 
 | Command | Corpus | Measures |
 | --- | --- | --- |
 | `bazel run //scripts:benchmark` | CPython documentation | Throughput, and general RST/Sphinx coverage |
 | `bazel run //scripts:benchmark_entities` | useblocks' sphinx-needs demo | Entity-model coverage against a real sphinx-needs project |
+| `bazel run //scripts:benchmark_myst` | the documentation of MyST-Parser and of mystmd | Markdown coverage, every gap with its reason |
 
-The corpus-agnostic half of both lives in `scripts/benchmark_common.py`: cloning a pinned tag, generating the warm-up site, timing a `bazel build`, and diffing the resulting warnings against a hand-authored whitelist. Everything below the "Benchmarking the entity model" heading is specific to the second one.
+The corpus-agnostic half of all lives in `scripts/benchmark_common.py`: cloning a pinned tag, generating the warm-up site, timing a `bazel build`, and diffing the resulting warnings against a hand-authored whitelist. Everything below the "Benchmarking the entity model" heading is specific to the second one, and below "Benchmarking Markdown" to the third.
 
 ## In CI
 
-Both benchmarks run in every CI run — on each pull request, on `main` and for a release — as the reusable `.github/workflows/benchmarks.yml`, and their rendered sites are published beside the documentation for the versions worth comparing against:
+All benchmarks run in every CI run — on each pull request, on `main` and for a release — as the reusable `.github/workflows/benchmarks.yml`, and their rendered sites are published beside the documentation for the versions worth comparing against:
 
 - `pr/<N>/benchmarks/` for a pull request, linked from its preview comment,
 - https://nachstedt.github.io/rinx/main/benchmarks/index.html for `main`,
 - `vX.Y.Z/benchmarks/` for the newest release only; publishing a release removes the previous one's, while its documentation stays.
 
-Each has a landing page linking both sites and their full reports.
+Each has a landing page linking the sites and their full reports.
 
-The workflow's first step, `bazel run //scripts:benchmark_warmup`, compiles rinx into the disk cache the two benchmarks share, in a generated workspace declared exactly as theirs are. The benchmark steps find the binary there, so each step's duration on the Actions page is close to its site build; the job summary's *Corpus build* line is the exact figure, with the benchmark's own warm-up already subtracted.
+The workflow's first step, `bazel run //scripts:benchmark_warmup`, compiles rinx into the disk cache the benchmarks share, in a generated workspace declared exactly as theirs are. The benchmark steps find the binary there, so each step's duration on the Actions page is close to its site build; the job summary's *Corpus build* line is the exact figure, with the benchmark's own warm-up already subtracted.
 
-**A corpus that no longer builds fails CI, and so does one bar.** New warnings, whitelist entries that went stale and the timings are reported in the job's summary on the Actions page, never gated: the corpora are someone else's documentation, and a warning in them is a finding to triage rather than a regression. Timings on shared runners are too noisy to compare between runs. The bar is the language server's: how many warnings it shows across CPython's documents, all open, may not exceed `MAX_LSP_WARNINGS` in `scripts/benchmark.py` (see "7. Language Server Warnings" below).
+**A corpus that no longer builds fails CI, and so do two bars.** New warnings, whitelist entries that went stale and the timings are reported in the job's summary on the Actions page, never gated: the corpora are someone else's documentation, and a warning in them is a finding to triage rather than a regression. Timings on shared runners are too noisy to compare between runs. The bar is the language server's: how many warnings it shows across CPython's documents, all open, may not exceed `MAX_LSP_WARNINGS` in `scripts/benchmark.py` (see "7. Language Server Warnings" below). The other is the Markdown benchmark's: each of its warnings needs an entry in a whitelist (see "What the whitelists hold").
 
 Two flags make that possible, and work locally too:
 
@@ -242,3 +243,51 @@ Two consequences worth knowing:
 - A warning's identity is `(document, code, message)` — **the line and column are dropped**. A diagnostic found while *indexing* (a derived back-link pointing at an unknown id) belongs to a document but to no line of it, and a position in the key would also make the whitelist churn whenever text above a warning moves.
 
 The whitelist works exactly like `scripts/domain_warnings_whitelist.json`: hand-authored, matched on that triple, with a free-text `comment` explaining why an entry is accepted, and stale entries auto-pruned only when the build succeeded and there was output to read. The benchmark always exits 0.
+
+## Benchmarking Markdown
+
+`bazel run //scripts:benchmark_myst` builds two documentations written in MyST Markdown:
+
+| Corpus | Pinned at | Why |
+| --- | --- | --- |
+| [MyST-Parser](https://github.com/executablebooks/MyST-Parser/tree/v5.2.1/docs) | tag `v5.2.1` | The dialect rinx reads is this package's, and its documentation shows all of it. So each warning is a gap or a decision. |
+| [mystmd](https://github.com/jupyter-book/mystmd/tree/171a7ff3aad0f7ae78b635f64b779edf15639c88/docs) | a commit of 2026-12-08 | The other large tool for MyST, with a dialect of its own. It is only measured: how far does a page written for it get? |
+
+The whole run takes about half a minute once rinx is compiled. Both corpora are cloned side by side into one workspace, so rinx is warmed up once, and then built one after the other, so that neither slows the other's timing.
+
+### What the script changes
+
+rinx reads no `conf.py` for Markdown before step 21 of `myst-roadmap.md`, and no `myst.yml` at all. `scripts/myst_corpora.py` therefore makes a `Project` out of each: settings, pages, inventories. When `rinx init --from-sphinx` reads Markdown projects, it replaces `myst_parser_project` and `write_project`.
+
+- **Settings.** The `myst_…` literals of `conf.py` go into a `rinx_parser.toml`. rinx is asked which of them it refuses; each of those is left out and counts as a warning, `setting: …`.
+- **Examples.** `{syntax-example}` and mystmd's `{myst}` show their content as source and as result, as rinx's `{myst-example}` does, so they are written as that. Left alone, they would hide most of the syntax from the measurement.
+- **Navigation of mystmd.** The `toc` of `myst.yml` is appended to its pages as hidden toctrees.
+- **Errors of the build.** Where rinx refuses to build something that the other tool leaves open, the script writes what rinx can report instead: mystmd's `![](#label)` as `{embed}`, a stand-in for the page that autodoc2 generates, paths from the root of the documentation as relative ones, and videos as empty files.
+
+The report's first section lists every such change with its number of uses, and what was left out: settings and extensions that are not translated, and pages that rinx cannot read. A change without a note there would make the numbers better than they are.
+
+The inventories in `scripts/myst_inventories/` are copies of those that MyST-Parser's `conf.py` names and its pages use, taken on 2026-12-26 from `<site>/objects.inv`, so that no other site can fail the benchmark.
+
+### What the whitelists hold
+
+`scripts/myst_parser_warnings_whitelist.json` and `scripts/mystmd_warnings_whitelist.json` have one entry per *construct*, such as the role `kbd` or the option `figure :label:`, not per use. Each says in `classification` what it is:
+
+| `classification` | Meaning | Needs |
+| --- | --- | --- |
+| `other-dialect` | mystmd has it, MyST-Parser does not | mystmd's corpus |
+| `rst-too` | rinx lacks it in reStructuredText, too | `issue` |
+| `filed` | a gap of rinx's Markdown | `issue` |
+| `corpus` | a mistake in the documentation | |
+| `out-of-scope` | a decision, such as not to run a project's Python code | `comment` with the reason |
+
+`issue` is the number on GitHub, or a text that starts with `TODO` while nobody has filed it; the summary counts those. **A warning without an entry fails the run**, as does an entry without what its class needs. Entries no warning matches any more are removed and reported, as in the other benchmarks.
+
+### Reading the report
+
+The reports are `benchmark_myst_parser_result.txt` and `benchmark_mystmd_result.txt`.
+
+1. **Warnings By Code**, and then every construct by its kind, with its class and issue and the first page that has it.
+2. **Directives and roles supported**: the share of uses, not of names. `scripts/myst_uses.py` counts them in the source, as a role becomes the same node as the Markdown it has a twin in. A use inside an unknown directive counts as unsupported, for nobody reads it. `{myst-example}` itself is not counted.
+3. **Timings.** *Corpus build* is a build from nothing: a comment that differs in each run keeps Bazel from taking the pages out of the disk cache. *After an edit of one page* is a second one, after a sentence was taken out of a page.
+
+A missing warning does not mean that a page is right. To check one, build MyST-Parser's documentation with Sphinx and compare the texts.

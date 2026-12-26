@@ -11,10 +11,14 @@ py_library(
         "benchmark.py",
         "benchmark_common.py",
         "benchmark_entities.py",
+        "benchmark_myst.py",
         "benchmark_warmup.py",
+        "myst_corpora.py",
+        "myst_uses.py",
         "search_quality.py",
     ],
-    data = [":search_quality_data"],
+    # The whitelists for the test that each of their entries is complete.
+    data = [":search_quality_data"] + glob(["*_warnings_whitelist.json"]),
     # Add this package dir to sys.path so `import benchmark` resolves as a
     # top-level module (both for the binaries and the tests).
     imports = ["."],
@@ -67,8 +71,22 @@ py_binary(
     main = "benchmark_entities.py",
 )
 
-# Compiles rinx into the disk cache the two benchmarks share, so that in CI
-# neither benchmark's step holds the compile.
+# The Markdown benchmark: two documentations written in MyST. It reads its
+# whitelists and inventories in the source tree, as the others do theirs.
+py_binary(
+    name = "benchmark_myst",
+    srcs = [
+        "benchmark_common.py",
+        "benchmark_myst.py",
+        "myst_corpora.py",
+        "myst_uses.py",
+    ],
+    imports = ["."],
+    main = "benchmark_myst.py",
+)
+
+# Compiles rinx into the disk cache the benchmarks share, so that in CI
+# no benchmark's step holds the compile.
 py_binary(
     name = "benchmark_warmup",
     srcs = [

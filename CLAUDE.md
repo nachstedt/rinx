@@ -27,7 +27,7 @@ bazel build //examples:site       # the example multi-team site end-to-end
 bazel build //docs:site           # rinx's own documentation with a page per feature, built by rinx (strict_links = True)
 bash tests/test_<mechanism>.sh    # one shell test per Bazel mechanism (strict deps, parse_data, images, diagrams, ...); run the one for what you touch
 (cd e2e/smoke && bazel test //...)   # rinx consumed as a dependency — what the BCR presubmit runs
-bazel run //scripts:benchmark     # CPython docs benchmark (see docs/dev/benchmarking.md); also :benchmark_entities
+bazel run //scripts:benchmark     # CPython docs benchmark (see docs/dev/benchmarking.md); also :benchmark_entities, :benchmark_myst
 
 # Python scripts (scripts/, docs/features/shared/) — see docs/dev/python.md
 uv run ruff format && uv run ruff check && uv run ty check && uv run pytest --cov

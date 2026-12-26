@@ -23,7 +23,6 @@ Run it with `bazel run //scripts:benchmark_entities`.
 import argparse
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -290,52 +289,6 @@ def run_benchmark(*, clean: bool = False) -> tuple[BuildResult, Report]:
 
 # ── Analysis ──────────────────────────────────────────────────────────────────
 
-# The one warning shape `crates/worker/src/commands/diagnostics.rs` emits, for
-# parse, render and preview alike.
-WARNING_LINE = re.compile(
-    r"^warning: (?P<path>[^ ]+?)(?::\d+:\d+)?: "
-    r"(?P<code>[a-z][a-z0-9]*(?:[.\-][a-z0-9]+)+): (?P<message>.*)$"
-)
-
-
-def parse_build_warnings(log_text: str) -> list[WarningEntry]:
-    """Read the diagnostics the build printed out of the captured Bazel log.
-
-    The log is the only place render-time entity diagnostics
-    (`entity.unknown-target`, `entity.role-type-mismatch`) can be read from: the
-    `--warnings-output` sidecar carries domain-object warnings only. Parse-time
-    diagnostics are in the `.ast` files too, but taking both from one source
-    keeps them in one table.
-
-    Note this only works because every corpus action re-runs on every benchmark
-    run — the workspace is re-cloned and `discard_stale_corpus_outputs` drops
-    the previous outputs, so no warning is lost to a cached action.
-
-    The position is optional in the pattern as well as dropped from the entry.
-    A diagnostic found while *indexing* — a derived back-link pointing at an id
-    no document declares — belongs to a document but to no line of it, and
-    matching only the positioned shape would silently lose exactly the
-    project-wide findings this benchmark exists for. Dropping the position also
-    keeps a warning's identity from churning whenever text above it moves,
-    which matters because the whitelist matches on `(doc_path, kind, target)`.
-    """
-    entries: dict[benchmark_common.WarningKey, WarningEntry] = {}
-    for raw_line in log_text.splitlines():
-        match = WARNING_LINE.match(raw_line.strip())
-        if match is None:
-            continue
-        entry: WarningEntry = {
-            "doc_path": match.group("path"),
-            "kind": match.group("code"),
-            "target": match.group("message"),
-        }
-        # Bazel prints an action's stderr once per execution, but a document
-        # is parsed and rendered in separate actions, so an identical warning
-        # can legitimately appear twice; count it once per (document, code,
-        # message) triple.
-        entries[benchmark_common.warning_key(entry)] = entry
-    return list(entries.values())
-
 
 def format_entity_warning(entry: WarningEntry, *, include_kind: bool = True) -> str:
     """One-line rendering of an entity warning or whitelist entry."""
@@ -388,7 +341,7 @@ def analyze_results(*, build_succeeded: bool, schema_report: Report) -> list[Sum
 
     log_path = corpus_workspace() / "bazel_build.log"
     log_text = log_path.read_text() if log_path.exists() else ""
-    warnings = parse_build_warnings(log_text)
+    warnings = benchmark_common.parse_build_warnings(log_text)
 
     with RESULT_PATH.open("w") as out:
         print("=== rinx entity benchmark: full report ===", file=out)

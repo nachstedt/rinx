@@ -17,6 +17,8 @@
 # Benchmark run output
 /benchmark_result.txt
 /benchmark_entities_result.txt
+/benchmark_myst_parser_result.txt
+/benchmark_mystmd_result.txt
 
 # Leftovers from patching and merging
 *.orig

@@ -1,13 +1,14 @@
-# Builds the two benchmark corpora (docs/dev/benchmarking.md) — CPython's
-# documentation and useblocks' sphinx-needs demo — and uploads their rendered
+# Builds the benchmark corpora (docs/dev/benchmarking.md) — CPython's
+# documentation, useblocks' sphinx-needs demo and the Markdown documentations
+# of MyST-Parser and mystmd — and uploads their rendered
 # sites as the `benchmarks` artifact, which the Pages workflows publish under
 # benchmarks/ of main/, each pr/<N>/ and the newest release
 # (docs/decisions/024-versioned-docs.md).
 #
 # Reusable: ci.yml runs it for every pull request, push to main and release,
-# and pages.yml runs it when a release is republished by hand. Only a corpus
-# that no longer builds fails it; new warnings and the timings are reported in
-# the job summary.
+# and pages.yml runs it when a release is republished by hand. A corpus that no
+# longer builds fails it, and a warning about Markdown that nobody has classified;
+# other new warnings and the timings are reported in the job summary.
 name: Benchmarks
 
 on:
@@ -44,7 +45,7 @@ jobs:
         cache-save: ${{ github.event_name != 'pull_request' }}
 
     # Compiles rinx and fetches its toolchains into the shared disk cache, in a
-    # generated workspace declared exactly as the corpora's are. Both steps
+    # generated workspace declared exactly as the corpora's are. The steps
     # below then find it there, so each step's duration is about its site
     # build rather than the compile.
     - name: Warm up (compile rinx)
@@ -67,6 +68,16 @@ jobs:
       run: >-
         bazel run //scripts:benchmark_entities --
         --site-out "$RUNNER_TEMP/benchmarks/sphinx-needs-demo"
+        --summary-markdown "$GITHUB_STEP_SUMMARY"
+
+    # Clones two corpora, builds them in one workspace and exports each into a
+    # directory named after it. Fails for a warning its whitelist does not
+    # classify, too.
+    - name: Benchmark two Markdown documentations
+      if: success() || failure()
+      run: >-
+        bazel run //scripts:benchmark_myst --
+        --site-out "$RUNNER_TEMP/benchmarks"
         --summary-markdown "$GITHUB_STEP_SUMMARY"
 
     # A run prunes whitelist entries no warning justifies any more. Reported

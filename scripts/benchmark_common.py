@@ -16,6 +16,7 @@ a module-level `TARGET_DIR`, since there are now two of them.
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -50,6 +51,10 @@ class WarningEntry(TypedDict, total=False):
     candidates: list[str]
     # A whitelist entry's reason for being there.
     comment: str
+    # What an entry of the Markdown benchmark's whitelists is, and the issue
+    # about it (`benchmark_myst.py`).
+    classification: str
+    issue: int | str
 
 
 # The identity of a warning for whitelist matching: (doc_path, kind, target).
@@ -129,6 +134,29 @@ def clone_repo(repo_url: str, tag: str, target_dir: Path) -> bool:
         check=False,
     )
     return result.returncode == 0
+
+
+def clone_commit(repo_url: str, commit: str, target_dir: Path, paths: Sequence[str] = ()) -> bool:
+    """Fetches the one `commit` of `repo_url` into a freshly emptied `target_dir`.
+
+    For a corpus without a tag to pin. Of a large repository only the files at
+    its root and the directories `paths` are fetched, when any are given.
+    """
+    if target_dir.exists():
+        shutil.rmtree(target_dir)
+    target_dir.mkdir(parents=True)
+    print(f"Fetching {repo_url} at commit {commit}...")
+    steps = [
+        ["init", "--quiet"],
+        ["remote", "add", "origin", repo_url],
+        *([["sparse-checkout", "set", *paths]] if paths else []),
+        ["fetch", "--quiet", "--depth", "1", "--filter=blob:none", "origin", commit],
+        ["checkout", "--quiet", "FETCH_HEAD"],
+    ]
+    return all(
+        subprocess.run(["git", "-C", str(target_dir), *step], check=False).returncode == 0
+        for step in steps
+    )
 
 
 def rinx_module_bazel(module_name: str, rinx_root: str) -> str:
@@ -352,6 +380,59 @@ def warning_key(entry: WarningEntry) -> WarningKey:
     not part of the key.
     """
     return (entry.get("doc_path"), entry.get("kind"), entry.get("target"))
+
+
+# The one warning shape `crates/worker/src/commands/diagnostics.rs` emits, for
+# parse, render and preview alike.
+WARNING_LINE = re.compile(
+    r"^warning: (?P<path>[^ ]+?)(?P<position>:\d+:\d+)?(?: \(included from [^)]+\))?: "
+    r"(?P<code>[a-z][a-z0-9]*(?:[.\-][a-z0-9]+)+): (?P<message>.*)$"
+)
+
+
+def parse_build_warnings(log_text: str) -> list[WarningEntry]:
+    """Read the diagnostics the build printed out of the captured Bazel log.
+
+    The log is the only place render-time entity diagnostics
+    (`entity.unknown-target`, `entity.role-type-mismatch`) can be read from: the
+    `--warnings-output` sidecar carries domain-object warnings only. Parse-time
+    diagnostics are in the `.ast` files too, but taking both from one source
+    keeps them in one table.
+
+    Note this only works because every corpus action re-runs on every benchmark
+    run — the workspace is re-cloned and `discard_stale_corpus_outputs` drops
+    the previous outputs, so no warning is lost to a cached action.
+
+    The position is optional in the pattern as well as dropped from the entry.
+    A diagnostic found while *indexing* — a derived back-link pointing at an id
+    no document declares — belongs to a document but to no line of it, and
+    matching only the positioned shape would silently lose exactly the
+    project-wide findings this benchmark exists for. Dropping the position also
+    keeps a warning's identity from churning whenever text above it moves,
+    which matters because the whitelist matches on `(doc_path, kind, target)`.
+    """
+    return list(
+        {warning_key(entry): entry for entry in build_warning_occurrences(log_text)}.values()
+    )
+
+
+def build_warning_occurrences(log_text: str) -> list[WarningEntry]:
+    """The same warnings, once for each place that has one.
+
+    Bazel prints an action's stderr once per execution, but a document is
+    parsed and rendered in separate actions, so an identical warning at one
+    place can legitimately appear twice; it counts once.
+    """
+    lines = dict.fromkeys(line.strip() for line in log_text.splitlines())
+    matches = [match for line in lines if (match := WARNING_LINE.match(line))]
+    return [
+        {
+            "doc_path": match.group("path"),
+            "kind": match.group("code"),
+            "target": match.group("message"),
+        }
+        for match in matches
+    ]
 
 
 def load_whitelist(path: Path) -> list[WarningEntry]:
