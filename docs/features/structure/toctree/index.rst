@@ -66,7 +66,8 @@ Many pages at once
 ------------------
 
 With ``:glob:``, an entry stands for every page that fits, in alphabetical
-order. A ``*`` does not reach into directories below.
+order. A ``*`` does not reach into directories below. Pages that stand above it in the
+same toctree are not listed again, so you can give some of them a title first.
 
 .. rst-example::
 
