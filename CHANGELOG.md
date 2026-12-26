@@ -16,8 +16,10 @@ incompatible ways.
   pages are in the toctrees, the navigation and the search of the site.
   Every directive rinx knows works in a fence such as ```` ```{note} ````, with
   its options as `:name: value` or in a YAML block, and `{eval-rst}` holds
-  reStructuredText. Roles, front matter, targets and links to other pages do not
-  work yet: they are reported as `markdown.unsupported` and shown as written.
+  reStructuredText. So does every role, as `` {ref}`name` ``, and a
+  `% noqa: code` comment suppresses diagnostics as `.. noqa: code` does. Front
+  matter, targets and links to other pages do not work yet: they are reported as
+  `markdown.unsupported` and shown as written.
 - Every site has a search, as Sphinx sites do. `Ctrl+K` or `/` opens it on any
   page, and `search.html` lists all results. It finds pages, sections, glossary
   terms, API names, options, entities and index entries by name, and pages by

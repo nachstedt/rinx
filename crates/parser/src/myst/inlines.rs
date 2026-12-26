@@ -3,10 +3,10 @@
 use std::borrow::Cow;
 use std::cell::OnceCell;
 use std::collections::BTreeSet;
+use std::ops::Range;
 
 use rinx_ast::{
-    InlineNode, MAX_INLINE_NESTING, RoleRefusal, Span, UnsupportedMarkdown, inline_nodes,
-    inline_plain_text,
+    InlineNode, MAX_INLINE_NESTING, RoleRefusal, Span, inline_nodes, inline_plain_text,
 };
 use rinx_markdown::{
     Inline, InlineKind, Inlines, LinkDefinitions, Options, Text, TextPositions, ZeroBasedPosition,
@@ -141,10 +141,7 @@ impl<'t> InlineText<'t> {
             InlineKind::Link(link) => self.link(link, inline.span),
             InlineKind::Image(link) => self.image(link, inline.span),
             InlineKind::Autolink(autolink) => self.autolink(autolink, inline.span),
-            InlineKind::Role(_) => self.refused(
-                inline.span,
-                RoleRefusal::UnsupportedMarkdown(UnsupportedMarkdown::Role),
-            ),
+            InlineKind::Role(role) => self.role(role, inline.span),
             InlineKind::FootnoteReference(_) => {
                 self.refused(inline.span, RoleRefusal::FootnoteReference)
             }
@@ -173,15 +170,29 @@ impl<'t> InlineText<'t> {
 
     /// Where `written` stands in the source of the document.
     pub(super) fn span(&self, written: ZeroBasedSpan) -> Option<Span> {
-        let Some(map) = self.map else {
+        if self.map.is_none() {
             return places::span(written, self.ctx);
-        };
+        }
+        self.span_of_bytes(self.offset_of(written.start)..self.offset_of(written.end))
+    }
+
+    /// The byte of the joined text that stands at `position`.
+    pub(super) fn offset_of(&self, position: ZeroBasedPosition) -> usize {
+        self.joined().1.offset_of(position)
+    }
+
+    /// Where the bytes `range` of the joined text stand in the source of the
+    /// document.
+    pub(super) fn span_of_bytes(&self, range: Range<usize>) -> Option<Span> {
+        if let Some(map) = self.map {
+            return map.span(range.start, range.end, self.ctx);
+        }
         let (_, positions) = self.joined();
-        map.span(
-            positions.offset_of(written.start),
-            positions.offset_of(written.end),
-            self.ctx,
-        )
+        let written = ZeroBasedSpan {
+            start: positions.at(range.start)?,
+            end: positions.end_at(range.end)?,
+        };
+        places::span(written, self.ctx)
     }
 
     fn joined(&self) -> &(Cow<'t, str>, TextPositions<'t>) {

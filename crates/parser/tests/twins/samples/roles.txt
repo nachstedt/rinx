@@ -1,0 +1,218 @@
+Roles, and the comments that silence a report.
+
+%%% references to the project
+:ref:`a`, :ref:`b *c* <a>`, :any:`a.b`, :doc:`/a`, :doc:`the page <../b>`,
+:download:`a.txt`, :download:`this <a.txt>`, :numref:`fig`,
+:numref:`Figure %s <fig>`, :numref:`{number}. {name} <fig>`, :term:`a term`,
+:term:`terms <a term>`, :eq:`energy` and :ref:`!a`.
+%%%
+{ref}`a`, {ref}`b *c* <a>`, {any}`a.b`, {doc}`/a`, {doc}`the page <../b>`,
+{download}`a.txt`, {download}`this <a.txt>`, {numref}`fig`,
+{numref}`Figure %s <fig>`, {numref}`{number}. {name} <fig>`, {term}`a term`,
+{term}`terms <a term>`, {eq}`energy` and {ref}`!a`.
+
+%%% text
+H\ :sub:`2`\ O, x\ :superscript:`n + 1`, :title:`A title`, :program:`rinx`,
+:math:`\alpha_1 + \{b\}`, :math:`a \\ b`, :code:`a "b" -- c`, :index:`entry`,
+:index:`shown <pair: a; b>`.
+%%%
+H{sub}`2`O, x{superscript}`n + 1`, {title}`A title`, {program}`rinx`,
+{math}`\alpha_1 + \{b\}`, {math}`a \\ b`, {code}`a "b" -- c`, {index}`entry`,
+{index}`shown <pair: a; b>`.
+
+%%% registries
+:pep:`8`, :pep:`8#naming`, :rfc:`the standard <2822>`, :cve:`2024-3094`,
+:cwe:`787`, :pep-reference:`8` and :rfc-reference:`2822#section-1`.
+%%%
+{pep}`8`, {pep}`8#naming`, {rfc}`the standard <2822>`, {cve}`2024-3094`,
+{cwe}`787`, {pep-reference}`8` and {rfc-reference}`2822#section-1`.
+
+%%% objects of the Python domain, bare and with their domain
+.. py:module:: pkg.mod
+
+:func:`run`, :func:`~run`, :py:func:`shown <pkg.run()>`, :mod:`pkg`,
+:data:`LIMIT`, :py:const:`LIMIT`, :meth:`!C.m`, :class:`.C`, :attr:`C.a`,
+:exc:`ValueError`.
+
+.. py:class:: C
+
+   See :meth:`m` and :py:attr:`C.a`.
+%%%
+```{py:module} pkg.mod
+```
+
+{func}`run`, {func}`~run`, {py:func}`shown <pkg.run()>`, {mod}`pkg`,
+{data}`LIMIT`, {py:const}`LIMIT`, {meth}`!C.m`, {class}`.C`, {attr}`C.a`,
+{exc}`ValueError`.
+
+```{py:class} C
+
+See {meth}`m` and {py:attr}`C.a`.
+```
+
+%%% objects of the C domain and of another site
+:c:func:`f`, :c:data:`d`, :c:member:`s.m`, :c:macro:`M`, :c:struct:`s`,
+:c:union:`u`, :c:type:`t`, :external:py:func:`open`,
+:external+python:ref:`a label <b>`, :external+python:c:type:`PyObject`.
+%%%
+{c:func}`f`, {c:data}`d`, {c:member}`s.m`, {c:macro}`M`, {c:struct}`s`,
+{c:union}`u`, {c:type}`t`, {external:py:func}`open`,
+{external+python:ref}`a label <b>`, {external+python:c:type}`PyObject`.
+
+%%% options of a program
+.. program:: rinx
+
+:option:`--strict` and :option:`that <rinx --strict>`.
+%%%
+```{program} rinx
+```
+
+{option}`--strict` and {option}`that <rinx --strict>`.
+
+%%% entities
+:entity:`REQ_a`, :entity:`shown <REQ_a>` and :Entity:`REQ_a`.
+%%%
+{entity}`REQ_a`, {entity}`shown <REQ_a>` and {Entity}`REQ_a`.
+
+%%% roles of the document
+.. role:: chem(sub)
+.. role:: py(code)
+   :language: python
+
+H\ :chem:`2` and :py:`x = 1`.
+%%%
+```{role} chem(sub)
+```
+```{role} py(code)
+:language: python
+```
+
+H{chem}`2` and {py}`x = 1`.
+
+%%% refused roles
+:nope:`a <b>`, :kbd:`x`, :c:nope:`y`, :macro:`z`, :pep:`x`, :cve:`CVE-2024-1`,
+:rfc-reference:`x`, :index:`a <pair: b>`, :numref:`a <fig>` and
+:external:numref:`fig`.
+%%%
+{nope}`a <b>`, {kbd}`x`, {c:nope}`y`, {macro}`z`, {pep}`x`, {cve}`CVE-2024-1`,
+{rfc-reference}`x`, {index}`a <pair: b>`, {numref}`a <fig>` and
+{external:numref}`fig`.
+
+%%% places
+A title with :ref:`a`
+=====================
+
+* an item with :ref:`b`
+
+.. table:: a caption with :ref:`c`
+
+   +-----------+-------------------+
+   | head      | :sub:`2`          |
+   +===========+===================+
+   | :term:`d` | :ref:`shown <e>`  |
+   +-----------+-------------------+
+
+.. admonition:: a title with :math:`\pi`
+
+   Text.
+
+.. figure:: a.png
+
+   A caption with :ref:`f`.
+%%%
+# A title with {ref}`a`
+
+* an item with {ref}`b`
+
+~~~{table} a caption with {ref}`c`
+| head      | {sub}`2`          |
+| --------- | ----------------- |
+| {term}`d` | {ref}`shown <e>`  |
+~~~
+
+~~~{admonition} a title with {math}`\pi`
+Text.
+~~~
+
+```{figure} a.png
+A caption with {ref}`f`.
+```
+
+%%% a comment with a noqa
+.. a comment
+
+.. noqa: interpreted.unknown-role, nope
+
+:nope:`a`
+
+.. noqa
+
+:nope:`a`
+
+* .. noqa
+
+  :nope:`a`
+
+  .. note::
+
+     .. noqa: interpreted.unknown-role
+
+     :nope:`a`
+%%%
+% a comment
+
+% noqa: interpreted.unknown-role, nope
+
+{nope}`a`
+
+% noqa
+
+{nope}`a`
+
+* % noqa
+
+  {nope}`a`
+
+  ```{note}
+  % noqa: interpreted.unknown-role
+
+  {nope}`a`
+  ```
+
+%%% custom roles that cannot be made
+.. role:: m(pep)
+
+.. role:: ref
+
+.. role:: nobase
+
+.. role:: a__b(code)
+
+.. role:: (code) x
+
+.. default-role:: nope
+%%%
+```{role} m(pep)
+```
+
+```{role} ref
+```
+
+```{role} nobase
+```
+
+```{role} a__b(code)
+```
+
+```{role} (code) x
+```
+
+```{default-role} nope
+```
+
+%%% titles and targets
+:ref:`a <b> <c>`, :ref:`<x>`, :py:func:`f <a.<locals>.b>`, :ref:`a <b> c`,
+:doc:`a <b>>` and :term:`a<b>`.
+%%%
+{ref}`a <b> <c>`, {ref}`<x>`, {py:func}`f <a.<locals>.b>`, {ref}`a <b> c`,
+{doc}`a <b>>` and {term}`a<b>`.

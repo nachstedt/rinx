@@ -15,7 +15,6 @@ use serde_json::Value;
 /// The cases of `docutil_syntax_elements.md` that differ, and why.
 const DIFFERENT: &[(&str, &str)] = &[
     ("Image empty:", "reported, since no page can show it"),
-    ("Sphinx Role containing backtick:", "step 11"),
     ("Target:", "step 12"),
     ("Target with whitespace:", "step 12"),
     ("Link Definition in directive:", "a link to a page: step 12"),
@@ -35,9 +34,6 @@ const DIFFERENT: &[(&str, &str)] = &[
     ("Front Matter HTML Meta", "step 11"),
     ("Full Test:", "front matter and a target: steps 11 and 12"),
 ];
-
-/// Those of `tables.md`.
-const DIFFERENT_TABLES: &[(&str, &str)] = &[("Nested syntax:", "a role: step 11")];
 
 /// Those of `docutil_directives.md`.
 const DIFFERENT_DOCUTILS_DIRECTIVES: &[(&str, &str)] = &[
@@ -412,6 +408,20 @@ impl Outline {
                     self.inlines(&fields["text"]);
                 }
                 "InlineImage" => self.image(fields),
+                "Code" => {
+                    self.open("literal", &[]);
+                    self.text(fields["text"].as_str().unwrap_or_default());
+                }
+                "Script" => {
+                    self.open(
+                        &fields["position"]
+                            .as_str()
+                            .unwrap_or_default()
+                            .to_lowercase(),
+                        &[],
+                    );
+                    self.text(fields["text"].as_str().unwrap_or_default());
+                }
                 _ => self.open(kind, &[]),
             }
         }
@@ -485,7 +495,7 @@ fn test_the_nodes_of_the_syntax_are_those_of_myst_parser() {
 #[test]
 fn test_the_nodes_of_tables_are_those_of_myst_parser() {
     // Given / When / Then
-    assert_same_nodes_but(include_str!("myst/tables.md"), DIFFERENT_TABLES);
+    assert_same_nodes_but(include_str!("myst/tables.md"), &[]);
 }
 
 #[test]

@@ -4,7 +4,8 @@ Silencing a warning
 ===================
 
 A ``.. noqa:`` comment names the codes of warnings that you do not want to see
-for the next block. Sphinx takes it for an ordinary comment.
+for the next block. Sphinx takes it for an ordinary comment. In a Markdown page,
+write ``% noqa:`` instead.
 
 .. rst-example::
 

@@ -10,6 +10,7 @@ use rinx_ast::{Domain, InlineNode, InventorySelector};
 use crate::ParserConfig;
 use crate::context::ParseCtx;
 
+use super::escapes::MarkedText;
 use super::role_invocation::{ResolvedRole, RoleInvocation, resolve_role};
 use super::role_table::FixedRole;
 use super::roles::any::handle_any_role;
@@ -43,6 +44,22 @@ pub(super) fn handle_role(
 ) -> InlineNode {
     let resolved = resolve_role(role.name, default_domain, ctx);
     handle_resolved_role(resolved, role, default_domain, ctx)
+}
+
+/// The node of the role `name` applied to `text`, in which nothing is escaped,
+/// as in Markdown. `source` is the whole construct as written.
+pub(crate) fn verbatim_role_node(
+    name: &str,
+    text: &str,
+    source: &str,
+    ctx: &ParseCtx<'_>,
+) -> InlineNode {
+    let role = RoleInvocation {
+        name,
+        text: MarkedText::verbatim(text),
+        source: MarkedText::verbatim(source),
+    };
+    handle_role(&role, ctx.default_domain, ctx)
 }
 
 /// The node of `role`, whose name means `resolved`.

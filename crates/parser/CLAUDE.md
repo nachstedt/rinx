@@ -15,8 +15,8 @@
 - A `.md` document is read by `rinx_markdown` and lowered in `myst/` (ADR-054). `parse_blocks` and `scan_inline_text` dispatch on `ParseCtx::format`; everything else is shared, so code that takes text out of a block hands it to the same functions in either format.
 - One text's blocks are lowered by the methods of `Lowering`, spread over the files of `myst/`. Its context never moves: the grammar's places are those of the whole text, whatever quote or list a block stands in, and `places.rs` is the one conversion to `rinx_ast`'s, which count from 1.
 - A fence naming a directive is split by `directives/fence_block/`, a port of MyST-Parser's `parse_directive_text` and `options.py`, into the same `DirectiveInvocation` as an RST block. `{eval-rst}` is `parse_embedded_rst`, whose positions go through `EmbeddedText`.
-- `tests/twins/` writes every directive in both formats and compares the documents. The half in `generated.rs` follows the specs; a new directive, domain object or scope directive also needs a sample in `tests/twins/samples/`, or the test fails.
-- A message naming a directive spells it with `ParseCtx::directive`; a fixed text (an option's advice, a `content_hint`) names it bare. The twin test fails on a `.. name::` in Markdown.
+- `tests/twins/` writes every directive and role in both formats and compares the documents. The halves in `generated.rs` and `generated_roles.rs` follow the specs; a new directive, domain object, scope directive or role also needs a sample in `tests/twins/samples/`, or the test fails.
+- A message naming a directive spells it with `ParseCtx::directive`; a fixed text (an option's advice, a `content_hint`) names it bare. A refused role is quoted in its message as its source has it. The twin test fails on a `.. name::`, a `:role:` or a `.. noqa:` in Markdown.
 - Every `Text` of a tree is read by `read_inlines`. What it reports goes through `MarkdownState::report`, since inline text is read where no `Diagnostics` is at hand.
 - A tab stays a character in Markdown, and `rst_prolog`/`rst_epilog` are not added.
 

@@ -11,14 +11,22 @@ pub(super) fn markdown(text: &str) -> Vec<Node> {
 
 /// The markup of the first block of `source`, a paragraph, without its places.
 pub(super) fn inlines(source: &str) -> Vec<InlineNode> {
-    let mut nodes = match markdown(source).into_iter().next() {
+    paragraph_of("a.md", source)
+}
+
+/// The markup of the first block of the document `source` at `path`, a
+/// paragraph, without its places.
+pub(super) fn paragraph_of(path: &str, source: &str) -> Vec<InlineNode> {
+    let mut nodes = match parse_document(path, source).nodes.into_iter().next() {
         Some(Node::Paragraph { content, .. }) => content,
         node => panic!("a paragraph: {node:?}"),
     };
-    for_each_inline_node_mut(&mut nodes, &mut |node| match node {
-        InlineNode::Hyperlink { span, .. } => *span = None,
-        InlineNode::InlineImage(options) => options.span = None,
-        _ => {}
+    for_each_inline_node_mut(&mut nodes, &mut |node| {
+        if let InlineNode::InlineImage(options) = node {
+            options.span = None;
+        } else if node.span().is_some() {
+            *node = std::mem::replace(node, InlineNode::LineBreak).with_span(None);
+        }
     });
     nodes
 }

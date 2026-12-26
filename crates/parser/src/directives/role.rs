@@ -152,7 +152,7 @@ fn read_role_argument<'a>(
         refuse(
             DiagnosticCode::RoleInvalidArgument,
             format!(
-                "{DIRECTIVE}: ':{name}:' cannot be written as a role; a name is letters and digits, \
+                "{DIRECTIVE}: '{name}' cannot be written as a role; a name is letters and digits, \
                  with single '-', '_', '.', '+' or ':' between them"
             ),
             diagnostics,
@@ -163,9 +163,7 @@ fn read_role_argument<'a>(
     if is_fixed_role_in(name, ctx) || ctx.schema.has_role_ignoring_case(name) {
         refuse(
             DiagnosticCode::RoleBuiltinName,
-            format!(
-                "{DIRECTIVE}: ':{name}:' is already a role, which a custom role cannot replace"
-            ),
+            format!("{DIRECTIVE}: '{name}' is already a role, which a custom role cannot replace"),
             diagnostics,
         );
         return None;
@@ -174,7 +172,7 @@ fn read_role_argument<'a>(
         refuse(
             DiagnosticCode::RoleUnsupportedBase,
             format!(
-                "{DIRECTIVE}: ':{name}:' has no base role; only roles derived from \
+                "{DIRECTIVE}: '{name}' has no base role; only roles derived from \
                  {SUPPORTED_BASES}, written e.g. '{name}(code)', are supported"
             ),
             diagnostics,
@@ -185,7 +183,7 @@ fn read_role_argument<'a>(
         refuse(
             DiagnosticCode::RoleUnsupportedBase,
             format!(
-                "{DIRECTIVE}: ':{name}:' cannot be derived from ':{base}:'; only \
+                "{DIRECTIVE}: '{name}' cannot be derived from '{base}'; only \
                  {SUPPORTED_BASES} are supported as base roles"
             ),
             diagnostics,

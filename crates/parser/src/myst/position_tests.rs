@@ -106,7 +106,7 @@ fn test_the_destinations_of_links_are_recorded() {
         ]
     );
     let sites: &[SuppressionSite] = map.suppression_sites();
-    assert!(sites.is_empty(), "nothing can be suppressed yet: {sites:?}");
+    assert!(sites.is_empty(), "no editor writes `%` yet: {sites:?}");
 }
 
 /// Every Markdown file of the repository.
@@ -141,8 +141,9 @@ fn moved_up(source: &str, lines: u64) -> serde_json::Value {
         match value {
             serde_json::Value::Object(fields) => {
                 for (key, value) in fields {
+                    let is_line = matches!(key.as_str(), "line" | "start_line" | "end_line");
                     match value.as_u64() {
-                        Some(line) if key == "line" => *value = (line - lines).into(),
+                        Some(line) if is_line => *value = (line - lines).into(),
                         _ => move_up(value, lines),
                     }
                 }

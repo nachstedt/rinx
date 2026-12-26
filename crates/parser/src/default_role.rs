@@ -38,7 +38,7 @@ impl fmt::Display for UnknownRole {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(
             f,
-            "':{}:' is not a role this build knows{}",
+            "'{}' is not a role this build knows{}",
             self.name,
             meant_role_question(&self.name)
         )
@@ -131,7 +131,7 @@ mod tests {
         // Then
         assert_eq!(
             error.to_string(),
-            "':nonsense:' is not a role this build knows"
+            "'nonsense' is not a role this build knows"
         );
     }
 

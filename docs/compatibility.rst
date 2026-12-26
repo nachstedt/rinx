@@ -902,7 +902,8 @@ MyST Markdown
 A document whose name ends in ``.md`` is read as `MyST Markdown
 <https://myst-parser.readthedocs.io/>`__, as MyST-Parser reads it for Sphinx. It
 can stand beside ``.rst`` documents, in the same library and in the same toctree.
-This is new, and roles, targets and links between pages do not work yet. What is
+This is new, and front matter, targets and Markdown links between pages do not
+work yet. What is
 missing is reported, and shown on the page as you wrote it.
 
 .. list-table::
@@ -952,9 +953,17 @@ missing is reported, and shown on the page as you wrote it.
    * - reStructuredText in a Markdown page (``{eval-rst}``)
      - ✅ ℹ️
      - - A substitution defined in one can be used there and in later ones.
-   * - Roles, such as ``{ref}`name```, and ``% noqa:``
-     - ❌
-     -
+   * - Roles, such as ``{ref}`name```
+     - ✅ ℹ️
+     - - Every role of the tables above works, to the extent they say.
+       - A backslash in the text of a role is a character like any other.
+       - The first line of a fence of backticks can hold no role, as it can hold
+         no backtick. A fence of ``~~~`` can.
+       - An unknown role is shown as you wrote it. Sphinx leaves its text out.
+   * - Comments that :doc:`suppress a diagnostic <features/problems/noqa>`
+       (``% noqa: code``)
+     - ✅
+     - - An addition of rinx. An HTML comment suppresses nothing.
    * - Front matter
      - ❌
      -

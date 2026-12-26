@@ -1,11 +1,12 @@
-//! The `.. noqa:` comments waiting for the block they silence.
+//! The `.. noqa:` comments, `% noqa:` in Markdown, waiting for the block they
+//! silence.
 
 use rinx_ast::{Diagnostic, DiagnosticCode, Span, SuppressionCodes, SuppressionSite};
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 
-use super::comment::parse_noqa_comment;
+use super::comment::{NoqaComment, parse_noqa_comment, parse_noqa_text};
 
 /// The `.. noqa:` comments seen since the last block.
 ///
@@ -33,19 +34,43 @@ impl PendingNoqa {
         diagnostics: &mut Diagnostics,
         ctx: &ParseCtx<'_>,
     ) {
-        let Some(noqa) = parse_noqa_comment(line) else {
-            return;
-        };
-        let span = ctx.line_span(i, line.trim_end());
-        for unknown in &noqa.unknown {
-            diagnostics.push(Diagnostic::at(
+        if let Some(noqa) = parse_noqa_comment(line) {
+            let span = ctx.line_span(i, line.trim_end());
+            self.keep(noqa, ".. noqa:", span, diagnostics);
+        }
+    }
+
+    /// [`Self::read`] for the `text` behind the `%` of a Markdown comment line
+    /// written at `span`.
+    pub(crate) fn read_markdown(
+        &mut self,
+        text: &str,
+        span: Option<Span>,
+        diagnostics: &mut Diagnostics,
+    ) {
+        if let Some(noqa) = parse_noqa_text(text) {
+            self.keep(noqa, "% noqa:", span, diagnostics);
+        }
+    }
+
+    /// Lets `noqa`, written at `span` as `spelling`, wait for the next block,
+    /// and reports each id in it that is no diagnostic code.
+    fn keep(
+        &mut self,
+        noqa: NoqaComment,
+        spelling: &str,
+        span: Option<Span>,
+        diagnostics: &mut Diagnostics,
+    ) {
+        diagnostics.extend(noqa.unknown.iter().map(|unknown| {
+            Diagnostic::at(
                 DiagnosticCode::NoqaUnknownCode,
                 format!(
-                    "'{unknown}' is not a diagnostic code, so this `.. noqa:` suppresses nothing"
+                    "'{unknown}' is not a diagnostic code, so this `{spelling}` suppresses nothing"
                 ),
                 span,
-            ));
-        }
+            )
+        }));
         self.comments.push((noqa.codes, span));
     }
 
@@ -106,6 +131,25 @@ mod tests {
         assert!(!noqa.is_empty());
         assert_eq!(diagnostics.len(), 1);
         assert_eq!(diagnostics[0].code, DiagnosticCode::NoqaUnknownCode);
+    }
+
+    #[test]
+    fn test_read_markdown_reads_the_same_codes_and_names_its_own_comment() {
+        // Given
+        let mut noqa = PendingNoqa::default();
+        let mut diagnostics = Diagnostics::default();
+
+        // When / Then
+        for text in [" noqa-ish", " a noqa", ""] {
+            noqa.read_markdown(text, None, &mut diagnostics);
+            assert!(noqa.is_empty(), "{text}");
+        }
+        noqa.read_markdown(" noqa: nope, link.broken-ref", None, &mut diagnostics);
+        assert_eq!(noqa.comments.len(), 1);
+        assert_eq!(
+            diagnostics[0].message,
+            "'nope' is not a diagnostic code, so this `% noqa:` suppresses nothing"
+        );
     }
 
     #[test]

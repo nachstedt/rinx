@@ -48,47 +48,47 @@ fn test_problems_in_a_directive_are_reported_where_they_stand() {
         (
             "a role in the content",
             "```{note}\nb\n\né {c}`d`\n```\n",
-            &[("markdown.unsupported", 4, 3)],
+            &[("interpreted.unknown-role", 4, 3)],
         ),
         (
             "a role in the title",
-            "```{admonition} é {c}`d`\nb\n```\n",
-            &[("markdown.unsupported", 1, 19)],
+            "~~~{admonition} é {c}`d`\nb\n~~~\n",
+            &[("interpreted.unknown-role", 1, 19)],
         ),
         (
             "a role in an option",
             "```{code-block} c\n:caption: é {d}`e`\nb\n```\n",
-            &[("markdown.unsupported", 2, 13)],
+            &[("interpreted.unknown-role", 2, 13)],
         ),
         (
             "a role in an option's folded value",
             "```{code-block} c\n---\ncaption: a\n  é {d}`e`\n---\nb\n```\n",
-            &[("markdown.unsupported", 4, 5)],
+            &[("interpreted.unknown-role", 4, 5)],
         ),
         (
             "roles behind an escape of a code and of a tab",
             "```{code-block} c\n:caption: \"\\x41 {a}`b` \\t {a}`b`\"\nb\n```\n",
             &[
-                ("markdown.unsupported", 2, 17),
-                ("markdown.unsupported", 2, 27),
+                ("interpreted.unknown-role", 2, 17),
+                ("interpreted.unknown-role", 2, 27),
             ],
         ),
         (
             "a role behind a doubled quote",
             "```{code-block} c\n:caption: 'it''s {a}`b`'\nb\n```\n",
-            &[("markdown.unsupported", 2, 18)],
+            &[("interpreted.unknown-role", 2, 18)],
         ),
         (
             "a role behind escaped quotes",
             "```{code-block} c\n:caption: \"a \\\"b\\\" {a}`b`\"\nb\n```\n",
-            &[("markdown.unsupported", 2, 20)],
+            &[("interpreted.unknown-role", 2, 20)],
         ),
         (
             "roles behind an escaped line ending and a line that goes on",
             "```{code-block} c\n---\ncaption: \"a\\n{a}`b` \\\n  {a}`b`\"\n---\nb\n```\n",
             &[
-                ("markdown.unsupported", 3, 14),
-                ("markdown.unsupported", 4, 3),
+                ("interpreted.unknown-role", 3, 14),
+                ("interpreted.unknown-role", 4, 3),
             ],
         ),
         (

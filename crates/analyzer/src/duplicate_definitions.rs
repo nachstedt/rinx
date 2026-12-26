@@ -61,7 +61,7 @@ pub(super) fn collect_duplicate_definition_diagnostics(
             DiagnosticCode::GlossaryDuplicateTerm,
             &|others| {
                 format!(
-                    "Glossary term '{}' is also defined in {others}, so :term: reaches neither; keep one definition.",
+                    "Glossary term '{}' is also defined in {others}, so a reference to it reaches neither; keep one definition.",
                     term.as_str()
                 )
             },

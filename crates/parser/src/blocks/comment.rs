@@ -94,9 +94,13 @@ const NOQA: &str = "noqa";
 /// narrowness: `.. noqa-ish` and `.. noqad` are *not* suppressions, so an
 /// author's prose comment cannot become one by accident.
 pub(super) fn parse_noqa_comment(line: &str) -> Option<NoqaComment> {
-    let trimmed = line.trim();
-    let rest = explicit_markup_text(trimmed)?;
-    let payload = match rest.strip_prefix(NOQA)? {
+    parse_noqa_text(explicit_markup_text(line.trim())?)
+}
+
+/// [`parse_noqa_comment`] for the `text` of a comment, without the markup that
+/// opens it.
+pub(super) fn parse_noqa_text(text: &str) -> Option<NoqaComment> {
+    let payload = match text.trim().strip_prefix(NOQA)? {
         // `.. noqa` on its own.
         "" => "",
         // `.. noqa: a, b` — the colon is required before a list.

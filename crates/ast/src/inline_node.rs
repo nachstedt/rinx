@@ -83,8 +83,6 @@ pub enum RoleRefusal {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum UnsupportedMarkdown {
-    /// `` {name}`text` ``.
-    Role,
     /// A link to a page, a file, a label or an inventory.
     ProjectLink,
 }

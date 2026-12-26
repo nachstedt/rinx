@@ -171,7 +171,7 @@ tabs are expanded by column, so another indentation can.
 `InlineNode::RefusedRole` already does.
 
 What is recognised but not implemented (a footnote, and until the roadmap gets
-there roles, front matter, targets and links into the project) is
+there targets and links into the project) is
 shown as written as well: a block as `Directive::RefusedSource`, a piece of a
 text as `InlineNode::RefusedRole`. Footnotes have a diagnostic code of their own,
 `footnote.unsupported`, the others share `markdown.unsupported` for as long as
@@ -555,8 +555,9 @@ refused field is reported and left out rather than failing.
   `RSTParser.decorate`, which MyST-Parser does not go through. They do not
   reach an `{eval-rst}` either.
 - **`% noqa: code`** is `.. noqa: code`: same codes, same scope, the next
-  block. MyST-Parser joins adjacent comment lines into one; each is read on its
-  own here.
+  block, or the link definition directly below, which is no block. MyST-Parser
+  joins adjacent comment lines into one; each is read on its own here. An HTML
+  comment suppresses nothing: it is raw HTML, which the page keeps.
 - **There is no default role.** Single backquotes are code. `default_role`
   affects only `{eval-rst}`.
 - **What rinx lacks in RST it lacks here.** A footnote is recognised, since
