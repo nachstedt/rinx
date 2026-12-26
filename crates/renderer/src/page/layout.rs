@@ -54,6 +54,9 @@ pub struct PageMeta<'a> {
     /// template (see [`search_context`]). Filled in by
     /// [`Self::with_navigation`] from [`ProjectIndex::search`].
     pub has_search: bool,
+    /// How many sets of tabs that switch together the body has. With any,
+    /// `tabs` is available to the template (see [`tabs_context`]).
+    pub synced_tab_sets: usize,
     /// The previous and next pages in reading order, for the template's
     /// page-relation links. Both `None` for a page no toctree reaches.
     pub previous: Option<PageLink>,
@@ -117,6 +120,11 @@ pub fn render_page(
     } else {
         minijinja::Value::UNDEFINED
     };
+    let tabs = if meta.synced_tab_sets > 0 {
+        tabs_context(meta.doc_path)
+    } else {
+        minijinja::Value::UNDEFINED
+    };
     let version_switcher = version_switcher_context(config, meta.doc_path);
     let nav_tree: Vec<&ResolvedNavEntry> = meta
         .nav_groups
@@ -145,6 +153,7 @@ pub fn render_page(
         next => Serde(&meta.next),
         version_switcher => version_switcher,
         search => search,
+        tabs => tabs,
     };
     tmpl.render(ctx).context("Failed to render template")
 }
@@ -174,6 +183,17 @@ pub(super) fn site_root(doc_path: &str) -> String {
         "./".to_string()
     } else {
         route
+    }
+}
+
+/// The name `rinx_site` copies the script for the tabs under, at the site root.
+const TABS_SCRIPT: &str = "tabs.js";
+
+/// What the template needs to switch all sets of tabs on the page at
+/// `doc_path` together: where the script is.
+fn tabs_context(doc_path: &str) -> minijinja::Value {
+    minijinja::context! {
+        script => minijinja::Value::from_safe_string(css_relative_path(doc_path, TABS_SCRIPT)),
     }
 }
 

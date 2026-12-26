@@ -45,5 +45,6 @@ exports_files([
     "templates/default_config.toml",
     "assets/default.css",
     "assets/search.js",
+    "assets/tabs.js",
     "assets/version_switcher.js",
 ])

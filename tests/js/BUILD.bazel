@@ -7,10 +7,11 @@ only; and assets/ cannot become a package without breaking the
 
   bazel test //tests/js:all
 
-What needs a browser is in search_browser.mjs, which no Bazel test can run, as
-Chrome comes from the machine:
+What needs a browser is in search_browser.mjs and tabs_browser.mjs, which no Bazel
+test can run, as Chrome comes from the machine:
 
   tests/test_search_browser.sh
+  tests/test_tabs_browser.sh
 """
 
 load("@aspect_rules_js//js:defs.bzl", "js_binary", "js_test")
@@ -22,6 +23,13 @@ genrule(
     name = "search_js",
     srcs = ["//:assets/search.js"],
     outs = ["search.js"],
+    cmd = "cp $< $@",
+)
+
+genrule(
+    name = "tabs_js",
+    srcs = ["//:assets/tabs.js"],
+    outs = ["tabs.js"],
     cmd = "cp $< $@",
 )
 
@@ -42,6 +50,13 @@ js_test(
 )
 
 js_test(
+    name = "tabs_test",
+    data = [":tabs_js"],
+    size = "small",
+    entry_point = "tabs.test.js",
+)
+
+js_test(
     name = "version_switcher_test",
     data = [":version_switcher_js"],
     size = "small",
@@ -56,9 +71,29 @@ js_test(
     entry_point = "chrome.test.mjs",
 )
 
+js_test(
+    name = "site_server_test",
+    data = ["site_server.mjs"],
+    size = "small",
+    entry_point = "site_server.test.mjs",
+)
+
 js_binary(
     name = "search_browser",
     testonly = True,
-    data = ["chrome.mjs"],
+    data = [
+        "chrome.mjs",
+        "site_server.mjs",
+    ],
     entry_point = "search_browser.mjs",
+)
+
+js_binary(
+    name = "tabs_browser",
+    testonly = True,
+    data = [
+        "chrome.mjs",
+        "site_server.mjs",
+    ],
+    entry_point = "tabs_browser.mjs",
 )

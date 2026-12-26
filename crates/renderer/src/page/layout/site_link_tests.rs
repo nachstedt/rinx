@@ -180,6 +180,36 @@ fn config_with_switcher(json_url: &str) -> SiteConfig {
 }
 
 #[test]
+fn test_tabs_context_points_at_the_script_relative_to_the_page() {
+    // Given
+    let script = |doc_path| {
+        let context = tabs_context(doc_path);
+        context.get_attr("script").unwrap().to_string()
+    };
+
+    // When / Then
+    assert_eq!(script("index.rst"), "tabs.js");
+    assert_eq!(script("docs/guide/intro.rst"), "../../tabs.js");
+}
+
+#[test]
+fn test_render_page_defines_tabs_only_for_a_page_with_tabs() {
+    // Given
+    let template = "{% if tabs is defined %}{{ tabs.script }}{% endif %}";
+    let shown = |synced_tab_sets| {
+        let meta = PageMeta {
+            synced_tab_sets,
+            ..PageMeta::default()
+        };
+        render_page("", template, &SiteConfig::default(), &meta).unwrap()
+    };
+
+    // When / Then
+    assert_eq!(shown(0), "");
+    assert_eq!(shown(1), "tabs.js");
+}
+
+#[test]
 fn test_version_switcher_context_is_absent_without_config() {
     // Given
     let config = SiteConfig::default();

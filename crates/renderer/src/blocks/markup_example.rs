@@ -18,6 +18,10 @@
 //! </div>
 //! ```
 //!
+//! `assets/tabs.js` chooses the same `data-sync-id` in all sets of a
+//! `data-sync-group`. The page loads it only if [`RenderCtx::synced_tab_sets`]
+//! counts a set.
+//!
 //! The set has a name for screen readers, as sphinx-design's has not. It is the
 //! only element around both radio buttons, so the group holds the sources too, as
 //! a `<fieldset>` would: an element around the buttons alone would part them from
@@ -32,8 +36,8 @@ use crate::RenderCtx;
 use super::code_block::{render_caption, render_code_block_directive};
 use super::rst_example::{open_example, render_result};
 
-/// What the tabs of all examples have in common, for a script to switch them
-/// together.
+/// What the tabs of all examples have in common, by which `assets/tabs.js`
+/// switches them together.
 const SYNC_GROUP: &str = "markup";
 
 /// What a screen reader calls the choice between the tabs.
@@ -56,6 +60,7 @@ pub(super) fn render_markup_example(
     );
     render_caption(html, example.caption.as_deref(), number, ctx);
 
+    ctx.synced_tab_sets += 1;
     // Radio buttons of one name exclude each other over the whole page.
     let set = ctx.id_allocator.allocate_numbered("sd-tab-set");
     let _ = writeln!(
@@ -142,6 +147,20 @@ mod tests {
 
     fn html_of_example(example: MarkupExample) -> String {
         html_of(&Directive::MarkupExample(Box::new(example)))
+    }
+
+    #[test]
+    fn test_the_sets_of_tabs_on_a_page_are_counted() {
+        // Given
+        let example = || Node::directive(Directive::MarkupExample(Box::new(example())));
+        let sets = |nodes| {
+            let document = rinx_ast::Document::new("a.rst".to_string(), nodes);
+            crate::render(&document, &ProjectIndex::default(), "a.rst").synced_tab_sets
+        };
+
+        // When / Then
+        assert_eq!(sets(vec![Node::paragraph(text("No tabs."))]), 0);
+        assert_eq!(sets(vec![example(), example()]), 2);
     }
 
     #[test]

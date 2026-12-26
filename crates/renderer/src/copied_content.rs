@@ -77,6 +77,7 @@ pub(crate) fn report_unshown(nodes: &[Node], ctx: &mut RenderCtx<'_>) {
     });
     let page_ids = std::mem::take(ctx.id_allocator);
     let page_diagrams = ctx.diagram_sources.len();
+    let page_tab_sets = ctx.synced_tab_sets;
     // A template is missed where an entity is shown through it.
     let page_template_errors = ctx.entity_template_errors.len();
 
@@ -84,6 +85,7 @@ pub(crate) fn report_unshown(nodes: &[Node], ctx: &mut RenderCtx<'_>) {
 
     ctx.entity_template_errors.truncate(page_template_errors);
     ctx.diagram_sources.truncate(page_diagrams);
+    ctx.synced_tab_sets = page_tab_sets;
     *ctx.id_allocator = page_ids;
     ctx.copied = outer;
 }
@@ -413,6 +415,16 @@ mod tests {
 .. uml::
 
    a -> b
+
+.. markup-example::
+
+   .. rst-example::
+
+      a
+
+   .. myst-example::
+
+      a
 ";
         let nodes = rinx_parser::parse("reqs.rst", source, &rinx_parser::ParseCtx::default())
             .document
@@ -428,6 +440,7 @@ mod tests {
             assert_eq!(ctx.highlight_language, ResolvedLanguage::default());
             assert!(!ctx.highlight_force);
             assert!(ctx.diagram_sources.is_empty());
+            assert_eq!(ctx.synced_tab_sets, 0);
             assert_eq!(ctx.id_allocator.allocate("own"), "own");
         });
     }

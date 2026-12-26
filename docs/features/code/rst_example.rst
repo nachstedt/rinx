@@ -102,6 +102,10 @@ The caption, ``:name:``, ``:class:`` and ``:output-prefix:`` belong on the
 ``markup-example``, and ``:emphasize-lines:``, ``:dedent:`` and ``:force:`` on the
 source they act on.
 
+A reader who chooses a format sees all examples in it, and on the next page too:
+the browser remembers the choice. This takes a small script, which a custom template
+has to :ref:`load <tabs-in-templates>`. Without it, each example switches by itself.
+
 With ``:no-result:`` you see the sources alone. rinx does not read them then, so
 they can hold what no example can, such as a section title:
 

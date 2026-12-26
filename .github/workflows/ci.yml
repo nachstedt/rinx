@@ -338,6 +338,10 @@ jobs:
       timeout-minutes: 10
       run: ./tests/test_search_browser.sh
 
+    - name: Run tabs browser test
+      timeout-minutes: 10
+      run: ./tests/test_tabs_browser.sh
+
     - name: Run search cache firewall test
       run: ./tests/test_search_cache_firewall.sh
 

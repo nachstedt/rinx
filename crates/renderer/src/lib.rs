@@ -85,7 +85,7 @@ use rinx_scope::DocumentScopes;
 /// that failed to resolve against the [`ProjectIndex`], any domain-object
 /// references that resolved only via an object-type fallback, and any
 /// equations the math backend rejected.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct RenderOutput {
     pub html: String,
     pub broken_links: Vec<BrokenLink>,
@@ -120,6 +120,9 @@ pub struct RenderOutput {
     /// not to read as it stands (see [`raw_markup`]), and with the headings
     /// that only the search reads, if there is any of either.
     pub(crate) marked_html: Option<String>,
+    /// How many sets of tabs [`Self::html`] has that a script switches
+    /// together: a page with none needs no such script.
+    pub synced_tab_sets: usize,
 }
 
 /// Shared rendering state threaded through the node traversal.
@@ -269,6 +272,8 @@ pub(crate) struct RenderCtx<'a> {
     pub search_headings: Vec<(usize, String)>,
     /// How many pieces of raw HTML [`raw_markup::write_raw_html`] has marked.
     pub marked_pieces: usize,
+    /// How many sets of tabs were written that a script switches together.
+    pub synced_tab_sets: usize,
     /// `numfig`'s settings and this page's caption numbers.
     pub numbering: &'a numbering::Numbering<'a>,
     /// The names every domain object on the page is qualified to, and the
@@ -551,12 +556,14 @@ pub fn render_with_page_assets(
         unsearched: &mut unsearched,
         search_headings: Vec::new(),
         marked_pieces: 0,
+        synced_tab_sets: 0,
         scopes,
         places: &places,
     };
 
     render_nodes(&mut html, &doc.nodes, &mut ctx);
     let marked = ctx.marked_pieces > 0;
+    let synced_tab_sets = ctx.synced_tab_sets;
     let marked_html = (index.search && (marked || !ctx.search_headings.is_empty()))
         .then(|| with_insertions(&html, &ctx.search_headings));
     let html = if marked {
@@ -578,6 +585,7 @@ pub fn render_with_page_assets(
         entity_template_errors,
         unsearched,
         marked_html,
+        synced_tab_sets,
     }
 }
 

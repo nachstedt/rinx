@@ -57,6 +57,19 @@ fi
     )
     return svg_dir
 
+def _copy_to_site_root(ctx, file, name, mnemonic):
+    """Copies `file` to the site's root as `name` and returns the copy."""
+    copy = ctx.actions.declare_file(ctx.label.name + "_site_out/" + name)
+    ctx.actions.run_shell(
+        command = "cp \"$1\" \"$2\"",
+        arguments = [file.path, copy.path],
+        inputs = [file],
+        outputs = [copy],
+        mnemonic = mnemonic,
+        progress_message = "Copying " + name,
+    )
+    return copy
+
 # Copies (source, destination-relative-to-$OUT) argument pairs into $OUT, the
 # tail both bundling actions share.
 _COPY_PAIRS = """
@@ -540,44 +553,19 @@ mkdir -p "$OUT"
     final_outputs.append(validation_sentinel)
 
     # ── Phase 5: Copy CSS ─────────────────────────────────────────────────────
-    css_out = ctx.actions.declare_file(ctx.label.name + "_site_out/default.css")
-    ctx.actions.run_shell(
-        command = "cp \"$1\" \"$2\"",
-        arguments = [css_file.path, css_out.path],
-        inputs = [css_file],
-        outputs = [css_out],
-        mnemonic = "RinxCopyCSS",
-        progress_message = "Copying default.css",
-    )
-    final_outputs.append(css_out)
+    final_outputs.append(_copy_to_site_root(ctx, css_file, "default.css", "RinxCopyCSS"))
 
-    # The default template's version switcher, beside the stylesheet. Copied
-    # whether or not the config asks for a switcher: the rule cannot read the
-    # config, and a page that does not load it never fetches it.
-    switcher_js = ctx.file._version_switcher_js
-    switcher_out = ctx.actions.declare_file(ctx.label.name + "_site_out/version_switcher.js")
-    ctx.actions.run_shell(
-        command = "cp \"$1\" \"$2\"",
-        arguments = [switcher_js.path, switcher_out.path],
-        inputs = [switcher_js],
-        outputs = [switcher_out],
-        mnemonic = "RinxCopyVersionSwitcher",
-        progress_message = "Copying version_switcher.js",
-    )
-    final_outputs.append(switcher_out)
+    # The default template's version switcher and the script for its tabs, beside
+    # the stylesheet. Copied whether or not a page needs them: the rule can read
+    # neither the config nor a page, and a page that does not load one never
+    # fetches it.
+    final_outputs += [
+        _copy_to_site_root(ctx, ctx.file._version_switcher_js, "version_switcher.js", "RinxCopyVersionSwitcher"),
+        _copy_to_site_root(ctx, ctx.file._tabs_js, "tabs.js", "RinxCopyTabs"),
+    ]
 
     if ctx.attr.search:
-        search_js = ctx.file._search_js
-        search_js_out = ctx.actions.declare_file(ctx.label.name + "_site_out/search.js")
-        ctx.actions.run_shell(
-            command = "cp \"$1\" \"$2\"",
-            arguments = [search_js.path, search_js_out.path],
-            inputs = [search_js],
-            outputs = [search_js_out],
-            mnemonic = "RinxCopySearch",
-            progress_message = "Copying search.js",
-        )
-        final_outputs.append(search_js_out)
+        final_outputs.append(_copy_to_site_root(ctx, ctx.file._search_js, "search.js", "RinxCopySearch"))
 
     # ── The language server's manifest ───────────────────────────────────────
     # Everything the server needs to read this site's documents as the build
@@ -709,6 +697,10 @@ rinx_site = rule(
         "_search_js": attr.label(
             allow_single_file = [".js"],
             default = Label("//:assets/search.js"),
+        ),
+        "_tabs_js": attr.label(
+            allow_single_file = [".js"],
+            default = Label("//:assets/tabs.js"),
         ),
         "_version_switcher_js": attr.label(
             allow_single_file = [".js"],

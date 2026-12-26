@@ -89,7 +89,8 @@ incompatible ways.
   reStructuredText as its source and as what it renders to, also under
   sphinx-toolbox's name `.. rest-example::`, and `.. myst-example::` for Markdown.
   `.. markup-example::` holds one of each and shows them in tabs, with the result once
-  below. It warns when the two give different results.
+  below. It warns when the two give different results. Choosing a format switches all
+  examples and is remembered; a custom template has to load `tabs.script` for that.
 - `list.bullet-no-blank-line`, `list.option-no-blank-line`,
   `list.definition-no-blank-line` and `list.field-no-blank-line` warn when a
   bullet, option, definition or field list ends without a blank line, as

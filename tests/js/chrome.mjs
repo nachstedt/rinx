@@ -11,6 +11,8 @@ const POLL_MS = 20;
 
 const CTRL = 2;
 const KEYS = {
+  ArrowLeft: { code: "ArrowLeft", windowsVirtualKeyCode: 37 },
+  ArrowRight: { code: "ArrowRight", windowsVirtualKeyCode: 39 },
   Enter: { code: "Enter", windowsVirtualKeyCode: 13, text: "\r" },
   "Control+k": { key: "k", code: "KeyK", windowsVirtualKeyCode: 75, modifiers: CTRL },
 };
@@ -71,6 +73,24 @@ class Tab {
     await this.send("Input.dispatchKeyEvent", { ...event, type: "keyUp", text: undefined });
   }
 
+  // Clicks the middle of the element a selector finds, which must be in view.
+  async click(selector) {
+    const { x, y } = await this.evaluate(`(() => {
+      const { x, y, width, height } = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();
+      return { x: x + width / 2, y: y + height / 2 };
+    })()`);
+    const event = { x, y, button: "left", clickCount: 1 };
+    await this.send("Input.dispatchMouseEvent", { ...event, type: "mousePressed" });
+    await this.send("Input.dispatchMouseEvent", { ...event, type: "mouseReleased" });
+  }
+
+  // Goes to a page and waits until it is loaded.
+  async goTo(url) {
+    await this.evaluate("window.isLeft = true");
+    await this.send("Page.navigate", { url });
+    await this.waitFor(`!window.isLeft && document.readyState === "complete"`);
+  }
+
   // Puts text where the focus is, as typing it does.
   type(text) {
     return this.send("Input.insertText", { text });
@@ -85,7 +105,7 @@ export class Browser {
   // Starts the Chrome at `executable`, with a profile of its own.
   static async launch(executable, timeout = START_TIMEOUT_MS) {
     const browser = new Browser();
-    browser.profile = await mkdtemp(join(tmpdir(), "rinx-search-"));
+    browser.profile = await mkdtemp(join(tmpdir(), "rinx-browser-"));
     browser.process = spawn(
       executable,
       [
@@ -176,15 +196,16 @@ export class Browser {
     });
   }
 
-  // Opens a page in a tab of its own and waits until it is loaded.
-  async open(url) {
+  // Opens a page in a tab of its own and waits until it is loaded. With
+  // `scripts: false` it is a browser with scripts turned off.
+  async open(url, { scripts = true } = {}) {
     const { targetId } = await this.send("Target.createTarget", { url: "about:blank" });
     const { sessionId } = await this.send("Target.attachToTarget", { targetId, flatten: true });
     const tab = new Tab(this, sessionId);
     this.#tabs.set(sessionId, tab);
     await tab.send("Runtime.enable");
-    await tab.send("Page.navigate", { url });
-    await tab.waitFor(`location.href !== "about:blank" && document.readyState === "complete"`);
+    await tab.send("Emulation.setScriptExecutionDisabled", { value: !scripts });
+    await tab.goTo(url);
     return tab;
   }
 

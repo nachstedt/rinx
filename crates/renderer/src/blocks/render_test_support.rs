@@ -122,6 +122,7 @@ pub(super) fn with_ctx_over<R>(
         unsearched: &mut std::collections::BTreeSet::new(),
         search_headings: Vec::new(),
         marked_pieces: 0,
+        synced_tab_sets: 0,
         scopes: std::rc::Rc::new(rinx_scope::DocumentScopes::of(nodes)),
         places: &crate::resolution::LinkPlaces::new(index, None),
     };

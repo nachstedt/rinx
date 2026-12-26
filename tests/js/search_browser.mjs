@@ -7,20 +7,13 @@
 // It names pages, titles and sentences of docs/features/. Where one was
 // reworded, name another.
 import assert from "node:assert/strict";
-import { createReadStream } from "node:fs";
-import { stat } from "node:fs/promises";
-import { createServer } from "node:http";
-import { extname, join } from "node:path";
+import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { pathToFileURL } from "node:url";
 import { Browser } from "./chrome.mjs";
+import { SiteServer } from "./site_server.mjs";
 
 const [chrome, site] = process.argv.slice(2);
-
-// Where the site is served: below a path, as on GitHub Pages, where Pagefind
-// would look for it at the root by itself.
-const PREFIX = "/rinx/v1/";
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
 
 const START = "docs/features/tables/tables.html";
 const IS_OPEN = `document.querySelector("dialog.search-dialog")?.open`;
@@ -30,35 +23,18 @@ const FIRST_ROW = `document.querySelector(".search-row")`;
 
 let browser;
 let server;
-// A part of the addresses the server does not find.
-let missing = null;
 
 before(async () => {
   browser = await Browser.launch(chrome);
-  server = createServer(async (request, response) => {
-    const { pathname } = new URL(request.url, "http://localhost");
-    const file = join(site, decodeURIComponent(pathname.slice(PREFIX.length)));
-    const isFound =
-      pathname.startsWith(PREFIX) &&
-      !(missing && pathname.includes(missing)) &&
-      (await stat(file).catch(() => null))?.isFile();
-    if (!isFound) {
-      response.writeHead(404).end();
-      return;
-    }
-    response.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" });
-    createReadStream(file).pipe(response);
-  });
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  server = await SiteServer.start(site);
 });
 
 after(async () => {
-  server?.closeAllConnections();
   server?.close();
   await browser?.close();
 });
 
-const fromServer = (page) => `http://127.0.0.1:${server.address().port}${PREFIX}${page}`;
+const fromServer = (page) => server.address(page);
 const fromDisk = (page) => pathToFileURL(join(site, page)).href;
 
 // Opens a page and types a query into the dialog Ctrl+K opens there.
@@ -120,8 +96,8 @@ describe("on a web server", () => {
 });
 
 describe("on a web server without _search/", () => {
-  before(() => (missing = "/_search/"));
-  after(() => (missing = null));
+  before(() => (server.missing = "/_search/"));
+  after(() => (server.missing = null));
   findsNames(fromServer);
 
   it("says that the full text is missing", async () => {

@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page_title %}{{ page_title }} — {% endif %}{{ project }}</title>
-  <link rel="stylesheet" href="{{ css_path }}">{% if version_switcher %}
+  <link rel="stylesheet" href="{{ css_path }}">{% if tabs %}
+  <script defer blocking="render" src="{{ tabs.script }}"></script>{% endif %}{% if version_switcher %}
   <script defer src="{{ version_switcher.script }}"></script>{% endif %}{% if search %}
   <script defer src="{{ search.script }}"></script>{% endif %}
 </head>
