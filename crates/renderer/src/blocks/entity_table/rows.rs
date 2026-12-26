@@ -87,7 +87,7 @@ fn sort_rows(
     selected.sort_by_cached_key(|(id, record)| {
         let subject = subject_for(id, record, index, schema);
         let value = subject.field(sort);
-        let missing = value == FieldValue::Missing;
+        let missing = *value == FieldValue::Missing;
         (missing, sort_key(&value), (*id).clone())
     });
 }
@@ -97,7 +97,7 @@ fn sort_key(value: &FieldValue) -> String {
     match value {
         FieldValue::Missing => String::new(),
         FieldValue::List(items) => items.join(", "),
-        other => other.as_text().unwrap_or_default(),
+        other => other.as_text().unwrap_or_default().into_owned(),
     }
 }
 
@@ -112,10 +112,10 @@ fn cell_for(column: &FieldName, subject: &EntitySubject<'_>) -> Cell {
     if column.as_str() == "title" {
         return Cell::Links(vec![subject.id.to_string()]);
     }
-    match subject.field(column) {
+    match subject.field(column).into_owned() {
         FieldValue::Missing => Cell::Text(String::new()),
         FieldValue::List(items) => links_or_text(items, subject),
-        other => Cell::Text(other.as_text().unwrap_or_default()),
+        other => Cell::Text(other.as_text().unwrap_or_default().into_owned()),
     }
 }
 

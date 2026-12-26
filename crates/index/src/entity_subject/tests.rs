@@ -95,7 +95,7 @@ fn field_of(entity_id: &str, field: &str) -> FieldValue {
         index: &index,
         schema: &schema,
     };
-    subject.field(&FieldName::new(field).unwrap())
+    subject.field(&FieldName::new(field).unwrap()).into_owned()
 }
 
 fn text(value: &str) -> FieldValue {
@@ -255,7 +255,7 @@ fn test_every_field_the_schema_declares_resolves_here() {
         "verified_by",
     ]
     .iter()
-    .filter(|name| subject.field(&FieldName::new(name).unwrap()) == FieldValue::Missing)
+    .filter(|name| *subject.field(&FieldName::new(name).unwrap()) == FieldValue::Missing)
     .map(|name| (*name).to_string())
     .collect();
 

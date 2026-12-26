@@ -30,6 +30,7 @@ mod assemble;
 mod context;
 mod error;
 mod expand;
+mod filter_budget;
 mod flow;
 mod node;
 mod sequence;

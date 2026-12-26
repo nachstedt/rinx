@@ -135,6 +135,23 @@ writes a table of 10,000 rows and 10 columns takes 1,300,000. The largest page o
 CPython has 0.24 MB, and what a page may become is limited to 8 MB. A page that
 goes beyond is reported as `jinja.render-error`.
 
+The templates of diagrams, entities and pages have the same limits, from
+`template_environment`, but for two: `scan` does not count the depth of their
+expressions, and they get 16,000,000 of fuel. That is up to two seconds in a
+release build, or 1 GB. What they write is not parsed again, and a diagram that
+compares each of 1,000 entities with all others takes 10,000,000. The page
+template belongs to the project, but a page needs far less than that, and one
+`format` with a huge width ended the build. In a diagram, `uml()` and
+`imports()` run on what is left of the importing diagram's fuel, or entities
+that import each other twice would double the work at each step. MiniJinja sees
+only what a function gives back, so ours pay for the rest themselves.
+`filter()` counts the fields it reads while it runs, since a price fixed before
+would be too high for `id == "REQ_1"` or too low for a list of 50,000 tags: a
+diagram may call it about 3,000 times over 10,000 entities. `need()` costs
+nothing extra, as it copies nothing. A diagram that runs out is reported as
+`uml.template-error`, an entity's template as any other failure of it, and a
+page's template fails the build.
+
 Fuel leaves some things open, and rinx bounds two of them:
 
 - **Writing out a value on the page.** It is charged once it is written, though

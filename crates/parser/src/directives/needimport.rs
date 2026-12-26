@@ -48,6 +48,7 @@
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
 use crate::directives::spec::{Arguments, DirectiveSpec};
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
 use rinx_ast::{
@@ -839,8 +840,8 @@ struct ImportedNeed<'a> {
 }
 
 impl FilterSubject for ImportedNeed<'_> {
-    fn field(&self, name: &FieldName) -> FieldValue {
-        match name.as_str() {
+    fn field(&self, name: &FieldName) -> Cow<'_, FieldValue> {
+        Cow::Owned(match name.as_str() {
             "id" => FieldValue::Text(self.need.id.as_deref().unwrap_or(self.key).to_string()),
             "type" => self
                 .need
@@ -855,7 +856,7 @@ impl FilterSubject for ImportedNeed<'_> {
             // The importing document, which is where the entity will live.
             "docname" => FieldValue::Text(self.ctx.doc_path.to_string()),
             other => self.declared_field(other),
-        }
+        })
     }
 }
 

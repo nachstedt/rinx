@@ -194,3 +194,16 @@ fn test_default_template_numbers_nesting_levels_as_sphinx_does() {
     );
     assert!(sidebar.contains("class=\"toctree-l2\""), "{sidebar}");
 }
+
+#[test]
+fn test_default_template_has_room_for_a_toctree_a_hundred_levels_deep() {
+    // Given
+    let page = nav_page("innermost", true, vec![]);
+    let nav_tree = (0..100).fold(page, |inner, _| nav_page("guide", false, vec![inner]));
+
+    // When
+    let sidebar = render_default_sidebar(uncaptioned(vec![nav_tree]));
+
+    // Then
+    assert!(sidebar.contains("innermost.html"));
+}

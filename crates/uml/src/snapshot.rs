@@ -16,13 +16,33 @@
 //! `:filter:` and a diagram's `filter()` resolve through — this module only
 //! records its answers so they outlive the borrow.
 
-use std::collections::BTreeMap;
+use std::borrow::Cow;
+use std::collections::{BTreeMap, BTreeSet};
+use std::sync::{Arc, OnceLock};
 
+use crate::filter_budget::FilterBudget;
 use minijinja::Value;
 use rinx_ast::{EntityId, entity_anchor};
 use rinx_entity::EntitySchema;
 use rinx_filter::{FieldName, FieldValue, FilterSubject};
 use rinx_index::{EntityRecord, EntitySubject, ProjectIndex, relative_doc_href};
+
+/// The names of fields, each kept once for all entities. A filter compares them
+/// for every entity it asks, and would mostly wait for the memory otherwise.
+#[derive(Default)]
+struct FieldNames(BTreeSet<Arc<str>>);
+
+impl FieldNames {
+    /// The one `name` that all entities share.
+    fn get(&mut self, name: &str) -> Arc<str> {
+        if let Some(known) = self.0.get(name) {
+            return Arc::clone(known);
+        }
+        let new: Arc<str> = name.into();
+        self.0.insert(Arc::clone(&new));
+        new
+    }
+}
 
 /// One entity's fields, resolved once and owned.
 ///
@@ -33,7 +53,7 @@ use rinx_index::{EntityRecord, EntitySubject, ProjectIndex, relative_doc_href};
 /// would produce a page pointing at an SVG nothing compiled.
 #[derive(Debug, Clone)]
 pub(crate) struct EntityFacts {
-    fields: BTreeMap<String, FieldValue>,
+    fields: BTreeMap<Arc<str>, FieldValue>,
 }
 
 impl EntityFacts {
@@ -42,7 +62,7 @@ impl EntityFacts {
         Value::from(
             self.fields
                 .iter()
-                .map(|(name, value)| (name.clone(), template_value(value)))
+                .map(|(name, value)| (name.to_string(), template_value(value)))
                 .collect::<BTreeMap<_, _>>(),
         )
     }
@@ -67,11 +87,10 @@ impl EntityFacts {
 /// A filter evaluates against the recorded answers, so a `filter()` in a
 /// diagram and a `:filter:` in a table select the same entities.
 impl FilterSubject for EntityFacts {
-    fn field(&self, name: &FieldName) -> FieldValue {
+    fn field(&self, name: &FieldName) -> Cow<'_, FieldValue> {
         self.fields
             .get(name.as_str())
-            .cloned()
-            .unwrap_or(FieldValue::Missing)
+            .map_or(Cow::Owned(FieldValue::Missing), Cow::Borrowed)
     }
 }
 
@@ -87,18 +106,24 @@ pub(crate) struct Snapshot {
     outgoing: BTreeMap<String, BTreeMap<String, Vec<String>>>,
     /// The page doing the linking, so an href is relative to it.
     doc_path: String,
+    /// [`Self::all`], which every imported diagram asks for again.
+    all: OnceLock<Value>,
 }
 
 impl Snapshot {
     /// Materializes the whole entity graph as templates see it.
     pub(crate) fn build(index: &ProjectIndex, schema: &EntitySchema, doc_path: &str) -> Self {
+        let mut names = FieldNames::default();
         let mut entities = BTreeMap::new();
         let mut doc_paths = BTreeMap::new();
         let mut umls = BTreeMap::new();
         let mut outgoing = BTreeMap::new();
 
         for (id, record) in &index.entities {
-            entities.insert(id.to_string(), facts_of(id, record, index, schema));
+            entities.insert(
+                id.to_string(),
+                facts_of(id, record, index, schema, &mut names),
+            );
             doc_paths.insert(id.to_string(), record.doc_path.clone());
             umls.insert(id.to_string(), record.uml.clone());
             outgoing.insert(id.to_string(), targets_of(id, record, index));
@@ -110,6 +135,7 @@ impl Snapshot {
             umls,
             outgoing,
             doc_path: doc_path.to_string(),
+            all: OnceLock::new(),
         }
     }
 
@@ -120,17 +146,22 @@ impl Snapshot {
 
     /// One entity's fields, as a template value.
     pub(crate) fn entity(&self, id: &str) -> Option<Value> {
-        self.entities.get(id).map(EntityFacts::template_value)
+        // The one that `needs` holds, so that asking again copies nothing.
+        self.contains(id)
+            .then(|| self.all().get_item(&Value::from(id)).unwrap_or_default())
     }
 
     /// Every entity, by id — what the bare `needs` name is bound to.
     pub(crate) fn all(&self) -> Value {
-        Value::from(
-            self.entities
-                .iter()
-                .map(|(id, facts)| (id.clone(), facts.template_value()))
-                .collect::<BTreeMap<_, _>>(),
-        )
+        let all = self.all.get_or_init(|| {
+            Value::from(
+                self.entities
+                    .iter()
+                    .map(|(id, facts)| (id.clone(), facts.template_value()))
+                    .collect::<BTreeMap<_, _>>(),
+            )
+        });
+        all.clone()
     }
 
     /// Every entity's id, in id order — what a flowchart with no `:filter:`
@@ -153,6 +184,22 @@ impl Snapshot {
             .iter()
             .filter(|(_, facts)| filter.matches(*facts))
             .map(|(id, _)| id)
+            .collect()
+    }
+
+    /// [`Self::matching`] for a filter that a template asks, which stops once
+    /// `budget` is spent.
+    pub(crate) fn matching_within(
+        &self,
+        filter: &rinx_filter::Expr,
+        budget: &FilterBudget,
+    ) -> Vec<&String> {
+        self.entities
+            .iter()
+            .take_while(|_| budget.take_entity())
+            .filter(|(_, facts)| filter.matches(&budget.metered(*facts)))
+            .map(|(id, _)| id)
+            .inspect(|id| budget.take_match(id))
             .collect()
     }
 
@@ -251,6 +298,7 @@ fn facts_of(
     record: &EntityRecord,
     index: &ProjectIndex,
     schema: &EntitySchema,
+    shared: &mut FieldNames,
 ) -> EntityFacts {
     let subject = EntitySubject {
         id,
@@ -279,7 +327,7 @@ fn facts_of(
             // either, so there is nothing a template could do with it.
             continue;
         };
-        fields.insert(name, subject.field(&field));
+        fields.insert(shared.get(&name), subject.field(&field).into_owned());
     }
 
     EntityFacts { fields }

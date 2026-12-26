@@ -1387,7 +1387,9 @@ diagnostic_codes! {
     /// A template that is not valid Jinja, or whose evaluation failed. The
     /// diagram is left out rather than compiled from half-expanded text, which
     /// would fail in `PlantUML` with a message about a construct the author
-    /// never wrote.
+    /// never wrote. A template that takes too much work or memory fails too. If
+    /// it calls `filter()` in a loop, call it once before the loop, or read the
+    /// links of an entity from `need(id)`.
     UmlTemplateError => "uml.template-error",
     /// A template asking for an entity no document declares. Reported while
     /// rendering, because only then is the whole project's entity graph known.

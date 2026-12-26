@@ -232,6 +232,9 @@ incompatible ways.
   is undefined. So is a key to `format` with other than ASCII characters, as in
   `'%(é)s'|format(…)`, which ended the build too, also in the template of a page, a
   diagram or an entity.
+- The template of a diagram, an entity or a page that needs too much work or memory
+  is reported, such as nested loops over `range(9999)` or `'%9999999999999s'|format(1)`.
+  Before, the build or the language server ran without end or ended.
 - On a page with `jinja = True`, `{% include %}` and its relatives find a file whose
   name stands on the next line or right behind the keyword.
 - A `.. toctree::` inside another block, such as an admonition or a grid card,

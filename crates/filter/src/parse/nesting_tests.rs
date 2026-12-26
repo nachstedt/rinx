@@ -1,6 +1,8 @@
 //! Filters nested, or going on, without end: this parser runs on every
 //! keystroke of the live-preview path, so neither may exhaust the stack.
 
+use std::borrow::Cow;
+
 use super::*;
 use crate::eval::FilterSubject;
 use crate::value::FieldValue;
@@ -12,8 +14,8 @@ const MANY: usize = 100_000;
 struct Names;
 
 impl FilterSubject for Names {
-    fn field(&self, name: &FieldName) -> FieldValue {
-        FieldValue::Text(name.as_str().to_string())
+    fn field(&self, name: &FieldName) -> Cow<'_, FieldValue> {
+        Cow::Owned(FieldValue::Text(name.as_str().to_string()))
     }
 }
 

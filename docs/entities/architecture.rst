@@ -63,6 +63,11 @@ What a diagram can ask for
    * - ``imports(id, relation)``
      - The diagrams of all entities that this one leads to.
 
+A template that takes too much work or memory is reported, and draws nothing. In a
+project with thousands of entities, do not call ``filter()`` for each of them: call it
+once before the loop, or read the links of an entity from its fields, such as
+``need(id).verified_by``.
+
 .. markup-example::
 
    .. rst-example::
