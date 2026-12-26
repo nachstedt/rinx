@@ -78,7 +78,7 @@ fn is_domain_label(label: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::Syntax;
+    use crate::Options;
     use crate::definitions::LinkDefinitions;
     use crate::inlines::test_support::read as outline;
 
@@ -95,7 +95,7 @@ mod tests {
     fn test_read_notes_a_refused_url() {
         // Given
         let definitions = LinkDefinitions::default();
-        let mut state = State::new("é<JavaScript:a>", &definitions, Syntax::MYST);
+        let mut state = State::new("é<JavaScript:a>", &definitions, &Options::myst(1));
         state.push_text(2);
 
         // When

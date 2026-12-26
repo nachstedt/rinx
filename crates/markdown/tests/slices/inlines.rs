@@ -21,8 +21,8 @@ impl Source<'_> {
                 text,
                 &self.definitions,
                 &Options {
-                    nesting_left,
                     syntax: self.syntax,
+                    ..Options::myst(nesting_left)
                 },
             );
             // Markers that lost their effect are in no node.
@@ -90,6 +90,7 @@ impl Source<'_> {
                 let marker = "`".repeat(code.marker);
                 self.check_ends(span, &marker, &marker);
             }
+            InlineKind::Substitution(_) => self.check_ends(span, "{{", "}}"),
             InlineKind::Math(math) => {
                 let marker = if math.is_display { "$$" } else { "$" };
                 self.check_ends(span, marker, marker);

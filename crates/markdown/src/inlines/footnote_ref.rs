@@ -41,7 +41,7 @@ pub(super) fn label_end(state: &mut State, at: usize) -> Option<usize> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{LinkDefinitions, Syntax};
+    use crate::{LinkDefinitions, Options};
 
     #[test]
     fn test_label_end_is_the_first_bracket() {
@@ -62,8 +62,8 @@ mod tests {
 
         for (source, expected) in cases {
             // When
-            let mut state = State::new(source, &definitions, Syntax::MYST);
-            let mut commonmark = State::new(source, &definitions, Syntax::COMMONMARK);
+            let mut state = State::new(source, &definitions, &Options::myst(1));
+            let mut commonmark = State::new(source, &definitions, &Options::commonmark(1));
 
             // Then
             assert_eq!(label_end(&mut state, 0), expected, "{source:?}");

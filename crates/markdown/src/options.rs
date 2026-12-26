@@ -18,6 +18,8 @@ pub struct Options {
     pub nesting_left: usize,
     /// What is read.
     pub syntax: Syntax,
+    /// What stands twice on either side of a substitution, if those are read.
+    pub substitution: SubstitutionDelimiters,
 }
 
 impl Options {
@@ -27,6 +29,7 @@ impl Options {
         Self {
             nesting_left,
             syntax: Syntax::COMMONMARK,
+            substitution: SubstitutionDelimiters::BRACES,
         }
     }
 
@@ -36,7 +39,37 @@ impl Options {
         Self {
             nesting_left,
             syntax: Syntax::MYST,
+            substitution: SubstitutionDelimiters::BRACES,
         }
+    }
+}
+
+/// The characters of which two stand on either side of a substitution: `{` and
+/// `}` for `{{ name }}`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SubstitutionDelimiters {
+    /// The one before it.
+    pub open: char,
+    /// The one behind it, which may be the same.
+    pub close: char,
+}
+
+impl SubstitutionDelimiters {
+    /// Those of MyST-Parser unless it is told otherwise.
+    pub const BRACES: Self = Self {
+        open: '{',
+        close: '}',
+    };
+
+    /// Each of them twice, as they are written.
+    pub(crate) fn doubled(self) -> [String; 2] {
+        [self.open, self.close].map(|delimiter| [delimiter; 2].iter().collect())
+    }
+}
+
+impl Default for SubstitutionDelimiters {
+    fn default() -> Self {
+        Self::BRACES
     }
 }
 
@@ -140,11 +173,15 @@ pub enum Feature {
     GfmProtocol,
     /// `me@example.org`, as GitHub reads it.
     GfmEmail,
+    /// `{{ name }}` alone on a line.
+    SubstitutionBlock,
+    /// `{{ name }}` within a text.
+    SubstitutionInline,
 }
 
 impl Feature {
     /// Every feature.
-    pub const ALL: [Self; 47] = [
+    pub const ALL: [Self; 49] = [
         Self::IndentedCode,
         Self::Fence,
         Self::BlockQuote,
@@ -192,6 +229,8 @@ impl Feature {
         Self::GfmWww,
         Self::GfmProtocol,
         Self::GfmEmail,
+        Self::SubstitutionBlock,
+        Self::SubstitutionInline,
     ];
 
     /// The one with this [`name`](Self::name).
@@ -276,6 +315,8 @@ impl Feature {
             Self::GfmWww => "gfm_autolink_www",
             Self::GfmProtocol => "gfm_autolink_protocol",
             Self::GfmEmail => "gfm_autolink_email",
+            Self::SubstitutionBlock => "substitution_block",
+            Self::SubstitutionInline => "substitution_inline",
         }
     }
 

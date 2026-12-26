@@ -4,3 +4,7 @@
 [myst]
 # Headings of the first two levels have a name for links: [](#what-you-do).
 heading_anchors = 2
+
+# What {{ team }} stands for, on a page with the extension `substitution`.
+[myst.substitutions]
+team = "**Team B**"

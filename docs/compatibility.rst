@@ -989,7 +989,7 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
        - Under ``myst`` are the settings of the page: see
          :ref:`parser-config`. Of a list with a wrong name, the others apply.
          Sphinx reports it and ignores the whole list.
-       - The keys ``substitutions`` and ``html_meta`` are reported.
+       - The key ``html_meta`` is reported.
        - Front matter that is no valid YAML is shown as you wrote it. Sphinx
          leaves it out.
        - The YAML is read as YAML 1.2, with the values of YAML 1.1. A few things
@@ -1031,12 +1031,25 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
      - 🔶
      - - ``alert``, ``amsmath``, ``colon_fence``, ``deflist``, ``dollarmath``,
          ``gfm_autolink``, ``linkify``, ``replacements``, ``smartquotes``,
-         ``strikethrough`` and ``tasklist``. Any other is refused with the reason.
+         ``strikethrough``, ``substitution`` and ``tasklist``. Any other is refused with
+         the reason.
        - Content between colons may start with ``---``, a line or a heading.
          Sphinx takes it for front matter and leaves it out.
        - ``strikethrough`` gives no warning. Sphinx warns at each struck text
          that only HTML shows it, and puts the warning into the id of a heading.
        - ``smartquotes`` leaves an address in an autolink as written.
+       - ``substitution`` evaluates expressions with MiniJinja, which has most of the
+         filters and tests of Jinja. ``tojson``, ``urlencode``, ``center``,
+         ``wordwrap``, ``xmlattr`` and a few others are missing, and ``truncate``
+         takes its options by name. ``*`` repeats a text but no list, and an
+         expression has at most 1,000 characters. ``strftime`` writes English
+         names. Of ``env`` there are ``docname`` and ``metadata``, the latter for the page itself.
+       - What cannot be put in place is shown as written. Sphinx leaves it out.
+       - A directive that a substitution puts into a sentence ends the paragraph,
+         as it does in a browser with Sphinx' page. In a heading or in emphasis it
+         is refused.
+       - The description of an image shows the text of a substitution in it. Sphinx
+         leaves it out.
        - A link to an equation shows the text it has. Sphinx shows the number.
        - Of the environments of ``amsmath``, ``alignat``, ``flalign``, ``eqnarray`` and
          the matrices with a ``*`` are shown as LaTeX, with a warning, as in

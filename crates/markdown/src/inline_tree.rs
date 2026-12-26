@@ -51,6 +51,9 @@ pub enum InlineKind<'a> {
     Code(Code),
     /// `$x$` or `$$x$$`.
     Math(InlineMath),
+    /// `{{ name }}`, and what stands between its delimiters without the
+    /// whitespace on either side. A line ending in it is a `\n`.
+    Substitution(String),
     /// `*text*` or `_text_`, whose markers are one character each.
     Emphasis(Vec<Inline<'a>>),
     /// `**text**` or `__text__`, whose markers are two characters each.

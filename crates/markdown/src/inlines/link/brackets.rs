@@ -290,7 +290,7 @@ pub(super) fn definition(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::Syntax;
+    use crate::Options;
     use crate::definitions::LinkDefinitions;
     use crate::inlines::test_support::{abc, definitions, read as outline};
 
@@ -396,7 +396,7 @@ mod tests {
 
         for (source, expected) in cases {
             // When
-            let mut state = State::new(source, &definitions, Syntax::MYST);
+            let mut state = State::new(source, &definitions, &Options::myst(1));
             crate::inlines::tokenize::tokenize(&mut state);
 
             // Then
@@ -465,7 +465,7 @@ mod tests {
     fn test_replace_brackets_takes_the_bang_off_the_text_before() {
         // Given
         let definitions = abc();
-        let mut state = State::new("x![a]", &definitions, Syntax::MYST);
+        let mut state = State::new("x![a]", &definitions, &Options::myst(1));
         crate::inlines::tokenize::tokenize(&mut state);
 
         // When
@@ -483,7 +483,7 @@ mod tests {
     fn test_leave_as_text_tells_the_brackets_around() {
         // Given
         let definitions = LinkDefinitions::default();
-        let mut state = State::new("[[", &definitions, Syntax::MYST);
+        let mut state = State::new("[[", &definitions, &Options::myst(1));
         open(&mut state);
         let pair = Pair {
             open: bracket(false, true),
@@ -518,7 +518,7 @@ mod tests {
     fn test_reference_ignores_labels_with_brackets_in_them() {
         // Given
         let definitions = abc();
-        let state = State::new("[a]", &definitions, Syntax::MYST);
+        let state = State::new("[a]", &definitions, &Options::myst(1));
         let pair = |holds_brackets| Pair {
             open: Bracket {
                 holds_brackets,

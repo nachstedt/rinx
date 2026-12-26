@@ -47,8 +47,6 @@ pub(super) const SETTINGS: &[(&str, Refusal)] = &[
         Refusal::Never("rinx does not support footnotes"),
     ),
     ("words_per_minute", Refusal::Never("rinx counts no words")),
-    ("substitutions", Refusal::Step(16)),
-    ("sub_delimiters", Refusal::Step(16)),
     (
         "update_mathjax",
         Refusal::Never("rinx writes MathML and needs no MathJax"),
@@ -83,7 +81,6 @@ pub(super) const EXTENSIONS: &[(&str, Refusal)] = &[
         "section_ref",
         Refusal::Never("rinx reads no `§1.2` as a link to a section"),
     ),
-    ("substitution", Refusal::Step(16)),
 ];
 
 /// Why a rule by which markdown-it puts its text together stays.
@@ -108,8 +105,6 @@ pub(super) const RULES: &[(&str, Refusal)] = &[
         Refusal::Never("rinx does not have the extension either"),
     ),
     ("span", Refusal::Step(17)),
-    ("substitution_block", Refusal::Step(16)),
-    ("substitution_inline", Refusal::Step(16)),
     ("text", NOT_SYNTAX),
     ("text_join", NOT_SYNTAX),
     ("wordcount", NOT_SYNTAX),

@@ -16,9 +16,10 @@ mod settings;
 pub(crate) use setting::{Setting, SettingValue};
 pub(crate) use settings::{Scope, read_settings};
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
-use rinx_markdown::{Feature, Syntax};
+use rinx_markdown::{Feature, SubstitutionDelimiters, Syntax};
+use rinx_template::TemplateValue;
 use toml::Table;
 
 use crate::SlugPreset;
@@ -51,6 +52,10 @@ pub struct MystConfig {
     pub title_to_header: bool,
     /// `enable_checkboxes`: whether the box of a task can be checked off.
     pub checkboxes: Checkboxes,
+    /// `substitutions`: the values that a substitution may name.
+    pub substitutions: BTreeMap<String, TemplateValue>,
+    /// `sub_delimiters`: what a substitution stands between.
+    pub sub_delimiters: SubstitutionDelimiters,
 }
 
 /// What a reader can do with the boxes of a task list.
@@ -91,6 +96,8 @@ impl Default for MystConfig {
             number_code_blocks: BTreeSet::new(),
             title_to_header: false,
             checkboxes: Checkboxes::default(),
+            substitutions: BTreeMap::new(),
+            sub_delimiters: SubstitutionDelimiters::default(),
         }
     }
 }
@@ -173,7 +180,8 @@ mod tests {
                     colon_fence_exact_match = true\nenable_checkboxes = true\n\
                     strikethrough_single_tilde = true\ndmath_double_inline = true\n\
                     dmath_allow_labels = false\ndmath_allow_space = false\n\
-                    dmath_allow_digits = false\nlinkify_fuzzy_links = false\n";
+                    dmath_allow_digits = false\nlinkify_fuzzy_links = false\n\
+                    sub_delimiters = [\"|\", \"|\"]\nsubstitutions = { a = 1 }\n";
 
         // When / Then
         assert_eq!(
@@ -192,6 +200,11 @@ mod tests {
                 number_code_blocks: BTreeSet::from(["python".to_string()]),
                 title_to_header: true,
                 checkboxes: Checkboxes::Enabled,
+                substitutions: BTreeMap::from([("a".to_string(), TemplateValue::integer("1"))]),
+                sub_delimiters: SubstitutionDelimiters {
+                    open: '|',
+                    close: '|'
+                },
             })
         );
     }

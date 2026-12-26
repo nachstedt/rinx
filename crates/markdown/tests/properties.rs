@@ -71,6 +71,9 @@ fn markdown_like() -> impl Strategy<Value = String> {
         "$$ (a)",
         "\\begin{align}",
         "\\end{align}",
+        "{{",
+        "}}",
+        "{{ a }}\n",
     ]);
     let piece = prop_oneof![4 => markup.prop_map(str::to_string), 1 => "[a-c ]{0,3}"];
     let pieces = prop::collection::vec(piece, 0..40).prop_map(|pieces| pieces.concat());
@@ -205,8 +208,8 @@ fn test_math_may_start_with_an_escaped_pipe_of_a_table() {
     for text in ["$\\|$a|b\n-|-\n", "> $\\|$a|b\n> -|-\n"] {
         let syntax = Syntax::MYST.with(Feature::InlineMath);
         let options = Options {
-            nesting_left: 32,
             syntax,
+            ..Options::myst(32)
         };
 
         // When
@@ -227,7 +230,7 @@ proptest! {
         let text = normalize(&text);
 
         // When
-        let document = parse(&text, &Options { nesting_left: 32, syntax });
+        let document = parse(&text, &Options { syntax, ..Options::myst(32) });
 
         // Then
         slices::assert_stands_in(&text, &document, syntax);
@@ -239,7 +242,7 @@ proptest! {
         syntax in any_syntax(),
     ) {
         // When
-        let document = parse(&text, &Options { nesting_left: 32, syntax });
+        let document = parse(&text, &Options { syntax, ..Options::myst(32) });
 
         // Then
         slices::assert_stands_in(&text, &document, syntax);
@@ -255,7 +258,7 @@ proptest! {
         let text = normalize(&text);
 
         // When
-        let document = parse(&text, &Options { nesting_left, syntax });
+        let document = parse(&text, &Options { syntax, ..Options::myst(nesting_left) });
 
         // Then — what is left out of the tree is kept as text
         slices::assert_stands_in(&text, &document, syntax);
@@ -271,7 +274,7 @@ proptest! {
         let text = normalize(&text);
 
         // When
-        let document = parse(&text, &Options { nesting_left: 32, syntax });
+        let document = parse(&text, &Options { syntax, ..Options::myst(32) });
 
         // Then
         slices::assert_stands_in(&text, &document, syntax);
@@ -294,14 +297,14 @@ proptest! {
         ]
         .into_iter()
         .fold(syntax, Syntax::without);
-        let document = parse(&text, &Options { nesting_left: 32, syntax });
+        let document = parse(&text, &Options { syntax, ..Options::myst(32) });
         let mut definitions = LinkDefinitions::default();
         for definition in document.definitions {
             definitions.enter(definition);
         }
         let paragraph = first_paragraph(&document.blocks).cloned().unwrap_or_default();
         let read = |nesting_left| {
-            parse_inline(&paragraph, &definitions, &Options { nesting_left, syntax })
+            parse_inline(&paragraph, &definitions, &Options { syntax, ..Options::myst(nesting_left) })
         };
 
         // When

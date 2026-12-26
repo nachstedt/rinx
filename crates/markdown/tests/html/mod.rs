@@ -79,6 +79,10 @@ impl Writer<'_> {
                     let class = name.map(|name| format!("{prefix}-{name}"));
                     self.code(class.as_deref().unwrap_or(""), &fence.content);
                 }
+                BlockKind::Substitution(content) => {
+                    let content = escaped(content.text);
+                    self.write(&["<div class=\"substitution\" text=\"", &content, "\" />\n"]);
+                }
                 BlockKind::Math(math) => self.math(math),
                 BlockKind::Environment(math) => {
                     let content = escaped(&math.content.joined());
@@ -263,6 +267,10 @@ impl Writer<'_> {
                 }
                 InlineKind::Emphasis(content) => self.element("em", content),
                 InlineKind::Strong(content) => self.element("strong", content),
+                InlineKind::Substitution(content) => {
+                    let content = escaped(content);
+                    self.write(&["<span class=\"substitution\" text=\"", &content, "\" />"]);
+                }
                 InlineKind::Math(math) => {
                     let tag = if math.is_display { "div" } else { "span" };
                     let content = escaped(math.content.trim());

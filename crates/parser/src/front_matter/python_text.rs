@@ -3,6 +3,8 @@
 
 use std::fmt::Write as _;
 
+use rinx_template::python_float;
+
 use super::value::{YamlMapping, YamlValue};
 use crate::expansion_budget::ExpansionBudget;
 
@@ -62,35 +64,14 @@ pub(crate) fn scalar_text(value: &YamlValue) -> Option<String> {
         YamlValue::Int(digits) => digits.clone(),
         YamlValue::Bool(true) => "True".to_string(),
         YamlValue::Bool(false) => "False".to_string(),
-        YamlValue::Float(number) => float_text(*number),
-        YamlValue::Date(date) => date.to_string(),
-        YamlValue::DateTime(time) => time.iso_format(' '),
+        YamlValue::Float(number) => python_float(*number),
+        YamlValue::Moment(moment) => moment.iso_format(' '),
         YamlValue::Null
         | YamlValue::List(_)
         | YamlValue::Set(_)
         | YamlValue::Mapping(_)
         | YamlValue::Recursive => return None,
     })
-}
-
-/// Python's `repr(number)`: the shortest digits that give the number, and an
-/// exponent where that is shorter than many zeros.
-fn float_text(number: f64) -> String {
-    if number.is_nan() {
-        return "nan".to_string();
-    }
-    if number.is_infinite() {
-        return if number > 0.0 { "inf" } else { "-inf" }.to_string();
-    }
-    let scientific = format!("{number:e}");
-    let (digits, exponent) = scientific.split_once('e').unwrap_or((&scientific, "0"));
-    let exponent: i32 = exponent.parse().unwrap_or_default();
-    if (-4..16).contains(&exponent) {
-        // Always with a point.
-        return format!("{number:?}");
-    }
-    let sign = if exponent < 0 { '-' } else { '+' };
-    format!("{digits}e{sign}{:02}", exponent.abs())
 }
 
 /// Adds `value` to `json` as `json.dumps` writes it.
@@ -104,8 +85,7 @@ fn write_json(value: &YamlValue, json: &mut String) -> Result<(), NoText> {
         YamlValue::Int(digits) => json.push_str(digits),
         YamlValue::Float(number) => json.push_str(&json_float(*number)),
         YamlValue::Text(text) => write_json_text(text, json),
-        YamlValue::Date(date) => write_json_text(&date.to_string(), json),
-        YamlValue::DateTime(time) => write_json_text(&time.iso_format('T'), json),
+        YamlValue::Moment(moment) => write_json_text(&moment.iso_format('T'), json),
         YamlValue::List(list) => {
             json.push('[');
             for (index, item) in list.items().iter().enumerate() {
@@ -158,7 +138,7 @@ fn write_json_mapping(mapping: &YamlMapping, json: &mut String) -> Result<(), No
 
 /// `number` as Python's JSON, which has words for what is none.
 fn json_float(number: f64) -> String {
-    match float_text(number).as_str() {
+    match python_float(number).as_str() {
         "nan" => "NaN".to_string(),
         "inf" => "Infinity".to_string(),
         "-inf" => "-Infinity".to_string(),
@@ -294,28 +274,6 @@ mod tests {
         for (yaml, reason) in cases {
             // When / Then
             assert_eq!(field(yaml), Err(reason), "{yaml}");
-        }
-    }
-
-    #[test]
-    fn test_float_text_is_pythons_repr() {
-        // Given
-        let cases = [
-            (0.0, "0.0"),
-            (-0.0, "-0.0"),
-            (0.1, "0.1"),
-            (1e15, "1000000000000000.0"),
-            (1e16, "1e+16"),
-            (1.5e300, "1.5e+300"),
-            (0.0001, "0.0001"),
-            (0.000_01, "1e-05"),
-            (1.25e-7, "1.25e-07"),
-            (f64::NEG_INFINITY, "-inf"),
-        ];
-
-        for (number, expected) in cases {
-            // When / Then
-            assert_eq!(float_text(number), expected);
         }
     }
 

@@ -1,6 +1,8 @@
 //! What a parse records on the side: the problems it found, the `.. noqa:`
 //! comments excusing some of them, and the files it spliced text in from.
 
+use std::collections::BTreeSet;
+
 use rinx_ast::{Diagnostic, FileId, IncludeSite, Suppression};
 
 use crate::expansion_budget::ExpansionBudget;
@@ -41,6 +43,25 @@ impl Diagnostics {
     /// Records several problems found while parsing.
     pub(crate) fn extend(&mut self, diagnostics: impl IntoIterator<Item = Diagnostic>) {
         self.entries.extend(diagnostics);
+    }
+
+    /// How many problems were recorded so far.
+    pub(crate) const fn count(&self) -> usize {
+        self.entries.len()
+    }
+
+    /// Leaves out what is recorded twice among the problems from the one at
+    /// `start` on.
+    pub(crate) fn drop_repeated_from(&mut self, start: usize) {
+        let added = self.entries.split_off(start.min(self.entries.len()));
+        let mut known = BTreeSet::new();
+        let is_first: Vec<bool> = added
+            .iter()
+            .map(|found| known.insert((found.span, found.code.as_str(), &found.message)))
+            .collect();
+        let added = added.into_iter().zip(is_first);
+        self.entries
+            .extend(added.filter_map(|(found, is_first)| is_first.then_some(found)));
     }
 
     /// Records a `.. noqa:` comment's resolved range.
@@ -154,6 +175,23 @@ pub(crate) fn lines_reported(input: &str, code: rinx_ast::DiagnosticCode) -> Vec
 mod tests {
     use super::*;
     use rinx_ast::{DiagnosticCode, SuppressionCodes};
+
+    #[test]
+    fn test_drop_repeated_from_keeps_the_first_and_all_above() {
+        // Given
+        let found =
+            |message: &str| Diagnostic::at(DiagnosticCode::SubstitutionUndefined, message, None);
+        let mut diagnostics = Diagnostics::default();
+        diagnostics.extend(["a", "a", "a", "b", "a"].map(found));
+
+        // When
+        diagnostics.drop_repeated_from(2);
+        diagnostics.drop_repeated_from(9);
+
+        // Then
+        assert_eq!(diagnostics.entries(), ["a", "a", "a", "b"].map(found));
+        assert_eq!(diagnostics.count(), 4);
+    }
 
     #[test]
     fn test_lines_reported_names_the_lines_of_one_code_only() {

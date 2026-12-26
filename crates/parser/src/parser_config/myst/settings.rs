@@ -1,6 +1,9 @@
 //! Reading the settings of a library or a page.
 
-use rinx_markdown::{Feature, Syntax};
+use std::collections::BTreeMap;
+
+use rinx_markdown::{Feature, SubstitutionDelimiters, Syntax};
+use rinx_template::TemplateValue;
 
 use super::names::{read_extensions, read_languages, read_rules};
 use super::refused::{SETTINGS, refusal};
@@ -27,7 +30,8 @@ pub(crate) enum Scope {
 }
 
 /// Sets in `config` what `settings` say, each a key, its place and its value.
-/// What was set there is replaced, a list as a whole.
+/// What was set there is replaced, a list as a whole; `substitutions` are added
+/// to those that are there.
 ///
 /// What is wrong is returned and leaves its setting as it was, or its item out
 /// of a list.
@@ -63,6 +67,10 @@ pub(crate) fn read_settings<'k, P: Copy>(
                 if let Some(languages) = read_languages(&setting, &mut report) {
                     config.number_code_blocks = languages;
                 }
+            }
+            "substitutions" => {
+                let values = read_substitutions(&setting, &mut report);
+                config.substitutions.extend(values);
             }
             _ => match set_value(key, &setting, config) {
                 Some(Ok(())) => {}
@@ -112,6 +120,7 @@ fn set_value<P>(
             read_flag(setting).map(|on| turn(&mut config.variants, Feature::DoubleInlineMath, on))
         }
         "enable_checkboxes" => set(&mut config.checkboxes, read_checkboxes(setting)),
+        "sub_delimiters" => set(&mut config.sub_delimiters, read_delimiters(setting)),
         "title_to_header" => set(&mut config.title_to_header, read_flag(setting)),
         _ => return None,
     })
@@ -144,6 +153,48 @@ fn read_checkboxes<P>(setting: &Setting<P>) -> Result<Checkboxes, String> {
             Checkboxes::Shown
         }
     })
+}
+
+/// The values that `setting` gives a name. What is wrong goes to `report`.
+fn read_substitutions<P: Copy>(
+    setting: &Setting<P>,
+    report: &mut impl FnMut(P, String),
+) -> BTreeMap<String, TemplateValue> {
+    let SettingValue::Mapping(pairs) = &setting.value else {
+        report(
+            setting.place,
+            "takes a mapping of names to values".to_string(),
+        );
+        return BTreeMap::new();
+    };
+    let mut values = BTreeMap::new();
+    for (key, value) in pairs {
+        match (key.text(), value) {
+            (Some(name), Some(value)) => {
+                values.insert(name.to_string(), value.clone());
+            }
+            (Some(name), None) => report(key.place, format!("gives `{name}` a value in itself")),
+            (None, _) => report(key.place, "has a name that is no text".to_string()),
+        }
+    }
+    values
+}
+
+fn read_delimiters<P>(setting: &Setting<P>) -> Result<SubstitutionDelimiters, String> {
+    let character = |setting: &Setting<P>| {
+        let mut characters = setting.text()?.chars();
+        characters.next().filter(|_| characters.next().is_none())
+    };
+    let delimiters = match &setting.value {
+        SettingValue::List(items) => match &items[..] {
+            [open, close] => character(open).zip(character(close)),
+            _ => None,
+        },
+        _ => None,
+    };
+    delimiters
+        .map(|(open, close)| SubstitutionDelimiters { open, close })
+        .ok_or_else(|| "takes a list of two characters".to_string())
 }
 
 fn read_depth<P>(setting: &Setting<P>) -> Result<AnchorDepth, String> {
@@ -281,6 +332,70 @@ mod tests {
             assert_eq!(depth(number(text)), None, "{text}");
         }
         assert_eq!(depth(SettingValue::Text("2".to_string())), None);
+    }
+
+    #[test]
+    fn test_substitutions_are_added_to_those_of_the_library() {
+        // Given
+        let text = |text: &str, place| Setting {
+            value: SettingValue::Text(text.to_string()),
+            place,
+        };
+        let number = Setting {
+            value: SettingValue::Number("1".to_string()),
+            place: 5,
+        };
+        let pairs = vec![
+            (text("b", 3), Some("new".into())),
+            (text("c", 4), None),
+            (number, Some(true.into())),
+        ];
+        let mut config = MystConfig::default();
+        let known = [("a", "1"), ("b", "2")];
+        config.substitutions = known
+            .map(|(key, value)| (key.to_string(), value.into()))
+            .into();
+
+        // When
+        let value = setting(SettingValue::Mapping(pairs));
+        let settings = [("substitutions", 1, value)];
+        let faults = read_settings(settings.into_iter(), Scope::Page, &mut config);
+
+        // Then
+        let expected = [("a", "1"), ("b", "new")];
+        let expected = expected.map(|(key, value)| (key.to_string(), value.into()));
+        assert_eq!(config.substitutions, BTreeMap::from(expected));
+        let places: Vec<_> = faults.iter().map(|fault| fault.place).collect();
+        assert_eq!(places, [4, 5], "{faults:?}");
+        assert_eq!(
+            read("substitutions", SettingValue::Null, Scope::Page)
+                .0
+                .len(),
+            1
+        );
+    }
+
+    #[test]
+    fn test_read_delimiters_takes_two_characters() {
+        // Given
+        let delimiters = |items: &[&str]| {
+            let items = items.iter().map(|item| Setting {
+                value: SettingValue::Text((*item).to_string()),
+                place: 1,
+            });
+            read_delimiters(&setting(SettingValue::List(items.collect()))).ok()
+        };
+
+        // When / Then
+        let expected = SubstitutionDelimiters {
+            open: '[',
+            close: 'é',
+        };
+        assert_eq!(delimiters(&["[", "é"]), Some(expected));
+        for items in [&["["][..], &["[", ""], &["[[", "]"], &["[", "]", "]"]] {
+            assert_eq!(delimiters(items), None, "{items:?}");
+        }
+        assert!(read_delimiters(&setting(SettingValue::Null)).is_err());
     }
 
     #[test]

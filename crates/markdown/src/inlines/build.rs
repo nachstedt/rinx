@@ -14,6 +14,7 @@ use super::link::{Target, Written};
 use super::linkify::within_anchors;
 use super::state::{LinkKind, Token, TokenKind};
 use super::text_pieces::{Piece, pieces};
+use crate::characters::is_stripped_by_python;
 use crate::definitions::LinkTitle;
 use crate::inline_tree::{
     self, Autolink, Code, Inline, InlineKind, InlineMath, Inlines, Link, LinkDestination,
@@ -168,6 +169,11 @@ impl<'a> Builder<'_, 'a> {
                     content: self.source[content].to_string(),
                     content_span,
                 })
+            }
+            TokenKind::Substitution([open, close]) => {
+                let content = &written[open..written.len() - close];
+                let content = content.trim_matches(is_stripped_by_python);
+                InlineKind::Substitution(content.to_string())
             }
             TokenKind::Role { name, marker } => {
                 let name = range.start + 1..range.start + 1 + name;

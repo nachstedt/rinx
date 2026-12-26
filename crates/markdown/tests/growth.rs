@@ -34,8 +34,8 @@ fn shortest_times(texts: &[String; 2], limit: u32, read: impl Fn(&str)) -> [Dura
 /// Reads the blocks of `text`.
 fn read_blocks(text: &str) {
     let options = Options {
-        nesting_left: 32,
         syntax: Feature::ALL.into_iter().collect(),
+        ..Options::myst(32)
     };
     let document = parse(text, &options);
     assert!(!document.blocks.is_empty() || !document.definitions.is_empty());
@@ -58,8 +58,8 @@ fn read_inlines(text: &str) {
 /// The same with `syntax`.
 fn read_inlines_with(text: &str, syntax: Syntax) {
     let options = Options {
-        nesting_left: 20,
         syntax,
+        ..Options::myst(20)
     };
     let mut definitions = LinkDefinitions::default();
     for definition in parse("[a]: /u\n[^\\]]: /u", &options).definitions {
@@ -228,6 +228,8 @@ fn test_time_to_read_blocks_of_math_grows_with_the_length_of_the_text() {
         ("closed environments", "\\begin{align}\n", "\\end{align*}\n"),
         ("math that is none for what follows it", "", "$$a$$ b\n"),
         ("open labels of math", "$$ a $$ (", "("),
+        ("substitutions", "", "{{ a }}\n"),
+        ("substitutions that are none", "", "{{ a }} }}\n"),
     ];
 
     for (name, start, repeated) in cases {
@@ -368,6 +370,12 @@ fn test_time_to_read_repeated_markup_grows_with_its_length() {
         "$a\\$",
         "[$",
         "$](",
+        "{{",
+        "{{ ",
+        "{{a}}",
+        "{{}",
+        "{{a} ",
+        "}}",
         "*$",
         "`$",
     ];

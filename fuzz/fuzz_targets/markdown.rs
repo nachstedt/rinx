@@ -22,8 +22,8 @@ fuzz_target!(|text: &str| {
         (32, chosen_syntax(&text)),
     ] {
         let options = Options {
-            nesting_left,
             syntax,
+            ..Options::myst(nesting_left)
         };
         let document = parse(&text, &options);
         slices::assert_stands_in(&text, &document, syntax);
