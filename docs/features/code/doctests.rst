@@ -6,18 +6,30 @@ Tested examples
 A doctest is a Python example with the output it should have. The page shows
 it, and ``bazel test`` runs it and compares.
 
-.. rst-example::
+.. markup-example::
 
-   .. doctest::
+   .. rst-example::
 
+      .. doctest::
+
+         >>> 12 + 5
+         17
+         >>> "quince".upper()
+         'QUINCE'
+
+   .. myst-example::
+
+      ```{doctest}
       >>> 12 + 5
       17
       >>> "quince".upper()
       'QUINCE'
+      ```
 
-An example without a directive is tested as well. It starts with ``>>>`` and
-ends at the first blank line, so write ``<BLANKLINE>`` where the output has
-one:
+In reStructuredText, an example without a directive is tested as well. It starts
+with ``>>>`` and ends at the first blank line. In Markdown, ``>>>`` needs the
+``doctest`` directive to be tested. In both, write ``<BLANKLINE>`` where the output
+has a blank line:
 
 .. rst-example::
 
@@ -27,8 +39,7 @@ one:
    pears
 
 What stands in a :doc:`literal block <literal_blocks>` or a
-:doc:`code block <code_blocks>` is only shown, never run. In a Markdown page, only
-an example in ``{doctest}`` is tested.
+:doc:`code block <code_blocks>` is only shown, never run.
 
 Running the tests
 -----------------
@@ -57,21 +68,36 @@ never runs them and needs no Python. :ref:`rules` lists the other arguments.
 Code and output apart
 ---------------------
 
-``.. testcode::`` holds code without prompts. The ``.. testoutput::`` below it
+The ``testcode`` directive holds code without prompts. The ``testoutput`` below it
 holds what the code prints:
 
-.. rst-example::
+.. markup-example::
 
-   .. testcode::
+   .. rst-example::
 
+      .. testcode::
+
+         def press(baskets):
+             return baskets * 6
+
+         print(press(2), "litres")
+
+      .. testoutput::
+
+         12 litres
+
+   .. myst-example::
+
+      ```{testcode}
       def press(baskets):
           return baskets * 6
 
       print(press(2), "litres")
+      ```
 
-   .. testoutput::
-
+      ```{testoutput}
       12 litres
+      ```
 
 Groups
 ------
@@ -79,16 +105,29 @@ Groups
 The examples of a page share their variables. To keep some apart, put them in a
 group of their own, named after the directive:
 
-.. rst-example::
+.. markup-example::
 
-   .. testcode:: cellar
+   .. rst-example::
 
+      .. testcode:: cellar
+
+         bottles = 40
+         print(bottles)
+
+      .. testoutput:: cellar
+
+         40
+
+   .. myst-example::
+
+      ```{testcode} cellar
       bottles = 40
       print(bottles)
+      ```
 
-   .. testoutput:: cellar
-
+      ```{testoutput} cellar
       40
+      ```
 
 Several names, separated by commas, put a block in each of these groups, and
 ``*`` in every group of the page. Blocks without a name, and examples without a
@@ -97,84 +136,157 @@ directive, are in the group ``default``.
 Setup and hidden blocks
 -----------------------
 
-``.. testsetup::`` runs before the other blocks of its group, and
-``.. testcleanup::`` after them. The page shows neither. ``:hide:`` hides any
-other block that should run:
+A ``testsetup`` runs before the other blocks of its group, and a ``testcleanup``
+after them. The page shows neither. The ``hide`` option hides any other block that
+should run:
 
-.. rst-example::
+.. markup-example::
 
-   .. testsetup:: *
+   .. rst-example::
 
+      .. testsetup:: *
+
+         import math
+
+      .. testcleanup:: *
+
+         del math
+
+      .. doctest::
+
+         >>> math.ceil(17 / 6)
+         3
+
+      .. testcode:: cellar
+         :hide:
+
+         assert bottles == 40
+
+   .. myst-example::
+
+      ```{testsetup} *
       import math
+      ```
 
-   .. testcleanup:: *
-
+      ```{testcleanup} *
       del math
+      ```
 
-   .. doctest::
-
+      ```{doctest}
       >>> math.ceil(17 / 6)
       3
+      ```
 
-   .. testcode:: cellar
+      ```{testcode} cellar
       :hide:
 
       assert bottles == 40
+      ```
 
-Of the four blocks, the page shows only the ``.. doctest::``.
+Of the four blocks, the page shows only the ``doctest``.
 
 Output that varies
 ------------------
 
-``:options:`` takes Python's doctest flags, each with ``+`` or ``-``. With
+The ``options`` option takes Python's doctest flags, each with ``+`` or ``-``. With
 ``ELLIPSIS``, three dots stand for any text:
 
-.. rst-example::
+.. markup-example::
 
-   .. doctest::
+   .. rst-example::
+
+      .. doctest::
+         :options: +ELLIPSIS
+
+         >>> list(range(20))
+         [0, 1, 2, ...]
+
+   .. myst-example::
+
+      ```{doctest}
       :options: +ELLIPSIS
 
       >>> list(range(20))
       [0, 1, 2, ...]
+      ```
 
 A flag may also stand in a comment beside the code. The page leaves the comment
-out, unless ``:no-trim-doctest-flags:`` keeps it:
+out, unless ``no-trim-doctest-flags`` keeps it:
 
-.. rst-example::
+.. markup-example::
 
-   .. doctest::
+   .. rst-example::
 
+      .. doctest::
+
+         >>> print("apples   pears")  # doctest: +NORMALIZE_WHITESPACE
+         apples pears
+
+      .. doctest::
+         :no-trim-doctest-flags:
+
+         >>> print("apples   pears")  # doctest: +NORMALIZE_WHITESPACE
+         apples pears
+
+   .. myst-example::
+
+      ```{doctest}
       >>> print("apples   pears")  # doctest: +NORMALIZE_WHITESPACE
       apples pears
+      ```
 
-   .. doctest::
+      ```{doctest}
       :no-trim-doctest-flags:
 
       >>> print("apples   pears")  # doctest: +NORMALIZE_WHITESPACE
       apples pears
+      ```
 
 Skipping a block
 ----------------
 
-``:pyversion:`` runs a block only with the Python versions it names, and
-``:skipif:`` skips it when a Python expression is true:
+The ``pyversion`` option runs a block only with the Python versions it names, and
+``skipif`` skips it when a Python expression is true. In Markdown, a value that starts
+with ``>`` needs quotation marks:
 
-.. rst-example::
+.. markup-example::
 
-   .. testcode::
-      :pyversion: >= 3.5
+   .. rst-example::
+
+      .. testcode::
+         :pyversion: >= 3.5
+
+         print("recent enough")
+
+      .. testoutput::
+         :pyversion: >= 3.5
+
+         recent enough
+
+      .. testcode::
+         :skipif: True
+
+         raise AssertionError("never reached")
+
+   .. myst-example::
+
+      ```{testcode}
+      :pyversion: ">= 3.5"
 
       print("recent enough")
+      ```
 
-   .. testoutput::
-      :pyversion: >= 3.5
+      ```{testoutput}
+      :pyversion: ">= 3.5"
 
       recent enough
+      ```
 
-   .. testcode::
+      ```{testcode}
       :skipif: True
 
       raise AssertionError("never reached")
+      ```
 
 Differences from Sphinx
 -----------------------

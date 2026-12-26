@@ -5,17 +5,32 @@ Grid tables
 
 A grid table is drawn with ``+``, ``-``, ``=`` and ``|``. It takes the most
 typing, and in return its cells may span rows and columns. The line of ``=``
-ends the header:
+ends the header. In Markdown, a line of ``-`` below the first row does, and the ``|``
+need not line up:
 
-.. rst-example::
+.. markup-example::
 
-   +--------+--------+---------+
-   | Fruit  | Colour | Baskets |
-   +========+========+=========+
-   | Apple  | Red    | 12      |
-   +--------+--------+---------+
-   | Quince | Yellow | 3       |
-   +--------+--------+---------+
+   .. rst-example::
+
+      +--------+--------+---------+
+      | Fruit  | Colour | Baskets |
+      +========+========+=========+
+      | Apple  | Red    | 12      |
+      +--------+--------+---------+
+      | Quince | Yellow | 3       |
+      +--------+--------+---------+
+
+   .. myst-example::
+
+      | Fruit  | Colour | Baskets |
+      | ------ | ------ | ------- |
+      | Apple  | Red    | 12      |
+      | Quince | Yellow | 3       |
+
+The rest of this page is about reStructuredText. A table drawn in Markdown always
+has one header row, its cells hold one line of text each, and none spans another.
+For more, use a :doc:`list table <list_table>`. To join cells, draw a grid table in
+:doc:`{eval-rst} <../markdown/other_text>`.
 
 Without a line of ``=``, every row is an ordinary one:
 
