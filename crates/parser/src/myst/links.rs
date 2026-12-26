@@ -47,7 +47,7 @@ impl InlineText<'_> {
     /// address outside of the project.
     pub(super) fn link(&self, link: &Link, written: ZeroBasedSpan) -> InlineNode {
         let destination = link.target.destination();
-        if !has_scheme(destination, &URL_SCHEMES) {
+        if !self.all_lead_outside() && !has_scheme(destination, &URL_SCHEMES) {
             let refusal = RoleRefusal::UnsupportedMarkdown(UnsupportedMarkdown::ProjectLink);
             return self.refused(written, refusal);
         }
@@ -68,21 +68,22 @@ impl InlineText<'_> {
     /// The `autolink` written at `written`.
     pub(super) fn autolink(&self, autolink: &Autolink, written: ZeroBasedSpan) -> InlineNode {
         let destination = autolink.destination();
-        if has_scheme(&destination, &PROJECT_SCHEMES) {
+        if !self.all_lead_outside() && has_scheme(&destination, &PROJECT_SCHEMES) {
             let refusal = RoleRefusal::UnsupportedMarkdown(UnsupportedMarkdown::ProjectLink);
             return self.refused(written, refusal);
         }
-        let shown = match autolink.kind {
-            AutolinkKind::Url => normalize_link_text(&autolink.address),
-            AutolinkKind::Email => autolink.address.clone(),
-        };
         InlineNode::Hyperlink {
-            text: vec![InlineNode::Text(shown)],
+            text: vec![InlineNode::Text(autolink_text(autolink))],
             target: HyperlinkTarget::Autolink {
                 uri: normalize_link(&destination),
             },
             span: self.span(written),
         }
+    }
+
+    /// Whether the library says that every link leads to its address as written.
+    const fn all_lead_outside(&self) -> bool {
+        self.ctx.parser_config().myst.all_links_external
     }
 
     /// The image written as `link` at `written`.
@@ -154,6 +155,14 @@ impl InlineText<'_> {
     }
 }
 
+/// What `autolink` shows: its address, readable.
+pub(super) fn autolink_text(autolink: &Autolink) -> String {
+    match autolink.kind {
+        AutolinkKind::Url => normalize_link_text(&autolink.address),
+        AutolinkKind::Email => autolink.address.clone(),
+    }
+}
+
 /// The title `target` is given.
 fn advisory_title(target: &LinkTarget) -> Option<AdvisoryTitle> {
     target
@@ -165,6 +174,8 @@ fn advisory_title(target: &LinkTarget) -> Option<AdvisoryTitle> {
 mod tests {
     use super::*;
     use crate::myst::test_support::{inlines, reported, text};
+    use crate::{ParseCtx, load_parser_config, parse};
+    use rinx_ast::Node;
 
     /// The hyperlink to `uri` showing `content`, without its place.
     fn hyperlink(content: Vec<InlineNode>, uri: &str, title: Option<&str>) -> InlineNode {
@@ -252,6 +263,34 @@ mod tests {
             [text("[a][b]")],
             "a reference is no copy of its definition"
         );
+    }
+
+    #[test]
+    fn test_every_link_leads_outside_where_the_library_says_so() {
+        // Given
+        let config = load_parser_config("[myst]\nall_links_external = true\n").expect("valid");
+        let ctx = ParseCtx::default().with_parser_config(&config);
+        let source = "[a](b.md#c) [](#d) <inv:#e>";
+
+        // When
+        let document = parse("a.md", source, &ctx).document;
+
+        // Then
+        let Some(Node::Paragraph { content, .. }) = document.nodes.first() else {
+            panic!("a paragraph: {:?}", document.nodes);
+        };
+        let addresses: Vec<&str> = content
+            .iter()
+            .filter_map(|node| match node {
+                InlineNode::Hyperlink {
+                    target: HyperlinkTarget::Uri { uri, .. } | HyperlinkTarget::Autolink { uri },
+                    ..
+                } => Some(uri.as_str()),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(addresses, ["b.md#c", "#d", "inv:#e"]);
+        assert!(document.diagnostics.is_empty());
     }
 
     #[test]

@@ -6,6 +6,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::heading_slug::HeadingSlug;
 use crate::inline_node::InlineNode;
 use crate::named::Named;
 use crate::span::Span;
@@ -80,6 +81,9 @@ pub struct Rubric {
     /// none, and no anchor but that of its `name`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub implicit_name: Option<String>,
+    /// What a link names such a heading by, as a section's.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub slug: Option<HeadingSlug>,
     /// Where the directive was written.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub span: Option<Span>,

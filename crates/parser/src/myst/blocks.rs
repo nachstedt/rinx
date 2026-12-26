@@ -8,11 +8,11 @@ use rinx_ast::{
     InlineNode, Node, TokenKind, TokenModifier, TokenModifiers,
 };
 use rinx_markdown::{
-    Block, BlockKind, Delimiter, Document, Extension, Fence, LinkDefinitions, List, ListItem,
-    ListKind, Options, Syntax, Text, ZeroBasedPosition,
+    Block, BlockKind, Delimiter, Document, Extension, Fence, Inlines, LinkDefinitions, List,
+    ListItem, ListKind, Options, Syntax, Text, ZeroBasedPosition,
 };
 
-use super::inlines::read_inlines;
+use super::inlines::{lower_markup, read_markup};
 use super::links::refused_destination;
 use super::places::{SourceLines, span};
 use super::state::MarkdownState;
@@ -273,8 +273,24 @@ impl Lowering<'_, '_> {
 
     /// The markup of `text`, neither set in smart typography nor reported yet.
     pub(super) fn scanned(&mut self, text: &Text, ctx: &ParseCtx<'_>) -> Vec<InlineNode> {
+        let markup = self.markup(text);
+        self.lowered(text, markup, ctx)
+    }
+
+    /// The markup of `text` as the grammar reads it.
+    pub(super) fn markup<'a>(&self, text: &Text<'a>) -> Inlines<'a> {
+        read_markup(text, &self.definitions)
+    }
+
+    /// What `markup`, that of `text`, becomes: see [`Self::scanned`].
+    pub(super) fn lowered(
+        &mut self,
+        text: &Text,
+        markup: Inlines,
+        ctx: &ParseCtx<'_>,
+    ) -> Vec<InlineNode> {
         let known = &self.reported_destinations;
-        let nodes = read_inlines(text, None, &self.definitions, known, self.state, ctx);
+        let nodes = lower_markup(text, markup, None, known, self.state, ctx);
         self.diagnostics.extend(self.state.take_reports());
         nodes
     }

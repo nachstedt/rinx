@@ -76,6 +76,7 @@ mod explicit_target;
 mod glossary_entry;
 mod grid;
 mod hashed_content;
+mod heading_slug;
 mod image;
 mod include_site;
 mod index_entry;
@@ -179,6 +180,7 @@ pub use grid::{
     MediaDomain, MediaSpec, MediaValue,
 };
 pub use hashed_content::HashedContent;
+pub use heading_slug::HeadingSlug;
 pub use image::{
     Figure, FigureWidth, ImageAlign, ImageLoading, ImageOptions, ImageTarget, InvalidLength,
     Length, LengthOrPercentage, LengthUnit, Percentage, scaled_width,

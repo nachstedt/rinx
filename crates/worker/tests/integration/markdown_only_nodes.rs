@@ -32,6 +32,7 @@ fn link(text: Vec<InlineNode>, uri: &str, title: Option<&str>) -> InlineNode {
 
 fn heading(level: u8, text: Vec<InlineNode>) -> Node {
     Node::Heading {
+        slug: None,
         level,
         name: None,
         text,

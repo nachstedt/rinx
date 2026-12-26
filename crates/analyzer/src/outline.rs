@@ -187,6 +187,7 @@ mod tests {
 
     fn heading(level: u8, title: &str) -> Node {
         Node::Heading {
+            slug: None,
             name: None,
             level,
             text: vec![InlineNode::Text(title.to_string())],
@@ -495,6 +496,7 @@ mod tests {
         let nodes = vec![
             heading(1, "Guide"),
             Node::Heading {
+                slug: None,
                 name: None,
                 level: 2,
                 text: vec![
@@ -519,6 +521,7 @@ mod tests {
         let nodes = vec![
             heading(1, "Guide"),
             Node::Heading {
+                slug: None,
                 name: None,
                 level: 2,
                 text: vec![
@@ -542,6 +545,7 @@ mod tests {
         let nodes = vec![
             heading(1, "Guide"),
             Node::Heading {
+                slug: None,
                 name: None,
                 level: 2,
                 text: vec![

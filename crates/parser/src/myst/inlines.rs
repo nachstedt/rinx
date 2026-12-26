@@ -36,29 +36,34 @@ pub(crate) fn read_markdown_text(
     let raw_text = rinx_markdown::normalize(raw_text);
     let text = Text::of(&raw_text);
     let definitions = state.definitions();
-    read_inlines(&text, Some(map), &definitions, &BTreeSet::new(), state, ctx)
+    let markup = read_markup(&text, &definitions);
+    lower_markup(&text, markup, Some(map), &BTreeSet::new(), state, ctx)
 }
 
-/// The markup of `text`, whose links are looked up in `definitions`. It has no
-/// smart typography yet.
+/// The markup of `text` as the grammar reads it, whose links are looked up in
+/// `definitions`.
+pub(super) fn read_markup<'a>(text: &Text<'a>, definitions: &LinkDefinitions) -> Inlines<'a> {
+    rinx_markdown::parse_inline(text, definitions, &Options::myst(MAX_INLINE_NESTING))
+}
+
+/// What `markup`, that of `text`, becomes. It has no smart typography yet.
 ///
 /// `map` says where the text is written, unless its places are those of the
 /// text `ctx` reads. A refused destination at one of `reported` is not reported
 /// again.
-pub(super) fn read_inlines(
+pub(super) fn lower_markup(
     text: &Text,
+    markup: Inlines,
     map: Option<&SourceMap>,
-    definitions: &LinkDefinitions,
     reported: &BTreeSet<ZeroBasedPosition>,
     state: &MarkdownState,
     ctx: &ParseCtx<'_>,
 ) -> Vec<InlineNode> {
-    let options = Options::myst(MAX_INLINE_NESTING);
     let Inlines {
         nodes,
         too_deep,
         refused_destinations,
-    } = rinx_markdown::parse_inline(text, definitions, &options);
+    } = markup;
     let text = InlineText {
         text,
         joined: OnceCell::new(),

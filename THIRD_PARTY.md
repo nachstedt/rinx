@@ -141,7 +141,8 @@ Copyright (c) 2020 ExecutableBookProject), itself adapted from
 [PyYAML](https://github.com/yaml/pyyaml) (MIT, Copyright (c) 2017-2021 Ingy döt
 Net, (c) 2006-2016 Kirill Simonov). So are the types a value of front matter has,
 in `crates/parser/src/front_matter/`, from PyYAML's `resolver.py` and
-`constructor.py`, and what becomes of them, from MyST-Parser. The notices are in
+`constructor.py`, and what becomes of them, from MyST-Parser, and the slugs of
+headings in `crates/parser/src/myst/slugs.rs`, from its `slugs.py`. The notices are in
 `crates/parser/LICENSE-myst-parser`, which the published crate contains.
 
 ## CommonMark specification examples

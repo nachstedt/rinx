@@ -5,7 +5,7 @@
 
 use std::time::{Duration, Instant};
 
-use rinx_parser::{ParseCtx, parse};
+use rinx_parser::{ParseCtx, load_parser_config, parse};
 
 /// The longer text is this many times as long as the shorter one.
 const FACTOR: u32 = 8;
@@ -18,6 +18,8 @@ const LIMIT: u32 = FACTOR * 3;
 /// the texts in turn, so that a load on the machine meets both. While the second
 /// takes too long there are more: a load passes, a slow parser stays slow.
 fn shortest_times(texts: &[String; 2]) -> [Duration; 2] {
+    let config = load_parser_config("[myst]\nheading_anchors = 7\n").expect("valid");
+    let ctx = ParseCtx::default().with_parser_config(&config);
     let mut shortest = [Duration::MAX; 2];
     for round in 0..50 {
         if round >= 5 && shortest[1] < shortest[0] * LIMIT {
@@ -25,7 +27,7 @@ fn shortest_times(texts: &[String; 2]) -> [Duration; 2] {
         }
         for (text, shortest) in texts.iter().zip(&mut shortest) {
             let start = Instant::now();
-            let document = parse("a.md", text, &ParseCtx::default()).document;
+            let document = parse("a.md", text, &ctx).document;
             *shortest = start.elapsed().min(*shortest);
             assert!(!document.nodes.is_empty() || !document.diagnostics.is_empty());
         }
@@ -134,6 +136,23 @@ fn test_time_grows_with_the_length_of_the_text() {
             "> ```{eval-rst}\n",
             ">\ta\t:b:`c`\n",
         ),
+    ];
+
+    for (name, before, repeated) in cases {
+        assert_linear(name, |count| {
+            format!("{before}{}", numbered(repeated, count / repeated.len()))
+        });
+    }
+}
+
+#[test]
+fn test_time_grows_with_the_number_of_names() {
+    // Given — headings of one text and labels, which are told apart
+    let cases = [
+        ("headings in quotes", "", "> # a\n\n"),
+        ("targets", "", "(a#)=\n\nb\n\n"),
+        ("targets in a row", "", "(a#)=\n\n"),
+        ("targets of one name", "", "(a)=\n\n"),
     ];
 
     for (name, before, repeated) in cases {

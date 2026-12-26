@@ -6,6 +6,7 @@ use crate::definition_list_item::DefinitionListItem;
 use crate::directive::Directive;
 use crate::enumerator::Enumerator;
 use crate::hashed_content::HashedContent;
+use crate::heading_slug::HeadingSlug;
 use crate::inline_node::InlineNode;
 use crate::line_block::LineBlockItem;
 use crate::link_destination::LinkDestination;
@@ -24,6 +25,10 @@ pub enum Node {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         name: Option<String>,
         text: Vec<InlineNode>,
+        /// What a link names a Markdown heading by, where the library gives
+        /// headings of its level a slug.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        slug: Option<HeadingSlug>,
         /// The title's line, where an editor's outline and a definition
         /// lead, as the parse's source map records it
         /// (`docs/decisions/045-definition-spans.md`).

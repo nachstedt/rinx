@@ -562,12 +562,14 @@ mod tests {
             "guide.rst".to_string(),
             vec![
                 Node::Heading {
+                    slug: None,
                     name: None,
                     level: 1,
                     text: vec![InlineNode::Text("Guide".to_string())],
                     block: None,
                 },
                 Node::Heading {
+                    slug: None,
                     name: None,
                     level: 2,
                     text: vec![InlineNode::Text("Install".to_string())],
@@ -606,6 +608,7 @@ mod tests {
         let doc = Document::new(
             "guide.rst".to_string(),
             vec![Node::Heading {
+                slug: None,
                 name: None,
                 level: 2,
                 text: vec![InlineNode::Text("Install".to_string())],
@@ -638,6 +641,7 @@ mod tests {
         let doc = Document::new(
             "guide.rst".to_string(),
             vec![Node::Heading {
+                slug: None,
                 name: None,
                 level: 1,
                 text: vec![InlineNode::Text("Guide".to_string())],
@@ -672,6 +676,7 @@ mod tests {
             "test.rst".to_string(),
             vec![
                 Node::Heading {
+                    slug: None,
                     name: None,
                     level: 1,
                     text: vec![InlineNode::Text("Title".to_string())],
@@ -679,6 +684,7 @@ mod tests {
                 },
                 Node::paragraph(vec![rinx_ast::InlineNode::Text("Paragraph".to_string())]),
                 Node::Heading {
+                    slug: None,
                     name: None,
                     level: 1,
                     text: vec![InlineNode::Text("Another Heading".to_string())],
@@ -703,6 +709,7 @@ mod tests {
         let doc = Document::new(
             "test.rst".to_string(),
             vec![Node::Heading {
+                slug: None,
                 name: None,
                 level: 1,
                 text: vec![
@@ -746,6 +753,7 @@ mod tests {
             "test.rst".to_string(),
             vec![
                 Node::Heading {
+                    slug: None,
                     name: None,
                     level: 1,
                     text: vec![InlineNode::Text("Title <script>".to_string())],
@@ -771,6 +779,7 @@ mod tests {
         let doc = Document::new(
             "test.rst".to_string(),
             vec![Node::Heading {
+                slug: None,
                 name: None,
                 level: 1,
                 text: vec![InlineNode::Text("Top".to_string())],
@@ -791,6 +800,7 @@ mod tests {
         let doc = Document::new(
             "test.rst".to_string(),
             vec![Node::Heading {
+                slug: None,
                 name: None,
                 level: 2,
                 text: vec![InlineNode::Text("Sub".to_string())],
@@ -811,6 +821,7 @@ mod tests {
         let doc = Document::new(
             "test.rst".to_string(),
             vec![Node::Heading {
+                slug: None,
                 name: None,
                 level: 6,
                 text: vec![InlineNode::Text("Deep".to_string())],
@@ -831,6 +842,7 @@ mod tests {
         let doc = Document::new(
             "test.rst".to_string(),
             vec![Node::Heading {
+                slug: None,
                 name: None,
                 level: 7,
                 text: vec![InlineNode::Text("VeryDeep".to_string())],

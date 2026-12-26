@@ -37,6 +37,7 @@ mod tests {
     fn test_misplaced_after_a_heading_or_another() {
         // Given
         let heading = Node::Heading {
+            slug: None,
             level: 1,
             name: None,
             text: Vec::new(),

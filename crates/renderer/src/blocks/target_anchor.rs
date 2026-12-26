@@ -11,7 +11,7 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::{Node, TargetName};
+use rinx_ast::{HeadingSlug, Node, TargetName};
 
 use crate::RenderCtx;
 
@@ -39,6 +39,22 @@ pub(crate) fn render_anonymous_target_anchor(
 ) {
     if let Some(id) = ctx.anonymous_links.take_anchor_of(target) {
         write_anchor(html, &id);
+    }
+}
+
+/// Renders the slug of a heading as the `<a id>` an address from elsewhere may
+/// end in, unless the heading carries it itself or an element of the page has
+/// that id.
+pub(crate) fn render_slug_anchor(
+    html: &mut String,
+    slug: Option<&HeadingSlug>,
+    ctx: &mut RenderCtx<'_>,
+) {
+    if let Some(slug) = slug
+        && ctx.anchors.slug_needs_anchor(slug)
+        && ctx.claim_anchor_id(slug.as_str())
+    {
+        write_anchor(html, slug.as_str());
     }
 }
 
@@ -130,6 +146,49 @@ mod tests {
             "<p><a href=\"https://a.example\">a</a> <a href=\"#sec\">b</a> \
              <a href=\"https://a.example\">x</a> <a href=\"#sec\">y</a></p>\n\
              <h1 id=\"sec\">Sec</h1>\n"
+        );
+    }
+
+    /// The page the Markdown `source` renders as, whose headings down to the
+    /// third level have slugs, `more` being in the same configuration.
+    fn markdown_page(source: &str, more: &str) -> String {
+        let config = format!("[myst]\nheading_anchors = 3\n{more}");
+        let config = rinx_parser::load_parser_config(&config).expect("a configuration");
+        let ctx = rinx_parser::ParseCtx::default().with_parser_config(&config);
+        let doc = rinx_parser::parse("page.md", source, &ctx).document;
+        crate::render(&doc, &ProjectIndex::default(), &doc.path).html
+    }
+
+    #[test]
+    fn test_render_slug_anchor_is_written_where_no_element_has_the_id() {
+        // Given
+        let source = "# A b\n\n## 2.0\n\n> ## 2.0\n\n(a_c)=\n\n## a_c\n\n#### 4.0\n";
+
+        // When / Then
+        assert_eq!(
+            markdown_page(source, ""),
+            "<h1 id=\"a-b\">A b</h1>\n\
+             <a id=\"20\"></a>\n<h2 id=\"section-1\">2.0</h2>\n\
+             <blockquote>\n<a id=\"20-1\"></a>\n\
+             <p class=\"rubric\" id=\"rubric-1\">2.0</p>\n</blockquote>\n\
+             <a id=\"a_c\"></a>\n<h2 id=\"a-c\">a_c</h2>\n\
+             <h3 id=\"section-2\">4.0</h3>\n"
+        );
+    }
+
+    #[test]
+    fn test_render_slug_anchor_is_left_out_but_where_a_heading_has_no_other() {
+        // Given
+        let source = "# 1.0\n\n```{py:function} f()\n## In it\n```\n";
+
+        // When
+        let html = markdown_page(source, "heading_anchors_html_ids = false\n");
+
+        // Then
+        assert!(html.starts_with("<h1 id=\"section-1\">1.0</h1>"), "{html}");
+        assert!(
+            html.contains("<a id=\"in-it\"></a>\n<h2>In it</h2>"),
+            "{html}"
         );
     }
 

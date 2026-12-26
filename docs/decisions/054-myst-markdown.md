@@ -505,13 +505,13 @@ knows whether one is open.
 
 Slugs follow `slugs.py`, with its three presets. They are computed while
 parsing, from the heading's text before smart typography, and numbered within
-the document. Only text and code directly in the heading count, not what stands
-in emphasis or links. A slug is an additional id beside the section's own,
-unless the page already has an element with that id.
+the document. Text and code count, in emphasis and links as well, but no role,
+image or HTML; a line ending gives nothing, not even a space. A slug is an
+additional id beside the section's own, unless the page already has an element
+with that id.
 `heading_anchors_html_ids = false` leaves the slug out of the page, and links
-go to the section's id. A heading without a section id, which is a rubric or
-stands in a domain object, can be reached by its slug only, so it keeps the
-slug as its id even then.
+go to the section's id, or to that of a rubric. A heading in the content of a
+domain object has neither in rinx, so its slug stays an id even then.
 
 ### 10. Configuration
 

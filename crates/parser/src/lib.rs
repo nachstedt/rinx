@@ -48,8 +48,10 @@ pub use inline::{
     ExternalPrefix, RoleSpec, can_precede_inline_markup, is_fixed_role_name,
     is_simple_reference_name, read_role, role_specs, unsupported_role_names,
 };
+pub use myst::SlugPreset;
 pub use parser_config::{
-    IgnoredRoleFault, IgnoredRoles, InvalidIgnoredRole, ParserConfig, load_parser_config,
+    AnchorDepth, IgnoredRoleFault, IgnoredRoles, InvalidIgnoredRole, MystConfig, ParserConfig,
+    load_parser_config,
 };
 pub use source_text::{source_text, without_byte_order_mark};
 pub use templating::rendered_source;

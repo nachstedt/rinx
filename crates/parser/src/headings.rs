@@ -406,6 +406,7 @@ pub(super) fn try_parse_heading(
     Some((
         consumed,
         Node::Heading {
+            slug: None,
             level,
             name,
             text,

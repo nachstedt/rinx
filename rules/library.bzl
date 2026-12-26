@@ -360,7 +360,7 @@ rinx_library = rule(
         ),
         "parse_config": attr.label(
             allow_single_file = [".toml"],
-            doc = "This library's parse configuration, conventionally `rinx_parser.toml`: what it tells the parser beyond the attributes here. Today that is `ignored_roles`, the roles its documents write that rinx does not implement — a Sphinx extension's of its own, say — which are then shown as their text, as docutils' generic role shows it, rather than as the source they were written as. An input of every parse action of this library, so editing it re-parses the library; the site's `rinx.toml` is a separate file, read only when rendering. The language server reads the same file beside a Sphinx project's `conf.py`.",
+            doc = "This library's parse configuration, conventionally `rinx_parser.toml`: what it tells the parser beyond the attributes here. `ignored_roles` are the roles its documents write that rinx does not implement — a Sphinx extension's of its own, say — which are then shown as their text, as docutils' generic role shows it, rather than as the source they were written as; `smartquotes` and `add_function_parentheses` are Sphinx's settings, and the `[myst]` table holds MyST-Parser's. An input of every parse action of this library, so editing it re-parses the library; the site's `rinx.toml` is a separate file, read only when rendering. The language server reads the same file beside a Sphinx project's `conf.py`.",
         ),
         "rst_epilog": attr.label(
             allow_single_file = True,

@@ -1,6 +1,6 @@
-The reader of option blocks in this crate (src/directives/fence_block/) and the
-types of the values in front matter (src/front_matter/) are
-ported from MyST-Parser 5.2.1, whose own is adapted from PyYAML. Both are under
+The reader of option blocks in this crate (src/directives/fence_block/), the
+types of the values in front matter (src/front_matter/) and the slugs of headings
+(src/myst/slugs.rs) are ported from MyST-Parser 5.2.1, whose own is adapted from PyYAML. Both are under
 the MIT licence:
 
 --------------------------------------------------------------------------------

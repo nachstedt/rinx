@@ -84,6 +84,7 @@ pub use punctuation::can_precede_start_string as can_precede_inline_markup;
 pub(crate) use role_invocation::{is_fixed_role_in, is_known_role, is_title_reference_role};
 pub use role_table::{is_fixed_role_name, role_specs};
 pub use roles::spec::{ExternalPrefix, RoleSpec};
+pub(crate) use simple_name::is_name_char;
 pub use simple_name::is_simple_reference_name;
 pub(super) use source_map::SourceMap;
 pub(crate) use syntax::reference_range;

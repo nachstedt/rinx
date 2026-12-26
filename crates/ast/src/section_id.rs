@@ -243,6 +243,11 @@ impl AnchorIdAllocator {
         self.used.insert(id.into());
     }
 
+    /// Marks `id` as handed out, or returns `false` when it already is.
+    pub(crate) fn take(&mut self, id: &str) -> bool {
+        self.used.insert(id.to_string())
+    }
+
     /// The id for the next heading, whose text is `title`.
     ///
     /// A heading whose text yields no usable slug gets `section-1`,

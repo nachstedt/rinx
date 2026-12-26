@@ -165,7 +165,7 @@ Parses a set of documents, in reStructuredText or :ref:`MyST Markdown
 Parse configuration
 ~~~~~~~~~~~~~~~~~~~
 
-A ``rinx_parser.toml`` holds three settings, each of them optional:
+A ``rinx_parser.toml`` holds these settings, each of them optional:
 
 .. code-block:: toml
 
@@ -180,6 +180,10 @@ A ``rinx_parser.toml`` holds three settings, each of them optional:
    # Whether "()" follows the name a :func: or :meth: reference shows.
    # The default is true.
    add_function_parentheses = false
+
+   # How Markdown is read.
+   [myst]
+   heading_anchors = 3
 
 An ignored role is shown as its text, as docutils shows a role it has no
 meaning for: ``:issue:`4321``` reads ``4321``, and it is not reported. A role
@@ -196,6 +200,27 @@ differently.
 ``add_function_parentheses`` is Sphinx's setting of the same name too: by
 default ``:func:`print``` is shown as ``print()``. Turned off, a ``()`` the author
 wrote is left out as well. A title of the reference's own is never changed.
+
+The settings under ``[myst]`` are those of MyST-Parser, without the ``myst_``
+they have in a ``conf.py``. They apply to the library's Markdown documents:
+
+``heading_anchors``
+   Down to which level headings get a *slug*, by which a link names them, such as
+   ``[](#my-heading)``. The default is 0, for none. The slug is an id on the page
+   as well, unless something else has that id.
+``heading_slug_func``
+   How a slug is made of the heading's text: ``"github"``, the default,
+   ``"gitlab"`` or ``"docutils"``, which gives the same ids as in
+   reStructuredText. A Python function cannot be named, since rinx runs no
+   Python.
+``heading_anchors_html_ids``
+   Set to ``false``, the slugs are only for links between the pages of the site
+   and no ids. The default is ``true``.
+``all_links_external``
+   Set to ``true``, every link leads to its address as written, whatever that
+   names in the project. The default is ``false``.
+
+Any other setting of MyST-Parser fails the build, which says why.
 
 The language server reads the same file beside a Sphinx project's ``conf.py``
 (see :ref:`vscode`).

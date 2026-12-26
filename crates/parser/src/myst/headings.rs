@@ -1,12 +1,13 @@
 //! Headings, and what one becomes where no section may start.
 
 use rinx_ast::{
-    BlockKind as SyntaxBlockKind, Diagnostic, DiagnosticCode, Directive, InlineNode, Node, Rubric,
-    for_each_inline_node_mut, written_name,
+    BlockKind as SyntaxBlockKind, Diagnostic, DiagnosticCode, Directive, HeadingSlug, InlineNode,
+    Node, Rubric, for_each_inline_node_mut, written_name,
 };
-use rinx_markdown::{Block, HeadingLevel, Text};
+use rinx_markdown::{Block, HeadingLevel, Inlines, Text};
 
 use super::blocks::Lowering;
+use super::slugs::slug_text;
 use crate::context::{ParseCtx, SectionTitles};
 use crate::inline::titling_nodes;
 use crate::section_levels::MarkdownLevel;
@@ -20,11 +21,13 @@ impl Lowering<'_, '_> {
         text: &Text,
         ctx: &ParseCtx<'_>,
     ) -> Node {
-        let title = on_one_line(self.scanned(text, ctx));
-        if ctx.section_titles() == SectionTitles::Forbidden {
-            return self.rubric(block, title, ctx);
-        }
+        let markup = self.markup(text);
         let signs = signs.number();
+        let slug = self.slug(signs, &markup, ctx);
+        let title = on_one_line(self.lowered(text, markup, ctx));
+        if ctx.section_titles() == SectionTitles::Forbidden {
+            return self.rubric(block, title, slug, ctx);
+        }
         let MarkdownLevel {
             level,
             parent_signs,
@@ -45,16 +48,38 @@ impl Lowering<'_, '_> {
             level,
             name,
             text,
+            slug,
             block: ctx.record_block_lines(line),
         }
     }
 
+    /// The slug of the heading of level `signs` whose text is `markup`, unless
+    /// it has none.
+    fn slug(&self, signs: u8, markup: &Inlines, ctx: &ParseCtx<'_>) -> Option<HeadingSlug> {
+        let config = &ctx.parser_config().myst;
+        if !config.heading_anchors.covers(signs) {
+            return None;
+        }
+        let slug = config.heading_slug_func.slug(&slug_text(&markup.nodes));
+        HeadingSlug::new(
+            self.state.number_slug(slug),
+            config.heading_anchors_html_ids,
+        )
+    }
+
     /// The rubric showing `title`, a heading that starts no section.
-    fn rubric(&self, block: &Block, title: Vec<InlineNode>, ctx: &ParseCtx<'_>) -> Node {
+    fn rubric(
+        &self,
+        block: &Block,
+        title: Vec<InlineNode>,
+        slug: Option<HeadingSlug>,
+        ctx: &ParseCtx<'_>,
+    ) -> Node {
         let (title, name) = titling_nodes(title, ctx);
         Node::directive(Directive::Rubric(Box::new(Rubric {
             implicit_name: Some(written_name(name.as_deref(), &title).into_owned()),
             title,
+            slug,
             // MyST-Parser notes the level, but Sphinx writes a `<p>`.
             heading_level: None,
             classes: Vec::new(),
@@ -94,8 +119,8 @@ fn skipped_level_message(signs: u8, parent_signs: u8) -> String {
 mod tests {
     use super::*;
     use crate::myst::test_support::{markdown, reported};
-    use crate::{parse_document, placed_heading};
-    use rinx_ast::{Position, Span};
+    use crate::{load_parser_config, parse, parse_document, placed_heading};
+    use rinx_ast::{Position, Span, walk_nodes};
 
     #[test]
     fn test_a_title_of_several_lines_is_on_one() {
@@ -203,6 +228,48 @@ mod tests {
         );
         assert_eq!(reported(text), []);
         assert_eq!(levels(text), [1, 2]);
+    }
+
+    /// The slug of each heading and rubric of `text` under the `[myst]` table
+    /// `config`.
+    fn slugs(text: &str, config: &str) -> Vec<Option<String>> {
+        let config = load_parser_config(&format!("[myst]\n{config}")).expect("a configuration");
+        let ctx = ParseCtx::default().with_parser_config(&config);
+        let document = parse("a.md", text, &ctx).document;
+        let mut slugs = Vec::new();
+        walk_nodes(&document.nodes, &mut |node| {
+            let slug = match node {
+                Node::Heading { slug, .. } => slug,
+                Node::Directive {
+                    directive: Directive::Rubric(rubric),
+                    ..
+                } => &rubric.slug,
+                _ => return,
+            };
+            slugs.push(slug.as_ref().map(|slug| slug.as_str().to_string()));
+        });
+        slugs
+    }
+
+    #[test]
+    fn test_a_heading_has_a_slug_down_to_the_level_set() {
+        // Given
+        let text = "# It's -- *a* `b`\n\n> ## a\n\n### a\n\n## a\n\n## !\n";
+        let some = |slug: &str| Some(slug.to_string());
+
+        // When / Then
+        assert_eq!(slugs(text, ""), [None, None, None, None, None]);
+        assert_eq!(
+            slugs(text, "heading_anchors = 2"),
+            [some("its----a-b"), some("a"), None, some("a-1"), None]
+        );
+        assert_eq!(
+            slugs(
+                text,
+                "heading_anchors = 3\nheading_slug_func = \"docutils\""
+            ),
+            [some("it-s-a-b"), some("a"), some("a-1"), some("a-2"), None]
+        );
     }
 
     #[test]
