@@ -7,7 +7,7 @@ Show code as it is written, highlighted while the site is built. A page loads
 no script for it.
 
 :doc:`literal_blocks`
-   Text shown exactly as typed, started by two colons.
+   Text shown exactly as typed, which two colons start in reStructuredText.
 
 :doc:`code_blocks`
    Code in a named language, with line numbers, emphasis and captions.

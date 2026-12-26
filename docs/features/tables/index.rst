@@ -3,7 +3,9 @@
 Tables
 ======
 
-Five ways to write a table.
+Five ways to write a table. The first two are reStructuredText. In Markdown, you draw a
+table with ``|`` and ``-``, as :doc:`../markdown/text` shows, and the directives of the
+other three work as well.
 
 :doc:`tables`
    Drawn with ``+``, ``-`` and ``|``. Cells may span rows and columns.

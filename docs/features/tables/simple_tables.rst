@@ -4,34 +4,49 @@ Simple tables
 =============
 
 Lines of ``=`` mark the columns, and the text lines up below them. A second
-line of ``=`` ends the header:
+line of ``=`` ends the header. In Markdown, ``|`` divides the columns, and nothing has
+to line up:
 
-.. rst-example::
+.. markup-example::
 
-   ======  =========================
-   Fruit   Notes
-   ======  =========================
-   Apple   Crisp, keeps well.
-   Pear    Best eaten on the day it
-           is picked.
-   ======  =========================
+   .. rst-example::
 
-A line whose first column is blank continues the row above it.
+      ======  ===========================
+      Fruit   Notes
+      ======  ===========================
+      Apple   Crisp, keeps well.
+      Pear    Eat it the day you pick it.
+      ======  ===========================
+
+   .. myst-example::
+
+      | Fruit | Notes |
+      | ----- | ----- |
+      | Apple | Crisp, keeps well. |
+      | Pear  | Eat it the day you pick it. |
+
+A table drawn in Markdown always has one header row, its cells hold one line of text
+each, and none spans another. For more, use a :doc:`list table <list_table>`, though its
+cells cannot span either.
 
 Without a header
 ----------------
 
+In reStructuredText, the header can be left out. A line whose first column is blank
+continues the row above it:
+
 .. rst-example::
 
-   ======  ======
+   ======  =======================
    Apple   Red
-   Quince  Yellow
-   ======  ======
+   Quince  Yellow, with grey fluff
+           until you rub it off
+   ======  =======================
 
 Cells across columns
 --------------------
 
-A line of ``-`` below a row joins the columns it runs under:
+In reStructuredText, a line of ``-`` below a row joins the columns it runs under:
 
 .. rst-example::
 
@@ -49,8 +64,8 @@ A cell cannot span rows; for that, draw a :doc:`grid table <tables>`.
 What fits in a cell
 -------------------
 
-A cell holds whatever a page does. A blank line starts a new paragraph or list
-item in it:
+In reStructuredText, a cell holds whatever a page does. A blank line starts a new
+paragraph or list item in it:
 
 .. rst-example::
 
@@ -64,17 +79,27 @@ item in it:
              :ref:`list-tables`.
    ======  ==========================
 
-The last column has no end: text may run past its border.
+The last column has no end: text may run past its border. In Markdown, that holds for
+every column:
 
-.. rst-example::
+.. markup-example::
 
-   ======  =====
-   Fruit   Notes
-   ======  =====
-   Quince  Hard and sour until it is cooked, and then nothing beats it.
-   ======  =====
+   .. rst-example::
 
-As in a grid table, a wide East Asian character takes two columns.
+      ======  =====
+      Fruit   Notes
+      ======  =====
+      Quince  Hard and sour until it is cooked, and then nothing beats it.
+      ======  =====
+
+   .. myst-example::
+
+      | Fruit  | Notes |
+      | ------ | ----- |
+      | Quince | Hard and sour until it is cooked, and then nothing beats it. |
+
+In reStructuredText, a wide East Asian character takes two columns, as in a grid
+table.
 
 See also
 --------

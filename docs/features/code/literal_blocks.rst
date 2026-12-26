@@ -3,8 +3,8 @@
 Literal blocks
 ==============
 
-Two colons at the end of a paragraph start a literal block. Its text is shown
-exactly as typed, with every space, and no markup in it is read.
+In reStructuredText, two colons at the end of a paragraph start a literal block. Its
+text is shown exactly as typed, with every space, and no markup in it is read.
 
 .. rst-example::
 
@@ -13,6 +13,21 @@ exactly as typed, with every space, and no markup in it is read.
       apples   apples   apples
           pears    pears
               *wasps*
+
+Markdown has no such colons. There, the text stands between two lines of three
+backquotes, and need not be indented:
+
+.. myst-example::
+
+   This is how the baskets are stacked:
+
+   ```text
+   apples   apples   apples
+       pears    pears
+           *wasps*
+   ```
+
+The rest of this page is about reStructuredText.
 
 A blank line does not end the block. The first line that is indented no further
 than the paragraph does.
