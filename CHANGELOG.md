@@ -220,7 +220,8 @@ incompatible ways.
   the language server, nor run without end: `''[::-1]`, `1 in [2] * 10**15` or a few
   thousand `|upper`. Most templates that need too much work or memory, or have too
   much nested in them, are reported instead, and `jinja.undefined-value` names what
-  is undefined.
+  is undefined. So is a key to `format` with other than ASCII characters, as in
+  `'%(é)s'|format(…)`, which ended the build too.
 - On a page with `jinja = True`, `{% include %}` and its relatives find a file whose
   name stands on the next line or right behind the keyword.
 - A `.. toctree::` inside another block, such as an admonition or a grid card,

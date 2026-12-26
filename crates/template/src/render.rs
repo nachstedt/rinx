@@ -3,9 +3,11 @@
 use std::collections::BTreeMap;
 
 use minijinja::syntax::SyntaxConfig;
-use minijinja::{Environment, ErrorKind, UndefinedBehavior, Value, escape_formatter};
+use minijinja::value::{Rest, ValueOrKwargs};
+use minijinja::{Environment, ErrorKind, State, UndefinedBehavior, Value, escape_formatter};
 
 use crate::error::{TemplateError, TemplateErrorKind};
+use crate::format_keys::format_filter;
 use crate::limits::{charge_contents, charge_for_written_values};
 use crate::loader::TemplateLoader;
 use crate::marker::{SourceLine, inject, strip};
@@ -178,6 +180,12 @@ fn render_marked(
     // Strict rather than Jinja2's silent default: see `TemplateErrorKind::Undefined`.
     environment.set_undefined_behavior(UndefinedBehavior::Strict);
     charge_for_written_values(&mut environment);
+    environment.add_filter(
+        "format",
+        |state: &mut State, text: Value, arguments: Rest<ValueOrKwargs>| {
+            format_filter(state, &text, arguments)
+        },
+    );
     // MiniJinja drops a template's final newline unless told not to. Here that
     // would delete a blank line — which in reStructuredText ends a block — both
     // at the end of the document and at the end of every included fragment.
@@ -628,6 +636,19 @@ mod tests {
             // Given / When / Then
             assert!(message_of(text.to_string()).is_some(), "{text}");
         }
+    }
+
+    #[test]
+    fn test_a_key_to_format_that_is_not_ascii_is_reported() {
+        // Given
+        let text = "{{ '%(é)s'|format(a=1) }}\n".to_string();
+
+        // When
+        let message = message_of(text);
+
+        // Then
+        let message = message.expect("the page is refused");
+        assert!(message.contains("the key 'é'"), "{message}");
     }
 
     #[test]
