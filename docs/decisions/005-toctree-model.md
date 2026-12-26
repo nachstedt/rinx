@@ -83,7 +83,7 @@ exactly what splitting `rinx_index` out was meant to stop.
 Matching is `SphinxPattern`, a port of Sphinx's own `_translate_pattern`:
 `*` does not cross a `/`, `**` does in any position, and `{a,b}` stays literal
 (Sphinx has no alternation). The owning document is excluded from its own
-pattern. It began as `globset` with `literal_separator(true)`, which refuses
+pattern, and so is what an earlier entry of the toctree names, as in Sphinx. It began as `globset` with `literal_separator(true)`, which refuses
 a `**` inside a component; the port replaced it when the language server
 needed the same patterns for a `conf.py`'s `exclude_patterns`, where
 `**.ipynb_checkpoints` is common, so the two cannot mean different things.

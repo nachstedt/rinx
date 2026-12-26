@@ -97,6 +97,11 @@ fn name_from_root(referencing_doc: &str, written: &str) -> String {
 /// `:reversed:` is applied here, *after* expansion, so that a reversed glob
 /// reverses its matches rather than only the pattern's position — and so that
 /// navigation, page order and section numbering all see one order.
+///
+/// A `:glob:` pattern adds only documents no earlier entry of the toctree
+/// has, as in Sphinx: `*` after some entries with a title stands for the
+/// rest. Unlike Sphinx, one that is left with nothing to add is not reported,
+/// since it did match.
 #[must_use]
 pub fn expand_toctree(
     toctree: &Toctree,
@@ -105,6 +110,7 @@ pub fn expand_toctree(
 ) -> (Vec<TocTarget>, Vec<UnmatchedEntry>) {
     let mut targets = Vec::new();
     let mut unmatched = Vec::new();
+    let mut listed: BTreeSet<String> = BTreeSet::new();
 
     for entry in &toctree.entries {
         match entry {
@@ -126,6 +132,7 @@ pub fn expand_toctree(
                 if let Some(doc_path) =
                     resolve_document(owner, docname, |path| universe.get(path).cloned())
                 {
+                    listed.insert(doc_path.clone());
                     targets.push(TocTarget::Document {
                         doc_path,
                         title: title.clone(),
@@ -156,11 +163,13 @@ pub fn expand_toctree(
                     });
                 }
                 for doc_path in matched {
-                    targets.push(TocTarget::Document {
-                        doc_path: doc_path.to_string(),
-                        title: None,
-                        span: *span,
-                    });
+                    if listed.insert(doc_path.to_string()) {
+                        targets.push(TocTarget::Document {
+                            doc_path: doc_path.to_string(),
+                            title: None,
+                            span: *span,
+                        });
+                    }
                 }
             }
         }
@@ -407,6 +416,24 @@ mod tests {
 
         // Then — matches inside `guide/`, and not the owner or the top level.
         assert_eq!(resolved_paths(&targets), vec!["guide/setup.rst"]);
+    }
+
+    #[test]
+    fn test_expand_toctree_adds_no_document_twice_by_a_glob() {
+        // Given — an entry, and two patterns that match its document as well.
+        let glob = |pattern: &str| TocEntry::Glob {
+            pattern: pattern.to_string(),
+            span: None,
+        };
+        let toctree = toctree(vec![document("setup"), glob("s*"), glob("*")]);
+        let universe = universe(&["index.rst", "intro.rst", "setup.rst"]);
+
+        // When
+        let (targets, unmatched) = expand_toctree(&toctree, "index.rst", &universe);
+
+        // Then — `s*` adds nothing, but it did match.
+        assert_eq!(resolved_paths(&targets), vec!["setup.rst", "intro.rst"]);
+        assert!(unmatched.is_empty());
     }
 
     #[test]
