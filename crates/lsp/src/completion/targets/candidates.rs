@@ -7,15 +7,18 @@
 //! only lists the spellings worth asking about — the shortest first, its
 //! full spelling last.
 
+use std::collections::BTreeSet;
+
 use lsp_types::CompletionItemKind;
 use rinx_ast::{
-    CObjectType, InlineNode, InventorySelector, ObjectType, PyObjectType, StdObjectType,
+    CObjectType, InlineNode, InventoryFilter, InventorySelector, MarkdownTarget, ObjectType,
+    PyObjectType, StdObjectType, resolve_from_document,
 };
 use rinx_entity::EntitySchema;
 use rinx_index::{ExternalInventory, ProjectIndex};
 use rinx_renderer::{InventoryEntryTypes, inventory_entry_types};
 
-use crate::completion::doc_name::{absolute_doc_name, relative_doc_name};
+use crate::completion::doc_name::{absolute_doc_name, relative_doc_name, relative_path};
 
 /// One target a role's text may be completed with.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -34,6 +37,8 @@ pub(super) struct Candidate {
 pub(super) struct Asking<'a> {
     pub doc_path: &'a str,
     pub absolute: bool,
+    /// What the author has written of the target.
+    pub typed: &'a str,
 }
 
 /// Every candidate for the target of `reference` — a node standing for the
@@ -106,6 +111,7 @@ fn local_candidates(
             equations(index, found);
             domain_objects(index, |_| true, found);
         }
+        InlineNode::MarkdownLink(link) => link_targets(&link.target, index, asking, found),
         _ => {}
     }
 }
@@ -122,14 +128,15 @@ fn labels(index: &ProjectIndex, found: &mut Vec<Candidate>) {
     );
 }
 
+/// The path of every document.
+fn document_names(index: &ProjectIndex) -> BTreeSet<&String> {
+    let titled = index.document_titles.keys();
+    index.documents.iter().chain(titled).collect()
+}
+
 /// Every document, named as the asking document reads it.
 fn documents(index: &ProjectIndex, asking: &Asking<'_>, found: &mut Vec<Candidate>) {
-    let names: std::collections::BTreeSet<&String> = index
-        .documents
-        .iter()
-        .chain(index.document_titles.keys())
-        .collect();
-    found.extend(names.into_iter().map(|target| {
+    found.extend(document_names(index).into_iter().map(|target| {
         let name = if asking.absolute {
             absolute_doc_name(target)
         } else {
@@ -137,6 +144,78 @@ fn documents(index: &ProjectIndex, asking: &Asking<'_>, found: &mut Vec<Candidat
         };
         single(&name, CompletionItemKind::FILE)
     }));
+}
+
+/// What a link of Markdown may name whose destination is of the kind of `target`.
+/// A file is not in the index.
+fn link_targets(
+    target: &MarkdownTarget,
+    index: &ProjectIndex,
+    asking: &Asking<'_>,
+    found: &mut Vec<Candidate>,
+) {
+    match target {
+        MarkdownTarget::Name(_) => {
+            slugs(index, asking.doc_path, "", found);
+            labels(index, found);
+            terms(index, found);
+            equations(index, found);
+            domain_objects(index, |_| true, found);
+        }
+        MarkdownTarget::Document(_) | MarkdownTarget::Path(_) => {
+            if let Some((path, _)) = asking.typed.split_once('#') {
+                let named = resolve_from_document(path, asking.doc_path);
+                if let Some(document) = index.find_document(&named.to_string_lossy()) {
+                    slugs(index, document, &format!("{path}#"), found);
+                }
+            } else {
+                document_paths(index, asking, found);
+            }
+        }
+        MarkdownTarget::Inventory(_) => listings(index, found),
+        MarkdownTarget::File(_) => {}
+    }
+}
+
+/// The slug of every heading of the document at `doc_path`, behind `before`.
+fn slugs(index: &ProjectIndex, doc_path: &str, before: &str, found: &mut Vec<Candidate>) {
+    let slugs = index.heading_slugs.get(doc_path).into_iter().flatten();
+    found.extend(
+        slugs.map(|(slug, _)| single(&format!("{before}{slug}"), CompletionItemKind::REFERENCE)),
+    );
+}
+
+/// Every document by the path of its file, as a link names it.
+fn document_paths(index: &ProjectIndex, asking: &Asking<'_>, found: &mut Vec<Candidate>) {
+    found.extend(document_names(index).into_iter().map(|target| {
+        let path = if asking.absolute {
+            format!("/{target}")
+        } else {
+            relative_path(asking.doc_path, target)
+        };
+        single(&path, CompletionItemKind::FILE)
+    }));
+}
+
+/// Every listing of the inventories: by its inventory and name, and with its
+/// type, which tells it from another of that name.
+fn listings(index: &ProjectIndex, found: &mut Vec<Candidate>) {
+    for inventory in &index.external_inventories {
+        let site = inventory.name.as_str();
+        for (entry_type, targets) in &inventory.targets {
+            for target in targets.values().flatten() {
+                let listing = InventoryFilter::for_listing(site, entry_type.as_str(), &target.name);
+                let listing = listing.to_string();
+                let full = listing.strip_prefix("inv:").unwrap_or(&listing);
+                let name = full.split_once('#').map_or("", |(_, name)| name);
+                found.push(Candidate {
+                    forms: vec![format!("{site}#{name}"), full.to_string()],
+                    kind: entry_kind(entry_type.as_str()),
+                    external: true,
+                });
+            }
+        }
+    }
 }
 
 /// Every glossary term.
@@ -339,7 +418,80 @@ mod tests {
         Asking {
             doc_path: "guide/notes.rst",
             absolute: false,
+            typed: "",
         }
+    }
+
+    /// What a link of the kind of `target` in `asking` may name, by its spellings.
+    fn link_forms(target: MarkdownTarget, typed: &str, index: &ProjectIndex) -> Vec<Vec<String>> {
+        let link = InlineNode::MarkdownLink(Box::new(rinx_ast::MarkdownLink {
+            text: Vec::new(),
+            target,
+            title: None,
+            classes: Vec::new(),
+            span: None,
+        }));
+        let asking = Asking {
+            doc_path: "guide/notes.md",
+            absolute: typed.starts_with('/'),
+            typed,
+        };
+        candidates(&link, index, &EntitySchema::empty(), &asking)
+            .into_iter()
+            .map(|found| found.forms)
+            .collect()
+    }
+
+    #[test]
+    fn test_a_markdown_link_names_what_its_kind_has() {
+        // Given
+        let mut index = ProjectIndex::default();
+        index.documents.insert("setup.md".to_string());
+        index
+            .targets
+            .insert(TargetName::new("install"), "setup.md".to_string());
+        let heading = rinx_index::LinkedHeading {
+            id: "first".to_string(),
+            title: "First".to_string(),
+        };
+        let slugs = std::collections::BTreeMap::from([("first".to_string(), heading)]);
+        index.heading_slugs.insert("setup.md".to_string(), slugs);
+        let path = || MarkdownTarget::Path(rinx_ast::FragmentedPath::new(""));
+        let cases = [
+            (MarkdownTarget::Name(String::new()), "", "install"),
+            (path(), "", "../setup.md"),
+            (path(), "/", "/setup.md"),
+            (path(), "../setup.md#f", "../setup.md#first"),
+        ];
+
+        for (target, typed, expected) in cases {
+            // When / Then
+            assert_eq!(link_forms(target, typed, &index), [[expected]], "{typed}");
+        }
+        let file = MarkdownTarget::File(String::new());
+        assert!(link_forms(file, "", &index).is_empty());
+    }
+
+    #[test]
+    fn test_a_markdown_link_names_a_listing_with_and_without_its_type() {
+        // Given
+        let index = ProjectIndex {
+            external_inventories: vec![python_inventory()],
+            ..ProjectIndex::default()
+        };
+        let target = MarkdownTarget::Inventory(InventoryFilter::new("", ""));
+
+        // When
+        let forms = link_forms(target, "", &index);
+
+        // Then
+        assert_eq!(
+            forms,
+            [
+                ["python#dict", "python:py:class#dict"],
+                ["python#intro", "python:std:label#intro"]
+            ]
+        );
     }
 
     fn object_reference(object_type: ObjectType, inventory: InventorySelector) -> InlineNode {
@@ -490,6 +642,7 @@ mod tests {
             &Asking {
                 doc_path: "guide/notes.rst",
                 absolute: true,
+                typed: "",
             },
         );
 

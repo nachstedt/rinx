@@ -49,12 +49,12 @@ pub use inline::{
     ExternalPrefix, RoleSpec, can_precede_inline_markup, is_fixed_role_name,
     is_simple_reference_name, read_role, role_specs, unsupported_role_names,
 };
-pub use myst::SlugPreset;
+pub use myst::{SlugPreset, front_matter_lines};
 pub use parser_config::{
     AnchorDepth, Checkboxes, Fault as MystFault, IgnoredRoleFault, IgnoredRoles,
     InvalidIgnoredRole, MystConfig, MystTable, ParserConfig, Setting as MystSetting,
     SettingValue as MystSettingValue, is_refused_myst_default, load_parser_config,
-    myst_setting_names, read_myst_settings, refused_myst_setting_names,
+    myst_extension_names, myst_setting_names, read_myst_settings, refused_myst_setting_names,
 };
 pub use source_text::{source_text, without_byte_order_mark};
 pub use templating::rendered_source;

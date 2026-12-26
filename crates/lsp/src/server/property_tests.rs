@@ -54,6 +54,34 @@ proptest! {
 }
 
 proptest! {
+    #![proptest_config(ProptestConfig::with_cases(64))]
+
+    #[test]
+    fn test_completion_answers_anywhere_in_any_markdown(
+        text in "(---\n|```\\{note\\}|```\\{eval-rst\\}\n|\\{ref\\}`|\\]\\(|<project:|\\{\\{|% noqa:|[ :`<>~.!a-z😀{}()#\n-]){0,30}",
+        line in 0u32..5,
+        character in 0u32..40,
+    ) {
+        // Given
+        let (workspace, mut state) = scanned(
+            "property_markdown_completion",
+            &[
+                ("conf.py", "extensions = ['myst_parser']\nmyst_enable_extensions = ['colon_fence', 'substitution']\n"),
+                ("api.md", "(intro)=\n# Title\n"),
+                ("index.md", "# Index\n"),
+            ],
+        );
+        handle_notification(&mut state, workspace.open("index.md", &text));
+
+        // When
+        let response = handle_request(&mut state, completion_at(&workspace.uri("index.md"), line, character));
+
+        // Then — an answer, never an error
+        prop_assert!(response.response_result.is_ok(), "{:?}", response.response_result);
+    }
+}
+
+proptest! {
     #[test]
     fn test_every_edit_publishes_once_for_its_version(
         first in "(\\PC|\n){0,40}",

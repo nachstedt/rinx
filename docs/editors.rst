@@ -59,7 +59,7 @@ What every editor gets
 The server behaves the same in every editor. :ref:`vscode-diagnostics` describes what it does, and none of it depends on VS Code:
 
 - Diagnostics as you type, with the build's codes and messages, linking to :ref:`diagnostics`. This includes the problems an ``.. include::`` brings in, and broken references once you pause.
-- Completion of every role's targets — labels, documents, terms, numbers, equations, options, domain objects and entity ids, and the targets of loaded inventories — of directive names, options and option values, and of role names.
+- Completion of every role's targets — labels, documents, terms, numbers, equations, options, domain objects and entity ids, and the targets of loaded inventories — of directive names, options and option values, of role names, of file paths and of the codes in a ``noqa`` comment. In Markdown also of links, substitutions, front matter and the languages of code.
 - Hover, go to definition, find references and rename on references.
 - A quick fix on every diagnostic a ``.. noqa:`` can silence, writing that comment above the block holding it.
 - On a Sphinx project's documents and its ``conf.py``, the source action ``source.migrateToRinx``, writing the project's Bazel build as ``rinx init --from-sphinx`` does, for an editor that creates the files a workspace edit names.

@@ -31,7 +31,8 @@ A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
 - **Done:** #1 to #21. Phases A to E are complete.
-- **Next: #22**, the features of the language server that read the text.
+- **Next: the rest of #22**, the features of the language server that read the text.
+  Its completion is in.
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -343,7 +344,7 @@ The lowering and what follows it:
 
 ## F. Editors
 
-### 21. Language server: projects ✅
+### 21. Language server: projects ✅ (PR #859, PR #860, PR #861 and PR #862)
 
 The settings of `conf.py` are in the project's parse configuration, and
 `MystConfig::to_table` writes them for `rinx init`. The files that plain links lead to
@@ -366,11 +367,14 @@ are the index's `linked_files`.
   this is a file
 - A Markdown file outside every project, such as a README, gets no diagnostics
 
-### 22. Language server: features reading the text
+### 22. Language server: features reading the text 🔶
 
-- Completion of directives, options, roles and targets; rename, hover, folding,
-  semantic tokens; the `% noqa:` quick fix. That for a missing dependency works
-  since step 13
+- Completion of all that completes in reStructuredText, and of links,
+  substitutions, front matter and languages: done. `completion/markdown/` finds what
+  the characters before the cursor may open, and a parse of the text above with
+  that markup finished says whether it is that
+- To do: rename, hover, folding, semantic tokens; the `% noqa:` quick fix. That for
+  a missing dependency works since step 13
 
 ### 23. VS Code, Neovim, Emacs and Helix
 

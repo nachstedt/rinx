@@ -374,3 +374,21 @@ proptest::proptest! {
         proptest::prop_assert!(line < lines.len() || context.is_none());
     }
 }
+
+#[test]
+fn test_directive_at_completes_an_argument_that_names_a_file() {
+    // Given
+    let argument = |typed: &str, replace| {
+        Some(DirectiveContext::Argument(ArgumentContext {
+            typed: typed.to_string(),
+            replace,
+        }))
+    };
+
+    // When / Then
+    assert_eq!(at_marker(".. image:: im|g.png"), argument("im", 11..18));
+    assert_eq!(at_marker(".. include:: |"), argument("", 13..13));
+    assert_eq!(at_marker(".. image::|"), None);
+    assert_eq!(at_marker(".. image:: a b|"), None);
+    assert_eq!(at_marker(".. note:: a|"), None);
+}

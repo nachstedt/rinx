@@ -1,5 +1,6 @@
 //! Completing an option's value.
 
+use super::super::directive_context::ArgumentContext;
 use super::test_support::*;
 use super::*;
 
@@ -89,4 +90,20 @@ fn test_value_items_of_a_relation_taking_one_target_offer_nothing_after_a_comma(
     // Then
     assert!(after_comma.is_empty());
     assert_eq!(typing, ["REQ_1"]);
+}
+
+#[test]
+fn test_a_path_completes_the_files_beside_the_document() {
+    // Given
+    let argument = DirectiveContext::Argument(ArgumentContext {
+        typed: String::new(),
+        replace: 4..4,
+    });
+
+    // When / Then
+    assert_eq!(
+        labels(&value_context("literalinclude", "diff", "a", 1)),
+        ["a.png"]
+    );
+    assert_eq!(labels(&argument), ["a.png"]);
 }

@@ -257,13 +257,48 @@ impl Highlighter {
 /// reported. Kept deliberately small and grounded in names real documents
 /// actually use, rather than transcribing Pygments' whole alias table.
 fn resolve_alias(name: &str) -> &str {
-    match name {
-        "python3" | "py3" => "python",
-        "shell" | "sh" => "bash",
-        "dosbatch" | "batch" => "cmd",
-        other => other,
-    }
+    ALIASES
+        .iter()
+        .find(|(alias, _)| *alias == name)
+        .map_or(name, |(_, grammar)| grammar)
 }
+
+/// The names code may be marked with to be highlighted, sorted: each grammar's
+/// own name, or its first file extension where that is no single word, and the
+/// Pygments names standing for one. What an editor completes a language with.
+#[must_use]
+pub fn highlighted_languages() -> Vec<String> {
+    let is_one_word = |name: &str| {
+        !name.is_empty()
+            && name
+                .chars()
+                .all(|c| c.is_alphanumeric() || "+#-_.".contains(c))
+    };
+    let grammars = syntax_set().syntaxes().iter().filter(|it| !it.hidden);
+    let mut names: Vec<String> = grammars
+        .filter_map(|grammar| {
+            std::iter::once(&grammar.name)
+                .chain(&grammar.file_extensions)
+                .find(|name| is_one_word(name))
+                .map(|name| name.to_lowercase())
+        })
+        .chain(ALIASES.iter().map(|(name, _)| (*name).to_string()))
+        .collect();
+    names.sort();
+    names.dedup();
+    names
+}
+
+/// The Pygments names that no bundled grammar has, each with the name of the
+/// grammar for it.
+const ALIASES: [(&str, &str); 6] = [
+    ("python3", "python"),
+    ("py3", "python"),
+    ("shell", "bash"),
+    ("sh", "bash"),
+    ("dosbatch", "cmd"),
+    ("batch", "cmd"),
+];
 
 /// Whether this is a language the bundled grammars are known not to cover, so
 /// the block renders as plain text without a diagnostic.
@@ -686,6 +721,21 @@ mod alias_tests {
 
     fn named(name: &str) -> ResolvedLanguage {
         ResolvedLanguage::Named(LanguageName::new(name).unwrap())
+    }
+
+    #[test]
+    fn test_every_highlighted_language_is_a_name_the_highlighter_finds() {
+        // Given
+        let highlighter = Highlighter::new();
+
+        // When
+        let names = highlighted_languages();
+
+        // Then
+        for name in &names {
+            assert!(highlighter.find_syntax(name).is_some(), "{name}");
+        }
+        assert!(names.is_sorted() && names.iter().any(|name| name == "python3"));
     }
 
     #[test]

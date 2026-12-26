@@ -100,6 +100,22 @@ pub fn char_index_of(line_text: &str, character: u32, encoding: PositionEncoding
         .count()
 }
 
+/// The protocol range of the characters `characters` on the 0-based line
+/// `line_number`, whose text is `line`.
+#[must_use]
+pub fn line_range(
+    line: &str,
+    line_number: u32,
+    characters: std::ops::Range<usize>,
+    encoding: PositionEncoding,
+) -> lsp_types::Range {
+    let at = |index: usize| {
+        let column = u32::try_from(index + 1).unwrap_or(u32::MAX);
+        to_lsp_position(Position::new(line_number + 1, column), line, encoding)
+    };
+    lsp_types::Range::new(at(characters.start), at(characters.end))
+}
+
 /// The protocol range of `span` within the document whose text is `text`.
 ///
 /// A line past the end of the document is clamped to its last line, so a
@@ -125,6 +141,16 @@ pub fn to_lsp_range(span: Span, text: &str, encoding: PositionEncoding) -> lsp_t
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_line_range_counts_in_the_protocols_units() {
+        // When
+        let range = line_range("a😀bc", 3, 2..3, PositionEncoding::Utf16);
+
+        // Then
+        assert_eq!((range.start.line, range.end.line), (3, 3));
+        assert_eq!((range.start.character, range.end.character), (3, 4));
+    }
     use lsp_types::GeneralClientCapabilities;
 
     fn capabilities_offering(encodings: Vec<PositionEncodingKind>) -> ClientCapabilities {

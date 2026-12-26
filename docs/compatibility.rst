@@ -1040,6 +1040,7 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
      - 🔶
      - - The server checks the documents of a ``rinx_library``, and those of a Sphinx
          project with MyST-Parser.
+       - Completion knows Markdown's spelling of everything it offers.
        - The extension does not start for a Markdown file.
 
 The optional syntax, which :ref:`markdown-extensions` shows. The names are those of

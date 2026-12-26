@@ -18,7 +18,6 @@ use rinx_entity::{BUILTIN_ROLE, EntitySchema, RoleSpec as EntityRoleSpec};
 use rinx_parser::{ExternalPrefix, RolesInForce, role_specs};
 
 use super::directive_items::TextFormat;
-use super::role_name_context::RoleNameContext;
 
 /// What a document's role names are resolved against: its default domain,
 /// its project's entity schema, and the roles it has defined by the cursor.
@@ -31,18 +30,19 @@ pub struct RoleVocabulary<'a> {
     pub in_force: &'a RolesInForce,
 }
 
-/// The items completing the role name `context`, each replacing `range`.
+/// The items completing the role name `typed`, each replacing `range` by what
+/// `insertion` makes of the name.
 ///
 /// After an `external:` or `external+name:` prefix, only the roles whose
 /// target an inventory may hold are offered, spelled with the prefix.
 #[must_use]
 pub fn role_name_items(
-    context: &RoleNameContext,
+    typed: &str,
     vocabulary: &RoleVocabulary<'_>,
     range: lsp_types::Range,
-    format: TextFormat,
+    insertion: &dyn Fn(&str) -> (String, InsertTextFormat),
 ) -> Vec<CompletionItem> {
-    let named = match external_prefix(&context.typed) {
+    let named = match external_prefix(typed) {
         Some(prefix) => external_names(prefix, vocabulary.domain),
         None => role_names(vocabulary),
     };
@@ -51,7 +51,7 @@ pub fn role_name_items(
         .into_iter()
         .filter(|(name, _)| seen.insert(name.clone()))
         .map(|(name, detail)| {
-            let (new_text, written_as) = insertion(&name, context.closed, format);
+            let (new_text, written_as) = insertion(&name);
             CompletionItem {
                 label: name,
                 kind: Some(CompletionItemKind::KEYWORD),
@@ -130,7 +130,12 @@ fn entity_role_doc(role: &EntityRoleSpec) -> String {
 /// What completing the role name `name` writes: the name, then the `:` and
 /// the opening backtick unless the `:` is written already — and, as a
 /// snippet, the closing backtick after a tab stop for the target.
-fn insertion(name: &str, closed: bool, format: TextFormat) -> (String, InsertTextFormat) {
+#[must_use]
+pub fn role_name_insertion(
+    name: &str,
+    closed: bool,
+    format: TextFormat,
+) -> (String, InsertTextFormat) {
     if closed {
         return (name.to_string(), InsertTextFormat::PLAIN_TEXT);
     }
@@ -151,12 +156,9 @@ mod tests {
         lsp_types::Range::new(Position::new(0, 5), Position::new(0, 5))
     }
 
-    fn context(typed: &str, closed: bool) -> RoleNameContext {
-        RoleNameContext {
-            typed: typed.to_string(),
-            replace: 5..5 + typed.chars().count(),
-            closed,
-        }
+    /// What a role is written as for a client without snippets.
+    fn plain(name: &str) -> (String, InsertTextFormat) {
+        role_name_insertion(name, false, TextFormat::Plain)
     }
 
     fn labels(items: &[CompletionItem]) -> Vec<&str> {
@@ -170,12 +172,7 @@ mod tests {
             schema: &schema,
             in_force,
         };
-        role_name_items(
-            &context(typed, false),
-            &vocabulary,
-            range(),
-            TextFormat::Plain,
-        )
+        role_name_items(typed, &vocabulary, range(), &plain)
     }
 
     fn new_text(item: &CompletionItem) -> &str {
@@ -245,7 +242,7 @@ mod tests {
         };
 
         // When
-        let items = role_name_items(&context("", false), &vocabulary, range(), TextFormat::Plain);
+        let items = role_name_items("", &vocabulary, range(), &plain);
 
         // Then
         let need = items.iter().find(|item| item.label == "need").unwrap();
@@ -309,7 +306,7 @@ mod tests {
     fn test_insertion_as_a_snippet_closes_the_backticks_around_a_tab_stop() {
         // When / Then
         assert_eq!(
-            insertion("ref", false, TextFormat::Snippet),
+            role_name_insertion("ref", false, TextFormat::Snippet),
             ("ref:`$1`$0".to_string(), InsertTextFormat::SNIPPET)
         );
     }
@@ -318,7 +315,7 @@ mod tests {
     fn test_insertion_writes_only_the_name_when_the_colon_is_written() {
         // When / Then
         assert_eq!(
-            insertion("ref", true, TextFormat::Snippet),
+            role_name_insertion("ref", true, TextFormat::Snippet),
             ("ref".to_string(), InsertTextFormat::PLAIN_TEXT)
         );
     }

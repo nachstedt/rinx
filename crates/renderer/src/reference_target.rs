@@ -225,6 +225,7 @@ fn renamed(reference: &InlineNode, target: &str) -> Option<InlineNode> {
             *display = target.to_string();
             *name = target.to_string();
         }
+        InlineNode::MarkdownLink(link) => link.target = link.target.naming(target),
         _ => return None,
     }
     Some(renamed)
@@ -291,6 +292,37 @@ mod tests {
         assert_eq!(short.as_ref().map(|t| t.title.as_str()), Some("pkg.run"));
         assert_eq!(short, full);
         assert_eq!(resolver.resolve_as(written(&doc), "other"), None);
+    }
+
+    #[test]
+    fn test_resolve_as_asks_a_markdown_link_of_its_kind() {
+        // Given
+        let mut index = ProjectIndex::default();
+        index
+            .targets
+            .insert(TargetName::new("install"), "setup.md".to_string());
+        index.documents.insert("setup.md".to_string());
+        let doc = Document::new("guide.md".to_string(), Vec::new());
+        let config = SiteConfig::default();
+        let resolver = ReferenceResolver::new(&doc, &index, &config, EntitySchema::empty_ref());
+        let link = |target| {
+            InlineNode::MarkdownLink(Box::new(rinx_ast::MarkdownLink {
+                text: Vec::new(),
+                target,
+                title: None,
+                classes: Vec::new(),
+                span: None,
+            }))
+        };
+        let name = link(rinx_ast::MarkdownTarget::Name(String::new()));
+        let document = rinx_ast::FragmentedPath::new("");
+        let document = link(rinx_ast::MarkdownTarget::Document(document));
+
+        // When / Then
+        assert!(resolver.resolve_as(&name, "install").is_some());
+        assert_eq!(resolver.resolve_as(&name, "none"), None);
+        assert!(resolver.resolve_as(&document, "setup.md").is_some());
+        assert_eq!(resolver.resolve_as(&document, "install"), None);
     }
 
     #[test]

@@ -71,7 +71,17 @@ pub fn role_at(line: &str, cursor: usize) -> Option<RoleContext> {
     } else {
         WrittenRole::Named(name)
     };
-    let content_start = backtick + 1;
+    target_in(&chars, backtick + 1, cursor, role)
+}
+
+/// The target being typed at `cursor` in the text of `role`, which starts at
+/// `content_start` of `chars` and is not closed before the cursor.
+pub(super) fn target_in(
+    chars: &[char],
+    content_start: usize,
+    cursor: usize,
+    role: WrittenRole,
+) -> Option<RoleContext> {
     let content = &chars[content_start..cursor];
     let (target_start, angled) = match content.iter().rposition(|&c| c == '<') {
         Some(at) if content[at..].contains(&'>') => return None,

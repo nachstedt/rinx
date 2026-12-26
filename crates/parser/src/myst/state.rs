@@ -9,6 +9,7 @@ use rinx_markdown::{LinkDefinition, LinkDefinitions, LinkLabel, normalize_link};
 use super::slugs::SlugNumbers;
 use super::substitutions::Substitutions;
 use crate::expansion_budget::ExpansionBudget;
+use crate::parser_config::MystConfig;
 
 /// What one cell added to a table counts for, in bytes: about what it takes
 /// in the `.ast`.
@@ -29,6 +30,8 @@ pub(crate) struct MarkdownState {
     slugs: RefCell<SlugNumbers>,
     /// The language the last `{highlight}` names, as written.
     highlighted: RefCell<Option<String>>,
+    /// How the page is read, if it has settings of its own.
+    page_config: RefCell<Option<MystConfig>>,
     reports: RefCell<Vec<Diagnostic>>,
     /// What was reported so far, and where.
     reported: RefCell<HashSet<ReportKey>>,
@@ -52,6 +55,16 @@ impl MarkdownState {
     /// The link definitions as they stand. What is entered later is not in it.
     pub(super) fn definitions(&self) -> LinkDefinitions {
         self.definitions.borrow().clone()
+    }
+
+    /// Keeps `config`, which the settings of the page itself make of the library's.
+    pub(super) fn set_page_config(&self, config: &MystConfig) {
+        self.page_config.replace(Some(config.clone()));
+    }
+
+    /// How the page is read, if it has settings of its own.
+    pub(crate) fn into_page_config(self) -> Option<MystConfig> {
+        self.page_config.into_inner()
     }
 
     /// Counts a copy of what a link takes from `definition`, or returns `false`

@@ -61,6 +61,11 @@ incompatible ways.
   `a.rst` beside `a.md` or `a.txt`, are an error on both. A Markdown file outside
   every project, such as a README, shows no diagnostics. Both the server and
   `rinx init` say when Markdown is not read as `myst_parser` may be missing.
+- The language server completes Markdown as it does reStructuredText: directives with
+  their closing fence, options, roles and their targets, and also links,
+  substitutions, front matter and the languages of code. In both formats it now
+  completes the path of a file, such as that of `.. image::`, and the codes of a
+  `noqa` comment.
 - `language` in `rinx.toml`, Sphinx's setting of that name: the `lang` of every
   page, also given to templates, and the language whose word forms the search
   knows. `rinx init --from-sphinx` and the language server take it from

@@ -85,6 +85,26 @@ impl fmt::Display for FragmentedPath {
     }
 }
 
+impl MarkdownTarget {
+    /// A target of the same kind that names `written` instead: what an editor
+    /// asks about each thing it might complete a link with. It is written as the
+    /// [`Display`](fmt::Display) form has it, for a name without its `#`.
+    #[must_use]
+    pub fn naming(&self, written: &str) -> Self {
+        match self {
+            Self::Name(_) => Self::Name(written.to_string()),
+            Self::Document(_) => Self::Document(FragmentedPath::new(written)),
+            Self::Path(_) => Self::Path(FragmentedPath::new(written)),
+            Self::File(_) => Self::File(written.to_string()),
+            Self::Inventory(_) => {
+                let filter = written.strip_prefix("inv:").unwrap_or(written);
+                let (parts, name) = filter.split_once('#').unwrap_or((filter, ""));
+                Self::Inventory(InventoryFilter::new(parts, name))
+            }
+        }
+    }
+}
+
 impl fmt::Display for MarkdownTarget {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
@@ -141,6 +161,34 @@ mod tests {
         // When / Then
         for (target, shown) in cases {
             assert_eq!(target.to_string(), shown);
+        }
+    }
+
+    #[test]
+    fn test_naming_keeps_the_kind_and_reads_the_rest() {
+        // Given
+        let path = FragmentedPath::new;
+        let cases = [
+            (MarkdownTarget::Name("a".to_string()), "b c"),
+            (MarkdownTarget::Document(path("a.md")), "b.md#c"),
+            (MarkdownTarget::Path(path("a.md#b")), "c.md"),
+            (MarkdownTarget::File("a.txt".to_string()), "b.txt"),
+            (
+                MarkdownTarget::Inventory(InventoryFilter::new("", "a")),
+                "inv:py:std:label#b",
+            ),
+        ];
+
+        for (target, written) in cases {
+            // When
+            let named = target.naming(written);
+
+            // Then
+            assert_eq!(named.to_string().trim_start_matches('#'), written);
+            assert_eq!(
+                std::mem::discriminant(&named),
+                std::mem::discriminant(&target)
+            );
         }
     }
 

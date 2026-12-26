@@ -4,6 +4,7 @@
 - `server/` follows the pure/IO split: handlers map state plus one message to the messages to send, tested directly and over `Connection::memory()`; `run.rs` is the thin loop.
 - `position.rs` is the one place rinx's 1-based columns become the protocol's 0-based UTF-16/UTF-32 ones.
 - `strictness.rs` is the one place a diagnostic's severity is decided, keyed on `DiagnosticSubject`, never the message.
+- Completion in Markdown asks the parser what stands at the cursor (`completion/markdown/`): the line is finished in place and parsed below the text above it. Do not decide it from the characters alone. What completes in one format has a twin in `server/markdown_completion_tests.rs`.
 - The server never touches the network. Inventories are fetched by the client on request, and only when it opts in.
 - Projects are discovered from the folder (a Sphinx `conf.py`, read without running it through `rinx_pyconf`) or from a Bazel site's `lsp_manifest.json`. Every feature reads the resulting `ProjectModel`.
 - The preview is a `rinx/preview` request rendered by the same call as the build's render action. The VS Code extension (`editors/vscode/`) only displays it; diagrams in the preview are drawn by `@plantuml/core` in the webview, never a JVM.
