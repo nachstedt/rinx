@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Images and figures — MyST Parser</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">MyST Parser</h2>
+        
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../intro.html">🚀 Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../live-preview.html">⚡ Live Preview</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">✏️ Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="images_and_figures.html">Images and figures</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Images and figures"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="images_and_figures.html#inline-images">Inline images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="images_and_figures.html#block-level-images">Block level images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="images_and_figures.html#figures-images-with-captions">Figures (images with captions)</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="images_and_figures.html#figures-with-multiple-images">Figures with multiple images</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code_and_apis.html">Source code and APIs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-referencing.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and equations</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📚 Guides</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../configuration.html">Configuration</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="organising_content.html">Organising content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="optional.html">Syntax Extensions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles-and-directives.html">Roles and Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../docutils.html">Single Page Builds</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../faq/index.html">FAQ</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📖 Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../develop/_changelog.html">Changelog</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/index.html">Contribute</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reference.html">Syntax tokens</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/background.html">Background</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../apidocs/index.html">API reference</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="admonitions.html">&larr; Admonitions</a>
+        <a class="next" href="tables.html">Tables &rarr;</a>
+      </nav>
+      
+      <h1 id="images-and-figures">Images and figures</h1>
+<p>MyST Markdown can be used to include images and figures in your documents as well as referencing those images easily throughout your project.</p>
+<h2 id="inline-images">Inline images</h2>
+<p>The standard Markdown syntax for images is:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-begin hl-markdown">![</span></span><span class="hl-meta hl-image hl-inline hl-description hl-markdown">fishy</span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-end hl-markdown">]</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-image hl-markdown">img/fun-fish.png</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p><img src="../../../_images/myst_parser/docs/syntax/img/fun-fish.png" alt="fishy" /></p>
+</div>
+</div>
+<p>This will create an <strong>inline</strong> image, which is displayed in the flow of the text.</p>
+<p>The <a class="reference internal" href="optional.html#syntax-attributes-inline">attrs_inline</a> extension can be used to add attributes to an inline image:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-begin hl-markdown">![</span></span><span class="hl-meta hl-image hl-inline hl-description hl-markdown">fishy</span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-end hl-markdown">]</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-image hl-markdown">img/fun-fish.png</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-attributes hl-begin hl-markdown">{</span><span class="hl-meta hl-attribute-with-value hl-markdown"><span class="hl-entity hl-other hl-attribute-name hl-markdown">.bg-warning</span> </span><span class="hl-meta hl-attribute-with-value hl-markdown"><span class="hl-entity hl-other hl-attribute-name hl-markdown">w</span><span class="hl-punctuation hl-separator hl-key-value hl-markdown">=</span><span class="hl-string hl-unquoted hl-markdown">100px</span></span> <span class="hl-meta hl-attribute-with-value hl-markdown"><span class="hl-entity hl-other hl-attribute-name hl-markdown">align</span><span class="hl-punctuation hl-separator hl-key-value hl-markdown">=</span><span class="hl-string hl-unquoted hl-markdown">center</span></span><span class="hl-punctuation hl-definition hl-attributes hl-end hl-markdown">}</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p><img src="../../../_images/myst_parser/docs/syntax/img/fun-fish.png" alt="fishy" class="align-center bg-warning" style="width: 100px" /></p>
+</div>
+</div>
+<p>The <a class="reference internal" href="optional.html#syntax-images-html">html_image</a> extension can also be used, to allow MyST to parse HTML image tags:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown"><span class="hl-meta hl-tag hl-inline hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-any hl-html">img</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">src</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>img/fun-fish.png<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">alt</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>fishy<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">width</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>200px<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span> <span class="hl-meta hl-attribute-with-value hl-class hl-html"><span class="hl-entity hl-other hl-attribute-name hl-class hl-html">class</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-meta hl-class-name hl-html">bg-primary</span><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<img src="../../../_images/myst_parser/docs/syntax/img/fun-fish.png" alt="fishy" class="bg-primary" style="width: 200px" />
+</div>
+</div>
+<h2 id="block-level-images">Block level images</h2>
+<p>To create a <strong>block</strong> image, use the <code>image</code> directive:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{image} img/fun-fish.png</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:alt: fishy</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:class: bg-primary</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:width: 200px</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:align: center</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<img src="../../../_images/myst_parser/docs/syntax/img/fun-fish.png" alt="fishy" class="align-center bg-primary" style="width: 200px" />
+</div>
+</div>
+<p>The following options are recognized:</p>
+<div class="admonition admonition hint">
+  <p class="admonition-title">Image options</p>
+<dl class="simple myst">
+<dt><code>alt</code> : text</dt>
+<dd><p>Alternate text: a short description of the image, displayed by
+applications that cannot display images, or spoken by applications
+for visually impaired users.</p>
+</dd>
+<dt><code>height</code> : <a class="reference internal" href="glossary.html#units-length">length</a></dt>
+<dd><p>The desired height of the image.
+Used to reserve space or scale the image vertically.
+When the “scale” option is also specified, they are combined.
+For example, a height of 200px and a scale of 50 is equivalent to a height of 100px with no scale.</p>
+</dd>
+<dt><code>width</code> : <a class="reference internal" href="glossary.html#units-length">length</a> or <a class="reference internal" href="glossary.html#units-percentage">percentage</a> of the current line width</dt>
+<dd><p>The width of the image.
+Used to reserve space or scale the image horizontally.  As with “height”
+above, when the “scale” option is also specified, they are combined.</p>
+</dd>
+<dt><code>scale</code> : integer percentage (the “%” symbol is optional)</dt>
+<dd><p>The uniform scaling factor of the image.  The default is “100 %”, i.e.
+no scaling.</p>
+</dd>
+<dt><code>align</code> : “top”, “middle”, “bottom”, “left”, “center”, or “right”</dt>
+<dd><p>The values “top”, “middle”, and “bottom” control an image’s vertical alignment</p>
+</dd>
+<dd><p>The values “left”, “center”, and “right” control an image’s horizontal alignment,
+allowing the image to float and have the text flow around it.</p>
+</dd>
+<dt><code>target</code> : text (URI or reference name)</dt>
+<dd><p>Makes the image into a hyperlink reference (“clickable”).</p>
+</dd>
+<dt><code>class</code></dt>
+<dd><p>A space-separated list of CSS classes to add to the image.</p>
+</dd>
+<dt><code>name</code></dt>
+<dd><p>A reference target for the admonition (see <a class="reference internal" href="cross-referencing.html#syntax-referencing">cross-referencing</a>).</p>
+</dd>
+</dl>
+</div>
+<h2 id="figures-images-with-captions">Figures (images with captions)</h2>
+<p>To create a <strong>figure</strong>, use the <code>figure</code> directive:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{figure} img/fun-fish.png</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:scale: 50 %</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:alt: map to buried treasure</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">This is the caption of the figure (a simple paragraph).</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">The legend consists of all elements after the caption.  In this</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">case, the legend consists of this paragraph and the following</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">table:</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">| Symbol | Meaning |</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">| ------ | ------- |</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">| :fish: | fishy   |</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<figure>
+<img src="../../../_images/myst_parser/docs/syntax/img/fun-fish.png" alt="map to buried treasure" />
+<figcaption>
+<p>This is the caption of the figure (a simple paragraph).</p>
+<div class="legend">
+<p>The legend consists of all elements after the caption.  In this
+case, the legend consists of this paragraph and the following
+table:</p>
+<table>
+<thead>
+<tr>
+<th><p>Symbol</p>
+</th>
+<th><p>Meaning</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>:fish:</p>
+</td>
+<td><p>fishy</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figcaption>
+</figure>
+</div>
+</div>
+<p>The “figure” directive supports all of the options of the “image” directive, as well as the following:</p>
+<div class="admonition admonition hint">
+  <p class="admonition-title">Figure options</p>
+<dl class="simple myst">
+<dt>figwidth : “image”, <a class="reference internal" href="glossary.html#units-length">length</a> or <a class="reference internal" href="glossary.html#units-percentage">percentage</a> of current line width</dt>
+<dd><p>The width of the figure.  If the value is “image”, the width of the
+image is used.  Otherwise, the value is interpreted as a length or
+percentage of the current line width.</p>
+</dd>
+<dt>figclass : text</dt>
+<dd><p>A space-separated list of CSS classes to add to the figure (<code>class</code> are added to the image).</p>
+</dd>
+</dl>
+</div>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>See the <a class="reference internal" href="optional.html#syntax-md-figures">Markdown Figures</a> section for information on how to create figures that use native Markdown images.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{figure-md}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-begin hl-markdown">![</span></span><span class="hl-meta hl-image hl-inline hl-description hl-markdown">fishy</span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-end hl-markdown">]</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-image hl-markdown">img/fun-fish.png</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-attributes hl-begin hl-markdown">{</span><span class="hl-meta hl-attribute-with-value hl-markdown"><span class="hl-entity hl-other hl-attribute-name hl-markdown">width</span><span class="hl-punctuation hl-separator hl-key-value hl-markdown">=</span><span class="hl-string hl-unquoted hl-markdown">200px</span></span><span class="hl-punctuation hl-definition hl-attributes hl-end hl-markdown">}</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is a caption in <span class="hl-markup hl-bold hl-markdown"><span class="hl-punctuation hl-definition hl-bold hl-begin hl-markdown">__</span><span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>Markdown<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span><span class="hl-punctuation hl-definition hl-bold hl-end hl-markdown">__</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<figure>
+<img src="../../../_images/myst_parser/docs/syntax/img/fun-fish.png" alt="fishy" style="width: 200px" />
+<figcaption>
+<p>This is a caption in <strong><em>Markdown</em></strong></p>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<h2 id="figures-with-multiple-images">Figures with multiple images</h2>
+<p>See the <a href="https://sphinx-subfigure.readthedocs.io">sphinx-subfigure</a> extension for a way to create figures with multiple images.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="admonitions.html">&larr; Admonitions</a>
+        <a class="next" href="tables.html">Tables &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

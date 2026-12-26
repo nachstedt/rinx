@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The weekly report — Megacorp Documentation</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">Megacorp Documentation</h2>
+        <p class="project-version">v2.0-beta</p>
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../team_a/index.html">Team A: Logging in</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../team_b/index.html">Team B: Keeping it running</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Team C: Counting what happens</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Team C: Counting what happens"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="analytics.html">What we count</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="report.html">The weekly report</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle The weekly report"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="report.html#make-it-yourself">Make it yourself</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="report.html#how-it-counts">How it counts</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="metrics.html">Our metrics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tally.html">The tally module</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="glossary.html">Words we use</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="analytics.html">&larr; What we count</a>
+        <a class="next" href="metrics.html">Our metrics &rarr;</a>
+      </nav>
+      
+      <h1 id="the-weekly-report">The weekly report</h1>
+<span id="index-0"></span>
+<p>The report is written on Monday morning, while nobody looks, and
+kept for 30 days:</p>
+<div class="plantuml-diagram align-center" id="report-flow">
+  <img src="../../_images/0f0945c4401a3d4644b0715d2e463a4e4d106cea2ba456c46f5e74609e094781.svg" alt="PlantUML Diagram" />
+  <p class="caption">From the log to the report</p>
+</div>
+<a id="make-the-report"></a>
+<h2 id="make-it-yourself">Make it yourself</h2>
+<p>You need <strong class="program">tally</strong> and <a class="reference download internal" download="" href="../../_downloads/examples/team_c/data/logins.csv">the log</a>. One command does the first steps of
+<a href="report.html#report-flow">From the log to the report</a>:</p>
+<div class="highlight-console notranslate" id="report-command">
+<div class="code-block-caption"><span class="caption-number">Listing 1 </span><span class="caption-text">The report for one day</span></div>
+<div class="highlight hl-code"><pre>
+$ cd /srv/logs
+<span class="hll">$ tally --day Monday logins.csv
+</span>people  2
+slow    0 %</pre></div>
+</div>
+<p><a class="reference internal" href="tally.html#std:cmdoption:tally.--day"><code class="xref std cmdoption docutils literal">tally --day</code></a> can be left out. To run the command of
+<a class="reference internal" href="report.html#report-command"><span class="std std-numref">Listing 1</span></a> every week, tell the scheduler:</p>
+<div class="highlight-yaml notranslate">
+<div class="code-block-caption"><span class="caption-number">Listing 2 </span><span class="caption-text"><code>schedule.yaml</code></span></div>
+<div class="highlight hl-code"><pre>
+<span class="linenos">12</span><span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">report</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="linenos">13</span><span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">every</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Monday</span></span>
+<span class="linenos">14</span><span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">at</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-quoted hl-double hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&quot;</span>06:00<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&quot;</span></span></span>
+<span class="linenos">15</span><span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">run</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">tally logins.csv</span></span></pre></div>
+</div>
+<h2 id="how-it-counts">How it counts</h2>
+<p>Names are put into a set, so that each counts once:</p>
+<div class="highlight-python notranslate">
+<div class="code-block-caption"><span class="caption-number">Listing 3 </span><span class="caption-text"><code>tally.py</code></span></div>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">people</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">logins</span></span><span class="hl-meta hl-function hl-parameters hl-annotation hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-parameter hl-python">:</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Iterable</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Login</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">day</span></span><span class="hl-meta hl-function hl-parameters hl-annotation hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-parameter hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">str</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"> </span><span class="hl-meta hl-function hl-annotation hl-return hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-return hl-python">-&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">int</span></span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-block hl-documentation hl-python"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-python">&quot;&quot;&quot;</span>How many people logged in on a day, however often each did.<span class="hl-punctuation hl-definition hl-comment hl-end hl-python">&quot;&quot;&quot;</span></span></span>
+<span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">len</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-mapping-or-set hl-python"><span class="hl-punctuation hl-section hl-mapping-or-set hl-begin hl-python">{</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">login</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">name</span></span> <span class="hl-meta hl-expression hl-generator hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-generator hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">login</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logins</span></span> <span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">login</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">day</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">day</span></span><span class="hl-punctuation hl-section hl-mapping-or-set hl-end hl-python">}</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+<p>The share of slow logins <span class="math notranslate nohighlight"><math><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></span> is what you expect. For <span class="math notranslate nohighlight"><math><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></span> logins that took <span class="math notranslate nohighlight"><math><semantics><msub><mi>t</mi><mn>1</mn></msub><annotation encoding="application/x-tex">t_1</annotation></semantics></math></span> to <span class="math notranslate nohighlight"><math><semantics><msub><mi>t</mi><mi>n</mi></msub><annotation encoding="application/x-tex">t_n</annotation></semantics></math></span>
+seconds, with a limit of <span class="math notranslate nohighlight"><math><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math></span>,</p>
+<div class="math notranslate nohighlight" id="equation-share-of-slow">
+<span class="eqno">(1)<a class="headerlink" href="#equation-share-of-slow" title="Permalink to this equation">¶</a></span><math display="block"><semantics><mrow><mi>s</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mo stretchy="false">{</mo><mi>i</mi><mo lspace="0.2778em" rspace="0.2778em">:</mo><msub><mi>t</mi><mi>i</mi></msub><mo>&gt;</mo><mi>l</mi><mo stretchy="false">}</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">s = \frac{|\{ i : t_i &gt; l \}|}{n}</annotation></semantics></math>
+</div>
+<p>A single slow login changes <a class="reference internal" href="report.html#equation-share-of-slow"><span class="eqno">(1)</span></a> by <span class="math notranslate nohighlight"><math><semantics><mrow><mn>1</mn><mo lspace="0" rspace="0">/</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math></span>, so do not worry on a quiet day.
+Team B has <a class="reference internal" href="../team_b/spare_parts.html#equation-parts-left">a formula as well</a>.</p>
+<dl class="simple myst">
+<dt>Do you miss something?</dt>
+<dd><p><a class="reference internal" href="metrics.html#ask-for-a-metric">Ask for a metric.</a></p>
+</dd>
+<dt>Is a number wrong?</dt>
+<dd><p>Compare it with <a class="reference internal" href="tally.html#try-it">the examples</a>, then tell us.</p>
+</dd>
+</dl>
+<div class="versionadded">
+  <p class="versionmodified added"><span class="versionmodified-label">New in version 2.0:</span></p>
+<p>The share of slow logins. <a href="../team_a/index.html#team-a-index">Team A</a> asked for it.</p>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="analytics.html">&larr; What we count</a>
+        <a class="next" href="metrics.html">Our metrics &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

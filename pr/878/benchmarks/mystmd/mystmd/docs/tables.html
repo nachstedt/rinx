@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tables — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="tables.html">Tables</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Tables"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="tables.html#github-flavoured">Github Flavoured</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html#table-directive">Table directive</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html#list-tables">List Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html#csv-tables">CSV Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html#complex-tables-with-style">Complex Tables with Style</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html#include-tables-from-file">Include tables from file</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html#notebook-outputs-as-tables">Notebook outputs as tables</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="math.html">&larr; Math and Equations</a>
+        <a class="next" href="code.html">Code and Code-blocks &rarr;</a>
+      </nav>
+      
+      <h1 id="tables">Tables</h1>
+<h2 id="github-flavoured">Github Flavoured</h2>
+<p>Tables can be written using the standard <a href="https://github.github.com/gfm/#tables-extension-">Github Flavoured Markdown syntax</a>:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> foo <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> bar <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header-separator hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span><span class="hl-meta hl-table hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> baz <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> bim <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table>
+<thead>
+<tr>
+<th><p>foo</p>
+</th>
+<th><p>bar</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>baz</p>
+</td>
+<td><p>bim</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Cells in a column can be aligned using the <code>:</code> character:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> left <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> center <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> right <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header-separator hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-definition hl-table-cell-alignment hl-markdown">:</span><span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-definition hl-table-cell-alignment hl-markdown">:</span><span class="hl-punctuation hl-section hl-table-header hl-markdown">----</span><span class="hl-punctuation hl-definition hl-table-cell-alignment hl-markdown">:</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">----</span><span class="hl-punctuation hl-definition hl-table-cell-alignment hl-markdown">:</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span><span class="hl-meta hl-table hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> a    <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> b      <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> c     <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table>
+<thead>
+<tr>
+<th class="text-left"><p>left</p>
+</th>
+<th class="text-center"><p>center</p>
+</th>
+<th class="text-right"><p>right</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="text-left"><p>a</p>
+</td>
+<td class="text-center"><p>b</p>
+</td>
+<td class="text-right"><p>c</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h2 id="table-directive">Table directive</h2>
+<p>To add more features to your table, you can use the {myst:directive}`table` directive. Here you can add a caption and label. Adding a label enables <a class="reference internal" href="cross-references.html">cross-referencing</a> .</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{table} Table caption</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: table</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:align: center</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> foo <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> bar <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-header-separator hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> <span class="hl-punctuation hl-section hl-table-header hl-markdown">---</span> <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span><span class="hl-meta hl-table hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-markdown-gfm"><span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> baz <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span> bim <span class="hl-punctuation hl-separator hl-table-cell hl-markdown">|</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-table hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="align-center">
+<caption>Table caption</caption>
+<thead>
+<tr>
+<th><p>foo</p>
+</th>
+<th><p>bar</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>baz</p>
+</td>
+<td><p>bim</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>You may have inline Markdown in the table caption, however, if it includes backticks, you must use a <a class="reference internal" href="syntax-overview.html#example-fence">colon fence</a>.</p>
+</div>
+<h2 id="list-tables">List Tables</h2>
+<p>The {myst:directive}`list-table` directive is used to create a table from data in a uniform two-level bullet list.
+“Uniform” means that each sublist (second-level list) must contain the same number of list items.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{list-table} This table title</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:header-rows: 1</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:label: example-table</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">* - Training</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">  - Validation</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">* - 0</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">  - 5</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">* - 13720</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">  - 2744</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="list-table">
+<caption>This table title</caption>
+<thead>
+<tr>
+<th><p>Training</p>
+</th>
+<th><p>Validation</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>0</p>
+</td>
+<td><p>5</p>
+</td>
+</tr>
+<tr>
+<td><p>13720</p>
+</td>
+<td><p>2744</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h2 id="csv-tables">CSV Tables</h2>
+<p>The {myst:directive}`csv-table` directive is used to create a table from comma-separated values (CSV) data.
+Block markup and inline markup within cells is supported. Line ends are recognized within quoted cells.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{csv-table} Frozen Delights!</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:header: &quot;Treat&quot;, &quot;Quantity&quot;, &quot;Description&quot;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">&quot;Albatross&quot;, 2.99, &quot;On a stick!&quot;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">&quot;Crunchy Frog&quot;, 1.49, &quot;If we took the bones out</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">it wouldn&#39;t be crunchy, now would it?&quot;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">&quot;Gannet Ripple&quot;, 1.99, &quot;On a stick!&quot;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="csv-table">
+<caption>Frozen Delights!</caption>
+<tbody>
+<tr>
+<td><p>Albatross</p>
+</td>
+<td><p>2.99</p>
+</td>
+<td><p>On a stick!</p>
+</td>
+</tr>
+<tr>
+<td><p>Crunchy Frog</p>
+</td>
+<td><p>1.49</p>
+</td>
+<td><p>If we took the bones out
+it wouldn’t be crunchy, now would it?</p>
+</td>
+</tr>
+<tr>
+<td><p>Gannet Ripple</p>
+</td>
+<td><p>1.99</p>
+</td>
+<td><p>On a stick!</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h2 id="complex-tables-with-style"><span style="background: -webkit-linear-gradient(20deg, #09009f, #E743D9); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Complex Tables with Style</span></h2>
+<p>It is also possible to write tables in raw HTML with <code>rowspan</code> and <code>colspan</code>, as well as for example:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{table} Area Comparisons (written in fancy HTML)</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: tbl:areas-html</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown"><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">table</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">   <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">rowspan</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>2<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>Projection<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">colspan</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>3<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>center<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>Area in square miles<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">   <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">   <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>right<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>Large Horizontal Area<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>right<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span> <span class="hl-meta hl-attribute-with-value hl-style hl-html"><span class="hl-entity hl-other hl-attribute-name hl-style hl-html">style</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-source hl-css"><span class="hl-meta hl-property-name hl-css"><span class="hl-support hl-type hl-property-name hl-css">background</span></span><span class="hl-punctuation hl-separator hl-key-value hl-css">:</span><span class="hl-meta hl-property-value hl-css"> </span><span class="hl-meta hl-property-value hl-css"><span class="hl-support hl-type hl-vendor-prefix hl-css">-webkit-</span><span class="hl-meta hl-function-call hl-css"><span class="hl-support hl-function hl-gradient hl-css">linear-gradient</span><span class="hl-meta hl-group hl-css"><span class="hl-punctuation hl-definition hl-group hl-begin hl-css">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-css">20<span class="hl-keyword hl-other hl-unit hl-css">deg</span></span><span class="hl-punctuation hl-separator hl-sequence hl-css">,</span> <span class="hl-constant hl-other hl-color hl-rgb-value hl-css"><span class="hl-punctuation hl-definition hl-constant hl-css">#</span>09009f</span><span class="hl-punctuation hl-separator hl-sequence hl-css">,</span> <span class="hl-constant hl-other hl-color hl-rgb-value hl-css"><span class="hl-punctuation hl-definition hl-constant hl-css">#</span>E743D9</span></span><span class="hl-meta hl-group hl-css"><span class="hl-punctuation hl-definition hl-group hl-end hl-css">)</span></span></span></span><span class="hl-punctuation hl-terminator hl-rule hl-css">;</span> <span class="hl-meta hl-property-name hl-css"><span class="hl-support hl-type hl-vendor-prefix hl-css">-webkit-</span><span class="hl-support hl-type hl-property-name hl-css">background-clip</span></span><span class="hl-punctuation hl-separator hl-key-value hl-css">:</span><span class="hl-meta hl-property-value hl-css"> </span><span class="hl-meta hl-property-value hl-css"><span class="hl-support hl-constant hl-property-value hl-css">text</span></span><span class="hl-punctuation hl-terminator hl-rule hl-css">;</span> <span class="hl-meta hl-property-name hl-css"><span class="hl-support hl-type hl-vendor-prefix hl-css">-webkit-</span><span class="hl-support hl-type hl-property-name hl-css">text-fill-color</span></span><span class="hl-punctuation hl-separator hl-key-value hl-css">:</span><span class="hl-meta hl-property-value hl-css"> </span><span class="hl-meta hl-property-value hl-css"><span class="hl-support hl-constant hl-color hl-w3c-special-color-keyword hl-css">transparent</span></span><span class="hl-punctuation hl-terminator hl-rule hl-css">;</span></span><span class="hl-string hl-quoted hl-double"><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>Large Vertical Area<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>right<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>Smaller Square Area</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">th</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">   <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">   <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>Albers Equal Area<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>right<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>7,498.7<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>right<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>10,847.3<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>right<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>35.8<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">   <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">   <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>Web Mercator<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>right<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>13,410.0<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>right<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>18,271.4<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>right<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>63.0<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">   <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">   <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>Difference<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>right<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span> <span class="hl-meta hl-attribute-with-value hl-style hl-html"><span class="hl-entity hl-other hl-attribute-name hl-style hl-html">style</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-source hl-css"><span class="hl-meta hl-property-name hl-css"><span class="hl-support hl-type hl-property-name hl-css">background-color</span></span><span class="hl-punctuation hl-separator hl-key-value hl-css">:</span><span class="hl-meta hl-property-value hl-css"> </span><span class="hl-meta hl-property-value hl-css"><span class="hl-support hl-constant hl-color hl-w3c-standard-color-name hl-css">red</span></span><span class="hl-punctuation hl-terminator hl-rule hl-css">;</span><span class="hl-meta hl-property-name hl-css"><span class="hl-support hl-type hl-property-name hl-css">color</span></span><span class="hl-punctuation hl-separator hl-key-value hl-css">:</span><span class="hl-meta hl-property-value hl-css"> </span><span class="hl-meta hl-property-value hl-css"><span class="hl-support hl-constant hl-color hl-w3c-standard-color-name hl-css">white</span></span></span><span class="hl-string hl-quoted hl-double"><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>5,911.3<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>right<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>7,424.1<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>right<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>27.2<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">   <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">   <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">         <span class="hl-meta hl-tag hl-other hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-entity hl-name hl-tag hl-other hl-html">bold</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>Percent Difference<span class="hl-meta hl-tag hl-other hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span></span><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-entity hl-name hl-tag hl-other hl-html">bold</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>right<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span> <span class="hl-meta hl-attribute-with-value hl-style hl-html"><span class="hl-entity hl-other hl-attribute-name hl-style hl-html">style</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span></span><span class="hl-source hl-css"><span class="hl-meta hl-property-name hl-css"><span class="hl-support hl-type hl-property-name hl-css">background-color</span></span><span class="hl-punctuation hl-separator hl-key-value hl-css">:</span><span class="hl-meta hl-property-value hl-css"> </span><span class="hl-meta hl-property-value hl-css"><span class="hl-support hl-constant hl-color hl-w3c-standard-color-name hl-css">green</span></span><span class="hl-punctuation hl-terminator hl-rule hl-css">;</span><span class="hl-meta hl-property-name hl-css"><span class="hl-support hl-type hl-property-name hl-css">color</span></span><span class="hl-punctuation hl-separator hl-key-value hl-css">:</span><span class="hl-meta hl-property-value hl-css"> </span><span class="hl-meta hl-property-value hl-css"><span class="hl-support hl-constant hl-color hl-w3c-standard-color-name hl-css">white</span></span></span><span class="hl-string hl-quoted hl-double"><span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>44%<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>right<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>41%<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">      <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">align</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>right<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>43%<span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">td</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">   <span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">tr</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown"><span class="hl-meta hl-tag hl-inline hl-table hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;/</span><span class="hl-entity hl-name hl-tag hl-inline hl-table hl-html">table</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-disable-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">table: directive content must be a single table</p>
+<pre class="directive-error-source">:::{table} Area Comparisons (written in fancy HTML)
+:label: tbl:areas-html
+
+&lt;table&gt;
+   &lt;tr&gt;
+      &lt;th rowspan="2"&gt;Projection&lt;/th&gt;
+      &lt;th colspan="3" align="center"&gt;Area in square miles&lt;/th&gt;
+   &lt;/tr&gt;
+   &lt;tr&gt;
+      &lt;th align="right"&gt;Large Horizontal Area&lt;/th&gt;
+      &lt;th align="right" style="background: -webkit-linear-gradient(20deg, #09009f, #E743D9); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"&gt;Large Vertical Area&lt;/th&gt;
+      &lt;th align="right"&gt;Smaller Square Area
+      &lt;th&gt;
+   &lt;/tr&gt;
+   &lt;tr&gt;
+      &lt;td&gt;Albers Equal Area&lt;/td&gt;
+      &lt;td align="right"&gt;7,498.7&lt;/td&gt;
+      &lt;td align="right"&gt;10,847.3&lt;/td&gt;
+      &lt;td align="right"&gt;35.8&lt;/td&gt;
+   &lt;/tr&gt;
+   &lt;tr&gt;
+      &lt;td&gt;Web Mercator&lt;/td&gt;
+      &lt;td align="right"&gt;13,410.0&lt;/td&gt;
+      &lt;td align="right"&gt;18,271.4&lt;/td&gt;
+      &lt;td align="right"&gt;63.0&lt;/td&gt;
+   &lt;/tr&gt;
+   &lt;tr&gt;
+      &lt;td&gt;Difference&lt;/td&gt;
+      &lt;td align="right" style="background-color: red;color: white"&gt;5,911.3&lt;/td&gt;
+      &lt;td align="right"&gt;7,424.1&lt;/td&gt;
+      &lt;td align="right"&gt;27.2&lt;/td&gt;
+   &lt;/tr&gt;
+   &lt;tr&gt;
+      &lt;td&gt;
+         &lt;bold&gt;Percent Difference&lt;/bold&gt;
+      &lt;/td&gt;
+      &lt;td align="right" style="background-color: green;color: white"&gt;44%&lt;/td&gt;
+      &lt;td align="right"&gt;41%&lt;/td&gt;
+      &lt;td align="right"&gt;43%&lt;/td&gt;
+   &lt;/tr&gt;
+&lt;/table&gt;
+:::</pre>
+</div>
+</div>
+</div>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Styles are Only for HTML
+CSS styles are currently only used for HTML outputs and are not carried through to all export targets (e.g. LaTeX) and are primarily used for web.</p>
+</div>
+<h2 id="include-tables-from-file">Include tables from file</h2>
+<p>If you have tables in a file (e.g. output from your data analysis elsewhere), you can use the {myst:directive}`include` directive. This works both for HTML and LaTeX tables (<a class="reference download internal" download="" href="../../_downloads/mystmd/docs/table-from-file.html"><code>table-from-file.html</code></a>).</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'card'</p>
+<pre class="directive-error-source">````{card}
+```myst
+::::{table} Area Comparisons (imported HTML file)
+:label: tbl:areas-html-file
+
+:::{include} table-from-file.html
+:::
+
+::::
+```
+
+::::{table} Area Comparisons (imported HTML file)
+:label: tbl:areas-html-file
+
+:::{include} table-from-file.html
+:::
+
+::::
+````</pre>
+</div>
+<h2 id="notebook-outputs-as-tables">Notebook outputs as tables</h2>
+<p>You can embed Jupyter Notebook outputs as tables.
+See <a class="reference internal" href="reuse-jupyter-outputs.html"><span class="doc">Embed and Reuse Jupyter Outputs</span></a> for more information.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="math.html">&larr; Math and Equations</a>
+        <a class="next" href="code.html">Code and Code-blocks &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

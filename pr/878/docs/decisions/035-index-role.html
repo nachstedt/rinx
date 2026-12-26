@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>35. The :index: role, and see&#x2f;seealso in the general index — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="035-index-role.html">35. index role</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 35. index role"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="035-index-role.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="035-index-role.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="035-index-role.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="035-index-role.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="034-registry-roles.html">&larr; 34. The :rfc:, :cve: and :cwe: roles</a>
+        <a class="next" href="036-script-roles.html">36. The :sub: and :sup: roles &rarr;</a>
+      </nav>
+      
+      <h1 id="the-index-role-and-see-seealso-in-the-general-index">35. The <code>:index:</code> role, and <code>see</code>/<code>seealso</code> in the general index</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>ADR-030 expected an <code>:index:</code> role to need the same reach as <code>:pep:</code>. Until
+now the role fell through to the catch-all role pattern and rendered as its
+source text, and nothing it names reached the general index.</p>
+<p>Sphinx 9.1’s <code>IndexRole</code> (<code>sphinx/domains/index.py</code>) yields three nodes: an
+<code>addnodes.index</code> holding the entries, a <code>target</code> with an <code>index-N</code> id from the
+per-document counter <code>.. index::</code> uses, and a plain <code>Text</code> node showing the
+title, with no markup inside it and no link. Which entries it makes depends on
+the form:</p>
+<table>
+<thead>
+<tr>
+<th><p>Written</p>
+</th>
+<th><p>Entries</p>
+</th>
+<th><p>Shown</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>:index:`foo; bar`</code></p>
+</td>
+<td><p><code>single: foo; bar</code></p>
+</td>
+<td><p><code>foo; bar</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>:index:`a, b`</code></p>
+</td>
+<td><p><code>single: a, b</code>: no comma split</p>
+</td>
+<td><p><code>a, b</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>:index:`!foo`</code></p>
+</td>
+<td><p><code>single: foo</code>, main</p>
+</td>
+<td><p><code>foo</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>:index:`title &lt;pair: a; b&gt;`</code></p>
+</td>
+<td><p><code>process_index_entry(target)</code>, one <code>.. index::</code> line</p>
+</td>
+<td><p><code>title</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>A malformed entry, such as <code>pair: a</code>, gets a warning while Sphinx builds the
+index. The text and anchor stay on the page.</p>
+<p><code>see: a; b</code> and <code>seealso: a; b</code> are listed under <code>a</code> as the subentry <code>see b</code>
+or <code>see also b</code>, with no link (<code>IndexEntries.create_index</code>). The <code>.. index::</code>
+directive already parsed them, with two faults: the general index dropped
+them (🔶 in the compatibility table), and the parser read <code>entry &lt;target&gt;</code>
+where Sphinx splits <code>entry; target</code> at the first <code>;</code>.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="one-node-for-all-three">One node for all three</h3>
+<p><code>InlineNode::IndexReference</code> holds the title, the entries and the anchor
+together, for the reason <code>RegistryReference</code> does: nothing can separate the
+anchor from the entries linking to it. The title is already final, with the
+<code>!</code> stripped and escapes resolved, so no later phase re-derives it.</p>
+<h3 id="the-directive-s-grammar-not-a-copy">The directive’s grammar, not a copy</h3>
+<p>The role parses its target with the <code>.. index::</code> directive’s own functions.
+With an explicit title, the target is one <code>parse_index_line</code>. Without one, it
+is <code>parse_typed_entry(Single, …)</code>, which is what makes <code>a, b</code> a single term.
+To make that possible, both functions return a
+<code>Result&lt;_, rinx_ast::InvalidIndexEntry&gt;</code> instead of pushing a diagnostic in
+the directive’s wording. An inline handler has nowhere to report, and the
+directive and the role report under different codes. <code>InvalidIndexEntry</code> is
+in <code>rinx_ast</code> because a refused role carries it in the AST until the refusal
+pass reports it.</p>
+<p>Sharing the grammar also exposed a bug in it: in a comma-separated bare line
+Sphinx reads <code>!</code> per value, so <code>:index:`t &lt;spam, !eggs&gt;`</code> marks only
+<em>eggs</em> main. rinx had marked every value main for a leading <code>!</code> and indexed
+<code>!eggs</code> literally. Both the directive and the role now follow Sphinx.</p>
+<p>An empty <code>single:</code> (<code>:index:`!`</code>, or <code>.. index:: single:</code>) is now refused
+too, as Sphinx’s <code>_split_into(1, …)</code> refuses it. It used to make an entry with
+an empty term.</p>
+<h3 id="its-own-diagnostic-family">Its own diagnostic family</h3>
+<p>A malformed entry is <code>index-role.invalid-{single,pair,triple,see,seealso}</code>,
+not the directive’s <code>index.*</code>. The grammar is shared, but a code names the
+construct the author wrote, as <code>pep.*</code> and <code>pep-reference.*</code> do. So a
+<code>.. noqa: index.invalid-pair</code> written for a directive does not silence a role
+on the same line range.</p>
+<h3 id="reported-while-parsing-shown-as-sphinx-shows-it">Reported while parsing, shown as Sphinx shows it</h3>
+<p>The handler turns a malformed entry into a <code>RefusedRole</code> with
+<code>RoleRefusal::IndexEntry</code>. The refusal pass reports it and lowers it to an
+<code>IndexReference</code> with the title and no entries, which is what Sphinx’s page
+shows. Lowering to the source text, as the registry roles do, would show
+markup Sphinx never shows. The refusal pass now runs <em>before</em> inline anchors
+are minted, so a lowered role still gets the anchor Sphinx gives it.</p>
+<h3 id="one-anchor-pass-for-both-inline-kinds">One anchor pass for both inline kinds</h3>
+<p><code>assign_registry_index_ids</code> became <code>assign_inline_index_ids</code>. It numbers
+registry and <code>:index:</code> roles in document order among themselves, after the
+directives’ anchors, carrying over ADR-030’s ordering deviation. It runs after
+substitutions, so each use of a <code>replace</code> definition gets its own anchor. The
+analyzer’s matching walk (<code>index_inline_index_entries</code>) files a role’s entries
+through the same <code>index_genindex_entries</code> the directive uses, so the two
+cannot record an entry differently.</p>
+<h3 id="redirects-are-their-own-index-data">Redirects are their own index data</h3>
+<p><code>ProjectIndex::genindex_redirects</code> holds <code>GenIndexRedirect { primary, kind, target }</code>, kept apart from <code>genindex_entries</code>. A redirect has no location, so
+modelling it as a <code>GenIndexEntry</code> with an optional anchor would allow a linked
+entry without a place to link to. The general index files each redirect as a
+location-less subentry of its primary (<code>GenIndexRedirect::subentry_text</code>, in
+Sphinx’s wording). A target naming no entry is not checked, as in Sphinx.
+<code>ProjectIndex::has_genindex_entries</code> counts both, and is now the one check
+every page asks before linking the index.</p>
+<p><code>see</code>/<code>seealso</code> values are now split at the first <code>;</code>. The old <code>&lt;target&gt;</code>
+form was never Sphinx’s, and a document using it now gets
+<code>index.invalid-see</code>.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p><code>index</code> is a fixed role name, so a <code>.. role::</code> cannot claim it.</p>
+</li>
+<li><p>The <code>.ast</code> and <code>.index</code> formats changed (a new inline node, a new index
+field), so every cached parse and index is invalidated once.</p>
+</li>
+<li><p>The directive’s diagnostics now use Sphinx’s wording,
+<code>invalid pair index entry 'a'</code>, as the role’s do.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="034-registry-roles.html">&larr; 34. The :rfc:, :cve: and :cwe: roles</a>
+        <a class="next" href="036-script-roles.html">36. The :sub: and :sup: roles &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

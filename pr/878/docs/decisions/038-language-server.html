@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>38. A language server, for rinx projects and plain Sphinx ones — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="038-language-server.html">38. Language server</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 38. Language server"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="038-language-server.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="038-language-server.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="038-language-server.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="038-language-server.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="038-language-server.html#rollout">Rollout</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="038-language-server.html#alternatives-considered">Alternatives considered</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="038-language-server.html#open-questions">Open questions</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="037-default-role.html">&larr; 37. Interpreted text and the default role</a>
+        <a class="next" href="039-duplicate-definitions.html">39. A definition claimed twice defines nothing &rarr;</a>
+      </nav>
+      
+      <h1 id="a-language-server-for-rinx-projects-and-plain-sphinx-ones">38. A language server, for rinx projects and plain Sphinx ones</h1>
+<h2 id="status">Status</h2>
+<p>Proposed.</p>
+<h2 id="context">Context</h2>
+<p><code>docs/dev/architecture.md</code> has planned a <code>rinx_lsp</code> crate from the start, and
+much of the groundwork has been laid with it in mind:</p>
+<ul>
+<li><p><strong>The parser is error-resilient.</strong> Bad input becomes a
+<code>Directive::Unknown</code>/<code>Malformed</code> node, not an abort.</p>
+</li>
+<li><p><strong>Diagnostics are collected, not thrown.</strong> They carry a <code>Span</code> range rather
+than a point (ADR-003), and a <code>FileId</code> naming an included fragment
+(ADR-008).</p>
+</li>
+<li><p><strong>The core crates perform no I/O.</strong> Every parse-time read goes through the
+injected <code>ParseFileLoader</code>.</p>
+</li>
+<li><p><strong><code>process_preview</code> already runs parse → local analysis → merge → render in
+one process.</strong> It merges into a stale global index, and <code>ProjectIndex::merge</code>
+exists for that reason.</p>
+</li>
+<li><p><strong>Every index-resolved inline node carries the <code>Span</code> it was parsed
+with.</strong> A cursor position can therefore be mapped to the reference under it.</p>
+</li>
+</ul>
+<p>Four gaps stand between that and a language server:</p>
+<ol class="arabic period">
+<li><p><strong>Definitions have no position.</strong> <code>Node::Heading</code> and <code>Node::Target</code> carry
+no span, and neither do most block nodes. <code>ProjectIndex::targets</code> holds a
+document path only. Go-to-definition could open a file but not find the
+line, and there is nothing to build a document outline from.</p>
+</li>
+<li><p><strong>The index cannot forget.</strong> <code>ProjectIndex::merge</code> only extends. If a label
+is deleted in the editor, the stale index still resolves it. A renamed
+document’s old entries stay too. The preview tolerates this; a server
+publishing “unknown target” diagnostics cannot.</p>
+</li>
+<li><p><strong>How a document parses is decided by Bazel.</strong> Its library’s
+<code>default_role</code>, default domain, <code>jinja</code>, <code>entity_schema</code> and <code>parse_data</code>
+are rule attributes. The VS Code extension’s <code>BazelScanner</code> discovers only
+a <em>site’s</em> config, template and index.</p>
+</li>
+<li><p><strong>The bar to try it is a Bazel migration.</strong> Today a project must already be
+a rinx project before any editor support applies. The users with the most
+to gain from a fast editor are Sphinx users, who do not have that yet.</p>
+</li>
+</ol>
+<p>The fourth gap matters most for adoption. <code>scripts/benchmark.py</code> shows the way
+around it: it wraps CPython’s unmodified <code>Doc/</code> tree in a single
+<code>rinx_library</code> globbing <code>**/*.rst</code>, with no strict dependencies, and rinx builds
+it. A Sphinx project is a source directory, a <code>conf.py</code> and <code>.rst</code> files, which
+is all a language server needs to know as well.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="one-binary-a-lsp-subcommand-lsp-server-over-stdio">1. One binary, a <code>lsp</code> subcommand, <code>lsp-server</code> over stdio</h3>
+<p>The server is <code>rinx lsp</code>, a subcommand of the existing binary. Its
+implementation is a new <code>rinx_lsp</code> library crate, which the worker depends
+on. With one artifact, the editor and the build cannot disagree about how a
+document parses or what a diagnostic code means. The extension already knows
+how to find the binary.</p>
+<p>The protocol layer is <code>lsp-server</code> + <code>lsp-types</code> (rust-analyzer’s crates):</p>
+<ul>
+<li><p><strong>Synchronous by design.</strong> A blocking main loop dispatches work to a thread
+pool.</p>
+</li>
+<li><p><strong>Request handlers are pure.</strong> Each has the shape
+<code>fn(&amp;WorldSnapshot, Params) -&gt; Result&lt;Response&gt;</code>. This continues the
+<code>process_*</code>/<code>cmd_*</code> split: the protocol loop is the thin I/O wrapper, and a
+handler is testable without it.</p>
+</li>
+</ul>
+<p>On the VS Code side, <code>vscode-languageclient</code> starts the server and forwards
+file watching. It passes what <code>BazelScanner</code> discovers as
+<code>initializationOptions</code>.</p>
+<h3 id="two-project-sources-one-project-model">2. Two project sources, one project model</h3>
+<p>What the server needs to know about a project is captured in one type:</p>
+<div class="highlight-rust notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-storage hl-type hl-struct hl-rust">struct</span> </span><span class="hl-meta hl-struct hl-rust"><span class="hl-entity hl-name hl-struct hl-rust">ProjectModel</span> </span><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust"><span class="hl-punctuation hl-section hl-block hl-begin hl-rust">{</span></span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust">    <span class="hl-variable hl-other hl-member hl-rust">source_root</span><span class="hl-punctuation hl-separator hl-type hl-rust">:</span> PathBuf,</span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust">    <span class="hl-variable hl-other hl-member hl-rust">libraries</span><span class="hl-punctuation hl-separator hl-type hl-rust">:</span> <span class="hl-meta hl-generic hl-rust"><span class="hl-support hl-type hl-rust">Vec</span><span class="hl-punctuation hl-definition hl-generic hl-begin hl-rust">&lt;</span>LibraryModel<span class="hl-punctuation hl-definition hl-generic hl-end hl-rust">&gt;</span></span>, <span class="hl-comment hl-line hl-double-slash hl-rust"><span class="hl-punctuation hl-definition hl-comment hl-rust">//</span> srcs, ParseInputs, entity schema</span></span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust">    <span class="hl-variable hl-other hl-member hl-rust">site</span><span class="hl-punctuation hl-separator hl-type hl-rust">:</span> SiteConfig,</span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust">    <span class="hl-variable hl-other hl-member hl-rust">inventories</span><span class="hl-punctuation hl-separator hl-type hl-rust">:</span> <span class="hl-meta hl-generic hl-rust"><span class="hl-support hl-type hl-rust">Vec</span><span class="hl-punctuation hl-definition hl-generic hl-begin hl-rust">&lt;</span>ExternalInventory<span class="hl-punctuation hl-definition hl-generic hl-end hl-rust">&gt;</span></span>,</span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust">    <span class="hl-variable hl-other hl-member hl-rust">strictness</span><span class="hl-punctuation hl-separator hl-type hl-rust">:</span> Strictness,       <span class="hl-comment hl-line hl-double-slash hl-rust"><span class="hl-punctuation hl-definition hl-comment hl-rust">//</span> see §5</span></span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust"></span><span class="hl-meta hl-block hl-rust"><span class="hl-punctuation hl-section hl-block hl-end hl-rust">}</span></span></span></span></pre></div>
+</div>
+<p>It is produced by one of two <code>ProjectSource</code>s:</p>
+<ul>
+<li><p><strong>Bazel</strong> (<em>rinx mode</em>): <code>rinx_site</code> gains a non-default output group
+writing an <code>lsp_manifest.json</code>. It lists every library’s sources and parse
+attributes, the schema, config and inventories. This is the same shape as
+<code>doctest_plans</code>: Bazel writes what a tool needs, and the tool never queries
+Bazel’s graph itself. Building the group is the editor’s, which already
+runs Bazel to find the binary: the server asks a client passing the
+<code>bazelManifests</code> initialization option with a <code>rinx/bazelManifests</code> request
+per Bazel workspace folder, and the client answers with the manifests’ paths
+and the roots their files are under, as for <code>rinx/confInterpreter</code> (§4).</p>
+</li>
+<li><p><strong>Sphinx</strong> (<em>legacy mode</em>): the nearest <code>conf.py</code> above a file (§4), plus an
+optional override (§4).</p>
+</li>
+</ul>
+<p>Nothing downstream of <code>ProjectModel</code> knows which source built it, except
+through <code>strictness</code>. In a monorepo, each <code>conf.py</code> or manifest is one model.
+A file a manifest lists belongs to that site, wherever it lies; any other file
+belongs to the nearest <code>conf.py</code> or folder above it. A document two sites list
+belongs to the one the user prefers — <code>rinx.site</code> — and otherwise to the
+first by label. (Until roadmap #22 the site the preview was pointed at came
+second; the preview now follows the server’s choice instead.)</p>
+<h3 id="the-server-indexes-the-workspace-itself">3. The server indexes the workspace itself</h3>
+<p>Legacy mode has no prebuilt index to start from, so the server always builds
+its own index. On startup it parses every source of every library in parallel
+(rayon) and analyses each document. On each edit, it re-runs that for the
+edited document, followed by the global phases of <code>build_project_index</code>. The
+Bazel-built index is at most an optional warm start for rinx mode, never
+a requirement.</p>
+<p>This needs the index to <strong>retract a document’s contribution</strong>, which is gap 2.
+<code>ProjectIndex</code> keeps its serialized shape for Bazel. The server instead holds
+a <code>BTreeMap&lt;DocPath, DocumentAnalysis&gt;</code> and folds it through the existing
+global phases. A retraction method would have to be kept in sync by hand every
+time a field is added to the index; a fold cannot forget a field.</p>
+<p><code>salsa</code> is deferred until measurement shows the global phases dominate an
+edit. Per-document analysis plus the named phases is already a hand-written
+query graph with one level of caching.</p>
+<h3 id="reading-conf-py-statically-executing-it-only-when-trusted">4. Reading <code>conf.py</code> statically, executing it only when trusted</h3>
+<p><code>conf.py</code> is Python. By default the server <strong>does not execute it</strong>. Instead,
+it reads the top-level assignments whose right-hand side is a literal:
+strings, numbers, booleans, lists, tuples, dicts, string concatenation. The
+reader is a small one of our own, <code>rinx_pyconf</code>, in the manner of
+<code>rinx_cdecl</code> and <code>rinx_filter</code>, rather than a full Python parser. A value that
+is no literal (an import, a computed value, a name bound only inside an <code>if</code>)
+is <strong>reported</strong> as unread, naming the setting, and the setting keeps its
+default; it is never guessed at.</p>
+<p>A literal changed afterwards — <code>extensions += [...]</code>, or CPython’s
+<code>exclude_patterns.append(...)</code> inside an <code>if</code> — keeps the literal, and the
+change is reported where it is made as not applied. Discarding the literal
+instead would be the larger error: CPython’s excluded files would all be
+indexed for the sake of one conditional entry. The reports are diagnostics
+in <code>conf.py</code> itself, under a <code>conf.*</code> family of codes.</p>
+<p>As an opt-in, available only in a VS Code trusted workspace, the server runs
+<code>conf.py</code> in the project’s interpreter and dumps a whitelist of names as
+JSON. This gives exact values to projects that compute them.</p>
+<p>The work is split between the editor and the server. The <strong>editor grants</strong>
+the run: it knows whether the workspace is trusted, what the user’s
+<code>rinx.conf.execute</code> says, and which interpreter the Python extension has
+selected. For each <code>conf.py</code> whose reading fell short, the server sends a
+<code>rinx/confInterpreter</code> request (<code>{ conf }</code>, answered <code>{ path }</code> or
+<code>{ unavailable }</code>) to a client passing the <code>evaluateConf</code> initialization
+option, and it never runs anything otherwise. When the answer may have
+changed, the client sends <code>rinx/confInterpreterChanged</code>. The <strong>server runs</strong>
+the file: the dump script (<code>conf_dump.py</code>) is embedded in the binary and
+started as <code>python -c</code>, with a timeout, so <code>rinx lsp --check --python</code> runs
+the same code with no editor. Each value comes back as its <code>repr</code> and goes
+through the same literal reader and the same per-setting checks a written
+value does, so a run is authoritative only as far as those checks accept it.
+A <code>conf.py</code> edited since its run, or a project module it imported, is run
+again. This is unlike the inventories of §6, which the editor downloads:
+there, the server would need an HTTP client and a cache of its own, while
+here the server already reads the project’s files, and only the permission
+belongs to the editor.</p>
+<p>On top of either, a <code>[tool.rinx]</code> table (in <code>rinx.toml</code> or <code>pyproject.toml</code>)
+overrides any value. It is the escape hatch for what the static reader cannot
+see, and the first file a migration (§7) writes.</p>
+<p>The settings read, and what each maps to:</p>
+<table>
+<thead>
+<tr>
+<th><p>Sphinx setting</p>
+</th>
+<th><p>rinx equivalent</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>root_doc</code> / <code>master_doc</code></p>
+</td>
+<td><p>root document</p>
+</td>
+</tr>
+<tr>
+<td><p><code>source_suffix</code>, <code>exclude_patterns</code></p>
+</td>
+<td><p>the library’s <code>srcs</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>default_role</code></p>
+</td>
+<td><p><code>--default-role</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>primary_domain</code></p>
+</td>
+<td><p>default domain</p>
+</td>
+</tr>
+<tr>
+<td><p><code>highlight_language</code>, <code>numfig</code>, <code>pep_base_url</code>, …</p>
+</td>
+<td><p><code>SiteConfig</code> fields</p>
+</td>
+</tr>
+<tr>
+<td><p><code>extensions</code></p>
+</td>
+<td><p>the strictness policy (§5)</p>
+</td>
+</tr>
+<tr>
+<td><p><code>intersphinx_mapping</code></p>
+</td>
+<td><p>inventories (§6)</p>
+</td>
+</tr>
+<tr>
+<td><p><code>needs_*</code> / <code>needs_from_toml</code></p>
+</td>
+<td><p>the entity schema</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>The sphinx-needs conversion, once <code>scripts/needs_schema.py</code>, is
+<code>rinx_entity::needs_conf</code>, so the server calls it over a project’s <code>conf.py</code>
+and <code>ubproject.toml</code>. The entity benchmark calls the same code through
+<code>rinx needs_schema</code>, and the conversion is not kept in two languages.</p>
+<h3 id="strictness-is-a-diagnostic-post-filter">5. Strictness is a diagnostic post-filter</h3>
+<p>A legacy project uses constructs rinx does not support, such as autodoc,
+napoleon or a project’s own <code>_ext/</code>. Reported as-is, these drown the real
+findings. An unknown directive is one warning. Worse are the cascades: every
+<code>:py:func:</code> into an autodoc-generated object is “broken”, because the
+definition exists only in a build rinx is not running.</p>
+<p>A table of known extensions, kept as data in the repository so contributors
+can extend it without touching Rust, records what each extension contributes:</p>
+<div class="highlight-rust notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-storage hl-type hl-struct hl-rust">struct</span> </span><span class="hl-meta hl-struct hl-rust"><span class="hl-entity hl-name hl-struct hl-rust">ExtensionProfile</span> </span><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust"><span class="hl-punctuation hl-section hl-block hl-begin hl-rust">{</span></span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust">    <span class="hl-variable hl-other hl-member hl-rust">name</span><span class="hl-punctuation hl-separator hl-type hl-rust">:</span> String,               <span class="hl-comment hl-line hl-double-slash hl-rust"><span class="hl-punctuation hl-definition hl-comment hl-rust">//</span> &quot;sphinx.ext.autodoc&quot;</span></span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust">    <span class="hl-variable hl-other hl-member hl-rust">directives</span><span class="hl-punctuation hl-separator hl-type hl-rust">:</span> <span class="hl-meta hl-generic hl-rust"><span class="hl-support hl-type hl-rust">Vec</span><span class="hl-punctuation hl-definition hl-generic hl-begin hl-rust">&lt;</span><span class="hl-support hl-type hl-rust">String</span><span class="hl-punctuation hl-definition hl-generic hl-end hl-rust">&gt;</span></span>,    <span class="hl-comment hl-line hl-double-slash hl-rust"><span class="hl-punctuation hl-definition hl-comment hl-rust">//</span> automodule, autoclass, ...</span></span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust">    <span class="hl-variable hl-other hl-member hl-rust">roles</span><span class="hl-punctuation hl-separator hl-type hl-rust">:</span> <span class="hl-meta hl-generic hl-rust"><span class="hl-support hl-type hl-rust">Vec</span><span class="hl-punctuation hl-definition hl-generic hl-begin hl-rust">&lt;</span><span class="hl-support hl-type hl-rust">String</span><span class="hl-punctuation hl-definition hl-generic hl-end hl-rust">&gt;</span></span>,</span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust">    <span class="hl-variable hl-other hl-member hl-rust">produces_targets</span><span class="hl-punctuation hl-separator hl-type hl-rust">:</span> TargetScope, <span class="hl-comment hl-line hl-double-slash hl-rust"><span class="hl-punctuation hl-definition hl-comment hl-rust">//</span> None | Domains([&quot;py&quot;]) | Everything</span></span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust"></span><span class="hl-meta hl-block hl-rust"><span class="hl-punctuation hl-section hl-block hl-end hl-rust">}</span></span></span></span></pre></div>
+</div>
+<p>Under <code>Strictness::Legacy</code>:</p>
+<ul>
+<li><p><strong>An unknown directive or role from a declared extension</strong> is reported as
+<em>Information</em>: “rinx does not analyse <code>sphinx.ext.autodoc</code>; contents not
+checked”. One from no declared extension stays a warning, since it is
+probably a typo. Roles are listed in the table but not yet filtered on:
+the parser does not report an unknown role at all, leaving its text as
+written.</p>
+</li>
+<li><p><strong>An unresolved reference</strong> into a domain that an unsupported extension
+produces targets for is reported as a <em>Hint</em>. <code>:ref:</code> and <code>:doc:</code> stay
+warnings.</p>
+</li>
+<li><p><strong>An extension missing from the table</strong> is assumed to produce
+<code>Everything</code>, so every unresolved domain reference is a Hint. It explains
+no directive, though: nothing says which directives are its, and lowering
+every unknown one would hide the typos the first rule keeps. The server
+says so once, in a <code>window/showMessage</code>, naming the extensions it could
+not model.</p>
+</li>
+<li><p><strong>The toctree strict-deps check is off.</strong> Every document under the source
+root is allowed, as in Sphinx.</p>
+</li>
+<li><p><strong>Images, downloads and parse-time files</strong> are checked for existence on
+disk rather than for a declaration.</p>
+</li>
+<li><p><strong>Diagrams</strong> need no <code>diagrams = True</code>. Their templates are expanded and
+reported on, but nothing is compiled.</p>
+</li>
+<li><p><strong>Jinja is off.</strong> A <code>source-read</code> hook cannot be detected statically; the
+override can switch it on.</p>
+</li>
+</ul>
+<p><code>Strictness::Rinx</code> changes nothing: a rinx-mode diagnostic is exactly what the
+build reports. That includes what <em>fails</em> the build, which the editor shows
+as an <em>Error</em>:</p>
+<ul>
+<li><p><strong>What a library did not declare.</strong> A toctree entry outside its <code>deps</code>, a
+diagram without <code>diagrams = True</code>, an image or a download no library of
+the site bundles. The manifest carries each library’s declarations, and
+the server asks the build’s own checks
+(<code>rinx_toctree::undeclared_toctree_entries</code>,
+<code>rinx_analyzer::undeclared_assets</code> and <code>disabled_diagrams</code>), so the two
+cannot disagree. A site’s bundle is the union of its libraries’, as the
+build’s bundle directories are. Like the build, no <code>.. noqa:</code> silences
+these: the fault is the build file’s, not the document’s. A toctree entry
+outside <code>deps</code> comes with a quick fix adding the library to them
+(ADR-041).</p>
+</li>
+<li><p><strong>A broken reference in a site setting <code>strict_links</code>.</strong> A <code>.. noqa:</code> does
+silence this one, since the build filters before it fails.</p>
+</li>
+</ul>
+<p>Which findings fail the build is known by where they come from, never by
+their code: <code>entity.unknown-target</code> is a broken reference while rendering
+and a warning of the index fold, and only the first fails a strict site.
+Severity is still decided in <code>strictness.rs</code>, through <code>Judgement::as_failure</code>.</p>
+<p>The same holds for a library setting <code>jinja = True</code>: its <code>jinja_context</code> comes
+with the manifest, so its documents are rendered before they are parsed, with
+templates read through the same overlay loader as an <code>.. include::</code>, and the
+parser’s <code>TemplateMap</code> puts each finding on the line it was written on.</p>
+<p>The filter runs in <code>rinx_lsp</code>, in one place, keyed on <code>DiagnosticCode</code> plus
+the project model. What a finding is about — the directive’s name, the domain
+a reference missed — travels on the diagnostic as a <code>DiagnosticSubject</code>, set
+where it is found, so the filter never parses a message. The table is
+<code>crates/lsp/src/project/extension_profiles.toml</code>, compiled in. The parser and renderer stay unaware of modes. The <code>.. noqa:</code>
+filtering both modes need (<code>commands/suppression.rs</code>’s <code>retain_reportable*</code>) is
+lifted out of the worker into a crate both front ends call. Otherwise the
+editor and CI would disagree about what is suppressed.</p>
+<h3 id="the-editor-may-fetch-inventories-the-build-still-may-not">6. The editor may fetch inventories; the build still may not</h3>
+<p>ADR-023’s rule that nothing is fetched exists because a build must be
+hermetic, and an editor need not be. In legacy mode each <code>intersphinx_mapping</code>
+inventory is fetched <strong>once, with the user’s consent</strong>, and cached in the
+extension’s <code>globalStorageUri</code> for the project’s <code>intersphinx_cache_limit</code>
+days; an expired copy is still used when fetching it again fails.</p>
+<p>The <strong>extension</strong> fetches, not the server, which stays off the network. For
+each address a mapping names, the server sends a <code>rinx/fetchInventory</code>
+request (<code>{ url, cacheLimitDays }</code>) and reads the file the answer names
+(<code>{ path }</code>, or <code>{ unavailable }</code> with why) through
+<code>rinx_inventory::read_inventory</code>, unchanged. Consent, the cache and the HTTP
+client are then the editor’s, where Workspace Trust, proxies and the user’s
+choices already live, and the server has nothing to sandbox. Only a client
+passing the <code>fetchInventories</code> initialization option is asked, so another
+editor never receives a request it does not know. A file the mapping names
+is read by the server itself, being on the disk it already reads.</p>
+<p>Without an inventory — not fetched yet, declined, or unreadable — a domain
+reference resolving nowhere, and an <code>:external+name:</code> reference naming it,
+is a Hint naming the inventory and why it is missing. In rinx mode,
+inventories come from the manifest, as the build declared them, and nothing
+is fetched.</p>
+<h3 id="legacy-mode-is-a-way-in-not-a-destination">7. Legacy mode is a way in, not a destination</h3>
+<p>Two commands turn trying rinx into adopting it:</p>
+<ul>
+<li><p><strong>Analyse project</strong>: counts the unsupported directives, roles and
+extensions in the workspace, linking each to <code>docs/compatibility.rst</code>.</p>
+</li>
+<li><p><strong><code>rinx init --from-sphinx</code></strong>: a CLI subcommand the extension also
+invokes. It writes <code>rinx.toml</code>, an <code>entities.toml</code> for a sphinx-needs
+project, and a <code>BUILD.bazel</code> with one globbed library. <code>scripts/benchmark.py</code>’s
+<code>render_corpus_build_file</code> becomes a call to it, so the generator exists
+once. Once the manifest appears, the server switches the project to rinx mode.
+See ADR-049 for how it decides what to write.</p>
+</li>
+</ul>
+<h3 id="positions-converted-at-the-boundary-definitions-in-the-server">8. Positions: converted at the boundary, definitions in the server</h3>
+<p>Columns stay Unicode scalar values (<code>span.rs</code>, ADR-003). The server converts
+to UTF-16 at the protocol boundary, or negotiates <code>utf-32</code> where the client
+offers it.</p>
+<p>Definition spans (gap 1) are added to the AST nodes, but <strong>the index written
+by Bazel stays position-free</strong>. Today a prose edit that only shifts lines
+leaves every later document’s index contribution byte-identical, and every
+render cached. Positions in the index would end that. The server parses
+in-process, so it builds its own position map and never needs positions
+from a Bazel-built file.</p>
+<h3 id="diagnostics-in-two-tiers">9. Diagnostics in two tiers</h3>
+<p>Parse diagnostics are published on every change. Render-time ones need a full
+render, syntect included: broken links, empty listings, math, highlighting,
+diagram templates. These are debounced and computed for open documents only.
+PlantUML is never compiled in the editor.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>A Sphinx user gets diagnostics, completion and hover by installing the
+extension. They need no Bazel, no Python and no configuration.</p>
+</li>
+<li><p>Every feature is built once, against <code>ProjectModel</code>. Rinx mode is legacy
+mode with exact configuration and strictness switched to the build’s.</p>
+</li>
+<li><p>The workspace scan is the server’s own, so titles and references are
+current without a <code>bazel build</code>. The preview’s staleness problem is
+solved too: since roadmap #22 the preview is served by the server, with a
+custom <code>rinx/preview</code> request rendering the page against the current fold,
+instead of a <code>rinx preview</code> process per keystroke merging into the last
+built index. That subcommand is gone.</p>
+</li>
+<li><p>Legacy mode is approximate, and says so. Its value depends on the extension
+table, which needs maintenance as projects bring extensions rinx has not
+met.</p>
+</li>
+<li><p><code>ProjectIndex</code> grows a per-document form in the server. The two shapes must
+produce the same answers, which the server’s tests check by building both
+from one corpus.</p>
+</li>
+<li><p>The sphinx-needs conversion (done, roadmap #15) and <code>render_corpus_build_file</code> become callers of
+Rust code instead of implementations.</p>
+</li>
+</ul>
+<h2 id="rollout">Rollout</h2>
+<p>The order is laid out PR by PR in <code>docs/dev/lsp-roadmap.md</code>. Every step ends
+in something an author can see in the editor. Single-file diagnostics come
+first, then workspace awareness, then legacy mode, then rinx mode. The
+extension stays unpublished until the very end and is tried as a local VSIX.</p>
+<p>Legacy mode is testable against the CPython corpus <code>scripts/benchmark.py</code>
+already clones. A clean CPython checkout is the bar: no warnings that Sphinx
+itself would not give.</p>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<ul>
+<li><p><strong><code>tower-lsp</code> (async).</strong> Rejected: the pipeline is synchronous and
+CPU-bound, and nothing in the workspace uses an async runtime. An async
+layer would add tokio for nothing it runs.</p>
+</li>
+<li><p><strong>A separate <code>rinx-lsp</code> binary.</strong> Rejected: two artifacts to version and
+ship, which could then disagree about parsing.</p>
+</li>
+<li><p><strong>Starting from the Bazel-built index only, like the preview then did.</strong> Rejected as
+the foundation. It cannot serve legacy mode, and stays stale until a build.</p>
+</li>
+<li><p><strong>Querying Bazel from the server (<code>bazel cquery</code>) for library attributes.</strong>
+Rejected: slow, a second interpreter of the build graph, and unavailable
+in legacy mode anyway. The manifest output group keeps Bazel the only
+reader of <code>BUILD</code> files.</p>
+</li>
+<li><p><strong>Executing <code>conf.py</code> by default.</strong> Rejected: it needs the project’s Python
+environment and runs workspace code before the user has trusted it.</p>
+</li>
+<li><p><strong>An existing Python parser or interpreter for the static reader.</strong>
+Rejected when step #10 was built. Ruff’s <code>ruff_python_parser</code> is on
+crates.io, but as an internal crate re-released with breaking changes every
+week, and it pulls in a C toolchain (<code>stacker</code> → <code>psm</code>) the Bazel build has
+never needed. <code>rustpython-parser</code> is unmaintained, replaced by Ruff’s. An
+embedded interpreter (RustPython, or CPython through PyO3) would <em>run</em>
+<code>conf.py</code>, which the point above rejects, and without the project’s own
+Sphinx and extensions most <code>conf.py</code> files fail at their first import. A
+parser would also save only the tokenizer and the statement skipping: the
+literal evaluation, the modification tracking and the reporting are ours
+either way.</p>
+</li>
+<li><p><strong>Running real Sphinx, as esbonio does.</strong> That is esbonio’s niche: exact,
+but slow, and it needs the project’s environment. rinx’s case is the
+opposite: instant and dependency-free, and approximate only where it says
+so.</p>
+</li>
+<li><p><strong><code>salsa</code> from the start.</strong> Deferred, not rejected (§3).</p>
+</li>
+</ul>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li><p>~~<strong><code>rst_prolog</code>/<code>rst_epilog</code>.</strong> Common in legacy projects, mostly for
+substitutions, and not supported by the build either. Implementing them, as
+a parse-time prepend and append, may be cheaper than downgrading every
+“undefined substitution” they cause.~~ Implemented in both (roadmap #14,
+ADR-040): the server reads them from <code>conf.py</code>, the build from a library’s
+files.</p>
+</li>
+<li><p><strong>A file under two <code>conf.py</code>s or two libraries.</strong> The nearest model wins.
+Whether the second should be reported is undecided.</p>
+</li>
+<li><p>~~<strong>Severity names.</strong> Should the legacy downgrades be configurable per
+<code>DiagnosticCode</code>, or is the table in §5 enough?~~ The table is enough
+(roadmap #11): a downgrade follows from what a declared extension explains,
+and a <code>.. noqa:</code> silences the rest.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="037-default-role.html">&larr; 37. Interpreted text and the default role</a>
+        <a class="next" href="039-duplicate-definitions.html">39. A definition claimed twice defines nothing &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

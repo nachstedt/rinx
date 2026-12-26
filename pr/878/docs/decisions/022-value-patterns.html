@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>22. Value patterns: a naming convention for ids and text attributes — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 22. Value patterns"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="022-value-patterns.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="022-value-patterns.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="022-value-patterns.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="022-value-patterns.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="022-value-patterns.html#not-done">Not done</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="021-entity-bar.html">&larr; 21. Bar charts of the entity graph</a>
+        <a class="next" href="023-inventories.html">23. Inventories: intersphinx as pinned build inputs &rarr;</a>
+      </nav>
+      
+      <h1 id="value-patterns-a-naming-convention-for-ids-and-text-attributes">22. Value patterns: a naming convention for ids and text attributes</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>The entity benchmark (<code>bazel run //scripts:benchmark_entities</code>) converts
+useblocks’ sphinx-needs demo into an entity schema. It reported 15 of the
+demo’s <code>schemas.json</code> rules as “value schema rule: constrains option values
+(pattern/enum)”. The converter put every rule with <code>validate.local.properties</code>
+under that label, whatever those properties held. Read one by one, they fell
+into three groups:</p>
+<ul>
+<li><p><strong>Eleven id patterns</strong> (<code>req-id-pattern</code>, <code>hazard-id-pattern</code>, …), each of
+the form <code>{"properties": {"id": {"pattern": "^HAZ_[A-Z0-9_]+$"}}}</code>. The
+entity model had nothing to express these with. This was the real gap.</p>
+</li>
+<li><p><strong>Three minimums of one</strong> — <code>person-has-role</code> (<code>minLength: 1</code>),
+<code>team-has-persons</code> and <code>impl-has-implements-links</code> (<code>minItems: 1</code>). The model
+already enforces these. sphinx-needs’ own validation (<code>reduce_need</code> in
+<code>sphinx_needs/schema/core.py</code>) strips an unset field and an empty link list
+before checking. So a minimum of one either repeats <code>required</code> or, without
+<code>required</code>, has no effect. Here, <code>""</code> is a missing value and <code>[]</code> is no
+target, which is the same thing.</p>
+</li>
+<li><p><strong>One empty constraint</strong> — <code>test-has-spec-or-impl</code>, whose properties are all
+<code>{}</code>. It accepts anything, so it constrains nothing.</p>
+</li>
+</ul>
+<p>So the decision was only about the first group, and about carrying the other
+two over without reporting them as missing.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="pattern-on-id-and-on-the-three-text-attribute-types">1. <code>pattern</code>, on <code>id</code> and on the three text attribute types</h3>
+<p><code>[entity_type] id = { pattern = "…" }</code> constrains a type’s ids.
+<code>[[entity_type.attribute]] pattern = "…"</code> constrains a <code>string</code>, <code>text</code> or
+<code>list&lt;string&gt;</code> value; for the list, each item must match. A pattern on any
+other type is refused when the schema loads (<code>SchemaError::PatternOnNonTextType</code>).
+This follows the existing rule for <code>values</code>, which is refused on a non-enum
+type: both keys look like they constrain the value, and on those types nothing
+would ever check them.</p>
+<p>The name is JSON Schema’s. So are the semantics: the expression is <em>searched
+for</em> (<code>Regex::is_match</code>), not matched against the whole value. The corpus’
+rules are already written <code>^…$</code>, so a migrated rule keeps its meaning without
+being rewritten.</p>
+<h3 id="valuepattern-compiled-once-re-validated-on-load">2. <code>ValuePattern</code>: compiled once, re-validated on load</h3>
+<p><code>rinx_entity::ValuePattern</code> is the parse-don’t-validate type for this.
+The only way to build one is <code>ValuePattern::new</code>, which compiles the
+expression. It serializes as its source text, and its <code>Deserialize</code> compiles
+again, as <code>HashedContent</code> re-hashes. Equality is on the source. Because it
+serializes as its source, a pattern enters the schema fingerprint with no extra
+code. That is correct: the parser applies the pattern, so changing it must
+re-parse, and a library and a site that disagree about it must be reported as
+<code>entity.schema-mismatch</code>.</p>
+<p>The dialect is the <code>regex</code> crate’s, not ECMA-262. It covers everything a naming
+convention uses (anchors, classes, alternation, counted repetition), but not
+lookaround or backreferences. A pattern using either fails to compile. That is
+a load-time <code>SchemaError::InvalidPattern</code> naming the type and what declared the
+pattern, never a pattern that silently matches nothing. None of the demo’s
+eleven needs either. <code>fancy-regex</code> would close the gap at the cost of
+backtracking in the parse action; that cost can wait for a project that
+actually needs it.</p>
+<h3 id="on-an-attribute-the-pattern-is-part-of-the-type">3. On an attribute, the pattern is part of the type</h3>
+<p>The pattern is carried in the variant, as <code>AttributeType::String { pattern }</code>,
+<code>Text { pattern }</code> and <code>StringList { pattern }</code>, rather than as a field on
+<code>AttributeSchema</code>. <code>AttributeType</code> already documents the rule this follows:
+each kind carries only the data it needs. A pattern on an <code>int</code> then cannot be
+represented at all, and the loader check in §1 is the only place that has to
+think about it.</p>
+<p>The payoff is where the check runs. Every attribute value in the build,
+whether written as an option, imported by <code>.. needimport::</code> or set by
+<code>.. entity-update::</code>, goes through <code>parse_attribute_value</code>. That function
+already refuses a value outside an enum, and it now refuses a pattern mismatch
+(<code>AttributeParseError::PatternMismatch</code>) the same way. No caller changed, so
+the three routes cannot disagree. A mismatch is <code>entity.invalid-attribute-value</code>
+and the value is left unset, exactly as for an enum. The value does not fit
+its type.</p>
+<h3 id="on-an-id-a-separate-check-with-its-own-code-and-the-id-is-kept">4. On an id, a separate check with its own code, and the id is kept</h3>
+<p>An id is not a value that can be left unset. <code>entity.invalid-id</code> replaces an
+unusable id with a generated fallback, and doing that here would break every
+link to an id that is perfectly legal. So <code>IdSpec::check_pattern</code> runs <em>after</em>
+the id is determined. Its mismatch is <code>entity.id-pattern-mismatch</code>, and the
+entity keeps its id. The fix is a rename only the author can make.</p>
+<p>It has its own code rather than sharing <code>entity.invalid-id</code> because the two
+are different findings. One is a broken identity; the other is a broken
+convention. A project migrating a large corpus may reasonably want to silence
+the convention on its own with a <code>.. noqa:</code>. The demo marks most of these rules
+<code>severity: info</code>, and this build has no severities, so the code is the only
+thing that can separate them.</p>
+<p>The check applies to the <strong>final</strong> id, however it was determined: explicit,
+composed with <code>from</code>, generated, or imported, prefix included. That matches
+sphinx-needs, which validates the need as it ends up. A generated id is a hash
+and will rarely match a convention, so <code>docs/entities/schema.rst</code> advises
+<code>required = true</code> beside a pattern. The loader does not require it, because a
+pattern loose enough to accept a generated id is legitimate.</p>
+<p>The check itself is <code>entity_fields.rs::report_id_pattern</code>, called from both
+<code>entity.rs</code> and <code>needimport.rs</code>. That module exists so a written and an
+imported entity cannot validate differently. A written entity’s mismatch lands
+on its <code>:id:</code> line when there is one, and on the directive otherwise. An
+imported one lands on the <code>.. needimport::</code> line, like every import finding,
+and the message names the id. <code>.. entity-update::</code> cannot change an id, so it
+needs no check.</p>
+<h3 id="the-converter-translates-per-property-and-reports-by-keyword">5. The converter translates per property, and reports by keyword</h3>
+<p><code>scripts/needs_schema.py</code> now reads each <code>properties.&lt;name&gt;</code> fragment of a
+type-scoped rule one keyword at a time:</p>
+<ul>
+<li><p><code>pattern</code> on <code>id</code> becomes <code>id.pattern</code>.</p>
+</li>
+<li><p><code>pattern</code> on a <code>string</code> field becomes that attribute’s <code>pattern</code>.</p>
+</li>
+<li><p><code>enum</code> on a <code>string</code> field turns it into an <code>enum</code>, and on an <code>enum</code> field
+narrows its values, for the selected type alone.</p>
+</li>
+<li><p><code>type: string|array</code>, <code>minLength: 1</code>, <code>minItems: 1</code> and <code>{}</code> need nothing
+emitted, for the reasons in Context.</p>
+</li>
+</ul>
+<p>Anything else is reported under “value schema rule”, naming the property and
+the keyword (<code>role` uses `minLength: 3</code>) rather than the rule alone. A
+narrowing that lands on nothing it can apply to is reported with the reason:
+a link, a non-text field, or a field the type does not declare. So is a second,
+different id pattern for one type.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>On the demo corpus the “value schema rule” section is empty. The eleven id
+patterns are enforced, and any need breaking one now shows up as
+<code>entity.id-pattern-mismatch</code> in the benchmark’s warnings. That is the rules
+working, not a regression.</p>
+</li>
+<li><p>Every schema’s fingerprint changes once, because <code>AttributeType</code>’s
+serialized shape now carries <code>pattern</code>. That costs one full re-parse, as any
+schema edit does.</p>
+</li>
+<li><p>Constructing a plain text type now spells its absent pattern.
+<code>AttributeType::string()</code>, <code>text()</code> and <code>string_list()</code> keep that short.</p>
+</li>
+</ul>
+<h2 id="not-done">Not done</h2>
+<ul>
+<li><p><strong>Conditional rules</strong> (<code>select</code> with an <code>allOf</code> over a type <em>and</em> a
+document path) are still reported. They need a selector vocabulary, not a
+value constraint. The demo’s two enums live only inside such rules.</p>
+</li>
+<li><p><strong>Network rules</strong> (<code>validate.network</code>, “every <code>reqs</code> target is a <code>req</code>”)
+are still reported, although <code>relation.to</code> already covers the simple form.
+Mapping them is a converter change for a later increment.</p>
+</li>
+<li><p><strong>Other JSON-Schema keywords</strong> — <code>const</code>, <code>maxLength</code>, <code>maxItems</code>,
+<code>minimum</code> and so on — are reported by name. None appears in the corpus.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="021-entity-bar.html">&larr; 21. Bar charts of the entity graph</a>
+        <a class="next" href="023-inventories.html">23. Inventories: intersphinx as pinned build inputs &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

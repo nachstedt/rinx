@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deploying to Netlify — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Host your MyST Site"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="deployment.html#static-websites">Static Websites</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="deployment.html#application-websites">Application Websites</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Application Websites"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="deployment.html#creating-structured-site-data">Creating Structured Site Data</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="deployment.html#serving-on-a-network-interface">Serving on a Network Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l3 ancestor has-children">
+            <a href="deployment.html#deploying-to-a-myst-aware-server">Deploying to a MyST-Aware Server</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Deploying to a MyST-Aware Server"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="deployment-github-pages.html">Deploy to GitHub Pages</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="deployment-gitlab.html">Deploy to GitLab Pages</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="deployment-curvenote.html">Deploying to Curvenote</a>
+            
+          </li>
+        
+          <li class="toctree-l4 current has-children">
+            <a href="deployment-netlify.html">Deploying to Netlify</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Deploying to Netlify"></span></summary>
+              <ul>
+                
+          <li class="toctree-l5">
+            <a href="deployment-netlify.html#step-1-connect-your-github-repo-to-netlify">Step 1: Connect your GitHub repo to Netlify</a>
+            
+          </li>
+        
+          <li class="toctree-l5">
+            <a href="deployment-netlify.html#step-2-add-the-command-to-install-and-build-your-project">Step 2: Add the command to install and build your project</a>
+            
+          </li>
+        
+          <li class="toctree-l5">
+            <a href="deployment-netlify.html#step-3-updating-your-domain-name">Step 3: Updating your domain name</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="deployment-readthedocs.html">Deploy to Read the Docs</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="deployment-webserver.html">Deploy on an Apache web server (httpd)</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="deployment-curvenote.html">&larr; Deploying to Curvenote</a>
+        <a class="next" href="deployment-readthedocs.html">Deploy to Read the Docs &rarr;</a>
+      </nav>
+      
+      <h1 id="deploying-to-netlify">Deploying to Netlify</h1>
+<p><a href="https://www.netlify.com/">Netlify</a> is a continuous deployment service that can
+<strong>automatically build an updated copy of your project</strong> as you push new content.
+It can be used across git clients including GitHub, GitLab, and Bitbucket.
+Although Netlify has both free and paid tiers, the build process is the same across both.
+Importantly, the free tier only allows for 100GB of bandwidth usage per month across all of your Netlify built projects[^pricing].</p>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>You may wish to set more permissive CORS settings
+To allow other MyST sites to reference and use your content, ensure that Netlify has the proper CORS configuration. For an example, see <a href="https://github.com/the-turing-way/the-turing-way/pull/4156">this GitHub PR updating CORS settings for Netlify</a>. See <a class="reference internal" href="website-metadata.html#cors-settings">Ensure your document is referenceable with CORS</a> for more information.</p>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^pricing]: If your project will be used by a large audience, or if you're creating many projects, you might want to consider registering for [a paid account](https://www.netlify.com/pricing/).</pre>
+</div>
+<p>These instructions assume you’re keeping your source files under version control,
+rather than the built project HTML.</p>
+<p>In order to use Netlify, you’ll need to <a href="https://app.netlify.com/signup">create an account</a>.
+Here, we’ll walk through connecting your project to Netlify’s continuous deployment services using their UI.
+You can also check out their <a href="https://www.netlify.com/docs/continuous-deployment/">documentation on continuous deployment</a>.</p>
+<h2 id="step-1-connect-your-github-repo-to-netlify">Step 1: Connect your GitHub repo to Netlify</h2>
+<p>After you’ve created a Netlify account, you’ll need to log in.
+The home page will be a dashboard of all sites you’re currently building with Netlify.
+We can then import a new site by clicking the “New Site from Git” button in the upper right.</p>
+<p>This should launch <a href="https://app.netlify.com/start">the site builder</a>:</p>
+<p><img src="../../_images/mystmd/docs/images/netlify-new-site.png" alt="Netlify site builder" /></p>
+<p>Here, you can select the git client where your project is hosted.
+For the purposes of this tutorial, we’ll assume that your book is hosted on GitHub.</p>
+<p>When you select the “GitHub” option, you’ll be asked to grant permission for Netlify to access your GitHub account.
+Authorizing access will take you to the next step of the build process, where you can select your project repository.</p>
+<p><img src="../../_images/mystmd/docs/images/netlify-cd.png" alt="Netlify continuous deployment" /></p>
+<h2 id="step-2-add-the-command-to-install-and-build-your-project">Step 2: Add the command to install and build your project</h2>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>If your book content is not in the root of your repository, make sure you point to
+where you will run the <code>myst build --html</code> command locally.</p>
+</div>
+<p>Once you’ve selected the correct repository, you’ll need to supply build instructions.
+This is a command that Netlify runs before hosting your site. We’ll use it to do the
+following:</p>
+<ul>
+<li><p>Install <code>mystmd</code></p>
+</li>
+<li><p>Build your project’s HTML</p>
+</li>
+</ul>
+<p>Put the following command in the <em>Build command</em> section:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">npm</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> install<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>g</span> mystmd</span> <span class="hl-keyword hl-operator hl-logical hl-and hl-shell">&amp;&amp;</span> <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> build<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>html</span></span></span></pre></div>
+</div>
+<p>Finally, the <em>Publish directory</em> should be <code>_build/html</code>.</p>
+<p>You’ll also need to select the appropriate branch to build your repository from.
+In this example, we’ll use the <code>main</code> branch.</p>
+<p><img src="../../_images/mystmd/docs/images/netlify-build-settings.png" alt="Netlify build command" /></p>
+<p>You can then select <em>Deploy site</em> and wait for the site to build.
+You’ll be redirected to the site dashboard during the build process.</p>
+<h2 id="step-3-updating-your-domain-name">Step 3: Updating your domain name</h2>
+<p>If your site has successfully built, it will be assigned a random domain name.
+In order to have a more memorable address, you can update your site’s name.</p>
+<p>From the site dashboard, select <em>Domain settings</em>.
+This will take you to a sub-menu, where you can choose to update your site name.</p>
+<p><img src="../../_images/mystmd/docs/images/netlify-domains.png" alt="Netlify configure domain" /></p>
+<p>You can enter a memorable, unique name here to describe your project!
+Note that it will be prepended to <code>.netlify.com</code> so, <code>MY-BOOK</code> will become <code>MY-BOOK.netlify.com</code>.</p>
+<p>You can also use a custom domain (i.e., one that you have purchased through a DNS registrar).
+See the <a href="https://www.netlify.com/docs/custom-domains/">Netlify documentation on custom domains</a> for more details on this process.</p>
+<!--
+## Step 4: Adding Compute
+
+You can also install dependencies for executing notebooks, this will require a few changes to your configuration above.
+
+:::{warning}
+The default Netlify Python environment is Python 2.7.
+You should update the Python environment by including a `runtime.txt` file in your repository,
+as detailed in [the Netlify documentation](https://www.netlify.com/docs/build-settings/#build-environment-variables).
+
+For a full list of available environments,
+please see the [Netlify build image details](https://github.com/netlify/build-image/blob/xenial/included_software.md#languages).
+:::
+
+:::{note}
+Ensure that project's version in your `requirements.txt` file is at least
+`0.7.0`.
+:::
+ -->
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="deployment-curvenote.html">&larr; Deploying to Curvenote</a>
+        <a class="next" href="deployment-readthedocs.html">Deploy to Read the Docs &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
