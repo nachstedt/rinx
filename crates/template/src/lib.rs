@@ -66,6 +66,7 @@
 mod error;
 mod expression;
 mod expression_limits;
+mod format_keys;
 mod limits;
 mod loader;
 mod marker;
