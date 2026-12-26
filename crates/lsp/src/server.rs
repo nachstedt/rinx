@@ -59,6 +59,8 @@ mod markdown_view_tests;
 mod migrate_tests;
 #[cfg(test)]
 mod noqa_action_tests;
+#[cfg(test)]
+mod noqa_directive_tests;
 // The interpreter the tests run is a shell script.
 #[cfg(all(test, unix))]
 mod conf_run_tests;
@@ -88,6 +90,8 @@ mod project_tests;
 mod property_tests;
 #[cfg(test)]
 mod references_tests;
+#[cfg(test)]
+mod rename_links_tests;
 #[cfg(test)]
 mod rename_tests;
 #[cfg(test)]

@@ -241,6 +241,67 @@ pub(super) struct Resolution<'a> {
     pub source_root: &'a Path,
 }
 
+/// One use of a document, and everything it leads to: nothing for a broken
+/// one, and every document of a `:glob:` entry.
+pub(super) struct Lead {
+    pub span: Span,
+    form: UseForm,
+    pub targets: Vec<ReferenceTarget>,
+}
+
+/// Where each use of `uses`, which the document `doc_path`, the file at `path`,
+/// wrote, leads against `resolution`: as many as were written, in their order.
+pub(super) fn leads(
+    doc_path: &str,
+    path: &Path,
+    uses: &DocumentUses,
+    resolution: &Resolution<'_>,
+) -> Vec<Lead> {
+    let resolver = UseResolver::new(
+        doc_path,
+        resolution.index,
+        resolution.config,
+        resolution.schema,
+    );
+    let file_of = |span| span_file(span, path, uses, resolution.source_root);
+    let entity = |id: &EntityId| {
+        let record = resolution.index.entities.get(id)?;
+        Some(ReferenceTarget {
+            title: id.as_str().to_string(),
+            destination: Destination::Document {
+                doc_path: record.doc_path.clone(),
+                anchor: None,
+            },
+            entity: Some(id.clone()),
+            definition: Some(DefinitionKey::Entity(id.clone())),
+        })
+    };
+    let written = uses.written.iter().map(|written| Lead {
+        span: written.span(),
+        form: UseForm::of(written, file_of),
+        targets: resolver.targets(written),
+    });
+    let is_relation = |relation: &&RelationUse| {
+        !relation.update || resolution.schema.relation(&relation.field).is_some()
+    };
+    let related = uses.relations.iter().filter(is_relation);
+    let related = related.flat_map(|relation| {
+        relation.ids.iter().map(|id| Lead {
+            span: relation.span,
+            form: UseForm::RelationId(id.clone()),
+            targets: entity(id).into_iter().collect(),
+        })
+    });
+    // An argument naming an existing entity updates that entity, whatever
+    // its filter reading would match — as the build applies it.
+    let updated = uses.updated.iter().map(|(id, span)| Lead {
+        span: *span,
+        form: UseForm::Name,
+        targets: entity(id).into_iter().collect(),
+    });
+    written.chain(related).chain(updated).collect()
+}
+
 /// What each use the document `doc_path`, the file at `path`, wrote leads
 /// to, against `resolution` — every target of a `:glob:` entry, and none of
 /// a broken reference.
@@ -250,78 +311,36 @@ pub(super) fn resolve_uses(
     uses: &DocumentUses,
     resolution: &Resolution<'_>,
 ) -> Vec<(UseTarget, UseSite)> {
-    let resolver = UseResolver::new(
-        doc_path,
-        resolution.index,
-        resolution.config,
-        resolution.schema,
-    );
-    let file_of = |span: Span| match span_path(span, path, uses, resolution.source_root) {
-        SpanFile::File(path) => Some(path),
-        SpanFile::Setting | SpanFile::Unlisted => None,
-    };
-    let site_of = |span: Span, form: UseForm| {
-        let path = match span_path(span, path, uses, resolution.source_root) {
+    let mut found = Vec::new();
+    for lead in leads(doc_path, path, uses, resolution) {
+        let path = match span_path(lead.span, path, uses, resolution.source_root) {
             SpanFile::File(path) => Some(path),
             SpanFile::Setting => None,
-            SpanFile::Unlisted => return None,
+            SpanFile::Unlisted => continue,
         };
-        Some(UseSite {
+        let site = UseSite {
             path,
-            start: span.start,
-            end: span.end,
-            form,
-        })
-    };
-    let mut found: Vec<(UseTarget, UseSite)> = uses
-        .written
-        .iter()
-        .flat_map(|written| {
-            resolver
-                .targets(written)
-                .iter()
-                .filter_map(UseTarget::of)
-                .filter_map(|target| {
-                    Some((
-                        target,
-                        site_of(written.span(), UseForm::of(written, file_of))?,
-                    ))
-                })
-                .collect::<Vec<_>>()
-        })
-        .collect();
-    for relation in &uses.relations {
-        if relation.update && resolution.schema.relation(&relation.field).is_none() {
-            continue;
-        }
-        for id in &relation.ids {
-            let Some(record) = resolution.index.entities.get(id) else {
-                continue;
-            };
-            let target = UseTarget {
-                doc_path: record.doc_path.clone(),
-                definition: Some(DefinitionKey::Entity(id.clone())),
-            };
-            if let Some(site) = site_of(relation.span, UseForm::RelationId(id.clone())) {
-                found.push((target, site));
-            }
-        }
-    }
-    // An argument naming an existing entity updates that entity, whatever
-    // its filter reading would match — as the build applies it.
-    for (id, span) in &uses.updated {
-        let Some(record) = resolution.index.entities.get(id) else {
-            continue;
+            start: lead.span.start,
+            end: lead.span.end,
+            form: lead.form,
         };
-        let target = UseTarget {
-            doc_path: record.doc_path.clone(),
-            definition: Some(DefinitionKey::Entity(id.clone())),
-        };
-        if let Some(site) = site_of(*span, UseForm::Name) {
-            found.push((target, site));
-        }
+        let targets = lead.targets.iter().filter_map(UseTarget::of);
+        found.extend(targets.map(|target| (target, site.clone())));
     }
     found
+}
+
+/// The file `span` of the document at `path` is in, unless none has it.
+pub(super) fn span_file(
+    span: Span,
+    path: &Path,
+    uses: &DocumentUses,
+    source_root: &Path,
+) -> Option<PathBuf> {
+    match span_path(span, path, uses, source_root) {
+        SpanFile::File(path) => Some(path),
+        SpanFile::Setting | SpanFile::Unlisted => None,
+    }
 }
 
 /// Which file a span counts its lines in.

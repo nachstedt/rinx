@@ -59,7 +59,9 @@ pub use discover::{
     is_visible_under, sources_under,
 };
 pub use extension_profile::ExtensionProfiles;
-pub use index::{DefinitionLocation, Definitions, IndexedDocument, Project};
+pub use index::{
+    ChangedLink, DefinitionLocation, Definitions, IndexedDocument, LinkChange, Project,
+};
 pub use inventories::Fetched;
 pub(crate) use model::DEFAULT_ROOT_DOC;
 pub use model::ProjectSettings;

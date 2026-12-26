@@ -12,7 +12,7 @@ use crate::preview::{PREVIEW_METHOD, PreviewParams, PreviewResult};
 const INDEX: &str = "Home\n====\n\n.. toctree::\n\n   setup\n";
 const SETUP: &str = "Installing\n==========\n";
 
-fn preview(uri: Uri) -> Request {
+pub(super) fn preview(uri: Uri) -> Request {
     preview_naming_lines(uri, false)
 }
 
@@ -31,7 +31,7 @@ fn preview_naming_lines(uri: Uri, source_lines: bool) -> Request {
 }
 
 /// The page `response` carries.
-fn page_of(response: &Response) -> String {
+pub(super) fn page_of(response: &Response) -> String {
     let result = match &response.response_result {
         Ok(result) => result.clone(),
         Err(error) => panic!("a result, not {error:?}"),

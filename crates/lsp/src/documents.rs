@@ -29,7 +29,7 @@ pub struct OpenDocument {
 const MARKDOWN_LANGUAGE: &str = "markdown";
 
 /// The documents currently open, by URI.
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct DocumentStore {
     documents: HashMap<Uri, OpenDocument>,
     /// The URI of every open document that is a file on this machine.

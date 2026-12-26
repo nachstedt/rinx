@@ -210,7 +210,8 @@ pub(in crate::directives) fn parse_figure_directive(
     image.span = invocation.span;
     report_option_conflicts(&image, option_lines, DIRECTIVE, diagnostics, ctx);
 
-    let content = invocation.content();
+    // A comment above the caption would take its place.
+    let content = invocation.content().without_suppression_sites();
     let body = split_caption_and_legend(&content.lines, section_levels, diagnostics, &content.ctx);
 
     let figure = Directive::Figure(Box::new(Figure {

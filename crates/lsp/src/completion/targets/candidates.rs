@@ -166,7 +166,9 @@ fn link_targets(
             if let Some((path, _)) = asking.typed.split_once('#') {
                 let named = resolve_from_document(path, asking.doc_path);
                 if let Some(document) = index.find_document(&named.to_string_lossy()) {
-                    slugs(index, document, &format!("{path}#"), found);
+                    let before = format!("{path}#");
+                    slugs(index, document, &before, found);
+                    labels_of(index, document, &before, found);
                 }
             } else {
                 document_paths(index, asking, found);
@@ -182,6 +184,21 @@ fn slugs(index: &ProjectIndex, doc_path: &str, before: &str, found: &mut Vec<Can
     let slugs = index.heading_slugs.get(doc_path).into_iter().flatten();
     found.extend(
         slugs.map(|(slug, _)| single(&format!("{before}{slug}"), CompletionItemKind::REFERENCE)),
+    );
+}
+
+/// Every label of the document at `doc_path`, behind `before`, that is no slug of
+/// it too.
+fn labels_of(index: &ProjectIndex, doc_path: &str, before: &str, found: &mut Vec<Candidate>) {
+    let slugs = index.heading_slugs.get(doc_path);
+    let is_slug = |name: &str| slugs.is_some_and(|slugs| slugs.contains_key(name));
+    let targets = index.targets.iter();
+    let names = targets.filter(|(_, defining)| *defining == doc_path);
+    let names = names.map(|(name, _)| name.as_str());
+    found.extend(
+        names
+            .filter(|name| !is_slug(name))
+            .map(|name| single(&format!("{before}{name}"), CompletionItemKind::REFERENCE)),
     );
 }
 
@@ -461,13 +478,17 @@ mod tests {
             (MarkdownTarget::Name(String::new()), "", "install"),
             (path(), "", "../setup.md"),
             (path(), "/", "/setup.md"),
-            (path(), "../setup.md#f", "../setup.md#first"),
         ];
 
         for (target, typed, expected) in cases {
             // When / Then
             assert_eq!(link_forms(target, typed, &index), [[expected]], "{typed}");
         }
+        // Behind a file, its headings and its labels.
+        assert_eq!(
+            link_forms(path(), "../setup.md#f", &index),
+            [["../setup.md#first"], ["../setup.md#install"]]
+        );
         let file = MarkdownTarget::File(String::new());
         assert!(link_forms(file, "", &index).is_empty());
     }

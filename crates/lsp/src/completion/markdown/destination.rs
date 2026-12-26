@@ -105,6 +105,15 @@ pub fn written_destination(name: &str, angled: bool) -> String {
     written
 }
 
+/// Whether a link reads the `name` that [`written_destination`] wrote behind its
+/// `#` as that name. `%25` stays encoded and `&amp;` is decoded, so there are
+/// labels that no link of Markdown leads to, in Sphinx either.
+#[must_use]
+pub fn is_readable_name(name: &str, angled: bool) -> bool {
+    let written = format!("#{}", written_destination(name, angled));
+    rinx_parser::written_link_target(&written) == Some(MarkdownTarget::Name(name.to_string()))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -157,5 +166,28 @@ mod tests {
         // When / Then
         assert_eq!(written_destination("a b(1)é.md", false), "a%20b%281%29é.md");
         assert_eq!(written_destination("a b(1)<%", true), "a b(1)%3C%25");
+    }
+
+    #[test]
+    fn test_is_readable_name_tells_what_no_link_can_lead_to() {
+        for angled in [false, true] {
+            // When / Then
+            for name in [
+                "a",
+                "a b",
+                "a (b)",
+                "a:b",
+                "a&b",
+                "é",
+                "a/b?c",
+                "a#b",
+                "\u{1f600}",
+            ] {
+                assert!(is_readable_name(name, angled), "{name}");
+            }
+            for name in ["50%", "50% off", "a&amp;b", "%41", "&copy;"] {
+                assert!(!is_readable_name(name, angled), "{name}");
+            }
+        }
     }
 }

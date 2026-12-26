@@ -20,7 +20,7 @@ mod opening;
 mod option_line;
 mod small_items;
 
-pub use destination::{Destination, DestinationContext, written_destination};
+pub use destination::{Destination, DestinationContext, is_readable_name, written_destination};
 pub use fences::{embedded_rst, is_fence_closed, longer_fences_around};
 pub use front_matter::{front_matter_at, front_matter_items};
 pub use opening::{Opened, ProbedLink, openings, probed_link};

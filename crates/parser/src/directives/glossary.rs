@@ -11,7 +11,8 @@ use crate::indent::{common_indent, unindent_body_lines};
 use crate::inline::{SourceMap, has_substitution, parse_named_inline_text};
 use crate::section_levels::SectionLevels;
 use rinx_ast::{
-    BlockKind, Diagnostic, DiagnosticCode, Directive, GlossaryEntry, GlossaryTerm, Node, TermName,
+    BlockKind, Diagnostic, DiagnosticCode, Directive, GlossaryEntry, GlossaryTerm, Node,
+    SourceFormat, TermName,
 };
 
 use super::options::{DirectiveOptions, classify_options, directive_options};
@@ -290,7 +291,11 @@ pub(super) fn parse_glossary(
         }
     }
 
-    let content = invocation.content();
+    // A line starting with `%` between the entries is a term.
+    let content = match invocation.ctx.format() {
+        SourceFormat::Rst => invocation.content(),
+        SourceFormat::Markdown => invocation.content().without_suppression_sites(),
+    };
     let ctx = &content.ctx;
     let lines: Vec<&str> = content.lines.iter().map(String::as_str).collect();
     let entries = find_entries(&lines, diagnostics, ctx)

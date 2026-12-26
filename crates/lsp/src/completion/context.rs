@@ -71,17 +71,30 @@ pub fn role_at(line: &str, cursor: usize) -> Option<RoleContext> {
     } else {
         WrittenRole::Named(name)
     };
-    target_in(&chars, backtick + 1, cursor, role)
+    let end = closing_backtick(&chars, cursor).unwrap_or(cursor);
+    target_in(&chars, backtick + 1..end, cursor, role)
 }
 
-/// The target being typed at `cursor` in the text of `role`, which starts at
-/// `content_start` of `chars` and is not closed before the cursor.
+/// The backtick behind `cursor` that closes the text the cursor is in, or `None`
+/// while it is not closed: what follows is then whole without it, so that its
+/// backticks are those of other roles and literals.
+fn closing_backtick(chars: &[char], cursor: usize) -> Option<usize> {
+    let rest = &chars[cursor..];
+    let close = rest.iter().position(|&c| c == '`')?;
+    let is_whole = |text: &[char]| open_markup(text) == OpenMarkup::Text;
+    (!is_whole(rest) || is_whole(&rest[close + 1..])).then_some(cursor + close)
+}
+
+/// The target being typed at `cursor` in the text of `role`, which stands at
+/// `within` of `chars`: up to its closing backtick, or to the cursor if it has
+/// none yet.
 pub(super) fn target_in(
     chars: &[char],
-    content_start: usize,
+    within: Range<usize>,
     cursor: usize,
     role: WrittenRole,
 ) -> Option<RoleContext> {
+    let content_start = within.start;
     let content = &chars[content_start..cursor];
     let (target_start, angled) = match content.iter().rposition(|&c| c == '<') {
         Some(at) if content[at..].contains(&'>') => return None,
@@ -101,13 +114,13 @@ pub(super) fn target_in(
         .collect();
     let typed_start = target_start + sigil_count;
     let typed: String = chars[typed_start..cursor].iter().collect();
-    let rest = &chars[cursor..];
-    let end = rest.iter().position(|&c| c == '`' || (angled && c == '>'));
+    let rest = &chars[cursor..within.end.max(cursor)];
     // The cursor is in a title whose `<target>` follows it: nothing to name.
-    if !angled && rest[..end.unwrap_or(rest.len())].contains(&'<') {
+    if !angled && rest.contains(&'<') {
         return None;
     }
-    let end = end.map_or(cursor, |offset| cursor + offset);
+    let end = rest.iter().position(|&c| angled && c == '>');
+    let end = cursor + end.unwrap_or(rest.len());
     Some(RoleContext {
         role,
         sigils,
@@ -332,6 +345,24 @@ mod tests {
     fn test_role_at_counts_characters_not_bytes() {
         // When / Then
         assert_eq!(at_marker("π :ref:`a|"), Some(named("ref", "a", 8..9)));
+    }
+
+    #[test]
+    fn test_role_at_leaves_other_markup_behind_an_unfinished_role() {
+        for (marked, replace) in [
+            (":ref:`| and :ref:`b`", 6..6),
+            (":ref:`a| and ``b``", 6..7),
+            (":ref:`T <a| and :ref:`T <b>`", 9..10),
+            (":ref:`a|b c` and :ref:`d`", 6..10),
+            (":ref:`a|b` and ``c``", 6..8),
+            (":ref:`T <a|b>` `c`", 9..11),
+        ] {
+            // When
+            let context = at_marker(marked).expect(marked);
+
+            // Then
+            assert_eq!(context.replace, replace, "{marked}");
+        }
     }
 
     #[test]

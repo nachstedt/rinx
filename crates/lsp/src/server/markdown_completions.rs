@@ -18,10 +18,10 @@ use super::state::ServerState;
 use crate::completion::{
     Destination, DestinationContext, DirectiveContext, DirectiveVocabulary, FenceRest, Opened,
     ProbedLink, RoleContext, RoleNameContext, RoleVocabulary, TextFormat, directive_items,
-    file_items, front_matter_at, front_matter_items, is_fence_closed, is_scoped, language_items,
-    longer_fences_around, markdown_role_insertion, noqa_code_at, noqa_code_items, openings,
-    option_line, probe_text, probed_link, role_name_items, scheme_items, substitution_items,
-    written_destination,
+    file_items, front_matter_at, front_matter_items, is_fence_closed, is_readable_name, is_scoped,
+    language_items, longer_fences_around, markdown_role_insertion, noqa_code_at, noqa_code_items,
+    openings, option_line, probe_text, probed_link, role_name_items, scheme_items,
+    substitution_items, written_destination,
 };
 use crate::diagnostics::parse_prefix;
 use crate::position::{char_index_of, line_range};
@@ -133,6 +133,12 @@ impl ServerState {
         let syntax = &self.tracked.get(place.uri)?.parsed.source_map.syntax;
         let is_closed = is_fence_closed(place.lines, syntax, place.line);
         let written = place.lines[place.line];
+        // Behind these a `{` starts the attributes of a link, a text or an image.
+        let is_behind_markup = |name: &RoleNameContext| {
+            let brace = name.replace.start.checked_sub(2);
+            let before = brace.and_then(|at| written.chars().nth(at));
+            before.is_some_and(|c| matches!(c, ']' | ')' | '`'))
+        };
         for opening in openings(written, place.cursor, delimiters, is_closed) {
             // A list that opens by itself is in the way where none is wanted: at
             // each word, below the backticks of a fence, behind a `<` in prose.
@@ -142,6 +148,7 @@ impl ServerState {
                 (Opened::Destination(it), Some(" ")) => it.typed.is_empty(),
                 (Opened::Destination(it), Some("<")) => it.angled,
                 (_, Some(" ")) => false,
+                (Opened::RoleName(it), Some("{")) => !is_behind_markup(it),
                 (Opened::Language(_), trigger) => trigger.is_none(),
                 _ => true,
             };
@@ -332,6 +339,16 @@ impl ServerState {
                 (items, incomplete)
             }
         };
+        if link == ProbedLink::Link {
+            let leads_there = |item: &CompletionItem| match &item.text_edit {
+                Some(lsp_types::CompletionTextEdit::Edit(edit)) => {
+                    let name = edit.new_text.rsplit('#').next().unwrap_or_default();
+                    is_readable_name(name, context.angled)
+                }
+                _ => true,
+            };
+            items.retain(leads_there);
+        }
         for item in &mut items {
             if let Some(lsp_types::CompletionTextEdit::Edit(edit)) = &mut item.text_edit {
                 let written = written_destination(&edit.new_text, context.angled);

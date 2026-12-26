@@ -69,7 +69,8 @@ incompatible ways.
 - The language server renames labels, equations and entities in Markdown, writes
   `% noqa:` as a quick fix, folds Markdown's blocks and follows `{{ name }}` to its
   value in the front matter. In both formats a label may be renamed to a name with
-  a colon, and a rename that would make the text read differently is refused.
+  a colon, and a rename is refused that would make the text read differently or any
+  link of the project lead somewhere else than before.
 - `language` in `rinx.toml`, Sphinx's setting of that name: the `lang` of every
   page, also given to templates, and the language whose word forms the search
   knows. `rinx init --from-sphinx` and the language server take it from
@@ -198,6 +199,13 @@ incompatible ways.
 
 ### Fixed
 
+- Completing the target of a role that is not closed yet leaves the text up to the
+  next role or literal on the line. It was deleted.
+- The quick fix writing a `.. noqa:` for a finding inside a `.. figure::`,
+  `.. table::`, `.. rst-example::` or `.. myst-example::` writes it above the
+  directive. Inside, it took the place of the caption, made the table malformed or
+  was shown in the example. In a file with Windows line endings it ends its lines
+  with them.
 - The language server and `rinx init` no longer warn about a setting of `conf.py`,
   such as `smartquotes`, that a `rinx_parser.toml` decides, and read a `conf.py`
   that starts with a byte order mark.

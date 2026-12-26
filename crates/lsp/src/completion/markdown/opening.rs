@@ -173,16 +173,13 @@ fn directive_name(chars: &[char], cursor: usize, is_closed: bool) -> Option<Open
     let (fence, character, length) = fence_before(chars, brace)?;
     let end = name_end(chars, cursor);
     let after = text(&chars[end..]);
-    // An editor puts the `}` there with the `{`.
-    let only_brace = after.trim_end() == "}";
-    let (rest, replaced_end) = if after.trim().is_empty() {
-        (FenceRest::Nothing, end)
-    } else if only_brace && (!is_closed || end == brace + 1) {
-        (FenceRest::Nothing, end + 1)
-    } else if after.starts_with('}') {
-        (FenceRest::Closed, end)
-    } else {
-        (FenceRest::Argument, end)
+    // An editor puts the `}` there with the `{`. A block that has its end is
+    // made a directive by the name alone.
+    let (rest, replaced_end) = match after.trim_end() {
+        "" if !is_closed => (FenceRest::Nothing, end),
+        "}" if !is_closed => (FenceRest::Nothing, end + 1),
+        after if after.starts_with('}') => (FenceRest::Closed, end),
+        _ => (FenceRest::Argument, end),
     };
     let before = &chars[..fence];
     let margin = before.iter().skip_while(|c| c.is_whitespace());
@@ -243,12 +240,11 @@ fn role_target(chars: &[char], cursor: usize) -> Option<Opening> {
     }
     let (brace, name_end, start, ticks) = open?;
     let role = WrittenRole::Named(text(&chars[brace + 1..name_end - 1]));
-    let mut context = target_in(chars, start, cursor, role)?;
-    // Other backticks than those that opened the text do not end it.
-    let ticks_after = ticks_at(chars, context.replace.end);
-    if ticks_after > 0 && ticks_after != ticks {
-        context.replace.end = closing_ticks(chars, cursor, ticks).unwrap_or(cursor);
-    }
+    // Other backticks than those that opened the text do not end it, and those of
+    // whole code or roles behind the cursor are not its own.
+    let close = closing_ticks(chars, cursor, ticks)
+        .filter(|&close| !ends_in_text(chars, cursor) || ends_in_text(chars, close + ticks));
+    let context = target_in(chars, start..close.unwrap_or(cursor), cursor, role)?;
     let mut finished = text(&chars[..context.replace.start]) + targets::PLACEHOLDER;
     let mut rest = context.replace.end;
     if context.angled {
@@ -283,6 +279,23 @@ fn closing_ticks(chars: &[char], from: usize, ticks: usize) -> Option<usize> {
         }
     }
     None
+}
+
+/// Whether all backticks from `from` on open or close something there.
+fn ends_in_text(chars: &[char], from: usize) -> bool {
+    let mut at = from;
+    while at < chars.len() {
+        let ticks = ticks_at(chars, at);
+        if ticks == 0 {
+            at += 1;
+            continue;
+        }
+        match closing_ticks(chars, at + ticks, ticks) {
+            Some(close) => at = close + ticks,
+            None => return false,
+        }
+    }
+    true
 }
 
 /// Where the `{` stands of a role's name whose `}` is in front of `end`.
@@ -649,8 +662,10 @@ mod tests {
     fn test_a_directive_name_says_what_is_still_to_be_written() {
         // Given
         let cases = [
-            ("```{no¦", true, FenceRest::Nothing, ""),
-            ("```{¦}", true, FenceRest::Nothing, ""),
+            ("```{no¦", false, FenceRest::Nothing, ""),
+            ("```{¦}", false, FenceRest::Nothing, ""),
+            ("```{no¦", true, FenceRest::Argument, ""),
+            ("```{¦}", true, FenceRest::Closed, ""),
             ("  > ```{no¦}", false, FenceRest::Nothing, "> "),
             ("```{no¦}", true, FenceRest::Closed, ""),
             ("1. ```{no¦} a", false, FenceRest::Closed, "   "),

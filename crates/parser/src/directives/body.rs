@@ -133,10 +133,17 @@ mod tests {
     }
 
     #[test]
-    fn test_no_comment_is_written_into_a_list_table() {
+    fn test_no_comment_is_written_where_it_would_change_the_directive() {
         for (path, source) in [
             ("a.rst", ".. list-table::\n\n   * - a\n"),
             ("a.md", "```{list-table}\n* - a\n```\n"),
+            ("a.rst", ".. table::\n\n   = =\n   a b\n   = =\n"),
+            ("a.md", "```{table}\n| a |\n|---|\n```\n"),
+            ("a.rst", ".. figure:: a.png\n\n   a\n"),
+            ("a.md", "```{figure} a.png\na\n```\n"),
+            ("a.md", "```{glossary}\na\n  b\n```\n"),
+            ("a.rst", ".. rst-example::\n\n   a\n"),
+            ("a.md", "```{myst-example}\na\n```\n"),
         ] {
             // Given / When
             let (_, map) = crate::parse_placed(path, source);
