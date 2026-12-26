@@ -9,12 +9,21 @@ anywhere on the site. They work alike.
 What the link shows
 -------------------
 
-.. rst-example::
+.. markup-example::
 
-   - The name as you write it: :py:func:`orchard.press`
-   - Its last part: :py:func:`~orchard.press`
-   - Another text: :py:func:`the press <orchard.press>`
-   - No link at all: :py:func:`!orchard.sing`
+   .. rst-example::
+
+      - The name as you write it: :py:func:`orchard.press`
+      - Its last part: :py:func:`~orchard.press`
+      - Another text: :py:func:`the press <orchard.press>`
+      - No link at all: :py:func:`!orchard.sing`
+
+   .. myst-example::
+
+      - The name as you write it: {py:func}`orchard.press`
+      - Its last part: {py:func}`~orchard.press`
+      - Another text: {py:func}`the press <orchard.press>`
+      - No link at all: {py:func}`!orchard.sing`
 
 Functions and methods get ``()`` behind their names. You may write it as well.
 
@@ -33,9 +42,15 @@ class, the module, or the C namespace.
 With a dot in front, the search starts close by. If nothing fits there, it takes
 any name that ends like this:
 
-.. rst-example::
+.. markup-example::
 
-   :py:func:`.press` finds ``orchard.press`` from any page.
+   .. rst-example::
+
+      :py:func:`.press` finds ``orchard.press`` from any page.
+
+   .. myst-example::
+
+      {py:func}`.press` finds `orchard.press` from any page.
 
 Upper and lower case matter. If a name only differs in that, the warning suggests
 it: *did you mean 'MAX_APPLES'?*
@@ -45,8 +60,8 @@ it: *did you mean 'MAX_APPLES'?*
 Without the domain
 ------------------
 
-``:func:`` is short for ``:py:func:``, and ``.. function::`` for ``.. py:function::``.
-If a library describes C, change what they are short for.
+The role ``func`` is short for ``py:func``, and the directive ``function`` for
+``py:function``. If a library describes C, change what they are short for.
 
 **Bazel setup:**
 

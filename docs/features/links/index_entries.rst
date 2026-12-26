@@ -4,13 +4,22 @@ Index entries
 =============
 
 Each site has a `general index <../../../genindex.html>`_, like the last pages
-of a book. ``.. index::`` adds what follows it to the index, and shows nothing.
+of a book. The ``index`` directive adds what follows it to the index, and shows nothing.
 
-.. rst-example::
+.. markup-example::
 
-   .. index:: grafting
+   .. rst-example::
 
-   Two trees can be joined into one.
+      .. index:: grafting
+
+      Two trees can be joined into one.
+
+   .. myst-example::
+
+      ```{index} grafting
+      ```
+
+      Two trees can be joined into one.
 
 Names of functions, classes and options, and the terms of a :doc:`glossary
 <glossary>` are in the index without your help.
@@ -39,7 +48,8 @@ Kinds of entries
    * - ``! grafting``
      - The entry in bold, as the main one
 
-For several entries, write one on each line:
+In reStructuredText, one directive can hold several entries, one on each line. In
+Markdown, write a directive for each:
 
 .. rst-example::
 
@@ -53,17 +63,24 @@ For several entries, write one on each line:
 In a sentence
 -------------
 
-``:index:`` adds its text to the index and shows it. Any other kind of entry goes
+The ``index`` role adds its text to the index and shows it. Any other kind of entry goes
 into angle brackets:
 
-.. rst-example::
+.. markup-example::
 
-   Turn the :index:`press` slowly, and :index:`clean it
-   <pair: press; cleaning>` afterwards.
+   .. rst-example::
+
+      Turn the :index:`press` slowly, and :index:`clean it
+      <pair: press; cleaning>` afterwards.
+
+   .. myst-example::
+
+      Turn the {index}`press` slowly, and {index}`clean it
+      <pair: press; cleaning>` afterwards.
 
 Differences from Sphinx
 -----------------------
 
-- ``:name:`` is not supported on ``.. index::``.
+- The ``index`` directive does not take the ``name`` option.
 - An entry that lacks a part, such as a pair with only one word, is reported
   where it is written.

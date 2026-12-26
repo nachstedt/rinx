@@ -3,58 +3,100 @@
 Options of a program
 ====================
 
-``.. program::`` names a program, and ``.. option::`` describes one of its options:
+The ``program`` directive names a program, and ``option`` describes one of its options:
+
+.. markup-example::
+
+   .. rst-example::
+
+      .. program:: cider-press
+
+      .. option:: -s <bar>, --strength <bar>
+
+         How hard to press.
+
+      .. option:: -q, --quiet
+
+         No singing at work.
+
+      Try :option:`-s` or :option:`--strength` with care.
+
+   .. myst-example::
+
+      ```{program} cider-press
+      ```
+
+      ```{option} -s <bar>, --strength <bar>
+      How hard to press.
+      ```
+
+      ```{option} -q, --quiet
+      No singing at work.
+      ```
+
+      Try {option}`-s` or {option}`--strength` with care.
+
+Options with a comma between them share a line. In reStructuredText, a directive can
+also describe options on several lines. In Markdown, it takes one line:
 
 .. rst-example::
 
-   .. program:: cider-press
+   .. option:: -p <count>
+               --people <count>
 
-   .. option:: -s <bar>, --strength <bar>
-
-      How hard to press.
-
-   .. option:: -q
-               --quiet
-
-      No singing at work.
-
-   Try :option:`-s` or :option:`--strength` with care.
-
-Options with a comma between them share a line. Each line is one of its own.
+      How many press at once.
 
 From another page
 -----------------
 
 Name the program in front of the option:
 
-.. rst-example::
+.. markup-example::
 
-   See :option:`the strength <cider-press --strength>`.
+   .. rst-example::
+
+      See :option:`the strength <cider-press --strength>`.
+
+   .. myst-example::
+
+      See {option}`the strength <cider-press --strength>`.
 
 Without a program
 -----------------
 
-``.. program:: None`` ends the description of a program. Options then belong to
+The name ``None`` ends the description of a program. Options then belong to
 none:
 
-.. rst-example::
+.. markup-example::
 
-   .. program:: None
+   .. rst-example::
 
-   .. option:: -X <what>
+      .. program:: None
 
+      .. option:: -X <what>
+
+         Whatever this may do.
+
+      :option:`-X` is not :option:`cider-press -s`.
+
+   .. myst-example::
+
+      ```{program} None
+      ```
+
+      ```{option} -X <what>
       Whatever this may do.
+      ```
 
-   :option:`-X` is not :option:`cider-press -s`.
+      {option}`-X` is not {option}`cider-press -s`.
 
-``.. cmdoption::`` is an old name for ``.. option::``. All of them may start with
-``std:``, as in ``.. std:option::``.
+``cmdoption`` is an old name for ``option``. All of them may start with ``std:``, as in
+``std:option``.
 
 Differences from Sphinx
 -----------------------
 
-- Environment variables (``.. envvar::``) and settings (``.. confval::``) are not
-  supported.
+- Environment variables (``envvar``) and settings (``confval``) are not supported.
 
 See also
 --------

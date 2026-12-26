@@ -7,15 +7,29 @@ The roles you know also link into the documentation of other projects, if you
 tell the site about them. This is Sphinx's intersphinx. All of these links lead
 to Python's documentation:
 
-.. rst-example::
+.. markup-example::
 
-   - A class: :py:class:`dict`
-   - A function: :func:`len`
-   - A C function: :c:func:`PyObject_GetAttr`
-   - A term: :term:`bytecode`
-   - An option: :option:`-O`
-   - A section: :ref:`tut-intro`
-   - Whatever it is: :any:`ValueError`
+   .. rst-example::
+
+      - A class: :py:class:`dict`
+      - A function: :func:`len`
+      - A C function: :c:func:`PyObject_GetAttr`
+      - A term: :term:`bytecode`
+      - An option: :option:`-O`
+      - A section: :ref:`tut-intro`
+      - Whatever it is: :any:`ValueError`
+
+   .. myst-example::
+
+      - A class: {py:class}`dict`
+      - A function: {func}`len`
+      - A C function: {c:func}`PyObject_GetAttr`
+      - A term: {term}`bytecode`
+      - An option: {option}`-O`
+      - A section: {ref}`tut-intro`
+      - Whatever it is: {any}`ValueError`
+
+Markdown has links with ``inv:`` as well, see :ref:`markdown-links`.
 
 Your own site always comes first, then the others in the order in which the site
 lists them.
@@ -43,26 +57,43 @@ yours.
 Choosing the site
 -----------------
 
-``:external:`` in front of a role skips your own site. ``:external+python:``
+``external:`` in front of the name of a role skips your own site. ``external+python:``
 looks only at the site with that name:
 
-.. rst-example::
+.. markup-example::
 
-   .. _typesmapping:
+   .. rst-example::
 
-   This paragraph has a label that Python's documentation has too.
+      .. _typesmapping:
 
-   - :ref:`Here <typesmapping>`
-   - :external:ref:`typesmapping`
-   - :external+python:py:func:`open`
+      This paragraph has a label that Python's documentation has too.
+
+      - :ref:`Here <typesmapping>`
+      - :external:ref:`typesmapping`
+      - :external+python:py:func:`open`
+
+   .. myst-example::
+
+      (typesmapping)=
+      This paragraph has a label that Python's documentation has too.
+
+      - {ref}`Here <typesmapping>`
+      - {external:ref}`typesmapping`
+      - {external+python:py:func}`open`
 
 A name in front of the target does the same, if nothing is called that:
 
-.. rst-example::
+.. markup-example::
 
-   :ref:`python:typesmapping`
+   .. rst-example::
 
-``:doc:`` finds pages of other sites only with ``:external:``.
+      :ref:`python:typesmapping`
+
+   .. myst-example::
+
+      {ref}`python:typesmapping`
+
+The ``doc`` role finds pages of other sites only with ``external:``.
 
 Differences from Sphinx
 -----------------------

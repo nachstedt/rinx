@@ -3,55 +3,97 @@
 Python modules
 ==============
 
-``.. py:module::`` starts the description of a module. What follows on the page
-belongs to that module, without being indented:
+The ``py:module`` directive starts the description of a module. What follows on the page
+belongs to that module, without standing in the directive:
 
-.. rst-example::
+.. markup-example::
 
-   .. py:module:: orchard
+   .. rst-example::
+
+      .. py:module:: orchard
+         :synopsis: Everything between blossom and cider.
+         :platform: Unix, Windows
+
+      .. py:function:: press(fruit)
+
+         Makes juice of *fruit*.
+
+   .. myst-example::
+
+      ```{py:module} orchard
       :synopsis: Everything between blossom and cider.
       :platform: Unix, Windows
+      ```
 
-   .. py:function:: press(fruit)
-
+      ```{py:function} press(fruit)
       Makes juice of *fruit*.
+      ```
 
 The full name of the function is ``orchard.press``. On this page, the short one
 is enough:
 
-.. rst-example::
+.. markup-example::
 
-   Both :py:func:`press` and :py:func:`orchard.press` lead to the
-   same function of :py:mod:`orchard`.
+   .. rst-example::
 
-``:synopsis:``, ``:platform:`` and ``:deprecated:`` do not show here. They are in
+      Both :py:func:`press` and :py:func:`orchard.press` lead to the
+      same function of :py:mod:`orchard`.
+
+   .. myst-example::
+
+      Both {py:func}`press` and {py:func}`orchard.press` lead to the
+      same function of {py:mod}`orchard`.
+
+The options ``synopsis``, ``platform`` and ``deprecated`` do not show here. They are in
 the module index, and in the tooltip of a link to the module.
 
 Pages about a module
 --------------------
 
-A guide may use a module that another page describes. ``.. py:currentmodule::``
+A guide may use a module that another page describes. The ``py:currentmodule`` directive
 makes its short names work, and shows nothing. ``None`` ends that:
 
-.. rst-example::
+.. markup-example::
 
-   .. py:currentmodule:: orchard.cellar
+   .. rst-example::
 
-   A :py:class:`Barrel` must not be moved.
+      .. py:currentmodule:: orchard.cellar
 
-   .. py:currentmodule:: None
+      A :py:class:`Barrel` must not be moved.
+
+      .. py:currentmodule:: None
+
+   .. myst-example::
+
+      ```{py:currentmodule} orchard.cellar
+      ```
+
+      A {py:class}`Barrel` must not be moved.
+
+      ```{py:currentmodule} None
+      ```
 
 Objects from elsewhere
 ----------------------
 
-An object with ``:module:`` belongs to that module instead of the current one:
+An object with the ``module`` option belongs to that module instead of the current one:
 
-.. rst-example::
+.. markup-example::
 
-   .. py:class:: Barrel
+   .. rst-example::
+
+      .. py:class:: Barrel
+         :module: orchard.cellar
+
+         Described here, but it is :py:class:`orchard.cellar.Barrel`.
+
+   .. myst-example::
+
+      ```{py:class} Barrel
       :module: orchard.cellar
 
-      Described here, but it is :py:class:`orchard.cellar.Barrel`.
+      Described here, but it is {py:class}`orchard.cellar.Barrel`.
+      ```
 
 The module index
 ----------------
@@ -59,13 +101,22 @@ The module index
 The :ref:`module index <modindex>` lists all modules of the site with their
 synopsis. Submodules fold into their package, and a deprecated module says so:
 
-.. rst-example::
+.. markup-example::
 
-   .. py:module:: orchard.cellar
+   .. rst-example::
+
+      .. py:module:: orchard.cellar
+         :synopsis: Where the cider waits.
+         :deprecated:
+
+   .. myst-example::
+
+      ```{py:module} orchard.cellar
       :synopsis: Where the cider waits.
       :deprecated:
+      ```
 
-Link to the index with ``:ref:`modindex``` or ``:ref:`py-modindex```.
+Link to the index with the ``ref`` role and the name ``modindex`` or ``py-modindex``.
 
 **Bazel setup:** ask the ``rinx_site`` for the index:
 
@@ -87,15 +138,23 @@ letter. ``modindex_common_prefix`` in the :ref:`configuration of the site
 
 With this, the following module is under *L*:
 
-.. rst-example::
+.. markup-example::
 
-   .. py:module:: tools.ladder
+   .. rst-example::
+
+      .. py:module:: tools.ladder
+         :synopsis: Goes up, and mostly down again.
+
+   .. myst-example::
+
+      ```{py:module} tools.ladder
       :synopsis: Goes up, and mostly down again.
+      ```
 
 Differences from Sphinx
 -----------------------
 
-- The module index is off unless you ask for it. Without it, ``:ref:`modindex```
-  is a broken link.
+- The module index is off unless you ask for it. Without it, a link to
+  ``modindex`` is broken.
 - The index folds without JavaScript.
 - A synopsis over several lines is joined with spaces, also in the tooltip.
