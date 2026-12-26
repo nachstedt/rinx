@@ -1,32 +1,17 @@
 //! Reading the blocks of a text or of a container in it (markdown-it's
 //! `ParserBlock`).
 
-use super::rule::{Read, Rule};
+use super::rule::Read;
 use super::state::State;
+use crate::options::Options;
 use crate::text::Text;
 use crate::tree::{Block, BlockKind, Document};
-
-/// How [`parse`] reads a text.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Options {
-    /// How many quotes and list items may stand inside each other. What nests
-    /// deeper is kept unread as [`BlockKind::TooDeep`]. 0 allows none. For
-    /// [`parse_inline`](crate::parse_inline), how many emphases and links may;
-    /// see [`Inlines::too_deep`](crate::Inlines::too_deep).
-    ///
-    /// Reading and everything done with the tree recurses this deep, so the
-    /// caller, who may be reading the content of a block itself, decides. For
-    /// that reason there is no default: a caller that forgot about the blocks
-    /// around the text would allow too many. Nor is there an upper limit: with
-    /// hundreds of thousands, a text that nests as deep overflows the stack.
-    pub nesting_left: usize,
-}
 
 /// Reads the blocks of `text`, whose line endings are `\n`; see
 /// [`normalize`](crate::normalize()).
 #[must_use]
 pub fn parse<'a>(text: &'a str, options: &Options) -> Document<'a> {
-    let mut state = State::new(text, options.nesting_left);
+    let mut state = State::new(text, options);
     let end = state.line_end;
     let content = read_blocks(&mut state, 0, end);
     Document {
@@ -52,8 +37,8 @@ impl Content<'_> {
     };
 }
 
-/// Reads the content of a quote or list item from line `start` up to `end` at
-/// the latest, unless it nests too deeply.
+/// Reads the content of a quote, list item or footnote from line `start` up to
+/// `end` at the latest, unless it nests too deeply.
 pub(super) fn read_container<'a>(state: &mut State<'a>, start: usize, end: usize) -> Content<'a> {
     let Some(nesting_left) = state.nesting_left.checked_sub(1) else {
         return skip_container(state, start, end);
@@ -93,18 +78,26 @@ fn read_blocks<'a>(state: &mut State<'a>, start: usize, end: usize) -> Content<'
 
 /// Reads what starts on `line`: a block, or a link definition, which is none.
 fn read_block<'a>(state: &mut State<'a>, line: usize, end: usize) -> Option<Block<'a>> {
+    let first = state.first_byte(line);
     let column = state.column(line, state.marks(line).content);
-    let read = Rule::ALL
-        .iter()
-        .map(|rule| rule.read(state, line, end))
-        .find(|read| !matches!(read, Read::Nothing));
+    let mut read = Read::Nothing;
+    for index in 0..state.rules.len() {
+        let rule = state.rules[index];
+        if first.is_some_and(|first| !rule.can_start_with(first)) {
+            continue;
+        }
+        read = rule.read(state, line, end);
+        if !matches!(read, Read::Nothing) {
+            break;
+        }
+    }
     match read {
-        Some(Read::Block(kind)) => Some(Block {
+        Read::Block(kind) => Some(Block {
             lines: line..state.line,
             column,
             kind,
         }),
-        _ => None,
+        Read::Nothing | Read::Definition => None,
     }
 }
 
@@ -149,7 +142,7 @@ mod tests {
 
     /// The blocks of `text`, of which `nesting_left` may nest.
     fn blocks(text: &str, nesting_left: usize) -> Vec<Block<'_>> {
-        parse(text, &Options { nesting_left }).blocks
+        parse(text, &Options::commonmark(nesting_left)).blocks
     }
 
     #[test]
@@ -158,7 +151,7 @@ mod tests {
         let text = "a\n\n> [b]: /c\n\n[b]: /d\n";
 
         // When
-        let document = parse(text, &Options { nesting_left: 1 });
+        let document = parse(text, &Options::commonmark(1));
 
         // Then
         assert_eq!(document.blocks.len(), 2);

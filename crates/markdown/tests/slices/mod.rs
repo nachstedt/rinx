@@ -4,13 +4,13 @@
 mod inlines;
 
 use rinx_markdown::{
-    Block, BlockKind, Document, LinkDefinitions, Slice, Text, TextLine, ZeroBasedPosition,
-    ZeroBasedSpan,
+    Block, BlockKind, Document, FrontMatter, LinkDefinitions, Slice, Syntax, Table, Text, TextLine,
+    ZeroBasedPosition, ZeroBasedSpan,
 };
 
 /// Panics unless all of `document`, which was read from `source`, stands where
-/// it says, and so does the markup within its text.
-pub fn assert_stands_in(source: &str, document: &Document) {
+/// it says, and so does the markup within its text, read in `syntax`.
+pub fn assert_stands_in(source: &str, document: &Document, syntax: Syntax) {
     let mut definitions = LinkDefinitions::default();
     for found in &document.definitions {
         definitions.enter(found.clone());
@@ -18,6 +18,7 @@ pub fn assert_stands_in(source: &str, document: &Document) {
     let source = Source {
         lines: source.split('\n').collect(),
         definitions,
+        syntax,
     };
     for block in &document.blocks {
         source.check_block(block);
@@ -43,6 +44,7 @@ struct Source<'a> {
     lines: Vec<&'a str>,
     /// The link definitions of the document.
     definitions: LinkDefinitions,
+    syntax: Syntax,
 }
 
 impl<'a> Source<'a> {
@@ -82,6 +84,32 @@ impl<'a> Source<'a> {
                 self.check_text(text);
             }
             BlockKind::ThematicBreak => {}
+            BlockKind::FrontMatter(found) => {
+                assert_eq!(block.start(), found.opening.start());
+                self.check_front_matter(found);
+            }
+            BlockKind::Table(table) => {
+                let lines = table.rows.iter().map(|row| row.line);
+                assert!(lines.eq(block.lines.start + 2..block.lines.end));
+                assert_eq!(table.head.line, block.lines.start);
+                self.check_table(table);
+            }
+            BlockKind::Comment(text) => {
+                self.check_text(text);
+                assert_eq!(text.lines().len(), block.lines.len());
+                for line in text.lines() {
+                    self.check_between("%", line.slice, "");
+                }
+            }
+            BlockKind::BlockBreak(text) => {
+                assert_eq!(first, Some('+'));
+                self.check_slice(*text);
+            }
+            BlockKind::Target(label) => self.check_between("(", *label, ")="),
+            BlockKind::Footnote(found) => {
+                self.check_between("[^", found.label, "]:");
+                self.check_blocks(&found.blocks);
+            }
             BlockKind::Fence(fence) => {
                 assert_eq!(block.start(), fence.marker.start());
                 self.check_slice(fence.marker);
@@ -106,6 +134,44 @@ impl<'a> Source<'a> {
         }
     }
 
+    fn check_front_matter(&self, found: &FrontMatter) {
+        self.check_slice(found.opening);
+        self.check_slice(found.after_opening);
+        self.check_text(&found.content);
+        if let Some(closing) = found.closing {
+            self.check_slice(closing);
+            assert!(closing.text == "..." || closing.text.len() >= 3);
+        }
+    }
+
+    fn check_table(&self, table: &Table) {
+        assert_eq!(table.head.cells.len(), table.alignments.len());
+        for row in std::iter::once(&table.head).chain(&table.rows) {
+            assert!(row.cells.len() == table.alignments.len() || row.surplus.is_empty());
+            for cell in row.cells.iter().chain(&row.surplus) {
+                self.check_text(cell);
+                self.check_inlines(cell);
+                let lines = cell.lines();
+                assert!(lines.iter().all(|piece| piece.slice.line == row.line));
+                for piece in &lines[1..] {
+                    assert!(piece.slice.text.starts_with('|'));
+                    self.check_between("\\", piece.slice, "");
+                }
+            }
+        }
+    }
+
+    /// Checks that `slice` stands between `before` and `after`.
+    fn check_between(&self, before: &str, slice: Slice, after: &str) {
+        self.check_slice(slice);
+        let start = ZeroBasedPosition {
+            column: slice.column - before.len(),
+            ..slice.start()
+        };
+        let written = format!("{before}{}{after}", slice.text);
+        assert!(self.from(start).starts_with(&written), "{slice:?}");
+    }
+
     fn check_blocks(&self, blocks: &[Block]) {
         for block in blocks {
             self.check_block(block);
@@ -117,10 +183,14 @@ impl<'a> Source<'a> {
         let joined = text.joined();
         let positions = text.positions();
         let mut offset = 0;
-        for (index, line) in text.lines().iter().enumerate() {
+        let mut before = None;
+        for line in text.lines() {
             self.check_line(line);
             let slice = line.slice;
-            offset += usize::from(index > 0) + line.padding;
+            // Pieces of one line are joined directly.
+            let starts_line = before.is_some_and(|before| before != slice.line);
+            before = Some(slice.line);
+            offset += usize::from(starts_line) + line.padding;
             assert_eq!(positions.at(offset), Some(slice.start()));
             assert!(joined[offset..].starts_with(slice.text));
             offset += slice.text.len();
@@ -128,7 +198,7 @@ impl<'a> Source<'a> {
                 column: slice.column + slice.text.chars().count(),
                 ..slice.start()
             };
-            assert_eq!(positions.at(offset), Some(end));
+            assert_eq!(positions.end_at(offset), Some(end));
         }
         assert_eq!(offset, joined.len());
     }

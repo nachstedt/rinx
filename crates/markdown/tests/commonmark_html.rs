@@ -2,6 +2,8 @@
 
 mod html;
 
+use rinx_markdown::Options;
+
 #[test]
 fn test_every_example_gives_the_html_of_the_specification() {
     // Given
@@ -14,7 +16,7 @@ fn test_every_example_gives_the_html_of_the_specification() {
         let part = |name: &str| example[name].as_str().expect("a text");
 
         // When
-        let html = html::html(part("markdown"));
+        let html = html::html(part("markdown"), Options::commonmark(1000));
 
         // Then
         assert_eq!(html, part("html"), "example {}", example["example"]);

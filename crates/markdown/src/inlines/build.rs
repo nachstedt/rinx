@@ -12,7 +12,7 @@ use super::link::{Target, Written};
 use super::state::{LinkKind, Token, TokenKind};
 use crate::definitions::LinkTitle;
 use crate::inline_tree::{
-    Autolink, Code, Inline, InlineKind, Inlines, Link, LinkDestination, LinkTarget,
+    self, Autolink, Code, Inline, InlineKind, Inlines, Link, LinkDestination, LinkTarget,
 };
 use crate::text::{TextPositions, ZeroBasedPosition, ZeroBasedSpan};
 
@@ -143,6 +143,24 @@ impl<'a> Builder<'_, 'a> {
                 marker,
                 content: backticks::content(written, marker),
             }),
+            TokenKind::Role { name, marker } => {
+                let name = range.start + 1..range.start + 1 + name;
+                let content = name.end + 1 + marker..range.end - marker;
+                let spans = (self.span(name.clone()), self.span(content.clone()));
+                let (Some(name_span), Some(content_span)) = spans else {
+                    return;
+                };
+                InlineKind::Role(inline_tree::Role {
+                    name: self.source[name].to_string(),
+                    name_span,
+                    marker,
+                    content: self.source[content].replace('\n', " "),
+                    content_span,
+                })
+            }
+            TokenKind::FootnoteReference => {
+                InlineKind::FootnoteReference(written[2..written.len() - 1].to_string())
+            }
             TokenKind::Autolink(kind) => InlineKind::Autolink(Autolink {
                 kind,
                 address: written[1..written.len() - 1].to_string(),
@@ -287,20 +305,19 @@ impl<'a> Builder<'_, 'a> {
     /// Where the bytes `range` are written. `None` only for a text without
     /// lines, which has no nodes.
     fn span(&self, range: Range<usize>) -> Option<ZeroBasedSpan> {
-        Some(ZeroBasedSpan {
-            start: self.positions.at(range.start)?,
-            end: self.positions.at(range.end)?,
-        })
+        let start = self.positions.at(range.start)?;
+        let end = self.positions.end_at(range.end)?;
+        Some(ZeroBasedSpan { start, end })
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::Options;
     use crate::inline_tree::ReferenceForm;
     use crate::inlines::parse_inline;
     use crate::inlines::test_support::{abc, outline, text};
+    use crate::{BlockKind, Options, parse};
 
     /// The characters from `start` up to `end`, each a line and a column.
     fn span(start: (usize, usize), end: (usize, usize)) -> ZeroBasedSpan {
@@ -315,7 +332,11 @@ mod tests {
     /// too deep.
     fn limited(source: &str, nesting_left: usize) -> (String, Option<(usize, usize)>) {
         let definitions = abc();
-        let inlines = parse_inline(&text(source), &definitions, &Options { nesting_left });
+        let inlines = parse_inline(
+            &text(source),
+            &definitions,
+            &Options::commonmark(nesting_left),
+        );
         let columns = |span: ZeroBasedSpan| (span.start.column, span.end.column);
         (outline(&inlines), inlines.too_deep.map(columns))
     }
@@ -327,7 +348,7 @@ mod tests {
         let definitions = abc();
 
         // When
-        let inlines = parse_inline(&text(source), &definitions, &Options { nesting_left: 2 });
+        let inlines = parse_inline(&text(source), &definitions, &Options::commonmark(2));
 
         // Then
         let spans: Vec<_> = inlines.nodes.iter().map(|node| node.span).collect();
@@ -354,6 +375,46 @@ mod tests {
     }
 
     #[test]
+    fn test_add_gives_a_role_the_places_of_its_parts() {
+        // Given
+        let source = "é {a:b}``c\n` d``";
+
+        // When
+        let inlines = parse_inline(&text(source), &abc(), &Options::myst(1));
+
+        // Then
+        assert_eq!(inlines.nodes[1].span, span((0, 2), (1, 5)));
+        let InlineKind::Role(role) = &inlines.nodes[1].kind else {
+            panic!("a role: {inlines:?}");
+        };
+        let parts = (role.name.as_str(), role.marker, role.content.as_str());
+        assert_eq!(parts, ("a:b", 2, "c ` d"));
+        assert_eq!(role.name_span, span((0, 3), (0, 6)));
+        assert_eq!(role.content_span, span((0, 9), (1, 3)));
+    }
+
+    #[test]
+    fn test_span_ends_before_the_backslash_of_a_cell() {
+        // Given
+        let document = parse("| *b*\\|[](u)\\| |\n|-|", &Options::myst(1));
+        let BlockKind::Table(table) = &document.blocks[0].kind else {
+            panic!("a table: {document:?}");
+        };
+
+        // When
+        let inlines = parse_inline(&table.head.cells[0], &abc(), &Options::myst(1));
+
+        // Then
+        assert_eq!(outline(&inlines), "{em b}|{link |u}|");
+        let spans: Vec<_> = inlines.nodes.iter().map(|node| node.span).collect();
+        let columns = [(2, 5), (6, 7), (7, 12), (13, 14)];
+        assert_eq!(
+            spans,
+            columns.map(|(start, end)| span((0, start), (0, end)))
+        );
+    }
+
+    #[test]
     fn test_target_places_the_label_of_a_reference() {
         // Given
         let definitions = abc();
@@ -363,7 +424,7 @@ mod tests {
             ("![a]", ReferenceForm::Shortcut, (2, 3)),
         ] {
             // When
-            let inlines = parse_inline(&text(source), &definitions, &Options { nesting_left: 1 });
+            let inlines = parse_inline(&text(source), &definitions, &Options::commonmark(1));
 
             // Then
             let (InlineKind::Link(link) | InlineKind::Image(link)) = &inlines.nodes[0].kind else {
@@ -393,7 +454,7 @@ mod tests {
         let inlines = parse_inline(
             &text("a*b [c]] _\nd"),
             &definitions,
-            &Options { nesting_left: 1 },
+            &Options::commonmark(1),
         );
 
         // Then
@@ -453,7 +514,7 @@ mod tests {
     fn test_build_places_refused_destinations() {
         // Given
         let source = "é[x](\n<file:a>) <javascript:b>";
-        let options = Options { nesting_left: 1 };
+        let options = Options::commonmark(1);
 
         // When
         let inlines = parse_inline(&text(source), &abc(), &options);

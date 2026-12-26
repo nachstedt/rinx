@@ -54,6 +54,11 @@ pub enum InlineKind<'a> {
     Image(Box<Link<'a>>),
     /// `<https://example.org>` or `<someone@example.org>`.
     Autolink(Autolink),
+    /// `` {name}`content` ``.
+    Role(Role),
+    /// `[^label]`: the label, without spaces or line endings. No link stands
+    /// around one.
+    FootnoteReference(String),
     /// A tag, comment or other piece of raw HTML, which may hold line endings.
     Html(String),
     /// A line ending, with the spaces around it.
@@ -71,6 +76,23 @@ pub struct Code {
     /// The text, with a space for each line ending, and without one space on
     /// either side if there is one on both.
     pub content: String,
+}
+
+/// Text between backticks with a name before it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Role {
+    /// The name as written: ASCII letters, digits, `_`, `-`, `+` and `:`.
+    pub name: String,
+    /// Where it stands between its braces.
+    pub name_span: ZeroBasedSpan,
+    /// How many backticks stand on either side of the content. It has fewer in
+    /// a row, but one more may follow the last.
+    pub marker: usize,
+    /// The content, with a space for each line ending, and otherwise as
+    /// written: neither trimmed nor unescaped. It is not empty.
+    pub content: String,
+    /// Where it stands.
+    pub content_span: ZeroBasedSpan,
 }
 
 /// A link or an image.

@@ -6,12 +6,12 @@ use super::tokenize::tokenize;
 use crate::definitions::LinkDefinitions;
 use crate::inline_tree::{Inline, InlineKind, Inlines, Link, LinkTarget};
 use crate::text::{Text, TextLine};
-use crate::{Options, Slice, parse};
+use crate::{Options, Slice, Syntax, parse};
 
 /// The definitions in `text`.
 pub(super) fn definitions(text: &str) -> LinkDefinitions {
     let mut definitions = LinkDefinitions::default();
-    for definition in parse(text, &Options { nesting_left: 0 }).definitions {
+    for definition in parse(text, &Options::commonmark(0)).definitions {
         definitions.enter(definition);
     }
     definitions
@@ -37,14 +37,14 @@ pub(super) fn text(text: &str) -> Text<'_> {
 /// What `source` holds with the definitions of [`abc`], in the form of
 /// [`outline`].
 pub(super) fn read(source: &str) -> String {
-    let options = Options { nesting_left: 20 };
+    let options = Options::myst(20);
     outline(&parse_inline(&text(source), &abc(), &options))
 }
 
 /// The text of each token of `source` that `is_wanted`.
 pub(super) fn tokens(source: &str, is_wanted: impl Fn(&Token) -> bool) -> Vec<&str> {
     let definitions = abc();
-    let mut state = State::new(source, &definitions);
+    let mut state = State::new(source, &definitions, Syntax::MYST);
     tokenize(&mut state);
     let found = state.tokens.iter().filter(|token| is_wanted(token));
     found.map(|token| &source[token.range.clone()]).collect()
@@ -69,6 +69,8 @@ fn node(inline: &Inline) -> String {
         InlineKind::Strong(content) => format!("{{strong {}}}", nodes(content)),
         InlineKind::Link(found) => format!("{{link {}}}", link(found)),
         InlineKind::Image(found) => format!("{{image {}}}", link(found)),
+        InlineKind::Role(role) => format!("{{role {} {}}}", role.name, role.content),
+        InlineKind::FootnoteReference(label) => format!("{{footnote {label}}}"),
         InlineKind::Autolink(found) => format!("{{auto {}}}", found.destination()),
         InlineKind::Html(html) => format!("{{html {html}}}"),
         InlineKind::SoftBreak => "{soft}".to_string(),

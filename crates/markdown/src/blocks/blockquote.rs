@@ -16,9 +16,10 @@ pub(super) fn read<'a>(state: &mut State<'a>, start: usize, end: usize) -> Optio
     if !starts(state, start) {
         return None;
     }
+    let first = state.marks(start).inside_quote(state.source);
     let lines = state
         .layers
-        .take_found(state.surroundings(end), start)
+        .take_found(state.surroundings(end), start, first)
         .unwrap_or_else(|| find_lines(state, start, end));
     let quote_end = lines.end;
     let line_end = state.line_end;

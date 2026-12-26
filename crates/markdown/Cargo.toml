@@ -1,6 +1,6 @@
 [package]
 name = "rinx_markdown"
-description = "The CommonMark grammar of rinx: Markdown text to a syntax tree with source positions. Internal to rinx; no stability guarantees."
+description = "The Markdown grammar of rinx, CommonMark and MyST: Markdown text to a syntax tree with source positions. Internal to rinx; no stability guarantees."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

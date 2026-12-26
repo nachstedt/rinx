@@ -1,6 +1,6 @@
 The rules, helpers and character tables of this crate are ported from
-markdown-it-py 4.4, itself a port of markdown-it. All are under the MIT
-licence:
+markdown-it-py 4.4, itself a port of markdown-it, and from mdit-py-plugins 0.8.
+All are under the MIT licence:
 
 --------------------------------------------------------------------------------
 markdown-it
@@ -29,7 +29,8 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 --------------------------------------------------------------------------------
-markdown-it-py
+markdown-it-py, and mdit-py-plugins, of which the crate has the rules for front
+matter, footnotes, and the blocks and roles of MyST
 
 MIT License
 
@@ -52,6 +53,33 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+--------------------------------------------------------------------------------
+markdown-it-front-matter and markdown-it-footnote, of which mdit-py-plugins has
+ports
+
+Copyright (c) 2016-2020 ParkSB.
+Copyright (c) 2014-2015 Vitaly Puzrin, Alex Kocharin.
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
 
 --------------------------------------------------------------------------------
 mdurl, of which the crate has the part that takes a URL apart

@@ -6,6 +6,8 @@
 //! 1. `tokenize` reads the text from start to end into a flat list of tokens.
 //!    Every rule but the one for brackets decides at once. `link` keeps the
 //!    open brackets on a stack and turns a pair into a link at the closing one.
+//!    A `[^` that proves to start no link is read again, as a footnote; no
+//!    piece of the text is read more than a few times for that.
 //! 2. `emphasis` pairs the `*` and `_` left over, within each link by itself.
 //! 3. `build` makes the tree, with the place of each node.
 
@@ -16,8 +18,10 @@ mod build;
 mod emphasis;
 mod entity;
 mod escape;
+mod footnote_ref;
 mod html_inline;
 mod link;
+mod myst_role;
 mod newline;
 mod state;
 #[cfg(test)]

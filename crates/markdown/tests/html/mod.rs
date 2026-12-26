@@ -1,18 +1,19 @@
 //! The HTML of a document, as the specification's examples have it
-//! (markdown-it's `renderer`).
+//! (markdown-it's `renderer`), and as the plugins write theirs. Only footnotes
+//! have none.
 
 #[path = "../plain_text/mod.rs"]
 mod plain_text;
 
 use rinx_markdown::{
-    Block, BlockKind, Document, Inline, InlineKind, Link, LinkDefinitions, List, ListKind, Options,
-    Text, normalize, normalize_link, normalize_link_text, parse, parse_inline,
+    Alignment, Block, BlockKind, Document, Inline, InlineKind, Link, LinkDefinitions, List,
+    ListKind, Options, Table, TableRow, Text, normalize, normalize_link, normalize_link_text,
+    parse, parse_inline,
 };
 
-/// The HTML of `source`.
-pub fn html(source: &str) -> String {
+/// The HTML of `source`, read with `options`.
+pub fn html(source: &str, options: Options) -> String {
     let source = normalize(source);
-    let options = Options { nesting_left: 1000 };
     let Document {
         blocks,
         definitions: found,
@@ -24,6 +25,7 @@ pub fn html(source: &str) -> String {
     }
     let mut writer = Writer {
         definitions: &definitions,
+        options,
         html: String::new(),
     };
     writer.blocks(&blocks, false);
@@ -32,6 +34,7 @@ pub fn html(source: &str) -> String {
 
 struct Writer<'d> {
     definitions: &'d LinkDefinitions,
+    options: Options,
     html: String,
 }
 
@@ -74,6 +77,20 @@ impl Writer<'_> {
                 }
                 BlockKind::List(list) => self.list(list),
                 BlockKind::Html(text) => self.write(&[&text.joined(), "\n"]),
+                BlockKind::FrontMatter(_) => {}
+                BlockKind::Table(table) => self.table(table),
+                BlockKind::Comment(text) => {
+                    let text = text.joined();
+                    let lines: Vec<&str> = text.split('\n').map(str::trim_start).collect();
+                    self.write(&["<!-- ", &escaped(&lines.join("\n")), " -->"]);
+                }
+                BlockKind::BlockBreak(_) => self.write(&["<hr class=\"myst-block\" />\n"]),
+                BlockKind::Target(label) => {
+                    let label = escaped(label.text);
+                    self.write(&["<div class=\"myst-target\"><a href=\"#", &label, "\">"]);
+                    self.write(&["(", &label, ")=</a></div>"]);
+                }
+                BlockKind::Footnote(found) => panic!("a footnote has no HTML: {found:?}"),
                 BlockKind::TooDeep(text) => panic!("too deep: {text:?}"),
             }
         }
@@ -102,6 +119,38 @@ impl Writer<'_> {
         self.write(&[end]);
     }
 
+    fn table(&mut self, table: &Table) {
+        self.write(&["<table>\n<thead>\n"]);
+        self.row("th", &table.head, &table.alignments);
+        self.write(&["</thead>\n"]);
+        if !table.rows.is_empty() {
+            self.write(&["<tbody>\n"]);
+            for row in &table.rows {
+                self.row("td", row, &table.alignments);
+            }
+            self.write(&["</tbody>\n"]);
+        }
+        self.write(&["</table>\n"]);
+    }
+
+    fn row(&mut self, name: &str, row: &TableRow, alignments: &[Option<Alignment>]) {
+        self.write(&["<tr>\n"]);
+        for (index, alignment) in alignments.iter().enumerate() {
+            let style = match alignment {
+                None => "",
+                Some(Alignment::Left) => " style=\"text-align:left\"",
+                Some(Alignment::Center) => " style=\"text-align:center\"",
+                Some(Alignment::Right) => " style=\"text-align:right\"",
+            };
+            self.write(&["<", name, style, ">"]);
+            if let Some(cell) = row.cells.get(index) {
+                self.text(cell);
+            }
+            self.write(&["</", name, ">\n"]);
+        }
+        self.write(&["</tr>\n"]);
+    }
+
     fn code(&mut self, language: &str, text: &Text) {
         self.write(&["<pre><code"]);
         if !language.is_empty() {
@@ -112,8 +161,7 @@ impl Writer<'_> {
     }
 
     fn text(&mut self, text: &Text) {
-        let options = Options { nesting_left: 1000 };
-        let inlines = parse_inline(text, self.definitions, &options);
+        let inlines = parse_inline(text, self.definitions, &self.options);
         self.inlines(&inlines.nodes);
     }
 
@@ -125,6 +173,13 @@ impl Writer<'_> {
                 InlineKind::Entity(text) => self.write(&[&escaped(text)]),
                 InlineKind::Code(code) => {
                     self.write(&["<code>", &escaped(&code.content), "</code>"]);
+                }
+                InlineKind::Role(role) => {
+                    self.write(&["<code class=\"myst role\">{", &role.name, "}["]);
+                    self.write(&[&escaped(&role.content), "]</code>"]);
+                }
+                InlineKind::FootnoteReference(label) => {
+                    panic!("a footnote has no HTML: {label}")
                 }
                 InlineKind::Emphasis(content) => self.element("em", content),
                 InlineKind::Strong(content) => self.element("strong", content),
@@ -177,7 +232,7 @@ fn unescaped(text: &str) -> String {
     // A link's title follows the same rules. The space keeps a backslash at the
     // end from escaping the quote.
     let line = format!("[a](b \"{} \")", text.replace('"', "&quot;"));
-    let document = parse(&line, &Options { nesting_left: 0 });
+    let document = parse(&line, &Options::commonmark(0));
     let [block] = &document.blocks[..] else {
         panic!("a paragraph: {document:?}");
     };
@@ -185,7 +240,7 @@ fn unescaped(text: &str) -> String {
         panic!("a paragraph: {block:?}");
     };
     let definitions = LinkDefinitions::default();
-    let inlines = parse_inline(text, &definitions, &Options { nesting_left: 1 });
+    let inlines = parse_inline(text, &definitions, &Options::commonmark(1));
     let InlineKind::Link(found) = &inlines.nodes[0].kind else {
         panic!("a link: {inlines:?}");
     };

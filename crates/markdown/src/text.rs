@@ -3,7 +3,7 @@
 use std::borrow::Cow;
 use std::ops::Range;
 
-use crate::characters::ASCII_TRIM;
+use crate::characters::{ASCII_TRIM, is_label_space};
 
 /// A place in the text given to [`crate::parse`].
 ///
@@ -70,16 +70,41 @@ impl Slice<'_> {
     pub(crate) fn trimmed(self) -> Self {
         self.trimmed_start().trimmed_end()
     }
+
+    /// The bytes up to `at`, and those from there on.
+    pub(crate) fn split_at(self, at: usize) -> (Self, Self) {
+        let (text, rest) = self.text.split_at(at);
+        let after = Self {
+            column: self.column + text.chars().count(),
+            text: rest,
+            ..self
+        };
+        (Self { text, ..self }, after)
+    }
+
+    /// The slice without the whitespace at its start, Unicode's included.
+    pub(crate) fn trimmed_unicode_start(self) -> Self {
+        let kept = self.text.trim_start_matches(is_label_space);
+        self.split_at(self.text.len() - kept.len()).1
+    }
+
+    /// The slice without the whitespace at its end, Unicode's included.
+    pub(crate) fn trimmed_unicode_end(self) -> Self {
+        Self {
+            text: self.text.trim_end_matches(is_label_space),
+            ..self
+        }
+    }
 }
 
-/// One line of a [`Text`].
+/// One line of a [`Text`], or a part of one.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct TextLine<'a> {
     /// How many spaces stand before the slice in place of a tab that a
     /// block's indentation took only a part of. The tab is the character
     /// before the slice.
     pub padding: usize,
-    /// The rest of the line of the source.
+    /// The rest of the line of the source, or a piece of it.
     pub slice: Slice<'a>,
 }
 
@@ -91,6 +116,10 @@ impl<'a> From<Slice<'a>> for TextLine<'a> {
 
 /// The text of a block, line by line, without what the blocks around it wrote
 /// in front of each line: the `>` of a quote, the indentation of a list item.
+///
+/// Only the text of a table cell is part of a line, and that without the
+/// backslash of each `\|`. It is the one text that may have several pieces of
+/// one line.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Text<'a> {
     lines: Vec<TextLine<'a>>,
@@ -113,13 +142,15 @@ impl<'a> Text<'a> {
         Self::new(lines)
     }
 
-    /// The lines, in the order they are written.
+    /// The lines, in the order they are written. Those of a table cell are the
+    /// pieces of its one line.
     #[must_use]
     pub fn lines(&self) -> &[TextLine<'a>] {
         &self.lines
     }
 
     /// The text as one string: the lines, a `\n` between each two of them.
+    /// Pieces of one line follow each other directly.
     #[must_use]
     pub fn joined(&self) -> Cow<'a, str> {
         if let [TextLine { padding: 0, slice }] = self.lines[..] {
@@ -127,7 +158,7 @@ impl<'a> Text<'a> {
         }
         let mut joined = String::new();
         for (index, line) in self.lines.iter().enumerate() {
-            if index > 0 {
+            if starts_line(&self.lines, index) {
                 joined.push('\n');
             }
             joined.extend(std::iter::repeat_n(' ', line.padding));
@@ -141,6 +172,13 @@ impl<'a> Text<'a> {
     pub fn positions(&self) -> TextPositions<'a> {
         TextPositions::new(&self.lines)
     }
+}
+
+/// Whether a line ending stands before the line at `index` of `lines`: not
+/// before the first, nor before another piece of the same line.
+fn starts_line(lines: &[TextLine], index: usize) -> bool {
+    let before = index.checked_sub(1).and_then(|before| lines.get(before));
+    before.is_some_and(|before| before.slice.line != lines[index].slice.line)
 }
 
 /// How many bytes stand between two places whose column [`TextPositions`]
@@ -160,7 +198,7 @@ pub struct TextPositions<'a> {
 }
 
 /// One line in [`TextPositions`].
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Copy)]
 struct LinePositions<'a> {
     /// Where the line starts in [`Text::joined`].
     offset: usize,
@@ -177,13 +215,14 @@ impl<'a> TextPositions<'a> {
             characters: Vec::new(),
         };
         let mut offset = 0;
-        for &line in lines {
+        for (index, &line) in lines.iter().enumerate() {
+            offset += usize::from(starts_line(lines, index));
             positions.lines.push(LinePositions {
                 offset,
                 characters: positions.characters.len(),
                 line,
             });
-            offset += line.padding + line.slice.text.len() + 1;
+            offset += line.padding + line.slice.text.len();
             let mut characters = 0;
             positions.characters.push(0);
             for bytes in line.slice.text.as_bytes().as_chunks::<KNOWN_EVERY>().0 {
@@ -202,15 +241,19 @@ impl<'a> TextPositions<'a> {
     /// tab is where the tab is.
     #[must_use]
     pub fn at(&self, offset: usize) -> Option<ZeroBasedPosition> {
-        let index = self.lines.partition_point(|line| line.offset <= offset);
-        let found = self.lines.get(index.checked_sub(1)?)?;
+        let after = self.lines.partition_point(|line| line.offset <= offset);
+        self.at_in(after.checked_sub(1)?, offset)
+    }
+
+    /// Where byte `offset` was written if it belongs to the line at `index`,
+    /// which does not start behind it.
+    fn at_in(&self, index: usize, offset: usize) -> Option<ZeroBasedPosition> {
+        let found = self.lines.get(index)?;
         let slice = found.line.slice;
         let column = match (offset - found.offset).checked_sub(found.line.padding) {
             Some(within) => {
                 let end = slice.text.floor_char_boundary(within);
-                let known = end / KNOWN_EVERY;
-                let rest = &slice.text.as_bytes()[known * KNOWN_EVERY..end];
-                slice.column + self.characters[found.characters + known] + count_characters(rest)
+                slice.column + self.characters_in(index, end)
             }
             None => slice.column.saturating_sub(1),
         };
@@ -218,6 +261,35 @@ impl<'a> TextPositions<'a> {
             line: slice.line,
             column,
         })
+    }
+
+    /// Where something ends that ends before byte `offset` of
+    /// [`Text::joined`].
+    ///
+    /// It is the same place as [`at`](Self::at) gives, but for what stands
+    /// before a piece of the same line: there it is the end of the piece
+    /// before, and not behind the backslash between the two.
+    #[must_use]
+    pub fn end_at(&self, offset: usize) -> Option<ZeroBasedPosition> {
+        let index = self.lines.partition_point(|line| line.offset < offset);
+        let Some(before) = index.checked_sub(1) else {
+            return self.at_in(0, offset);
+        };
+        let starts_line = self.lines.get(index).is_some_and(|next| {
+            next.offset == offset && next.line.slice.line != self.lines[before].line.slice.line
+        });
+        self.at_in(if starts_line { index } else { before }, offset)
+    }
+
+    /// How many characters stand in the first `length` bytes of the line at
+    /// `index`.
+    fn characters_in(&self, index: usize, length: usize) -> usize {
+        let LinePositions {
+            characters, line, ..
+        } = self.lines[index];
+        let known = length / KNOWN_EVERY;
+        let rest = &line.slice.text.as_bytes()[known * KNOWN_EVERY..length];
+        self.characters[characters + known] + count_characters(rest)
     }
 
     /// The pieces of the source that the bytes `range` of [`Text::joined`]
@@ -354,6 +426,109 @@ mod tests {
         for (offset, position) in expected {
             assert_eq!(positions.at(offset), Some(position), "{offset}");
         }
+    }
+
+    /// The cell `é|b|c`, written `é\|b\|c` from column 2 of line 4 on.
+    fn cell() -> Text<'static> {
+        let pieces = [slice(4, 2, "é"), slice(4, 4, "|b"), slice(4, 7, "|c")];
+        Text::new(pieces.map(Into::into).to_vec())
+    }
+
+    #[test]
+    fn test_pieces_of_one_line_are_joined_without_a_line_ending() {
+        // Given
+        let text = cell();
+
+        // When
+        let starts = [0, 1, 2].map(|index| starts_line(text.lines(), index));
+
+        // Then
+        assert_eq!(text.joined(), "é|b|c");
+        assert_eq!(starts, [false; 3]);
+        let lines = [slice(0, 0, "a").into(), slice(1, 0, "b").into()];
+        assert!(!starts_line(&lines, 0) && starts_line(&lines, 1));
+    }
+
+    #[test]
+    fn test_what_ends_before_a_piece_ends_before_the_backslash() {
+        // Given
+        let positions = cell().positions();
+
+        // When / Then — by the offset, where something starts and where it ends
+        let expected = [
+            (0, 2, 2),
+            (2, 4, 3),
+            (3, 5, 5),
+            (4, 7, 6),
+            (5, 8, 8),
+            (6, 9, 9),
+            (99, 9, 9),
+        ];
+        for (offset, start, end) in expected {
+            assert_eq!(positions.at(offset), Some(at(4, start)), "{offset}");
+            assert_eq!(positions.end_at(offset), Some(at(4, end)), "{offset}");
+        }
+        let pieces: Vec<_> = positions.slices(0..5).collect();
+        assert_eq!(
+            pieces,
+            [slice(4, 2, "é"), slice(4, 4, "|b"), slice(4, 7, "|")]
+        );
+    }
+
+    #[test]
+    fn test_at_in_stays_on_the_line() {
+        // Given
+        let positions = cell().positions();
+
+        // When / Then
+        assert_eq!(positions.at_in(0, 2), Some(at(4, 3)));
+        assert_eq!(positions.at_in(1, 2), Some(at(4, 4)));
+        assert_eq!(positions.at_in(0, 9), Some(at(4, 3)));
+        assert_eq!(positions.at_in(3, 9), None);
+    }
+
+    #[test]
+    fn test_end_at_is_the_same_place_for_whole_lines() {
+        // Given
+        let text = Text::new(vec![padded(2, slice(5, 1, "äöx")), slice(7, 4, "b").into()]);
+        let positions = text.positions();
+
+        // When / Then
+        for offset in 0..=text.joined().len() + 1 {
+            assert_eq!(positions.end_at(offset), positions.at(offset), "{offset}");
+        }
+        assert_eq!(Text::default().positions().end_at(0), None);
+    }
+
+    #[test]
+    fn test_characters_in_counts_from_the_start_of_the_line() {
+        // Given
+        let line = "é".repeat(100);
+        let text = Text::new(vec![slice(0, 0, "a").into(), slice(1, 3, &line).into()]);
+        let positions = text.positions();
+
+        // When / Then
+        assert_eq!(positions.characters_in(1, 130), 65);
+        assert_eq!(positions.characters_in(0, 1), 1);
+    }
+
+    #[test]
+    fn test_split_at_counts_characters() {
+        // Given / When
+        let (before, after) = slice(1, 2, "é b").split_at(2);
+
+        // Then
+        assert_eq!((before, after), (slice(1, 2, "é"), slice(1, 3, " b")));
+    }
+
+    #[test]
+    fn test_unicode_spaces_are_trimmed_on_request() {
+        // Given
+        let written = slice(0, 1, "\u{3000} a\u{a0}");
+
+        // When / Then
+        assert_eq!(written.trimmed_unicode_start(), slice(0, 3, "a\u{a0}"));
+        assert_eq!(written.trimmed_unicode_end(), slice(0, 1, "\u{3000} a"));
     }
 
     #[test]

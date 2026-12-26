@@ -4,10 +4,12 @@
 use std::ops::Range;
 
 use super::backticks::BacktickRuns;
-use super::html_inline::MissingEnds;
+use super::footnote_ref::NextStop;
+use super::html_inline::LastEnds;
 use super::link::{Opener, Target};
 use crate::definitions::LinkDefinitions;
 use crate::inline_tree::AutolinkKind;
+use crate::options::Syntax;
 
 /// A piece of the text, before the tree is made.
 #[derive(Debug, PartialEq, Eq)]
@@ -31,6 +33,11 @@ pub(super) enum TokenKind {
     Entity(String),
     /// Code between runs of this many backticks.
     Code(usize),
+    /// A role whose name has `name` bytes, and whose content stands between runs
+    /// of `marker` backticks.
+    Role { name: usize, marker: usize },
+    /// `[^label]`.
+    FootnoteReference,
     /// An address between angle brackets.
     Autolink(AutolinkKind),
     /// Raw HTML.
@@ -61,27 +68,36 @@ pub(super) struct State<'t> {
     /// The byte to read next.
     pub(super) at: usize,
     pub(super) definitions: &'t LinkDefinitions,
+    pub(super) syntax: Syntax,
     pub(super) tokens: Vec<Token>,
     /// The brackets that are open, the innermost last.
     pub(super) openers: Vec<Opener>,
+    /// The index of the one that may start a footnote, if any: there is never
+    /// more than one.
+    pub(super) footnote_opener: Option<usize>,
     /// The runs of backticks, found when the first is read.
     pub(super) backtick_runs: Option<BacktickRuns>,
-    pub(super) missing_ends: MissingEnds,
+    pub(super) last_ends: LastEnds,
+    /// Where the last label of a footnote looked at ends.
+    pub(super) next_stop: NextStop,
     /// Each destination that no link may lead to, in the order written.
     pub(super) refused: Vec<Range<usize>>,
 }
 
 impl<'t> State<'t> {
     /// The state at the start of `source`.
-    pub(super) fn new(source: &'t str, definitions: &'t LinkDefinitions) -> Self {
+    pub(super) fn new(source: &'t str, definitions: &'t LinkDefinitions, syntax: Syntax) -> Self {
         Self {
             source,
             at: 0,
             definitions,
+            syntax,
             tokens: Vec::new(),
             openers: Vec::new(),
+            footnote_opener: None,
             backtick_runs: None,
-            missing_ends: MissingEnds::default(),
+            last_ends: LastEnds::default(),
+            next_stop: NextStop::default(),
             refused: Vec::new(),
         }
     }
@@ -133,6 +149,15 @@ impl<'t> State<'t> {
         }
     }
 
+    /// Forgets the tokens from index `token` on, which start at byte `at`, so
+    /// that the text is read again from there.
+    pub(super) fn go_back(&mut self, token: usize, at: usize) {
+        self.tokens.truncate(token);
+        let kept = self.refused.partition_point(|refused| refused.start < at);
+        self.refused.truncate(kept);
+        self.at = at;
+    }
+
     /// Takes the spaces off the end of the text just read, and says how many
     /// there were.
     pub(super) fn trim_spaces(&mut self) -> usize {
@@ -165,7 +190,7 @@ mod tests {
     fn test_push_text_goes_on_with_the_text_before() {
         // Given
         let definitions = LinkDefinitions::default();
-        let mut state = State::new("ab[cd", &definitions);
+        let mut state = State::new("ab[cd", &definitions, Syntax::MYST);
 
         // When
         state.push_text(1);
@@ -189,7 +214,7 @@ mod tests {
     fn test_refuse_notes_nothing_within_what_is_refused() {
         // Given
         let definitions = LinkDefinitions::default();
-        let mut state = State::new("", &definitions);
+        let mut state = State::new("", &definitions, Syntax::MYST);
 
         // When
         for range in [1..5, 1..5, 3..4, 5..6] {
@@ -201,6 +226,27 @@ mod tests {
     }
 
     #[test]
+    fn test_go_back_forgets_what_was_read_since() {
+        // Given
+        let definitions = LinkDefinitions::default();
+        let mut state = State::new("ab[cd", &definitions, Syntax::MYST);
+        state.push_text(2);
+        state.refuse(0..1);
+        let bracket = state.push(1, TokenKind::Bracket);
+        state.push_text(2);
+        state.refuse(3..4);
+
+        // When
+        state.go_back(bracket, 2);
+
+        // Then
+        assert_eq!(state.tokens, [token(0..2, TokenKind::Text)]);
+        assert_eq!(state.at, 2);
+        assert_eq!(state.refused.len(), 1);
+        assert_eq!(state.refused[0], 0..1);
+    }
+
+    #[test]
     fn test_trim_spaces_leaves_tabs_and_empties_no_token() {
         // Given
         let definitions = LinkDefinitions::default();
@@ -209,7 +255,7 @@ mod tests {
             ("  ", 2, None),
             ("a", 0, Some(0..1)),
         ] {
-            let mut state = State::new(text, &definitions);
+            let mut state = State::new(text, &definitions, Syntax::MYST);
             state.push_text(text.len());
 
             // When
@@ -225,7 +271,7 @@ mod tests {
     fn test_trim_spaces_looks_at_text_only() {
         // Given
         let definitions = LinkDefinitions::default();
-        let mut state = State::new("&#32;", &definitions);
+        let mut state = State::new("&#32;", &definitions, Syntax::MYST);
         state.push(5, TokenKind::Entity(" ".to_string()));
 
         // When / Then

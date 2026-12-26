@@ -12,12 +12,19 @@ impl Source<'_> {
     /// allowed.
     pub(super) fn check_inlines(&self, text: &Text) {
         let positions = text.positions();
-        let (Some(start), Some(end)) = (positions.at(0), positions.at(usize::MAX)) else {
+        let (Some(start), Some(end)) = (positions.at(0), positions.end_at(usize::MAX)) else {
             assert_eq!(text.lines(), []);
             return;
         };
         for nesting_left in [1, 20] {
-            let inlines = parse_inline(text, &self.definitions, &Options { nesting_left });
+            let inlines = parse_inline(
+                text,
+                &self.definitions,
+                &Options {
+                    nesting_left,
+                    syntax: self.syntax,
+                },
+            );
             // Markers that lost their effect are in no node.
             let is_whole = inlines.too_deep.is_none();
             if let Some(span) = inlines.too_deep {
@@ -44,11 +51,18 @@ impl Source<'_> {
                 at <= node.span.start && node.span.end <= content.end,
                 "{node:?}"
             );
-            assert!(!is_whole || at == node.span.start, "a gap before {node:?}");
+            let is_next = self.is_next(at, node.span.start);
+            assert!(!is_whole || is_next, "a gap before {node:?}");
             self.check_inline(node, is_whole);
             at = node.span.end;
         }
         assert!(!is_whole || at == content.end, "a gap after {nodes:?}");
+    }
+
+    /// Whether nothing stands between `end` and `start`, or only the backslash
+    /// of a `\|` in a table cell.
+    fn is_next(&self, end: ZeroBasedPosition, start: ZeroBasedPosition) -> bool {
+        end == start || start == after(end, 1) && self.from(end).starts_with("\\|")
     }
 
     fn check_inline(&self, node: &Inline, is_whole: bool) {
@@ -61,6 +75,10 @@ impl Source<'_> {
                     (columns, span.end.line),
                     (text.chars().count(), span.start.line)
                 );
+            }
+            // In a table cell, one backslash escapes the `|` for the table.
+            InlineKind::Escaped('|') if self.from(span.start).starts_with(r"\\|") => {
+                assert_eq!(span.end, after(span.start, 3));
             }
             InlineKind::Escaped(character) => {
                 assert!(self.from(span.start).starts_with(&format!("\\{character}")));
@@ -78,6 +96,25 @@ impl Source<'_> {
             InlineKind::Image(link) => self.check_link(span, "![", link, false),
             InlineKind::Autolink(found) => {
                 self.check_ends(span, &format!("<{}>", found.address), ">");
+            }
+            InlineKind::Role(role) => {
+                let marker = "`".repeat(role.marker);
+                self.check_ends(span, &format!("{{{}}}{marker}", role.name), &marker);
+                assert_eq!(role.name_span.start, after(span.start, 1));
+                self.check_ends(role.name_span, &role.name, &role.name);
+                assert!(
+                    self.from(role.name_span.end)
+                        .starts_with(&format!("}}{marker}"))
+                );
+                assert!(role.content_span.start < role.content_span.end);
+                assert!(self.from(role.content_span.end).starts_with(&marker));
+                let last = role.content.split(' ').next_back().expect("a word");
+                self.check_ends(role.content_span, "", last);
+            }
+            InlineKind::FootnoteReference(label) => {
+                let written = format!("[^{label}]");
+                self.check_ends(span, &written, &written);
+                assert_eq!(span.start.line, span.end.line);
             }
             InlineKind::Html(html) => {
                 let line = html.lines().next().expect("a line");
@@ -121,7 +158,7 @@ impl Source<'_> {
     }
 
     fn check_link(&self, span: ZeroBasedSpan, open: &str, link: &Link, is_whole: bool) {
-        assert_eq!(link.content_span.start, after(span.start, open.len()));
+        assert!(self.is_next(after(span.start, open.len()), link.content_span.start));
         self.check_content(link.content_span, &link.content, is_whole);
         let target = self.from(link.content_span.end);
         match &link.target {
@@ -154,7 +191,7 @@ impl Source<'_> {
                     ReferenceForm::Shortcut => (link.content_span.start, "]"),
                 };
                 assert!(target.starts_with(target_start), "{link:?}");
-                assert_eq!(label_span.start, start);
+                assert!(self.is_next(start, label_span.start));
                 assert!(self.from(label_span.end).starts_with(']'), "{link:?}");
             }
         }
@@ -167,16 +204,22 @@ impl Source<'_> {
         &rest[..length]
     }
 
-    /// Checks that `start` stands at the start of `span` and `end` at its end.
+    /// Checks that `start` stands at the start of `span` and `end` at its end,
+    /// either as written or without the backslash of each `\|`, as in a table
+    /// cell.
     fn check_ends(&self, span: ZeroBasedSpan, start: &str, end: &str) {
+        let written = self.from(span.start);
         assert!(
-            self.from(span.start).starts_with(start),
+            written.starts_with(start) || written.replace("\\|", "|").starts_with(start),
             "{start} at {span:?}"
         );
         let rest = self.from(span.end);
         let line = self.lines[span.end.line];
         let before = &line[..line.len() - rest.len()];
-        assert!(before.ends_with(end), "{end} before the end of {span:?}");
+        assert!(
+            before.ends_with(end) || before.replace("\\|", "|").ends_with(end),
+            "{end} before the end of {span:?}"
+        );
     }
 }
 

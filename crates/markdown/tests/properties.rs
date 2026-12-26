@@ -5,7 +5,7 @@ mod slices;
 
 use proptest::prelude::*;
 use rinx_markdown::{
-    Block, BlockKind, Inline, InlineKind, LinkDefinitions, Options, Text, normalize, parse,
+    Block, BlockKind, Inline, InlineKind, LinkDefinitions, Options, Syntax, Text, normalize, parse,
     parse_inline,
 };
 
@@ -50,22 +50,39 @@ fn markdown_like() -> impl Strategy<Value = String> {
         "\u{a0}",
         "\r\n",
         "\0",
+        "| ",
+        "a|b\n-|-\n",
+        "|:-:|\n",
+        "\\|",
+        "% c",
+        "+++",
+        "(a)=",
+        "[^a]: ",
+        "[^b]",
+        "{r}`",
     ]);
     let piece = prop_oneof![4 => markup.prop_map(str::to_string), 1 => "[a-c ]{0,3}"];
-    prop::collection::vec(piece, 0..40).prop_map(|pieces| pieces.concat())
+    let pieces = prop::collection::vec(piece, 0..40).prop_map(|pieces| pieces.concat());
+    let front_matter = prop::sample::select(vec!["", "", "", "---\n", "---\na: b\n---\n"]);
+    (front_matter, pieces).prop_map(|(before, pieces)| before.to_string() + &pieces)
 }
 
 /// A line of the pieces that the rules for markup within a text react to, with
-/// definitions of `a` and `b` below.
+/// definitions of `a`, `b` and `^\]` below.
 fn inline_like() -> impl Strategy<Value = String> {
     let markup = prop::sample::select(vec![
         "*", "**", "_", "`", "``", "[", "![", "]", "](/u)", "](<", " \"t\")", "[a]", "[b][]", "(",
         ")", "<b c='", "'>", "<!--", "-->", "<ab:c>", "&amp;", "&#0;", "\\", "\\\n", "  \n",
-        " \n\t", "é", "\u{a0}", ".", " ",
+        " \n\t", "é", "\u{a0}", ".", " ", "[^", "[^a]", "[^\\]", "{r}`", "{a:b}``",
     ]);
     let piece = prop_oneof![4 => markup.prop_map(str::to_string), 1 => "[a-c]{1,3}"];
     prop::collection::vec(piece, 0..40)
-        .prop_map(|pieces| pieces.concat() + "\n\n[a]: /a\n[b]: <> 'b'\n")
+        .prop_map(|pieces| pieces.concat() + "\n\n[a]: /a\n[b]: <> 'b'\n[^\\]]: /c\n")
+}
+
+/// Either all syntax there is or `CommonMark` alone.
+fn any_syntax() -> impl Strategy<Value = Syntax> {
+    prop::sample::select(vec![Syntax::COMMONMARK, Syntax::MYST])
 }
 
 /// The text of the first paragraph in `blocks`.
@@ -86,10 +103,11 @@ fn inline_depth(inlines: &[Inline]) -> usize {
     inlines.iter().map(inside).max().unwrap_or(0)
 }
 
-/// How many quotes and list items the deepest of `blocks` stands in.
+/// How many quotes, list items and footnotes the deepest of `blocks` stands in.
 fn depth(blocks: &[Block]) -> usize {
     let inside = |block: &Block| match &block.kind {
         BlockKind::BlockQuote(blocks) => 1 + depth(blocks),
+        BlockKind::Footnote(footnote) => 1 + depth(&footnote.blocks),
         BlockKind::List(list) => {
             let items = list.items.iter().map(|item| depth(&item.blocks));
             1 + items.max().unwrap_or(0)
@@ -101,65 +119,79 @@ fn depth(blocks: &[Block]) -> usize {
 
 proptest! {
     #[test]
-    fn test_every_piece_stands_where_it_says(text in markdown_like()) {
+    fn test_every_piece_stands_where_it_says(
+        text in markdown_like(),
+        syntax in any_syntax(),
+    ) {
         // Given
         let text = normalize(&text);
 
         // When
-        let document = parse(&text, &Options { nesting_left: 32 });
+        let document = parse(&text, &Options { nesting_left: 32, syntax });
 
         // Then
-        slices::assert_stands_in(&text, &document);
+        slices::assert_stands_in(&text, &document, syntax);
     }
 
     #[test]
-    fn test_text_that_is_not_normalized_is_read_too(text in "\\PC{0,20}|[\\PC\\s\0]{0,40}") {
+    fn test_text_that_is_not_normalized_is_read_too(
+        text in "\\PC{0,20}|[\\PC\\s\0]{0,40}",
+        syntax in any_syntax(),
+    ) {
         // When
-        let document = parse(&text, &Options { nesting_left: 32 });
+        let document = parse(&text, &Options { nesting_left: 32, syntax });
 
         // Then
-        slices::assert_stands_in(&text, &document);
+        slices::assert_stands_in(&text, &document, syntax);
     }
 
     #[test]
-    fn test_nothing_nests_deeper_than_allowed(text in markdown_like(), nesting_left in 0..4_usize) {
+    fn test_nothing_nests_deeper_than_allowed(
+        text in markdown_like(),
+        syntax in any_syntax(),
+        nesting_left in 0..4_usize,
+    ) {
         // Given
         let text = normalize(&text);
 
         // When
-        let document = parse(&text, &Options { nesting_left });
+        let document = parse(&text, &Options { nesting_left, syntax });
 
         // Then — what is left out of the tree is kept as text
-        slices::assert_stands_in(&text, &document);
+        slices::assert_stands_in(&text, &document, syntax);
         prop_assert!(depth(&document.blocks) <= nesting_left + 1);
     }
 
     #[test]
-    fn test_every_piece_of_markup_stands_where_it_says(text in inline_like()) {
+    fn test_every_piece_of_markup_stands_where_it_says(
+        text in inline_like(),
+        syntax in any_syntax(),
+    ) {
         // Given
         let text = normalize(&text);
 
         // When
-        let document = parse(&text, &Options { nesting_left: 32 });
+        let document = parse(&text, &Options { nesting_left: 32, syntax });
 
         // Then
-        slices::assert_stands_in(&text, &document);
+        slices::assert_stands_in(&text, &document, syntax);
     }
 
     #[test]
     fn test_markup_that_nests_too_deeply_keeps_its_text(
         text in inline_like(),
+        syntax in any_syntax(),
         nesting_left in 0..4_usize,
     ) {
         // Given
-        let document = parse(&text, &Options { nesting_left: 32 });
+        let document = parse(&text, &Options { nesting_left: 32, syntax });
         let mut definitions = LinkDefinitions::default();
         for definition in document.definitions {
             definitions.enter(definition);
         }
         let paragraph = first_paragraph(&document.blocks).cloned().unwrap_or_default();
         let read = |nesting_left| {
-            parse_inline(&paragraph, &definitions, &Options { nesting_left })
+            parse_inline(&paragraph, &definitions, &Options { nesting_left, syntax })
         };
 
         // When

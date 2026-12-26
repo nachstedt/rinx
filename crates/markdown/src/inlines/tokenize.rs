@@ -2,10 +2,12 @@
 //! `parser_inline`).
 
 use super::state::State;
-use super::{autolink, backticks, build, emphasis, entity, escape, html_inline, link, newline};
-use crate::blocks::Options;
+use super::{
+    autolink, backticks, build, emphasis, entity, escape, html_inline, link, myst_role, newline,
+};
 use crate::definitions::LinkDefinitions;
 use crate::inline_tree::Inlines;
+use crate::options::Options;
 use crate::text::Text;
 
 /// Reads the markup within `text`, which is that of a paragraph or heading.
@@ -20,7 +22,7 @@ pub fn parse_inline<'a>(
     options: &Options,
 ) -> Inlines<'a> {
     let source = text.joined();
-    let mut state = State::new(&source, definitions);
+    let mut state = State::new(&source, definitions, options.syntax);
     tokenize(&mut state);
     let State {
         tokens, refused, ..
@@ -37,42 +39,70 @@ pub fn parse_inline<'a>(
 }
 
 /// Reads the whole text of `state` into its tokens.
+pub(super) fn tokenize(state: &mut State) {
+    loop {
+        while let Some(byte) = state.byte(state.at) {
+            read_token(state, byte);
+        }
+        if link::finish(state) {
+            break;
+        }
+    }
+}
+
+/// Reads what starts with `byte`, the next one of the text.
 ///
 /// A new rule takes its place at the character it starts with, in
 /// [`starts_markup`] as well. Where several start with one character, they are
 /// tried in markdown-it's order.
-pub(super) fn tokenize(state: &mut State) {
-    while let Some(byte) = state.byte(state.at) {
-        match byte {
-            b'\n' => newline::read(state),
-            b'\\' => escape::read(state),
-            b'`' => backticks::read(state),
-            b'*' | b'_' => emphasis::read(state),
-            b'[' | b'!' => link::open(state),
-            b']' => link::close(state),
-            b'<' => {
-                if !autolink::read(state) && !html_inline::read(state) {
-                    state.push_text(1);
-                }
+pub(super) fn read_token(state: &mut State, byte: u8) {
+    match byte {
+        b'\n' => newline::read(state),
+        b'\\' => escape::read(state),
+        b'{' => {
+            if !myst_role::read(state) {
+                state.push_text(1);
             }
-            b'&' => entity::read(state),
-            _ => state.push_text(text_length(state.rest())),
         }
+        b'`' => backticks::read(state),
+        b'*' | b'_' => emphasis::read(state),
+        b'[' | b'!' => link::open(state),
+        b']' => link::close(state),
+        b'<' => {
+            if !autolink::read(state) && !html_inline::read(state) {
+                state.push_text(1);
+            }
+        }
+        b'&' => entity::read(state),
+        _ => state.push_text(text_length(state.rest())),
     }
-    link::finish(state);
 }
 
 /// Whether a rule other than that for text starts with `byte`. All are ASCII.
 const fn starts_markup(byte: u8) -> bool {
     matches!(
         byte,
-        b'\n' | b'\\' | b'`' | b'*' | b'_' | b'[' | b'!' | b']' | b'<' | b'&'
+        b'\n' | b'\\' | b'{' | b'`' | b'*' | b'_' | b'[' | b'!' | b']' | b'<' | b'&'
     )
 }
 
+/// [`starts_markup`] for each byte: a look at a table is faster than up to
+/// eleven comparisons, and most bytes of a text are asked about.
+static STARTS_MARKUP: [bool; 256] = {
+    let mut table = [false; 256];
+    let mut byte = 0;
+    while byte < 128 {
+        table[byte as usize] = starts_markup(byte);
+        byte += 1;
+    }
+    table
+};
+
 /// How many bytes of `rest` stand before the next markup (the `text` rule).
 fn text_length(rest: &str) -> usize {
-    rest.bytes().position(starts_markup).unwrap_or(rest.len())
+    let mut bytes = rest.bytes();
+    let next = bytes.position(|byte| STARTS_MARKUP[usize::from(byte)]);
+    next.unwrap_or(rest.len())
 }
 
 #[cfg(test)]
@@ -87,7 +117,7 @@ mod tests {
         let source = "a *b* **c** `d` [e](/f) ![g][a]\n<hh:i>\\!&amp;<j>";
 
         // When
-        let inlines = parse_inline(&text(source), &abc(), &Options { nesting_left: 1 })
+        let inlines = parse_inline(&text(source), &abc(), &Options::commonmark(1))
             .nodes
             .len();
 
@@ -104,7 +134,7 @@ mod tests {
     fn test_parse_inline_shares_the_definitions() {
         // Given
         let mut table = abc();
-        let options = Options { nesting_left: 1 };
+        let options = Options::commonmark(1);
         let before = parse_inline(&text("[a] [d]"), &table, &options);
 
         // When — more are entered while what was read before is in use
@@ -124,7 +154,7 @@ mod tests {
         let definitions = abc();
 
         // When
-        let inlines = parse_inline(&Text::default(), &definitions, &Options { nesting_left: 1 });
+        let inlines = parse_inline(&Text::default(), &definitions, &Options::commonmark(1));
 
         // Then
         assert_eq!(outline(&inlines), "");
@@ -155,6 +185,9 @@ mod tests {
         let bytes: Vec<u8> = (0..=255).filter(|&byte| starts_markup(byte)).collect();
 
         // Then
-        assert_eq!(bytes, b"\n!&*<[\\]_`");
+        assert_eq!(bytes, b"\n!&*<[\\]_`{");
+        for byte in 0..=255 {
+            assert_eq!(STARTS_MARKUP[usize::from(byte)], starts_markup(byte));
+        }
     }
 }

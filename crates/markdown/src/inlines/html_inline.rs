@@ -32,48 +32,50 @@ impl End {
     }
 }
 
-/// The ends that do not occur in the rest of the text, so that each is looked
-/// for in vain only once (`html_terminator_last`).
+/// Before which byte each end starts last in the text, once that was looked
+/// for, so that none is looked for in vain again and again
+/// (`html_terminator_last`). 0 if there is none.
 #[derive(Debug, Default)]
-pub(super) struct MissingEnds([bool; 4]);
+pub(super) struct LastEnds([Option<usize>; 4]);
 
-impl MissingEnds {
-    /// The byte after the first `end` in `text` from byte `from` on. `text`
-    /// starts no earlier than that of the call before.
-    fn find(&mut self, end: End, text: &str, from: usize) -> Option<usize> {
-        let is_missing = &mut self.0[end as usize];
-        if *is_missing {
+impl LastEnds {
+    /// The byte after the first `end` in `source` from byte `from` on.
+    /// `source` is the same in each call.
+    fn find(&mut self, end: End, source: &str, from: usize) -> Option<usize> {
+        let written = end.written();
+        let find_last = || source.rfind(written).map_or(0, |last| last + 1);
+        if from >= *self.0[end as usize].get_or_insert_with(find_last) {
             return None;
         }
-        let found = text.get(from..).and_then(|rest| rest.find(end.written()));
-        *is_missing = found.is_none();
-        Some(from + found? + end.written().len())
+        let found = source.get(from..)?.find(written)?;
+        Some(from + found + written.len())
     }
 }
 
 /// Reads the HTML at `state.at`, and tells whether there is any.
 pub(super) fn read(state: &mut State) -> bool {
-    let text = state.rest();
-    let Some(length) = html_length(text, &mut state.missing_ends) else {
+    let Some(end) = html_end(state.source, state.at, &mut state.last_ends) else {
         return false;
     };
-    state.push(length, TokenKind::Html);
+    state.push(end - state.at, TokenKind::Html);
     true
 }
 
-/// How long the HTML at the start of `text` is, which starts with `<`.
-fn html_length(text: &str, missing: &mut MissingEnds) -> Option<usize> {
+/// The byte after the HTML that starts at byte `at` of `source`, which is a
+/// `<`.
+fn html_end(source: &str, at: usize, last: &mut LastEnds) -> Option<usize> {
+    let text = &source[at..];
     match text.as_bytes().get(1)? {
-        b'?' => missing.find(End::Instruction, text, 2),
-        b'!' if text.starts_with("<!-->") => Some(5),
-        b'!' if text.starts_with("<!--->") => Some(6),
-        b'!' if text.starts_with("<!--") => missing.find(End::Comment, text, 4),
-        b'!' if text.starts_with("<![CDATA[") => missing.find(End::CharacterData, text, 9),
+        b'?' => last.find(End::Instruction, source, at + 2),
+        b'!' if text.starts_with("<!-->") => Some(at + 5),
+        b'!' if text.starts_with("<!--->") => Some(at + 6),
+        b'!' if text.starts_with("<!--") => last.find(End::Comment, source, at + 4),
+        b'!' if text.starts_with("<![CDATA[") => last.find(End::CharacterData, source, at + 9),
         b'!' if text.as_bytes().get(2)?.is_ascii_alphabetic() => {
-            missing.find(End::Declaration, text, 3)
+            last.find(End::Declaration, source, at + 3)
         }
         b'!' => None,
-        _ => TAG_AT_START.find(text).map(|found| found.end()),
+        _ => TAG_AT_START.find(text).map(|found| at + found.end()),
     }
 }
 
@@ -91,7 +93,7 @@ mod tests {
     }
 
     #[test]
-    fn test_html_length_of_each_kind() {
+    fn test_html_end_of_each_kind() {
         // Given
         let cases = [
             ("<a b> c>", Some("<a b>")),
@@ -113,27 +115,40 @@ mod tests {
 
         for (text, expected) in cases {
             // When
-            let length = html_length(text, &mut MissingEnds::default());
+            let source = format!("é{text}");
+            let end = html_end(&source, 2, &mut LastEnds::default());
 
             // Then
-            assert_eq!(length.map(|length| &text[..length]), expected, "{text}");
+            assert_eq!(end.map(|end| &source[2..end]), expected, "{text}");
         }
     }
 
     #[test]
-    fn test_find_remembers_that_an_end_is_missing() {
+    fn test_find_gives_the_first_end_in_any_order() {
         // Given
-        let mut missing = MissingEnds::default();
-        assert_eq!(missing.find(End::Comment, "a-->b", 1), Some(4));
+        let mut last = LastEnds::default();
+        let source = "a-->b-->c";
 
         // When
-        let first = missing.find(End::Comment, "a", 0);
-        let second = missing.find(End::Comment, "-->", 0);
+        let found = [6, 2, 1, 5, 9, 99].map(|from| last.find(End::Comment, source, from));
 
-        // Then — the second is not even looked at
-        assert_eq!((first, second), (None, None));
-        assert_eq!(missing.find(End::Instruction, "?>", 0), Some(2));
-        assert_eq!(missing.find(End::Declaration, "a", 5), None);
+        // Then
+        assert_eq!(found, [None, Some(8), Some(4), Some(8), None, None]);
+        assert_eq!(last.find(End::Instruction, source, 0), None);
+        assert_eq!(last.find(End::Declaration, source, 0), Some(4));
+    }
+
+    #[test]
+    fn test_find_remembers_where_an_end_stands_last() {
+        // Given
+        let mut last = LastEnds::default();
+        last.find(End::Comment, "a", 0);
+
+        // When
+        let found = last.find(End::Comment, "-->", 0);
+
+        // Then — the text is not even looked at
+        assert_eq!(found, None);
     }
 
     #[test]

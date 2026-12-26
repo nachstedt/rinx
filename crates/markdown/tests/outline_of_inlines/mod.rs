@@ -7,7 +7,7 @@ use rinx_markdown::{
 
 /// What rinx reads in the paragraphs of `text`, each piece but text in braces.
 pub fn of_rinx(text: &str) -> String {
-    let options = Options { nesting_left: 1000 };
+    let options = Options::commonmark(1000);
     let document = parse(text, &options);
     let mut definitions = LinkDefinitions::default();
     for definition in document.definitions {
@@ -28,6 +28,9 @@ fn outline(inlines: &[Inline]) -> String {
         InlineKind::Escaped(character) => character.to_string(),
         InlineKind::Entity(text) => text.clone(),
         InlineKind::Code(code) => format!("{{code {}}}", code.content),
+        InlineKind::Role(_) | InlineKind::FootnoteReference(_) => {
+            panic!("only `CommonMark` is read: {inline:?}")
+        }
         InlineKind::Emphasis(content) => format!("{{em {}}}", outline(content)),
         InlineKind::Strong(content) => format!("{{strong {}}}", outline(content)),
         InlineKind::Link(link) => outline_of_link("link", link),

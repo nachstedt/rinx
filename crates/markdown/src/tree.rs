@@ -75,9 +75,22 @@ pub enum BlockKind<'a> {
     List(List<'a>),
     /// Lines of raw HTML.
     Html(Text<'a>),
-    /// Everything a quote or list item holds, unread, because it nests deeper
-    /// than [`Options::nesting_left`](crate::Options::nesting_left) allows.
-    /// It is the only block in there. markdown-it drops such text silently.
+    /// Metadata at the start of the document.
+    FrontMatter(FrontMatter<'a>),
+    /// Cells between `|`.
+    Table(Table<'a>),
+    /// `% comment`, one line or several: what stands after each `%`, without
+    /// the whitespace at its end.
+    Comment(Text<'a>),
+    /// `+++ text`: the text without the whitespace around it.
+    BlockBreak(Slice<'a>),
+    /// `(label)=`: the label as written, which is not empty.
+    Target(Slice<'a>),
+    /// `[^label]: text`.
+    Footnote(Footnote<'a>),
+    /// Everything a quote, list item or footnote holds, unread, because it
+    /// nests deeper than [`Options::nesting_left`](crate::Options::nesting_left)
+    /// allows. It is the only block in there. markdown-it drops such text silently.
     TooDeep(Text<'a>),
 }
 
@@ -143,6 +156,66 @@ pub enum FenceCharacter {
     Backtick,
     /// `~`.
     Tilde,
+}
+
+/// Metadata between two lines of dashes.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FrontMatter<'a> {
+    /// The dashes above, three or more.
+    pub opening: Slice<'a>,
+    /// What stands after them on their line. markdown-it drops it silently.
+    pub after_opening: Slice<'a>,
+    /// The lines between, as written.
+    pub content: Text<'a>,
+    /// The dashes or the `...` below. `None` when the metadata stands in a
+    /// list item and ends with it.
+    pub closing: Option<Slice<'a>>,
+}
+
+/// A table.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Table<'a> {
+    /// How the text of each column is aligned, which also says how many
+    /// columns there are: at least one.
+    pub alignments: Vec<Option<Alignment>>,
+    /// The first row, with a cell for each column.
+    pub head: TableRow<'a>,
+    /// The rows below the line of dashes.
+    pub rows: Vec<TableRow<'a>>,
+}
+
+/// The side the text of a table's column is aligned to.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Alignment {
+    /// `:--`.
+    Left,
+    /// `:-:`.
+    Center,
+    /// `--:`.
+    Right,
+}
+
+/// One row of a [`Table`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TableRow<'a> {
+    /// The line it stands on, counted from 0.
+    pub line: usize,
+    /// Its cells. There may be fewer than the table has columns; the others
+    /// are empty. They are not made here, because a short text can leave out
+    /// very many.
+    pub cells: Vec<Text<'a>>,
+    /// The cells for which the table has no column. markdown-it drops them
+    /// silently.
+    pub surplus: Vec<Text<'a>>,
+}
+
+/// The definition of a footnote.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Footnote<'a> {
+    /// Its label, between `[^` and `]`.
+    pub label: Slice<'a>,
+    /// What it holds.
+    pub blocks: Vec<Block<'a>>,
 }
 
 /// A list.
@@ -253,7 +326,7 @@ mod tests {
             let text = format!("{number}{marker} a");
 
             // When
-            let document = crate::parse(&text, &crate::Options { nesting_left: 1 });
+            let document = crate::parse(&text, &crate::Options::commonmark(1));
 
             // Then
             let BlockKind::List(list) = &document.blocks[0].kind else {

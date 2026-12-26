@@ -1,76 +1,148 @@
 //! The blocks of a document as text, in the form in which
-//! `tests/spec/blocks.txt` has what markdown-it-py reads.
+//! `tests/spec/blocks.txt` and `tests/myst/cases.md` have what markdown-it-py
+//! reads.
 
-use rinx_markdown::{Block, BlockKind, Document, List, ListKind, Text};
+mod markup;
+
+use markup::Markup;
+use rinx_markdown::{
+    Alignment, Block, BlockKind, Document, LinkDefinitions, List, ListKind, Table, TableRow, Text,
+    normalize_link,
+};
 
 /// One line per block of `document`, indented below the block around it, and
-/// one per link definition.
-pub fn outline(document: &Document) -> Vec<String> {
-    let mut lines = Vec::new();
-    add_blocks(&document.blocks, false, 0, &mut lines);
+/// one per link definition. If `with_markup`, the markup within each text is
+/// on a line of its own, and destinations are written as in a page.
+pub fn outline(document: &Document, with_markup: bool) -> Vec<String> {
+    let mut definitions = LinkDefinitions::default();
+    for found in &document.definitions {
+        definitions.enter(found.clone());
+    }
+    let mut outline = Outline {
+        markup: with_markup.then_some(Markup { definitions }),
+        lines: Vec::new(),
+    };
+    outline.add_blocks(&document.blocks, false, 0);
+    let mut lines = outline.lines;
     for found in &document.definitions {
         let title = found.title.as_ref().map_or("", |title| &title.text);
-        let parts = [found.label.as_str(), &found.destination, title].map(quoted);
+        let destination = if with_markup {
+            normalize_link(&found.destination)
+        } else {
+            found.destination.clone()
+        };
+        let parts = [found.label.as_str(), &destination, title].map(quoted);
         let (start, end) = (found.lines.start, found.lines.end);
         lines.push(format!("definition {start}-{end} {}", parts.join(" ")));
     }
     lines
 }
 
-/// Adds `blocks`, which stand inside `depth` others and, if `in_tight_list`,
-/// directly in an item of a tight list.
-fn add_blocks(blocks: &[Block], in_tight_list: bool, depth: usize, lines: &mut Vec<String>) {
-    for block in blocks {
-        let (kind, text) = match &block.kind {
-            BlockKind::Paragraph(text) if in_tight_list => ("text".to_string(), Some(text)),
-            BlockKind::Paragraph(text) => ("paragraph".to_string(), Some(text)),
-            BlockKind::Heading { level, text } => {
-                (format!("heading{}", level.number()), Some(text))
+struct Outline {
+    /// How the markup within a text is written, if it is.
+    markup: Option<Markup>,
+    lines: Vec<String>,
+}
+
+impl Outline {
+    /// Adds `blocks`, which stand inside `depth` others and, if
+    /// `in_tight_list`, directly in an item of a tight list.
+    fn add_blocks(&mut self, blocks: &[Block], in_tight_list: bool, depth: usize) {
+        for block in blocks {
+            let (kind, text) = match &block.kind {
+                BlockKind::Paragraph(text) if in_tight_list => ("text".to_string(), Some(text)),
+                BlockKind::Paragraph(text) => ("paragraph".to_string(), Some(text)),
+                BlockKind::Heading { level, text } => {
+                    (format!("heading{}", level.number()), Some(text))
+                }
+                BlockKind::ThematicBreak => ("hr".to_string(), None),
+                BlockKind::IndentedCode(text) => ("code".to_string(), Some(text)),
+                BlockKind::Fence(fence) => {
+                    let opening = quoted(&format!("{}{}", fence.marker.text, fence.info.text));
+                    (format!("fence {opening}"), Some(&fence.content))
+                }
+                BlockKind::BlockQuote(_) => ("quote".to_string(), None),
+                BlockKind::List(list) => (format!("list {}", marker(list.kind)), None),
+                BlockKind::Html(text) => ("html".to_string(), Some(text)),
+                BlockKind::FrontMatter(found) => ("front_matter".to_string(), Some(&found.content)),
+                BlockKind::Table(_) => ("table".to_string(), None),
+                BlockKind::Comment(text) => ("comment".to_string(), Some(text)),
+                BlockKind::BlockBreak(text) => (format!("break {}", quoted(text.text)), None),
+                BlockKind::Target(label) => (format!("target {}", quoted(label.text)), None),
+                BlockKind::Footnote(found) => {
+                    (format!("footnote {}", quoted(found.label.text)), None)
+                }
+                BlockKind::TooDeep(text) => ("too deep".to_string(), Some(text)),
+            };
+            self.add(&kind, &block.lines, text, depth);
+            match &block.kind {
+                BlockKind::Paragraph(text) | BlockKind::Heading { text, .. } => {
+                    self.add_markup(text, depth);
+                }
+                BlockKind::BlockQuote(blocks) => self.add_blocks(blocks, false, depth + 1),
+                BlockKind::Footnote(found) => self.add_blocks(&found.blocks, false, depth + 1),
+                BlockKind::List(list) => self.add_items(list, depth + 1),
+                BlockKind::Table(table) => {
+                    for row in std::iter::once(&table.head).chain(&table.rows) {
+                        self.add_row(row, table, depth + 1);
+                    }
+                }
+                _ => {}
             }
-            BlockKind::ThematicBreak => ("hr".to_string(), None),
-            BlockKind::IndentedCode(text) => ("code".to_string(), Some(text)),
-            BlockKind::Fence(fence) => {
-                let opening = quoted(&format!("{}{}", fence.marker.text, fence.info.text));
-                (format!("fence {opening}"), Some(&fence.content))
-            }
-            BlockKind::BlockQuote(_) => ("quote".to_string(), None),
-            BlockKind::List(list) => (format!("list {}", marker(list.kind)), None),
-            BlockKind::Html(text) => ("html".to_string(), Some(text)),
-            BlockKind::TooDeep(text) => ("too deep".to_string(), Some(text)),
-        };
-        add(&kind, &block.lines, text, depth, lines);
-        match &block.kind {
-            BlockKind::BlockQuote(blocks) => add_blocks(blocks, false, depth + 1, lines),
-            BlockKind::List(list) => add_items(list, depth + 1, lines),
-            _ => {}
         }
     }
-}
 
-/// Adds the items of `list`, which stand inside `depth` blocks.
-fn add_items(list: &List, depth: usize, lines: &mut Vec<String>) {
-    for item in &list.items {
-        let kind = format!("item {}", item.marker.text);
-        add(&kind, &item.lines, None, depth, lines);
-        add_blocks(&item.blocks, list.tight, depth + 1, lines);
+    /// Adds the items of `list`, which stand inside `depth` blocks.
+    fn add_items(&mut self, list: &List, depth: usize) {
+        for item in &list.items {
+            let kind = format!("item {}", item.marker.text);
+            self.add(&kind, &item.lines, None, depth);
+            self.add_blocks(&item.blocks, list.tight, depth + 1);
+        }
     }
-}
 
-/// Adds the line for one block.
-fn add(
-    kind: &str,
-    covered: &std::ops::Range<usize>,
-    text: Option<&Text>,
-    depth: usize,
-    lines: &mut Vec<String>,
-) {
-    let text = text.map_or(String::new(), |text| format!(" {}", quoted(&text.joined())));
-    lines.push(format!(
-        "{}{kind} {}-{}{text}",
-        " ".repeat(depth),
-        covered.start,
-        covered.end
-    ));
+    /// Adds `row` of `table`, with a cell for each column.
+    fn add_row(&mut self, row: &TableRow, table: &Table, depth: usize) {
+        let lines = row.line..row.line + 1;
+        self.add("row", &lines, None, depth);
+        let empty = Text::default();
+        for (index, alignment) in table.alignments.iter().enumerate() {
+            let kind = match alignment {
+                None => "cell",
+                Some(Alignment::Left) => "cell left",
+                Some(Alignment::Center) => "cell center",
+                Some(Alignment::Right) => "cell right",
+            };
+            let cell = row.cells.get(index).unwrap_or(&empty);
+            self.add(kind, &lines, Some(cell), depth + 1);
+            self.add_markup(cell, depth + 1);
+        }
+    }
+
+    /// Adds the line for one block.
+    fn add(
+        &mut self,
+        kind: &str,
+        covered: &std::ops::Range<usize>,
+        text: Option<&Text>,
+        depth: usize,
+    ) {
+        let text = text.map_or(String::new(), |text| format!(" {}", quoted(&text.joined())));
+        self.lines.push(format!(
+            "{}{kind} {}-{}{text}",
+            " ".repeat(depth),
+            covered.start,
+            covered.end
+        ));
+    }
+
+    /// Adds the markup within `text`, the text of the block added last.
+    fn add_markup(&mut self, text: &Text, depth: usize) {
+        if let Some(markup) = &self.markup {
+            let line = format!("{}= {}", " ".repeat(depth), markup.outline(text));
+            self.lines.push(line.trim_end().to_string());
+        }
+    }
 }
 
 /// The marker of a list's first item, its number without leading zeros.
