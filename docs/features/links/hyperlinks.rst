@@ -20,8 +20,7 @@ in parentheses:
 The address may also be relative to the page, or a mere ``#`` with an anchor. In
 Markdown, these lead to :ref:`pages and names of the project <markdown-links>`.
 
-To show the address itself, leave out the text. In Markdown, use the address as the
-text, or write only ``<https://www.python.org>``:
+To show the address itself, leave out the text:
 
 .. markup-example::
 
@@ -31,7 +30,7 @@ text, or write only ``<https://www.python.org>``:
 
    .. myst-example::
 
-      Python lives at [https://www.python.org](https://www.python.org).
+      Python lives at <https://www.python.org>.
 
 Links with a name
 -----------------

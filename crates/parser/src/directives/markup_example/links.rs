@@ -79,8 +79,28 @@ fn address_of<'a>(
     }
 }
 
+/// Makes the target of `<address>` that of `[address](address)`. They differ in
+/// what smart typography may do to the text, which it has done by now.
+fn unify_autolink(target: &mut HyperlinkTarget) {
+    if let HyperlinkTarget::Autolink {
+        uri,
+        title,
+        attributes,
+    } = target
+    {
+        *target = HyperlinkTarget::Uri {
+            uri: uri.clone(),
+            title: title.take(),
+            attributes: attributes.take(),
+        };
+    }
+}
+
 /// Gives `node` the form of `[text](address)` if it is a link with an address.
 fn unify_link(node: &mut InlineNode, named: &WrittenDestinations, anonymous: &AnonymousLinks) {
+    if let InlineNode::Hyperlink { target, .. } = node {
+        unify_autolink(target);
+    }
     let address = match node {
         InlineNode::AnonymousReference { .. } => anonymous
             .destination_of(node)
