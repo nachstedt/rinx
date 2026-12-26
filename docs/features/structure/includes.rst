@@ -3,12 +3,21 @@
 Text from another file
 ======================
 
-``.. include::`` puts the text of another file in its place, as if you had
-written it there.
+The ``include`` directive puts the text of another file in its place, as if you had
+written it there. This file is in reStructuredText, so a Markdown page also says
+:ref:`which format to read <includes-parser>`:
 
-.. rst-example::
+.. markup-example::
 
-   .. include:: ../shared/picking_rules.rst
+   .. rst-example::
+
+      .. include:: ../shared/picking_rules.rst
+
+   .. myst-example::
+
+      ```{include} ../shared/picking_rules.rst
+      :parser: rst
+      ```
 
 The path is relative to the page. For a program or a configuration file, use
 :doc:`literalinclude <../code/literalinclude>`.
@@ -27,25 +36,51 @@ becomes a page as well:
 A part of the file
 ------------------
 
-Mark the part with comments, which the page does not show, and name their text:
+Mark the part with comments in the file, which the page does not show, and name their
+text:
 
-.. rst-example::
+.. markup-example::
 
-   .. include:: ../shared/picking_rules.rst
+   .. rst-example::
+
+      .. include:: ../shared/picking_rules.rst
+         :start-after: START RULES
+         :end-before: END RULES
+
+   .. myst-example::
+
+      ```{include} ../shared/picking_rules.rst
+      :parser: rst
       :start-after: START RULES
       :end-before: END RULES
+      ```
 
 You can count lines instead. The first line is 0, the end is not included, and
 negative numbers count from the end of the file:
 
-.. rst-example::
+.. markup-example::
 
-   .. include:: ../shared/picking_rules.rst
+   .. rst-example::
+
+      .. include:: ../shared/picking_rules.rst
+         :start-line: 6
+         :end-line: 8
+
+      .. include:: ../shared/picking_rules.rst
+         :start-line: -1
+
+   .. myst-example::
+
+      ```{include} ../shared/picking_rules.rst
+      :parser: rst
       :start-line: 6
       :end-line: 8
+      ```
 
-   .. include:: ../shared/picking_rules.rst
+      ```{include} ../shared/picking_rules.rst
+      :parser: rst
       :start-line: -1
+      ```
 
 A file that a rule writes
 -------------------------
@@ -53,52 +88,81 @@ A file that a rule writes
 It is included like any other, from the place where it would be if it were in
 the workspace:
 
-.. rst-example::
+.. markup-example::
 
-   .. include:: generated/generated_note.rst
+   .. rst-example::
+
+      .. include:: generated/generated_note.rst
+
+   .. myst-example::
+
+      ```{include} generated/generated_note.rst
+      :parser: rst
+      ```
 
 The text as it is
 -----------------
 
-``:literal:`` shows the text of the file without reading its markup. ``:code:``
-adds the colours of a language. ``:number-lines:`` numbers the lines, from the
+``literal`` shows the text of the file without reading its markup. ``code``
+adds the colours of a language. ``number-lines`` numbers the lines, from the
 number you give:
 
-.. rst-example::
+.. markup-example::
 
-   .. include:: ../shared/picking_rules.rst
+   .. rst-example::
+
+      .. include:: ../shared/picking_rules.rst
+         :code: rst
+         :start-line: 4
+         :end-line: 11
+         :number-lines: 5
+
+   .. myst-example::
+
+      ```{include} ../shared/picking_rules.rst
       :code: rst
       :start-line: 4
       :end-line: 11
       :number-lines: 5
+      ```
 
-Other options for this are ``:tab-width:``, ``:class:`` and ``:name:``.
+Other options for this are ``tab-width``, ``class`` and ``name``.
+
+.. _includes-parser:
 
 A file in the other format
 --------------------------
 
-A file is read in the format of the page, whatever its name ends in. In a
-reStructuredText page, write ``:parser: myst`` for a file in Markdown:
+A file is read in the format of the page, whatever its name ends in. The
+``parser`` option names another one: ``myst`` in a reStructuredText page for a file in
+Markdown, and ``rst`` in a Markdown page for a file in reStructuredText. Here, the file
+is in Markdown:
 
-.. rst-example::
+.. markup-example::
 
-   .. include:: ../shared/storing.md
-      :parser: myst
+   .. rst-example::
+
+      .. include:: ../shared/storing.md
+         :parser: myst
+
+   .. myst-example::
+
+      ```{include} ../shared/storing.md
+      ```
 
 The headings of such a file lie below the section that includes it. Its front
 matter or its list of fields is left out.
 
-:ref:`markdown-includes` shows how a Markdown page includes a file of either
-format.
+:ref:`markdown-includes` has more options for Markdown pages.
 
 Differences from Sphinx
 -----------------------
 
-- Options that select nothing are reported, and so are ``:code:`` and
-  ``:literal:`` together.
-- ``:number-lines:`` starts at 1 or higher.
-- ``:parser:`` takes the names of the parsers for reStructuredText and MyST
-  Markdown, and works in a Markdown page too. ``:encoding:`` only takes UTF-8.
+- Options that select nothing are reported, and so are ``code`` and
+  ``literal`` together.
+- ``number-lines`` starts at 1 or higher.
+- ``parser`` takes the names of the parsers for reStructuredText and MyST
+  Markdown, and works in a Markdown page too. ``encoding`` only takes UTF-8.
 - When an included file includes another, the path of that starts at the folder
   of the file it is written in.
 - Files may include each other 16 levels deep. All files that a page includes

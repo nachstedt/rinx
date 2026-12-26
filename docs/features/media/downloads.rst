@@ -3,13 +3,21 @@
 Downloads
 =========
 
-``:download:`` links to a file that the reader can save. The build copies the
-file into the site.
+The ``download`` role links to a file that the reader can save. The build copies the
+file into the site. In Markdown, :ref:`an ordinary link <markdown-links>` to the
+file does the same.
 
-.. rst-example::
+.. markup-example::
 
-   Get :download:`the list of fruits <../data/fruits.csv>`, or
-   :download:`../shared/press.py`.
+   .. rst-example::
+
+      Get :download:`the list of fruits <../data/fruits.csv>`, or
+      :download:`../shared/press.py`.
+
+   .. myst-example::
+
+      Get {download}`the list of fruits <../data/fruits.csv>`, or
+      {download}`../shared/press.py`.
 
 The path is relative to the page. One that starts with ``/`` is relative to the
 root of the workspace. A web address is linked as it is, and nothing is copied.
@@ -30,9 +38,15 @@ picture, in ``parse_data`` for a table or an excerpt.
 
 A ``!`` in front shows the name without a link:
 
-.. rst-example::
+.. markup-example::
 
-   There is no :download:`!secret-recipe.pdf`.
+   .. rst-example::
+
+      There is no :download:`!secret-recipe.pdf`.
+
+   .. myst-example::
+
+      There is no {download}`!secret-recipe.pdf`.
 
 Differences from Sphinx
 -----------------------

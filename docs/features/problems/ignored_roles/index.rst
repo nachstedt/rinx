@@ -6,9 +6,15 @@ Roles of your own extensions
 A Sphinx project may use roles that only its extensions know. List them as
 ``ignored_roles``, and the page shows their text without a warning:
 
-.. rst-example::
+.. markup-example::
 
-   Fixed in :issue:`4321`, as :cite:p:`knuth1984` suggested.
+   .. rst-example::
+
+      Fixed in :issue:`4321`, as :cite:p:`knuth1984` suggested.
+
+   .. myst-example::
+
+      Fixed in {issue}`4321`, as {cite:p}`knuth1984` suggested.
 
 **Bazel setup:** the list is in the :ref:`parser configuration <parser-config>` of
 the library:

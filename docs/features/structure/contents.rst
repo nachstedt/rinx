@@ -3,11 +3,18 @@
 Contents of a page
 ==================
 
-``.. contents::`` lists the sections of the page it is on.
+The ``contents`` directive lists the sections of the page it is on.
 
-.. rst-example::
+.. markup-example::
 
-   .. contents::
+   .. rst-example::
+
+      .. contents::
+
+   .. myst-example::
+
+      ```{contents}
+      ```
 
 A click on the title of a section leads back to the list, unless the title holds
 a link.
@@ -15,13 +22,21 @@ a link.
 Part of a page
 --------------
 
-``:local:`` lists only what is below the section that you write in. The list has
+The ``local`` option lists only what is below the section that you write in. The list has
 no title then, unless you give one:
 
-.. rst-example::
+.. markup-example::
 
-   .. contents:: In this section
+   .. rst-example::
+
+      .. contents:: In this section
+         :local:
+
+   .. myst-example::
+
+      ```{contents} In this section
       :local:
+      ```
 
 First the blossom
 ~~~~~~~~~~~~~~~~~
@@ -41,12 +56,20 @@ We take the credit.
 Fewer levels
 ------------
 
-``:depth:`` limits how deep the list goes:
+``depth`` limits how deep the list goes:
 
-.. rst-example::
+.. markup-example::
 
-   .. contents:: On this page
+   .. rst-example::
+
+      .. contents:: On this page
+         :depth: 1
+
+   .. myst-example::
+
+      ```{contents} On this page
       :depth: 1
+      ```
 
 Other options
 -------------
@@ -67,7 +90,7 @@ Other options
    * - ``:class: wide``
      - A CSS class for the list.
    * - ``:name: overview``
-     - A label for links with ``:ref:``.
+     - A label for the ``ref`` role.
 
 Differences from Sphinx
 -----------------------

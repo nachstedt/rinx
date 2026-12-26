@@ -43,11 +43,17 @@ The dialog shows the best results. *All results*, its last line, opens a page wi
 all of them. That page has the query in its address, so you can send it to
 someone, or link to it: `everything about cider <../../search.html?q=cider>`__.
 
-``:ref:`search``` links to the empty page:
+The ``ref`` role with the name ``search`` links to the empty page:
 
-.. rst-example::
+.. markup-example::
 
-   Lost something? Try the :ref:`search`.
+   .. rst-example::
+
+      Lost something? Try the :ref:`search`.
+
+   .. myst-example::
+
+      Lost something? Try the {ref}`search`.
 
 Opened from disk
 ----------------
@@ -68,20 +74,32 @@ directory:
 Leaving a page out
 ------------------
 
-Write ``:no-search:`` at the very top of a page that readers should not find, such
-as an old version of something, as :doc:`this one <search/left_out>` does:
+Write ``no-search`` at the very top of a page that readers should not find, such
+as an old version of something, as :doc:`this one <search/left_out>` does. In
+Markdown, that is the :ref:`front matter <front-matter>`:
 
-.. code-block:: rst
+.. markup-example::
+   :no-result:
 
-   :no-search:
+   .. rst-example::
 
-   The cider of last year
-   ======================
+      :no-search:
+
+      The cider of last year
+      ======================
+
+   .. myst-example::
+
+      ---
+      no-search: true
+      ---
+
+      # The cider of last year
 
 The page is still in the sidebar, and links to it work. If it describes functions,
 options or entities, these are still found by name.
 
-``:nosearch:`` is an older name for the same.
+``nosearch`` is an older name for the same.
 
 **Bazel setup:** to leave out all pages of a library, write ``search = false`` in its
 :ref:`parse configuration <parser-config>`. The pages stay as they are.
@@ -95,7 +113,7 @@ Without a search
 ----------------
 
 **Bazel setup:** ``search = False`` turns the search off. The site then has no
-button, no search page and no index, and ``:ref:`search``` is a broken link.
+button, no search page and no index, and a ``ref`` to ``search`` is a broken link.
 
 .. code-block:: python
 

@@ -1,7 +1,7 @@
 Spring
 ======
 
-The first chapter of a ``:numbered:`` list. The numbers in front of the titles
+The first chapter of a ``numbered`` list. The numbers in front of the titles
 come from there.
 
 .. _pruning:

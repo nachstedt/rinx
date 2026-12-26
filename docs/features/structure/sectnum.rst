@@ -3,14 +3,21 @@
 Numbered sections
 =================
 
-``.. sectnum::`` numbers all sections of the page it is on, wherever it stands.
-On this page, it stands here:
+The ``sectnum`` directive numbers all sections of the page it is on, wherever it
+stands. On this page, it stands here:
 
-.. rst-example::
+.. markup-example::
 
-   .. sectnum::
+   .. rst-example::
 
-``.. section-numbering::`` is another name for it.
+      .. sectnum::
+
+   .. myst-example::
+
+      ```{sectnum}
+      ```
+
+``section-numbering`` is another name for it.
 
 Several levels
 --------------
@@ -50,14 +57,15 @@ Options
 Numbers across pages
 --------------------
 
-To number the chapters of a whole book, use ``:numbered:`` in its :doc:`table of
-contents <toctree/index>`. A ``.. sectnum::`` on one of these pages has no effect.
+To number the chapters of a whole book, use the ``numbered`` option of its
+:doc:`table of contents <toctree/index>`. A ``sectnum`` on one of these pages
+has no effect.
 
 Differences from Sphinx
 -----------------------
 
-- ``:depth: 0`` numbers all levels.
-- ``:start:`` must be at least 1.
+- A ``depth`` of 0 numbers all levels.
+- ``start`` must be at least 1.
 - There is a plain space behind a number, and no wide one.
-- Spaces at the start and the end of ``:prefix:`` and ``:suffix:`` are dropped, so
-  ``:prefix: Part`` makes *Part1*.
+- Spaces at the start and the end of ``prefix`` and ``suffix`` are dropped, so
+  the prefix ``Part`` makes *Part1*.

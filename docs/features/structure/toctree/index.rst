@@ -3,17 +3,25 @@
 Table of contents
 =================
 
-``.. toctree::`` lists the pages below the one you write on. All these lists
+The ``toctree`` directive lists the pages below the one you write on. All these lists
 together make the site: its sidebar, its order, and the links to the next and
 the previous page.
 
-.. rst-example::
+.. markup-example::
 
-   .. toctree::
+   .. rst-example::
 
+      .. toctree::
+
+         tools
+
+   .. myst-example::
+
+      ```{toctree}
       tools
+      ```
 
-An entry is the path of a page without ``.rst``, relative to the page you write
+An entry is the path of a page without ``.rst`` or ``.md``, relative to the page you write
 on. One that starts with ``/`` is relative to the root of the workspace.
 
 Options
@@ -37,14 +45,14 @@ Options
    * - ``:includehidden:``
      - Shows what the pages in the list have in hidden lists, too.
    * - ``:numbered:``
-     - Numbers the pages and their sections. ``:numbered: 2`` stops at the
-       second level.
+     - Numbers the pages and their sections. The value ``2`` stops at
+       the second level.
    * - ``:glob:``
      - ``*`` in an entry stands for any part of a name.
    * - ``:reversed:``
      - Turns the order around.
    * - ``:name: seasons``
-     - A label for links with ``:ref:``.
+     - A label for the ``ref`` role.
 
 Other entries
 -------------
@@ -52,45 +60,81 @@ Other entries
 An entry can have a title of its own. It can also be a web address, or ``self``
 for the page you write on:
 
-.. rst-example::
+.. markup-example::
 
-   .. toctree::
+   .. rst-example::
+
+      .. toctree::
+         :caption: Around the orchard
+         :maxdepth: 1
+
+         You are here <self>
+         Those with stings <wasps>
+         Pomology <https://en.wikipedia.org/wiki/Pomology>
+
+   .. myst-example::
+
+      ```{toctree}
       :caption: Around the orchard
       :maxdepth: 1
 
       You are here <self>
       Those with stings <wasps>
       Pomology <https://en.wikipedia.org/wiki/Pomology>
+      ```
 
 Many pages at once
 ------------------
 
-With ``:glob:``, an entry stands for every page that fits, in alphabetical
+With the ``glob`` option, an entry stands for every page that fits, in alphabetical
 order. A ``*`` does not reach into directories below. Pages that stand above it in the
 same toctree are not listed again, so you can give some of them a title first.
 
-.. rst-example::
+.. markup-example::
 
-   .. toctree::
+   .. rst-example::
+
+      .. toctree::
+         :glob:
+
+         variety_*
+
+   .. myst-example::
+
+      ```{toctree}
       :glob:
 
       variety_*
+      ```
 
 Numbered chapters
 -----------------
 
-``:numbered:`` counts through all the pages it reaches, and puts the numbers in
+``numbered`` counts through all the pages it reaches, and puts the numbers in
 front of their titles as well:
 
-.. rst-example::
+.. markup-example::
 
-   .. toctree::
+   .. rst-example::
+
+      .. toctree::
+         :caption: The year
+         :numbered:
+
+         spring
+         summer
+         autumn
+
+   .. myst-example::
+
+      ```{toctree}
       :caption: The year
       :numbered:
 
       spring
       summer
       autumn
+      ```
 
 :doc:`Links by number <../../links/numref>` show these numbers. If only one page
 needs numbers, see :doc:`../sectnum`.
@@ -101,29 +145,52 @@ Hidden lists
 A page often introduces the pages below it in its own words. Its list is then
 only needed for the sidebar:
 
-.. rst-example::
+.. markup-example::
 
-   Somewhere there is :doc:`a secret page <secret>`.
+   .. rst-example::
 
-   .. toctree::
+      Somewhere there is :doc:`a secret page <secret>`.
+
+      .. toctree::
+         :hidden:
+
+         secret
+
+   .. myst-example::
+
+      Somewhere there is {doc}`a secret page <secret>`.
+
+      ```{toctree}
       :hidden:
 
       secret
+      ```
 
 Pages in no list
 ----------------
 
 A page that no list names is reported, since nobody would find it, unless another
 page :doc:`includes <../includes>` it. If that is
-what you want, write ``:orphan:`` at the very top of the page, as :doc:`this one
-<unlisted>` does:
+what you want, write ``orphan`` at the very top of the page, as :doc:`this one
+<unlisted>` does. In Markdown, that is the :ref:`front matter <front-matter>`:
 
-.. code-block:: rst
+.. markup-example::
+   :no-result:
 
-   :orphan:
+   .. rst-example::
 
-   A page of its own
-   =================
+      :orphan:
+
+      A page of its own
+      =================
+
+   .. myst-example::
+
+      ---
+      orphan: true
+      ---
+
+      # A page of its own
 
 **Bazel setup:** a page in a list must be in the same ``rinx_library`` or in one
 of its ``deps``. Other links need no ``deps``.
@@ -141,8 +208,8 @@ Differences from Sphinx
 
 - An entry without a page fails the build, and so does a pattern that fits
   nothing.
-- ``:class:`` is not supported.
-- Of the fields at the top of a page, only ``:orphan:`` and ``:no-search:``, which
+- The ``class`` option is not supported.
+- Of the fields at the top of a page, only ``orphan`` and ``no-search``, which
   leaves the page out of the :ref:`search <no-search>`, have a meaning.
 
 See also
