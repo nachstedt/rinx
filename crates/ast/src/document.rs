@@ -89,6 +89,14 @@ impl Document {
             .any(|field| self.metadata.contains_key(*field))
     }
 
+    /// Leaves the document out of the search, as if it opened with
+    /// `:no-search:`.
+    pub fn leave_out_of_search(&mut self) {
+        self.metadata
+            .entry(NO_SEARCH_FIELDS[0].to_string())
+            .or_default();
+    }
+
     /// The path a [`Span`]'s [`file`](Span::file) names, or this document's own
     /// path when the span carries none.
     ///
@@ -166,6 +174,23 @@ mod tests {
         assert!(with_field("nosearch").is_left_out_of_search());
         assert!(!with_field("NoSearch").is_left_out_of_search());
         assert!(!with_field("orphan").is_left_out_of_search());
+    }
+
+    #[test]
+    fn test_leave_out_of_search_keeps_a_field_the_document_has() {
+        // Given
+        let mut plain = Document::new("a.rst".to_string(), Vec::new());
+        let mut fielded = Document::new("b.rst".to_string(), Vec::new());
+        let field = ("no-search".to_string(), "yes".to_string());
+        fielded.metadata.extend([field.clone()]);
+
+        // When
+        plain.leave_out_of_search();
+        fielded.leave_out_of_search();
+
+        // Then
+        assert!(plain.is_left_out_of_search());
+        assert_eq!(fielded.metadata, BTreeMap::from([field]));
     }
 
     #[test]

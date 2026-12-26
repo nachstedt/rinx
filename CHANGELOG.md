@@ -51,7 +51,8 @@ incompatible ways.
   terms, API names, options, entities and index entries by name, and pages by
   their full text, with excerpts. The full text needs a web server; a site
   opened from disk is searched by name only. A page starting with `:no-search:`
-  or `:nosearch:` is left out, but for the objects it defines.
+  or `:nosearch:` is left out, but for the objects it defines, and
+  so is every page of a library whose `rinx_parser.toml` has `search = false`.
   `search = False` on `rinx_site` turns the search off.
 - `language` in `rinx.toml`, Sphinx's setting of that name: the `lang` of every
   page, also given to templates, and the language whose word forms the search

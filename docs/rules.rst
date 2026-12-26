@@ -191,6 +191,10 @@ A ``rinx_parser.toml`` holds these settings, each of them optional:
    # The default is true.
    add_function_parentheses = false
 
+   # Whether the search of the site finds this library's pages.
+   # The default is true.
+   search = false
+
    # How Markdown is read.
    [myst]
    heading_anchors = 3
@@ -210,6 +214,9 @@ differently.
 ``add_function_parentheses`` is Sphinx's setting of the same name too: by
 default ``:func:`print``` is shown as ``print()``. Turned off, a ``()`` the author
 wrote is left out as well. A title of the reference's own is never changed.
+
+``search`` is a setting of rinx's own. Set to ``false``, every document of the
+library is read as if it began with ``:no-search:`` (see :ref:`no-search`).
 
 The settings under ``[myst]`` are those of MyST-Parser, without the ``myst_``
 they have in a ``conf.py``. They apply to the library's Markdown documents:

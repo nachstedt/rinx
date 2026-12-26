@@ -2,8 +2,8 @@
 //!
 //! What a project tells the parser that is neither a document nor a single
 //! setting a build rule can spell: the roles it ignores, whether its prose is
-//! set in smart typography, whether a function's name is shown with a `()`, and
-//! how its Markdown is read.
+//! set in smart typography, whether a function's name is shown with a `()`,
+//! whether the site's search finds its pages, and how its Markdown is read.
 //! Kept apart from the site's `rinx.toml`, which only the renderer reads, so
 //! that each is a cache firewall for the other: editing renderer metadata re-parses
 //! nothing, and editing this re-parses only the libraries naming it.
@@ -42,6 +42,9 @@ pub struct ParserConfig {
     /// `conf.py` setting of the same name. Turned off, they also leave out one
     /// the author wrote.
     pub add_function_parentheses: bool,
+    /// Whether the site's search finds the documents. Turned off, each is read
+    /// as if it opened with `:no-search:`.
+    pub search: bool,
     /// How the library's Markdown documents are read.
     pub myst: MystConfig,
 }
@@ -52,6 +55,7 @@ impl Default for ParserConfig {
             ignored_roles: IgnoredRoles::default(),
             smartquotes: true,
             add_function_parentheses: true,
+            search: true,
             myst: MystConfig::default(),
         }
     }
@@ -201,6 +205,7 @@ pub fn load_parser_config(text: &str) -> Result<ParserConfig, Vec<String>> {
         add_function_parentheses: raw
             .add_function_parentheses
             .unwrap_or(defaults.add_function_parentheses),
+        search: raw.search.unwrap_or(defaults.search),
         myst,
     })
 }
@@ -212,6 +217,7 @@ struct RawParserConfig {
     ignored_roles: Vec<String>,
     smartquotes: Option<bool>,
     add_function_parentheses: Option<bool>,
+    search: Option<bool>,
     #[serde(default)]
     myst: toml::Table,
 }
@@ -323,6 +329,16 @@ mod tests {
         assert_eq!(added("add_function_parentheses = true\n"), Ok(true));
         assert_eq!(added("add_function_parentheses = false\n"), Ok(false));
         assert!(added("add_function_parentheses = \"no\"\n").is_err());
+    }
+
+    #[test]
+    fn test_load_parser_config_reads_search() {
+        // Given / When / Then
+        let search = |text| load_parser_config(text).map(|config| config.search);
+        assert_eq!(search(""), Ok(true));
+        assert_eq!(search("search = true\n"), Ok(true));
+        assert_eq!(search("search = false\n"), Ok(false));
+        assert!(search("search = \"no\"\n").is_err());
     }
 
     #[test]
