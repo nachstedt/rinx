@@ -89,54 +89,6 @@ class TestDiscardStaleCorpusOutputs:
         benchmark_entities.discard_stale_corpus_outputs(tmp_path)
 
 
-class TestParseBuildWarnings:
-    def test_a_warning_line_becomes_a_whitelistable_entry(self) -> None:
-        # Given the one warning shape the worker emits
-        log = (
-            "INFO: Analyzed target //docs:site.\n"
-            "warning: docs/req.rst:28:4: entity.invalid-attribute-value: "
-            '`:approved:`: expected `true` or `false`, found "False"\n'
-        )
-
-        # When
-        entries = benchmark_entities.parse_build_warnings(log)
-
-        # Then the code is the whitelist `kind` and the message its `target`;
-        # line and column are dropped, so text moving above a warning does not
-        # churn the whitelist
-        assert entries == [
-            {
-                "doc_path": "docs/req.rst",
-                "kind": "entity.invalid-attribute-value",
-                "target": '`:approved:`: expected `true` or `false`, found "False"',
-            }
-        ]
-
-    def test_the_same_warning_from_two_actions_is_counted_once(self) -> None:
-        # Given a document that is parsed and rendered in separate actions,
-        # each printing the same diagnostic
-        log = (
-            "warning: docs/a.rst:1:1: entity.unknown-target: `:req:` `R_1`\n"
-            "warning: docs/a.rst:1:1: entity.unknown-target: `:req:` `R_1`\n"
-        )
-
-        # When
-        entries = benchmark_entities.parse_build_warnings(log)
-
-        # Then
-        assert len(entries) == 1
-
-    def test_ordinary_bazel_output_is_ignored(self) -> None:
-        # Given a log with no diagnostics in it
-        log = "INFO: Build completed successfully, 42 total actions\nERROR: nope\n"
-
-        # When
-        entries = benchmark_entities.parse_build_warnings(log)
-
-        # Then
-        assert entries == []
-
-
 class TestWarningSections:
     def test_sections_are_built_from_the_codes_seen_most_frequent_first(self) -> None:
         # Given warnings carrying three different codes

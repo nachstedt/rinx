@@ -1,0 +1,939 @@
+{
+  "entries": [
+    {
+      "kind": "code-block.unknown-language",
+      "target": "myst",
+      "classification": "rst-too",
+      "issue": 848
+    },
+    {
+      "kind": "code-block.unknown-language",
+      "target": "{important",
+      "classification": "other-dialect",
+      "comment": "`{important .dropdown}`: a class behind the name of a directive."
+    },
+    {
+      "kind": "directive.invalid-options",
+      "target": "csv-table",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.invalid-options",
+      "target": "figure",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.missing-argument",
+      "target": "figure",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.option-comment",
+      "target": "myst-example",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": ".callout-tip",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "aside",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "card",
+      "classification": "rst-too",
+      "issue": 841
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "code-cell",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "div",
+      "classification": "rst-too",
+      "issue": 841
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "embed",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "exercise",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "iframe",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "mermaid",
+      "classification": "rst-too",
+      "issue": 846
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "myst:directive",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "myst:error-rules-list",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "myst:role",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "myst:template",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "myst:tex-list",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "myst:versions",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "picsum",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "picsum-py",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "proof",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "proof:algorithm",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "proof:assumption",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "proof:axiom",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "proof:conjecture",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "proof:corollary",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "proof:criterion",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "proof:definition",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "proof:example",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "proof:lemma",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "proof:observation",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "proof:property",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "proof:proposition",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "proof:remark",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "proof:theorem",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "pull-quote",
+      "classification": "rst-too",
+      "issue": 845
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "show-index",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "solution",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "tab-set",
+      "classification": "rst-too",
+      "issue": 841
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "toc",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown",
+      "target": "topic",
+      "classification": "rst-too",
+      "issue": 845
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "code :emphasize-lines:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "code :filename:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "code :label:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "code :linenos:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "code :lineos:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "code-block :filename:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "code-block :label:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "danger :icon:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "figure :label:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "important :icon:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "list-table :label:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "literalinclude :label:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "math :typst:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "myst-example :numbering:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "note :icon:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "note :open:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "directive.unknown-option",
+      "target": "table :label:",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "footnote.unsupported",
+      "target": "",
+      "classification": "rst-too",
+      "issue": 708
+    },
+    {
+      "kind": "glossary.duplicate-term",
+      "target": ": Sometimes referred to simply as MyST.",
+      "classification": "corpus",
+      "comment": "Defined more than once."
+    },
+    {
+      "kind": "glossary.duplicate-term",
+      "target": "MyST",
+      "classification": "corpus",
+      "comment": "Defined more than once."
+    },
+    {
+      "kind": "glossary.duplicate-term",
+      "target": "MyST Markdown",
+      "classification": "corpus",
+      "comment": "Defined more than once."
+    },
+    {
+      "kind": "glossary.separated-terms",
+      "target": "",
+      "classification": "other-dialect",
+      "comment": "Sphinx reports it, too."
+    },
+    {
+      "kind": "grid.unexpected-child",
+      "target": "grid",
+      "classification": "rst-too",
+      "issue": 841,
+      "comment": "Its children are the cards."
+    },
+    {
+      "kind": "interpreted.unknown-role",
+      "target": "abc",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "interpreted.unknown-role",
+      "target": "button",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "interpreted.unknown-role",
+      "target": "cite",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "interpreted.unknown-role",
+      "target": "cite:p",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "interpreted.unknown-role",
+      "target": "cite:t",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "interpreted.unknown-role",
+      "target": "del",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "interpreted.unknown-role",
+      "target": "embed",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "interpreted.unknown-role",
+      "target": "eval",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "interpreted.unknown-role",
+      "target": "myst:directive",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "interpreted.unknown-role",
+      "target": "myst:role",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "interpreted.unknown-role",
+      "target": "proof:ref",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "interpreted.unknown-role",
+      "target": "sc",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "interpreted.unknown-role",
+      "target": "u",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "interpreted.unknown-role",
+      "target": "underline",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "interpreted.unsupported-role",
+      "target": "abbr",
+      "classification": "rst-too",
+      "issue": 844
+    },
+    {
+      "kind": "interpreted.unsupported-role",
+      "target": "kbd",
+      "classification": "rst-too",
+      "issue": 831
+    },
+    {
+      "kind": "link.ambiguous-target",
+      "target": "MyST",
+      "classification": "corpus",
+      "comment": "Defined more than once."
+    },
+    {
+      "kind": "link.ambiguous-target",
+      "target": "MyST Markdown",
+      "classification": "corpus",
+      "comment": "Defined more than once."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#config-page-download",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#deployment-comparison",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#directives_list",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#fig-altair-horsepower",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#figure-hover",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#frontmatter-before",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#frontmatter-before-pdf",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#img:mpl",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#in-page-computation-choose-branch",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#main-md",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#matrix",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#maxwell",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#my-exercise",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#my-fig",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#my-figure",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#my-figure-fruit",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#my-theorem",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#myst-xref-config",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#nfactorial",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#notebooks:cell-visibility",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#one-liner",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#proof-list",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#release:notes",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#render-typst",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#table-frontmatter",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#table-frontmatter-affiliations",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#tbl:data-cars",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#tbl:notebook-cell-tags",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#template-site-myst-book-theme",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "#toc-slugs",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "../blocks.md",
+      "classification": "corpus",
+      "comment": "The page lies in the same directory."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "/jtex",
+      "classification": "corpus",
+      "comment": "Not a page of the documentation; its own build is told to ignore it, too."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "/jtex/contribute-a-template",
+      "classification": "corpus",
+      "comment": "Not a page of the documentation; its own build is told to ignore it, too."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "/jtex/create-a-beamer-template",
+      "classification": "corpus",
+      "comment": "Not a page of the documentation; its own build is told to ignore it, too."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "/jtex/create-a-latex-template",
+      "classification": "corpus",
+      "comment": "Not a page of the documentation; its own build is told to ignore it, too."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "/robots.txt",
+      "classification": "corpus",
+      "comment": "Not a page of the documentation; its own build is told to ignore it, too."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "/sitemap.xml",
+      "classification": "corpus",
+      "comment": "Not a page of the documentation; its own build is told to ignore it, too."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "content/definition-lists",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "doi:10.4230/DAGMAN.1.1.41",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `doi:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "frontmatter#all-available-frontmatter-fields",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "frontmatter#in-a-myst-markdown-file",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "frontmatter#titles",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "frontmatter.md#available-frontmatter-fields",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "frontmatter.md#in-a-myst-yml-file",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "javascript-plugins.md#picsum-js-source",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "ror:03rmrcq20",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `ror:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "rrid:SCR_008394",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `rrid:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "wiki:Abstract_Syntax_Tree",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `wiki:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "wiki:Abstract_syntax_tree",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `wiki:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "wiki:Digital_object_identifier",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `wiki:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "wiki:Hovercraft",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `wiki:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "wiki:Hyperlink",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `wiki:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "wiki:Lines_on_the_Antiquity_of_Microbes",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `wiki:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "wiki:The_Big_Bang_Theory",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `wiki:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "wiki:Wikimedia_Foundation",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `wiki:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "wiki:big_bang",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `wiki:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "wiki:black_box",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `wiki:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "xref:jtex",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `xref:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "xref:jtex#template-yml",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `xref:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "xref:jupyterbook#content:references",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `xref:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "xref:jupyterbook#explain/sphinx",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `xref:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "xref:python#zipapp-specifying-the-interpreter",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `xref:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "xref:spec",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `xref:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "xref:spec#admonition",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `xref:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "xref:spec#association",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `xref:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "xref:spec#overview",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `xref:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "xref:spec#paragraph",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `xref:`."
+    },
+    {
+      "kind": "link.broken-markdown",
+      "target": "xref:spec/ast-primer",
+      "classification": "other-dialect",
+      "comment": "mystmd's own links to `xref:`."
+    },
+    {
+      "kind": "link.broken-numref",
+      "target": "my-exercise",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-numref",
+      "target": "my_label",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-ref",
+      "target": "my-exercise",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-ref",
+      "target": "my-solution",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-ref",
+      "target": "nfactorial-notitle-solution",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-ref",
+      "target": "nfactorial-solution",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "link.broken-ref",
+      "target": "table-pandoc-citations",
+      "classification": "other-dialect",
+      "comment": "Named by `:label:`, or the name of a page without its suffix, a heading by mystmd's rules, or a construct rinx does not have."
+    },
+    {
+      "kind": "math.invalid-latex",
+      "target": "\\LaTeX",
+      "classification": "rst-too",
+      "issue": 847
+    },
+    {
+      "kind": "math.invalid-latex",
+      "target": "\\dobs",
+      "classification": "other-dialect",
+      "comment": "A macro of the front matter's `math`."
+    },
+    {
+      "kind": "math.invalid-latex",
+      "target": "\\dpred",
+      "classification": "other-dialect",
+      "comment": "A macro of the front matter's `math`."
+    },
+    {
+      "kind": "table.data.row-cell-count",
+      "target": "list-table",
+      "classification": "other-dialect",
+      "comment": "docutils refuses such a table, too."
+    },
+    {
+      "kind": "table.directive.not-a-table",
+      "target": "table",
+      "classification": "other-dialect"
+    },
+    {
+      "kind": "target.duplicate-name",
+      "target": "download-role",
+      "classification": "corpus",
+      "comment": "Defined more than once."
+    },
+    {
+      "kind": "target.duplicate-name",
+      "target": "my-section",
+      "classification": "corpus",
+      "comment": "Defined more than once."
+    }
+  ]
+}

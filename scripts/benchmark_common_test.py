@@ -823,3 +823,124 @@ class TestMigrateCorpus:
 
         # When / Then
         assert benchmark_common.migrate_corpus(tmp_path / "rinx", tmp_path) is None
+
+
+class TestParseBuildWarnings:
+    def test_a_warning_line_becomes_a_whitelistable_entry(self) -> None:
+        # Given the one warning shape the worker emits
+        log = (
+            "INFO: Analyzed target //docs:site.\n"
+            "warning: docs/req.rst:28:4: entity.invalid-attribute-value: "
+            '`:approved:`: expected `true` or `false`, found "False"\n'
+        )
+
+        # When
+        entries = benchmark_common.parse_build_warnings(log)
+
+        # Then the code is the whitelist `kind` and the message its `target`;
+        # line and column are dropped, so text moving above a warning does not
+        # churn the whitelist
+        assert entries == [
+            {
+                "doc_path": "docs/req.rst",
+                "kind": "entity.invalid-attribute-value",
+                "target": '`:approved:`: expected `true` or `false`, found "False"',
+            }
+        ]
+
+    def test_the_same_warning_from_two_actions_is_counted_once(self) -> None:
+        # Given a document that is parsed and rendered in separate actions,
+        # each printing the same diagnostic
+        log = (
+            "warning: docs/a.rst:1:1: entity.unknown-target: `:req:` `R_1`\n"
+            "warning: docs/a.rst:1:1: entity.unknown-target: `:req:` `R_1`\n"
+        )
+
+        # When
+        entries = benchmark_common.parse_build_warnings(log)
+
+        # Then
+        assert len(entries) == 1
+
+    def test_ordinary_bazel_output_is_ignored(self) -> None:
+        # Given a log with no diagnostics in it
+        log = "INFO: Build completed successfully, 42 total actions\nERROR: nope\n"
+
+        # When
+        entries = benchmark_common.parse_build_warnings(log)
+
+        # Then
+        assert entries == []
+
+    def test_a_warning_in_an_included_file_and_one_without_a_position_are_read(self) -> None:
+        # Given
+        log = (
+            "warning: a.md:4:1 (included from docs/b.md): link.broken-ref: broken ref 'x'\n"
+            "warning: docs/c.md: toctree.orphan-document: not included\n"
+        )
+
+        # When
+        entries = benchmark_common.parse_build_warnings(log)
+
+        # Then
+        assert [(entry["doc_path"], entry["kind"]) for entry in entries] == [
+            ("a.md", "link.broken-ref"),
+            ("docs/c.md", "toctree.orphan-document"),
+        ]
+
+
+class TestBuildWarningOccurrences:
+    def test_each_place_counts_once(self) -> None:
+        # Given one warning at two places, the first of them printed twice
+        line = "warning: a.md:{}:1: link.broken-ref: broken ref 'x'\n"
+
+        # When
+        occurrences = benchmark_common.build_warning_occurrences(
+            line.format(1) + line.format(1) + line.format(2)
+        )
+
+        # Then
+        assert len(occurrences) == 2
+
+
+class TestCloneCommit:
+    def test_only_the_pinned_commit_and_the_paths_asked_for_are_fetched(
+        self, tmp_path: Path
+    ) -> None:
+        # Given a repository whose newest commit is not the pinned one
+        origin = tmp_path / "origin"
+        for name in ("docs/a.md", "packages/big.ts", "README.md"):
+            (origin / name).parent.mkdir(parents=True, exist_ok=True)
+            (origin / name).write_text("old")
+
+        def git(*args: str) -> str:
+            config = ["-c", "user.name=t", "-c", "user.email=t@example.org"]
+            command = ["git", "-C", str(origin), *config, *args]
+            return subprocess.run(command, check=True, capture_output=True, text=True).stdout
+
+        git("init", "--quiet")
+        git("add", ".")
+        git("commit", "--quiet", "-m", "one")
+        pinned = git("rev-parse", "HEAD").strip()
+        (origin / "docs/a.md").write_text("new")
+        git("commit", "--quiet", "-am", "two")
+        git("config", "uploadpack.allowAnySHA1InWant", "true")
+        git("config", "uploadpack.allowFilter", "true")
+        target = tmp_path / "clone"
+        target.mkdir()
+        (target / "stale").write_text("")
+
+        # When
+        cloned = benchmark_common.clone_commit(origin.as_uri(), pinned, target, ["docs"])
+
+        # Then
+        assert cloned
+        assert (target / "docs/a.md").read_text() == "old"
+        assert (target / "README.md").exists()
+        assert not (target / "packages").exists()
+        assert not (target / "stale").exists()
+
+    def test_a_commit_that_is_not_there_is_no_clone(self, tmp_path: Path) -> None:
+        # Given / When / Then
+        nowhere = (tmp_path / "nowhere").as_uri()
+        assert not benchmark_common.clone_commit(nowhere, "0" * 40, tmp_path / "clone")

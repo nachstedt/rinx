@@ -30,10 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14,
-  #15, #16, #17. Phase D is complete.
-- **Begun: #18.** The example project is there.
-- **Next: the feature pages of #18.**
+- **Done:** #1 to #20. Phases A to E are complete.
+- **Next: #21**, the language server.
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -322,7 +320,7 @@ The lowering and what follows it:
   test checks; `.md` in getting started and the
   rules page
 
-### 19. The decision records on the site ✅
+### 19. The decision records on the site ✅ (PR #835, PR #836 and PR #837)
 
 - `docs/decisions/` as a library with an `index.md`, in a new "Development"
   chapter; its links keep working on GitHub
@@ -330,13 +328,16 @@ The lowering and what follows it:
 - `docs/dev/` stays off the site
 - `CLAUDE.md` no longer says the records are not pages
 
-### 20. Benchmarks
+### 20. Benchmarks ✅
 
 - `scripts/benchmark_myst.py` on `benchmark_common.py`, with two pinned
   corpora: the documentation of MyST-Parser and of mystmd, its navigation
   generated from `myst.yml`
 - Supported and unsupported constructs by category, timings, stale whitelist
   entries; part of `benchmarks.yml` and the showcase page
+- For step 21: `rinx init` replaces `myst_parser_project` and `write_project`
+  in `scripts/myst_corpora.py`
+- For step 24: the two whitelists list every gap with its class and issue
 
 ---
 
