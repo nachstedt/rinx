@@ -133,6 +133,11 @@ name = "sphinx_tabs.tabs"
 directives = ["tabs", "tab", "group-tab", "code-tab"]
 
 [[extension]]
+name = "myst_parser"
+directives = ["figure-md"]
+roles = ["sub-ref"]
+
+[[extension]]
 name = "sphinx_copybutton"
 
 [[extension]]

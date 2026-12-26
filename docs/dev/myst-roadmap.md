@@ -31,7 +31,7 @@ A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
 - **Done:** #1 to #20. Phases A to E are complete.
-- **Next: #21**, the language server.
+- **Next: #21**, the language server: `rinx init` is left.
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -328,7 +328,7 @@ The lowering and what follows it:
 - `docs/dev/` stays off the site
 - `CLAUDE.md` no longer says the records are not pages
 
-### 20. Benchmarks ✅
+### 20. Benchmarks ✅ (PR #850 and PR #851)
 
 - `scripts/benchmark_myst.py` on `benchmark_common.py`, with two pinned
   corpora: the documentation of MyST-Parser and of mystmd, its navigation
@@ -343,7 +343,11 @@ The lowering and what follows it:
 
 ## F. Editors
 
-### 21. Language server: projects
+### 21. Language server: projects 🔶
+
+Done: everything about the server and the extension's list. Open: `rinx init`, with
+`migration/finding.rs`. The settings of `conf.py` are in the project's parse
+configuration, and `MystConfig::to_table` writes them.
 
 - `.md` documents in discovery, `lsp_manifest.json` and `lsp_parity.rs`
 - Each suffix in `source_suffix` maps to a format, and a document gets that

@@ -18,10 +18,12 @@ use std::process::{Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use rinx_parser::{myst_setting_names, refused_myst_setting_names};
 use rinx_pyconf::{BoundValue, Value, read_module};
 use serde::Deserialize;
 
 use super::conf_facts::MIGRATION_SETTINGS;
+use super::myst_conf::conf_name;
 use super::needs::conf_setting_names;
 
 /// The script a run executes: `python -c <script> <conf.py> <names>`.
@@ -35,7 +37,8 @@ pub const CONF_RUN_TIMEOUT: Duration = Duration::from_secs(20);
 /// How often a running `conf.py` is looked in on.
 const POLL_INTERVAL: Duration = Duration::from_millis(20);
 
-/// The settings the server reads from `conf.py` besides sphinx-needs' — the
+/// The settings the server reads from `conf.py` besides those of sphinx-needs
+/// and MyST-Parser — the
 /// ones [`super::sphinx_conf`]'s reader asks for.
 const READ_SETTINGS: &[&str] = &[
     "root_doc",
@@ -71,14 +74,17 @@ pub fn served_settings() -> Vec<String> {
         .iter()
         .map(|name| (*name).to_string())
         .chain(conf_setting_names().map(|(_, name)| name))
+        .chain(myst_setting_names().map(conf_name))
         .collect()
 }
 
-/// Every setting a run is asked for: each one the server reads, and each one
-/// a migration carries over.
+/// Every setting a run is asked for: each one the server reads, each one of
+/// MyST-Parser's it says that rinx does not have, and each one a migration
+/// carries over.
 #[must_use]
 pub fn conf_settings() -> Vec<String> {
     let mut names = served_settings();
+    names.extend(refused_myst_setting_names().map(conf_name));
     names.extend(MIGRATION_SETTINGS.iter().map(|name| (*name).to_string()));
     names
 }

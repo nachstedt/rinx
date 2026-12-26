@@ -15,8 +15,11 @@
 
 mod myst;
 
-pub use myst::{AddressConversion, AddressTab, AnchorDepth, Checkboxes, MystConfig};
-pub(crate) use myst::{Scope, Setting, SettingValue, read_settings};
+pub use myst::{
+    AddressConversion, AddressTab, AnchorDepth, Checkboxes, Fault, MystConfig, MystTable, Setting,
+    SettingValue, myst_setting_names, read_myst_settings, refused_myst_setting_names,
+};
+pub(crate) use myst::{Scope, read_settings};
 
 use std::collections::BTreeSet;
 use std::fmt;

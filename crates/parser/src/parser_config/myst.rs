@@ -13,10 +13,13 @@ mod refused;
 mod setting;
 mod settings;
 mod url_schemes;
+mod writing;
 
-pub(crate) use setting::{Setting, SettingValue};
+pub use setting::{Setting, SettingValue};
+pub use settings::Fault;
 pub(crate) use settings::{Scope, read_settings};
 pub use url_schemes::{AddressConversion, UrlSchemes};
+pub use writing::MystTable;
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -147,6 +150,33 @@ impl AnchorDepth {
     }
 }
 
+/// The names of the settings rinx has: what a `conf.py` may set, behind a
+/// `myst_`.
+pub fn myst_setting_names() -> impl Iterator<Item = &'static str> {
+    settings::READ.into_iter()
+}
+
+/// The names of the settings only MyST-Parser has, which [`read_myst_settings`]
+/// refuses whatever their value.
+pub fn refused_myst_setting_names() -> impl Iterator<Item = &'static str> {
+    refused::SETTINGS.iter().map(|(name, _)| *name)
+}
+
+/// How Markdown is read where `settings` are made, each a key without its
+/// `myst_`, its place and its value.
+///
+/// What is wrong, or refused by rinx, is returned with its place, and leaves
+/// its setting at the default, or its item out of a list. So a project of
+/// Sphinx is read as closely as it can be. A `rinx_parser.toml`, which is
+/// written for rinx, is refused as a whole instead.
+pub fn read_myst_settings<'k, P: Copy>(
+    settings: impl Iterator<Item = (&'k str, P, Setting<P>)>,
+) -> (MystConfig, Vec<Fault<P>>) {
+    let mut config = MystConfig::default();
+    let faults = read_settings(settings, Scope::Library, &mut config);
+    (config, faults)
+}
+
 /// Reads the `[myst]` table `table`.
 ///
 /// # Errors
@@ -154,14 +184,13 @@ impl AnchorDepth {
 /// One message per fault, each naming its key: one MyST-Parser does not have,
 /// one rinx does not, or a value of the wrong kind.
 pub(super) fn read_myst_config(table: &Table) -> Result<MystConfig, Vec<String>> {
-    let mut config = MystConfig::default();
     let settings = table.iter();
     let settings = settings.map(|(key, value)| (key.as_str(), (), Setting::from(value)));
-    let faults = read_settings(settings, Scope::Library, &mut config);
+    let (config, faults) = read_myst_settings(settings);
     if faults.is_empty() {
         Ok(config)
     } else {
-        Err(faults.into_iter().map(|fault| fault.message).collect())
+        Err(faults.iter().map(|fault| fault.message("myst.")).collect())
     }
 }
 
@@ -290,7 +319,7 @@ mod tests {
 
         // Then
         let expected = [
-            "`myst.all_links_external` takes `true` or `false`",
+            "`myst.all_links_external` is either true or false",
             "`myst.heading_anchor` is no setting of MyST-Parser",
             "`myst.heading_anchors` takes a number from 0 to 7",
             "`myst.heading_slug_func` takes one of \"docutils\", \"github\", \"gitlab\", since rinx runs no Python",
