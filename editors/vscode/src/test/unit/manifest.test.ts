@@ -2,6 +2,7 @@ import * as assert from 'assert';
 import * as fs from 'fs';
 import * as path from 'path';
 import { DOCUMENT_LANGUAGES, isDocumentLanguage } from '../../languages';
+import { PROJECT_MARKDOWN_KEY } from '../../projects';
 
 /** The extension's root, from out/test/unit where this test runs. */
 const root = path.resolve(__dirname, '../../..');
@@ -74,6 +75,22 @@ suite('Manifest Test Suite', () => {
         assert.strictEqual(menu?.group, 'navigation');
         const languages = [...String(menu?.when).matchAll(/\beditorLangId == (\w+)/g)].map((match) => match[1]);
         assert.deepStrictEqual(languages, DOCUMENT_LANGUAGES);
+    });
+
+    // VS Code has a Markdown preview of its own, whose icon and keys a README
+    // keeps for itself.
+    test('the manifest leaves Markdown outside a project to VS Code', () => {
+        // Given
+        const menu = readObjects('package.json', 'contributes', 'menus', 'editor/title')[0];
+
+        // When
+        const markdown = String(menu.when)
+            .split('||')
+            .find((clause) => clause.includes('editorLangId == markdown'));
+
+        // Then the icon asks for the file among the projects' own, and no key is bound
+        assert.ok(markdown?.includes(`resource in ${PROJECT_MARKDOWN_KEY}`), String(menu.when));
+        assert.strictEqual(readJson('package.json', 'contributes', 'keybindings'), undefined);
     });
 
     test('the manifest names the languages that languages.ts lists', () => {

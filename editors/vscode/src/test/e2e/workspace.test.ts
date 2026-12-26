@@ -40,10 +40,14 @@ suite('Workspace index (e2e)', () => {
         });
 
         // Then — every document of the folder and of its Sphinx project,
-        // whose `drafts/` its `conf.py` excludes
+        // whose `drafts/` its `conf.py` excludes and which alone reads Markdown
         const documents = fs
             .readdirSync(workspaceRoot(), { recursive: true, encoding: 'utf8' })
-            .filter((name) => name.endsWith('.rst') && !name.split(path.sep).includes('drafts'));
+            .filter(
+                (name) =>
+                    (name.endsWith('.rst') || (name.endsWith('.md') && name.split(path.sep)[0] === 'sphinx')) &&
+                    !name.split(path.sep).includes('drafts'),
+            );
         assert.strictEqual(status.documents, documents.length);
     });
 

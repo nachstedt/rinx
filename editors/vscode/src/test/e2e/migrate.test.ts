@@ -42,6 +42,7 @@ suite('Migration (e2e)', () => {
         assert.strictEqual(outcome?.kind, 'migrated');
         for (const file of WRITTEN) assert.ok(fs.existsSync(project(file)), `${file} is written`);
         const build = fs.readFileSync(project('BUILD.bazel'), 'utf8');
+        assert.match(build, /\["\*\*\/\*\.md", "\*\*\/\*\.rst"\]/);
         assert.match(build, /"drafts\/\*\*"/);
         assert.match(build, /images = \["logo\.svg"\]/);
         assert.match(build, /rst_prolog = "rst_prolog\.txt"/);
