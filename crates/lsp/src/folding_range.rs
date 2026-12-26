@@ -63,11 +63,26 @@ fn section_ranges(blocks: &[&SyntaxBlock], lines: &[&str]) -> Vec<FoldingRange> 
         close(&mut open, kept, end);
         if let BlockKind::Heading { level } = block.kind {
             // The line above the underline, or the only one.
-            open.open(level, block.lines.end.line.saturating_sub(2).max(first));
+            let title = block.lines.end.line.saturating_sub(2).max(first);
+            open.open(level, line_below_front_matter(blocks, lines, title));
         }
     }
     close(&mut open, 0, u32::try_from(lines.len()).unwrap_or(u32::MAX));
     ranges
+}
+
+/// `line`, or the first line below the front matter for one in it: the section of
+/// a `title:` there would cross the front matter's own range.
+fn line_below_front_matter(blocks: &[&SyntaxBlock], lines: &[&str], line: u32) -> u32 {
+    let front_matter = blocks.iter().find(|block| {
+        block.kind == BlockKind::Region
+            && block.lines.start.line == 1
+            && lines.first().is_some_and(|first| first.trim_end() == "---")
+    });
+    match front_matter {
+        Some(block) if line < block.lines.end.line => block.lines.end.line,
+        _ => line,
+    }
 }
 
 /// The 0-based index of the last non-blank line from `first` up to, not
@@ -212,6 +227,23 @@ mod tests {
                 (11, 13, None),
             ]
         );
+    }
+
+    #[test]
+    fn test_the_section_of_a_title_in_front_matter_folds_below_it() {
+        // Given
+        let text = "---\ntitle: T\n---\n\na\n\n# B\n\nb\n";
+        let ctx = rinx_parser::ParseCtx::default();
+        let syntax = rinx_parser::parse("a.md", text, &ctx).source_map.syntax;
+
+        // When
+        let found = folding_ranges(&syntax, text, None);
+
+        // Then — none crosses another
+        let found: Vec<(u32, u32)> = found.iter().map(|r| (r.start_line, r.end_line)).collect();
+        assert_eq!(found[0], (0, 2));
+        assert!(found[1..].iter().all(|(start, _)| *start > 2), "{found:?}");
+        assert!(found.len() > 1, "{found:?}");
     }
 
     #[test]

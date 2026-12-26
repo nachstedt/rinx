@@ -5,7 +5,7 @@
 - `position.rs` is the one place rinx's 1-based columns become the protocol's 0-based UTF-16/UTF-32 ones.
 - `strictness.rs` is the one place a diagnostic's severity is decided, keyed on `DiagnosticSubject`, never the message.
 - Completion in Markdown asks the parser what stands at the cursor (`completion/markdown/`): the line is finished in place and parsed below the text above it. Do not decide it from the characters alone. What completes in one format has a twin in `server/markdown_completion_tests.rs`.
-- A rename is offered only after each file it changes was parsed again and reads as before but for the name (`server/renames.rs`). A new place that writes a name gets a `NameForm`, not an exception there.
+- A rename is offered only after each file it changes was parsed again and reads as before but for the name (`server/renames.rs`), and each link of the project was resolved with the new texts and leads where it did (`project/index/link_change.rs`): ask that, not which kinds of things a name may clash with. A new place that writes a name gets a `NameForm`, not an exception there.
 - The server never touches the network. Inventories are fetched by the client on request, and only when it opts in.
 - Projects are discovered from the folder (a Sphinx `conf.py`, read without running it through `rinx_pyconf`) or from a Bazel site's `lsp_manifest.json`. Every feature reads the resulting `ProjectModel`.
 - The preview is a `rinx/preview` request rendered by the same call as the build's render action. The VS Code extension (`editors/vscode/`) only displays it; diagrams in the preview are drawn by `@plantuml/core` in the webview, never a JVM.

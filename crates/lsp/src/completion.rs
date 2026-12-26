@@ -40,9 +40,9 @@ pub use directive_items::{
 pub use file_items::file_items;
 pub use markdown::{
     Destination, DestinationContext, Opened, ProbedLink, embedded_rst, front_matter_at,
-    front_matter_items, identity_line, is_fence_closed, language_items, longer_fences_around,
-    markdown_role_insertion, openings, option_line, probed_link, scheme_items, substitution_items,
-    written_destination, written_value,
+    front_matter_items, identity_line, is_fence_closed, is_readable_name, language_items,
+    longer_fences_around, markdown_role_insertion, openings, option_line, probed_link,
+    scheme_items, substitution_items, written_destination, written_value,
 };
 pub use noqa_codes::{noqa_code_at, noqa_code_items};
 pub use role_name_context::{RoleNameContext, role_name_at};

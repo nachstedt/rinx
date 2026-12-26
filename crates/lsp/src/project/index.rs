@@ -38,22 +38,21 @@ use rinx_analyzer::{
     DocumentAnalysis, DocumentDiagnostics, RequiredDeclarations, build_project_index_from_analyses,
     required_declarations,
 };
-use rinx_ast::{
-    Diagnostic, Document, InlineNode, MarkdownLink, MarkdownTarget, Position, SourceMap,
-    find_named_document,
-};
+use rinx_ast::{Diagnostic, Document, Position, SourceMap, find_named_document};
 use rinx_index::{DefinitionKey, ExternalInventory, NameRange, ProjectIndex};
-use rinx_renderer::UseResolver;
 use rinx_renderer::config::SiteConfig;
 
 use super::constructs::{ConstructTally, DocumentConstructs};
 use super::discover::DiscoveredProject;
 use super::inventories::{Fetched, ProjectInventories};
 use super::model::{DEFAULT_ROOT_DOC, ProjectModel, ProjectSource};
-use super::references::{DocumentUses, Resolution, UseForm, UseSite, UseTarget, resolve_uses};
+use super::references::{DocumentUses, Resolution, UseSite, UseTarget, resolve_uses};
 use super::strictness::Strictness;
 use super::symbols::{DocumentSymbols, SymbolCandidate};
 use crate::files::reads_at_or_under;
+
+mod link_change;
+pub use link_change::{ChangedLink, LinkChange};
 
 /// The root document Sphinx falls back to when `index` is missing
 /// (`sphinx.config.check_master_doc`, its pre-2.0 default).
@@ -621,51 +620,6 @@ impl Project {
             .filter(|(used, _)| used == target)
             .map(|(_, site)| site.clone())
             .collect()
-    }
-
-    /// Whether `name`, which nothing of the project is called yet, already leads
-    /// a link of Markdown somewhere else than `target` from one of the documents
-    /// that link to it: to the heading with that slug, say.
-    pub fn is_name_of_another(&mut self, target: &UseTarget, name: &str) -> bool {
-        self.resolve_uses();
-        let Some(fold) = &self.fold else {
-            return false;
-        };
-        let is_link = |(used, site): &(UseTarget, UseSite)| {
-            used == target && matches!(site.form, UseForm::Link(_))
-        };
-        let linking: Vec<String> = self
-            .uses
-            .iter()
-            .filter(|(_, uses)| uses.iter().any(is_link))
-            .map(|(doc_path, _)| doc_path.clone())
-            .collect();
-        let definitions = self.definitions();
-        let line_of = |target: &UseTarget| {
-            let site = definitions.site(&target.doc_path, target.definition.as_ref()?)?;
-            Some((site.path, site.start.line))
-        };
-        // The title right below a label may well have its name.
-        let near = |found: &UseTarget| match (line_of(target), line_of(found)) {
-            (Some((path, label)), Some((other, title))) => {
-                path == other && title.checked_sub(label).is_some_and(|lines| lines <= 2)
-            }
-            _ => false,
-        };
-        let link = InlineNode::MarkdownLink(Box::new(MarkdownLink {
-            text: Vec::new(),
-            target: MarkdownTarget::Name(name.to_string()),
-            title: None,
-            classes: Vec::new(),
-            span: None,
-        }));
-        let config = self.site_config();
-        linking.iter().any(|doc_path| {
-            let schema = &self.model.settings.parse.schema;
-            let resolver = UseResolver::new(doc_path, &fold.index, &config, schema);
-            let found = resolver.target_of(&link);
-            found.is_some_and(|found| UseTarget::of(&found).is_none_or(|found| !near(&found)))
-        })
     }
 
     /// Resolves the uses of every document whose resolution is not kept, in

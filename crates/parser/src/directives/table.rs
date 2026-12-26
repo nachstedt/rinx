@@ -64,8 +64,9 @@ pub(in crate::directives) fn parse_table_directive(
     // Unlike list-table's rows (lowered from already-parsed nodes that carry
     // no position of their own), a wrapped table's cells are full nested
     // parses whose diagnostics must point at the right source line, which the
-    // content's own context does.
-    let mut body_nodes = invocation.content().parse(section_levels, diagnostics);
+    // content's own context does. A comment beside the table is a second block.
+    let content = invocation.content().without_suppression_sites();
+    let mut body_nodes = content.parse(section_levels, diagnostics);
     let is_table = |node: &Node| matches!(node, Node::Table { .. });
     let targets = take_targets_above(&mut body_nodes, ctx.format(), is_table);
     if let Some(rest) = take_wrapped_title(&mut body_nodes, invocation) {

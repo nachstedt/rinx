@@ -112,6 +112,21 @@ fn test_a_listed_comment_is_extended_and_eval_rst_has_its_own() {
 }
 
 #[test]
+fn test_a_comment_ends_its_line_as_the_file_does() {
+    // Given
+    let text = "# T\r\n\r\n[a](#no)\r\n";
+
+    // When
+    let (_, offered) = fixes("md_noqa_crlf", text, 2);
+
+    // Then
+    assert_eq!(
+        apply(text, &offered[0].1),
+        "# T\r\n\r\n% noqa: link.broken-markdown\r\n[a](#no)\r\n"
+    );
+}
+
+#[test]
 fn test_no_comment_is_offered_in_html() {
     // Given
     let text = "<div class=\"admonition\">\n<p>a</p>\n[a](#no)\n</div>\n";

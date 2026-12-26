@@ -221,6 +221,24 @@ fn test_markdown_completes_what_only_it_has() {
         (":::{ti¦", "tip", ":::{tip}\n$0\n:::"),
         ("```{ev¦", "eval-rst", "```{eval-rst}\n$0\n```"),
         ("```{no¦te} T\n```", "tip", "```{tip} T\n```"),
+        // A block that has its end keeps it, also when it was one of code.
+        ("```{¦}\na\n```\n\nb", "note", "```{note}\na\n```\n\nb"),
+        ("```{¦\na\n```\n\nb", "note", "```{note}\na\n```\n\nb"),
+        ("```{no¦}\n```", "note", "```{note}\n```"),
+        (
+            "```{¦}\n\n```python\na\n```",
+            "note",
+            "```{note}\n$0\n```\n\n```python\na\n```",
+        ),
+        // What follows a role that is not closed yet stays.
+        (
+            "{ref}`¦ and {ref}`install`",
+            "install",
+            "{ref}`install and {ref}`install`",
+        ),
+        ("{ref}`in¦ and `a`", "install", "{ref}`install and `a`"),
+        ("{ref}`in¦x y` and `a`", "install", "{ref}`install` and `a`"),
+        ("{ref}``in¦ `x``", "install", "{ref}``install``"),
         (
             "```{include} a\n:hea¦\n```",
             "heading-offset",
@@ -244,6 +262,11 @@ fn test_markdown_completes_what_only_it_has() {
             "[a](../guide.md#fi¦)",
             "../guide.md#first-steps",
             "[a](../guide.md#first-steps)",
+        ),
+        (
+            "[a](../guide.md#in¦)",
+            "../guide.md#install",
+            "[a](../guide.md#install)",
         ),
         (
             "## My part\n\n[a](#m¦)",
@@ -296,6 +319,51 @@ fn test_markdown_completes_what_only_it_has() {
 }
 
 #[test]
+fn test_a_label_no_link_can_name_is_offered_where_a_role_names_it() {
+    // Given
+    let mut server = server("markdown_unlinkable");
+    let label = "50% off";
+    handle_notification(
+        &mut server.1,
+        server.0.open("guide.md", "(50% off)=\n# G\n"),
+    );
+
+    for (marked, offered) in [
+        ("{ref}`5¦`", true),
+        ("[a](#5¦)", false),
+        ("[a](<#5¦>)", false),
+        ("<project:#5¦>", false),
+    ] {
+        // When
+        let items = items_in(&mut server, "sub/a.md", marked, None);
+
+        // Then
+        let found = items.iter().any(|item| item.label == label);
+        assert_eq!(found, offered, "{marked}");
+    }
+}
+
+#[test]
+fn test_a_space_opens_no_list_in_a_role() {
+    // Given
+    let mut server = server("markdown_space");
+    handle_notification(
+        &mut server.1,
+        server.0.open("guide.md", "(in stall)=\n# G\n"),
+    );
+    let asked = items_in(&mut server, "sub/a.md", "{ref}`in ¦`", None);
+    assert!(asked.iter().any(|item| item.label == "in stall"));
+
+    for marked in ["{ref}`in ¦`", "{ref}`T ¦<install>`", "{re ¦}", "{ref}`¦"] {
+        // When
+        let items = items_in(&mut server, "sub/a.md", marked, Some(" "));
+
+        // Then
+        assert_eq!(items, [], "{marked:?}");
+    }
+}
+
+#[test]
 fn test_nothing_pops_up_in_prose_or_where_markdown_reads_no_markup() {
     // Given
     let mut server = server("markdown_prose");
@@ -319,6 +387,10 @@ fn test_nothing_pops_up_in_prose_or_where_markdown_reads_no_markup() {
         ("% {¦", "{"),
         ("$$\n{¦\n$$", "{"),
         ("---\ntitle: ¦\n---", " "),
+        // An attribute list.
+        ("[x]{¦}", "{"),
+        ("![x](a.png){¦}", "{"),
+        ("`a`{¦", "{"),
     ];
 
     for (marked, trigger) in cases {

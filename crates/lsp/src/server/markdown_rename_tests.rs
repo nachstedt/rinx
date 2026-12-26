@@ -186,6 +186,43 @@ fn test_rename_of_an_equation_writes_only_what_its_label_can_be() {
 }
 
 #[test]
+fn test_rename_refuses_a_name_that_changes_the_markup_around_it() {
+    // Given — a `|` ends a cell of a table
+    let uses = "| a | b |\n|---|---|\n| {ref}`install` | c |\n";
+    let files = [("guide.md", "(install)=\n# Guide\n"), ("uses.md", uses)];
+
+    // When
+    let refusal = renamed("md_rename_markup", &files, "install", "a|b").expect_err("a refusal");
+
+    // Then
+    assert!(
+        refusal.contains("would not be read as a name in"),
+        "{refusal}"
+    );
+    assert!(refusal.contains("uses.md"), "{refusal}");
+}
+
+#[test]
+fn test_rename_refuses_a_name_no_link_can_write() {
+    // Given
+    let guide = ("guide.md", "(install)=\n# Guide\n");
+    let linked = [guide, ("uses.md", "[a](#install) {ref}`install`\n")];
+    let named = [guide, ("uses.md", "{ref}`install`\n")];
+
+    for new in ["50%", "a&amp;b", "%41", "&copy;"] {
+        // When
+        let refused = renamed("md_rename_unlinkable", &linked, "install", new);
+        let written = renamed("md_rename_unlinkable", &named, "install", new);
+
+        // Then
+        let refusal = refused.expect_err("a refusal");
+        assert!(refusal.contains("a link of Markdown"), "{refusal}");
+        let expected = format!("{{ref}}`{new}`\n");
+        assert_eq!(written.map(|texts| texts[1].clone()), Ok(expected));
+    }
+}
+
+#[test]
 fn test_rename_refuses_the_slug_of_a_heading_and_a_name_that_is_one() {
     // Given
     let guide = "# Guide\n\n(install)=\n## Installing\n\n## Other\n";
@@ -198,9 +235,10 @@ fn test_rename_refuses_the_slug_of_a_heading_and_a_name_that_is_one() {
     assert!(refusal.contains("give it a label"), "{refusal}");
     // `#other` leads to a heading of the page that has the link
     let taken = renamed("md_rename_slug", &files, "install", "other");
-    assert_eq!(
-        taken,
-        Err("'other' is already defined in this project".to_string())
+    let refusal = taken.expect_err("a refusal");
+    assert!(
+        refusal.contains("the heading 'Other' on line 1 of"),
+        "{refusal}"
     );
     // but the label's own heading may have its name.
     let own = renamed("md_rename_slug", &files, "install", "installing");

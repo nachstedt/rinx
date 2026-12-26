@@ -126,7 +126,8 @@ fn parse_rst_example(
     }
 
     let caption = parse_title_argument(invocation);
-    let content = invocation.content();
+    // A comment in the content would be shown with it.
+    let content = invocation.content().without_suppression_sites();
     let written = apply_dedent(&content, dedent);
     let emphasize_lines = resolve_emphasize_lines(
         emphasize_lines.as_ref(),

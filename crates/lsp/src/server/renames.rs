@@ -16,6 +16,7 @@ use lsp_types::{
     DocumentChangeOperation, DocumentChanges, OneOf, OptionalVersionedTextDocumentIdentifier,
     PrepareRenameResponse, TextDocumentEdit, TextEdit, Uri, WorkspaceEdit,
 };
+use rayon::prelude::*;
 use rinx_analyzer::DocumentAnalysis;
 use rinx_ast::{Position, Span, TargetName};
 use rinx_index::{NameRange, ProjectIndex};
@@ -23,9 +24,10 @@ use rinx_parser::PrefixParse;
 
 use super::projects::ProjectId;
 use super::state::{ServerState, file_text};
-use crate::diagnostics::parse_prefix;
+use crate::diagnostics::{parse_prefix, parse_source};
+use crate::documents::DocumentStore;
 use crate::position::to_lsp_range;
-use crate::project::{DefinitionLocation, UseForm, UseSite, UseTarget};
+use crate::project::{DefinitionLocation, IndexedDocument, LinkChange, Project, UseForm, UseSite};
 use crate::rename::{
     NamePlace, RenameRefusal, Renamed, definition_name_place, reads_as_before, use_name_place,
     with_new_name,
@@ -46,8 +48,6 @@ pub enum EditShape {
 /// Every place a rename would rewrite, found and checked.
 struct RenamePlan {
     renamed: Renamed,
-    /// The same, as the uses lead to it.
-    target: UseTarget,
     /// The file that defines it.
     definition: PathBuf,
     project: ProjectId,
@@ -149,15 +149,22 @@ impl ServerState {
                     pattern: mismatch.pattern,
                 })?;
         }
-        if new != plan.renamed && project.is_name_of_another(&plan.target, &new_name) {
-            return Err(RenameRefusal::Taken { name: new_name });
+        if !plan
+            .places
+            .iter()
+            .all(|placed| placed.place.can_hold(&new_name))
+        {
+            return Err(RenameRefusal::InvalidName {
+                name: new_name,
+                reason: "a link of Markdown that leads to it cannot write this name",
+            });
         }
-        let project = &*project;
         let mut places: BTreeMap<&Path, Vec<&NamePlace>> = BTreeMap::new();
         for placed in &plan.places {
             places.entry(&placed.path).or_default().push(&placed.place);
         }
         let mut edits: BTreeMap<PathBuf, Vec<TextEdit>> = BTreeMap::new();
+        let mut renamed_texts = BTreeMap::new();
         for (path, places) in places {
             let Some(text) = file_text(&self.documents, path) else {
                 return Err(RenameRefusal::Unreadable {
@@ -197,6 +204,18 @@ impl ServerState {
                 )
             });
             edits.insert(path.to_path_buf(), file_edits.collect());
+            renamed_texts.insert(path.to_path_buf(), renamed_text);
+        }
+        let changed = documents_with(project, &self.documents, renamed_texts);
+        let change = LinkChange {
+            old: &plan.renamed.key(),
+            new: &new.key(),
+        };
+        if let Some(link) = project.link_changed_by(changed, change) {
+            return Err(RenameRefusal::ChangesLink {
+                name: new_name,
+                link,
+            });
         }
         Ok(Some(self.workspace_edit(edits)))
     }
@@ -310,7 +329,6 @@ impl ServerState {
         places.dedup_by(|a, b| a.path == b.path && a.place == b.place);
         Ok(Some(RenamePlan {
             renamed,
-            target: target.clone(),
             definition: site.path,
             project: project_id,
             places,
@@ -360,6 +378,46 @@ impl ServerState {
             ..WorkspaceEdit::default()
         }
     }
+}
+
+/// The documents of `project` that `texts`, the new texts of some files, change,
+/// parsed with them: each that is one of the files or reads one. Every other
+/// file is as it is in `open` or on the disk.
+fn documents_with(
+    project: &Project,
+    open: &DocumentStore,
+    texts: BTreeMap<PathBuf, String>,
+) -> BTreeMap<String, IndexedDocument> {
+    let mut changed = BTreeSet::new();
+    let mut open = open.clone();
+    for (path, text) in texts {
+        changed.extend(project.doc_path_of(&path));
+        changed.extend(project.includers_of(&path));
+        if let Some(uri) = open.uri_of(&path).cloned().or_else(|| file_uri(&path)) {
+            open.open(uri, 0, text);
+        }
+    }
+    let parsed = |doc_path: String| {
+        let path = project.path_of(&doc_path);
+        let text = file_text(&open, &path)?;
+        let model = project.model();
+        let parsed = parse_source(
+            &file_uri(&path)?,
+            Some(&doc_path),
+            Some(&model.source_root),
+            &text,
+            model.parse_settings(Some(&doc_path)),
+            &open,
+        );
+        let indexed = IndexedDocument::of(
+            path,
+            &parsed.document,
+            &parsed.source_map,
+            parsed.reads.paths,
+        );
+        Some((doc_path, indexed))
+    };
+    changed.into_par_iter().filter_map(parsed).collect()
 }
 
 /// The file and the range that have the name used at `use_site`, in the file at

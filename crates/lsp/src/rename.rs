@@ -18,8 +18,8 @@ use rinx_ast::{
 };
 use rinx_index::{DefinitionKey, NameRange};
 
-use crate::completion::written_destination;
-use crate::project::{UseForm, relation_id_columns};
+use crate::completion::{is_readable_name, written_destination};
+use crate::project::{ChangedLink, UseForm, relation_id_columns};
 
 /// A definition a rename may rewrite: a label, an equation or an entity.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -168,6 +168,19 @@ pub enum NameForm {
 }
 
 impl NamePlace {
+    /// Whether a name written here as [`Self::replacement`] says is read as
+    /// `new`. A link reads `&amp;` and `%25` as something else, and has no other
+    /// way to write them.
+    #[must_use]
+    pub fn can_hold(&self, new: &str) -> bool {
+        match self.form {
+            NameForm::Plain | NameForm::BareReference => true,
+            NameForm::Destination { angled } | NameForm::BareDestination { angled } => {
+                is_readable_name(new, angled)
+            }
+        }
+    }
+
     /// What replaces the name here when the definition is renamed to `new`.
     #[must_use]
     pub fn replacement(&self, new: &str) -> String {
@@ -456,6 +469,8 @@ pub enum RenameRefusal {
     Unwritable { path: PathBuf, name: String },
     /// A new name the project already defines.
     Taken { name: String },
+    /// A new name with which a link would lead somewhere else than it does.
+    ChangesLink { name: String, link: ChangedLink },
     /// A new entity id its type's pattern refuses.
     IdPattern { id: String, pattern: String },
 }
@@ -512,6 +527,25 @@ impl fmt::Display for RenameRefusal {
                 path.display()
             ),
             Self::Taken { name } => write!(f, "'{name}' is already defined in this project"),
+            Self::ChangesLink { name, link } => {
+                let place = link.path.as_ref().map_or_else(
+                    || "what conf.py's rst_prolog or rst_epilog holds".to_string(),
+                    |path| format!("line {} of {}", link.line, path.display()),
+                );
+                match (&link.before, &link.after) {
+                    (Some(before), _) => write!(
+                        f,
+                        "with the name '{name}', the link to {before} on {place} would no longer \
+                         lead there"
+                    ),
+                    (None, after) => write!(
+                        f,
+                        "'{name}' is what a link on {place} names, which leads nowhere now and \
+                         would lead to {}",
+                        after.as_deref().unwrap_or("it")
+                    ),
+                }
+            }
             Self::IdPattern { id, pattern } => {
                 write!(f, "'{id}' does not match its type's id pattern '{pattern}'")
             }
