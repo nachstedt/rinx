@@ -675,7 +675,11 @@ incompatible ways.
   so builds stay identical across the directories they are published to.
 - `rinx init --from-sphinx <dir>` migrates a Sphinx project into a rinx build:
   its `BUILD.bazel`, `rinx.toml`, `entities.toml`, prolog and epilog files and
-  `MODULE.bazel` dependency. Editors offer the same as a source action.
+  `MODULE.bazel` dependency. Editors offer the same as a source action. A project
+  with MyST-Parser gets its `.md` files in `srcs`, the files that plain Markdown links
+  lead to in `downloads`, and its `myst_*` settings in `rinx_parser.toml`. A setting
+  that cannot be carried over is named with its line in `conf.py`, and documents
+  with another suffix than `.rst` or `.md` are named once for each suffix.
 - `rinx needs_schema` converts a sphinx-needs configuration (a
   `ubproject.toml` or `conf.py`'s `needs_*` settings) into an entity schema.
 - A language server, `rinx lsp`, for plain Sphinx projects (reading `conf.py`

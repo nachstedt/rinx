@@ -962,6 +962,9 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
    * - :ref:`reStructuredText in a Markdown page <markdown-includes>` (``{eval-rst}``)
      - ✅ ℹ️
      - - A substitution defined in one can be used there and in later ones.
+   * - ``{figure-md}``
+     - ❌
+     - - A figure made of Markdown. Use ``{figure}``.
    * - :ref:`Text from another file <markdown-includes>`
        (``{include}``), also of the other format
      - ✅ ℹ️
@@ -983,6 +986,10 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
        - The first line of a fence of backticks can hold no role, as it can hold
          no backtick. A fence of ``~~~`` can.
        - An unknown role is shown as you wrote it. Sphinx leaves its text out.
+   * - ``{sub-ref}``
+     - ❌
+     - - The value of a reStructuredText substitution. Use ``{{ name }}`` of the
+         extension ``substitution``.
    * - Comments that :doc:`suppress a diagnostic <features/problems/noqa>`
        (``% noqa: code``)
      - ✅
@@ -1031,8 +1038,8 @@ This is new. What is missing is reported, and shown on the page as you wrote it.
      - - Not in reStructuredText either.
    * - Markdown in the language server and the VS Code extension
      - 🔶
-     - - The server checks the documents of a ``rinx_library``. In a project
-         without Bazel it finds only ``.rst`` ones.
+     - - The server checks the documents of a ``rinx_library``, and those of a Sphinx
+         project with MyST-Parser.
        - The extension does not start for a Markdown file.
 
 The optional syntax, which :ref:`markdown-extensions` shows. The names are those of

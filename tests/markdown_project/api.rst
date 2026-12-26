@@ -1,0 +1,4 @@
+API
+===
+
+See :doc:`guide`.

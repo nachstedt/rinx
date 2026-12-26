@@ -71,6 +71,7 @@ pub use references::{UseForm, UseSite, UseTarget, relation_id_columns};
 pub use scan::{ScannedProject, scan_projects};
 #[cfg(test)]
 pub use scan::{parse_project_documents, scan_folder};
+pub use source_suffix::SourceSuffix;
 #[cfg(test)]
 pub use sphinx_conf::read_sphinx_conf;
 pub use strictness::{Judgement, Strictness};

@@ -294,16 +294,4 @@ mod tests {
             assert_eq!(config != MystConfig::default(), is_read, "{text}");
         }
     }
-
-    #[test]
-    fn test_a_migration_is_told_what_is_left_out() {
-        // Given / When
-        let reading = reading("myst_gfm_only = True\nmyst_heading_anchors = depth()");
-
-        // Then
-        let facts = reading.settings.conf_facts.expect("facts");
-        assert_eq!(facts.unread, ["myst_heading_anchors"]);
-        assert_eq!(facts.refused_myst.len(), 1);
-        assert!(facts.refused_myst[0].starts_with("`myst_gfm_only` is not supported by rinx"));
-    }
 }

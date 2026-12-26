@@ -5,9 +5,11 @@
 # a literalinclude, `rst_prolog`, `exclude_patterns` and sphinx-needs — into a
 # Bazel package that builds with no edit, publishes the documents Sphinx
 # would and only those, and refuses to run a second time over its own files.
+# tests/markdown_project, whose pages MyST-Parser reads, builds with no edit
+# too, with every link an error that leads nowhere.
 #
-# The copy is migrated inside this repository, whose MODULE.bazel is rinx's
-# own: init leaves it untouched, and the build shares the repository's cache.
+# The copies are migrated inside this repository, whose MODULE.bazel is rinx's
+# own: init leaves it untouched, and the builds share the repository's cache.
 
 set -euo pipefail
 
@@ -15,10 +17,12 @@ set -euo pipefail
 BAZEL=${BAZEL:-$(command -v bazel)}
 
 PACKAGE=tests/sphinx_project_migrated
-rm -rf "$PACKAGE"
+MARKDOWN=tests/markdown_project_migrated
+rm -rf "$PACKAGE" "$MARKDOWN"
 cp -r tests/sphinx_project "$PACKAGE"
+cp -r tests/markdown_project "$MARKDOWN"
 cleanup() {
-    rm -rf "$PACKAGE"
+    rm -rf "$PACKAGE" "$MARKDOWN"
 }
 trap cleanup EXIT
 
@@ -90,3 +94,57 @@ if ! grep -q 'refusing to overwrite' <<< "$OUTPUT"; then
     exit 1
 fi
 echo "SUCCESS: init refuses to overwrite what it wrote."
+
+echo "=== Migrating the Markdown project ==="
+REPORT=$("$RINX" init --from-sphinx "$MARKDOWN")
+if ! grep -q 'conf.py:14: `myst_footnote_transition` is not supported' <<< "$REPORT"; then
+    echo "ERROR: init does not name the setting rinx refuses, with its line:"
+    echo "$REPORT"
+    exit 1
+fi
+# The refused setting and the inventory: no word about the other extensions.
+if [ "$(grep -c '"kind"' <<< "$REPORT")" != 2 ]; then
+    echo "ERROR: init reports more than the two things it left out:"
+    echo "$REPORT"
+    exit 1
+fi
+sed -i 's/^    config = "rinx.toml",$/&\n    strict_links = True,/' "$MARKDOWN/BUILD.bazel"
+if ! OUTPUT=$($BAZEL build "//$MARKDOWN:site" 2>&1); then
+    echo "ERROR: the migrated Markdown project does not build:"
+    echo "$OUTPUT"
+    exit 1
+fi
+if grep -q 'WARNING.*\.md' <<< "$OUTPUT"; then
+    echo "ERROR: building the migrated Markdown project warns:"
+    echo "$OUTPUT"
+    exit 1
+fi
+OUT="$($BAZEL info bazel-bin 2>/dev/null)/$MARKDOWN/site_site_out"
+SITE="$OUT/$MARKDOWN"
+for page in index.html guide.html api.html; do
+    if [ ! -f "$SITE/$page" ]; then
+        echo "ERROR: the site has no $page."
+        exit 1
+    fi
+done
+for page in README.html parts/part.html; do
+    if [ -f "$SITE/$page" ]; then
+        echo "ERROR: the site publishes $page, which Sphinx excludes."
+        exit 1
+    fi
+done
+for text in 'Spliced in <em>from Markdown</em>' 'ANSWER' '<td>one</td>\|<th[^>]*>one\|one</p>' \
+    '_downloads/[^"]*notes\.txt' '_downloads/[^"]*a\.csv' \
+    '_images/[^"]*logo\.svg' '_images/[^"]*other\.svg'; do
+    if ! grep -q "$text" "$SITE/index.html"; then
+        echo "ERROR: index.html has nothing like $text."
+        exit 1
+    fi
+done
+for text in '<dl' 'the <em>Acme</em> press'; do
+    if ! grep -q "$text" "$SITE/guide.html"; then
+        echo "ERROR: guide.html has no $text, so the settings of conf.py did not reach it."
+        exit 1
+    fi
+done
+echo "SUCCESS: the Markdown project builds, with its files, settings and links."

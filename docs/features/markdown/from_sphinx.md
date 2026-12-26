@@ -1,8 +1,17 @@
 (markdown-from-sphinx)=
 # Coming from Sphinx
 
-The pages of a project with MyST-Parser stay as they are. What `conf.py` says about
-Markdown moves into a file for the library, for example `rinx_parser.toml`.
+The pages of a project with MyST-Parser stay as they are. In the directory with your
+`conf.py`, run:
+
+```bash
+rinx init --from-sphinx .
+```
+
+It writes the {ref}`build files <init-from-sphinx>`: a library with your `.md` and `.rst`
+documents and all files that they read, show or link to, and a `rinx_parser.toml` with
+what `conf.py` says about Markdown. What it cannot carry over, it names, with the line
+in `conf.py`. This page explains what it writes, and what is left for you.
 
 ## Settings
 
@@ -11,7 +20,7 @@ The names are the same, without `myst_` in front, and they stand under `[myst]`:
 | In `conf.py` | In rinx |
 | --- | --- |
 | `extensions = ["myst_parser"]` | Nothing. rinx reads `.md` files by itself. |
-| `source_suffix` | Nothing. The end of the name decides: `.rst` or `.md`. |
+| `source_suffix` | Nothing. The end of the name decides: `.rst` or `.md`. Rename files that end otherwise, such as `.txt`. |
 | `myst_enable_extensions = ["deflist"]` | `enable_extensions = ["deflist"]` |
 | `myst_heading_anchors = 3` | `heading_anchors = 3` |
 | `myst_substitutions = {"a": "b"}` | `[myst.substitutions]`, with a line `a = "b"` |
@@ -41,15 +50,12 @@ dmath_double_inline = true
 product = "the *Acme* press"
 ```
 
-`rinx init --from-sphinx` writes the {ref}`build files <init-from-sphinx>` of a project,
-but it does not know Markdown yet. Add the `.md` files to `srcs` and write this file
-yourself.
-
 The settings below `myst` in the front matter of a page need no change.
 
 ## Settings that rinx does not have
 
-They fail the build with the reason, so that you do not miss them:
+`rinx init` leaves them out and says so. In a `rinx_parser.toml`, they fail the build with
+the reason, so that you do not miss them:
 
 | In `conf.py` | Why not, or what instead |
 | --- | --- |
@@ -68,8 +74,8 @@ The extensions `fieldlist` and `section_ref` are refused as well.
 
 1. Remove the footnotes. rinx shows them as you wrote them, and reports each.
 2. Look for lists of fields, such as `:param x:`. rinx shows them as text.
-3. List the files that pages link to in `downloads`, those they show in `images`, and those
-   they include in `parse_data`.
+3. When a page names a new file later, add it to the library: one it links to in
+   `downloads`, one it shows in `images`, and one it includes in `parse_data`.
 4. Build. What is different is reported with the file and the line. {ref}`diagnostics`
    explains every code.
 5. Set `strict_links = True` on the site when no warning about a link is left.

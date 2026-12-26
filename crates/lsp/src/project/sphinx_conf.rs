@@ -84,13 +84,10 @@ fn read_conf(text: &str, executed: Option<&ConfValues>) -> ConfReading {
     let extensions = reader.strings("extensions").unwrap_or_default();
     let reads_markdown = reader.reads_markdown(&extensions);
     let (mut settings, needs) = reader.settings(&extensions, reads_markdown);
-    let mut facts = read_conf_facts(&module, executed.as_ref(), reads_markdown);
     if reads_markdown {
-        let (myst, refused) = reader.myst_config();
-        settings.parse.config.myst = myst;
-        facts.refused_myst = refused;
+        settings.parse.config.myst = reader.myst_config();
     }
-    settings.conf_facts = Some(facts);
+    settings.conf_facts = Some(read_conf_facts(&module, executed.as_ref()));
     let mut findings = reader.findings;
     // What a run found does not depend on what reading the text could see.
     if executed.is_none() {
@@ -419,10 +416,9 @@ impl<'a> Reader<'a> {
         parsers.any(|name| MARKDOWN_FILETYPES.contains(&name))
     }
 
-    /// How Markdown is read by what `conf.py` says in its `myst_*` settings,
-    /// and a sentence for each one that is refused or wrong, which is a finding
-    /// too.
-    fn myst_config(&mut self) -> (MystConfig, Vec<String>) {
+    /// How Markdown is read by what `conf.py` says in its `myst_*` settings.
+    /// Each one that is refused or wrong is a finding.
+    fn myst_config(&mut self) -> MystConfig {
         let mut settings = Vec::new();
         for name in myst_setting_names() {
             let conf_name = conf_name(name);
@@ -444,17 +440,14 @@ impl<'a> Reader<'a> {
             }
         }
         let (config, faults) = read_myst_settings(settings.into_iter());
-        let mut messages = Vec::new();
         for fault in faults {
-            let message = fault.message(MYST_PREFIX);
             self.findings.push(Diagnostic::new(
                 DiagnosticCode::ConfInvalidValue,
-                message.clone(),
+                fault.message(MYST_PREFIX),
                 to_span(fault.place),
             ));
-            messages.push(message);
         }
-        (config, messages)
+        config
     }
 
     fn boolean(&mut self, name: &str) -> Option<bool> {

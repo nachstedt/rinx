@@ -6,21 +6,26 @@
 //! those files, and no globbing heuristic stands between a document and the
 //! build that must find what it names.
 
-use std::collections::BTreeSet;
+use std::collections::btree_map::Entry;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use rinx_ast::Domain;
+use rinx_ast::{Domain, SourceFormat};
 use rinx_index::{SEARCH_PAGE, relative_doc_href};
 use rinx_parser::ParserConfig;
+use rinx_pyconf::{ModuleReading, read_module};
+use toml::{Table, Value};
 
 use super::build_file::{BuildFile, SiteSearch};
 use super::finding::MigrationFinding;
 use super::module_bazel::{MODULE_FILE, appended_dependency, depends_on_rinx, new_module};
-use super::package::{PackageListing, enclosing_module, is_rst, list_package, relative_to};
+use super::package::{PackageListing, enclosing_module, list_package, relative_to};
 use super::rinx_toml::SiteSettings;
-use super::srcs::srcs_excludes;
-use crate::project::{ConfFacts, ConvertedNeeds, PARSER_CONFIG_FILE, Project, ProjectSource};
+use super::srcs::{formats_of, srcs_excludes};
+use crate::project::{
+    ConfFacts, ConvertedNeeds, PARSER_CONFIG_FILE, Project, ProjectSource, SourceSuffix,
+};
 
 /// The build file a migration writes beside `conf.py`.
 const BUILD_FILE: &str = "BUILD.bazel";
@@ -84,9 +89,9 @@ impl MigrationPlan {
 }
 
 /// The `rinx_parser.toml` saying what `conf.py` itself sets of `config`, empty
-/// when that is the default.
-fn parser_config_text(config: &ParserConfig) -> String {
-    [
+/// when that is the default. `myst` is its `[myst]` table.
+fn parser_config_text(config: &ParserConfig, myst: Table) -> String {
+    let mut text: String = [
         ("smartquotes = false\n", config.smartquotes),
         (
             "add_function_parentheses = false\n",
@@ -95,7 +100,43 @@ fn parser_config_text(config: &ParserConfig) -> String {
     ]
     .into_iter()
     .filter_map(|(line, is_on)| (!is_on).then_some(line))
-    .collect()
+    .collect();
+    if !myst.is_empty() {
+        if !text.is_empty() {
+            text.push('\n');
+        }
+        let table = Table::from_iter([("myst".to_string(), Value::Table(myst))]);
+        text.push_str(&toml::to_string(&table).unwrap_or_default());
+    }
+    text
+}
+
+/// The line on which `module`, a `conf.py`, binds `setting`, counted from one.
+fn line_of(module: &ModuleReading, setting: &str) -> Option<u32> {
+    u32::try_from(module.binding(setting)?.target.start.line).ok()
+}
+
+/// What could not be read of the `conf.py` at `conf`, or is refused: `findings`,
+/// which the editor shows there, then each of `unread`, which only a migration
+/// asks for and `module` binds.
+fn conf_findings(
+    conf: &Path,
+    findings: &[rinx_ast::Diagnostic],
+    unread: &[String],
+    module: &ModuleReading,
+) -> Vec<MigrationFinding> {
+    let unread = unread
+        .iter()
+        .map(|setting| MigrationFinding::UnreadSetting {
+            setting: setting.clone(),
+            path: conf.to_path_buf(),
+            line: line_of(module, setting),
+        });
+    findings
+        .iter()
+        .filter_map(|finding| MigrationFinding::of_conf(conf, finding))
+        .chain(unread)
+        .collect()
 }
 
 /// The one of `documents`, each relative to `package`, that is written where
@@ -116,10 +157,15 @@ fn document_on_the_search_page<'a>(
 
 /// What migrating `project` writes, or `None` when it is no Sphinx project.
 pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Option<MigrationPlan> {
-    let ProjectSource::SphinxConf { .. } = project.model().source else {
+    let ProjectSource::SphinxConf { conf } = &project.model().source else {
         return None;
     };
-    let py_modules = !project.project_index().modules.is_empty();
+    let conf = conf.clone();
+    let index = project.project_index();
+    let py_modules = !index.modules.is_empty();
+    // The files that plain Markdown links lead to: such a link says nothing of
+    // whether it means a document or a file, which the index knows.
+    let linked_files = index.linked_files.clone();
     let root = project.root().to_path_buf();
     let settings = &project.model().settings;
     let facts = settings.conf_facts.clone().unwrap_or_default();
@@ -130,25 +176,26 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
         .and_then(|workspace| relative_to(&root, workspace))
         .unwrap_or_default();
     let listing = list_package(&root);
+    let (shown_in_conf, conf_text) = project.conf_findings();
+    let conf_module = read_module(conf_text);
     let mut planner = Planner {
         root: &root,
         listing: &listing,
-        findings: facts
-            .unread
-            .iter()
-            .map(|setting| MigrationFinding::UnreadSetting {
-                setting: setting.clone(),
-            })
-            .collect(),
+        findings: conf_findings(&conf, &shown_in_conf, &facts.unread, &conf_module),
+        docnames: BTreeMap::new(),
+        renamed: BTreeMap::new(),
     };
 
     let mut documents = BTreeSet::new();
     let mut reads = BTreeSet::new();
     let mut images = BTreeSet::new();
-    let mut downloads = BTreeSet::new();
+    let mut downloads: BTreeSet<PathBuf> =
+        linked_files.iter().map(|path| root.join(path)).collect();
     let mut diagrams = false;
     for indexed in project.indexed() {
-        if let Some(document) = planner.document(&indexed.path) {
+        if let Some(source) = project.model().source_suffix_of(&indexed.path)
+            && let Some(document) = planner.document(&indexed.path, source)
+        {
             documents.insert(document);
         }
         reads.extend(indexed.reads.iter().cloned());
@@ -163,6 +210,7 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
         diagrams |= indexed.required.diagrams;
     }
     reads.extend(options.parse_data.iter().cloned());
+    planner.report_renamed();
 
     let search = match document_on_the_search_page(&documents, &package) {
         Some(document) => {
@@ -173,7 +221,14 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
         }
         None => SiteSearch::On,
     };
-    let mut srcs_excludes = srcs_excludes(&listing.rst_files, &documents);
+    let formats = formats_of(&documents);
+    let candidates = listing
+        .source_files
+        .iter()
+        .filter(|file| SourceFormat::of_path(file).is_some_and(|format| formats.contains(&format)))
+        .cloned()
+        .collect();
+    let mut srcs_excludes = srcs_excludes(&candidates, &documents);
     srcs_excludes.extend(
         listing
             .linked_directories
@@ -207,7 +262,19 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
     let parse_config = if root.join(PARSER_CONFIG_FILE).is_file() {
         Some(PARSER_CONFIG_FILE.to_string())
     } else {
-        let text = parser_config_text(&settings.parse.config);
+        let myst = settings.parse.config.myst.to_table();
+        planner
+            .findings
+            .extend(
+                myst.left_out
+                    .into_iter()
+                    .map(|name| MigrationFinding::Substitution {
+                        name,
+                        path: conf.clone(),
+                        line: line_of(&conf_module, "myst_substitutions"),
+                    }),
+            );
+        let text = parser_config_text(&settings.parse.config, myst.table);
         (!text.is_empty())
             .then(|| create(PARSER_CONFIG_FILE, text))
             .flatten()
@@ -236,10 +303,12 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
                 .iter()
                 .map(|entry| MigrationFinding::Inventory {
                     name: entry.name.as_str().to_string(),
+                    base_url: entry.base_url.clone(),
                 }),
         );
 
     let build = BuildFile {
+        formats,
         srcs_excludes,
         parse_data: planner.declared(&reads),
         images: planner.declared(&images),
@@ -336,12 +405,17 @@ struct Planner<'a> {
     root: &'a Path,
     listing: &'a PackageListing,
     findings: Vec<MigrationFinding>,
+    /// The file that is each document so far, by its name without a suffix.
+    docnames: BTreeMap<String, PathBuf>,
+    /// The documents whose files the build knows under no format, by their
+    /// suffix and the one it has for them.
+    renamed: BTreeMap<(String, SourceFormat), Vec<PathBuf>>,
 }
 
 impl Planner<'_> {
-    /// The document at `path` as `srcs` holds it, or `None`, reported, when
-    /// the library cannot hold it.
-    fn document(&mut self, path: &Path) -> Option<String> {
+    /// The document at `path`, whose name ends as `source` says, as `srcs`
+    /// holds it, or `None`, reported, when the library cannot hold it.
+    fn document(&mut self, path: &Path, source: &SourceSuffix) -> Option<String> {
         let relative = relative_to(path, self.root)?;
         if self.listing.in_subpackage(&relative) {
             self.findings.push(MigrationFinding::InSubpackage {
@@ -349,13 +423,39 @@ impl Planner<'_> {
             });
             return None;
         }
-        if !is_rst(path) {
-            self.findings.push(MigrationFinding::NotReStructuredText {
-                path: path.to_path_buf(),
-            });
+        if SourceFormat::of_path(&relative) != Some(source.format) {
+            let suffix = (source.suffix.clone(), source.format);
+            let documents = self.renamed.entry(suffix).or_default();
+            documents.push(path.to_path_buf());
             return None;
         }
-        Some(relative)
+        // The documents come in the order of their names, as in Sphinx, which
+        // reads the first.
+        let docname = SourceFormat::docname(&relative).to_string();
+        match self.docnames.entry(docname) {
+            Entry::Occupied(used) => {
+                self.findings.push(MigrationFinding::SameDocument {
+                    path: path.to_path_buf(),
+                    used: used.get().clone(),
+                });
+                None
+            }
+            Entry::Vacant(place) => {
+                place.insert(path.to_path_buf());
+                Some(relative)
+            }
+        }
+    }
+
+    /// Reports the documents to rename, once for each suffix.
+    fn report_renamed(&mut self) {
+        for ((suffix, format), documents) in std::mem::take(&mut self.renamed) {
+            self.findings.push(MigrationFinding::UnsupportedSuffix {
+                suffix,
+                rename_to: format.suffix().to_string(),
+                documents,
+            });
+        }
     }
 
     /// Each of `paths`, absolute, as the library declares it — those it
@@ -400,11 +500,40 @@ mod tests {
         };
 
         // When / Then
-        assert_eq!(parser_config_text(&on), "");
+        assert_eq!(parser_config_text(&on, Table::new()), "");
         assert_eq!(
-            parser_config_text(&off),
+            parser_config_text(&off, Table::new()),
             "add_function_parentheses = false\n"
         );
+        assert_eq!(
+            parser_config_text(&off, "heading_anchors = 2".parse().unwrap()),
+            "add_function_parentheses = false\n\n[myst]\nheading_anchors = 2\n"
+        );
+    }
+
+    #[test]
+    fn test_conf_findings_name_the_line_of_what_only_a_migration_reads() {
+        // Given
+        let module = read_module("\nversion = find()\n");
+
+        // When
+        let findings = conf_findings(
+            Path::new("/x/conf.py"),
+            &[],
+            &["version".to_string(), "hidden".to_string()],
+            &module,
+        );
+
+        // Then — `hidden` came from running conf.py
+        let lines: Vec<Option<u32>> = findings
+            .iter()
+            .map(|finding| match finding {
+                MigrationFinding::UnreadSetting { line, .. } => *line,
+                other => panic!("{other:?}"),
+            })
+            .collect();
+        assert_eq!(lines, [Some(2), None]);
+        assert_eq!(line_of(&module, "hidden"), None);
     }
 
     #[test]
