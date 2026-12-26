@@ -15,6 +15,7 @@ use minijinja::value::{Rest, ValueKind, ValueOrKwargs};
 use minijinja::{Environment, Error, ErrorKind, State, UndefinedBehavior, Value, filters};
 use minijinja_contrib::pycompat;
 
+use crate::format_keys::{check_format_method, format_filter};
 use crate::limits::{BYTES_PER_FUEL, charge_contents};
 
 /// The most bytes that a value may have on the way to the page.
@@ -41,6 +42,7 @@ pub(crate) fn expression_environment() -> Environment<'static> {
     environment.remove_global("debug");
     environment.set_unknown_method_callback(|state, value, method, arguments| {
         if let ("format", Some(text)) = (method, value.as_str()) {
+            check_format_method(text)?;
             charge_fields(state, text.matches('{').count(), arguments)?;
             state.consume_fuel(widths_in(text) / BYTES_PER_FUEL)?;
         }
@@ -72,7 +74,7 @@ pub(crate) fn expression_environment() -> Environment<'static> {
             let fields = text.as_str().map_or(0, |text| text.matches('%').count());
             let values = arguments.0.clone().into_iter().map(Value::from);
             charge_fields(state, fields, &values.collect::<Vec<_>>())?;
-            filters::format(state, &text, arguments)
+            format_filter(state, &text, arguments)
         },
     );
     environment
@@ -273,6 +275,34 @@ mod tests {
         assert!(evaluate("'a'|nope").is_err_and(|it| it.contains("nope")));
         assert!(evaluate("'a'.nope()").is_err());
         assert!(evaluate("debug()").is_err());
+    }
+
+    #[test]
+    fn test_a_key_to_format_that_is_not_ascii_is_refused() {
+        for expression in [
+            "'Ubbbbb{gt[é'.format('a')",
+            "'{a[é]}'.format(a={'é': 1})",
+            "'%(é)s'|format(a=1)",
+            "['%(é)s']|map('format', 1)|list",
+        ] {
+            // Given / When
+            let found = evaluate(expression);
+
+            // Then
+            let message = found.expect_err(expression);
+            assert!(message.contains("the key 'é"), "{expression}: {message}");
+        }
+        for (expression, expected) in [
+            ("'é {a[k]:é>3} [é]'.format(a={'k': 'u'})", "é ééu [é]"),
+            ("'é %(k)s (é)'|format(k='ü')", "é ü (é)"),
+        ] {
+            // Given / When / Then
+            assert_eq!(
+                evaluate(expression).as_deref(),
+                Ok(expected),
+                "{expression}"
+            );
+        }
     }
 
     #[test]
