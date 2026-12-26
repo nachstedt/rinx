@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math — rinx</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../version_switcher.js"></script>
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="../index.html">Features</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Features"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="../text/index.html">Text</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../tables/index.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../code/index.html">Code</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="index.html">Images, diagrams and formulas</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Images, diagrams and formulas"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="images.html">Images</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="figures.html">Figures</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="math.html">Math</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Math"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="math.html#options">Options</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="math.html#numbered-equations">Numbered equations</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="math.html#several-lines">Several lines</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="math.html#cases-matrices-and-other-environments">Cases, matrices and other environments</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="math.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="downloads.html">Downloads</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../links/index.html">Links and references</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../boxes/index.html">Boxes and buttons</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../structure/index.html">Structure</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../domains/index.html">Describing code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../problems/index.html">When something is wrong</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../search.html">Search</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="diagrams.html">&larr; Diagrams</a>
+        <a class="next" href="downloads.html">Downloads &rarr;</a>
+      </nav>
+      
+      <h1 id="math">Math</h1>
+<p>Write formulas in LaTeX, in a sentence with <code>:math:</code> or on a line of their own
+with <code>.. math::</code>.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">An apple of radius <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>math<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>r<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> has this volume:</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> math<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   V = \frac{4}{3} \pi r^3</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>An apple of radius <span class="math notranslate nohighlight"><math><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></span> has this volume:</p>
+<div class="math notranslate nohighlight">
+<math display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">V = \frac{4}{3} \pi r^3</annotation></semantics></math>
+</div>
+</div>
+</div>
+<p>The build turns them into <a href="https://www.w3.org/TR/mathml-core/">MathML</a>, which
+browsers show without a script. LaTeX that it cannot read is a warning.</p>
+<h2 id="options">Options</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 25.00%" />
+<col style="width: 75.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Option</p>
+</th>
+<th><p>Effect</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>:label:</code>, <code>:name:</code></p>
+</td>
+<td><p>Numbers the equation, and lets you refer to it.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:nowrap:</code>, <code>:no-wrap:</code></p>
+</td>
+<td><p>You write the environment around the equation yourself.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:class:</code></p>
+</td>
+<td><p>CSS classes for the equation.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="numbered-equations">Numbered equations</h2>
+<p><code>:eq:</code> links to an equation by its number, also from other pages. The numbers
+start anew on each page:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> math<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>label<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> baskets</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   b = t \cdot \<span class="hl-meta hl-link hl-reference"><span class="hl-string hl-other hl-link hl-title hl-restructuredtext">sum</span><span class="hl-punctuation hl-definition hl-link hl-restructuredtext">_</span></span>{k=1}^{n} a_k</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">With more trees <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>math<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>t<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>, <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>eq<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>baskets<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> gives more baskets.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="math notranslate nohighlight" id="equation-baskets">
+<span class="eqno">(1)<a class="headerlink" href="#equation-baskets" title="Permalink to this equation">¶</a></span><math display="block"><semantics><mrow><mi>b</mi><mo>=</mo><mi>t</mi><mo lspace="0.2222em" rspace="0.2222em">⋅</mo><munderover><mo lspace="0">∑</mo><mrow><mi>k</mi><mo lspace="0" rspace="0">=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>a</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">b = t \cdot \sum_{k=1}^{n} a_k</annotation></semantics></math>
+</div>
+<p>With more trees <span class="math notranslate nohighlight"><math><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></span>, <a class="reference internal" href="math.html#equation-baskets"><span class="eqno">(1)</span></a> gives more baskets.</p>
+</div>
+</div>
+<h2 id="several-lines">Several lines</h2>
+<p><code>\\</code> starts a new line, and <code>&amp;</code> marks what stands below each other. A blank
+line starts another equation, aligned with the first:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> math<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   (a + p)^2 &amp;= (a + p)(a + p) \\</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">             &amp;= a^2 + 2ap + p^2</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> math<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   c = 6b</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   g = 4c</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="math notranslate nohighlight">
+<math display="block"><semantics><mtable displaystyle="true" scriptlevel="0"><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>p</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>p</mi><mo stretchy="false">)</mo></mtd></mtr><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mi>p</mi><mo>+</mo><msup><mi>p</mi><mn>2</mn></msup></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}(a + p)^2 &amp;= (a + p)(a + p) \\
+          &amp;= a^2 + 2ap + p^2\end{aligned}</annotation></semantics></math>
+</div>
+<div class="math notranslate nohighlight">
+<math display="block"><semantics><mtable displaystyle="true" scriptlevel="0"><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mi>c</mi><mo>=</mo><mn>6</mn><mi>b</mi></mtd></mtr><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mi>g</mi><mo>=</mo><mn>4</mn><mi>c</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}c = 6b\\g = 4c\end{aligned}</annotation></semantics></math>
+</div>
+</div>
+</div>
+<p>A short equation fits behind the directive:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> math<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> 6 \cdot 12 = 72</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="math notranslate nohighlight">
+<math display="block"><semantics><mrow><mn>6</mn><mo lspace="0.2222em" rspace="0.2222em">⋅</mo><mn>12</mn><mo>=</mo><mn>72</mn></mrow><annotation encoding="application/x-tex">6 \cdot 12 = 72</annotation></semantics></math>
+</div>
+</div>
+</div>
+<h2 id="cases-matrices-and-other-environments">Cases, matrices and other environments</h2>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> math<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   \operatorname{taste}(m) = \begin{cases}</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">     \text{sour}  &amp; m &lt; 10 \\</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">     \text{sweet} &amp; m \geq 10</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   \end{cases}</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> math<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="math notranslate nohighlight">
+<math display="block"><semantics><mtable displaystyle="true" scriptlevel="0"><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mrow><mrow><mspace/><mi>taste</mi></mrow><mo>&ApplyFunction;</mo><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mo>{</mo><mtable displaystyle="false" scriptlevel="0"><mtr><mtd style="text-align: left;justify-items: start;padding-right: 0;"><mtext>sour</mtext></mtd><mtd style="text-align: left;justify-items: start;padding-right: 0;padding-left:1em;"><mi>m</mi><mo>&lt;</mo><mn>10</mn></mtd></mtr><mtr><mtd style="text-align: left;justify-items: start;padding-right: 0;"><mtext>sweet</mtext></mtd><mtd style="text-align: left;justify-items: start;padding-right: 0;padding-left:1em;"><mi>m</mi><mo>≥</mo><mn>10</mn></mtd></mtr></mtable><mo>⁣</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\operatorname{taste}(m) = \begin{cases}
+  \text{sour}  &amp; m &lt; 10 \\
+  \text{sweet} &amp; m \geq 10
+\end{cases}\end{aligned}</annotation></semantics></math>
+</div>
+<div class="math notranslate nohighlight">
+<math display="block"><semantics><mtable displaystyle="true" scriptlevel="0"><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mrow><mo>(</mo><mtable displaystyle="false" scriptlevel="0"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}\end{aligned}</annotation></semantics></math>
+</div>
+</div>
+</div>
+<p>An equation with several lines gets the environment <code>aligned</code> around it.
+<code>:nowrap:</code> leaves that out, so that you can write another:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> math<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>nowrap<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   \begin{align}</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   x + y &amp;= 10 \\</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   x - y &amp;= 2</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   \end{align}</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="math notranslate nohighlight">
+<math display="block"><semantics><mtable displaystyle="true" scriptlevel="0" style="width: 100%"><mtr><mtd style="width: 50%"></mtd><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mi>x</mi><mo>+</mo><mi>y</mi></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><mn>10</mn></mtd><mtd style="width: 50%;text-align: right;justify-items: end;"><mtext>(1)</mtext></mtd></mtr><mtr><mtd style="width: 50%"></mtd><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mi>x</mi><mo>−</mo><mi>y</mi></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><mn>2</mn></mtd><mtd style="width: 50%;text-align: right;justify-items: end;"><mtext>(2)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align}
+x + y &amp;= 10 \\
+x - y &amp;= 2
+\end{align}</annotation></semantics></math>
+</div>
+</div>
+</div>
+<p>Without a <code>:label:</code>, <code>align</code> numbers its lines itself, starting at 1 in each
+directive. With one, the equation has a single number, the one <code>:eq:</code> shows.</p>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
+<ul>
+<li><p>No script is loaded, neither MathJax nor another one. For brackets that grow
+with their content, the reader’s computer needs a font for math.</p>
+</li>
+<li><p>Several lines are wrapped in <code>aligned</code>, not in <code>split</code>. They look the
+same.</p>
+</li>
+<li><p>An equation with <code>:label:</code> and <code>:nowrap:</code> shows its number. In Sphinx only
+<code>:eq:</code> does.</p>
+</li>
+<li><p><code>math_number_all</code> and <code>math_numfig</code> are not supported.</p>
+</li>
+<li><p><code>:math:numref:</code> is not supported. <code>:eq:</code> does the same.</p>
+</li>
+<li><p>Two labels that differ only in punctuation, such as <code>a_b</code> and <code>a b</code>, get
+different anchors.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="diagrams.html">&larr; Diagrams</a>
+        <a class="next" href="downloads.html">Downloads &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
