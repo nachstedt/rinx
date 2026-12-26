@@ -10,8 +10,8 @@ rinx init --from-sphinx .
 
 It writes the {ref}`build files <init-from-sphinx>`: a library with your `.md` and `.rst`
 documents and all files that they read, show or link to, and a `rinx_parser.toml` with
-what `conf.py` says about Markdown. What it cannot carry over, it names, with the line
-in `conf.py`. This page explains what it writes, and what is left for you.
+what `conf.py` says about Markdown. It names what `conf.py` says about Markdown that
+it cannot carry over, with the line. This page explains what it writes, and what is left for you.
 
 ## Settings
 
