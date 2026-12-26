@@ -55,15 +55,29 @@
 //!   substitutes by default.
 //! - **Templates resolve by the name written**, globally: two files that
 //!   write the same include name mean the same template.
+//!
+//! # Expressions
+//!
+//! A substitution of `MyST` is no template: it is one expression, whose value
+//! the parser reads as Markdown. [`ExpressionEvaluator`] gives that value, as
+//! the text Python has for it. What an expression can take is bounded, see
+//! `expression_limits`.
 
 mod error;
+mod expression;
+mod expression_limits;
 mod limits;
 mod loader;
 mod marker;
+mod moment;
+mod python_text;
 mod render;
 mod scan;
 
 pub use error::{TemplateError, TemplateErrorKind};
+pub use expression::{EvaluatedExpression, ExpressionEvaluator, PageFacts, TemplateValue};
 pub use loader::{LoadedTemplate, RejectTemplates, TemplateLoader};
 pub use marker::{ColumnMap, SourceLine};
+pub use moment::{Moment, TimeOfDay};
+pub use python_text::python_float;
 pub use render::{RenderedSource, render_source};
