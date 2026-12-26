@@ -26,10 +26,20 @@ WHAT names what is waited for in the failure."
       (accept-process-output nil 0.1))
     (or value (ert-fail (format "timed out waiting for %s" what)))))
 
+;; The usual markdown-mode is a package, which this session has not: one of the
+;; same name stands in, as only its name and its hook matter here.
+(unless (fboundp 'markdown-mode)
+  (define-derived-mode markdown-mode text-mode "Markdown")
+  (add-to-list 'auto-mode-alist '("\\.md\\'" . markdown-mode)))
+
 (defun rinx-test--index ()
   "The fixture's index.rst, visited, with Eglot connected to rinx."
+  (rinx-test--page "index.rst"))
+
+(defun rinx-test--page (file)
+  "The fixture's FILE, visited, with Eglot connected to rinx."
   (let ((buffer (find-file-noselect
-                 (expand-file-name "index.rst" (getenv "RINX_TEST_WORKSPACE")))))
+                 (expand-file-name file (getenv "RINX_TEST_WORKSPACE")))))
     (with-current-buffer buffer
       ;; `eglot-ensure' connects after the next command, and a batch session
       ;; runs none: run the hook it waits on.
@@ -230,5 +240,27 @@ The workspace scan may still be running when it is first asked."
                                (equal (plist-get range :endLine) 5)))
                         folds))
       (should (equal (seq-take (plist-get tokens :data) 5) [3 3 9 0 0])))))
+
+;; A Markdown page of the project is served by the server of the others.
+(ert-deftest rinx-eglot-reads-markdown-in-a-sphinx-project ()
+  (let ((server (with-current-buffer (rinx-test--index) (eglot-current-server))))
+    (with-current-buffer (rinx-test--page "guide.md")
+      (should (eq (eglot-current-server) server))
+      (let* ((diagnostics (rinx-test--wait "diagnostics"
+                                           (lambda () (flymake-start) (flymake-diagnostics))))
+             (unknown (car (seq-filter #'rinx-test--unknown-directive-p diagnostics)))
+             (completion (rinx-test--request :textDocument/completion (rinx-test--at 7 10)))
+             (items (if (vectorp completion) completion (plist-get completion :items))))
+        (should (= (line-number-at-pos (flymake-diagnostic-beg unknown)) 10))
+        (should (seq-some (lambda (item) (equal (plist-get item :label) "install"))
+                          items))))))
+
+(ert-deftest rinx-eglot-leaves-a-readme-outside-a-sphinx-project ()
+  (with-current-buffer
+      (find-file-noselect (expand-file-name "../README.md" (getenv "RINX_TEST_WORKSPACE")))
+    (run-hooks 'post-command-hook)
+    (should (derived-mode-p 'markdown-mode))
+    (should-not (local-variable-p 'eglot-server-programs))
+    (should-not (eglot-current-server))))
 
 ;;; rinx-eglot-test.el ends here

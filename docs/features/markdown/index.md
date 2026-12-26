@@ -42,6 +42,9 @@ rinx_library(
 
 There is nothing to install and no extension to turn on.
 
+{ref}`VS Code <vscode-markdown>` and {ref}`other editors <editors-markdown>` show problems,
+complete names and, in VS Code, preview the page while you write.
+
 ## Together with reStructuredText
 
 Pages of both formats can stand in the same library, and link to each other. In a

@@ -1,8 +1,14 @@
--- rinx's language server for reStructuredText, in Neovim 0.11 or later.
+-- rinx's language server for reStructuredText and MyST Markdown, in Neovim 0.11 or later.
 vim.lsp.config('rinx', {
   cmd = { 'rinx', 'lsp' },
-  filetypes = { 'rst' },
-  root_markers = { 'conf.py', 'MODULE.bazel', '.git' },
+  filetypes = { 'rst', 'markdown' },
+  root_dir = function(buffer, start)
+    local sphinx = vim.fs.root(buffer, 'conf.py')
+    -- Markdown outside a Sphinx project, such as a README, starts no server.
+    if sphinx or vim.bo[buffer].filetype == 'rst' then
+      start(sphinx or vim.fs.root(buffer, { 'MODULE.bazel', '.git' }))
+    end
+  end,
 })
 vim.lsp.enable('rinx')
 

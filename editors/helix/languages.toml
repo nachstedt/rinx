@@ -1,4 +1,4 @@
-# rinx's language server for reStructuredText, in Helix.
+# rinx's language server for reStructuredText and MyST Markdown, in Helix.
 [language-server.rinx]
 command = "rinx"
 args = ["lsp"]
@@ -6,4 +6,10 @@ args = ["lsp"]
 [[language]]
 name = "rst"
 language-servers = ["rinx"]
+roots = ["conf.py", "MODULE.bazel"]
+
+# Beside the servers Helix has for Markdown; it skips those not installed.
+[[language]]
+name = "markdown"
+language-servers = ["rinx", "marksman", "markdown-oxide"]
 roots = ["conf.py", "MODULE.bazel"]
