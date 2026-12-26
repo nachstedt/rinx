@@ -71,9 +71,10 @@ incompatible ways.
   value in the front matter. In both formats a label may be renamed to a name with
   a colon, and a rename is refused that would make the text read differently or any
   link of the project lead somewhere else than before.
-- The VS Code extension takes the Markdown of a project, with preview and scroll sync.
-  A README and any other Markdown outside a project stays as it was: it starts no server
-  and has no rinx preview.
+- The VS Code extension and the configurations for Neovim, Emacs and Helix take the
+  Markdown of a project, with preview and scroll sync in VS Code. A README and any other
+  Markdown outside a project stays as it was: it starts no server in VS Code, Neovim and
+  Emacs, and has no rinx preview.
 - `language` in `rinx.toml`, Sphinx's setting of that name: the `lang` of every
   page, also given to templates, and the language whose word forms the search
   knows. `rinx init --from-sphinx` and the language server take it from

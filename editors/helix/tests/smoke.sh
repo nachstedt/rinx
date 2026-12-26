@@ -2,7 +2,7 @@
 # Smoke test of `rinx lsp` in Helix, configured by the languages.toml
 # docs/editors.rst shows. Helix has no scripting interface, so this checks
 # what can be seen from outside: that `hx --health` finds the server for
-# reStructuredText, and that a real session — Helix in a detached tmux — gets
+# reStructuredText and Markdown, and that a real session — Helix in a detached tmux — gets
 # the server's diagnostics and its quick fix, read from Helix's own log.
 # Hover, definition and completion are checked by hand.
 #
@@ -20,10 +20,12 @@ fail() {
 }
 
 # Coloured even into a pipe, so the escapes are stripped before matching.
-health=$(hx --health rst | sed 's/\x1b\[[0-9;]*m//g')
-echo "$health"
-grep -q '✓ rinx' <<<"$health" || fail "hx --health finds no rinx for rst"
-echo "ok: hx --health finds rinx for rst"
+for language in rst markdown; do
+  health=$(hx --health "$language" | sed 's/\x1b\[[0-9;]*m//g')
+  echo "$health"
+  grep -q '✓ rinx' <<<"$health" || fail "hx --health finds no rinx for $language"
+  echo "ok: hx --health finds rinx for $language"
+done
 
 # A socket of its own, so the session neither joins nor disturbs a tmux server
 # the user runs, and inherits this environment's PATH and XDG directories.
@@ -59,6 +61,18 @@ echo "ok: Helix is offered the noqa quick fix"
 # the two into Alt-colon.
 tmux -L "$socket" send-keys Escape
 sleep 0.5
+
+# The same session shows a Markdown page of the project.
+tmux -L "$socket" send-keys ':open guide.md' Enter
+deadline=$((SECONDS + 20))
+until grep 'publishDiagnostics' "$log" 2>/dev/null | grep 'guide\.md' | grep -q 'directive.unknown'; do
+  if ((SECONDS >= deadline)); then
+    cat "$log" >&2 || true
+    fail "Helix shows no directive.unknown in Markdown within 20 s"
+  fi
+  sleep 0.2
+done
+echo "ok: Helix receives the diagnostic of a Markdown page"
 
 # Back in normal mode. No Escape right before: tmux would join it and the
 # colon into Alt-colon.

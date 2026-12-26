@@ -23,6 +23,8 @@ trap 'rm -rf "$scratch"' EXIT
 workspace=$scratch/workspace
 mkdir "$workspace"
 cp -R "$here/test-fixtures/workspace/." "$workspace"
+# Markdown that no project holds.
+echo '# Not a page' >"$scratch/README.md"
 for dir in config data state cache; do mkdir "$scratch/$dir"; done
 export XDG_CONFIG_HOME=$scratch/config XDG_DATA_HOME=$scratch/data
 export XDG_STATE_HOME=$scratch/state XDG_CACHE_HOME=$scratch/cache

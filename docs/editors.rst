@@ -5,7 +5,16 @@ Other editors
 
 The language server is the ``rinx`` binary itself, run as ``rinx lsp``. It speaks the Language Server Protocol over standard input and output, so any editor with a language client can use it. The :ref:`VS Code extension <vscode>` is one such client. This page configures three others: Neovim, Helix and Emacs.
 
-Each configuration below is a file in the repository, under ``editors/``, and continuous integration runs every one in its editor against the server. Neovim and Emacs are checked for diagnostics, the quick fix writing a ``.. noqa:``, hover, go to definition, find references, rename, the outline, the workspace search, folding, coloured names, and completion of references, domain objects, directives and role names. Helix, which cannot be scripted, is checked for finding the server, showing its diagnostics and offering the quick fix.
+Each configuration below is a file in the repository, under ``editors/``, and continuous integration runs every one in its editor against the server. Neovim and Emacs are checked for diagnostics, the quick fix writing a ``.. noqa:``, hover, go to definition, find references, rename, the outline, the workspace search, folding, coloured names, and completion of references, domain objects, directives and role names. Helix, which cannot be scripted, is checked for finding the server, showing its diagnostics and offering the quick fix. In all three, a Markdown page is checked for its diagnostics, and in Neovim and Emacs also for completion.
+
+.. _editors-markdown:
+
+Markdown
+--------
+
+The configurations are for reStructuredText and for :ref:`Markdown <features-markdown>`. In these editors the server reads Markdown in a Sphinx project whose ``conf.py`` declares ``myst_parser`` or ``myst_nb``. It says nothing about any other Markdown file, such as a README.
+
+You may already use another server for Markdown, such as marksman. How the two get along depends on the editor, and is said with each below. In the pages of a Sphinx project the other server may report links as broken that are none, as it does not know MyST.
 
 Installing the server
 ---------------------
@@ -26,7 +35,9 @@ Neovim 0.11 or later, with no plugin. Put this in ``init.lua``, or in a file of 
 .. literalinclude:: ../editors/neovim/rinx.lua
    :language: lua
 
-The server's root is the nearest directory above the file holding ``conf.py`` or ``MODULE.bazel``, or else the Git repository. A file outside every one is checked on its own, with no project around it.
+The server's root is the nearest directory above the file holding ``conf.py``, or else ``MODULE.bazel``, or else the Git repository. A reStructuredText file outside every one is checked on its own, with no project around it. For Markdown, only a ``conf.py`` starts the server.
+
+Neovim runs several servers for one file, so another one for Markdown stays as you configured it, and works beside rinx.
 
 On Linux, Neovim does not watch files for a language server unless asked, so renaming or deleting a file in another program goes unnoticed until the document is opened again. To have it watch, add ``capabilities = { workspace = { didChangeWatchedFiles = { dynamicRegistration = true } } }`` to the table above.
 
@@ -40,6 +51,8 @@ Add this to ``~/.config/helix/languages.toml``, or to ``.helix/languages.toml`` 
 
 ``hx --health rst`` then lists ``rinx`` among the configured language servers. The server's root is the nearest directory above the file holding ``conf.py`` or ``MODULE.bazel``, or else the workspace Helix opened.
 
+Helix asks all servers listed for a language. The list above has rinx first and then the two that Helix has for Markdown by itself, of which it skips those you have not installed. With this in your own configuration, Helix starts rinx for every Markdown file, where it stays silent outside a Sphinx project. To avoid that, put the part for Markdown only into the project's ``.helix/languages.toml``.
+
 Emacs
 -----
 
@@ -50,6 +63,8 @@ Emacs 29 or later, through Eglot, which is built in. Put this in ``init.el``:
    :start-at: ;; Eglot
 
 The last line matters only on Emacs 31.1. That release shows Flymake's diagnostics only in files listed in ``trusted-content``, Eglot's among them, so without it a file shows hover and completion but no diagnostics. Later releases exempt Eglot themselves.
+
+Eglot runs one server for a file. In a Sphinx project that is rinx, for both formats. In any other Markdown file, Eglot keeps to the server it has for it, and starts it only if you ask. Markdown needs ``markdown-mode``, which is a package, or ``markdown-ts-mode`` of Emacs 31.
 
 The server's root is the project Emacs finds for the file, usually its version-control repository. Within it, each document still belongs to the nearest ``conf.py`` (see :ref:`vscode-sphinx-projects`). lsp-mode works as well, as a client registered for ``rst-mode`` running ``rinx lsp``, but this configuration is not tested.
 
@@ -89,6 +104,7 @@ A client can offer what VS Code offers through these messages. Each one is opt-i
 
 - ``rinx/analyseProject``, a request from the client, optionally naming a document, answered with what each project (or that document's) writes that rinx does not support: its declared extensions, and each unknown or unsupported directive, role and option with its count, the extension providing it, its row on :ref:`compatibility` and the first places it is written. ``rinx lsp --check`` prints the counts for a whole folder as ``analysis``.
 - ``rinx/status``, a notification from the server, with the index's state (``indexing`` or ``ready``), the number of documents indexed, and the projects found. A client may ignore it.
+- ``rinx/documentProject``, a request from the client naming a document, answered with the project holding it, in the form ``rinx/status`` names projects, or ``null``. VS Code asks it to know which Markdown files are pages.
 - The ``fetchInventories`` initialization option. With it, the server sends ``rinx/fetchInventory`` requests naming an address, and the client answers with the downloaded inventory.
 - The ``evaluateConf`` initialization option. With it, the server sends a ``rinx/confInterpreter`` request for each ``conf.py`` it could not read, and the client answers with an interpreter or none. The client sends a ``rinx/confInterpreterChanged`` notification when its answer would change.
 - The ``bazelManifests`` initialization option. With it, the server sends a ``rinx/bazelManifests`` request for each workspace folder holding ``MODULE.bazel`` or a ``WORKSPACE`` file, and the client answers with the paths of the ``<site>.lsp_manifest.json`` files that ``bazel build --output_groups=lsp_manifest`` wrote, the workspace and execution roots, and optionally the preferred site — or none. The client sends a ``rinx/bazelManifestsChanged`` notification when its answer would change.
