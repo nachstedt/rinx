@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyST with Jupyter Interfaces — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle MyST with Jupyter Interfaces"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="quickstart-jupyter-lab-myst.html#install-jupyterlab-myst">Install JupyterLab MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="quickstart-jupyter-lab-myst.html#download-quickstart-content">Download quickstart content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="quickstart-jupyter-lab-myst.html#inline-expressions">Inline Expressions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="quickstart-jupyter-lab-myst.html#working-with-ipywidgets">Working with ipywidgets</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="quickstart-jupyter-lab-myst.html#task-lists">Task Lists</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="quickstart-jupyter-lab-myst.html#conclusion">Conclusion 🥳</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="quickstart-myst-markdown.html">&larr; Working with MyST Markdown</a>
+        <a class="next" href="configuration.html">Configuration and content frontmatter &rarr;</a>
+      </nav>
+      
+      <h1 id="myst-with-jupyter-interfaces">MyST with Jupyter Interfaces</h1>
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<p>Objective</p>
+<p>The goal of this quickstart is to get you up and running in <a href="https://jupyter.org">JupyterLab</a>, explore inline execution 📈, and working together with other MyST tools.</p>
+<p>For this tutorial we are assuming some familiarity with <a href="https://jupyter.org">JupyterLab</a>, and MyST syntax (see the <a class="reference internal" href="quickstart-myst-markdown.html">MyST quickstart guide</a>). We will be executing a few Python code cells in the notebook, familiarity with <code>numpy</code> and <code>matplotlib</code> is helpful but not necessary.</p>
+</div>
+<p>{embed}`#lookout-for-tutorial-actions`</p>
+<details class="admonition note dropdown">
+  <summary class="admonition-title">Note</summary>
+<p>See the video tutorial 📺</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'iframe'</p>
+<pre class="directive-error-source">```{iframe} https://www.youtube.com/embed/F3st8X0L1Ys
+:width: 100%
+```</pre>
+</div>
+</details>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>🛠 Install JupyterLab Locally</p>
+<p>For this tutorial you must have installed JupyterLab locally (use a version greater than 3.0).</p>
+<p>🛠 Install JupyterLab, following the guide at <a href="https://jupyter.org/install">https://jupyter.org/install</a></p>
+<p>To follow along on <em>without</em> installing anything, you can try to <a href="https://mybinder.org/v2/gh/executablebooks/jupyterlab-myst-quickstart/main?urlpath=lab"><img src="https://mybinder.org/badge_logo.svg" alt="Launch on Binder" /></a>, however the install process may take up to ten minutes.</p>
+</details>
+<h2 id="install-jupyterlab-myst">Install JupyterLab MyST</h2>
+<p>🛠 Install the JupyterLab MyST extension version: <a href="https://pypi.org/project/jupyterlab-myst"><img src="https://img.shields.io/pypi/v/jupyterlab-myst.svg" alt="PyPI" /></a></p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">pip</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> install jupyterlab_myst</span></span></pre></div>
+</div>
+<p>See the GitHub repository, <a href="https://github.com/jupyter-book/jupyterlab-myst">jupyterlab-myst</a> for full installation instructions.</p>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>🛠 Verify the installation</p>
+<p>To verify that the extension is registered with Jupyter, use:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">jupyter</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> labextension list</span></span></pre></div>
+</div>
+<p>You should see the following text in the output:</p>
+<div class="highlight-none notranslate">
+<div class="highlight hl-code"><pre>
+jupyterlab-myst v1.x.x enabled OK</pre></div>
+</div>
+</details>
+<h2 id="download-quickstart-content">Download quickstart content</h2>
+<p>We are going to download an example project that includes notebooks for use in JupyterLab with the MyST extension installed.
+Our goal will be to try out some of the main features of <code>jupyterlab-myst</code>, including frontmatter, MyST syntax, and inline execution.</p>
+<p>🛠 Download the example content, and navigate into the folder:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">git</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> clone https://github.com/jupyter-book/jupyterlab-myst-quickstart.git</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-cd hl-shell">cd</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> jupyterlab-myst-quickstart</span></span></pre></div>
+</div>
+<h3 id="explore-the-notebooks">Explore the Notebooks</h3>
+<p>🛠 Launch JupyterLab with <code>jupyterlab-myst</code> activated <a href="https://mybinder.org/v2/gh/executablebooks/jupyterlab-myst-quickstart/main?urlpath=lab"><img src="https://mybinder.org/badge_logo.svg" alt="Launch on Binder" /></a></p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">jupyter</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> lab</span></span></pre></div>
+</div>
+<figure>
+<img src="../../_images/mystmd/docs/images/jupyterlab-myst.png" alt="./images/jupyterlab-myst.png" style="width: 100%" />
+<figcaption>
+<p>MyST in JupyterLab, showing frontmatter and admonitions that are natively rendered! 🎉</p>
+</figcaption>
+</figure>
+<hr />
+<p>More Coming Soon™</p>
+<ul>
+<li><p>showing frontmatter</p>
+</li>
+<li><p>advanced user interface elements like tabs, grids, and cards</p>
+</li>
+<li><p>citations</p>
+</li>
+</ul>
+<hr />
+<h2 id="inline-expressions">Inline Expressions</h2>
+<p>JupyterLab MyST allows you to create and evaluate inline expressions using the {myst:role}`eval` role.
+These turn your markdown cells into places that you can quickly evaluate a simple expression, such as:</p>
+<ul>
+<li><p>The value of the variable <code>x</code>: <code>{eval}`x`</code></p>
+</li>
+<li><p>Expand a sympy equation <code>polynomial</code>: <code>{eval}`expand(polynomial)`</code></p>
+</li>
+</ul>
+<figure>
+<img src="../../_images/mystmd/docs/videos/eval-array.mp4" alt="./videos/eval-array.mp4" class="framed" />
+<figcaption>
+<p>Use the <code>{eval}`x`</code> role to evaluate an expression, which can be text, an image, an equation, or even an <code>ipywidgets</code> slider.</p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>Formatting Numbers
+You can use Python <code>f-strings</code> to format numbers, <code>{eval}`f'{x:.1%}'`</code>, will create something like: “64.6%” if <code>x</code> is a random number.</p>
+</div>
+<h2 id="working-with-ipywidgets">Working with <code>ipywidgets</code></h2>
+<p>Most widgets will work directly inline, allowing you to place widgets or controls inside of callouts, these can be linked together as normal.</p>
+<figure>
+<img src="../../_images/mystmd/docs/videos/eval-slider.mp4" alt="./videos/eval-slider.mp4" class="framed" />
+<figcaption>
+<p>Embed interactive <code>ipywidgets</code> in your markdown cells.</p>
+</figcaption>
+</figure>
+<h2 id="task-lists">Task Lists</h2>
+<p>The MyST extension also makes it very easy to edit task lists directly in the rendered view. Then you click a task item, the markdown is automatically updated.</p>
+<figure>
+<img src="../../_images/mystmd/docs/videos/tasks.mp4" alt="./videos/tasks.mp4" class="framed" />
+<figcaption>
+<p>Edit task lists with the <code>jupyterlab-myst</code> plugin directly in the rendered view.</p>
+</figcaption>
+</figure>
+<a id="conclusion-"></a>
+<h2 id="conclusion">Conclusion 🥳</h2>
+<p>For now, that’s it for this quickstart tutorial, please see the content in the notebooks or help contribute to the docs to help document these features!</p>
+<p>{embed}`#quickstart-cards`</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="quickstart-myst-markdown.html">&larr; Working with MyST Markdown</a>
+        <a class="next" href="configuration.html">Configuration and content frontmatter &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADR-001: HTML Template System — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2 current has-children">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 1. HTML templates"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="001-template-system.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="001-template-system.html#decision-drivers">Decision Drivers</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="001-template-system.html#options-considered">Options Considered</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="001-template-system.html#css-delivery">CSS Delivery</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="001-template-system.html#configuration">Configuration</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="001-template-system.html#navigation">Navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="001-template-system.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; Decision records</a>
+        <a class="next" href="002-doctest-execution.html">ADR-002: Doctest Execution &rarr;</a>
+      </nav>
+      
+      <h1 id="adr-001-html-template-system">ADR-001: HTML Template System</h1>
+<p><strong>Status:</strong> Accepted<br />
+<strong>Date:</strong> 2026-04-19</p>
+<h2 id="context">Context</h2>
+<p>Today rinx renders each <code>.rst</code> file into a raw HTML fragment — bare <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;ul&gt;</code> elements with no surrounding page structure. There is no <code>&lt;!DOCTYPE html&gt;</code>, no <code>&lt;head&gt;</code>, no stylesheet, no navigation sidebar. The output is functional but not usable as a documentation site: it lacks visual structure, branding, and navigation between pages.</p>
+<p>Sphinx solves this with a Jinja2-based theming system. Each page body is injected into a template (<code>layout.html</code>) that provides the page chrome — sidebar navigation, project title, CSS links, header, and footer. We need an equivalent mechanism for rinx.</p>
+<h2 id="decision-drivers">Decision Drivers</h2>
+<ul>
+<li><p><strong>Bazel cacheability:</strong> The template mechanism must produce deterministic output and play well with Bazel’s input-hashing cache.</p>
+</li>
+<li><p><strong>Performance:</strong> Template application should not become a bottleneck in the render phase.</p>
+</li>
+<li><p><strong>Separation of concerns:</strong> HTML structure should be editable independently of Rust code.</p>
+</li>
+<li><p><strong>Customisability:</strong> Users should be able to supply their own template without rebuilding the binary.</p>
+</li>
+<li><p><strong>Minimal dependencies:</strong> The solution should not introduce heavy or numerous new crate dependencies.</p>
+</li>
+</ul>
+<h2 id="options-considered">Options Considered</h2>
+<h3 id="option-1-reuse-sphinx-s-jinja2-templates-directly">Option 1: Reuse Sphinx’s Jinja2 Templates Directly</h3>
+<p>Use the existing Sphinx theme templates (e.g., Alabaster’s <code>layout.html</code>) and evaluate them with the Python Jinja2 engine at build time.</p>
+<p><strong>Rejected because:</strong></p>
+<ul>
+<li><p>Requires a Python runtime as a build dependency, breaking Bazel’s hermetic build philosophy.</p>
+</li>
+<li><p>Requires a Rust-to-Python FFI bridge (via PyO3 or subprocess), adding significant complexity.</p>
+</li>
+<li><p>Sphinx templates call Python-native helper functions in the template context (<code>pathto()</code>, <code>toctree()</code>, <code>hasdoc()</code>). These are live Python callables, not data — a Jinja2-compatible engine in Rust cannot execute them without reimplementing Sphinx’s entire context-building layer.</p>
+</li>
+<li><p>The dependency and complexity cost vastly outweighs the benefit of template reuse.</p>
+</li>
+</ul>
+<h3 id="option-2-compile-time-rust-templates-askama-maud-or-hand-written-strings">Option 2: Compile-Time Rust Templates (Askama/Maud or Hand-Written Strings)</h3>
+<p>Bake the template into the Rust binary using either a compile-time template engine like Askama (Jinja2-like syntax, compiled to Rust code) or hand-written string concatenation.</p>
+<p><strong>Rejected because:</strong></p>
+<ul>
+<li><p>The template is compiled into the binary. Any change to the HTML layout — even a CSS class rename — requires a full binary rebuild and release.</p>
+</li>
+<li><p>User customisation is impossible without Rust code changes. Users cannot supply their own template.</p>
+</li>
+<li><p>For a built-in default template that rarely changes, this would technically work, but it forecloses the extensibility goal entirely.</p>
+</li>
+</ul>
+<h3 id="option-3-runtime-jinja2-compatible-template-engine-minijinja">Option 3: Runtime Jinja2-Compatible Template Engine (MiniJinja) ✅</h3>
+<p>Use <a href="https://github.com/mitsuhiko/minijinja">MiniJinja</a>, a lightweight Rust-native Jinja2-compatible template engine, to evaluate an external <code>.html</code> template file at render time.</p>
+<p><strong>Chosen because:</strong></p>
+<ul>
+<li><p><strong>Clean separation:</strong> The HTML template lives in a separate <code>.html</code> file. Designers or users can edit it without touching Rust code.</p>
+</li>
+<li><p><strong>Customisable without a binary rebuild:</strong> A user-supplied template is just a different file path passed via the Bazel rule’s <code>template</code> attribute. The binary does not change.</p>
+</li>
+<li><p><strong>Equally cacheable in Bazel:</strong> The template file is declared as an explicit input to every render action. Bazel tracks it and correctly invalidates cached HTML when it changes — identical cache behaviour to a compile-time approach.</p>
+</li>
+<li><p><strong>Minimal dependencies:</strong> MiniJinja’s only mandatory dependency is <code>serde</code>, which rinx already uses.</p>
+</li>
+<li><p><strong>Familiar syntax:</strong> Jinja2 syntax (<code>{{ body }}</code>, <code>{% for entry in nav_tree %}</code>) is widely known and well-supported by editor tooling.</p>
+</li>
+<li><p><strong>Negligible runtime cost:</strong> Template parsing is trivial compared to the I/O cost of reading/writing files in each render action.</p>
+</li>
+</ul>
+<h2 id="css-delivery">CSS Delivery</h2>
+<p>A single <code>default.css</code> file is emitted into the site output root directory. Each rendered HTML page references it via a computed relative path (e.g., <code>../../default.css</code> for a page two directories deep).</p>
+<p><strong>Inline <code>&lt;style&gt;</code> blocks rejected because:</strong> they duplicate the same CSS content across every page with no benefit. Relative paths work equally well for offline viewing — there is no advantage to inlining.</p>
+<h2 id="configuration">Configuration</h2>
+<p>Site metadata — project name, version and language — is specified in a single <code>rinx.toml</code> configuration file. File paths (template, CSS) are <strong>not</strong> part of the config file; they are passed as separate CLI flags (<code>--template</code>, <code>--config</code>) and as Bazel rule attributes (<code>template</code>, <code>config</code>, <code>css</code>).</p>
+<p><strong>File paths in config rejected because:</strong> Bazel runs build actions inside a sandbox where file paths are relocated (e.g., <code>bazel-out/darwin_x86_64-fastbuild/bin/...</code>). A config file referencing <code>template = "templates/default.html"</code> breaks because that relative path doesn’t exist in the sandbox. Attempts to work around this (rewriting the config at build time) are fragile. Keeping file paths as CLI flags lets the build system resolve them correctly without touching the config content.</p>
+<p><strong>Individual CLI flags for metadata rejected because:</strong> accumulating <code>--project</code>, <code>--version</code> etc. makes the binary interface fragile and hard to extend. A config file keeps metadata stable: adding a new field requires no CLI changes.</p>
+<h2 id="navigation">Navigation</h2>
+<p>The sidebar renders a hierarchical, toctree-aware navigation tree matching Sphinx’s behaviour. The tree is built during the indexing phase (Phase 2) by following toctree relationships between documents. Each document that declares a <code>.. toctree::</code> becomes a parent, and its entries become children. The resulting <code>nav_tree</code> is part of the serialised <code>ProjectIndex</code> and passed as a template variable to MiniJinja. <code>nav_groups</code> holds the same entries, grouped by the toctree they come from, each group with that toctree’s <code>caption</code>; the default template uses it to print the captions.</p>
+<p>This requires no additional Bazel actions — the nav tree flows through the existing <code>project.index</code> file that the render action already depends on.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p><strong>Template changes trigger full re-render:</strong> Because the template is an input to every render action, changing it invalidates all cached HTML. This is correct behaviour (the layout changed for every page) but should be understood by template authors.</p>
+</li>
+<li><p><strong>Not Sphinx-template-compatible:</strong> Our template variables (<code>{{ body }}</code>, <code>{{ nav_tree }}</code>, <code>{{ css_path }}</code>) are not source-compatible with Sphinx templates, which inject Python callables (<code>{{ toctree() }}</code>, <code>{{ pathto() }}</code>). Existing Sphinx themes cannot be used as drop-in replacements, but their HTML structure and CSS class names can serve as inspiration.</p>
+</li>
+<li><p><strong>MiniJinja is a new dependency:</strong> It is lightweight (only depends on <code>serde</code>) but is still a new crate in the dependency tree. It is actively maintained with 31M+ downloads.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; Decision records</a>
+        <a class="next" href="002-doctest-execution.html">ADR-002: Doctest Execution &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

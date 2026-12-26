@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyST engine internals — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle MyST engine internals"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="developer-api.html#build-pipeline">Build pipeline</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="developer-api.html#session">Session</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="developer-api.html#document-data">Document data</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="developer-api.html#ast-node-types">AST node types</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="developer-api.html#link-transformers">Link transformers</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="developer-api.html#where-the-other-types-live">Where the other types live</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="contribute-add-feature.html">&larr; Adding a New MyST Feature</a>
+        <a class="next" href="cite.html">Cite MyST Markdown &rarr;</a>
+      </nav>
+      
+      <h1 id="myst-engine-internals">MyST engine internals</h1>
+<p>This page explains how a build moves through the engine and which objects carry state between the stages.
+It is for people changing the engine or calling <code>myst-cli</code> from their own code.
+If you are writing a plugin, start with <a class="reference internal" href="plugins-reference.html#plugins-api">MystPlugin</a> instead.
+Each section links to the source on <code>main</code>, which may be newer than the version you have installed.</p>
+<a id="api-pipeline"></a>
+<h2 id="build-pipeline">Build pipeline</h2>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'mermaid'</p>
+<pre class="directive-error-source">```{mermaid}
+flowchart TD
+    src["Source files&lt;br&gt;(.md / .ipynb / myst.yml)"]
+    out["Render&lt;br&gt;(site JSON · PDF · JATS · DOCX)"]
+    p1["🔌 DirectiveSpec · RoleSpec"]
+    p2["🔌 TransformSpec stage: 'document'"]
+    p3["🔌 LinkTransformer&lt;br&gt;TransformSpec stage: 'project'"]
+
+    subgraph per_file ["Per file"]
+        parse["Parse → MDAST&lt;br&gt;(PreRendererData)"]
+        exec["Execute notebooks&lt;br&gt;(myst-execute)"]
+        dtrans["Document transforms&lt;br&gt;→ RendererData"]
+        parse --&gt; exec --&gt; dtrans
+    end
+
+    subgraph project ["Project"]
+        ptrans["postProcessMdast&lt;br&gt;(resolve links and cross-references,&lt;br&gt;then project transforms)"]
+    end
+
+    src --&gt; per_file
+    p1 -.-&gt; parse
+    p2 -.-&gt; dtrans
+    per_file --&gt; project
+    p3 -.-&gt; ptrans
+    project --&gt; out
+```</pre>
+</div>
+<p>Directives and roles run inside the parser, so they see no other file and no execution output.
+Document transforms then run once per file in <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli/src/process/mdast.ts"><code>transformMdast</code></a>, which ends by building that file’s <code>RendererData</code>.
+Once every file is loaded, MyST collects cross-reference targets from all of them.
+Finally <code>postProcessMdast</code>, in the same module, runs once per file.
+It resolves links and cross-references in place and then runs the project transforms.
+See <a class="reference internal" href="developer.html#develop-transforms">Concepts: MyST Transformers</a> for what the AST looks like before and after.</p>
+<p>Every engine function in these stages takes an <code>ISession</code>.
+Plugins never receive a session, as explained in <a class="reference internal" href="#api-session-cache">Session cache: ISessionWithCache</a>.</p>
+<a id="api-session"></a>
+<h2 id="session">Session</h2>
+<p>Every stage shares one session object.
+It carries the logger, the HTTP client, the Redux store, the build paths, and the loaded plugins.
+Two types share the name.</p>
+<ul>
+<li><p>The minimal <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli-utils/src/types.ts"><code>ISession</code> in <code>myst-cli-utils</code></a> has only <code>log</code> and <code>fetch()</code>. Use it for utilities and <a class="reference internal" href="#api-link-transformer">link transformers</a>.</p>
+</li>
+<li><p>The full <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli/src/session/types.ts"><code>ISession</code> in <code>myst-cli</code></a> adds the Redux <code>store</code> (see <a class="reference internal" href="#api-config">Where the other types live</a>), path helpers such as <code>sourcePath()</code> and <code>buildPath()</code>, the loaded <code>plugins</code>, and helpers for notebook execution. The source lists the rest.</p>
+</li>
+</ul>
+<a id="api-session-cache"></a>
+<h3 id="session-cache-isessionwithcache">Session cache: <code>ISessionWithCache</code></h3>
+<p>At runtime the session also caches per-file data such as parsed trees, citation renderers, and execution outputs.
+<a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli/src/session/types.ts"><code>ISessionWithCache</code></a> is the wider type that exposes these caches.
+Call <code>castSession(session)</code> to get the wider type.
+The two types are separate so that code which only needs <code>ISession</code> does not have to import every <code>myst-*</code> package that the cache fields depend on.
+Both types and <code>castSession</code> are exported from <code>myst-cli</code>, but neither is a stable public API.</p>
+<ul>
+<li><p><code>$mdast</code> maps each file to its <code>pre</code> and <code>post</code> data (see <a class="reference internal" href="#api-document-data">Document data</a>). Read and write entries through <code>$getMdast(file)</code> and <code>$setMdast(file, data)</code>.</p>
+</li>
+<li><p>The other caches are <code>$citationRenderers</code> (keyed by file), <code>$doiRenderers</code> (keyed by DOI), <code>$externalReferences</code>, <code>$outputs</code>, and <code>$siteTemplate</code>.</p>
+</li>
+</ul>
+<p>Plugin transforms never see the session.
+If you drive the build yourself, you can pass <code>extraTransforms</code> to <code>transformMdast</code> or <code>processProject</code> instead.
+MyST calls each transform as <code>transform(session, opts)</code> once per file, right after that file’s <code>RendererData</code> is stored.
+The <code>opts</code> argument is the same options object that <code>transformMdast</code> received.</p>
+<a id="api-document-data"></a>
+<h2 id="document-data">Document data</h2>
+<ul>
+<li><p>A <a href="https://github.com/vfile/vfile"><code>VFile</code></a> wraps one document while transforms run. Its <code>path</code> is the absolute source path. Messages attached to the file become build warnings, as described in <a class="reference internal" href="plugins-reference.html#plugins-warnings">Warnings and errors</a>.</p>
+</li>
+<li><p><a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli/src/transforms/types.ts"><code>PreRendererData</code></a> is created when a file is loaded. It holds the <code>file</code> path, its <code>location</code> in the project, the parsed <code>mdast</code>, the <code>kind</code> (<code>Article</code>, <code>Notebook</code>, or <code>Part</code>), and optional <code>frontmatter</code>, <code>identifiers</code>, and <code>widgets</code>.</p>
+</li>
+<li><p><code>RendererData</code> extends <code>PreRendererData</code> with <code>sha256</code>, <code>slug</code>, the resolved <code>frontmatter</code>, <code>references</code>, and <code>dependencies</code>. <code>transformMdast</code> builds the <code>RendererData</code>, <code>postProcessMdast</code> updates the object in place, and the site content JSON is the serialised form.</p>
+</li>
+</ul>
+<a id="api-ast"></a>
+<h2 id="ast-node-types">AST node types</h2>
+<ul>
+<li><p><a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-common/src/types.ts"><code>GenericNode</code> and <code>GenericParent</code></a> are the loosely typed shapes most engine code uses. They have <code>type</code>, optional <code>children</code>, <code>value</code>, <code>label</code>, <code>identifier</code>, and <code>position</code>, and allow any other field.</p>
+</li>
+<li><p>The canonical node types are in <a href="https://github.com/jupyter-book/myst-spec">myst-spec</a>. MyST-only additions are in <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-spec-ext/src/types.ts"><code>myst-spec-ext</code></a>.</p>
+</li>
+<li><p>Traverse with <a href="https://github.com/syntax-tree/unist-util-visit">unist-util-visit</a> and query with <a href="https://github.com/syntax-tree/unist-util-select">unist-util-select</a>:</p>
+</li>
+</ul>
+<div class="highlight-typescript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">visit</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>unist-util-visit<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-import hl-ts"><span class="hl-keyword hl-control hl-import hl-ts">import</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span> <span class="hl-variable hl-other hl-readwrite hl-alias hl-ts">selectAll</span> <span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span> <span class="hl-keyword hl-control hl-from hl-ts">from</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>unist-util-select<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="hl-source hl-ts"></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-function-call hl-ts"><span class="hl-entity hl-name hl-function hl-ts">visit</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-variable hl-other hl-readwrite hl-ts">tree</span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>code<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span><span class="hl-meta hl-arrow hl-ts"> <span class="hl-meta hl-parameters hl-ts"><span class="hl-punctuation hl-definition hl-parameters hl-begin hl-ts">(</span><span class="hl-variable hl-parameter hl-ts">node</span><span class="hl-punctuation hl-definition hl-parameters hl-end hl-ts">)</span></span> </span><span class="hl-meta hl-arrow hl-ts"><span class="hl-storage hl-type hl-function hl-arrow hl-ts">=&gt;</span> <span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">{</span></span></span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-arrow hl-ts"><span class="hl-meta hl-block hl-ts">  <span class="hl-keyword hl-control hl-conditional hl-ts">if</span> <span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-keyword hl-operator hl-logical hl-ts">!</span><span class="hl-variable hl-other hl-object hl-ts">node</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-variable hl-property hl-dom hl-ts">lang</span><span class="hl-meta hl-brace hl-round hl-ts">)</span> <span class="hl-variable hl-other hl-object hl-ts">node</span><span class="hl-punctuation hl-accessor hl-ts">.</span><span class="hl-support hl-variable hl-property hl-dom hl-ts">lang</span> <span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>text<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-arrow hl-ts"><span class="hl-meta hl-block hl-ts"><span class="hl-punctuation hl-definition hl-block hl-ts">}</span></span></span><span class="hl-meta hl-brace hl-round hl-ts">)</span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span>
+<span class="hl-source hl-ts"><span class="hl-meta hl-var hl-expr hl-ts"><span class="hl-storage hl-type hl-ts">const</span> <span class="hl-meta hl-var-single-variable hl-expr hl-ts"><span class="hl-meta hl-definition hl-variable hl-ts"><span class="hl-variable hl-other hl-constant hl-ts">figures</span></span> </span><span class="hl-keyword hl-operator hl-assignment hl-ts">=</span> <span class="hl-meta hl-function-call hl-ts"><span class="hl-entity hl-name hl-function hl-ts">selectAll</span></span><span class="hl-meta hl-brace hl-round hl-ts">(</span><span class="hl-string hl-quoted hl-single hl-ts"><span class="hl-punctuation hl-definition hl-string hl-begin hl-ts">&#39;</span>container[kind=figure]<span class="hl-punctuation hl-definition hl-string hl-end hl-ts">&#39;</span></span><span class="hl-punctuation hl-separator hl-comma hl-ts">,</span> <span class="hl-variable hl-other hl-readwrite hl-ts">tree</span><span class="hl-meta hl-brace hl-round hl-ts">)</span></span><span class="hl-punctuation hl-terminator hl-statement hl-ts">;</span></span></pre></div>
+</div>
+<a id="api-link-transformer"></a>
+<h2 id="link-transformers">Link transformers</h2>
+<p>DOIs, arXiv IDs, and internal cross-references each need their own handling.
+Link resolution is therefore a chain of <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-transforms/src/links/types.ts"><code>LinkTransformer</code></a> objects, tried in order during post-processing.</p>
+<ul>
+<li><p><code>test(uri)</code> returns whether this transformer handles the URI.</p>
+</li>
+<li><p><code>transform(link, vfile)</code> mutates the <code>Link</code> node in place and returns <code>true</code> on success.</p>
+</li>
+<li><p><code>protocol</code> names the scheme. Set <code>formatsText</code> to <code>true</code> if your transformer sets the link text itself, so that MyST leaves it alone.</p>
+</li>
+</ul>
+<p>The built-in transformers live in <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-transforms/src/links"><code>myst-transforms/src/links/</code></a>.
+To add your own, pass them as <code>extraLinkTransformers</code> to <code>postProcessMdast</code> or <code>processProject</code>.
+They run before the built-ins.
+There is no way to add them from <code>myst.yml</code>.</p>
+<a id="api-config"></a>
+<h2 id="where-the-other-types-live">Where the other types live</h2>
+<ul>
+<li><p><a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-config/src/project/types.ts"><code>ProjectConfig</code></a> and <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-config/src/site/types.ts"><code>SiteConfig</code></a> are the validated forms of <code>myst.yml</code>. Read them from the Redux store with the <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli/src/store/selectors.ts"><code>selectors</code></a> exported from <code>myst-cli</code>.</p>
+</li>
+<li><p><a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-execute/src/cache.ts"><code>ICache</code> and <code>LocalDiskCache</code></a> in <code>myst-execute</code> cache cell outputs on disk, one JSON file per key, so that rebuilds skip unchanged cells.</p>
+</li>
+<li><p><a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli-utils/src/types.ts"><code>Logger</code></a> is <code>Pick&lt;typeof console, 'debug' | 'info' | 'warn' | 'error'&gt;</code>. Use <code>session.log</code> for build-level messages and <code>fileWarn</code> from <code>myst-common</code> for anything tied to a document, as described in <a class="reference internal" href="plugins-reference.html#plugins-warnings">Warnings and errors</a>.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="contribute-add-feature.html">&larr; Adding a New MyST Feature</a>
+        <a class="next" href="cite.html">Cite MyST Markdown &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

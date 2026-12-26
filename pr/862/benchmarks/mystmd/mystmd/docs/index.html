@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyST Markdown Tools — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        
+        <a class="next" href="installing.html">Install the MyST Markdown Command Line Interface &rarr;</a>
+      </nav>
+      
+      <h1 id="myst-markdown-tools">MyST Markdown Tools</h1>
+<p>{abbr}`MyST (Markedly Structured Text)` is an <a class="reference internal" href="overview.html">ecosystem of open-source, community-driven tools</a> designed to revolutionize scientific communication. Our powerful authoring framework supports blogs, online books, scientific papers, reports and journals articles.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'card'</p>
+<pre class="directive-error-source">:::{card} Get Started With MyST 👩‍💻
+:link: ./quickstart.md
+Start here to get up and running with the `myst` command-line tools.
+:::</pre>
+</div>
+<a id="cool-myst-features-"></a>
+<h2 id="cool-myst-features">Cool MyST Features 🪄</h2>
+<p>We think {abbr}`MyST (Markedly Structured Text)` is really cool, some of the features that we think stand out are highlighted below with links to places in the documentation where you can reproduce them!</p>
+<hr />
+<p>🪄🐰 <strong>Rabbit-hole links</strong> allow you to get information to your reader as fast as possible, and they can deep-dive all the way to computations, code and interactive figures. You can play with this demo yourself in <a class="reference internal" href="quickstart-myst-markdown.html"><span class="doc">Working with MyST Markdown</span></a>.</p>
+<figure>
+<img src="../../_images/mystmd/docs/videos/links.mp4" alt="./videos/links.mp4" class="framed" />
+</figure>
+<p>🪄📊 <strong>Live graphs</strong> can be embedded directly in your documentation or articles with computation backed by Jupyter or JupyterLite – running locally, on Binder, or directly in your browser. Get up and running with Thebe in <a class="reference internal" href="in-page-execution.html"><span class="doc">In-Page Execution</span></a></p>
+<figure>
+<img src="../../_images/mystmd/docs/videos/thebe.mp4" alt="./videos/thebe.mp4" class="framed" />
+</figure>
+<p>🪄🪐 <strong>JupyterLab support</strong> for MyST comes with inline computations, support for <code>ipywidgets</code>, matplotlib sparklines, editable task-lists, rich frontmatter, and beautiful typography and other elements like dropdowns, grids and cards. Install <a class="reference internal" href="quickstart-jupyter-lab-myst.html"><code>jupyterlab-myst</code></a> today!</p>
+<figure>
+<img src="../../_images/mystmd/docs/videos/jupyterlab-myst.mp4" alt="./videos/jupyterlab-myst.mp4" class="framed" />
+</figure>
+<p>🪄📜 <strong>Export to PDF</strong> is easy with MyST, and we support hundreds of different journals out of the box, see <a href="https://github.com/myst-templates">myst-templates</a>! You can also export to Microsoft Word or even JATS, which is used in scientific publishing. See the <a class="reference internal" href="quickstart-myst-documents.html"><span class="doc">Scientific Articles</span></a>!</p>
+<figure>
+<img src="../../_images/mystmd/docs/images/myst-build.png" alt="./images/myst-build.png" class="framed" />
+</figure>
+<hr />
+<h2 id="quickstart-tutorials">Quickstart Tutorials</h2>
+<p>{embed}`#quickstart-cards`</p>
+<div class="admonition seealso dropdown">
+  <p class="admonition-title">See also</p>
+<p class="rubric" id="coming-from-jupyter-book-v1-or-sphinx">Coming from Jupyter Book V1 or Sphinx?</p>
+<p>👋 We are glad you are here! 💚</p>
+<p>There are many ways that <code>mystmd</code> can be used with Jupyter Book and Sphinx. We recommend that you read <a class="reference internal" href="overview.html">a high-level overview of MyST</a> as well as <a class="reference internal" href="background.html">the project background</a>, which goes over how these projects overlap and work together!</p>
+<dl class="simple myst">
+<dt>TL;DR</dt>
+<dd><p><strong>Yes</strong>, you can use <code>mystmd</code> with your Jupyter Book! <code>mystmd</code> can create <a class="reference internal" href="creating-pdf-documents.html">scientific PDFs</a> and can natively read the <a class="reference internal" href="table-of-contents.html"><code>_toc.yml</code></a> as well as all of your existing MyST Markdown content and <a class="reference download internal" download="" href="../../_downloads/mystmd/docs/interactive-notebooks.ipynb">Jupyter Notebooks</a>.</p>
+</dd>
+<dd><p><strong>Yes</strong>, <code>mystmd</code> is compatible with <a class="reference internal" href="external-references.html#intersphinx">intersphinx</a> even though it is written in JavaScript not Python!</p>
+</dd>
+<dd><p>Jupyter Book and <code>mystmd</code> have <strong>overlap</strong> in the ability to create online books like this one. <code>mystmd</code> has some extra capabilities for <a class="reference internal" href="cross-references.html">cross-references</a>, interactivity and <a class="reference internal" href="accessibility-and-performance.html">performance</a>.</p>
+</dd>
+<dd><p>For more information see this <a href="https://next.jupyterbook.org/upgrade/">upgrade guide from Jupyter Book v1 to v2</a>.</p>
+</dd>
+</dl>
+</div>
+<h2 id="cite-mystmd">Cite <code>mystmd</code></h2>
+<p>To cite or read more references about the <code>mystmd</code> project and related tools, see <a class="reference internal" href="cite.html"><span class="doc">Cite MyST Markdown</span></a>.</p>
+<h2 id="project-goals">Project Goals</h2>
+<p>MyST is part of the <a href="https://jupyter.org/">Project Jupyter</a> organization, and is an open-source, community-driven project to improve scientific communication, including integrations into Jupyter Notebooks and computational results.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-3 docutils">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'card'</p>
+<pre class="directive-error-source">:::{card}
+:link: ./citations.md
+
+**Built for Science** 👩‍🔬
+^^^
+
+Extend Markdown with equations, cross-references, citations, and export to a preprint or rich, interactive website or book.
++++
+MyST for Science »
+:::</pre>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'card'</p>
+<pre class="directive-error-source">:::{card}
+:link: ./interactive-notebooks.ipynb
+
+**Dynamic Documents** 📈
+^^^
+
+Make your pages interactive by connecting to custom JupyterHubs, public Binders or even Python running directly in your browser.
++++
+Bring your pages to life »
+:::</pre>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'card'</p>
+<pre class="directive-error-source">:::{card}
+:link: ./accessibility-and-performance.md
+
+**Fast &amp; Accessible** ⚡️
+^^^
+Publish next-generation articles and books that are beautifully designed, without compromising on accessibility or performance.
++++
+Read about performance »
+:::</pre>
+</div>
+</div>
+</div>
+<p><strong>Technical Goals</strong></p>
+<ul>
+<li><p><code>mystmd</code> is a JavaScript parser and command line tool for working with MyST Markdown</p>
+</li>
+<li><p>Parse MyST into a standardized <a href="wiki:Abstract_Syntax_Tree" class="broken-link">AST</a>, that follows <a href="https://mystmd.org/spec">the MyST Spec</a></p>
+</li>
+<li><p>Translate and render MyST into:</p>
+<ul>
+<li><p>Modern <a class="reference internal" href="quickstart-myst-documents.html">interactive websites</a>, using React (like this website!)</p>
+</li>
+<li><p>PDFs and <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> documents, with <a class="reference internal" href="creating-pdf-documents.html">specific templates for over 400 journals</a></p>
+</li>
+<li><p>Microsoft Word <a class="reference internal" href="creating-word-documents.html">export</a></p>
+</li>
+</ul>
+</li>
+<li><p>Provide functionality for <a class="reference internal" href="cross-references.html">cross-referencing</a>, <a class="reference internal" href="external-references.html">external structured links</a>, and <a class="reference internal" href="citations.html">scientific citations</a></p>
+</li>
+</ul>
+<p><strong>Architecture</strong></p>
+<p>The <code>mystmd</code> command line tool can be used to parse MyST Markdown and Jupyter Notebooks into an AST. This data can be saved as JSON, or rendered to a website (like this one!) or any number of formats including <a class="reference internal" href="creating-pdf-documents.html">PDF &amp; <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span></a>, <a class="reference internal" href="creating-word-documents.html">Word</a>, <a class="reference internal" href="quickstart-myst-documents.html">React</a>, or <a class="reference internal" href="creating-jats-xml.html">JATS</a>.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'mermaid'</p>
+<pre class="directive-error-source">```{mermaid}
+flowchart LR
+  A[Jupyter Notebook] --&gt; C
+  B[MyST Markdown] --&gt; C
+  C(mystmd) --&gt; D{AST}
+  D &lt;--&gt; E[LaTeX]
+  E --&gt; F[PDF]
+  D --&gt; G[Word]
+  D --&gt; H[React]
+  D --&gt; I[HTML]
+  D &lt;--&gt; J[JATS]
+```</pre>
+</div>
+<div class="highlight-{important notranslate">
+<div class="highlight hl-code"><pre>
+
+For integration with **Sphinx**, use the Python implementation for MyST or Jupyter Book V1, which can be found at:
+
+- [MyST Python Parser for Sphinx](https://myst-parser.readthedocs.io/en/latest/)
+- [Jupyter Book](https://jupyterbook.org/)
+
+Although many tools in the [MyST Ecosystem](https://mystmd.org) follow the same conventions and [specification](https://mystmd.org/spec), the following documentation refers only to the `mystmd` CLI.</pre></div>
+</div>
+
+      
+      <nav class="page-relations">
+        
+        <a class="next" href="installing.html">Install the MyST Markdown Command Line Interface &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

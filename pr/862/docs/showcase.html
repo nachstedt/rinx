@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real projects — rinx</title>
+  <link rel="stylesheet" href="../default.css">
+  <script defer src="../version_switcher.js"></script>
+  <script defer src="../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../" data-page="../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="showcase.html">Real projects</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Real projects"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="showcase.html#how-long-it-takes">How long it takes</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="showcase.html#what-is-still-missing">What is still missing</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="decisions/index.html">Decision records</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="getting_started.html">&larr; Getting started</a>
+        <a class="next" href="features/index.html">Features &rarr;</a>
+      </nav>
+      
+      <a id="showcase"></a>
+<h1 id="real-projects">Real projects</h1>
+<p>rinx builds the documentation of four projects, with every change to rinx. Two are
+written in reStructuredText for Sphinx. Neither was edited for it: <code>rinx init
+--from-sphinx</code> <a href="getting_started.html#init-from-sphinx">writes the Bazel build</a>, and rinx does the
+rest. The other two are written in Markdown. See for yourself:</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-column docutils">
+<p class="rubric">CPython</p>
+<p>The documentation of Python itself: hundreds of long pages with thousands
+of functions, classes and links between them.</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-primary" href="https://nachstedt.github.io/rinx/main/benchmarks/cpython/Doc/contents.html"><span>Read it, built by rinx</span></a>
+</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p class="rubric">sphinx-needs demo</p>
+<p>The demo project of sphinx-needs: the requirements, tests and diagrams of a
+car, all of them <a href="entities/index.html#entities">entities</a> here.</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-primary" href="https://nachstedt.github.io/rinx/main/benchmarks/sphinx-needs-demo/index.html"><span>Read it, built by rinx</span></a>
+</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p class="rubric">MyST-Parser</p>
+<p>The guide to the Markdown that rinx reads, too: each piece of the syntax
+beside its result.</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-primary" href="https://nachstedt.github.io/rinx/main/benchmarks/myst-parser/myst_parser/docs/index.html"><span>Read it, built by rinx</span></a>
+</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p class="rubric">mystmd</p>
+<p>The guide to another tool for Markdown, which has words of its own that rinx
+does not know. By the authors of <a href="https://mystmd.org/guide">mystmd</a>, under
+the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license.</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-primary" href="https://nachstedt.github.io/rinx/main/benchmarks/mystmd/mystmd/docs/index.html"><span>Read it, built by rinx</span></a>
+</p>
+</div>
+</div>
+</div>
+<h2 id="how-long-it-takes">How long it takes</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 20.00%" />
+<col style="width: 20.00%" />
+<col style="width: 20.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Project</p>
+</th>
+<th><p>Documents</p>
+</th>
+<th><p>First build</p>
+</th>
+<th><p>Size</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><a href="https://github.com/python/cpython/tree/v3.14.2/Doc">CPython 3.14.2</a></p>
+</td>
+<td><p>524</p>
+</td>
+<td><p>30 seconds</p>
+</td>
+<td><p>60 MB</p>
+</td>
+</tr>
+<tr>
+<td><p><a href="https://github.com/useblocks/sphinx-needs-demo/tree/v0.1.5">sphinx-needs demo</a></p>
+</td>
+<td><p>39</p>
+</td>
+<td><p>4 seconds</p>
+</td>
+<td><p>7 MB</p>
+</td>
+</tr>
+<tr>
+<td><p><a href="https://github.com/executablebooks/MyST-Parser/tree/v5.2.1/docs">MyST-Parser 5.2.1</a></p>
+</td>
+<td><p>28</p>
+</td>
+<td><p>3 seconds</p>
+</td>
+<td><p>2 MB</p>
+</td>
+</tr>
+<tr>
+<td><p><a href="https://github.com/jupyter-book/mystmd/tree/171a7ff3aad0f7ae78b635f64b779edf15639c88/docs">mystmd</a></p>
+</td>
+<td><p>90</p>
+</td>
+<td><p>5 seconds</p>
+</td>
+<td><p>23 MB</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>These are single builds of December 2026, from nothing to the finished site, with
+rinx itself already compiled: the first two on an ordinary machine of GitHub
+Actions, the two in Markdown on a computer with eight cores. After that,
+Bazel builds only what changed.</p>
+<h2 id="what-is-still-missing">What is still missing</h2>
+<p>All four use things that rinx does not support yet, and CPython and MyST-Parser
+have extensions of their own. Such places show what the author wrote. Each build
+writes a report that counts them: for <a href="https://nachstedt.github.io/rinx/main/benchmarks/cpython/report.txt">CPython</a>, the
+<a href="https://nachstedt.github.io/rinx/main/benchmarks/sphinx-needs-demo/report.txt">sphinx-needs demo</a>,
+<a href="https://nachstedt.github.io/rinx/main/benchmarks/myst-parser/report.txt">MyST-Parser</a> and
+<a href="https://nachstedt.github.io/rinx/main/benchmarks/mystmd/report.txt">mystmd</a>.</p>
+<p>You can <a href="https://github.com/nachstedt/rinx/blob/main/docs/dev/benchmarking.md">run the builds yourself</a>, or try
+rinx on your own project: see <a href="getting_started.html#getting-started">Getting started</a>.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="getting_started.html">&larr; Getting started</a>
+        <a class="next" href="features/index.html">Features &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

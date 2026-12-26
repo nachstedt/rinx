@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plugin API reference — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="plugins.html">Plugins</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Plugins"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="plugins.html#overview-of-a-plugin">Overview of a Plugin</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="plugins.html#write-a-plugin">Write a Plugin</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="plugins.html#package-and-distribute-plugins">Package and distribute plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="plugins.html#use-plugins-in-your-myst-project">Use plugins in your MyST project</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Use plugins in your MyST project"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="javascript-plugins.html">JavaScript Plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-distribute.html">Package and distribute plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="executable-plugins.html">Write plugins in other languages</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="widgets.html">Widgets</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-debug.html">Debug plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-ast.html">Generate MyST AST with Plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-dry.html">Reusable and custom document elements with plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="plugins-reference.html">Plugin API reference</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Plugin API reference"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="plugins-reference.html#mystplugin">MystPlugin</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="plugins-reference.html#directivespec">DirectiveSpec</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="plugins-reference.html#rolespec">RoleSpec</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="plugins-reference.html#transformspec">TransformSpec</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="plugins-reference.html#warnings-and-errors">Warnings and errors</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="plugins-dry.html">&larr; Reusable and custom document elements with plugins</a>
+        <a class="next" href="install-node.html">Install NodeJS &rarr;</a>
+      </nav>
+      
+      <h1 id="plugin-api-reference">Plugin API reference</h1>
+<p>This page lists the fields that a plugin can define.
+To learn how to write a plugin, start with <a class="reference internal" href="javascript-plugins.html"><span class="doc">JavaScript Plugins</span></a> or <a class="reference internal" href="executable-plugins.html"><span class="doc">Write plugins in other languages</span></a>.
+All types below live in <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-common/src/types.ts"><code>myst-common/src/types.ts</code></a>.
+The engine objects a plugin cannot reach are described in <a class="reference internal" href="developer-api.html#api-pipeline">Build pipeline</a>.</p>
+<a id="plugins-api"></a>
+<h2 id="mystplugin"><code>MystPlugin</code></h2>
+<p>A plugin module default-exports a <code>MystPlugin</code> object.
+Every field is optional.</p>
+<table>
+<thead>
+<tr>
+<th><p>Field</p>
+</th>
+<th><p>Type</p>
+</th>
+<th><p>Meaning</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>name</code></p>
+</td>
+<td><p><code>string</code></p>
+</td>
+<td><p>Shown in the build log when the plugin loads.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>author</code>, <code>license</code></p>
+</td>
+<td><p><code>string</code></p>
+</td>
+<td><p>Informational.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>directives</code></p>
+</td>
+<td><p><code>DirectiveSpec[]</code></p>
+</td>
+<td><p>See <a class="reference internal" href="#plugins-directive-spec">DirectiveSpec</a>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>roles</code></p>
+</td>
+<td><p><code>RoleSpec[]</code></p>
+</td>
+<td><p>See <a class="reference internal" href="#plugins-role-spec">RoleSpec</a>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>transforms</code></p>
+</td>
+<td><p><code>TransformSpec[]</code></p>
+</td>
+<td><p>See <a class="reference internal" href="#plugins-transform-spec">TransformSpec</a>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<a id="plugins-directive-spec"></a>
+<h2 id="directivespec"><code>DirectiveSpec</code></h2>
+<p>Directives run inside the parser, once per occurrence, when a file is first loaded.
+This is before notebook execution and before any transform.</p>
+<table>
+<thead>
+<tr>
+<th><p>Field</p>
+</th>
+<th><p>Type</p>
+</th>
+<th><p>Meaning</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>name</code></p>
+</td>
+<td><p><code>string</code></p>
+</td>
+<td><p>The name used in <code>:::{name}</code>. Required.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>alias</code></p>
+</td>
+<td><p><code>string[]</code></p>
+</td>
+<td><p>Other names that invoke the same directive.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>doc</code></p>
+</td>
+<td><p><code>string</code></p>
+</td>
+<td><p>Description shown in generated documentation.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>arg</code></p>
+</td>
+<td><p>definition</p>
+</td>
+<td><p>The inline argument after the directive name.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>options</code></p>
+</td>
+<td><p><code>Record&lt;string, definition&gt;</code></p>
+</td>
+<td><p>Named <code>:key: value</code> options. Each may also carry an <code>alias</code> list.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>body</code></p>
+</td>
+<td><p>definition</p>
+</td>
+<td><p>The content between the fences.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>validate</code></p>
+</td>
+<td><p><code>(data, vfile) =&gt; data</code></p>
+</td>
+<td><p>Optional. Runs before <code>run</code> to check or normalise <code>data</code>, and returns it.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>run</code></p>
+</td>
+<td><p><code>(data, vfile, ctx) =&gt; GenericNode[]</code></p>
+</td>
+<td><p>Required. Returns the nodes that replace the directive.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="argument-option-and-body-definitions">Argument, option, and body definitions</h3>
+<p><code>arg</code>, each entry of <code>options</code>, and <code>body</code> share one shape.</p>
+<table>
+<thead>
+<tr>
+<th><p>Field</p>
+</th>
+<th><p>Type</p>
+</th>
+<th><p>Meaning</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>type</code></p>
+</td>
+<td><p><code>String</code>, <code>Number</code>, <code>Boolean</code>, or <code>'myst'</code></p>
+</td>
+<td><p>How to interpret the text. <code>'myst'</code> parses the text into <a class="reference internal" href="glossary.html#term-MyST-AST"><span class="xref std std-term">MyST AST</span></a>, and <code>'parsed'</code> means the same.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>required</code></p>
+</td>
+<td><p><code>boolean</code></p>
+</td>
+<td><p>Whether the value must be present.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>doc</code></p>
+</td>
+<td><p><code>string</code></p>
+</td>
+<td><p>Description shown in generated documentation.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="directivedata"><code>DirectiveData</code></h3>
+<p>What <code>validate</code> and <code>run</code> receive.</p>
+<table>
+<thead>
+<tr>
+<th><p>Field</p>
+</th>
+<th><p>Meaning</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>name</code></p>
+</td>
+<td><p>The name as invoked, which may be an alias.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>node</code></p>
+</td>
+<td><p>The raw directive node, including its source <code>position</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>arg</code>, <code>options</code>, <code>body</code></p>
+</td>
+<td><p>Already converted to the declared <code>type</code>. A <code>'myst'</code> value is an array of nodes.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="directivecontext"><code>DirectiveContext</code></h3>
+<p><code>ctx.parseMyst(source, offset)</code> parses a MyST string into AST at runtime.
+The optional <code>offset</code> shifts line numbers in any resulting messages so they point at the right place in the source file.
+See <a class="reference internal" href="plugins-ast.html#plugins-ctx">Parse MyST markdown to AST in a directive or role</a> for examples.</p>
+<div class="highlight-javascript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-js"><span class="hl-storage hl-type hl-js">const</span> <span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-other hl-readwrite hl-js">callout</span></span> <span class="hl-keyword hl-operator hl-assignment hl-js">=</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">name</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>callout<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">arg</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span> <span class="hl-meta hl-mapping hl-key hl-js">type</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-support hl-class hl-builtin hl-js">String</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-mapping hl-key hl-js">required</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-constant hl-language hl-boolean hl-true hl-js">true</span> <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">body</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span> <span class="hl-meta hl-mapping hl-key hl-js">type</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>myst<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span> <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-function hl-js"></span><span class="hl-meta hl-function hl-declaration hl-js"><span class="hl-entity hl-name hl-function hl-js">run</span><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-parameter hl-function hl-js">data</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span><span class="hl-meta hl-function hl-js"> <span class="hl-meta hl-block hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">    <span class="hl-keyword hl-control hl-flow hl-return hl-js">return</span> <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js">      <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">        <span class="hl-meta hl-mapping hl-key hl-js">type</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>admonition<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">        <span class="hl-meta hl-mapping hl-key hl-js">kind</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>note<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">        <span class="hl-meta hl-mapping hl-key hl-js">children</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span></span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js">          <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span> <span class="hl-meta hl-mapping hl-key hl-js">type</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>admonitionTitle<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-mapping hl-key hl-js">children</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span> <span class="hl-meta hl-mapping hl-key hl-js">type</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>text<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-mapping hl-key hl-js">value</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-variable hl-other hl-readwrite hl-js">data</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">arg</span> <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span> <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js">          <span class="hl-keyword hl-operator hl-spread hl-js">...</span><span class="hl-meta hl-group hl-js"><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-variable hl-other hl-readwrite hl-js">data</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">body</span> <span class="hl-keyword hl-operator hl-logical hl-js">??</span> <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js">        <span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">      <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js">    <span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">  <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></pre></div>
+</div>
+<a id="plugins-role-spec"></a>
+<h2 id="rolespec"><code>RoleSpec</code></h2>
+<p>A role has the same fields as a directive except that there is no <code>arg</code>, and <code>run(data, vfile)</code> has no <code>ctx</code>.
+<code>data</code> carries <code>name</code>, <code>node</code>, <code>body</code>, and <code>options</code>.
+To receive the body as parsed AST, declare <code>body: { type: 'myst' }</code>.</p>
+<a id="plugins-transform-spec"></a>
+<h2 id="transformspec"><code>TransformSpec</code></h2>
+<table>
+<thead>
+<tr>
+<th><p>Field</p>
+</th>
+<th><p>Type</p>
+</th>
+<th><p>Meaning</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>name</code></p>
+</td>
+<td><p><code>string</code></p>
+</td>
+<td><p>Shown in the build log. Required.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>doc</code></p>
+</td>
+<td><p><code>string</code></p>
+</td>
+<td><p>Description.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>stage</code></p>
+</td>
+<td><p><code>'document'</code> or <code>'project'</code></p>
+</td>
+<td><p>When the transform runs. See the next table.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>plugin</code></p>
+</td>
+<td><p><a href="https://unifiedjs.com/learn/guide/create-a-plugin/">unified plugin</a></p>
+</td>
+<td><p><code>(options, utils) =&gt; (tree, vfile) =&gt; ...</code>, returning nothing or a <code>Promise</code>. Required.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th><p>Stage</p>
+</th>
+<th><p>Runs</p>
+</th>
+<th><p>Relative to resolution</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>'document'</code></p>
+</td>
+<td><p>Once per file, after parsing and execution.</p>
+</td>
+<td><p>Before links, citations, footnotes, and cross-references are resolved.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>'project'</code></p>
+</td>
+<td><p>Once per file during post-processing, after every file is loaded.</p>
+</td>
+<td><p>After links, citations, and cross-references are resolved.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><code>options</code> is always <code>undefined</code>.
+The slot exists because every unified plugin takes options, but MyST has no way to set them from <code>myst.yml</code>.
+<code>utils.select</code> and <code>utils.selectAll</code> wrap <a href="https://github.com/syntax-tree/unist-util-select">unist-util-select</a>, so no import is needed.
+The exact ordering of both stages is in <a href="https://github.com/jupyter-book/mystmd/blob/main/packages/myst-cli/src/process/mdast.ts"><code>myst-cli/src/process/mdast.ts</code></a>.</p>
+<a id="plugins-warnings"></a>
+<h2 id="warnings-and-errors">Warnings and errors</h2>
+<p>Every <code>run</code>, <code>validate</code>, and transform receives the <code>vfile</code> for the current document.
+Attach messages to the <code>vfile</code> rather than printing them.
+They then appear in the build log with a file and line, and the rule name lets users silence them with <a class="reference internal" href="settings.html#setting-error-rules"><code>error_rules</code></a>:</p>
+<div class="highlight-javascript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-js"><span class="hl-meta hl-function-call hl-method hl-js"><span class="hl-variable hl-other hl-readwrite hl-js">vfile</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-variable hl-function hl-js">message</span><span class="hl-meta hl-group hl-js"><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>Unknown option &quot;foo&quot;<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-variable hl-other hl-readwrite hl-js">data</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">node</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">position</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>my-plugin<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></pre></div>
+</div>
+<p>The third argument becomes the message’s <code>ruleId</code>.
+Inside the mystmd repository, use <code>fileWarn</code>, <code>fileError</code>, and <code>fileInfo</code> from <code>myst-common</code> instead.
+They also accept a <code>note</code>, a <code>url</code>, and a <code>key</code>, which is a second identifier so that users can silence one specific message.
+Plugins outside the repository cannot import <code>myst-common</code> unless it is installed in the project.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="plugins-dry.html">&larr; Reusable and custom document elements with plugins</a>
+        <a class="next" href="install-node.html">Install NodeJS &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Citations and Bibliography — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Citations and Bibliography"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="citations.html#simple-referencing-with-a-doi-link">Simple Referencing with a DOI Link</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="citations.html#including-bibtex">Including BibTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="citations.html#markdown-citations">Markdown Citations</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="citations.html#citation-roles">Citation Roles</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="embed.html">&larr; Embed &amp; Include Content</a>
+        <a class="next" href="proofs-and-theorems.html">Proofs, Theorems and Algorithms &rarr;</a>
+      </nav>
+      
+      <h1 id="citations-and-bibliography">Citations and Bibliography</h1>
+<p>Citations automatically show up in your site, including a references section at the bottom of the page.
+These citations are able to be clicked on to see more information, like the abstract.
+There are two different ways to add citations to your documents:</p>
+<ol class="arabic period">
+<li><p>Add a Markdown link to a <a href="wiki:Digital_object_identifier" class="broken-link">DOI</a>; and</p>
+</li>
+<li><p>Add a BibTeX file, which can be exported from any reference manager, and adding a <code>cite</code> role to your content.</p>
+</li>
+</ol>
+<a id="doi-links"></a>
+<h2 id="simple-referencing-with-a-doi-link">Simple Referencing with a DOI Link</h2>
+<p>Link to any DOI in your Markdown files or Jupyter Notebooks by including a link to the DOI.
+This will be transformed to a citation with a pop-up panel on hover like this: <a href="https://doi.org/10.5281/zenodo.6476040">Cockett, 2022</a>, and the reference information will be added to the reference section at the bottom of the page. Here’s some example syntax:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is a link in Markdown: <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Cockett, 2022</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">https://doi.org/10.5281/zenodo.6476040</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span>.</span></span></pre></div>
+</div>
+<p>To automatically insert the citation text, provide a standalone DOI link without link text:</p>
+<ul>
+<li><p><code>[](doi:10.5281/zenodo.6476040)</code></p>
+</li>
+<li><p><code>&lt;doi:10.5281/zenodo.6476040&gt;</code></p>
+</li>
+</ul>
+<p>For example: <a href="https://doi.org/10.5281/zenodo.6476040">https://doi.org/10.5281/zenodo.6476040</a>.</p>
+<p>If the BibTeX file in your project has this DOI, that citation will be used.</p>
+<p>If the BibTex file does not have this DOI, the citation data will be downloaded from <code>https://doi.org</code> (and cached to a local file in the <code>_build</code> directory).</p>
+<p><strong>Clear the DOI cache</strong> with : <code>myst clean --cache</code>.</p>
+<p><strong>To modify the style of the inserted citation text</strong>: Use the styles in <a href="#table-pandoc-citations" class="broken-link">table-pandoc-citations</a> (this works with or without a BibTeX file)</p>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>Many citations will slow down your build
+If you have many citations that aren’t present in a local BibTeX file, it may slow down the build process as the citation information is fetched dynamically.</p>
+</div>
+<details class="admonition note dropdown">
+  <summary class="admonition-title">Note</summary>
+<p>Dealing with complex DOIs</p>
+<p>If your DOI does not follow modern standards (e.g. strange characters or contains multiple <code>/</code>s), you must include the <code>https://doi.org</code> in the URL and may have to URL encode the DOI string to be recognized as a URL in Markdown.</p>
+<p>For the DOI, <code>10.1175/1520-0493(1972)100&lt;0081:OTAOSH&gt;2.3.CO;2</code> there are <code>&lt;</code>, <code>;</code> and <code>()</code> characters that do not work well with Markdown URL parsing. There are two options:</p>
+<ol class="arabic period">
+<li><p>use the service https://shortdoi.org, which will give you a unique, persistent smaller DOI that will parse correctly, in this case <code>https://doi.org/cr3qwn</code> (which becomes https://doi.org/cr3qwn); or</p>
+</li>
+<li><p>URL encode this to: <br />
+<code>https://doi.org/10.1175%2F1520-0493%281972%29100%3C0081%3AOTAOSH%3E2.3.CO%3B2</code>, which also becomes https://doi.org/10.1175%2F1520-0493%281972%29100%3C0081%3AOTAOSH%3E2.3.CO%3B2[^brackets].</p>
+</li>
+</ol>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^brackets]: In this case we can also optionally encode the brackets as `%28` and `%29`. There aren't too many of these in the wild, so hopefully it isn't too bad!!</pre>
+</div>
+<p>For DOIs with multiple slashes in the identifier you also have to use the full https://doi.org URL, for example, <code>https://doi.org/10.3847/1538-4365/ac5f56</code> becomes <a href="https://doi.org/10.3847/1538-4365/ac5f56">https://doi.org/10.3847/1538-4365/ac5f56</a>.</p>
+</details>
+<h3 id="numbered-citations">Numbered Citations</h3>
+<p>The default citations are narrative, for numbered citations, these can be set in the <code>site.options.numbered_references</code> in your <code>myst.yml</code> (See <a class="reference internal" href="website-templates.html#site-options">Site Options</a>).</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">site</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">options</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">numbered_references</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-language hl-boolean hl-yaml">true</span></span></pre></div>
+</div>
+<p>{embed}`#page-site-options-note`</p>
+<h3 id="writing-dois-to-bibtex">Writing DOIs to BibTeX</h3>
+<p>If you encounter problems fetching DOIs from <code>https://doi.org</code>, for example the downloaded citation does not include all the data you expect or requests to <code>https://doi.org</code> are failing on an automated continuous integration platform, you may write your DOI citations to file using the MyST command:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> build<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>doi-bib</span></span></span></pre></div>
+</div>
+<p>This will generate a BibTeX file <code>myst.doi.bib</code> which you may then rename, edit, and save to your project.
+On subsequent builds, the DOIs will be loaded from this file rather than fetched remotely.</p>
+<h2 id="including-bibtex">Including BibTeX</h2>
+<p>A standard way of including references for <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> is using <a href="wiki:BibTeX">wiki:BibTeX</a>, you can include a <code>*.bib</code> file or files in the same directory as your content directory for the project. These will provide the reference keys for that project.</p>
+<p>If you want to explicitly reference which BibTeX files to use, as well as what order to resolve them in, you can use the <code>bibliography</code> field in your frontmatter, which is a string array of local or remote files.
+This will load the files in order specified.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">bibliography</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">my_references.bib</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">https://example.com/my/remote/bibtex.bib</span></span></pre></div>
+</div>
+<p>The remote BibTeX can be helpful for working with reference managers that support remote links to your references.</p>
+<h2 id="markdown-citations">Markdown Citations</h2>
+<p>You can add citations to any BibTeX entry using the citation key preceded by an <code>@</code>, for example, <code>@author2023</code>.
+This syntax follows the <a href="https://pandoc.org/MANUAL.html#citation-syntax">pandoc citation syntax</a>.
+Multiple citations can be grouped together with square brackets, separated with semi-colons.
+It is also possible to add a prefix or suffix to parenthetical citations, for example, <code>[e.g. @author2023, chap. 3; @author1995]</code>.
+To add a suffix to a narrative citation, follow the citation with the suffix in square brackets, for example, <code>@author2023 [chap. 3]</code>.
+As with a link to a DOI, you can also use the DOI directly instead of the BibTeX key.</p>
+<table class="list-table">
+<caption>Examples of Markdown citations</caption>
+<thead>
+<tr>
+<th><p>Markdown</p>
+</th>
+<th><p>Rendered</p>
+</th>
+<th><p>Explanation</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>@cockett2015</code></p>
+</td>
+<td><p>@cockett2015</p>
+</td>
+<td><p>Narrative citation</p>
+</td>
+</tr>
+<tr>
+<td><p><code>[@cockett2015]</code></p>
+</td>
+<td><p>[@cockett2015]</p>
+</td>
+<td><p>Parenthetical citation</p>
+</td>
+</tr>
+<tr>
+<td><p><code>[@cockett2015; @heagy2017]</code></p>
+</td>
+<td><p>[@cockett2015; @heagy2017]</p>
+</td>
+<td><p>Multiple parenthetical citations</p>
+</td>
+</tr>
+<tr>
+<td><p><code>[-@cockett2015]</code></p>
+</td>
+<td><p>[-@cockett2015]</p>
+</td>
+<td><p>Show citation year</p>
+</td>
+</tr>
+<tr>
+<td><p><code>[e.g. @cockett2015, pg. 22]</code></p>
+</td>
+<td><p>[e.g. @cockett2015, pg. 22]</p>
+</td>
+<td><p>Prefix and suffix</p>
+</td>
+</tr>
+<tr>
+<td><p><code>@cockett2015 [pg. 22]</code></p>
+</td>
+<td><p>@cockett2015 [pg. 22]</p>
+</td>
+<td><p>Suffix for narrative citations</p>
+</td>
+</tr>
+<tr>
+<td><p><code>@10.1093/nar/22.22.4673</code></p>
+</td>
+<td><p>@10.1093/nar/22.22.4673</p>
+</td>
+<td><p>Citation using a DOI directly</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Citations that are embedded in links will <em>not</em> be parsed as citations.
+For example: <a href="https://github.com/jupyter-book">@jupyter-book</a> or https://hackmd.io/@turingway/B1OnVLe-3.</p>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Mixing URLs and <code>@citations</code>
+If you have a citation directly after a URL without whitespace, it may be treated as part of the URL rather than as a citation.</p>
+<p>For example, <code>https://mystmd.org,@scipy2025</code> will treat <code>@scipy2025</code> as part of the URL. To cite after a URL, add a space (<code>See https://mystmd.org, @scipy2025</code>) or use angle brackets (<code>See &lt;https://mystmd.org&gt;,@scipy2025</code>).</p>
+<p><strong>Avoid URLs with @ in square brackets</strong>. A URL with <code>@</code> inside square brackets like <code>[https://hackmd.io/@user]</code> will be parsed as a citation, to avoid this you can escape the first bracket with a backslash <code>\[</code>.</p>
+</div>
+<h2 id="citation-roles">Citation Roles</h2>
+<p>MyST also provides a number of roles for compatibility with Sphinx and Jupyter Book V1.
+To create a citation role in Markdown, use either a parenthetical or textual citation:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is a parenthetical citation {cite:p}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>cockett2015<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">You can also use a narrative citation with {cite:t}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>cockett2015<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">You can also use a narrative citation with {cite:p}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>cockett2015; heagy2017<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">You can also add prefix and suffix {cite:p}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>{see}cockett2015{fig 1}<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>.</span></span></pre></div>
+</div>
+<p>This is the difference between: {cite:p}`cockett2015` and {cite:t}`cockett2015`. You can have many citation keys in a single role, by separating them with a semicolon, <code>;</code>, for example: {cite:p}`cockett2015; heagy2017`.
+Including a prefix or suffix is displayed as {cite:p}`{see}cockett2015{fig 1}`.</p>
+<p>You can also include DOIs in citations (<code>cite</code>, <code>cite:t</code>, and <code>cite:p</code>) which will be linked in the same way as a simple Markdown link, but will match the reference style of the project.</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This will be a citation: {cite}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>10.1093/nar/22.22.4673<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>.</span></span></pre></div>
+</div>
+<p>This will show as: {cite}`10.1093/nar/22.22.4673`.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="embed.html">&larr; Embed &amp; Include Content</a>
+        <a class="next" href="proofs-and-theorems.html">Proofs, Theorems and Algorithms &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

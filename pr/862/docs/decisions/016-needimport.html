@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16. .. needimport::: a bridge to sphinx-needs, not this build’s import — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 16. Importing entities"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="016-needimport.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="016-needimport.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="016-needimport.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="016-needimport.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="016-needimport.html#narrowings">Narrowings</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="016-needimport.html#not-done">Not done</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="015-builder-conditionals.html">&larr; 15. .. if-builder::: conditional content, spliced rather than wrapped</a>
+        <a class="next" href="017-entity-pie.html">17. Charting the entity graph, and a picture that costs nothing &rarr;</a>
+      </nav>
+      
+      <h1 id="needimport-a-bridge-to-sphinx-needs-not-this-build-s-import">16. <code>.. needimport::</code>: a bridge to sphinx-needs, not this build’s import</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p><code>docs/compatibility.rst</code> listed <code>needimport</code> among the three sphinx-needs directives
+that <em>add or modify</em> entities, with the note that each “needs a decision about
+where in the pipeline it belongs”. ADR-010 deferred it explicitly: importing
+external entities “raises questions about ids the project does not own and
+about what <code>entity.unknown-target</code> should say, and deserves its own decision.”</p>
+<p>This is that decision.</p>
+<p>The construct itself is small. <code>.. needimport:: needs.json</code> reads a
+sphinx-needs export and turns every need in it into a need of the importing
+document — rendered there, linkable from there, and part of that project’s
+graph. The benchmark corpus uses it: the unresolved <code>REQ_1_1_ext</code> and
+<code>SPEC_1_1_ext</code> targets ADR-010 mentions are needs the useblocks demo imports
+from a <code>needs_external.json</code> this build did not read.</p>
+<p>What makes it worth an ADR is that three of its questions have answers that
+are not obvious, and one of them cuts against a rule this repository otherwise
+follows without exception.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="it-is-a-parse-time-transclusion-so-an-imported-need-is-an-ordinary-entity">1. It is a parse-time transclusion, so an imported need is an ordinary entity</h3>
+<p><code>.. needimport::</code> joins <code>.. include::</code> and <code>.. if-builder::</code> in
+<code>try_parse_splicing_directive</code> (<code>crates/parser/src/directives/dispatch.rs</code>),
+as the third directive that contributes <em>any number</em> of nodes to the enclosing
+block rather than exactly one. Each need becomes a
+<code>Node::Directive(Directive::Entity(..))</code> — the same node a written <code>.. req::</code>
+produces, carrying the same <code>EntityBody</code>.</p>
+<p>The consequence is the point: <strong>no later phase was changed at all.</strong> The
+analyzer indexes the entity, <code>document_index.rs</code> registers it as a <code>:ref:</code>
+target, <code>derive_entity_backlinks</code> derives the incoming side of its relations,
+and <code>.. entity-table::</code> and <code>.. entity-flow::</code> select it — none of them
+knowing an import happened. <code>crates/worker/tests/integration/entity_import.rs</code>
+asserts exactly those four, because they are the claim.</p>
+<p>It is also why the import cannot happen later. <strong>Merging an external graph
+into <code>ProjectIndex</code> at index time was considered and rejected</strong>: an entity no
+document holds has no anchor, no <code>:ref:</code> target and nowhere to render, so the
+merge would have to introduce an “external entity” that every view then has to
+know about — a concept the model does not have and does not need, since
+<code>needimport</code>’s whole semantics is that the importing document <em>does</em> hold the
+need.</p>
+<p>This answers ADR-010’s open question about <code>entity.unknown-target</code> by
+dissolving it. There is nothing new for it to say: an imported entity is in
+the project, so a relation pointing at one resolves, and one pointing at
+nothing is the same unresolved target a hand-written entity would have.
+Likewise a clash with an existing id is the existing tier-2
+<code>entity.duplicate-id</code>.</p>
+<h3 id="the-name-stays-needimport-with-no-name-of-this-build-s-beside-it">2. The name stays <code>needimport</code>, with no name of this build’s beside it</h3>
+<p>This reverses, deliberately and for the first time, the interoperability rule
+every other borrowed construct here follows: <em>give it this project’s own name
+and accept the other tool’s spelling as an alias</em>. <code>entity-table</code> has
+<code>needtable</code>, <code>entity-flow</code> has <code>needflow</code>, <code>entity-diagram</code> has <code>needuml</code>.</p>
+<p><code>needimport</code> gets no <code>entity-import</code>, because the rule’s purpose does not
+apply. That rule exists so a migrating project keeps its documents without the
+foreign vocabulary becoming <em>ours</em> — it presumes the construct is one this
+build wants to own. This one is not. It reads another tool’s file format,
+carries that format’s limitations (no sections, a fixed field vocabulary, ids
+someone else assigned), and exists to keep an existing project building while
+the rest of its documents move over. A richer import — one that could read
+this project’s own interchange format, carry named sections, and report
+against positions in the file it read — is a different construct, and
+<code>entity-import</code> should be free for it.</p>
+<p>So the diagnostic family is <code>needimport.*</code>. That looks like a violation of
+“name a diagnostic code after the construct rather than the spelling it was
+written under”, and is not: here there is only one spelling, and it <em>is</em> the
+construct.</p>
+<h3 id="the-schema-is-the-authority-over-the-file">3. The schema is the authority over the file</h3>
+<p>A need’s <code>type</code> must name a declared <code>[[entity_type]]</code>; a need of a type this
+project has no vocabulary for is reported and skipped, since there is nothing
+to read its fields against. Its remaining fields must be attributes or
+relations that type declares.</p>
+<p>That last rule cannot be applied naively, because a real <code>needs.json</code> carries a
+great deal of sphinx-needs’ own bookkeeping beside the project’s data —
+<code>docname</code>, <code>lineno</code>, <code>is_need</code>, <code>type_color</code>, <code>parent_needs</code>, <code>sections</code> and
+some thirty more. <code>rinx_entity::needs_json</code>’s <code>INTERNAL_FIELDS</code>
+enumerates them explicitly and <code>is_internal_field</code> matches the <code>type_*</code> family
+by prefix. <strong>Ignoring every unrecognised field instead was rejected</strong>: the
+common fault is a project attribute the schema has not declared yet, and
+silently dropping it would lose exactly the data the directive exists to
+carry. So bookkeeping is ignored by name and everything else is reported.</p>
+<p>Values go through the <strong>same</strong> <code>parse_attribute_value</code> funnel a written option
+does. JSON is typed and an RST option is not, so an imported value could
+plausibly have had its own type ladder — and then an <code>enum</code> attribute would
+validate one way when typed and another when imported.
+<code>needs_json::field_text</code> renders a JSON scalar or array into the text an
+option would have been written with, and <code>directives/entity_fields.rs</code> — split
+out of <code>entity.rs</code> for this — holds the one implementation both callers use.</p>
+<p>The one deliberate softening: an empty JSON value is an <em>unset</em> field, not a
+malformed one. A real export spells “no owner” as <code>""</code>, and reporting that as
+an invalid value would fire on nearly every need in a real file.</p>
+<h3 id="content-is-parsed-named-sections-are-not-importable">4. <code>content</code> is parsed; named sections are not importable</h3>
+<p>An imported entity’s body is whatever its <code>content</code> field holds, parsed as
+reStructuredText into the unnamed content section — which is what upstream
+renders. Named sections, the part of this model that goes beyond sphinx-needs,
+have no spelling in the format. Inventing one here would be designing the
+richer import in the bridge, and belongs to <code>entity-import</code> instead.</p>
+<h3 id="nothing-is-fetched">5. Nothing is fetched</h3>
+<p>sphinx-needs accepts an <code>http</code>/<code>https</code> URL. A sandboxed build action may only
+read files declared before it runs, so fetching would either fail in the
+sandbox or make the build unreproducible. A URL argument is therefore refused
+<em>by name</em> as <code>needimport.remote-source</code>, pointing at saving the file locally
+and declaring it in <code>parse_data</code> — the shape <code>uml.save-unsupported</code> already
+uses for an option the build system cannot honour.</p>
+<p>The file itself needs no new build attribute. It is ordinary <strong><code>parse_data</code></strong>,
+joining the <code>.csv</code> behind a <code>.. csv-table::</code>’s <code>:file:</code> and the sources
+<code>.. include::</code> splices in: a file the parser opens, not a dependency on
+another library. <code>tests/test_parse_data.sh</code> gained a fourth case pinning that.</p>
+<p>An unreadable file therefore <em>fails the build</em>, as every parse-time read does.
+That makes the neighbouring case — an argument that was never a path — worth
+separating, and the benchmark found it on the first run: sphinx-needs looks the
+argument up in <code>needs_import_keys</code> <strong>before</strong> treating it as a path, and the
+useblocks demo writes <code>.. needimport:: imported_project</code>, an alias its
+<code>conf.py</code> maps to <code>/needs_import.json</code>. Decision 8 is how that map is declared
+here. An argument matching no key is refused <em>by name</em> as
+<code>needimport.unsupported-import-key</code>, and — the part that matters — is <strong>never
+handed to the loader</strong>, since the worker fails the build on any recorded load
+failure. It warns and draws the visible error block instead. That is the same
+line <code>directive.unknown</code> draws for <code>needpie</code>: a missing declaration warns, a
+declared-but-missing file fails.</p>
+<h3 id="positions-are-the-directive-s-line-or-none">6. Positions are the directive’s line, or none</h3>
+<p>JSON carries no line numbers a diagnostic could point at. Every <code>needimport.*</code>
+diagnostic is therefore reported against the <code>.. needimport::</code> line itself —
+the line the author can act on — with the file and the offending need’s id in
+the message, since one document may import several files.</p>
+<p>Content parsed out of the JSON runs under <code>ParseCtx::synthetic()</code>, so a
+diagnostic from inside imported prose is <strong>positionless</strong> rather than pointed
+at a line of the document that has nothing to do with it. This follows
+<code>.. csv-table::</code>’s <code>:file:</code> exactly, and for the same reason: report no
+position rather than a wrong one.</p>
+<p><strong>Interning a <code>FileId</code> for the JSON, as <code>.. include::</code> does, was rejected.</strong>
+An id is only worth having if a <code>Span</code> can be measured against the file, and
+none can be here — the result would be spans that name a file but carry a line
+number from nowhere.</p>
+<h3 id="id-prefix-is-scoped-to-the-import">7. <code>:id_prefix:</code> is scoped to the import</h3>
+<p><code>:id_prefix:</code> prefixes every imported id, and rewrites the relation targets
+that point at another need <strong>in the same import</strong>. A target naming anything
+else is left alone, because it refers to an entity the project already holds
+under its own id.</p>
+<p>That scoping is what lets one file be imported twice under two prefixes
+without the two copies linking into each other, which
+<code>examples/entities/imported.rst</code> does four times over. Both halves of the rule
+are pinned by unit tests: a link into the same import follows the prefixed
+copy, and one naming anything else keeps the id the project already knows it
+by.</p>
+<h3 id="import-keys-are-entity-vocabulary-not-build-wiring">8. Import keys are entity vocabulary, not build wiring</h3>
+<p>sphinx-needs lets <code>conf.py</code> map a bare name onto a path, and a document then
+writes <code>.. needimport:: imported_project</code>. This build declares the same map as
+a top-level <code>[import_keys]</code> table in <strong><code>entities.toml</code></strong>.</p>
+<p>The first framing of this decision claimed configuration must not reach the
+parser. That was wrong, and the correction is worth recording: <code>entities.toml</code>
+<em>is</em> a parse-time config file — it is what makes <code>.. req::</code> a directive.
+<code>rinx.toml</code> happens to be site-only, but that is a fact about that one
+file, not a principle. ADR-001’s rule is about <strong>paths in configuration</strong>, and
+its rationale is relocation, which does not bite here: a source-root-relative
+path survives a sandbox move fine. The real constraint is narrower — <strong>Bazel
+must know a file is an action input before the action runs</strong>, which no config
+file can express. <code>parse_data</code> already does, and a keyed file needs an entry
+there exactly as a <code>.. csv-table::</code>’s <code>:file:</code> does.</p>
+<p>So the map goes in the schema, for two reasons:</p>
+<ul>
+<li><p><strong>The alias is written in a document.</strong> For <code>.. needimport:: imported_project</code>
+to mean anything, the reader needs the map; putting it in <code>BUILD.bazel</code> would
+send them to the build system to understand a line of prose, and the map
+would not travel with the documents.</p>
+</li>
+<li><p><strong>It is entity vocabulary.</strong> <code>.. needimport::</code> imports entities, so where
+external entity sets come from belongs beside the types they arrive as.</p>
+</li>
+</ul>
+<p><strong>A value is the path itself</strong>, resolved by the rule every other written path
+in this build follows: relative to the file that wrote it, or to the source
+root with a leading <code>/</code>. Anchoring at the <code>entities.toml</code> keeps a schema
+relocatable together with the data files beside it, and takes sphinx-needs’ own
+<code>/needs_import.json</code> spelling verbatim, so the benchmark’s converter copies the
+value across untouched. <code>rinx_entity</code> keeps the values <strong>as written</strong>
+and the worker resolves them once — only it knows where the schema file is.</p>
+<p><code>[import_keys]</code> is deliberately <strong>excluded from the schema fingerprint</strong>. That
+hash exists so a library and the site agree on the vocabulary the <em>index</em> and
+the <em>renderer</em> read, and an import key is read only while parsing; including it
+would report <code>entity.schema-mismatch</code> for a difference no later phase can
+observe. <code>crates/entity/src/schema.rs</code>’s tests pin both halves.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p><strong>Every tier-1 diagnostic, by ADR-010’s test.</strong> Each of the sixteen
+<code>needimport.*</code> codes is emitted by <code>rinx_parser</code> and is something
+the parse cannot proceed without — which is the line ADR-010 drew, and it
+lands on the same crate boundary. Nothing about importing moves a check
+into tier 3.</p>
+</li>
+<li><p><strong>The live preview gets it for free.</strong> <code>process_preview</code> parses through the
+same path, so an import resolves in the editor with no work: the entities it
+brings are in the fresh local analysis that gets merged into the stale
+global index.</p>
+</li>
+<li><p><strong>There is no cache firewall, and that is correct.</strong> Editing the
+<code>needs.json</code> re-parses and re-renders every document that imports it, the
+same way editing an <code>.. include::</code> source does. The needs really are part of
+the importing document.</p>
+</li>
+<li><p><strong><code>entity.duplicate-id</code> becomes reachable by accident more easily.</strong> Two
+documents importing the same file both declare the same ids. That is a real
+conflict rather than a false positive, and <code>:id_prefix:</code> is the answer
+upstream already supplies.</p>
+</li>
+<li><p><strong>An export’s unset fields are silent, and that is measured.</strong> A
+<code>needs.json</code> writes <em>every</em> registered option for <em>every</em> need. Against the
+benchmark corpus’s converted schema, 19 field names would have been reported
+as <code>needimport.unknown-field</code>: 16 empty on all four needs (registered by
+sphinx-needs’ built-in github and jira <strong>services</strong>, declared by the project
+nowhere), one a derived back-link (<code>links_back</code>), two internals. So three
+rules, each narrow: an undeclared field with an <strong>empty</strong> value is skipped;
+a field naming a back-link this build <strong>derives</strong> is skipped, asked of the
+schema rather than matched as a <code>_back</code> suffix; and <code>INTERNAL_FIELDS</code> covers
+the rest. A field carrying a real value is still reported, so a schema
+genuinely missing a declaration is not hidden.</p>
+</li>
+<li><p><strong><code>null</code> means unset, not malformed.</strong> JSON’s own spelling for an absent
+value, and what an export writes for every <code>nullable</code> field left blank —
+distinct from an object or nested array, which says something this model has
+nowhere to put and is still <code>needimport.invalid-value</code>. The <code>bool</code> exception
+that reads an empty option as <em>true</em> is RST option syntax and deliberately
+does <strong>not</strong> apply to an imported value.</p>
+</li>
+<li><p><strong><code>rinx_ast</code> gained <code>impl From&lt;&amp;AttributeValue&gt; for FieldValue</code>.</strong>
+<code>rinx_index</code>’s <code>EntitySubject</code> and the import’s own filter subject
+both needed it and may not depend on each other; <code>ast</code> already depends on
+<code>rinx_filter</code>, so the mapping lives there and the duplicate that
+existed in <code>entity_subject.rs</code> was deleted rather than copied.</p>
+</li>
+</ul>
+<h2 id="narrowings">Narrowings</h2>
+<ul>
+<li><p><strong><code>:hide:</code>, <code>:collapse:</code>, <code>:layout:</code> and <code>:style:</code></strong> are refused by name.
+They are presentation, which this build takes from the schema’s per-type
+<code>template</code> and the render-time site config — a per-import switch would put
+presentation back into a parse-time input, which ADR-009 decided against.</p>
+</li>
+<li><p><strong><code>:setup:</code>, <code>:pre_template:</code> and <code>:post_template:</code></strong> are refused by name.
+They run Python.</p>
+</li>
+<li><p><strong>A <code>.. noqa:</code> cannot silence a diagnostic from imported prose.</strong> A
+suppression matches on a file and a line range, and imported content has
+neither. The <code>needimport.*</code> diagnostics themselves are suppressible
+normally, since they are reported against the document’s own line.</p>
+</li>
+<li><p><strong>No <code>needs.json</code> is written.</strong> ADR-010’s export stays <code>Proposed</code>; this is
+the reading direction only, and the format is pinned by this reader’s tests
+and by <code>docs/entities/importing.rst</code> rather than by a writer.</p>
+</li>
+<li><p><strong>Named sections cannot be imported</strong>, the format having no spelling for
+one (Decision 4). An argument matching no declared import key and not ending
+in <code>.json</code> is refused by name rather than opened, so a forgotten declaration
+warns where a forgotten <code>parse_data</code> entry fails.</p>
+</li>
+</ul>
+<h2 id="not-done">Not done</h2>
+<p><code>.. needextend::</code> and <code>.. needservice::</code>, the other two entity-mutating
+directives, remained unimplemented as of this decision. <code>needextend</code> — which
+<em>modifies</em> entities other documents declared, a project-wide operation this
+ADR left with no obvious phase — is answered by ADR-019 (<code>entity-update</code>).
+<code>needservice</code> calls out to external systems, which a sandboxed build cannot
+do at all for the reason §5 gives, and remains undone — it is refused by name
+as <code>needservice.unsupported</code>, whose message points at a <code>needs.json</code> snapshot
+read by this directive instead.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="015-builder-conditionals.html">&larr; 15. .. if-builder::: conditional content, spliced rather than wrapped</a>
+        <a class="next" href="017-entity-pie.html">17. Charting the entity graph, and a picture that costs nothing &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
