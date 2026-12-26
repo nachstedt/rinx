@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADR-004: Math Rendering — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 4. Math"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="004-math-rendering.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="004-math-rendering.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="004-math-rendering.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="003-diagnostics.html">&larr; ADR-003: Diagnostic Positions and Per-Block Suppression</a>
+        <a class="next" href="005-toctree-model.html">ADR-005: The Toctree Model &rarr;</a>
+      </nav>
+      
+      <h1 id="adr-004-math-rendering">ADR-004: Math Rendering</h1>
+<p><strong>Status:</strong> Accepted
+<strong>Date:</strong> 2026-08-30</p>
+<h2 id="context">Context</h2>
+<p><code>:math:</code>, <code>:eq:</code> and <code>.. math::</code> were the last widely-used Sphinx constructs
+with no implementation at all: a <code>.. math::</code> fell through to
+<code>Directive::Unknown</code> and rendered as nothing, and <code>:math:`x`</code> rendered as
+its own literal source text.</p>
+<p>The question is not <em>whether</em> to reuse an established LaTeX renderer — writing
+one is out of the question — but <strong>where the conversion runs</strong>: in the reader’s
+browser, as Sphinx does by default, or in the build, as <code>.. csv-table::</code>’s CSV
+parsing already does.</p>
+<h2 id="decision">Decision</h2>
+<p>Convert LaTeX to <a href="https://www.w3.org/TR/mathml-core/">MathML Core</a> <strong>at render
+time</strong>, using the <a href="https://crates.io/crates/math-core"><code>math-core</code></a> crate.</p>
+<p><code>MathError</code>, carrying a span and the <code>math.invalid-latex</code> code, joins
+<code>BrokenLink</code> and <code>ObjectTypeMismatch</code> as a third kind of render-time
+diagnostic, plumbed through <code>RenderOutput</code> and the <code>.. noqa:</code> filter exactly
+like the other two.</p>
+<h3 id="considered-alternatives">Considered alternatives</h3>
+<p><strong>MathJax or KaTeX from a CDN</strong> — what <code>sphinx.ext.mathjax</code> does, and what
+gives Sphinx its complete LaTeX coverage. Rejected on three counts, each of
+which contradicts something the project already decided:</p>
+<ul>
+<li><p>The built site would need the network <em>at view time</em>, and its HTML would no
+longer be self-contained. ADR-001 and ADR-002 both defend hermeticity, and
+ADR-002 in particular established that anything needing a foreign runtime
+moves off the build path rather than onto the page.</p>
+</li>
+<li><p><code>templates/default.html</code> has no <code>&lt;head&gt;</code> injection hook, and adding one to
+ship a hardcoded CDN <code>&lt;script&gt;</code> would put a file path — the thing ADR-001
+deliberately keeps out of the config — into the template instead.</p>
+</li>
+<li><p>rinx would never see the LaTeX fail. A malformed equation would be a
+silent rendering failure in one reader’s browser rather than a build warning,
+which is precisely the class of problem the diagnostics work in ADR-003 exists
+to eliminate.</p>
+</li>
+</ul>
+<p><strong><code>pulldown-latex</code></strong> — the other maintained pure-Rust LaTeX→MathML crate, with
+comparable environment coverage. Rejected narrowly: it ships its own
+<code>styles.css</code> and webfont directory that would have to be vendored and taught to
+<code>rules/site.bzl</code> (which can copy exactly one stylesheet today), where
+<code>math-core</code> targets MathML Core directly and needs neither.</p>
+<h2 id="consequences">Consequences</h2>
+<h3 id="the-toolchain-moved">The toolchain moved</h3>
+<p><code>math-core</code> 0.8 requires rustc 1.96, above both <code>rust-toolchain.toml</code>’s 1.94.1
+and the 1.93.1 that <code>rules_rust</code> 0.69 resolved to. Rather than pin the older
+<code>math-core</code> 0.7, <code>rules_rust</code> was upgraded to 0.74 — whose default Rust version
+is 1.98.0 — and <code>rust-toolchain.toml</code> moved to 1.98.0 to match. Cargo and Bazel
+must keep agreeing here; a future <code>math-core</code> bump may move both again.</p>
+<p>0.8 is worth that: it provides <code>LatexError::to_html</code>, which renders a failed
+equation’s source with the message as a tooltip, so a page with broken LaTeX
+still shows what its author wrote instead of dropping the content.</p>
+<h3 id="rinx-owns-equation-numbering-not-math-core">rinx owns equation numbering, not <code>math-core</code></h3>
+<p><code>math-core</code> has its own equation counter, reachable via
+<code>convert_with_global_state</code>. It is deliberately not used: it counts LaTeX
+<code>equation</code>/<code>align</code> environments per converter, while Sphinx numbers <em>labeled
+directives</em> per document, and letting both count would put two disagreeing sets
+of numbers on one page. <code>convert_with_local_state</code> is called instead, and
+<code>DocumentAnchors</code> of <code>rinx_ast</code> assigns the numbers with the ids. The analyzer
+stores those of labelled equations in <code>ProjectIndex::equations</code> so a
+cross-document <code>:eq:</code> can read them. The
+equation’s <code>id</code> is stored beside the number: it depends on the page’s other
+equations (<code>a_b</code> and <code>a b</code> ask for one id), so a link cannot derive it from the
+label.</p>
+<p>One visible edge follows from converting each block independently: under
+<code>:nowrap:</code> without a label, a self-numbering environment such as <code>align</code> restarts
+its own count in every directive. Sphinx’s MathJax would continue it across the
+page.</p>
+<p>An equation of which rinx writes the number is converted with
+<code>TaggingStrategy::None</code>, which leaves out the number <code>math-core</code> would add for an
+environment in it. That holds for a labelled <code>:nowrap:</code> equation too: Sphinx
+counts it and <code>:eq:</code> links it, but its page shows no number beside it, so that
+nobody could tell which equation <code>(3)</code> is. rinx shows it.</p>
+<p>An environment that Markdown writes without a directive (<code>amsmath</code>, ADR-054) has a
+number from rinx though it has no label. The
+<code>.ast</code> says so with <code>is_numbered</code>. No label means that nothing outside the page can
+name it, so its number is not in the index: the page asks <code>DocumentAnchors</code> again.</p>
+<h3 id="a-formula-has-a-limit-to-its-nesting">A formula has a limit to its nesting</h3>
+<p><code>math-core</code> recurses at each brace, argument, environment and script and has no
+limit, so a formula nested deeply enough overflows the stack and aborts the build or
+the language server. A debug build takes 28 KB for each level: 74 braces fill the
+2 MiB of a worker thread. <code>crates/renderer/src/math/nesting.rs</code> therefore reads the
+formula first, without recursion, and refuses one that nests more than 32 levels deep
+(<code>math.invalid-latex</code>, with the LaTeX shown). The deepest one in the documentation of
+rinx and MyST-Parser nests 3. The number of brackets, closed or not, and of commands in a
+row is limited as well: <code>math-core</code> recurses there too, and takes twice the time for each
+bracket that is not closed.</p>
+<p>This needs to know which commands take arguments (<code>meaning.rs</code>), and what the
+macros of the formula write (<code>tokens.rs</code>). <strong>An update of <code>math-core</code> that adds a
+command with an argument needs it added there.</strong> A larger stack for the conversion was
+no alternative: it moves the limit without setting one.</p>
+<h3 id="a-directive-carries-a-span">A <code>Directive</code> carries a span</h3>
+<p><code>Directive::Math</code> is the first <code>Directive</code> variant with a <code>span</code>. Every
+render-time diagnostic until now came from an <code>InlineNode</code>, which is why only
+those carried positions. A math block’s content can fail <em>after</em> parsing
+succeeded, so without a span its diagnostic would have nowhere to point. It is
+the body’s first line, not the offending character — see <code>docs/compatibility.rst</code>.</p>
+<h3 id="split-becomes-aligned"><code>split</code> becomes <code>aligned</code></h3>
+<p>Sphinx wraps a <code>\\</code>-containing equation in <code>\begin{split}</code>, which <code>math-core</code>
+does not implement. <code>\begin{aligned}</code> is emitted instead; it produces the same
+alignment. This is the only divergence in the LaTeX-assembly step, which
+otherwise follows <code>sphinx.ext.mathjax</code>’s <code>html_visit_displaymath</code> exactly.</p>
+<h3 id="no-new-asset-but-rendering-leans-on-a-locally-installed-math-font">No new asset — but rendering leans on a locally installed math font</h3>
+<p>MathML needs no script and downloads no webfont, so equations are styled by
+rules added to <code>assets/default.css</code> (and restated in
+<code>examples/custom_template.html</code>) and nothing was added to <code>rules/site.bzl</code> —
+which can still ship only the one hardcoded <code>default.css</code>.</p>
+<p>That is not the same as being self-sufficient, and the distinction is easy to
+miss. The stretchy brackets that grow to fit a matrix or a <code>cases</code> block are
+drawn from glyph variants in a font’s OpenType MATH table, which no text font
+has. The stylesheets therefore set a <code>font-family</code> on <code>math</code> naming the common
+math fonts and ending in the CSS Fonts 4 <code>math</code> generic, which defers to the
+browser’s own default. A reader whose system has none of them still gets
+correct, readable equations — but the brackets will not stretch.</p>
+<p>Shipping a patched webfont (upstream provides one at
+<a href="https://github.com/tmke8/math-core-fonts">math-core-fonts</a>) would remove that
+dependency, at the cost of ~500 KB per site and a second asset attribute on
+<code>rinx_site</code>, which today can copy exactly one stylesheet. Deferred, not
+rejected.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="003-diagnostics.html">&larr; ADR-003: Diagnostic Positions and Per-Block Suppression</a>
+        <a class="next" href="005-toctree-model.html">ADR-005: The Toctree Model &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

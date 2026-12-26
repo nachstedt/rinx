@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cross-references — MyST Parser</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">MyST Parser</h2>
+        
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../intro.html">🚀 Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../live-preview.html">⚡ Live Preview</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">✏️ Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="images_and_figures.html">Images and figures</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code_and_apis.html">Source code and APIs</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="cross-referencing.html">Cross-references</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Cross-references"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="cross-referencing.html#creating-explicit-targets">Creating explicit targets</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="cross-referencing.html#implicit-targets">Implicit targets</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="cross-referencing.html#markdown-link-syntax">Markdown link syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="cross-referencing.html#reference-roles">Reference roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="cross-referencing.html#handling-invalid-references">Handling invalid references</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and equations</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📚 Guides</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../configuration.html">Configuration</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="organising_content.html">Organising content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="optional.html">Syntax Extensions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles-and-directives.html">Roles and Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../docutils.html">Single Page Builds</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../faq/index.html">FAQ</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">📖 Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../develop/_changelog.html">Changelog</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/index.html">Contribute</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reference.html">Syntax tokens</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../develop/background.html">Background</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../apidocs/index.html">API reference</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="code_and_apis.html">&larr; Source code and APIs</a>
+        <a class="next" href="math.html">Math and equations &rarr;</a>
+      </nav>
+      
+      <a id="syntax-referencing"></a>
+<h1 id="cross-references">Cross-references</h1>
+<p>MyST-Parser offers powerful cross-referencing features, to link to URLs, documents, headers, figures and more,
+that are <strong>portable</strong> across output formats and generate <strong>warnings</strong> when broken.</p>
+<p>This page covers the basics of setting up referenceable targets for content and how to reference them.</p>
+<a id="syntax-targets"></a>
+<h2 id="creating-explicit-targets">Creating explicit targets</h2>
+<p>Targets are used to define custom anchors that you can refer to elsewhere in your documentation.</p>
+<p>There are three primary ways to create targets:</p>
+<ol class="arabic period">
+<li><p>Annotating a syntax block with <code>(target)=</code></p>
+</li>
+<li><p>Annotating a syntax block/inline/span with an <code>{#id}</code> attribute (using the <a class="reference internal" href="optional.html#syntax-attributes-block">attrs_block</a> and <a class="reference internal" href="optional.html#syntax-attributes-inline">attrs_inline</a> extensions)</p>
+</li>
+<li><p>Adding a <code>name</code> option to a directive</p>
+</li>
+</ol>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 5.2.0:</span></p>
+<p>An explicit target placed before a section heading now becomes the section’s
+primary HTML id, used by tocs, permalinks and <code>objects.inv</code>; the implicit
+heading id is kept as a secondary anchor, so existing fragment links keep working.</p>
+</div>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">(heading-target)=</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">###</span> </span><span class="hl-markup hl-heading hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">Heading</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{#paragraph-target}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is a paragraph, with an <span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>id<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span> attribute.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is a [span with an <span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>id<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span> attribute]{#span-target}.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{note}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:name: directive-target</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is a directive with a <span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>name<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span> option</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">reference1</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#heading-target</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span>, <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">reference2</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#paragraph-target</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span>,</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">reference3</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#span-target</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span>, <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">reference4</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#directive-target</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<a id="heading-target"></a>
+<p class="rubric" id="heading">Heading</p>
+<a id="paragraph-target"></a>
+<p>This is a paragraph, with an <code>id</code> attribute.</p>
+<p>This is a <span class="target" id="span-target"></span>span with an <code>id</code> attribute.</p>
+<div class="admonition note" id="directive-target">
+  <p class="admonition-title">Note</p>
+<p>This is a directive with a <code>name</code> option</p>
+</div>
+<p><a class="reference internal" href="#heading-target">reference1</a>, <a class="reference internal" href="#paragraph-target">reference2</a>,
+<a class="reference internal" href="#span-target">reference3</a>, <a class="reference internal" href="#directive-target">reference4</a></p>
+</div>
+</div>
+<p>There are also other ways to create targets, specific to certain directives,
+such as <a class="reference internal" href="typography.html#syntax-glossaries">glossaries</a> create targets for terms, and <a class="reference internal" href="code_and_apis.html#syntax-apis">code APIs</a> create targets for objects:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{.glossary}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">my other term</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">: Definition of the term</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Link to a term</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">&lt;</span>#my<span class="hl-invalid hl-illegal hl-unexpected-whitespace hl-markdown"> </span>other<span class="hl-invalid hl-illegal hl-unexpected-whitespace hl-markdown"> </span>term<span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">&gt;</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{py:class} mypackage.MyClass</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:nocontentsentry:</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">Docstring content</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Link to a class</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#mypackage.MyClass</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<dl class="glossary">
+  <dt id="term-my-other-term">my other term</dt>
+  <dd><p>Definition of the term</p>
+</dd>
+</dl>
+<p><a class="reference internal" href="#term-my-other-term">Link to a term</a></p>
+<dl class="py class">
+  <dt id="py:class:mypackage.MyClass" data-pagefind-title="mypackage.MyClass" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">mypackage.MyClass</code></dt>
+  <dd><p>Docstring content</p>
+</dd>
+</dl>
+<p><a class="reference internal" href="#py:class:mypackage.MyClass">Link to a class</a></p>
+</div>
+</div>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="typography.html#syntax-footnotes">footnotes section</a>, covers how to create and link to footnotes,
+and the <a href="https://pypi.org/project/sphinxcontrib-bibtex/">sphinxcontrib.bibtex</a> extension provides a means to reference bibliographies.</p>
+</div>
+<a id="syntax-implicit-targets"></a>
+<h2 id="implicit-targets">Implicit targets</h2>
+<p>Whole documents can be referenced by path.
+Headings within documents can also be assigned an implicit target,
+by setting the <code>myst_heading_anchors</code> configuration option.
+This is should be set to an integer, between 1 and 6, indicating the depth of headings to assign targets to.</p>
+<p>By default the anchor “slugs” are created according to the <a href="https://github.com/Flet/github-slugger">GitHub implementation</a>: heading titles are lower cased, punctuation is removed, spaces are replaced with <code>-</code>, and uniqueness is enforced by suffix enumeration (<code>x</code>, <code>x-1</code>, <code>x-2</code>, …). The slug function is configurable via <code>myst_heading_slug_func</code> (e.g. the <code>"gitlab"</code> preset); see <a class="reference internal" href="optional.html#syntax-header-anchors">auto-generated header anchors</a>.</p>
+<p>For example, using <code>myst_heading_anchors = 2</code>:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-2 hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">##</span> </span><span class="hl-markup hl-heading hl-2 hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">A heading with slug</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-2 hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">##</span> </span><span class="hl-markup hl-heading hl-2 hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">A heading with slug</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-tag hl-custom hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-custom hl-html"><span class="hl-entity hl-name hl-tag hl-custom hl-html">project<span class="hl-invalid hl-illegal hl-custom-tag-name hl-html">:</span><span class="hl-invalid hl-illegal hl-custom-tag-name hl-html">#</span>a-heading-with-slug</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Explicit title</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#a-heading-with-slug-1</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p class="rubric" id="a-heading-with-slug">A heading with slug</p>
+<p class="rubric" id="a-heading-with-slug-1">A heading with slug</p>
+<p><a class="reference internal" href="#a-heading-with-slug">A heading with slug</a></p>
+<p><a class="reference internal" href="#a-heading-with-slug-1">Explicit title</a></p>
+</div>
+</div>
+<p>For more information see the <a class="reference internal" href="optional.html#syntax-header-anchors">auto-generated header anchors</a> section.</p>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>In general, it is discouraged to rely on implicit targets,
+since they are easy to break, if for example a document/heading is moved or renamed.</p>
+</div>
+<h2 id="markdown-link-syntax">Markdown link syntax</h2>
+<p>Markdown links come in three forms:</p>
+<p><em>Autolinks</em> are <a href="https://en.wikipedia.org/wiki/Uniform_Resource_Identifier">URIs</a> surrounded by <code>&lt;</code> and <code>&gt;</code>, which must always have a scheme:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-entity hl-name hl-tag hl-other hl-html">scheme:path?query#fragment</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span></pre></div>
+</div>
+<p><em>Inline links</em> allow for optional explicit text and titles (in HTML titles are rendered as tooltips):</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Explicit <span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>Markdown<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span> text</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">destination</span><span class="hl-string hl-other hl-link hl-description hl-title hl-markdown"> <span class="hl-punctuation hl-definition hl-string hl-begin hl-markdown">&quot;</span>optional explicit title<span class="hl-punctuation hl-definition hl-string hl-end hl-markdown">&quot;</span></span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+<p>or, if the destination contains spaces,</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Explicit <span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>Markdown<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span> text</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">&lt;</span>a<span class="hl-invalid hl-illegal hl-unexpected-whitespace hl-markdown"> </span>destination<span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">&gt;</span><span class="hl-string hl-other hl-link hl-description hl-title hl-markdown"> <span class="hl-punctuation hl-definition hl-string hl-begin hl-markdown">&quot;</span>optional explicit title<span class="hl-punctuation hl-definition hl-string hl-end hl-markdown">&quot;</span></span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+<p><em>Reference links</em> define the destination separately in the document, and can be used multiple times:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-reference hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-reference hl-description hl-markdown">Explicit <span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>Markdown<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span> text</span><span class="hl-meta hl-link hl-reference hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-reference hl-markdown"><span class="hl-punctuation hl-definition hl-constant hl-begin hl-markdown">[</span><span class="hl-constant hl-other hl-reference hl-link hl-markdown">label</span><span class="hl-punctuation hl-definition hl-constant hl-end hl-markdown">]</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-reference hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-reference hl-description hl-markdown">Another link</span><span class="hl-meta hl-link hl-reference hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-reference hl-markdown"><span class="hl-punctuation hl-definition hl-constant hl-begin hl-markdown">[</span><span class="hl-constant hl-other hl-reference hl-link hl-markdown">label</span><span class="hl-punctuation hl-definition hl-constant hl-end hl-markdown">]</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-link hl-reference hl-def hl-markdown"><span class="hl-punctuation hl-definition hl-constant hl-begin hl-markdown">[</span><span class="hl-entity hl-name hl-reference hl-link hl-markdown">label</span><span class="hl-punctuation hl-definition hl-constant hl-end hl-markdown">]</span><span class="hl-punctuation hl-separator hl-key-value hl-markdown">:</span> <span class="hl-markup hl-underline hl-link hl-markdown">destination</span><span class="hl-string hl-other hl-link hl-description hl-title hl-markdown"> <span class="hl-punctuation hl-definition hl-string hl-begin hl-markdown">&quot;</span>optional explicit title<span class="hl-punctuation hl-definition hl-string hl-end hl-markdown">&quot;</span></span></span></span></pre></div>
+</div>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>The <a href="https://spec.commonmark.org/0.30/#links">CommonMark specification</a></p>
+</div>
+<h3 id="default-destination-resolution">Default destination resolution</h3>
+<p>The destination of a link can resolve to either an <strong>external</strong> target,
+such as a <a href="https://en.wikipedia.org/wiki/URL">URL</a> to another website,
+or an <strong>internal</strong> target, such as a file, heading or figure within the same project.</p>
+<p>By default, MyST will resolve link destinations according to the following rules:</p>
+<ol class="arabic period">
+<li><p>Destination beginning with a scheme (e.g. <code>xxx:</code>), will be handled according to that scheme:</p>
+<ol class="lowerroman period">
+<li><p>Destinations beginning with <code>project:</code> will be treated as internal references</p>
+</li>
+<li><p>Destinations beginning with <code>path:</code> will be treated as downloadable files</p>
+</li>
+<li><p>Destinations beginning with <code>inv:</code> will be treated as intersphinx references</p>
+</li>
+<li><p>Autolinks or destinations beginning with  <code>http:</code>, <code>https:</code>, <code>ftp:</code>, or <code>mailto:</code> will be treated as external <a href="https://en.wikipedia.org/wiki/URL">URL</a> links.</p>
+</li>
+</ol>
+</li>
+<li><p>Destinations which point to a local file path are treated as links to that file.</p>
+<ol class="lowerroman period">
+<li><p>If the destination is a relative path, it is resolved relative to the current file.</p>
+</li>
+<li><p>If the destination is an absolute path (starts with <code>/</code>), it is resolved relative to the root of the project (i.e. the source directory).</p>
+</li>
+<li><p>If that path relates to another document in the project (e.g. a <code>.md</code> or <code>.rst</code> file), then it will link to the first heading in that document.</p>
+</li>
+<li><p>Links to project documents can also include a <code>#</code> fragment identifier, to link to a specific heading in that document.</p>
+</li>
+<li><p>If the path is to a non-source file (e.g. a <code>.png</code> or <code>.pdf</code> file), then the link will be to the file itself, e.g. to download it.</p>
+</li>
+<li><p>If the path is not found, a warning is emitted and the destination is kept as the link,
+e.g. <code>[text](other.html#id)</code> links to <code>other.html#id</code>,
+unless the destination is the id of an element of the same page, such as a heading or target, which is then linked to.
+This also applies to a destination with a scheme not listed above (e.g. <code>tel:</code>), or one beginning with <code>//</code>.</p>
+</li>
+</ol>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 5.2.1:</span></p>
+<p>Step vi was added: such links previously pointed to <code>#&lt;destination&gt;</code> in the same page.</p>
+</div>
+</li>
+<li><p>Destinations beginning with <code>#</code> will be treated as internal references.</p>
+<ol class="lowerroman period">
+<li><p>First, explicit targets in the same file are searched for, if not found</p>
+</li>
+<li><p>Then, implicit <a class="reference internal" href="optional.html#syntax-header-anchors">heading anchors</a> in the same file are searched for, if not found</p>
+</li>
+<li><p>Then, explicit targets across the whole project are searched for, if not found</p>
+</li>
+<li><p>Then, intersphinx references are searched for, if not found</p>
+</li>
+<li><p>Then, any other anchor that exists in the same file is used (e.g. a heading beyond the <code>myst_heading_anchors</code> depth), if not found</p>
+</li>
+<li><p>A warning is emitted and the destination is left as an external link.</p>
+</li>
+</ol>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 5.2.0:</span></p>
+<p>Step v was added: such links previously emitted a warning.</p>
+</div>
+</li>
+</ol>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Local file path resolution and cross-project references are not available in <a class="reference internal" href="../docutils.html#myst-docutils">single page builds</a></p>
+</div>
+<h3 id="explicit-vs-implicit-link-text">Explicit vs implicit link text</h3>
+<p>If the link text is explicitly given, e.g. <code>[text](#dest)</code>, then the rendered text will be that.
+This text can contain nested inline markup, such as <code class="code highlight md highlight-md hl-code"><span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown"><span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>emphasis<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#syntax/emphasis</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></code>.</p>
+<p>If no text is given or it is an auto-link, e.g. <code>[](#dest)</code> or <code>&lt;project:#dest&gt;</code>, then MyST will attempt to resolve an implicit text.
+For example, if the destination is a heading, then the heading text will be used as the link text,
+or if the destination is a figure/table then the caption will be used as the link text.
+Otherwise, the link text will be the destination itself.</p>
+<h3 id="examples">Examples</h3>
+<h4 id="autolinks">Autolinks</h4>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:External URL: <span class="hl-meta hl-link hl-inet hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">&lt;</span><span class="hl-markup hl-underline hl-link hl-markdown">https://example.com</span><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:Internal target reference: <span class="hl-meta hl-tag hl-custom hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-custom hl-html"><span class="hl-entity hl-name hl-tag hl-custom hl-html">project<span class="hl-invalid hl-illegal hl-custom-tag-name hl-html">:</span><span class="hl-invalid hl-illegal hl-custom-tag-name hl-html">#</span>cross-references</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:Internal file reference: <span class="hl-meta hl-tag hl-other hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-entity hl-name hl-tag hl-other hl-html">project:..</span>/<span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">intro.md</span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:Internal file -&gt; heading reference: <span class="hl-meta hl-tag hl-other hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-entity hl-name hl-tag hl-other hl-html">project:..</span>/<span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">intro.md#-get-started</span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:Downloadable file: <span class="hl-meta hl-tag hl-other hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-entity hl-name hl-tag hl-other hl-html">path:example.txt</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:Intersphinx reference: <span class="hl-meta hl-tag hl-other hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-entity hl-name hl-tag hl-other hl-html">inv:sphinx:std#index</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>:External URL: <a href="https://example.com">https://example.com</a>
+:Internal target reference: <a class="reference internal" href="#cross-references">Cross-references</a>
+:Internal file reference: <a class="reference internal" href="../intro.html"><span class="doc">🚀 Get Started</span></a>
+:Internal file -&gt; heading reference: <a class="reference internal" href="../intro.html#get-started">🚀 Get Started</a>
+:Downloadable file: <a class="reference download internal" download="" href="../../../_downloads/myst_parser/docs/syntax/example.txt"><code class="xref download docutils literal notranslate"><span class="pre">example.txt</span></code></a>
+:Intersphinx reference: <a class="reference external" href="https://www.sphinx-doc.org/en/master/index.html" title="(in Sphinx v9.3.0)"><span class="xref any">Sphinx</span></a></p>
+</div>
+</div>
+<h4 id="inline-links-with-implicit-text">Inline links with implicit text</h4>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:External URL: <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">https://example.com</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:Internal target reference: <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#cross-references</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:Internal file reference: <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">../intro.md</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:Internal file -&gt; heading reference: <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">../intro.md#-get-started</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:Downloadable file: <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">example.txt</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:Intersphinx reference: <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">inv:sphinx:std#index</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>:External URL: <a href="https://example.com"></a>
+:Internal target reference: <a class="reference internal" href="#cross-references">Cross-references</a>
+:Internal file reference: <a class="reference internal" href="../intro.html"><span class="doc">🚀 Get Started</span></a>
+:Internal file -&gt; heading reference: <a class="reference internal" href="../intro.html#get-started">🚀 Get Started</a>
+:Downloadable file: <a class="reference download internal" download="" href="../../../_downloads/myst_parser/docs/syntax/example.txt"><code class="xref download docutils literal notranslate"><span class="pre">example.txt</span></code></a>
+:Intersphinx reference: <a class="reference external" href="https://www.sphinx-doc.org/en/master/index.html" title="(in Sphinx v9.3.0)"><span class="xref any">Sphinx</span></a></p>
+</div>
+</div>
+<h4 id="inline-links-with-explicit-text">Inline links with explicit text</h4>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:External URL: <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Explicit text</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">https://example.com</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:Internal target reference: <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Explicit text</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#cross-references</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:Internal file reference: <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Explicit text</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">../intro.md</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:Internal file -&gt; heading reference: <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Explicit text</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">../intro.md#-get-started</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:Downloadable file: <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Explicit text</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">example.txt</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:Intersphinx reference: <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Explicit text</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">inv:sphinx:std#index</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>:External URL: <a href="https://example.com">Explicit text</a>
+:Internal target reference: <a class="reference internal" href="#cross-references">Explicit text</a>
+:Internal file reference: <a class="reference internal" href="../intro.html">Explicit text</a>
+:Internal file -&gt; heading reference: <a class="reference internal" href="../intro.html#get-started">Explicit text</a>
+:Downloadable file: <a class="reference download internal" download="" href="../../../_downloads/myst_parser/docs/syntax/example.txt">Explicit text</a>
+:Intersphinx reference: <a class="reference external" href="https://www.sphinx-doc.org/en/master/index.html" title="(in Sphinx v9.3.0)">Explicit text</a></p>
+</div>
+</div>
+<h3 id="customising-external-url-resolution">Customising external URL resolution</h3>
+<div class="versionadded">
+  <p class="versionmodified added"><span class="versionmodified-label">New in version 0.19:</span></p>
+<p><code>myst_url_schemes</code> now allows for customising how the links are converted to URLs,
+and the <code>attrs_inline</code> extension can be used to specify certain links as external.</p>
+</div>
+<p>By default, all links which begin with <code>http:</code>, <code>https:</code>, <code>ftp:</code>, or <code>mailto:</code> will be treated as external <a href="https://en.wikipedia.org/wiki/URL">URL</a> links.
+You can customise this behaviour in a number of ways using <a class="reference internal" href="../configuration.html">configuration options</a>.</p>
+<p>Most simply, by setting the <code>myst_all_links_external</code> configuration option to <code>True</code>,
+all links will be treated as external <a href="https://en.wikipedia.org/wiki/URL">URL</a> links.</p>
+<p>To apply selectively to specific links, you can enable the <a class="reference internal" href="optional.html#syntax-attributes-inline">attrs_inline</a> extension,
+then add an <code>external</code> class to the link.<br />
+For example, <code>[my-external-link](my-external-link){.external}</code> becomes <a class="external" href="my-external-link">my-external-link</a>.</p>
+<p>To specify a custom list of URL schemes, you can set the <code>myst_url_schemes</code> configuration option.
+By default this is set to <code>["http", "https", "ftp", "mailto"]</code>.</p>
+<p>As well as being a list of strings, <code>myst_url_schemes</code> can also be a dictionary,
+where the keys are the URL schemes, and the values define how the links are converted to URLs.
+This allows you to customise the conversion of links to URLs for specific schemes, for example:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst_url_schemes</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping-or-set hl-python"><span class="hl-punctuation hl-section hl-mapping-or-set hl-begin hl-python">{</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-mapping-or-set hl-python">    <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">http<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-constant hl-language hl-python">None</span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-python">    </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">https<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-constant hl-language hl-python">None</span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-python">    </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">wiki<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">https://en.wikipedia.org/wiki/<span class="hl-constant hl-character hl-escape hl-python">{{</span>path<span class="hl-constant hl-character hl-escape hl-python">}}</span>#<span class="hl-constant hl-character hl-escape hl-python">{{</span>fragment<span class="hl-constant hl-character hl-escape hl-python">}}</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-python">    </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">doi<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">https://doi.org/<span class="hl-constant hl-character hl-escape hl-python">{{</span>path<span class="hl-constant hl-character hl-escape hl-python">}}</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-python">    </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">gh-issue<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-mapping-or-set hl-python"><span class="hl-punctuation hl-section hl-mapping-or-set hl-begin hl-python">{</span></span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-mapping-or-set hl-python">        <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">url<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">https://github.com/executablebooks/MyST-Parser/issue/<span class="hl-constant hl-character hl-escape hl-python">{{</span>path<span class="hl-constant hl-character hl-escape hl-python">}}</span>#<span class="hl-constant hl-character hl-escape hl-python">{{</span>fragment<span class="hl-constant hl-character hl-escape hl-python">}}</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span></span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-mapping hl-python">        </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">title<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Issue #<span class="hl-constant hl-character hl-escape hl-python">{{</span>path<span class="hl-constant hl-character hl-escape hl-python">}}</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span></span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-mapping hl-python">        </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">classes<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">github<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span></span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-mapping hl-python">    <span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span></pre></div>
+</div>
+<p>Allows for links such as:</p>
+<ul>
+<li><p><code>[URI](wiki:Uniform_Resource_Identifier#URI_references)</code> is converted to <a href="https://en.wikipedia.org/wiki/Uniform_Resource_Identifier#URI_references">URI</a></p>
+</li>
+<li><p><code>&lt;doi:10.1186/gm483&gt;</code> is converted to <a href="https://doi.org/10.1186/gm483">doi:10.1186/gm483</a></p>
+</li>
+<li><p><code>&lt;gh-issue:639&gt;</code> is converted to <a class="github" href="https://github.com/executablebooks/MyST-Parser/issue/639#">Issue #639</a></p>
+</li>
+</ul>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>You can also use the <a href="https://sphinx-tippy.readthedocs.io">sphinx-tippy</a> extension to add rich “hover” tooltips to links.</p>
+<p>Adding the <code>github</code> class above integrates well the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/user_guide/theme-elements.html#link-shortening-for-git-repository-services">pydata-sphinx-theme’s GitHub link formatting</a></p>
+</div>
+<p>The value of each scheme can be:</p>
+<ul>
+<li><p><code>None</code>: the link is converted directly to an external URL.</p>
+</li>
+<li><p>A string: the link is converted to an external URL using the string as a template.</p>
+</li>
+<li><p>A dictionary: the link is converted to an external URL using the dictionary’s <code>url</code> key as a template.</p>
+<ul>
+<li><p>The (optional) <code>title</code> key is a template for the link’s implicit title, i.e. it is used if the link has no explicit title.</p>
+</li>
+<li><p>The (optional) <code>classes</code> key is a list of classes to add to the link.</p>
+</li>
+</ul>
+</li>
+</ul>
+<p>The templates for <code>url</code> and <code>title</code> can use variables (enclosed by <code>{{ }}</code>), which are substituted for the corresponding parts of the link <code>&lt;scheme&gt;://&lt;netloc&gt;/&lt;path&gt;;&lt;params&gt;?&lt;query&gt;#&lt;fragment&gt;</code> (or the full link using <code>uri</code>).
+For example:</p>
+<ul>
+<li><p><code>scheme</code>: the URL scheme, e.g. <code>wiki</code>.</p>
+</li>
+<li><p><code>path</code>: the path part of the URL, e.g. <code>Uniform_Resource_Identifier</code>.</p>
+</li>
+<li><p><code>fragment</code>: the fragment part of the URL, e.g. <code>URI_references</code>.</p>
+</li>
+</ul>
+<a id="syntax-inv-links"></a>
+<h3 id="cross-project-intersphinx-links">Cross-project (intersphinx) links</h3>
+<div class="versionadded">
+  <p class="versionmodified added"><span class="versionmodified-label">New in version 0.19:</span></p>
+</div>
+<p>Each Sphinx HTML build creates a file named <code>objects.inv</code> that contains a mapping from referenceable objects to <a href="https://en.wikipedia.org/wiki/Uniform_Resource_Identifier">URIs</a> relative to the HTML set’s root.
+Each object is uniquely identified by a <code>domain</code>, <code>type</code>, and <code>name</code>.
+As well as the relative location, the object can also include implicit <code>text</code> for the reference (like the text for a heading).</p>
+<p>You can use the <code>myst-inv</code> command line tool (installed with <code>myst_parser</code>) to visualise and filter any remote URL or local file path to this inventory file (or its parent):</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> $ myst-inv https://www.sphinx-doc.org/en/master -n index</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Sphinx</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">version</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-float hl-decimal hl-yaml">6<span class="hl-punctuation hl-separator hl-decimal hl-yaml">.</span>2.0</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">base_url</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">https://www.sphinx-doc.org/en/master</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">objects</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">rst</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">role</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">index</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">loc</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">usage/restructuredtext/directives.html#role-index</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">text</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-language hl-null hl-yaml">null</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">std</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">doc</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">index</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">loc</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">index.html</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">text</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Welcome</span></span></pre></div>
+</div>
+<p>To load external inventories into your Sphinx project, you must load the <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/extensions/intersphinx.html" title="(in Sphinx v9.3.0)"><code>sphinx.ext.intersphinx</code> extension</a>, and set the <code>intersphinx_mapping</code> configuration option.</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">extensions</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">myst_parser<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">sphinx.ext.intersphinx<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">intersphinx_mapping</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping-or-set hl-python"><span class="hl-punctuation hl-section hl-mapping-or-set hl-begin hl-python">{</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-mapping-or-set hl-python">    <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">sphinx<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">https://www.sphinx-doc.org/en/master<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span></pre></div>
+</div>
+<details class="admonition admonition note dropdown">
+  <summary class="admonition-title">Docutils configuration</summary>
+<p>Use the <code>docutils.conf</code> configuration file, for more details see <a class="reference internal" href="../docutils.html#myst-docutils">Single Page Builds</a>.</p>
+<div class="highlight-ini notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">general</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">myst-inventories:</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini">  <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">sphinx: [&quot;https://www.sphinx-doc.org/en/master&quot;, null]</span></span></span></span></pre></div>
+</div>
+</details>
+<p>you can then reference inventory objects by prefixing the <code>inv</code> schema to the destination <a href="https://en.wikipedia.org/wiki/Uniform_Resource_Identifier">URI</a>: <code>inv:key:domain:type#name</code>.</p>
+<p>For object names containing spaces, percent-encode the spaces as <code>%20</code> in an <code>inv</code> autolink, for example <code>&lt;inv:ipywidgets:std:doc#examples/Using%20Interact&gt;</code>.</p>
+<p><code>key</code>, <code>domain</code> and <code>type</code> are optional, e.g. for <code>inv:#name</code>, all inventories, domains and types will be searched, with a <a class="reference internal" href="../configuration.html#myst-warnings">warning emitted</a> if multiple matches are found.</p>
+<p>Additionally, <code>*</code> is a wildcard which matches zero or more characters, e.g. <code>inv:*:std:doc#a*</code> will match all <code>std:doc</code> objects in all inventories, with a <code>name</code> beginning with <code>a</code>.
+Note, to match to a literal <code>*</code> use <code>\*</code>.</p>
+<p>Here are some examples:</p>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>Type</p>
+</th>
+<th><p>Syntax</p>
+</th>
+<th><p>Rendered</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Autolink, full</p>
+</td>
+<td><p><code class="code highlight myst highlight-myst">&lt;inv:sphinx:std:doc#index&gt;</code></p>
+</td>
+<td><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/index.html" title="(in Sphinx v9.3.0)"><span class="xref any">Sphinx</span></a></p>
+</td>
+</tr>
+<tr>
+<td><p>Link, full</p>
+</td>
+<td><p><code class="code highlight myst highlight-myst">[Sphinx](inv:sphinx:std:doc#index)</code></p>
+</td>
+<td><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/index.html" title="(in Sphinx v9.3.0)">Sphinx</a></p>
+</td>
+</tr>
+<tr>
+<td><p>Autolink, no type</p>
+</td>
+<td><p><code class="code highlight myst highlight-myst">&lt;inv:sphinx:std#index&gt;</code></p>
+</td>
+<td><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/index.html" title="(in Sphinx v9.3.0)"><span class="xref any">Sphinx</span></a></p>
+</td>
+</tr>
+<tr>
+<td><p>Autolink, no domain</p>
+</td>
+<td><p><code class="code highlight myst highlight-myst">&lt;inv:sphinx:*:doc#index&gt;</code></p>
+</td>
+<td><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/index.html" title="(in Sphinx v9.3.0)"><span class="xref any">Sphinx</span></a></p>
+</td>
+</tr>
+<tr>
+<td><p>Autolink, only name</p>
+</td>
+<td><p><code class="code highlight myst highlight-myst">&lt;inv:#*.Sphinx&gt;</code></p>
+</td>
+<td><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/extdev/appapi.html#sphinx.application.Sphinx" title="(in Sphinx v9.3.0)"><code class="xref any docutils literal">sphinx.application.Sphinx</code></a></p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reference-roles">Reference roles</h2>
+<p>Sphinx offers numerous <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/roles.html" title="(in Sphinx v9.3.0)">roles for referencing</a> specific objects.</p>
+<p>These can also be used within MyST documents, although it is recommended to use the Markdown syntax where possible, which is more portable and native to MyST.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Sphinx roles:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"> <span class="hl-meta hl-paragraph hl-list hl-markdown">{ref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>syntax/referencing<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>, {ref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>Explicit text &lt;syntax/referencing&gt;<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> {term}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>my other term<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> {doc}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>../intro<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>, {doc}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>Explicit text &lt;../intro&gt;<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> {download}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>example.txt<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>, {download}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>Explicit text &lt;example.txt&gt;<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> {py:class}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>mypackage.MyClass<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>, {py:class}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>Explicit text &lt;mypackage.MyClass&gt;<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> {external:class}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>sphinx.application.Sphinx<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>, {external:class}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>Explicit text &lt;sphinx.application.Sphinx&gt;<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> {external+sphinx:ref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>code-examples<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>, {external+sphinx:ref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>Explicit text &lt;code-examples&gt;<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"></span><span class="hl-meta hl-paragraph hl-markdown">MyST native:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"> <span class="hl-meta hl-paragraph hl-list hl-markdown"><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-entity hl-name hl-tag hl-other hl-html">project:#syntax</span>/<span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">referencing</span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>, <span class="hl-meta hl-link hl-reference hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-reference hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-reference hl-markdown"><span class="hl-punctuation hl-definition hl-constant hl-begin hl-markdown">[</span><span class="hl-constant hl-other hl-reference hl-link hl-markdown">syntax</span><span class="hl-punctuation hl-definition hl-constant hl-end hl-markdown">]</span></span>, <span class="hl-meta hl-link hl-reference hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-reference hl-description hl-markdown">Explicit text</span><span class="hl-meta hl-link hl-reference hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-reference hl-markdown"><span class="hl-punctuation hl-definition hl-constant hl-begin hl-markdown">[</span><span class="hl-constant hl-other hl-reference hl-link hl-markdown">syntax</span><span class="hl-punctuation hl-definition hl-constant hl-end hl-markdown">]</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">&lt;</span>#my<span class="hl-invalid hl-illegal hl-unexpected-whitespace hl-markdown"> </span>other<span class="hl-invalid hl-illegal hl-unexpected-whitespace hl-markdown"> </span>term<span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">&gt;</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> <span class="hl-meta hl-tag hl-other hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-entity hl-name hl-tag hl-other hl-html">project:..</span>/<span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">intro.md</span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>, <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Explicit text</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">../intro.md</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> <span class="hl-meta hl-tag hl-other hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-entity hl-name hl-tag hl-other hl-html">path:example.txt</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>, <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Explicit text</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">example.txt</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> <span class="hl-meta hl-tag hl-other hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-entity hl-name hl-tag hl-other hl-html">project:#mypackage.MyClass</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>, <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Explicit text</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#mypackage.MyClass</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> <span class="hl-meta hl-tag hl-other hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-other hl-html"><span class="hl-entity hl-name hl-tag hl-other hl-html">inv:#*Sphinx</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>, <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Explicit text</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#sphinx.application.Sphinx</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> <span class="hl-meta hl-tag hl-custom hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span></span><span class="hl-meta hl-tag hl-custom hl-html"><span class="hl-entity hl-name hl-tag hl-custom hl-html">inv<span class="hl-invalid hl-illegal hl-custom-tag-name hl-html">:</span>sphinx<span class="hl-invalid hl-illegal hl-custom-tag-name hl-html">#</span>code-examples</span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span>, <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Explicit text</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">inv:sphinx#code-examples</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"></span><span class="hl-meta hl-link hl-reference hl-def hl-markdown"><span class="hl-punctuation hl-definition hl-constant hl-begin hl-markdown">[</span><span class="hl-entity hl-name hl-reference hl-link hl-markdown">syntax</span><span class="hl-punctuation hl-definition hl-constant hl-end hl-markdown">]</span><span class="hl-punctuation hl-separator hl-key-value hl-markdown">:</span> <span class="hl-markup hl-underline hl-link hl-markdown">#syntax/referencing</span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>Sphinx roles:</p>
+<ul>
+<li><p><a href="cross-referencing.html#syntax-referencing">Cross-references</a>, <a href="cross-referencing.html#syntax-referencing">Explicit text</a></p>
+</li>
+<li><p><a class="reference internal" href="cross-referencing.html#term-my-other-term"><span class="xref std std-term">my other term</span></a></p>
+</li>
+<li><p><a class="reference internal" href="../intro.html"><span class="doc">🚀 Get Started</span></a>, <a class="reference internal" href="../intro.html"><span class="doc">Explicit text</span></a></p>
+</li>
+<li><p><a class="reference download internal" download="" href="../../../_downloads/myst_parser/docs/syntax/example.txt"><code class="xref download docutils literal notranslate"><span class="pre">example.txt</span></code></a>, <a class="reference download internal" download="" href="../../../_downloads/myst_parser/docs/syntax/example.txt"><code class="xref download docutils literal notranslate"><span class="pre">Explicit</span> <span class="pre">text</span></code></a></p>
+</li>
+<li><p><a class="reference internal" href="cross-referencing.html#py:class:mypackage.MyClass"><code class="xref py class docutils literal">mypackage.MyClass</code></a>, <a class="reference internal" href="cross-referencing.html#py:class:mypackage.MyClass"><code class="xref py class docutils literal">Explicit text</code></a></p>
+</li>
+<li><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/extdev/appapi.html#sphinx.application.Sphinx" title="(in Sphinx v9.3.0)"><code class="xref py class docutils literal">sphinx.application.Sphinx</code></a>, <a class="reference external" href="https://www.sphinx-doc.org/en/master/extdev/appapi.html#sphinx.application.Sphinx" title="(in Sphinx v9.3.0)"><code class="xref py class docutils literal">Explicit text</code></a></p>
+</li>
+<li><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#code-examples" title="(in Sphinx v9.3.0)">Showing code examples</a>, <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#code-examples" title="(in Sphinx v9.3.0)">Explicit text</a></p>
+</li>
+</ul>
+<p>MyST native:</p>
+<ul>
+<li><p><a class="reference internal" href="#syntax-referencing">Cross-references</a>, <a class="reference internal" href="#syntax-referencing">Cross-references</a>, <a class="reference internal" href="#syntax-referencing">Explicit text</a></p>
+</li>
+<li><p><a class="reference internal" href="#term-my-other-term"><span class="xref any std std-term">my other term</span></a></p>
+</li>
+<li><p><a class="reference internal" href="../intro.html"><span class="doc">🚀 Get Started</span></a>, <a class="reference internal" href="../intro.html">Explicit text</a></p>
+</li>
+<li><p><a class="reference download internal" download="" href="../../../_downloads/myst_parser/docs/syntax/example.txt"><code class="xref download docutils literal notranslate"><span class="pre">example.txt</span></code></a>, <a class="reference download internal" download="" href="../../../_downloads/myst_parser/docs/syntax/example.txt">Explicit text</a></p>
+</li>
+<li><p><a class="reference internal" href="#py:class:mypackage.MyClass"><code class="xref any py class docutils literal">mypackage.MyClass</code></a>, <a class="reference internal" href="#py:class:mypackage.MyClass">Explicit text</a></p>
+</li>
+<li><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/extdev/appapi.html#sphinx.application.Sphinx" title="(in Sphinx v9.3.0)"><code class="xref any docutils literal">sphinx.application.Sphinx</code></a>, <a class="reference external" href="https://www.sphinx-doc.org/en/master/extdev/appapi.html#sphinx.application.Sphinx" title="(in Sphinx v9.3.0)">Explicit text</a></p>
+</li>
+<li><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#code-examples" title="(in Sphinx v9.3.0)"><span class="xref any">Showing code examples</span></a>, <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#code-examples" title="(in Sphinx v9.3.0)">Explicit text</a></p>
+</li>
+</ul>
+</div>
+</div>
+<h2 id="handling-invalid-references">Handling invalid references</h2>
+<p>When building your documentation, it is recommended to run in <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-nitpicky" title="(in Sphinx v9.3.0)">nitpicky mode</a>, which will emit warnings for any invalid references.</p>
+<p>you may encounter warnings such as:</p>
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">intro</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">md</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">WARNING</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">myst<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cross</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">reference</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">target</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">found</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">reference<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">xref_missing</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span>
+<span class="hl-source hl-python"></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">intro</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">md</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">WARNING</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Multiple</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">matches</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">found</span></span> <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> &#39;<span class="hl-meta hl-generic-name hl-python">duplicate</span>&#39;<span class="hl-invalid hl-illegal hl-missing-in hl-python">:</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">inter</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">py</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">module</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">duplicate</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">inter</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">std</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">label</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">duplicate</span></span></span> <span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">iref_ambiguous</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span></pre></div>
+</div>
+<p>To fully suppress a specific warning type, you can use the <code>suppress_warnings</code> configuration option, in Sphinx’s <code>conf.py</code> file:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">suppress_warnings</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">myst.xref_missing<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">myst.iref_ambiguous<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
+</div>
+<p>or in <code>docutils.conf</code> or <a class="reference internal" href="../docutils.html">command-line tool</a>:</p>
+<div class="highlight-ini notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">general</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">myst-suppress-warnings</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">myst.xref_missing, myst.iref_ambiguous</span></span></span></span></pre></div>
+</div>
+<p>In Sphinx specific reference warnings can also be suppressed, using the <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-nitpick_ignore" title="(in Sphinx v9.3.0)"><code class="xref any docutils literal">nitpick_ignore</code></a> and <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-nitpick_ignore_regex" title="(in Sphinx v9.3.0)"><code class="xref any docutils literal">nitpick_ignore_regex</code></a> configuration options.</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">nitpick_ignore</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">myst<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">reference<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
+</div>
+<p>To handle ambiguous references,
+for intersphinx references see the <a class="reference internal" href="#syntax-inv-links">Cross-project (intersphinx) links</a> section,
+or the domains searched for all Markdown references can be restricted globally or per-document using the <a class="reference internal" href="../configuration.html"><code>myst_ref_domains</code> configuration</a>.</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst_ref_domains</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">std<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">py<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="code_and_apis.html">&larr; Source code and APIs</a>
+        <a class="next" href="math.html">Math and equations &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

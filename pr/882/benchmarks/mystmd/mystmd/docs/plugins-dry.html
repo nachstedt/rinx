@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reusable and custom document elements with plugins — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="plugins.html">Plugins</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Plugins"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="plugins.html#overview-of-a-plugin">Overview of a Plugin</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="plugins.html#write-a-plugin">Write a Plugin</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="plugins.html#package-and-distribute-plugins">Package and distribute plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="plugins.html#use-plugins-in-your-myst-project">Use plugins in your MyST project</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Use plugins in your MyST project"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="javascript-plugins.html">JavaScript Plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-distribute.html">Package and distribute plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="executable-plugins.html">Write plugins in other languages</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="widgets.html">Widgets</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-debug.html">Debug plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-ast.html">Generate MyST AST with Plugins</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="plugins-dry.html">Reusable and custom document elements with plugins</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Reusable and custom document elements with plugins"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="plugins-dry.html#an-example-of-a-repetitive-element-a-custom-admonition">An example of a repetitive element: a custom admonition</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="plugins-dry.html#generating-repetitive-myst-elements-with-a-plugin">Generating repetitive MyST elements with a plugin</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="plugins-reference.html">Plugin API reference</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="plugins-ast.html">&larr; Generate MyST AST with Plugins</a>
+        <a class="next" href="plugins-reference.html">Plugin API reference &rarr;</a>
+      </nav>
+      
+      <h1 id="reusable-and-custom-document-elements-with-plugins">Reusable and custom document elements with plugins</h1>
+<p>Sometimes our documents require repetitive elements that must be consistent across a
+project.</p>
+<p>“DRY” stands for “Don’t Repeat Yourself”, and can be used as a verb representing the
+action of deduplicating code.
+We can use plugins as a tool for DRYing our documents.</p>
+<p>Deduplicating our documents can, as a side effect, make it much easier to alter the
+appearance of repetitive elements by making a change in only one place!</p>
+<h2 id="an-example-of-a-repetitive-element-a-custom-admonition">An example of a repetitive element: a custom admonition</h2>
+<p>If you’re writing a tutorial, you may want to use the Diátaxis principle
+<a href="https://diataxis.fr/tutorials/#point-out-what-the-learner-should-notice">“point out what the learner should notice”</a>
+many times throughout your tutorial document.</p>
+<p>For example:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{important} 👀 You should notice...</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:class: simple</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:icon: false</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">...this command produces the following output when it&#39;s successful:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span></span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">Cloning into &#39;my-repository&#39;...</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">remote: Enumerating objects: 417, done.</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">remote: Counting objects: 100% (178/178), done.</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">remote: Compressing objects: 100% (101/101), done.</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">remote: Total 417 (delta 136), reused 97 (delta 77), pack-reused 239 (from 2)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">Receiving objects: 100% (417/417), 1.13 MiB | 7.21 MiB/s, done.</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">Resolving deltas: 100% (229/229), done.</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition important simple">
+  <p class="admonition-title">Important</p>
+<p>👀 You should notice…</p>
+<p>…this command produces the following output when it’s successful:</p>
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Cloning</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">into</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">my-repository<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">remote</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Enumerating</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">objects</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">417</span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">done</span></span>.</span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">remote</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Counting</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">objects</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">100</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">%</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">178</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">178</span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">done</span></span>.</span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">remote</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Compressing</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">objects</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">100</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">%</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">101</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">101</span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">done</span></span>.</span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">remote</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Total</span></span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">417</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">delta</span></span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">136</span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">reused</span></span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">97</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">delta</span></span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">77</span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pack</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">reused</span></span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">239</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-invalid hl-illegal hl-name hl-python">from</span></span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-invalid hl-illegal hl-stray hl-brace hl-round hl-python">)</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Receiving</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">objects</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">100</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">%</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">417</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">417</span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span>, <span class="hl-constant hl-numeric hl-float hl-decimal hl-python">1<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>13</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">MiB</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">|</span> <span class="hl-constant hl-numeric hl-float hl-decimal hl-python">7<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>21</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">MiB</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">done</span></span>.</span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Resolving</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">deltas</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">100</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">%</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">229</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">229</span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">done</span></span>.</span></pre></div>
+</div>
+</div>
+</div>
+</div>
+<p>It can require a disruptive amount of cognitive load to remember (or copy/paste) this
+repeated syntax, and it’s also difficult to update all of these repetitive elements when
+you decide to change the style or language.
+It would be much better to only focus on the unique content of these repetitive
+elements to produce the same output:</p>
+<div class="highlight-myst notranslate">
+<div class="highlight hl-code"><pre>
+:::{you-should-notice}
+...this command produces the following output when it's successful:
+
+```
+Cloning into 'my-repository'...
+remote: Enumerating objects: 417, done.
+remote: Counting objects: 100% (178/178), done.
+remote: Compressing objects: 100% (101/101), done.
+remote: Total 417 (delta 136), reused 97 (delta 77), pack-reused 239 (from 2)
+Receiving objects: 100% (417/417), 1.13 MiB | 7.21 MiB/s, done.
+Resolving deltas: 100% (229/229), done.
+```</pre></div>
+</div>
+<h2 id="generating-repetitive-myst-elements-with-a-plugin">Generating repetitive MyST elements with a plugin</h2>
+<p>Using the techniques from <a class="reference internal" href="plugins-ast.html"><span class="doc">Generate MyST AST with Plugins</span></a>, we can write a plugin to achieve this:</p>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Setting the body <code>type: 'myst'</code> instead of <code>type: String</code> means <code>data.body</code> will be an
+array of MyST nodes instead of raw MyST as text.
+This means we don’t need to use the <code>parseMyst()</code> function!</p>
+</div>
+<div class="highlight-javascript notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-js"><span class="hl-storage hl-type hl-js">const</span> <span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-other hl-readwrite hl-js">youShouldNoticeDirective</span></span> <span class="hl-keyword hl-operator hl-assignment hl-js">=</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">name</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>you-should-notice<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">doc</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>Renders a consistent callout when the learner should notice something.<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-mapping hl-key hl-js">body</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span><span class="hl-meta hl-mapping hl-key hl-js">type</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>myst<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js">  <span class="hl-meta hl-function hl-js"></span><span class="hl-meta hl-function hl-declaration hl-js"><span class="hl-entity hl-name hl-function hl-js">run</span><span class="hl-punctuation hl-section hl-group hl-begin hl-js">(</span><span class="hl-meta hl-binding hl-name hl-js"><span class="hl-variable hl-parameter hl-function hl-js">data</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-js">)</span></span><span class="hl-meta hl-function hl-js"> <span class="hl-meta hl-block hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">    <span class="hl-keyword hl-control hl-flow hl-return hl-js">return</span> <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">      <span class="hl-meta hl-mapping hl-key hl-js">type</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>admonition<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">      <span class="hl-meta hl-mapping hl-key hl-js">kind</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>important<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">      <span class="hl-meta hl-mapping hl-key hl-js">icon</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-constant hl-language hl-boolean hl-false hl-js">false</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">      <span class="hl-meta hl-mapping hl-key hl-js">class</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>simple<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">      <span class="hl-meta hl-mapping hl-key hl-js">children</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span></span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js">        <span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">          <span class="hl-meta hl-mapping hl-key hl-js">type</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>admonitionTitle<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">          <span class="hl-meta hl-mapping hl-key hl-js">children</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-sequence hl-js"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-js">[</span><span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-begin hl-js">{</span></span></span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">            <span class="hl-meta hl-mapping hl-key hl-js">type</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>text<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">            <span class="hl-meta hl-mapping hl-key hl-js">value</span><span class="hl-punctuation hl-separator hl-key-value hl-js">:</span> <span class="hl-meta hl-string hl-js"><span class="hl-string hl-quoted hl-single hl-js"><span class="hl-punctuation hl-definition hl-string hl-begin hl-js">&#39;</span>👀 You should notice...<span class="hl-punctuation hl-definition hl-string hl-end hl-js">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">          <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">        <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js">        <span class="hl-keyword hl-operator hl-spread hl-js">...</span><span class="hl-variable hl-other hl-readwrite hl-js">data</span><span class="hl-punctuation hl-accessor hl-js">.</span><span class="hl-meta hl-property hl-object hl-js">body</span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-sequence hl-js">      <span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js"><span class="hl-meta hl-sequence hl-js"><span class="hl-meta hl-mapping hl-js">    <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-section hl-brackets hl-end hl-js">]</span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-meta hl-function hl-js"><span class="hl-meta hl-block hl-js">  <span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span></span><span class="hl-punctuation hl-separator hl-comma hl-js">,</span></span></span>
+<span class="hl-source hl-js"><span class="hl-meta hl-mapping hl-js"><span class="hl-punctuation hl-section hl-block hl-end hl-js">}</span></span><span class="hl-punctuation hl-terminator hl-statement hl-js">;</span></span></pre></div>
+</div>
+<p>With this plugin, we can write DRY MyST and more easily update our whole document by
+updating the plugin, for example:</p>
+<ul>
+<li><p>Change the title of the admonition on line 16</p>
+</li>
+<li><p>Change the style of the admonition on lines 8-10</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="plugins-ast.html">&larr; Generate MyST AST with Plugins</a>
+        <a class="next" href="plugins-reference.html">Plugin API reference &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

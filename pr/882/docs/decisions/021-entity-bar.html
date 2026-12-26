@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>21. Bar charts of the entity graph — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 21. Bar charts"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="021-entity-bar.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="021-entity-bar.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="021-entity-bar.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="021-entity-bar.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="020-entity-sequence.html">&larr; 20. Sequence diagrams of the entity graph</a>
+        <a class="next" href="022-value-patterns.html">22. Value patterns: a naming convention for ids and text attributes &rarr;</a>
+      </nav>
+      
+      <h1 id="bar-charts-of-the-entity-graph">21. Bar charts of the entity graph</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>ADR-020 closed with <code>needbar</code> as the last unimplemented sphinx-needs view over
+the entity graph, and the entity benchmark’s unsupported-directive summary
+still counted it once. Its one corpus use, in
+<code>automotive-adas/analysis.rst</code>, is the shape sphinx-needs’ own examples use:</p>
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> needbar<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Object authors</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>legend<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>xlabels<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> FROM_DATA</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ylabels<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> FROM_DATA</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>show_sum<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>show_top_sum<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>stacked<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   , Peter, Steven, Sarah, Thomas</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   SW Reqs, &lt;filter&gt;, &lt;filter&gt;, &lt;filter&gt;, &lt;filter&gt;</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   SW Arch, ...</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Tests, ...</span></span></pre></div>
+</div>
+<p>ADR-017 had already decided the shape of the answer: a sibling node, not a
+<code>:type:</code> switch on a generic chart, reusing the pie’s <em>counting</em>. What it left
+open was the presentation, and that is where the decisions below are. The
+semantics were taken from sphinx-needs’ <code>needbar.py</code> rather than from its
+documentation:</p>
+<ul>
+<li><p>Each content line is a row, split on <code>:separator:</code> (default <code>,</code>); each cell
+is a number when it is all digits, and otherwise a filter whose match count
+is the value.</p>
+</li>
+<li><p><code>:xlabels: FROM_DATA</code> takes the first row as category labels (dropping its
+first cell when <code>:ylabels: FROM_DATA</code> too); <code>:ylabels: FROM_DATA</code> takes each
+row’s first cell as that series’ label. Explicit labels are comma lists.</p>
+</li>
+<li><p>Rows are <strong>series</strong> — a legend entry, one colour — and columns are
+<strong>categories</strong> along the axis. <code>:transpose:</code> swaps them.</p>
+</li>
+<li><p>Side by side, series <code>s</code> of category <code>c</code> sits at <code>s + c × (n + 1)</code>; stacked,
+every series of <code>c</code> sits at <code>c</code>. <code>:horizontal:</code> swaps the axes and reads the
+categories top to bottom.</p>
+</li>
+<li><p><code>:show_sum:</code> writes each segment’s value in its middle; <code>:show_top_sum:</code>
+writes, at the bar’s end, the <em>position</em> of that end — so a stack is topped
+with its total, since matplotlib’s edge <code>bar_label</code> is what draws it.</p>
+</li>
+<li><p><code>:colors:</code> is <strong>extended</strong> by matplotlib’s default cycle, not repeated —
+unlike <code>needpie</code>, which passes the written list alone.</p>
+</li>
+</ul>
+<h2 id="decision">Decision</h2>
+<h3 id="entity-bar-is-the-fourth-presentation-with-a-grid-for-a-body">1. <code>.. entity-bar::</code> is the fourth presentation, with a grid for a body</h3>
+<p><code>Directive::EntityBar</code> is a sibling of <code>EntityTable</code>, <code>EntityFlow</code> and
+<code>EntityPie</code>: rows, a graph, proportions, or bars. <code>.. needbar::</code> is the
+reserved alias, and one <code>entity-bar.*</code> family covers both names — ADR-011 §4’s
+arrangement, unchanged.</p>
+<p>The body is settled <strong>while parsing</strong>. <code>FROM_DATA</code>, the explicit label lists
+and <code>:transpose:</code> are all this document’s own text, so the node carries a
+<code>BarGrid</code> that is already labelled and already in drawing orientation, and the
+renderer never sees how it was written. <code>BarGrid</code> is a smart-constructed type:
+always rectangular, always one label slot per row and per column, and
+re-validated on load.</p>
+<p>Each cell is a <code>ChartValue</code> — the pie’s former <code>SliceSource</code>, moved flat beside
+<code>ChartColor</code> and renamed, since two node families now hold it. Each cell’s
+filter is read through the same <code>read_filter_text</code> a pie’s content line goes
+through, at the cell’s own column, so a broken expression in the third cell of
+a line is reported at that cell.</p>
+<p>The layout options sphinx-needs spells as flags became types: <code>BarOrientation</code>
+and <code>BarArrangement</code> name both sides of <code>:horizontal:</code> and <code>:stacked:</code>, and
+<code>BarValueLabels</code> holds the two sums. Five bools on one node was clippy’s
+<code>struct_excessive_bools</code>, and the enums make the renderer’s branches say which
+layout they draw.</p>
+<h3 id="what-sphinx-needs-raises-on-is-reported-and-the-chart-still-drawn">2. What sphinx-needs raises on is reported, and the chart still drawn</h3>
+<p>sphinx-needs raises an exception — failing the whole build — for rows of
+different lengths and for label lists that disagree with the grid. Here:</p>
+<ul>
+<li><p>A short row is padded to the <strong>widest</strong> row with zero cells, and each row
+that was not the widest is reported as <code>entity-bar.ragged-row</code> on its own
+line. Widest rather than first, so a long row loses nothing either.</p>
+</li>
+<li><p>A label list of the wrong length is <code>entity-bar.label-count-mismatch</code> on the
+option line; surplus labels are dropped and missing ones fall back to the
+ordinals sphinx-needs uses (<code>1</code>, <code>2</code>, …).</p>
+</li>
+</ul>
+<p>Losing the whole chart — or the whole build — over one mistyped row would be
+the larger failure, which is the rule <code>entity-pie.label-count-mismatch</code> already
+follows. A rotation that is not a whole number of degrees is
+<code>entity-bar.invalid-rotation</code>: sphinx-needs silently ignores one, which leaves
+the author no way to learn why their <code>-45</code> did nothing.</p>
+<p>Cells are split naïvely, exactly as sphinx-needs splits them, so a filter
+holding a comma needs <code>:separator:</code>. The label options are always
+comma-separated, again as upstream.</p>
+<h3 id="counting-is-shared-the-walk-is-still-one-per-chart">3. Counting is shared; the walk is still one per chart</h3>
+<p><code>renderer/blocks/entity_pie/series.rs</code>’s walk moved to
+<code>renderer/blocks/chart_counts.rs</code> as <code>count_values</code>, over a slice of
+<code>&amp;ChartValue</code>. The pie’s wedges and the bar chart’s flattened grid both go
+through it, so the index is walked once per chart, however many cells it has,
+and <code>:filter:</code> scopes every counted cell identically in both.</p>
+<h3 id="plotters-draws-the-shapes-the-text-is-ours">4. <code>plotters</code> draws the shapes; the text is ours</h3>
+<p><code>plotters</code>’ SVG backend turns text only by quarter turns — <code>FontTransform</code> has
+no arbitrary angle — while <code>:xlabels_rotation:</code>, <code>:ylabels_rotation:</code> and
+<code>:sum_rotation:</code> take any whole number of degrees, and 45 is the value people
+write. Snapping it to 90 would be a wrong picture drawn convincingly, so:</p>
+<ul>
+<li><p><code>plotters</code> draws bars, the frame, tick marks and legend swatches;</p>
+</li>
+<li><p>every piece of text is a <code>PlacedText</code>, collected while drawing and spliced
+into the finished SVG as a <code>&lt;text&gt;</code> with a <code>rotate()</code> transform
+(<code>renderer/src/chart/placed_text.rs</code>);</p>
+</li>
+<li><p><code>placement</code> decides, per angle and per side, which <code>text-anchor</code> and
+<code>dominant-baseline</code> make the turned text grow <em>away</em> from what it names —
+exact integer comparisons, so the cases where text runs across its side
+(0°, 180° below an axis) cannot be missed by rounding;</p>
+</li>
+<li><p>margins are measured with the vendored font’s own metrics, projected by the
+angle, so a turned label gets the room its turned box needs.</p>
+</li>
+</ul>
+<p>The element copies what <code>plotters</code> writes — the same <code>font-family</code>, and the
+same <code>size / 1.24</code> — so a bar chart’s 12 reads like a pie’s 12.</p>
+<p>This also means ADR-017 §3’s expectation that <code>.. entity-bar::</code> would “inherit
+axes, ticks and bar layout” from <code>plotters</code> did not survive: axes whose labels
+must turn by any angle are not <code>plotters</code>’ axes. What the bar chart inherits is
+the backend, the vendored font and the palette. The value axis is counted in
+whole steps of 1, 2 or 5 × 10ⁿ, since the values are entity counts and a tick
+at 2.5 would name a number no chart can hold.</p>
+<p><code>pie_chart.rs</code> became the <code>chart/</code> tree — <code>pie.rs</code>, <code>bar/</code>, <code>style.rs</code>,
+<code>placed_text.rs</code> — still the one place <code>plotters</code> is named. The move left the
+pie’s output byte-identical.</p>
+<h3 id="nothing-is-compiled-as-for-the-pie">5. Nothing is compiled, as for the pie</h3>
+<p>ADR-017 §2 applies unchanged: the SVG is drawn inline by the render action, so
+a bar chart writes no <code>.puml</code>, has no hash, creates no action, and needs no
+<code>diagrams = True</code>. <code>examples/entities/charts.rst</code> holds the examples in the
+plain library, and <code>bazel aquery</code> shows the same <code>PlantUMLCompile</code> actions as
+before.</p>
+<h3 id="what-is-refused-by-name">6. What is refused by name</h3>
+<p><code>:style:</code> (a matplotlib stylesheet), and the legacy selection options
+<code>:status:</code>, <code>:tags:</code>, <code>:types:</code> and ubCode’s <code>:cypher:</code> — each
+<code>entity-bar.unsupported-option</code>, with the <code>:filter:</code> to write instead. Refusing
+the three legacy filters rather than translating them keeps <code>.. entity-bar::</code>
+to the one selection language its three siblings accept.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p><code>needbar</code> joins every other sphinx-needs view as supported; the benchmark’s
+unsupported-directive summary no longer names it.</p>
+</li>
+<li><p>A chart of written numbers alone still never reads the index.</p>
+</li>
+<li><p>Placement options, colours and the empty-result plumbing
+(<code>EmptyListingError::bar</code>) are shared with the pie rather than copied:
+<code>parser/directives/chart_options.rs</code> reads the shared options under each
+chart’s own codes, and <code>renderer/blocks/chart_figure.rs</code> places either chart
+on the page.</p>
+</li>
+<li><p>The one visible difference between the two charts’ option handling is
+deliberate and inherited: a short <code>:colors:</code> list repeats on a pie and is
+continued by the palette on a bar chart, as in sphinx-needs.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="020-entity-sequence.html">&larr; 20. Sequence diagrams of the entity graph</a>
+        <a class="next" href="022-value-patterns.html">22. Value patterns: a naming convention for ids and text attributes &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

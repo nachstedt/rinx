@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility and Performance — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Accessibility and Performance"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="accessibility-and-performance.html#accessibility">Accessibility</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="accessibility-and-performance.html#performance">Performance</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="website-style.html">&larr; Styles and CSS Classes</a>
+        <a class="next" href="analytics.html">Adding Analytics to your MyST Website &rarr;</a>
+      </nav>
+      
+      <h1 id="accessibility-and-performance">Accessibility and Performance</h1>
+<h2 id="accessibility">Accessibility</h2>
+<p>Most of the user-facing interface lives in <a href="https://github.com/jupyter-book/myst-theme"><code>myst-theme</code></a>.
+These default themes build on top of <a href="https://remix.run/">Remix</a>, which provides sensible accessibility defaults. This section describes the broader goals and considerations around accessibility for the MyST themes.[^scope]</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^scope]: **This page is scoped to the default MyST themes**
+
+    This page describes the **default MyST website themes** (the Remix-based [`book` and `article` themes](https://github.com/jupyter-book/myst-theme) that ship with `mystmd`). Sites built with a custom theme or a different renderer may behave differently.
+
+    For more information about accessibility across all of Jupyter, see the [Jupyter Accessibility Working Group](https://jupyter-accessibility.readthedocs.io).</pre>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'card'</p>
+<pre class="directive-error-source">:::{card} Open an a11y issue »
+:link: https://github.com/jupyter-book/myst-theme/issues/new?labels=a11y
+If you find a barrier on a MyST site, open an issue in `myst-theme`.
+A clear way to reproduce helps even if you can't propose a fix.
+:::</pre>
+</div>
+<h3 id="our-accessibility-goals">Our accessibility goals</h3>
+<p>The <a href="https://github.com/jupyter-book/myst-theme">default MyST web themes</a> aim to meet <a href="https://www.w3.org/TR/WCAG21/">WCAG 2.1 AA</a>, the level required of US public-sector and many private websites under <a href="https://www.ada.gov/resources/2024-03-08-web-rule/">ADA Title II</a>.</p>
+<p>Accessibility bugs there are treated like any other bug.
+See the <a href="https://github.com/jupyter-book/myst-theme/labels/a11y"><code>a11y</code> issues label</a> for open accessibility issues.
+Accessibility contributions follow the <a class="reference internal" href="contributing.html">normal contribution process</a>.</p>
+<h3 id="how-accessible-is-myst-today">How accessible is MyST today?</h3>
+<p>The MyST themes ship with these accessibility behaviors:</p>
+<ul>
+<li><p>Semantic HTML for articles, asides, figures, navigation, and captions.</p>
+</li>
+<li><p>A skip-to-content shortcut and full keyboard navigation for menus, search, and the table of contents.</p>
+</li>
+<li><p>Focusable, scrollable cell outputs so keyboard and screen-reader users can reach long stdout, stderr, and equation output.</p>
+</li>
+<li><p>Color-contrast-aware defaults in the book and article themes, including code cells and error states.</p>
+</li>
+<li><p>Pre-rendered math that ships as accessible HTML rather than images.</p>
+</li>
+<li><p>Alt-text for images sourced from figure captions when present.</p>
+</li>
+<li><p><code>aria</code> labels and roles on interactive controls (theme toggle, document outline, search dialog, footnote return links).</p>
+</li>
+</ul>
+<p>In April 2026 we completed a focused round of work to <a href="https://github.com/jupyter-book/mystmd/issues/2802">align with WCAG 2.1 AA</a>. We know there is always ongoing work to be done to improve accessibility and welcome both guidance and contributions, see <a class="reference internal" href="#a11y-contribute">Where can I follow along or contribute?</a>.</p>
+<a id="a11y-monitor"></a>
+<h3 id="how-we-monitor-accessibility">How we monitor accessibility</h3>
+<p>On every push to <code>main</code>, <code>myst-theme</code> runs an automated accessibility audit in CI.
+It builds the current themes and runs <a href="https://github.com/berkeley-cdss/myst-a11y"><code>berkeley-cdss/myst-a11y</code></a> (which wraps <a href="https://github.com/dequelabs/axe-core">axe-core</a>) against the <a href="https://myst-theme.netlify.app">reference pages</a>, checking WCAG 2.0 and 2.1 (A &amp; AA).</p>
+<p>Results are surfaced in a tracking issue with the <a href="https://github.com/jupyter-book/myst-theme/labels/a11y-audit"><code>a11y-audit</code> label</a>.
+It summarizes the current issue counts broken down by rule (such as color-contrast, label, and image-alt) and by page.
+If an issue with that label is already open, it will be updated on each new workflow run.
+If there is no open issue, then a new one is created.</p>
+<h3 id="cell-outputs-are-not-under-mysts-control">Cell outputs are not under MyST’s control</h3>
+<p>Many libraries emit interactive JavaScript or images as part of executing code (e.g., Plotly, ipywidgets, etc).
+In these cases, MyST does not have control over the structure of what is created, and cannot guarantee their accessibility.
+If you find a cell output that is not accessible, please report it in the repository for the tool that produced it.
+The fix will most likely need to happen in that upstream tool rather than in the MyST theme.</p>
+<a id="a11y-contribute"></a>
+<h3 id="where-can-i-follow-along-or-contribute">Where can I follow along or contribute?</h3>
+<p>Open accessibility work is tracked under the <a href="https://github.com/jupyter-book/myst-theme/labels/a11y"><code>a11y</code> label in <code>myst-theme</code></a>.
+There’s a thread for broader discussion and tracking in the <a href="https://github.com/jupyter-book/myst-theme/issues/238">Accessibility Improvements tracking issue</a>.</p>
+<a id="a11y-check-your-site"></a>
+<h3 id="how-can-i-check-the-accessibility-of-my-own-site">How can I check the accessibility of my own site?</h3>
+<p>A few tools that others in the community have found useful:</p>
+<ul>
+<li><p>The <a href="https://jupyter-accessibility.readthedocs.io">Jupyter Accessibility Working Group</a> has a collection of accessibility resources for the broader Jupyter community.</p>
+</li>
+<li><p><a href="https://github.com/berkeley-cdss/myst-a11y">berkeley-cdss/myst-a11y</a> is a GitHub Action built for MyST sites. It runs <a href="https://github.com/dequelabs/axe-core">axe-core</a> checks against WCAG 2.0 and 2.1 (A and AA) on every push and reports results as a tracking issue. This is the same action MyST runs on its own themes, see <a class="reference internal" href="#a11y-monitor">How we monitor accessibility</a>. For a working example, see <a href="https://github.com/data-8/textbook/blob/main/.github/workflows/a11y.yml">data-8/textbook</a>.</p>
+</li>
+<li><p><a href="https://github.com/GoogleChrome/lighthouse">Lighthouse</a> is built into Chrome DevTools and is useful for a quick audit of a single page.</p>
+</li>
+<li><p><a href="https://jupycheck.vercel.app/">JupyCheck</a> checks accessibility of source notebooks in Jupyter interfaces. This is useful if you also want readers to launch Jupyter sessions from your MyST site.</p>
+</li>
+</ul>
+<h2 id="performance">Performance</h2>
+<p>The <a href="https://github.com/jupyter-book/myst-theme">default MyST themes</a> are built on <a href="https://remix.run/">Remix</a> and <a href="https://reactjs.org/">React</a>. These provide link prefetching, smaller download sizes through modern bundlers, image optimization, and faster page transitions that update only the part of the page that changed.
+We follow the <a href="https://web.dev/apply-instant-loading-with-prpl/">PRPL pattern</a> where possible:</p>
+<ul>
+<li><p><strong>P</strong>reload the most important resources.</p>
+</li>
+<li><p><strong>R</strong>ender the initial route as soon as possible.</p>
+</li>
+<li><p><strong>P</strong>re-cache remaining assets.</p>
+</li>
+<li><p><strong>L</strong>azy load other routes and non-critical assets.</p>
+</li>
+</ul>
+<p>Hover over a link in the navigation with your browser’s developer tools open: the next page is fetched as soon as you hover, before you click. Only that page’s content and metadata are downloaded, not a full HTML document, and shared assets like fonts and styles are reused across pages. Pages you’ve already visited are served from your browser’s cache.</p>
+<p>Locally, MyST rebuilds and rerenders in under 150ms and restores your scroll position, so you can preview changes without losing your place.</p>
+<p>Performance of a deployed site depends on the infrastructure that serves it. See <a class="reference internal" href="deployment.html">deployment</a> for options.</p>
+<h3 id="lighthouse">Lighthouse</h3>
+<p><a href="https://github.com/GoogleChrome/lighthouse">Lighthouse</a> is a Chrome tool that measures performance, accessibility, and search-engine readiness. It flags asset, image, and crawler issues that affect both real-world load times and search rankings.</p>
+<figure>
+<img src="../../_images/mystmd/docs/images/lighthouse-2022_09_15.png" alt="./images/lighthouse-2022_09_15.png" />
+<figcaption>
+<p>A 2022 Lighthouse run on a deployed MyST site using Curvenote’s global CDN.</p>
+</figcaption>
+</figure>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>Lighthouse scores depend on your network, machine, and the specific page measured; the figure above is a 2022 snapshot. If you find a place where MyST performance can be improved, please <a href="https://github.com/jupyter-book/mystmd/issues">open an issue</a>.</p>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="website-style.html">&larr; Styles and CSS Classes</a>
+        <a class="next" href="analytics.html">Adding Analytics to your MyST Website &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

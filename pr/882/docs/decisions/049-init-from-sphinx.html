@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>49. rinx init --from-sphinx writes what the documents use — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 49. Migration from Sphinx"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="049-init-from-sphinx.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="049-init-from-sphinx.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="049-init-from-sphinx.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="049-init-from-sphinx.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="048-preview-scroll-sync.html">&larr; 48. The preview scrolls with the editor, as Markdown’s does</a>
+        <a class="next" href="050-rules-rs.html">50. rules_rs builds the Cargo workspace &rarr;</a>
+      </nav>
+      
+      <h1 id="rinx-init-from-sphinx-writes-what-the-documents-use">49. <code>rinx init --from-sphinx</code> writes what the documents use</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>ADR-038 §7 makes legacy mode a way in: <em>Analyse project</em> (roadmap #36) says
+what a Sphinx project writes that rinx lacks, and roadmap #37 writes its
+Bazel build in one step. Two hand-written generators existed already: the
+benchmarks’ <code>render_corpus_build_file</code>s. Each hardcoded one corpus. They
+globbed <code>srcs</code>, <code>images</code> and <code>parse_data</code> by extension, scanned the
+transclusions with regular expressions, and read nothing from <code>conf.py</code>.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="one-generator-in-the-language-server">One generator, in the language server</h3>
+<p>The plan (<code>rinx_lsp::migration</code>) is computed from a project the server has
+scanned. Two front ends apply it:</p>
+<ul>
+<li><p><code>rinx init --from-sphinx &lt;dir&gt;</code> (<code>crates/worker/src/commands/init.rs</code>),
+which discovers and scans the directory in-process;</p>
+</li>
+<li><p>the <code>source.migrateToRinx</code> source action on <code>conf.py</code>, which returns a
+workspace edit creating the files.</p>
+</li>
+</ul>
+<p>So every editor writes the same files, and both benchmarks now call <code>rinx init</code> instead of their own generators. The action is offered only to a
+client announcing <code>resourceOperations: ["create"]</code> with <code>documentChanges</code>,
+and only once the scan has finished, since the plan depends on every
+document’s parse.</p>
+<h3 id="declarations-are-measured-not-globbed">Declarations are measured, not globbed</h3>
+<p>The library declares exactly what the documents need:</p>
+<ul>
+<li><p><code>parse_data</code>: every file a parse read (<code>IndexedDocument::reads</code>).</p>
+</li>
+<li><p><code>images</code> and <code>downloads</code>: from <code>rinx_analyzer::required_declarations</code>.
+This is the inverse of <code>undeclared_assets</code> and <code>disabled_diagrams</code>, built
+from the same walks, so the build file and the build’s own checks cannot
+disagree.</p>
+</li>
+<li><p><code>diagrams = True</code>: when a document draws a diagram.</p>
+</li>
+</ul>
+<p><code>srcs</code> stays a glob, <code>**/*.rst</code>. Its excludes are not translated from
+<code>exclude_patterns</code>, because Bazel’s glob has no <code>[...]</code> and Sphinx’s
+patterns exclude whole directories. Instead they are measured: every <code>.rst</code>
+file of the package that is not a document is excluded, and a directory
+holding nothing else is excluded as one <code>dir/**</code>. A document in a
+subpackage, or one whose suffix is not <code>.rst</code>, cannot be listed and is
+reported.</p>
+<p><code>rst_prolog</code> and <code>rst_epilog</code> become <code>rst_prolog.txt</code> and <code>rst_epilog.txt</code>.
+The <code>.txt</code> suffix keeps both the glob and Sphinx from taking them for
+documents.</p>
+<h3 id="the-module-goes-where-sphinx-s-source-root-is">The module goes where Sphinx’s source root is</h3>
+<ul>
+<li><p><strong>An enclosing <code>MODULE.bazel</code></strong> gains a <code>bazel_dep</code> on rinx, unless it has
+one or is rinx’s own. Nothing else of it is touched. Its packages name
+documents from its root, so <code>rinx.toml</code>’s <code>root_doc</code> is prefixed with the
+package’s path.</p>
+</li>
+<li><p><strong>Outside any module</strong>, the <code>conf.py</code> directory becomes a module of its
+own. The build then names each document, and resolves each <code>/</code>-rooted
+path, from where Sphinx does. A module at the workspace folder’s root
+would have prefixed every page’s address and broken every <code>/</code>-rooted path
+in a nested <code>docs/</code>.</p>
+</li>
+</ul>
+<p>Such a module is nested inside a workspace folder that is no Bazel
+workspace. The server now asks the client for the manifests of the folder’s
+Bazel workspace (<code>bazel_workspace_of</code>): the folder itself, or else a Sphinx
+project’s directory holding <code>MODULE.bazel</code>. The extension needed no change,
+since it runs Bazel wherever it is asked to.</p>
+<h3 id="what-cannot-be-carried-over-is-reported-never-guessed">What cannot be carried over is reported, never guessed</h3>
+<p><code>MigrationFinding</code> names each case:</p>
+<ul>
+<li><p>a setting <code>conf.py</code> computes, or whose value rinx does not take;</p>
+</li>
+<li><p>an <code>intersphinx_mapping</code> entry, which needs a pinned <code>rinx_inventory</code>
+that cannot be written without fetching;</p>
+</li>
+<li><p>a file outside the source root;</p>
+</li>
+<li><p>a missing file;</p>
+</li>
+<li><p>a file in a subpackage;</p>
+</li>
+<li><p>a document that is no <code>.rst</code>;</p>
+</li>
+<li><p>an unconverted sphinx-needs construct.</p>
+</li>
+</ul>
+<p>For a file outside the source root, the finding also names where the build
+looks for it (the path past the climb above the root). The editor’s loader
+resolves <code>..</code> on the disk, while the build’s parser stops at the root.</p>
+<p>The settings only a migration needs (<code>project</code>, <code>version</code>/<code>release</code>,
+<code>html_domain_indices</code>, <code>pep_base_url</code>, <code>rfc_base_url</code>,
+<code>modindex_common_prefix</code>) are read quietly in <code>ConfFacts</code>. A computed one is
+a migration finding, not a squiggle in <code>conf.py</code>, because it changes nothing
+the editor shows. A <code>conf.py</code> run is still asked for them.</p>
+<p><code>language</code> is written to <code>rinx.toml</code> unless it is Sphinx’s default, as the tag
+a page’s <code>&lt;html lang&gt;</code> gets (<code>zh_CN</code> is <code>zh-CN</code>). One that is no language code,
+such as <code>german</code>, is a finding like a computed one. <code>None</code>, which Sphinx’s
+quickstart used to write, is the default there too, and so no finding.</p>
+<p>A search needs no attribute, being on by default as in Sphinx. Only a project
+whose <code>search.rst</code> lies in the workspace’s root gets <code>search = False</code>, since
+that document and the search page would be one file (ADR-053), and a finding
+says so.</p>
+<p><code>init</code> never overwrites a file, and <code>--dry-run</code> reports without writing. The
+entity benchmark uses that to copy its outside sources in before migrating.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>A <code>source-read</code> hook is invisible to reading <code>conf.py</code>, so <code>--jinja</code> says
+it; the editor’s action cannot.</p>
+</li>
+<li><p>The benchmarks’ corpora are now built as a user’s migration would be.
+CPython’s <code>includes/*.rst</code>, which its <code>exclude_patterns</code> names, are no
+longer published as pages, and its root document is named rather than
+inferred.</p>
+</li>
+<li><p><code>entities.toml</code> written by a migration is the project’s own: its header
+says so, unlike the regenerated output of <code>rinx needs_schema</code>.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="048-preview-scroll-sync.html">&larr; 48. The preview scrolls with the editor, as Markdown’s does</a>
+        <a class="next" href="050-rules-rs.html">50. rules_rs builds the Cargo workspace &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
