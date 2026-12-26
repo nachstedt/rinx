@@ -14,12 +14,50 @@ use crate::SlugPreset;
 
 /// What is wrong in a file with settings.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct Fault<P> {
+pub struct Fault<P> {
     /// The place of the value or key that is wrong.
-    pub(crate) place: P,
-    /// What is wrong with it, naming the key.
-    pub(crate) message: String,
+    pub place: P,
+    /// The key, as the `[myst]` table has it.
+    pub key: String,
+    /// What is wrong with it, as the rest of a sentence that starts with the
+    /// key.
+    pub reason: String,
 }
+
+impl<P> Fault<P> {
+    /// What is wrong, naming the key as its file spells it: behind `prefix`,
+    /// which is `myst.` in TOML and YAML, and `myst_` in a `conf.py`.
+    #[must_use]
+    pub fn message(&self, prefix: &str) -> String {
+        format!("`{prefix}{}` {}", self.key, self.reason)
+    }
+}
+
+/// The settings [`read_settings`] knows, in the order of MyST-Parser's
+/// documentation; [`SETTINGS`] has the others there are.
+pub(super) const READ: [&str; 21] = [
+    "enable_extensions",
+    "disable_syntax",
+    "all_links_external",
+    "links_external_new_tab",
+    "url_schemes",
+    "fence_as_directive",
+    "number_code_blocks",
+    "title_to_header",
+    "heading_anchors",
+    "heading_slug_func",
+    "heading_anchors_html_ids",
+    "substitutions",
+    "sub_delimiters",
+    "linkify_fuzzy_links",
+    "dmath_allow_labels",
+    "dmath_allow_space",
+    "dmath_allow_digits",
+    "dmath_double_inline",
+    "enable_checkboxes",
+    "strikethrough_single_tilde",
+    "colon_fence_exact_match",
+];
 
 /// Whose settings are read.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -44,9 +82,9 @@ pub(crate) fn read_settings<'k, P: Copy>(
     let mut faults = Vec::new();
     for (key, key_place, setting) in settings {
         let place = setting.place;
-        let mut report = |place: P, message: String| {
-            let message = format!("`myst.{key}` {message}");
-            faults.push(Fault { place, message });
+        let mut report = |place: P, reason: String| {
+            let key = key.to_string();
+            faults.push(Fault { place, key, reason });
         };
         if scope == Scope::Page && key == "heading_slug_func" {
             let reason = "is the same for all pages, so front matter cannot set it";
@@ -160,7 +198,7 @@ fn unknown_key(key: &str) -> String {
 
 fn read_flag<P>(setting: &Setting<P>) -> Result<bool, String> {
     let flag = setting.flag();
-    flag.ok_or_else(|| "takes `true` or `false`".to_string())
+    flag.ok_or_else(|| "is either true or false".to_string())
 }
 
 fn read_checkboxes<P>(setting: &Setting<P>) -> Result<Checkboxes, String> {
@@ -226,6 +264,10 @@ fn read_depth<P>(setting: &Setting<P>) -> Result<AnchorDepth, String> {
 }
 
 fn read_preset<P>(setting: &Setting<P>) -> Result<SlugPreset, String> {
+    if matches!(setting.value, SettingValue::Null) {
+        // How MyST-Parser writes the default.
+        return Ok(SlugPreset::default());
+    }
     let text = setting.text();
     if let Some(preset) = text.and_then(SlugPreset::from_name) {
         return Ok(preset);
@@ -272,7 +314,7 @@ mod tests {
     fn test_a_fault_is_at_the_value_or_the_key_that_is_wrong() {
         // Given
         let cases = [
-            ("all_links_external", 2, "takes `true` or `false`"),
+            ("all_links_external", 2, "is either true or false"),
             (
                 "heading_slug_func",
                 1,
@@ -291,10 +333,39 @@ mod tests {
             let (faults, config) = read(key, SettingValue::Other, Scope::Page);
 
             // Then
-            let message = format!("`myst.{key}` {message}");
-            assert_eq!(faults, [Fault { place, message }]);
+            let [fault] = &faults[..] else {
+                panic!("one fault: {faults:?}");
+            };
+            assert_eq!(fault.place, place);
+            assert_eq!(fault.message("myst_"), format!("`myst_{key}` {message}"));
             assert!(config.all_links_external, "nothing is changed");
         }
+    }
+
+    #[test]
+    fn test_every_name_read_is_a_setting_and_no_other() {
+        // Given / When / Then
+        for name in READ {
+            let (faults, _) = read(name, SettingValue::Other, Scope::Library);
+            assert!(faults.iter().all(|it| it.place == 2), "{name}: {faults:?}");
+        }
+        for (name, _) in SETTINGS {
+            let (faults, _) = read(name, SettingValue::Other, Scope::Library);
+            assert_eq!(faults.len(), 1);
+            assert_eq!(faults[0].place, 1, "{name}: {faults:?}");
+        }
+    }
+
+    #[test]
+    fn test_no_preset_for_slugs_is_the_default_one() {
+        // Given / When
+        let read = read_preset(&Setting {
+            value: SettingValue::Null,
+            place: (),
+        });
+
+        // Then
+        assert_eq!(read, Ok(SlugPreset::default()));
     }
 
     #[test]
@@ -425,7 +496,6 @@ mod tests {
         assert_eq!(preset("docutils"), Ok(SlugPreset::Docutils));
         assert!(preset("a.b").is_err_and(|message| message.contains("Python")));
         assert!(preset("GitHub").is_err_and(|message| !message.contains("Python")));
-        assert!(read_preset(&setting(SettingValue::Null)).is_err());
     }
 
     #[test]

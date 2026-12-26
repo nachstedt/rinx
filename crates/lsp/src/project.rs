@@ -5,7 +5,8 @@
 //! the folder itself for what lies under none — with each one's
 //! [`model`], read for a Sphinx project by [`sphinx_conf`] — or, where the
 //! workspace allows it, run by [`conf_eval`] — and matched
-//! against its files by [`exclusion`], its entity schema converted from its
+//! against its files by [`exclusion`], its Markdown settings converted
+//! by [`myst_conf`], its entity schema converted from its
 //! sphinx-needs configuration by [`needs`] (reading `conf.py`'s literals
 //! through [`python_value`]). [`scan`] parses and analyses their
 //! documents in parallel when the server starts, and [`index`] keeps one
@@ -29,6 +30,7 @@ mod index;
 mod intersphinx;
 mod inventories;
 mod model;
+mod myst_conf;
 mod needs;
 mod python_value;
 mod references;

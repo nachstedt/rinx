@@ -115,6 +115,7 @@ These are the settings read:
 - ``numfig``, ``numfig_secnum_depth``, ``language`` and ``highlight_language``: how pages are rendered.
 - ``extensions``: how strictly the project's findings are reported (see below).
 - ``extlinks``: the roles it defines, when ``extensions`` declares ``sphinx.ext.extlinks`` (see below).
+- The ``myst_*`` settings, when ``extensions`` declares ``myst_parser``: how Markdown is read (see :ref:`parser-config`). One that rinx does not have, such as ``myst_words_per_minute``, is reported by its name as ``conf.invalid-value``, and so is an extension or a value it does not have. The other settings apply all the same. A ``rinx_parser.toml`` decides instead here too.
 - ``intersphinx_mapping`` and ``intersphinx_cache_limit``: the other sites the project links into, when ``extensions`` declares ``sphinx.ext.intersphinx`` (see :ref:`vscode-intersphinx`).
 - ``rst_prolog`` and ``rst_epilog``: text parsed at the start and the end of every document, typically substitutions. Read without running ``conf.py``, only a literal string is taken: an f-string such as CPython's ``rst_epilog`` is reported, and its substitutions stay undefined. A mistake in the text itself is shown at the start of each document it is parsed with.
 

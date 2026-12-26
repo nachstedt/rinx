@@ -24,7 +24,10 @@
 //! the wrong kind still is.
 
 use rinx_ast::{Diagnostic, DiagnosticCode, Domain, Position, ResolvedLanguage, Span};
-use rinx_parser::{DefaultRole, ParseCtx, ParserConfig, RejectParseFiles};
+use rinx_parser::{
+    DefaultRole, MystConfig, MystSetting, MystSettingValue, ParseCtx, ParserConfig,
+    RejectParseFiles, myst_setting_names, read_myst_settings, refused_myst_setting_names,
+};
 use rinx_pyconf::{BoundValue, ModuleReading, Value, ValueKind, read_module};
 use rinx_renderer::config::SiteLanguage;
 use std::collections::{BTreeMap, BTreeSet};
@@ -36,6 +39,7 @@ use super::strictness::EXTLINKS_EXTENSION;
 use super::exclusion::{Exclusion, INCLUDE_EVERYTHING};
 use super::intersphinx::{DEFAULT_CACHE_LIMIT_DAYS, IntersphinxSettings, read_mapping};
 use super::model::{ParseSettings, ProjectSettings, Splice};
+use super::myst_conf::{MARKDOWN_FILETYPES, MYST_PARSER, MYST_PREFIX, conf_name, myst_setting};
 use super::needs::{NEEDS_EXTENSIONS, NeedsDeclaration, conf_setting_names, read_declaration};
 use super::strictness::Strictness;
 
@@ -76,9 +80,17 @@ fn read_conf(text: &str, executed: Option<&ConfValues>) -> ConfReading {
         findings: Vec::new(),
         asked: Vec::new(),
     };
-    let (mut settings, needs) = reader.settings();
+    let extensions = reader.strings("extensions").unwrap_or_default();
+    let reads_markdown = reader.reads_markdown(&extensions);
+    let (mut settings, needs) = reader.settings(&extensions);
+    let mut facts = read_conf_facts(&module, executed.as_ref(), reads_markdown);
+    if reads_markdown {
+        let (myst, refused) = reader.myst_config();
+        settings.parse.config.myst = myst;
+        facts.refused_myst = refused;
+    }
+    settings.conf_facts = Some(facts);
     let mut findings = reader.findings;
-    settings.conf_facts = Some(read_conf_facts(&module, executed.as_ref()));
     // What a run found does not depend on what reading the text could see.
     if executed.is_none() {
         findings.extend(static_reading_limits(&module));
@@ -195,7 +207,7 @@ struct Reader<'a> {
 }
 
 impl<'a> Reader<'a> {
-    fn settings(&mut self) -> (ProjectSettings, Option<NeedsDeclaration>) {
+    fn settings(&mut self, extensions: &[String]) -> (ProjectSettings, Option<NeedsDeclaration>) {
         let defaults = ProjectSettings::default();
         let root_doc = self
             .string("root_doc")
@@ -203,8 +215,7 @@ impl<'a> Reader<'a> {
             .unwrap_or(defaults.root_doc);
         let domain = self.primary_domain();
         let default_role = self.default_role(domain);
-        let extensions = self.strings("extensions").unwrap_or_default();
-        let needs = self.needs(&extensions);
+        let needs = self.needs(extensions);
         let settings = ProjectSettings {
             root_doc,
             source_suffixes: self.source_suffixes(),
@@ -225,8 +236,8 @@ impl<'a> Reader<'a> {
                 .highlight_language()
                 .unwrap_or(defaults.highlight_language),
             language: self.language().unwrap_or(defaults.language),
-            intersphinx: self.intersphinx(&extensions),
-            strictness: Strictness::legacy(&extensions).with_extlinks(self.extlinks(&extensions)),
+            intersphinx: self.intersphinx(extensions),
+            strictness: Strictness::legacy(extensions).with_extlinks(self.extlinks(extensions)),
             ..defaults
         };
         (settings, needs)
@@ -375,6 +386,70 @@ impl<'a> Reader<'a> {
                 .unwrap_or(defaults.add_function_parentheses),
             ..defaults
         }
+    }
+
+    /// Whether the project's Markdown is read: MyST-Parser is among
+    /// `extensions`, or may be, since they could not all be read, and
+    /// `source_suffix` names its format, which nothing else reads.
+    fn reads_markdown(&self, extensions: &[String]) -> bool {
+        if extensions.iter().any(|name| name == MYST_PARSER) {
+            return true;
+        }
+        let literal = |name: &str| match &self.module.binding(name)?.value {
+            BoundValue::Literal(value) => Some(value),
+            _ => None,
+        };
+        let is_known = match self.module.binding("extensions") {
+            Some(binding) => literal("extensions").is_some() && binding.modifications.is_empty(),
+            None => self.module.wildcard_imports.is_empty(),
+        };
+        if self.executed.is_some() || is_known {
+            return false;
+        }
+        let suffixes = literal("source_suffix").map(|value| &value.kind);
+        let Some(ValueKind::Dict(suffixes)) = suffixes else {
+            return false;
+        };
+        let mut parsers = suffixes.iter().filter_map(|(_, parser)| parser.as_str());
+        parsers.any(|name| MARKDOWN_FILETYPES.contains(&name))
+    }
+
+    /// How Markdown is read by what `conf.py` says in its `myst_*` settings,
+    /// and a sentence for each one that is refused or wrong, which is a finding
+    /// too.
+    fn myst_config(&mut self) -> (MystConfig, Vec<String>) {
+        let mut settings = Vec::new();
+        for name in myst_setting_names() {
+            let conf_name = conf_name(name);
+            if let Some(value) = self.literal(&conf_name) {
+                settings.push((name, anchor(self.module, &conf_name), myst_setting(value)));
+            }
+        }
+        for name in refused_myst_setting_names() {
+            let conf_name = conf_name(name);
+            let is_set = match self.executed {
+                Some(executed) => executed.contains_key(&conf_name),
+                None => self.module.binding(&conf_name).is_some(),
+            };
+            if is_set {
+                // Whatever its value, which need not be a literal.
+                let place = anchor(self.module, &conf_name);
+                let value = MystSettingValue::Other;
+                settings.push((name, place, MystSetting { value, place }));
+            }
+        }
+        let (config, faults) = read_myst_settings(settings.into_iter());
+        let mut messages = Vec::new();
+        for fault in faults {
+            let message = fault.message(MYST_PREFIX);
+            self.findings.push(Diagnostic::new(
+                DiagnosticCode::ConfInvalidValue,
+                message.clone(),
+                to_span(fault.place),
+            ));
+            messages.push(message);
+        }
+        (config, messages)
     }
 
     fn boolean(&mut self, name: &str) -> Option<bool> {
@@ -1368,7 +1443,9 @@ extlinks = {1: ('u', 'c'), 'pypi': ('u', 'c')}
         };
 
         // When
-        reader.settings();
+        let extensions = reader.strings("extensions").expect("a list");
+        reader.settings(&extensions);
+        reader.myst_config();
 
         // Then
         let asked_for = served_settings();
