@@ -204,6 +204,9 @@ incompatible ways.
 
 ### Fixed
 
+- The tooltip of an entity's attribute that directives set differently names
+  `entity-update` in no format's spelling. A page in Markdown showed that of
+  reStructuredText.
 - Completing the target of a role that is not closed yet leaves the text up to the
   next role or literal on the line. It was deleted.
 - The quick fix writing a `.. noqa:` for a finding inside a `.. figure::`,

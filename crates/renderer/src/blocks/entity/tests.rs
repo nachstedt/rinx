@@ -443,7 +443,8 @@ fn test_render_attributes_marks_a_conflicting_value() {
     let html = render(requirement(), &index);
 
     // Then
-    assert!(html.contains("entity-conflict"), "unexpected html: {html}");
+    let marker = "class=\"entity-conflict\" title=\"Set by conflicting entity-update directives\"";
+    assert!(html.contains(marker), "unexpected html: {html}");
     assert!(html.contains("in_progress"), "unexpected html: {html}");
 }
 

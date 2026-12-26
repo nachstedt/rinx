@@ -66,7 +66,7 @@ fn mark_if_conflicting(value: &str, conflict: bool) -> String {
     let escaped = html_escape::encode_text(value);
     if conflict {
         format!(
-            "<span class=\"entity-conflict\" title=\"Set by conflicting .. entity-update:: directives\">{escaped}</span>"
+            "<span class=\"entity-conflict\" title=\"Set by conflicting entity-update directives\">{escaped}</span>"
         )
     } else {
         escaped.into_owned()
