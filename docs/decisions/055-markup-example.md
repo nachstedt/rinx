@@ -33,7 +33,7 @@ and the result once below them.
   the formats without showing: positions, how an error block quotes its source, and the
   id of an entity that has none in its source. The twin test of the parser uses the same
   function. So the same mistake in both sources counts as equal and is reported at both.
-  Comments do not count.
+  Comments do not count, nor does where a parser splits a text, as at an ignored role.
 - **Links are compared by their address.** How reStructuredText says it does not show, so
   these equal `[a](b)`: an embedded address, Markdown's `<b>` where the text is the
   address, a `.. _a: b`, the anonymous `a__` with its `__ b`, an alias of any of them, and

@@ -31,10 +31,12 @@ mod comparison_tests;
 mod difference;
 mod links;
 mod shown_nodes;
+mod texts;
 
 use difference::first_difference;
 use links::unify_links;
 use shown_nodes::remove_comments;
+use texts::join_neighbouring_texts;
 
 directive_options! {
     /// The options `.. markup-example::` takes: those of `.. rst-example::` about
@@ -295,7 +297,9 @@ fn report_difference(
         let mut nodes = source.body.clone();
         remove_comments(&mut nodes);
         unify_links(&mut nodes);
-        comparable_nodes(&nodes, source.source.format())
+        let mut nodes = comparable_nodes(&nodes, source.source.format());
+        join_neighbouring_texts(&mut nodes);
+        nodes
     });
     if let Some(difference) = first_difference(&of_rst, &of_myst) {
         diagnostics.push(Diagnostic::at(

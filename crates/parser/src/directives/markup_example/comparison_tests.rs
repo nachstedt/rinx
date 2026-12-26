@@ -198,3 +198,18 @@ fn test_the_markdown_knows_the_link_definitions_of_its_page() {
     // When / Then
     assert_eq!(difference_in("test.md", page), None);
 }
+
+#[test]
+fn test_an_ignored_role_is_a_part_of_the_text_around_it() {
+    // Given
+    let config = crate::load_parser_config("ignored_roles = [\"issue\"]").expect("a config");
+    let ctx = ParseCtx::new(Domain::Py, &RejectParseFiles).with_parser_config(&config);
+    let page = ".. markup-example::\n\n   .. rst-example::\n\n      In :issue:`4`, *a*.\n\n   \
+                .. myst-example::\n\n      In {issue}`4`, *a*.\n";
+
+    // When
+    let document = parse("test.rst", page, &ctx).document;
+
+    // Then
+    assert_eq!(document.diagnostics, []);
+}
