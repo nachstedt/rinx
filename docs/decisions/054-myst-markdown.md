@@ -990,3 +990,17 @@ and an alias without a copy of what it names.
    unsupported in RST too, or a filed issue.
 6. **The build and the editor agree.** `lsp_parity.rs` and
    `ast_round_trip.rs` cover `.md` files.
+
+## Amendment: the decision records are pages
+
+These records are the pages of `docs/decisions/`, a library of its own, below
+"Development" in the navigation. They stay ordinary Markdown for GitHub:
+
+- A record links to another by its relative path, ending in `.md`, and to a
+  source file or a note in `docs/dev/` by its URL on GitHub.
+- The toctree of `index.md` gives each record a short name and ends in `*`, so a
+  new record is on the site without being listed.
+- The library's `rinx_parser.toml` leaves them out of the search
+  (ADR-053, §7).
+
+`docs/dev/` is not on the site.

@@ -130,8 +130,9 @@ fn wrap(text: &str, width: usize) -> String {
 
 /// One paragraph of rustdoc Markdown as reStructuredText.
 ///
-/// Converts the two constructs the codes' doc comments use whose spelling
-/// differs: a code span (`` `x` `` becomes ``` ``x`` ```) and an intra-doc
+/// Converts the three constructs the codes' doc comments use whose spelling
+/// differs: the path of a decision record in a code span, which becomes a link
+/// to its page, any other code span (`` `x` `` becomes ``` ``x`` ```) and an intra-doc
 /// link to another code (``[`Self::IncludeCycle`]`` becomes that code's id).
 /// Emphasis is spelled the same in both.
 fn inline_rst(markdown: &str) -> String {
@@ -144,7 +145,13 @@ fn inline_rst(markdown: &str) -> String {
             push_literal(&mut out, id, after);
             rest = after;
         } else if let Some((content, after)) = code_span(from) {
-            push_literal(&mut out, content, after);
+            if let Some(name) = decision_record(content) {
+                out.push_str(":doc:`decisions/");
+                out.push_str(name);
+                out.push('`');
+            } else {
+                push_literal(&mut out, content, after);
+            }
             rest = after;
         } else {
             let mut chars = from.chars();
@@ -165,6 +172,11 @@ fn intra_doc_link(text: &str) -> Option<(&'static str, &str)> {
         .iter()
         .find(|code| format!("{code:?}") == variant)?;
     Some((code.as_str(), after))
+}
+
+/// The name of the decision record `path` leads to, from the workspace root.
+fn decision_record(path: &str) -> Option<&str> {
+    path.strip_prefix("docs/decisions/")?.strip_suffix(".md")
 }
 
 /// The content of the Markdown code span at the start of `text`, and the
@@ -212,6 +224,21 @@ fn push_literal(out: &mut String, content: &str, after: &str) {
 mod tests {
     use super::*;
     use std::path::Path;
+
+    #[test]
+    fn test_inline_rst_links_a_decision_record() {
+        // Given
+        let markdown = "see `docs/decisions/007-image-assets.md`, not `docs/dev/python.md`";
+
+        // When
+        let rst = inline_rst(markdown);
+
+        // Then
+        assert_eq!(
+            rst,
+            "see :doc:`decisions/007-image-assets`, not ``docs/dev/python.md``"
+        );
+    }
 
     use rinx_ast::{SectionId, allocate_section_ids, section_slug};
 

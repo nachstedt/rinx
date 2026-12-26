@@ -312,7 +312,7 @@ The lowering and what follows it:
 
 ## E. Documentation, examples and measurement
 
-### 18. Example project and feature pages ✅
+### 18. Example project and feature pages ✅ (PR #832 and PR #833)
 
 - A third team in `examples/`, written in MyST, linking to the RST teams and
   linked from them; `ast_round_trip.rs` covers its `.md` files
@@ -322,10 +322,11 @@ The lowering and what follows it:
   test checks; `.md` in getting started and the
   rules page
 
-### 19. The decision records on the site
+### 19. The decision records on the site ✅
 
 - `docs/decisions/` as a library with an `index.md`, in a new "Development"
   chapter; its links keep working on GitHub
+- Left out of the search by `search = false`, a new setting of `rinx_parser.toml`
 - `docs/dev/` stays off the site
 - `CLAUDE.md` no longer says the records are not pages
 

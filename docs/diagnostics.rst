@@ -1079,7 +1079,7 @@ image.scale-no-dimensions
 A ``:scale:`` with no ``:width:`` or ``:height:`` to apply it to. docutils
 would read the image file's own dimensions here; this build never opens the
 file while rendering, so the option is dropped rather than silently mis-sizing
-the image (see ``docs/decisions/007-image-assets.md``).
+the image (see :doc:`decisions/007-image-assets`).
 
 image.embed-external
 ~~~~~~~~~~~~~~~~~~~~
@@ -2159,7 +2159,7 @@ A ``Set``/``Clear`` that overwrote a *different* value a different directive
 had already established for the same field of the same entity. Reported once
 per involved directive, each under its own span in its own file, so either
 author can independently suppress their own copy — see
-``docs/decisions/019-entity-update.md``.
+:doc:`decisions/019-entity-update`.
 
 needimport
 ----------
