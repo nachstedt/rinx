@@ -19,9 +19,11 @@ incompatible ways.
   reStructuredText. So does every role, as `` {ref}`name` ``, and a
   `% noqa: code` comment suppresses diagnostics as `.. noqa: code` does. Front
   matter holds the settings of a page, such as `orphan: true`, and `(name)=` labels what
-  follows it. The `[myst]` table of a `rinx_parser.toml` takes MyST-Parser's
-  `heading_anchors`, `heading_slug_func` and `heading_anchors_html_ids`. Markdown links to other pages do not work yet: they are reported
-  as `markdown.unsupported` and shown as written.
+  follows it. Links lead to pages, headings, labels, declared `downloads` and into
+  inventories: `[](page.md#heading)`, `[](#label)`, `<path:file.txt>`,
+  `<inv:python#dict>`. The `[myst]` table of a `rinx_parser.toml` takes
+  MyST-Parser's `heading_anchors`, `heading_slug_func`,
+  `heading_anchors_html_ids` and `all_links_external`.
 - Every site has a search, as Sphinx sites do. `Ctrl+K` or `/` opens it on any
   page, and `search.html` lists all results. It finds pages, sections, glossary
   terms, API names, options, entities and index entries by name, and pages by

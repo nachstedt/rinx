@@ -30,8 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11.
-- **Next: #12, links and targets.**
+- **Done:** #1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12.
+- **Next: #13, mixing formats.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -128,9 +128,8 @@ in linear time.
 ## C. The front end: `parser/src/myst/`
 
 From here on, inserting lines above a document's text must change nothing in
-its `.ast` but the positions allowed there. Until step 12, markup that is not
-lowered yet (`(label)=`, links to pages) is shown as
-written and reported, never dropped.
+its `.ast` but the positions allowed there. Markup that is not lowered yet is
+shown as written and reported, never dropped.
 
 ### 9. Plain Markdown pages, end to end ✅ (PR #750, PR #751, PR #755, PR #756, PR #757)
 
@@ -219,7 +218,7 @@ The lowering and what follows it:
   overrides of step 14 and the substitutions of step 16. Until then the keys
   `myst`, `substitutions` and `html_meta` are `markdown.unsupported`
 
-### 12. Links and targets
+### 12. Links and targets ✅
 
 - `(label)=`, `[text](#label)`, `[](page.md#heading)`, `<project:…>`,
   `<path:…>`, `<inv:…>`, links to files as downloads
@@ -228,6 +227,13 @@ The lowering and what follows it:
   name; `rinx index` gets a flag with the paths of the declared downloads, which
   `site.bzl` passes
 - The `[myst]` table, with the heading anchors and `all_links_external`
+- What only the page being rendered knows, a label it shares with another
+  document and the ids of its rubrics, is in the renderer's `LinkPlaces`
+- For step 13: a link in an included file is resolved from the including
+  document, as `:doc:` is; `:relative-docs:` changes that
+- For step 22: hover, go to definition and find references know the links.
+  Renaming a label that one uses is refused, and completion knows none of them.
+  The labels of `[](#…)` are found by `MarkdownLinkResolver`
 
 ### 13. Mixing formats
 
@@ -313,6 +319,9 @@ May be two pull requests, the `classes` field and the attributes first.
 - Files on disk count as declared downloads in a project without a manifest
 - `myst_*` from `conf.py`; `rinx init --from-sphinx` writes `[myst]` and
   `.md` sources
+- `rinx init` declares the files that plain links lead to: `required_declarations`
+  knows `[x](path:file.txt)` but not `[x](file.txt)`, as only the disk tells that
+  this is a file
 - A Markdown file outside every project, such as a README, gets no diagnostics
 
 ### 22. Language server: features reading the text

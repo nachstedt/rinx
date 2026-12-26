@@ -108,11 +108,14 @@ Parses a set of documents, in reStructuredText or :ref:`MyST Markdown
        into the site's ``_images/`` directory. An image a document shows but
        that is not declared here fails the site's build.
    * - ``downloads``
-     - The files the ``:download:`` role links. They are copied into the
+     - The files the ``:download:`` role and links in Markdown lead to. They are
+       copied into the
        site's ``_downloads/`` directory, keeping their path from the workspace
        root, and are read by nothing else, so editing one re-renders no page.
        A file a document links but that is not declared here fails the site's
-       build as ``download.undeclared``.
+       build as ``download.undeclared``. A Markdown link to a path without
+       ``path:`` in front is a broken link then (``link.broken-markdown``), since
+       it might be meant for a page.
    * - ``diagrams``
      - Whether the documents may hold PlantUML diagrams (``.. uml::``,
        ``.. plantuml::`` and the entity diagrams). Off by default, so a library

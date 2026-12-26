@@ -7,5 +7,9 @@ rinx_library(
         "*.md",
         "*.rst",
     ]),
+    # What a page links to that is no page: [the list](machines.csv).
+    downloads = ["machines.csv"],
+    # Gives the headings of the Markdown pages names for links.
+    parse_config = "rinx_parser.toml",
     visibility = ["//visibility:public"],
 )

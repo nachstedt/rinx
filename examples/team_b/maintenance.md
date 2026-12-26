@@ -37,6 +37,26 @@ too, which reStructuredText does not allow, and in a table:
 | {math}`T = \frac{n}{2}` | {code}`{math}` |
 | {pep}`8` | {code}`{pep}` |
 
+(links)=
+## Links
+
+A link leads to a page, a heading, a label or a file. Without a text it shows the
+title of what it leads to:
+
+- To a page: [the start page](../index.rst), or [](../index.rst). The path may
+  start at the root of the workspace: [](/examples/team_a/index.rst).
+- To a heading of a page: [](#what-you-do) on this one, and
+  [](maintenance_minutes.md#minutes-of-the-last-maintenance) on another.
+- To a label, of this page or any other: [](#links) and [](#team-a-index).
+- To anything with a name of its own: [](maintenance_minutes).
+- To a file the library declares: [the list of machines](machines.csv "As CSV"),
+  or <path:machines.csv>.
+- With the kind of target written out: <project:#links>,
+  <project:maintenance_minutes.md>.
+- By a name for the address, which stands below: [the issues][issues].
+
+[issues]: https://github.com/nachstedt/rinx/issues
+
 % A comment. The next one silences a warning about the paragraph below it.
 
 % noqa: link.broken-ref

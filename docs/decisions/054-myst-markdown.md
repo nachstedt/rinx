@@ -496,6 +496,18 @@ written; `project:`, `path:` and `inv:`, which no browser can follow, leave
 only the text. For a path that names no document, the message mentions
 `downloads`.
 
+No link or image leads to a script, a local file or a page made of data, however
+that is written. The grammar judges a destination as markdown-it does, by how it
+starts. That is not enough once percent-encoding is undone: browsers drop tabs
+and line endings anywhere in an address, and control characters and spaces around
+it, so `java%09script:` decoded is a script. Hence an address that Markdown writes
+reaches a page only as a `LinkAddress`, whose constructor encodes it and judges
+the result; a link that has none keeps only its text. The type is in `rinx_ast`,
+since the `.ast` holds such addresses too and judges them when it is read. So the
+renderer need not know the grammar. Directives, roles and raw HTML are not
+covered: `:target: javascript:…` is what the author wrote, in either format and
+with Sphinx.
+
 A reference inside a link's text shows its title and is reported when it leads
 nowhere, but is no link of its own: the outer one stays. One that leads nowhere
 is still marked as broken, in a `<span class="broken-link">`. MyST-Parser writes
@@ -658,6 +670,16 @@ refused field is reported and left out rather than failing.
     behind it. The page says so and shows the front matter.
 25. The text of an `Abstract` is Markdown as that of an `abstract` is. MyST-Parser
     compares the names by case and docutils does not, so there it is code.
+26. `[](<#my heading>)` does not find a heading by its text, only by its slug or
+    id. MyST-Parser finds it when written in lower case, the name that docutils
+    makes of the text.
+27. A link to a label that has no title, in another document, shows the name.
+    MyST-Parser reports it unless the link has a text.
+28. A document that has no such place is linked to the destination as written
+    and marked as broken. MyST-Parser links to `page.html#name` all the same.
+29. The tooltip of an `inv:` link is that of any reference into an inventory,
+    `(in Python v3.14)`. MyST-Parser writes `Python 3.14`.
+30. A title is shown on a link to a file, where Sphinx drops it.
 
 ## Alternatives considered
 

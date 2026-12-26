@@ -324,7 +324,7 @@ rinx_library = rule(
         ),
         "downloads": attr.label_list(
             allow_files = True,
-            doc = "Files this library's documents link with the `:download:` role. Paths in the document resolve relative to the document itself, or to the source root with a leading `/`. Declaring the file here is what copies it into the site's `_downloads/` directory, at its source-root-relative path; an undeclared one fails the site's asset validation. No parse or render action takes these as inputs, so editing a downloadable file re-renders no page.",
+            doc = "Files this library's documents link with the `:download:` role, or in Markdown with `[text](file)` or `<path:file>`. Paths in the document resolve relative to the document itself, or to the source root with a leading `/`. Declaring the file here is what copies it into the site's `_downloads/` directory, at its source-root-relative path; an undeclared one fails the site's asset validation. No parse or render action takes these as inputs, so editing a downloadable file re-renders no page.",
         ),
         "deps": attr.label_list(
             providers = [RinxInfo],
