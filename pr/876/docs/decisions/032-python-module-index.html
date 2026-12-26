@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>32. Module synopsis and the Python Module Index — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 32. Python module index"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="032-python-module-index.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="032-python-module-index.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="032-python-module-index.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="032-python-module-index.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="031-collapsed-navigation.html">&larr; 31. Collapsed sidebar navigation</a>
+        <a class="next" href="033-pep-reference-role.html">33. docutils’ :pep-reference: role &rarr;</a>
+      </nav>
+      
+      <h1 id="module-synopsis-and-the-python-module-index">32. Module synopsis and the Python Module Index</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p><code>.. py:module::</code> takes three options describing the module: <code>:synopsis:</code>
+(one sentence saying what it is for), <code>:platform:</code> and <code>:deprecated:</code>. rinx
+parsed all three and printed them as paragraphs under the module’s
+definition. Issue #209 found the consequence: CPython’s <code>Doc/library/abc.rst</code>
+writes</p>
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> module<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> abc</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>synopsis<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> Abstract base classes according to <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>pep<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>3119<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span></pre></div>
+</div>
+<p>and the page showed <code>:pep:`3119`</code> as source text.</p>
+<p>Sphinx 9.1 does something else entirely. <code>PyModule.run</code> records the three
+options in the Python domain and prints none of them — its own comment says
+“the platform and synopsis aren’t printed; in fact, they are only used in the
+modindex currently”. The option is read as <code>lambda x: x</code>, so it is a raw
+string and never inline-parsed. It surfaces in two places, both as escaped
+plain text:</p>
+<ul>
+<li><p><strong>The Python Module Index</strong>, <code>py-modindex.html</code>: every module, grouped by
+first letter with submodules under their package, and a column showing the
+synopsis, platform and a “Deprecated” qualifier
+(<code>PythonModuleIndex.generate</code>, <code>themes/basic/domainindex.html</code>).</p>
+</li>
+<li><p><strong>The tooltip of a link to the module</strong>: a resolved <code>:mod:</code> (or <code>:any:</code>/
+<code>:obj:</code> landing on a module) carries <code>title="name: synopsis (deprecated) (platform)"</code> (<code>PythonDomain._make_module_refnode</code>).</p>
+</li>
+</ul>
+<p>Sphinx writes the index page only when the project documents at least one
+module, and a project can switch it off with <code>html_domain_indices</code>.</p>
+<h2 id="decision">Decision</h2>
+<ol class="arabic period">
+<li><p><strong>The options are no longer printed on the module’s page</strong>, which closes
+#209 the way Sphinx does. They stay plain strings: inline-parsing the
+synopsis would render markup Sphinx shows as source, and would put a
+<code>:pep:</code> in it into the general index, which Sphinx does not.</p>
+</li>
+<li><p><strong>The index records each module</strong> as a <code>ModuleEntry</code> (document, synopsis,
+platform, deprecated) in <code>ProjectIndex::modules</code>, keyed like
+<code>domain_objects</code> so a resolved <code>:mod:</code> finds its entry, and merged per
+document like every other index field, so the live preview sees it too.
+The key is the module’s name as written (ADR 051), so it is also the
+display spelling.</p>
+<p>On the AST, <code>PyModule</code> carries a <code>ModuleOptions</code> — the two values plus a
+<code>ModuleFlag</code> set, as <code>ToctreeOptions</code> does — and now honours
+<code>:no-index:</code>/<code>:noindex:</code> (current module set, but no target and no index
+entry of either kind) and <code>:no-index-entry:</code>, both of which Sphinx’s
+<code>PyModule</code> reads. Without <code>:no-index:</code> the index would be wrong for
+CPython: <code>email.compat32-message.rst</code> redescribes <code>email.message</code> with it,
+and the last description would have won the entry.
+<code>:no-contents-entry:</code> and <code>:no-typesetting:</code> are accepted and dropped, as
+<code>PyModule.run</code> never reads them. The options are read through the shared
+<code>scan_option_lines</code>, so an option outside <code>PyModule.option_spec</code> is now
+reported as <code>directive.unknown-option</code> instead of leaking into the body,
+and CPython’s 16 synopses wrapped over two lines are one value — joined
+with a space, as every option read there is, where docutils keeps the
+<code>\n</code> (only a tooltip can show the difference).</p>
+</li>
+<li><p><strong>A resolved <code>:mod:</code> link carries Sphinx’s tooltip</strong>, built by one function
+from that entry. It needs no page and is therefore unconditional.</p>
+</li>
+<li><p><strong>The module index page is opt-in, per site</strong>, through a <code>rinx_site</code>
+attribute named after Sphinx’s setting:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rinx_site</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">name</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">site<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">domain_indices</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">py-modindex<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> default: []</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+<p>Sphinx decides whether to write the page after reading every document.
+Bazel cannot: an action’s outputs are declared at analysis time, before
+any document is read, so the choice is between declaring
+<code>py-modindex.html</code> for every site or for the sites that ask for it. A
+documentation site with no Python in it has no use for a Python module
+index, so writing an empty one everywhere is the wrong default. Two
+alternatives were rejected:</p>
+<ul>
+<li><p><strong>Always write it, and link it only when modules exist.</strong> Every
+non-Python site would ship a pointless file.</p>
+</li>
+<li><p><strong>Let the action decide, through a directory output.</strong> Bazel lets an
+action fill a tree artifact with whatever it chooses, but the page would
+then live in a subdirectory rather than at the site root where Sphinx
+puts it, breaking links copied from a Sphinx site — too high a price for
+one page.</p>
+</li>
+</ul>
+<p>The attribute takes a list, as Sphinx’s setting does, so a later index of
+another domain is a new value rather than a new attribute.</p>
+<p>Enabling it on a site documenting no module is reported, since the page
+would be empty. Leaving it off on a site that documents modules is
+silent: unlike <code>diagrams = True</code>, nothing <em>breaks</em> without it — no
+construct fails to render, and the tooltips still work — so there is no
+line to point a diagnostic at, and a Sphinx project switching the index
+off is an ordinary choice.</p>
+<p>The rule passes <code>--domain-index &lt;name&gt;</code> to the index action alone, which
+stores it as <code>ProjectIndex::domain_indices</code> — a build input like
+<code>external_inventories</code>, never merged — and runs the <code>modindex</code> action only
+when enabled; a name outside the known set fails while analyzing, and the
+worker refuses it too. The setting is a rule attribute and not a
+<code>rinx.toml</code> field because the rule must know it to declare the output,
+and cannot read the config file; one source cannot drift. It lives in the
+index rather than on every action’s command line because <code>:ref:</code> needs
+it inside the body renderer, which sees only the index and the config —
+and the live preview, which merges into a stale index, then knows it too.</p>
+<p>With the index enabled, every page’s sidebar links it (“Module Index”,
+beside “Index”), and <code>objects.inv</code> lists both <code>modindex</code> and
+<code>py-modindex</code> as <code>std:label</code>s, exactly as Sphinx 9.1’s own inventory
+does.</p>
+</li>
+<li><p><strong>The predefined labels resolve.</strong> Sphinx predefines <code>genindex</code> (“Index”)
+and <code>modindex</code> (“Module Index”), and each domain index adds its own
+(<code>py-modindex</code>, “Python Module Index”). <code>ProjectIndex::special_page</code> is
+the one lookup <code>:ref:</code> and <code>:any:</code> both consult, after the labels
+documents define and before any inventory. It answers <code>genindex</code> always,
+and the module index labels only where the site writes the page: Sphinx
+predefines them unconditionally and so links a page it may never have
+written, where this build reports the link broken.</p>
+</li>
+<li><p><strong>Submodules fold without a script.</strong> Sphinx’s toggler is JavaScript
+swapping <code>minus.png</code>/<code>plus.png</code> and hiding <code>tr.cg-N</code> rows. Here a package
+and its submodules form one <code>&lt;tbody class="modindex-group"&gt;</code>, whose head
+row carries a checkbox; the stylesheet hides the group’s submodule rows
+while it is unchecked (<code>:has()</code>). The sidebar folds with <code>&lt;details&gt;</code>, but
+table rows cannot sit inside one. The page starts folded by Sphinx’s own
+rule — only when top-level modules outnumber submodules, a documented
+package counting as top-level.</p>
+</li>
+<li><p><strong><code>modindex_common_prefix</code></strong> is a <code>rinx.toml</code> list — module names, not
+paths, so the config rule allows it. As in Sphinx, the longest matching
+prefix is set aside only while choosing a module’s letter and package;
+the row still shows the full name, and a prefix equal to the whole name
+strips nothing.</p>
+</li>
+</ol>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>#209 is fixed without touching <code>for_each_inline_list</code>: there is no inline
+content in a synopsis to walk.</p>
+</li>
+<li><p>Reading the options through <code>scan_option_lines</code> also fixed a latent
+position bug: the module’s body was parsed without rebasing <code>ParseCtx</code>
+past the option lines, so every diagnostic inside it pointed that many
+lines too high.</p>
+</li>
+<li><p>The module index is a port of <code>PythonModuleIndex.generate</code>, so its grouping
+— package heads, a placeholder row for a submodule whose package is not
+documented, <code>modindex_common_prefix</code> — and its initial folding match
+Sphinx’s.</p>
+</li>
+<li><p>A project migrating from Sphinx gets no module index until it sets
+<code>domain_indices</code>; Sphinx’s default is on. That is the cost of not writing
+the page for every other project, and it is paid once, in the build file.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="031-collapsed-navigation.html">&larr; 31. Collapsed sidebar navigation</a>
+        <a class="next" href="033-pep-reference-role.html">33. docutils’ :pep-reference: role &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

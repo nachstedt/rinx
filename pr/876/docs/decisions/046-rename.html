@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>46. Rename rewrites every place or none — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="046-rename.html">46. Rename</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 46. Rename"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="046-rename.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="046-rename.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="046-rename.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="046-rename.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="046-rename.html#alternatives-considered">Alternatives considered</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="045-definition-spans.html">&larr; 45. Definitions know their lines, and the written index does not</a>
+        <a class="next" href="047-syntax-table.html">47. The parser records the syntax an editor folds and colours &rarr;</a>
+      </nav>
+      
+      <h1 id="rename-rewrites-every-place-or-none">46. Rename rewrites every place or none</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>Roadmap #31 gives the language server F2: rename a label, an entity id or an
+equation’s label everywhere the project writes it. Find-references (#30)
+already lists every use of a definition, resolved as the page links it, and
+ADR-045 gives every definition its site. What a rename adds is a write, and a
+write that goes wrong does what no read can: it leaves a link broken in a file
+the author is not looking at, with nothing on the screen to say so.</p>
+<p>Three things stood between the uses #30 lists and a safe rewrite:</p>
+<ul>
+<li><p><strong>Where the name stands.</strong> A use’s span is the whole construct, the role
+<code>:ref:`Title &lt;install&gt;`</code>, and a definition’s site its whole line.</p>
+</li>
+<li><p><strong>Uses #30 did not list.</strong> A named reference (<code>install_</code>) resolves within
+its page through <code>DocumentHyperlinkTargets</code>, not the index, and an
+<code>.. entity-update::</code> argument is no relation option. Renaming the label
+would have broken both.</p>
+</li>
+<li><p><strong>Whether the text still says what the analysis read.</strong> The server’s
+analysis of a closed document comes from the disk as it last read it; a
+Jinja-rendered document’s columns are off by every substitution on its line
+(issue #321); an <code>.. include::</code> places a fragment’s uses in another file.</p>
+</li>
+</ul>
+<h2 id="decision">Decision</h2>
+<h3 id="the-parser-says-where-each-name-was-written">The parser says where each name was written</h3>
+<p>Two preparatory pull requests (#387, #390) record what the server would
+otherwise have to find again with a second reader of the grammar:</p>
+<ul>
+<li><p><code>rinx_ast::Written&lt;T&gt;</code> (since replaced by <code>Named&lt;T&gt;</code>, a handle into the
+parse’s <code>SourceMap</code>; see ADR-045’s second amendment) is a value with the
+span of exactly its characters:
+a label after <code>.. _</code>, every directive’s <code>:name:</code>, a <code>.. math::</code> <code>:label:</code>,
+an entity’s <code>:id:</code> and an <code>.. entity-update::</code>’s id argument. The span is
+never serialized and equality ignores it, so the <code>.ast</code> and the <code>.index</code>
+are unchanged (ADR-045’s amendment). An entity id has one only when it was
+written as <code>:id:</code>, which is how a composed, generated or imported id is told
+apart.</p>
+</li>
+<li><p><code>rinx_renderer::written_uses</code> lists named references with the alias chain
+each follows in its own page, and the server lists each id argument of an
+<code>.. entity-update::</code>.</p>
+</li>
+</ul>
+<p>A role’s target is found inside its backquotes by
+<code>rinx_parser::role_target_range</code>, built on the very bracket search
+<code>split_explicit_title</code> reads a role with.</p>
+<h3 id="every-place-is-checked-and-a-rename-is-all-or-nothing">Every place is checked, and a rename is all or nothing</h3>
+<p>The server collects the definition’s name and every use, narrows each to the
+name’s characters by how it was written (<code>UseForm</code>: a role, a named reference,
+an id on a relation line, an exact name), reads each from the open buffer or
+the disk, and requires what stands there to name the definition still: the
+label as the parser normalizes it, or the id. If any place fails, the rename
+is refused, naming the file and line. One rule thereby covers a stale disk, a
+Jinja line, an escape the narrowing did not model and a construct it does not
+know, without a case for each.</p>
+<p>The same holds for the other refusals, each an error the editor shows: a
+document, section, term or domain object; a name two documents define; an id
+not written as <code>:id:</code>; a new name already defined, or one a label cannot hold;
+a use in a <code>conf.py</code>’s <code>rst_prolog</code> or <code>rst_epilog</code>; a place outside every
+workspace folder.</p>
+<h3 id="a-named-reference-s-text-is-its-name">A named reference’s text is its name</h3>
+<p>In <code>`Install`_</code> the text is both what the reader sees and the name it
+refers to; docutils has no separate target. A rename rewrites it, changing the
+visible text, as renaming any identifier changes what is written. A bare
+<code>install_</code> gains backquotes when the new name is not a simple reference name.
+A reference that reaches the label through an alias (<code>docs_</code> with
+<code>.. _docs: install_</code>) keeps naming the alias, whose own line is the use that
+is rewritten. With the cursor on such a use, whether a role or a named
+reference, the rename is refused: the name there is the alias’s, and rewriting
+the label would leave it as it is. <code>prepareRename</code> and <code>rename</code> find the name
+under the cursor by one lookup, so both refuse alike. An anonymous reference (<code>`the guide`__</code>) writes no name at
+all: find-references lists it, and a rename rewrites its target’s alias
+(<code>.. __: install_</code>) only.</p>
+<h3 id="an-entity-is-one-definition-however-it-is-named">An entity is one definition, however it is named</h3>
+<p><code>UseTarget::of</code> names the entity for a <code>:ref:</code> to an entity’s label, as for an
+entity role, so find-references and rename treat <code>:ref:`req_1`</code> and
+<code>:need:`REQ_1`</code> alike. A rename writes the new id into both; a label is
+case-insensitive, so the id’s own spelling serves.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>An edit is computed against the text each file holds now and versioned per
+open document when the client takes document changes, so an editor applies
+it to exactly what was checked.</p>
+</li>
+<li><p>Measured on CPython’s 556 documents with a release build, renaming
+<code>types-genericalias</code> (55 edits in 12 files) takes 59 ms, 15 ms once every
+document’s uses are resolved.</p>
+</li>
+<li><p>Ids written inside a <code>:filter:</code>, a diagram template (<code>ref()</code>, <code>flow()</code>), a
+<code>needs.json</code> or a <code>jinja_context</code>, and another site linking in through its
+<code>objects.inv</code>, are not renamed: none of them is a use the project resolves.</p>
+</li>
+<li><p>A reference inside a directive the build does not know, such as CPython’s
+<code>.. describe::</code>, is not read by the build either, and is not renamed.</p>
+</li>
+</ul>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<ul>
+<li><p><strong>Edit whatever was found, and let the build report what broke.</strong> Faster to
+build, but the failure lands in a later build on a line the author never
+saw, which is the silent degradation the diagnostics exist to prevent.</p>
+</li>
+<li><p><strong>An alias form keeping a named reference’s visible text</strong>
+(<code>`Install &lt;new_&gt;`_</code>). It preserves the page but introduces a spelling
+nobody wrote, and a rename that keeps the old name on screen does not
+rename.</p>
+</li>
+<li><p><strong>The server finding names again on each line.</strong> A second reader of every
+name’s grammar, which would drift from the parser’s exactly where it
+matters; recording the span where the parser reads the name costs nothing.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="045-definition-spans.html">&larr; 45. Definitions know their lines, and the written index does not</a>
+        <a class="next" href="047-syntax-table.html">47. The parser records the syntax an editor folds and colours &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

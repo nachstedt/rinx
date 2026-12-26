@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proofs, Theorems and Algorithms — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Proofs, Theorems and Algorithms"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="proofs-and-theorems.html#referencing-proofs">Referencing Proofs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="proofs-and-theorems.html#hiding-proof-content">Hiding Proof Content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="proofs-and-theorems.html#proof-examples">Proof Examples</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="citations.html">&larr; Citations and Bibliography</a>
+        <a class="next" href="exercises.html">Exercises and Solutions &rarr;</a>
+      </nav>
+      
+      <h1 id="proofs-theorems-and-algorithms">Proofs, Theorems and Algorithms</h1>
+<p>All proof directives can be included using the <code>proof:kind</code> pattern, where the proof directives are shown in <a href="#proof-list" class="broken-link">#proof-list</a>. A plain proof can also be written without a kind, as <code>{proof}</code>. The directive is enumerated by default and can take in an optional title argument which is shown in brackets after the proof.</p>
+<details class="admonition note dropdown">
+  <summary class="admonition-title">Note</summary>
+<p>Same as Sphinx Proof 🎉</p>
+<p>The implementation and documentation for proofs, theorems, etc. is based on <a href="https://github.com/executablebooks/sphinx-proof">Sphinx Proof</a>, the syntax can be used interchangeably. We have reused the examples in that extension here to show off the various parts of the MyST extension.</p>
+<p>Changes to the original extension include being able to click on the proof label (e.g. “Theorem 1”), and having a link to that proof anchor. We have also updated the styles from both Sphinx and Jupyter Book to be more distinct from admonitions.</p>
+<p>A plain proof does not need a kind prefix at all — use <code>{proof}</code>.</p>
+<p>You can also reference proofs with any cross-reference syntax (including the {myst:role}`proof:ref` role). We recommend the Markdown link syntax.</p>
+</details>
+<p>Here is an example of a <code>{proof:theorem}</code> with a custom title:</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:theorem'</p>
+<pre class="directive-error-source">:::{proof:theorem} Orthogonal-Projection-Theorem
+:label: my-theorem
+
+Given $y \in \mathbb R^n$ and linear subspace $S \subset \mathbb R^n$,
+there exists a unique solution to the minimization problem
+
+```{math}
+\hat y := \argmin_{z \in S} \|y - z\|
+```
+
+The minimizer $\hat y$ is the unique vector in $\mathbb R^n$ that satisfies
+
+- $\hat y \in S$
+
+- $y - \hat y \perp S$
+
+The vector $\hat y$ is called the **orthogonal projection** of $y$ onto $S$.
+:::</pre>
+</div>
+<table class="list-table">
+<caption>Proof kinds that can be used as directives</caption>
+<tbody>
+<tr>
+<td><p><code>proof:algorithm</code></p>
+</td>
+<td><p><code>proof:axiom</code></p>
+</td>
+<td><p><code>proof:conjecture</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>proof:corollary</code></p>
+</td>
+<td><p><code>proof:criteria</code></p>
+</td>
+<td><p><code>proof:definition</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>proof:example</code></p>
+</td>
+<td><p><code>proof:lemma</code></p>
+</td>
+<td><p><code>proof:observation</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>proof:property</code></p>
+</td>
+<td><p><code>proof:proposition</code></p>
+</td>
+<td><p><code>proof</code> (plain)</p>
+</td>
+</tr>
+<tr>
+<td><p><code>proof:remark</code></p>
+</td>
+<td><p><code>proof:theorem</code></p>
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'myst:directive'</p>
+<pre class="directive-error-source">:::{myst:directive} proof
+:::</pre>
+</div>
+<h2 id="referencing-proofs">Referencing Proofs</h2>
+<p>You can refer to a proof using the standard link syntax:</p>
+<ul>
+<li><p><code>[](#my-theorem)</code>, creates <a href="#my-theorem" class="broken-link">#my-theorem</a></p>
+</li>
+<li><p><code>[{name}](#my-theorem)</code> creates <a href="#my-theorem" class="broken-link">{name}</a></p>
+</li>
+<li><p><code>[{number}](#my-theorem)</code> creates <a href="#my-theorem" class="broken-link">{number}</a></p>
+</li>
+<li><p><code>[See Theorem](#my-theorem)</code> creates <a href="#my-theorem" class="broken-link">See Theorem</a></p>
+</li>
+</ul>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>Compatibility with Sphinx Proof</p>
+<p>You may also use the <code>{proof:ref}</code> role like: <code>{proof:ref}`my-theorem`</code>, which will replace the reference with the theorem number like so: {proof:ref}`my-theorem`. When an explicit text is provided, this caption will serve as the title of the reference. For example, <code>{proof:ref}`Orthogonal-Projection-Theorem &lt;my-theorem&gt;` </code> will produce: {proof:ref}`Orthogonal-Projection-Theorem &lt;my-theorem&gt;`.</p>
+</details>
+<h2 id="hiding-proof-content">Hiding Proof Content</h2>
+<p>To hide the directive, simply add <code>:class: dropdown</code> as a directive option.</p>
+<p><strong>Example</strong></p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof:theorem}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:class: dropdown</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is an example of how to hide the content of a directive.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:theorem'</p>
+<pre class="directive-error-source">:::{proof:theorem}
+:class: dropdown
+
+This is an example of how to hide the content of a directive.
+:::</pre>
+</div>
+</div>
+</div>
+<h2 id="proof-examples">Proof Examples</h2>
+<h3 id="proofs">Proofs</h3>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: full-proof</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Let $z$ be any other point in $S$ and use the fact that $S$ is a linear subspace to deduce</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{math}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">\| y - z \|^2</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">= \| (y - \hat y) + (\hat y - z) \|^2</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">= \| y - \hat y \|^2  + \| \hat y - z  \|^2</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Hence $<span class="hl-constant hl-character hl-escape hl-markdown">\|</span> y - z <span class="hl-constant hl-character hl-escape hl-markdown">\|</span> \geq <span class="hl-constant hl-character hl-escape hl-markdown">\|</span> y - \hat y <span class="hl-constant hl-character hl-escape hl-markdown">\|</span>$, which completes the proof.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof'</p>
+<pre class="directive-error-source">:::{proof}
+:label: full-proof
+Let $z$ be any other point in $S$ and use the fact that $S$ is a linear subspace to deduce
+
+```{math}
+\| y - z \|^2
+= \| (y - \hat y) + (\hat y - z) \|^2
+= \| y - \hat y \|^2  + \| \hat y - z  \|^2
+```
+
+Hence $\| y - z \| \geq \| y - \hat y \|$, which completes the proof.
+:::</pre>
+</div>
+</div>
+</div>
+<p><em>Source:</em> Adapted from <a href="https://python-advanced.quantecon.org/orth_proj.html#The-Orthogonal-Projection-Theorem">QuantEcon</a></p>
+<h3 id="theorems">Theorems</h3>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof:theorem} Orthogonal-Projection-Theorem</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: my-theorem</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Given $y \in \mathbb R^n$ and linear subspace $S \subset \mathbb R^n$,</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">there exists a unique solution to the minimization problem</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{math}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">\hat y := \argmin_{z \in S} \|y - z\|</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">The minimizer $\hat y$ is the unique vector in $\mathbb R^n$ that satisfies</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">*</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"> <span class="hl-meta hl-paragraph hl-list hl-markdown">$\hat y \in S$</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">*</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"> <span class="hl-meta hl-paragraph hl-list hl-markdown">$y - \hat y \perp S$</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"></span><span class="hl-meta hl-paragraph hl-markdown">The vector $\hat y$ is called the <span class="hl-markup hl-bold hl-markdown"><span class="hl-punctuation hl-definition hl-bold hl-begin hl-markdown">**</span>orthogonal projection<span class="hl-punctuation hl-definition hl-bold hl-end hl-markdown">**</span></span> of $y$ onto $S$.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:theorem'</p>
+<pre class="directive-error-source">:::{proof:theorem} Orthogonal-Projection-Theorem
+:label: my-theorem
+
+Given $y \in \mathbb R^n$ and linear subspace $S \subset \mathbb R^n$,
+there exists a unique solution to the minimization problem
+
+```{math}
+\hat y := \argmin_{z \in S} \|y - z\|
+```
+
+The minimizer $\hat y$ is the unique vector in $\mathbb R^n$ that satisfies
+
+* $\hat y \in S$
+
+* $y - \hat y \perp S$
+
+
+The vector $\hat y$ is called the **orthogonal projection** of $y$ onto $S$.
+:::</pre>
+</div>
+</div>
+</div>
+<p><em>Source:</em> <a href="https://python-advanced.quantecon.org/orth_proj.html#The-Orthogonal-Projection-Theorem">QuantEcon</a></p>
+<h3 id="axioms">Axioms</h3>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof:axiom} Completeness of $\mathbb{R}$</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: my-axiom</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Every Cauchy sequence on the real line is convergent.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:axiom'</p>
+<pre class="directive-error-source">:::{proof:axiom} Completeness of $\mathbb{R}$
+:label: my-axiom
+
+Every Cauchy sequence on the real line is convergent.
+:::</pre>
+</div>
+</div>
+</div>
+<p><em>Source:</em> {cite}`economic-dynamics-book`</p>
+<h3 id="lemmas">Lemmas</h3>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof:lemma}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: my-lemma</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">If $\hat P$ is the fixed point of the map $\mathcal B \circ \mathcal D$ and $\hat F$ is the robust policy as given in <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">(7)</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">https://python-advanced.quantecon.org/robustness.html#equation-rb-oc-ih</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span>, then</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{math}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:label: rb_kft</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">K(\hat F, \theta) = (\theta I - C&#39;\hat P C)^{-1} C&#39; \hat P  (A - B \hat F)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:lemma'</p>
+<pre class="directive-error-source">:::{proof:lemma}
+:label: my-lemma
+
+If $\hat P$ is the fixed point of the map $\mathcal B \circ \mathcal D$ and $\hat F$ is the robust policy as given in [(7)](https://python-advanced.quantecon.org/robustness.html#equation-rb-oc-ih), then
+
+```{math}
+:label: rb_kft
+
+K(\hat F, \theta) = (\theta I - C'\hat P C)^{-1} C' \hat P  (A - B \hat F)
+```
+:::</pre>
+</div>
+</div>
+</div>
+<p><em>Source:</em> <a href="https://python-advanced.quantecon.org/robustness.html#Appendix">QuantEcon</a></p>
+<h3 id="definitions">Definitions</h3>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof:definition}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: my-definition</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">The <span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>economical expansion problem<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span> (EEP) for</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">$(A,B)$ is to find a semi-positive $n$-vector $p&gt;0$</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">and a number $\beta\in\mathbb{R}$, such that</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">$$</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">\begin{align<span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">*</span>}</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-italic hl-markdown"><span class="hl-meta hl-other hl-valid-ampersand hl-markdown">&amp;</span>\min_{\beta} \hspace{2mm} \beta <span class="hl-constant hl-character hl-escape hl-markdown">\\</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-italic hl-markdown"><span class="hl-meta hl-other hl-valid-ampersand hl-markdown">&amp;</span>\text{s.t. }\hspace{2mm}Bp \leq \beta Ap</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-italic hl-markdown">\end{align<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">*</span></span>}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">$$</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:definition'</p>
+<pre class="directive-error-source">:::{proof:definition}
+:label: my-definition
+
+The *economical expansion problem* (EEP) for
+$(A,B)$ is to find a semi-positive $n$-vector $p&gt;0$
+and a number $\beta\in\mathbb{R}$, such that
+
+$$
+\begin{align*}
+&amp;\min_{\beta} \hspace{2mm} \beta \\
+&amp;\text{s.t. }\hspace{2mm}Bp \leq \beta Ap
+\end{align*}
+$$
+:::</pre>
+</div>
+</div>
+</div>
+<p><em>Source:</em> <a href="https://python-advanced.quantecon.org">QuantEcon</a></p>
+<h3 id="criteria">Criteria</h3>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof:criterion} Weyl&#39;s criterion</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: weyls-criterion</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Weyl&#39;s criterion states that the sequence $a_n$ is equidistributed modulo $1$ if</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">and only if for all non-zero integers $m$,</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{math}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">\lim_{n \rightarrow \infty} \frac{1}{n} \sum_{j=1}^{n} \exp^{2 \pi i m a_j} = 0</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:criterion'</p>
+<pre class="directive-error-source">:::{proof:criterion} Weyl's criterion
+:label: weyls-criterion
+
+Weyl's criterion states that the sequence $a_n$ is equidistributed modulo $1$ if
+and only if for all non-zero integers $m$,
+
+```{math}
+\lim_{n \rightarrow \infty} \frac{1}{n} \sum_{j=1}^{n} \exp^{2 \pi i m a_j} = 0
+```
+:::</pre>
+</div>
+</div>
+</div>
+<p><em>Source:</em> <a href="https://en.wikipedia.org/wiki/Equidistributed_sequence#Weyl's_criterion">Wikipedia</a></p>
+<h3 id="remarks">Remarks</h3>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof:remark}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: my-remark</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">More generally there is a class of density functions</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">that possesses this feature, i.e.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">$$</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">\exists g: \mathbb{R}<span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">_</span>+ \mapsto \mathbb{R}<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">_</span></span>+ \ \ \text{ and } \ \ c \geq 0,</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">\ \ \text{s.t.  the density } \ \ f \ \ \text{of} \ \ Z  \ <span class="hl-meta hl-hard-line-break hl-markdown"><span class="hl-constant hl-character hl-escape hl-markdown">\</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">\text{ has the form } \quad f(z) = c g(z\cdot z)</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">$$</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This property is called <span class="hl-markup hl-bold hl-markdown"><span class="hl-punctuation hl-definition hl-bold hl-begin hl-markdown">**</span>spherical symmetry<span class="hl-punctuation hl-definition hl-bold hl-end hl-markdown">**</span></span> (see p 81. in Leamer (1978))</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:remark'</p>
+<pre class="directive-error-source">:::{proof:remark}
+:label: my-remark
+
+More generally there is a class of density functions
+that possesses this feature, i.e.
+
+$$
+\exists g: \mathbb{R}_+ \mapsto \mathbb{R}_+ \ \ \text{ and } \ \ c \geq 0,
+\ \ \text{s.t.  the density } \ \ f \ \ \text{of} \ \ Z  \ \
+\text{ has the form } \quad f(z) = c g(z\cdot z)
+$$
+
+This property is called **spherical symmetry** (see p 81. in Leamer (1978))
+:::</pre>
+</div>
+</div>
+</div>
+<p><em>Source:</em> <a href="https://python-advanced.quantecon.org/black_litterman.html">QuantEcon</a></p>
+<h3 id="conjectures">Conjectures</h3>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof:conjecture} Fake $\gamma$ conjecture</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: my-conjecture</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is a dummy conjecture to illustrate that one can use math in titles.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:conjecture'</p>
+<pre class="directive-error-source">:::{proof:conjecture} Fake $\gamma$ conjecture
+:label: my-conjecture
+This is a dummy conjecture to illustrate that one can use math in titles.
+:::</pre>
+</div>
+</div>
+</div>
+<h3 id="corollaries">Corollaries</h3>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof:corollary}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: my-corollary</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">If $A$ is a convergent matrix, then there exists a matrix norm such</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">that $\vert \vert A \vert \vert <span class="hl-meta hl-other hl-valid-bracket hl-markdown">&lt;</span> 1$.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:corollary'</p>
+<pre class="directive-error-source">:::{proof:corollary}
+:label: my-corollary
+
+If $A$ is a convergent matrix, then there exists a matrix norm such
+that $\vert \vert A \vert \vert &lt; 1$.
+:::</pre>
+</div>
+</div>
+</div>
+<p><em>Source:</em> <a href="https://python-intro.quantecon.org/_static/lecture_specific/linear_models/iteration_notes.pdf">QuantEcon</a></p>
+<h3 id="algorithms">Algorithms</h3>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof:algorithm} Ford–Fulkerson</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: my-algorithm</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-bold hl-markdown"><span class="hl-punctuation hl-definition hl-bold hl-begin hl-markdown">**</span>Inputs<span class="hl-punctuation hl-definition hl-bold hl-end hl-markdown">**</span></span> Given a Network $G=(V,E)$ with flow capacity $c$, a source node $s$, and a sink node $t$</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-bold hl-markdown"><span class="hl-punctuation hl-definition hl-bold hl-begin hl-markdown">**</span>Output<span class="hl-punctuation hl-definition hl-bold hl-end hl-markdown">**</span></span> Compute a flow $f$ from $s$ to $t$ of maximum value</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-numbered hl-bullet hl-markdown">1<span class="hl-punctuation hl-definition hl-list_item hl-markdown">.</span></span><span class="hl-markup hl-list hl-numbered hl-markdown"> <span class="hl-meta hl-paragraph hl-list hl-markdown">$f(u, v) \leftarrow 0$ for all edges $(u,v)$</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-numbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-numbered hl-bullet hl-markdown">2<span class="hl-punctuation hl-definition hl-list_item hl-markdown">.</span></span><span class="hl-markup hl-list hl-numbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> While there is a path $p$ from $s$ to $t$ in $G_{f}$ such that $c_{f}(u,v)&gt;0$ for all edges $(u,v) \in p$:</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-numbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-numbered hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-numbered hl-markdown">	</span><span class="hl-markup hl-list hl-numbered hl-bullet hl-markdown">1<span class="hl-punctuation hl-definition hl-list_item hl-markdown">.</span></span><span class="hl-markup hl-list hl-numbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> Find $c_{f}(p)= \min <span class="hl-constant hl-character hl-escape hl-markdown">\{</span>c_{f}(u,v):(u,v)\in p<span class="hl-constant hl-character hl-escape hl-markdown">\}</span>$</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-numbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-numbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown">	</span></span><span class="hl-markup hl-list hl-numbered hl-bullet hl-markdown">2<span class="hl-punctuation hl-definition hl-list_item hl-markdown">.</span></span><span class="hl-markup hl-list hl-numbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> For each edge $(u,v) \in p$</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-numbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-numbered hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-numbered hl-markdown"><span class="hl-markup hl-raw hl-block hl-markdown">		1. $f(u,v) \leftarrow f(u,v) + c_{f}(p)$ *(Send flow along the path)*</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-numbered hl-markdown"><span class="hl-markup hl-raw hl-block hl-markdown">		2. $f(u,v) \leftarrow f(u,v) - c_{f}(p)$ *(The flow might be &quot;returned&quot; later)*</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-numbered hl-markdown"></span><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:algorithm'</p>
+<pre class="directive-error-source">:::{proof:algorithm} Ford–Fulkerson
+:label: my-algorithm
+
+**Inputs** Given a Network $G=(V,E)$ with flow capacity $c$, a source node $s$, and a sink node $t$
+
+**Output** Compute a flow $f$ from $s$ to $t$ of maximum value
+
+1. $f(u, v) \leftarrow 0$ for all edges $(u,v)$
+2. While there is a path $p$ from $s$ to $t$ in $G_{f}$ such that $c_{f}(u,v)&gt;0$ for all edges $(u,v) \in p$:
+
+	1. Find $c_{f}(p)= \min \{c_{f}(u,v):(u,v)\in p\}$
+	2. For each edge $(u,v) \in p$
+
+		1. $f(u,v) \leftarrow f(u,v) + c_{f}(p)$ *(Send flow along the path)*
+		2. $f(u,v) \leftarrow f(u,v) - c_{f}(p)$ *(The flow might be "returned" later)*
+:::</pre>
+</div>
+</div>
+</div>
+<p><em>Source:</em> <a href="https://en.wikipedia.org/wiki/Ford%E2%80%93Fulkerson_algorithm">Wikipedia</a></p>
+<h3 id="examples">Examples</h3>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof:example}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: my-example</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Next, we shut down randomness in demand and assume that the demand shock</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">$\nu_t$ follows a deterministic path:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{math}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">\nu_t = \alpha + \rho \nu_{t-1}</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Again, we’ll compute and display outcomes in some figures</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-python hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span><span class="hl-constant hl-other hl-language-name hl-markdown">python</span></span><span class="hl-markup hl-raw hl-code-fence hl-python hl-markdown-gfm"><span class="hl-source hl-python"></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-python hl-markdown-gfm"><span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ex2</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">SmoothingExample</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">C2</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-python hl-markdown-gfm"><span class="hl-source hl-python"></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-python hl-markdown-gfm"><span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x0</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-python hl-markdown-gfm"><span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ex2</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">simulate</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x0</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-python hl-markdown-gfm"><span class="hl-source hl-python"></span></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-python hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:example'</p>
+<pre class="directive-error-source">:::{proof:example}
+:label: my-example
+
+Next, we shut down randomness in demand and assume that the demand shock
+$\nu_t$ follows a deterministic path:
+
+
+```{math}
+\nu_t = \alpha + \rho \nu_{t-1}
+```
+
+Again, we’ll compute and display outcomes in some figures
+
+```python
+ex2 = SmoothingExample(C2=[[0], [0]])
+
+x0 = [0, 1, 0]
+ex2.simulate(x0)
+```
+:::</pre>
+</div>
+</div>
+</div>
+<p><em>Source:</em> <a href="https://python.quantecon.org/lq_inventories.html#Example-2">QuantEcon</a></p>
+<h3 id="properties">Properties</h3>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof:property}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: my-property</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is a dummy property to illustrate the directive.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:property'</p>
+<pre class="directive-error-source">:::{proof:property}
+:label: my-property
+
+This is a dummy property to illustrate the directive.
+:::</pre>
+</div>
+</div>
+</div>
+<h3 id="observations">Observations</h3>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof:observation}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: my-observation</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is a dummy observation directive.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:observation'</p>
+<pre class="directive-error-source">:::{proof:observation}
+:label: my-observation
+
+This is a dummy observation directive.
+:::</pre>
+</div>
+</div>
+</div>
+<h3 id="propositions">Propositions</h3>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof:proposition}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: my-proposition</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is a dummy proposition directive.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:proposition'</p>
+<pre class="directive-error-source">:::{proof:proposition}
+:label: my-proposition
+
+This is a dummy proposition directive.
+:::</pre>
+</div>
+</div>
+</div>
+<h3 id="assumptions">Assumptions</h3>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{proof:assumption}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: my-assumption</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This is a dummy assumption directive.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:assumption'</p>
+<pre class="directive-error-source">:::{proof:assumption}
+:label: my-assumption
+
+This is a dummy assumption directive.
+:::</pre>
+</div>
+</div>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="citations.html">&larr; Citations and Bibliography</a>
+        <a class="next" href="exercises.html">Exercises and Solutions &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

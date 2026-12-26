@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20. Sequence diagrams of the entity graph — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 20. Sequence diagrams"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="020-entity-sequence.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="020-entity-sequence.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="020-entity-sequence.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="020-entity-sequence.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="019-entity-update.html">&larr; 19. .. entity-update::: a project-wide, non-destructive mutation</a>
+        <a class="next" href="021-entity-bar.html">21. Bar charts of the entity graph &rarr;</a>
+      </nav>
+      
+      <h1 id="sequence-diagrams-of-the-entity-graph">20. Sequence diagrams of the entity graph</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>After <code>needflow</code> (ADR-014), <code>needpie</code> (ADR-017) and the refusal of
+<code>needservice</code>, the entity benchmark’s unsupported-directive summary was down to
+<code>needbar</code> and <code>needsequence</code>, each used in useblocks’ demo corpus.
+<code>needsequence</code> appears twice there, in <code>coffee-machine/index.rst</code>, drawing the
+startup and safety-shutdown sequences of a coffee machine: components send
+<code>seq_msg</code> needs to each other along a <code>startup_calls</code> or <code>shutdown_calls</code> link.</p>
+<p>Its semantics were taken from sphinx-needs 8.5.0’s
+<code>sphinx_needs/directives/needsequence.py</code> rather than from its documentation,
+because the observable behaviour is in the walk:</p>
+<ul>
+<li><p>From each <code>:start:</code> need — split on <code>,</code> or <code>;</code> — every link type in
+<code>:link_types:</code> leads to <em>message</em> needs, and the same link types lead on from
+each message to its <em>receivers</em>.</p>
+</li>
+<li><p>Every hop emits <code>SENDER -&gt; RECEIVER: &lt;message title&gt;</code>, and every receiver not
+yet visited is walked in turn, <strong>depth first</strong>, so the arrows read in walk
+order, not in id or document order.</p>
+</li>
+<li><p>A sender is declared as a <code>participant</code> just before its first message.</p>
+</li>
+<li><p><code>:filter:</code> applies to receivers only; a rejected receiver gets no arrow and
+is not walked.</p>
+</li>
+<li><p><code>:max_items:</code> caps the arrows, keeps counting so the page can say “the first
+N of M”, and restores the declaration of a participant the last drawn
+message points at.</p>
+</li>
+<li><p>The argument is the caption.</p>
+</li>
+</ul>
+<p>ADR-014 closed by calling the remaining views “a presentation problem alone”.
+For <code>needsequence</code> that is only half true: the presentation is new, and so is
+the question — a flowchart <em>filters</em> the graph, a sequence diagram <em>walks</em> it.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="entity-sequence-is-a-question-generated-like-a-flowchart">1. <code>.. entity-sequence::</code> is a question, generated like a flowchart</h3>
+<p>The directive parses to <code>Directive::EntitySequence</code>, a sibling of
+<code>Directive::EntityFlow</code>, and <code>rinx_uml::build_sequence</code> generates its
+PlantUML while rendering. Everything after the text exists — <code>assemble.rs</code>’s
+wrapping, <code>:config:</code> preamble and hash, the <code>.puml</code> file, the compile action,
+<code>validate_images</code>, <code>diagram_figure.rs</code>’s markup — is shared, for ADR-014 §3’s
+reason: one population of diagram hashes. A library holding one therefore needs
+<code>diagrams = True</code>, reported as <code>entity-sequence.diagrams-disabled</code>.</p>
+<p><code>.. needsequence::</code> is the reserved alias, following every <code>entity-*</code>/<code>need*</code>
+pair before it, and the diagnostic family is <code>entity-sequence.*</code>: a code names
+the construct.</p>
+<h3 id="relations-is-mandatory">2. <code>:relations:</code> is mandatory</h3>
+<p>sphinx-needs defaults <code>:link_types:</code> to <code>links</code>. ADR-014 §4 already rejected
+that default for a flowchart, since a schema here names its own relations, and
+replaced it with “every relation the schema declares”. That replacement does
+not carry over: a walk along every relation follows edges that are no message
+at all, and draws a plausible-looking but wrong diagram. Neither default says
+which edges carry messages, so the option is <strong>required</strong>, and its absence is
+<code>entity-sequence.missing-relations</code>, whose message lists the relations the
+schema declares.</p>
+<p><code>:start:</code> is required upstream too. Both are <code>NonEmptyVector</code>s on the node, so a
+diagram with nowhere to begin or nothing to follow cannot reach the renderer:
+it degrades to a <code>Directive::Malformed</code> error block while parsing. When the
+option <em>was</em> written but every entry was reported — an unknown relation, a
+malformed id — the block is built without a second diagnostic.</p>
+<h3 id="three-departures-from-the-walk-each-fixing-an-upstream-accident">3. Three departures from the walk, each fixing an upstream accident</h3>
+<ul>
+<li><p><strong>One visited set across every start.</strong> sphinx-needs gives each <code>:start:</code>
+entry a fresh visited list, so a second start re-walks what the first already
+drew — declaring participants twice and drawing messages twice. Here the
+second start continues where the first stopped, and a start already reached
+is not walked again.</p>
+</li>
+<li><p><strong>Every lifeline carries its title.</strong> sphinx-needs declares only senders, so
+a receiver that never sends is created by PlantUML under its raw id. Here
+every entity a drawn arrow touches is declared. Undeclared lifelines are
+placed after every declared one anyway, so declaring them after the walk
+moves nothing — and it subsumes upstream’s special case of restoring a
+declaration <code>:max_items:</code> suppressed.</p>
+</li>
+<li><p><strong>Nothing aborts the build.</strong> An unknown start raises an exception upstream.
+Here it is <code>entity-sequence.unknown-start</code>, and the other starts are still
+drawn. A link to a need no document declares is left out, since it is
+already an <code>entity.unknown-target</code> where it was written.</p>
+</li>
+</ul>
+<p>Otherwise the walk is upstream’s: the relation order as written, the target
+order as written, depth first, and <code>:filter:</code> on receivers only.</p>
+<h3 id="findings-are-not-all-failures">4. Findings are not all failures</h3>
+<p>A flowchart either draws or does not, so <code>build_flow</code> returns a <code>Result</code>. A
+walk can draw <em>and</em> have something to report — an unknown start among known
+ones, or a truncation — so <code>build_sequence</code> returns a <code>SequenceDrawing</code> holding
+the content and a list of <code>SequenceError</code>s. The renderer reports every one as a
+<code>DiagramFailure::Sequence</code>, which is why that type’s documentation no longer
+promises a missing picture.</p>
+<p>A truncation is reported twice, on purpose, as sphinx-needs does: a notice
+beneath the picture for the reader, and <code>entity-sequence.truncated</code> for whoever
+runs the build and never opens the page. A deliberate cap is silenced with a
+<code>.. noqa:</code>.</p>
+<h3 id="what-is-refused-by-name">5. What is refused by name</h3>
+<p><code>:show_filters:</code>, <code>:show_legend:</code>, <code>:show_link_names:</code> (a message is always
+labelled with its own title), <code>:highlight:</code>, <code>:filter-func:</code>, <code>:sort_by:</code> (the
+walk decides the order), <code>:export_id:</code>, <code>:filter_warning:</code>, <code>:height:</code> (which
+upstream itself accepts and ignores), <code>:engine:</code> and the legacy
+<code>:tags:</code>/<code>:status:</code>/<code>:types:</code> filters are each <code>entity-sequence.unsupported-option</code>,
+with what to write instead. <code>:width:</code>, which upstream also ignores, is honoured
+as on every diagram here.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p><code>needsequence</code> joins <code>needtable</code>, <code>needflow</code>, <code>needpie</code>, <code>needuml</code> and
+<code>needarch</code> as supported; <code>needbar</code> is the last unimplemented view. (It has
+since been answered by ADR-021, <code>entity-bar</code>.)</p>
+</li>
+<li><p>The benchmark corpus’s two sequence diagrams draw without change to their
+documents: both use only <code>:start:</code> and <code>:link_types:</code>, and both walk a single
+start.</p>
+</li>
+<li><p>Like a flowchart, each directive builds a <code>Snapshot</code> of the whole project,
+and ADR-012’s note about hoisting it per document applies here too.</p>
+</li>
+<li><p>The walk recurses once per participant, so its depth is bounded by the number
+of entities a single walk reaches, not by the size of the project.</p>
+</li>
+<li><p>The directive dispatcher’s four views over the entity graph moved into their
+own <code>try_parse_entity_view</code>, which the addition pushed past clippy’s length
+limit for <code>try_parse_extension_directive</code>.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="019-entity-update.html">&larr; 19. .. entity-update::: a project-wide, non-destructive mutation</a>
+        <a class="next" href="021-entity-bar.html">21. Bar charts of the entity graph &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

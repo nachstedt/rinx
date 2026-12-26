@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>In-Page Execution — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle In-Page Execution"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="in-page-execution.html#enable-in-page-execution">Enable in-page execution</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="in-page-execution.html#binder-configuration-options">Binder configuration options</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="in-page-execution.html#use-a-local-or-remote-jupyter-server-for-in-page-execution">Use a local or remote Jupyter server for in-page execution</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="in-page-execution.html#use-jupyterlite-and-webassembly-for-in-page-computation">Use JupyterLite and WebAssembly for in-page computation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="in-page-execution.html#enable-or-disable-in-page-computation-on-a-single-page">Enable or disable in-page computation on a single page</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="in-page-execution.html#reference">Reference</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="reuse-jupyter-outputs.html">&larr; Embed and Reuse Jupyter Outputs</a>
+        <a class="next" href="website-launch-buttons.html">Launch Jupyter sessions &rarr;</a>
+      </nav>
+      
+      <h1 id="in-page-execution">In-Page Execution</h1>
+<p>In-page execution allows you to connect a live Jupyter kernel to your website, allowing you to add interactive visualizations and interactivity that is powered with a live kernel. This allows your readers to reproduce the outputs of your document in real-time, and to add more complex interactive content via tools like <a href="https://ipywidgets.readthedocs.io/"><code>ipywidgets</code></a> or <a href="https://github.com/holoviz/panel">Panel</a>.</p>
+<p>Here are a few back-ends that you can use to provide the computation for in-page execution:</p>
+<ul>
+<li><p><strong>Binder</strong> (e.g., <a href="https://mybinder.org">mybinder.org</a>)</p>
+</li>
+<li><p><strong>WASM-based in-browser kernels</strong> with <a href="https://jupyterlite.readthedocs.io">JupyterLite</a></p>
+</li>
+<li><p><strong>Local or remote Jupyter servers</strong> you spin up locally or via a service like JupyterHub</p>
+</li>
+</ul>
+<div class="admonition attention">
+  <p class="admonition-title">Attention</p>
+<p>This is a beta feature
+We are in active development and this feature should be considered <code>beta</code> - please help us out <a href="https://github.com/jupyter-book/mystmd/issues">report any issues that you find</a>.</p>
+<p>Watch for the 🚧 icons on headings that are still work in progress.</p>
+</div>
+<h2 id="enable-in-page-execution">Enable in-page execution</h2>
+<p>To enable in-page execution, use the <code>project.jupyter: true</code> parameter like so:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">version</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">1</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">jupyter</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-language hl-boolean hl-yaml">true</span></span></pre></div>
+</div>
+<p>By default, MyST will use <a href="https://mybinder.org">mybinder.org</a> to build and provide the environment for computation. It will use the <a href="https://github.com/executablebooks/thebe-binder-base"><code>thebe-binder-base</code> repository</a> to build the environment. If you have a GitHub repository defined for your project via <code>project.github</code>, then it will use that instead.</p>
+<h3 id="launch-in-page-execution">Launch in-page execution</h3>
+<p>To launch in-page execution on the page, press the “power” button at the top of the page content.</p>
+<p>This will launch a Binder session (or, <a class="reference internal" href="#thebe-jupyter-server">connect to a live Jupyter server</a> based on your configuration). If you launch a Binder server, you’ll see a box in the bottom-right of the page showing the status of Binder launching your session.</p>
+<p>You’ll know that execution is now available when the in-page execution panel is visible at the top of the page. It looks like this:</p>
+<figure>
+<img src="../../_images/mystmd/docs/images/thebe-control-panel.png" alt="./images/thebe-control-panel.png" />
+<figcaption>
+<p>This panel allows you to control the execution on the current page.</p>
+</figcaption>
+</figure>
+<p>In addition, all cells on the page will execute when the server is available.</p>
+<h3 id="launch-into-the-interactive-jupyter-server">Launch into the interactive Jupyter server</h3>
+<p>To change the browser window to the fully interactive Jupyter server that is powering your computation, click the “Launch Jupyter Server Window” button to the right of the in-page execution panel.</p>
+<figure>
+<img src="../../_images/mystmd/docs/images/thebe-control-panel.png" alt="./images/thebe-control-panel.png" />
+<figcaption>
+<p>The right-most button will take you to the fully interactive Jupyter Server.</p>
+</figcaption>
+</figure>
+<h2 id="binder-configuration-options">Binder configuration options</h2>
+<p>By default, in-page computation uses a BinderHub service to provide computation.</p>
+<h3 id="options-for-binder-configuration">Options for Binder configuration</h3>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>key</p>
+</th>
+<th><p>required?</p>
+</th>
+<th><p>description</p>
+</th>
+<th><p>default</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>repo</code></p>
+</td>
+<td><p>required</p>
+</td>
+<td><p>The repository to use as a base image for your Jupyter server as a <code>owner/reponame</code> string or a fully qualified url. See <a class="reference internal" href="#binder-option-repository">Choose the repository for your kernel environment</a>.</p>
+</td>
+<td><p><code>executablebooks/thebe-binder-base</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>ref</code></p>
+</td>
+<td><p>optional</p>
+</td>
+<td><p>The git ref to use from the repository, allow you to target a specific branch, tag or commit. See <a class="reference internal" href="#binder-option-branch">Choose a branch or ref for your environment</a>.</p>
+</td>
+<td><p><code>HEAD</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>url</code></p>
+</td>
+<td><p>optional</p>
+</td>
+<td><p>The base url of the binder service to connect to. See <a class="reference internal" href="#binder-option-service">Choose the BinderHub service for computation</a>.</p>
+</td>
+<td><p><code>mybinder.org</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>provider</code></p>
+</td>
+<td><p>optional</p>
+</td>
+<td><p>Tells <code>thebe</code> how to form urls for requesting binder services. Can be one of <code>github</code>, <code>gitlab</code> or <code>git</code>. See <a class="reference internal" href="#binder-option-repoprovider">Choose a repository provider other than GitHub</a>.</p>
+</td>
+<td><p><code>github</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition attention">
+  <p class="admonition-title">Attention</p>
+<p>Be aware of multiple keys
+There are two possible locations for <code>binder</code> keys:</p>
+<ol class="arabic period">
+<li><p><code>project.binder</code> is for <a class="reference internal" href="website-launch-buttons.html">launch button configuration</a>, and will take the user to a new page with a Binder session.</p>
+</li>
+<li><p><code>project.jupyter.binder</code> is for in-page computation described here.</p>
+</li>
+</ol>
+</div>
+<a id="binder-option-repository"></a>
+<h3 id="choose-the-repository-for-your-kernel-environment">Choose the repository for your kernel environment</h3>
+<p>To choose the repository that is used for your kernel, use the <code>project.jupyter.binder.repo</code> key. Here’s an example:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">jupyter</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">binder</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">repo</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">https://github.com/binder-examples/requirements</span> <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> default repo</span></span></pre></div>
+</div>
+<p>By default, MyST will use the <code>HEAD</code> of the repository, which usually corresponds to the <code>main</code> branch. To choose a different branch, see <a href="#in-page-computation-choose-branch" class="broken-link">#in-page-computation-choose-branch</a>.</p>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>Equivalent Syntax</p>
+<p>The following cases are all equivalent:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">jupyter</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-language hl-boolean hl-yaml">true</span></span></pre></div>
+</div>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">jupyter</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-quoted hl-single hl-yaml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-yaml">&#39;</span>binder<span class="hl-punctuation hl-definition hl-string hl-end hl-yaml">&#39;</span></span></span></pre></div>
+</div>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">jupyter</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">binder</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-language hl-boolean hl-yaml">true</span></span></pre></div>
+</div>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">jupyter</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">binder</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">repo</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">executablebooks/thebe-binder-base</span> <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> default repo</span></span></pre></div>
+</div>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">jupyter</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">binder</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">repo</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">https://github.com/executablebooks/thebe-binder-base</span> <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> default repo</span></span></pre></div>
+</div>
+</details>
+<a id="binder-option-branch"></a>
+<h3 id="choose-a-branch-or-ref-for-your-environment">Choose a branch or ref for your environment</h3>
+<p>To choose a branch or git ref other than the default (<code>HEAD</code>), use the <code>ref</code> key like so:</p>
+<div class="highlight-yaml notranslate">
+<div class="code-block-caption"><span class="caption-text">A complete <code>thebe.binder</code> configuration</span></div>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">jupyter</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">binder</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> ref can be the name of a branch or a commit hash</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">ref</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">my-branch</span></span></pre></div>
+</div>
+<a id="binder-option-service"></a>
+<h3 id="choose-the-binderhub-service-for-computation">Choose the BinderHub service for computation</h3>
+<p>To choose a BinderHub service other than <a href="https://mybinder.org">mybinder.org</a>, use configuration like so:</p>
+<div class="highlight-yaml notranslate">
+<div class="code-block-caption"><span class="caption-text">A complete <code>thebe.binder</code> configuration</span></div>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">jupyter</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">binder</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> The URL parameter controls the BinderHub serviec to use.</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">url</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">https://binder.myorganisation.com/services/binder/</span></span></pre></div>
+</div>
+<a id="binder-option-repoprovider"></a>
+<h3 id="choose-a-repository-provider-other-than-github">Choose a repository provider other than GitHub</h3>
+<p>To choose a git repository provider other than GitHub, use the <code>provider</code> key like so:</p>
+<div class="highlight-yaml notranslate">
+<div class="code-block-caption"><span class="caption-text">A complete <code>thebe.binder</code> configuration</span></div>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">jupyter</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">binder</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> See below for a list of available providers</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">provider</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">gitlab</span></span></pre></div>
+</div>
+<h3 id="configure-my-binder-repository-environment">Configure my Binder repository environment</h3>
+<p>See <a href="https://docs.mybinder.org">the Binder documentation</a> for instructions on how to set up your repository to have the environment you need. Binder uses the <a href="https://repo2docker.readthedocs.io/en/latest/specification.html">Reproducible Execution Environment Specification</a> to turn repository contents into a reproducible environment.</p>
+<a id="thebe-jupyter-server"></a>
+<h2 id="use-a-local-or-remote-jupyter-server-for-in-page-execution">Use a local or remote Jupyter server for in-page execution</h2>
+<p>If you have access to a Jupyter server that is already running (for example, by starting a server locally, or accessing a server via a JupyterHub), you can use this to provide in-page computation instead of Binder.</p>
+<p>To use a server that is already running locally, use the <code>jupyter.server</code> key like so:</p>
+<div class="highlight-yaml notranslate">
+<div class="code-block-caption"><span class="caption-text">A unique connection token must be supplied to connect to a local server</span></div>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">jupyter</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">server</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">url</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">http://localhost:8888/</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">token</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">&lt;your-secret-token&gt;</span></span></pre></div>
+</div>
+<table class="list-table">
+<caption>The configuration options and their defaults for local kernel computation.</caption>
+<thead>
+<tr>
+<th><p>key</p>
+</th>
+<th><p>description</p>
+</th>
+<th><p>default</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>url</code></p>
+</td>
+<td><p>The base url of the Jupyter server you want to connect to</p>
+</td>
+<td><p><code>http://localhost:8888</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>token</code></p>
+</td>
+<td><p>The secret token string required by your Jupyter server</p>
+</td>
+</tr>
+</tbody>
+</table>
+<a id="start-a-local-jupyter-server"></a>
+<h3 id="start-a-local-jupyter-server-for-in-page-computation">Start a local Jupyter server for in-page computation</h3>
+<p>In addition to how you might normally start a JupyterLab session, it’s necessary to provide two additional command line options, as follows.</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">jupyter</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> lab<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>NotebookApp</span>.token=<span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&lt;</span>your-secret-token<span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span> <span class="hl-punctuation hl-terminator hl-file-descriptor hl-shell">-</span>-NotebookApp.allow_origin=<span class="hl-string hl-quoted hl-single hl-shell"><span class="hl-punctuation hl-definition hl-string hl-begin hl-shell">&#39;</span>http://localhost:3000<span class="hl-punctuation hl-definition hl-string hl-end hl-shell">&#39;</span></span></span></span></pre></div>
+</div>
+<p>The command above is fine for local development. The <code>token</code> used should align with that provided in the <code>project.thebe.token</code> key and <code>allow_origin</code> should allow connections from your myst site preview, usually running on <code>http://localhost:3000</code>.</p>
+<p>When starting a local Jupyter server for use with MyST it’s also important to understand your computational environment and ensure that the Jupyter instance has access to that with the dependencies it needs to run. This is achieved by following normal best practices for reproducible environment configuration, if you’re not familiar with these see <a href="https://repo2docker.readthedocs.io/en/latest/specification.html">REES</a>.</p>
+<details class="admonition danger dropdown">
+  <summary class="admonition-title">Danger</summary>
+<p>Securing a Jupyter server</p>
+<p>If you intend to run a dedicated single user Jupyter server accessible over a network please carefully read and follow <a href="https://jupyter-server.readthedocs.io/en/stable/operators/security.html">the advice provided by the Jupyter server team here</a>.</p>
+<p>MyST Websites will work best, be safer and be more robust when backed by Jupyter services such as BinderHub or JupyterHub.</p>
+</details>
+<a id="jupyterlite"></a>
+<h2 id="use-jupyterlite-and-webassembly-for-in-page-computation">Use JupyterLite and WebAssembly for in-page computation</h2>
+<p>The <a href="https://jupyterlite.readthedocs.io/en/latest/">JupyterLite project</a> allows you to ship a lightweight computational environment that runs fully in your browser. To use JupyterLite for your in-page computation, use the configuration below:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">jupyter</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">lite</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-language hl-boolean hl-yaml">true</span></span></pre></div>
+</div>
+<p>This will load the server using the default environment described in the <a href="https://jupyterlite.readthedocs.io/en/latest/">JupyterLite docs</a>. For more configuration options with JupyterLite, see <a class="reference internal" href="#jupyterlite">Use JupyterLite and WebAssembly for in-page computation</a>.</p>
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<p>TODO
+Add the specific list options for custom wheel paths, etc.</p>
+</div>
+<h2 id="enable-or-disable-in-page-computation-on-a-single-page">Enable or disable in-page computation on a single page</h2>
+<p>To configure in-page computation on a single page, use <a class="reference internal" href="frontmatter.html">document frontmatter</a>. For example:</p>
+<p>To <strong>enable in-page computation on a single page</strong>, use configuration like so:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-separator hl-thematic-break hl-markdown"><span class="hl-punctuation hl-definition hl-thematic-break hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">jupyter:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">  binder:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">    # If you had one page that needed an R kernel</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">    repo: <span class="hl-markup hl-underline hl-link hl-markdown-gfm">https://github.com</span><span class="hl-markup hl-underline hl-link hl-markdown-gfm">/binder-examples/r</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-heading hl-2 hl-setext hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-setext hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">My page content.</span></span></pre></div>
+</div>
+<p>To <strong>disable in-page computation on a single page</strong>, use configuration like so:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-separator hl-thematic-break hl-markdown"><span class="hl-punctuation hl-definition hl-thematic-break hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">jupyter: false</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-heading hl-2 hl-setext hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-setext hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">My page content.</span></span></pre></div>
+</div>
+<h2 id="reference">Reference</h2>
+<h3 id="complete-options-schema">Complete options schema</h3>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">jupyter</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">undefined(false) | boolean | object | &#39;lite&#39; | &#39;binder&#39;</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">lite</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">boolean</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">binder</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">undefined(false) | boolean | object</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">url</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">string (url)</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">provider</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">string (git | gitlab | github | or custom)</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">repo</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">string (org-name/repo-name | url | string)</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">ref</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">string (undefined | string)</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">server</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span>  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">undefined | object</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">url</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">string (url)</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">token</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">string (any)</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">kernelName</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">string (any)</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">disableSessionSaving</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">boolean (default</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">false)</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">mathjaxUrl</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">string (url)</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">mathjaxConfig</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">string (any)</span></span></pre></div>
+</div>
+<h3 id="additional-options">Additional options</h3>
+<p>The following keys can all be used under the <code>project.jupyter</code> configuration.</p>
+<table class="list-table">
+<thead>
+<tr>
+<th><p><code>key</code></p>
+</th>
+<th><p>description</p>
+</th>
+<th><p>default</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>kernelName</code></p>
+</td>
+<td><p>The name of the kernel to request when starting a session</p>
+</td>
+<td><p><code>python</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>disableSessionSaving</code></p>
+</td>
+<td><p>When <code>false</code> (default) any server settings received from <code>binder</code> will be cached in local storage. On page refresh or future page load the save session info will be used provided the session is still activate and the max age (86400s) has not been exceeded</p>
+</td>
+<td><p><code>false</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>mathjaxUrl</code></p>
+</td>
+<td><p>Allows the default mathjax bundle loaded by the Jupyter Latex Typesetter to be changed</p>
+</td>
+<td><p>Mathjax 2.7.5 from <code>cdnjs.cloudflare</code>[^mathjax]</p>
+</td>
+</tr>
+<tr>
+<td><p><code>mathjaxConfig</code></p>
+</td>
+<td><p>Allows the default mathjax configuration string to be changed</p>
+</td>
+<td><p><code>TeX-AMS_CHTML-full,Safe</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^mathjax]: `https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js`</pre>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="reuse-jupyter-outputs.html">&larr; Embed and Reuse Jupyter Outputs</a>
+        <a class="next" href="website-launch-buttons.html">Launch Jupyter sessions &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

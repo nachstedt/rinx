@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create a PDF — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Create a PDF"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="creating-pdf-documents.html#how-to-export-to-pdf">How to export to PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="creating-pdf-documents.html#rendering-pdfs-with-latex">Rendering PDFs with \LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="creating-pdf-documents.html#rendering-pdfs-with-typst-1">Rendering PDFs with Typst</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="creating-pdf-documents.html#choosing-a-template">Choosing a Template</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="creating-pdf-documents.html#template-parts">Template parts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="creating-pdf-documents.html#creating-a-template">Creating a Template</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="creating-pdf-documents.html#excluding-content-from-specific-exports">Excluding Content from Specific Exports</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="creating-pdf-documents.html#including-content-with-specific-exports">Including Content with Specific Exports</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="creating-pdf-documents.html#multi-article-exports">Multi-Article Exports</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="creating-pdf-documents.html#custom-frontmatter-for-exports">Custom Frontmatter for Exports</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="documents-exports.html">&larr; Exporting overview</a>
+        <a class="next" href="creating-word-documents.html">Microsoft Word &rarr;</a>
+      </nav>
+      
+      <h1 id="create-a-pdf">Create a PDF</h1>
+<p>MyST can create a PDF for print-ready scientific papers or books.
+It does so by first <em>rendering</em> your MyST document into <a class="reference internal" href="#render-latex"><span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span></a> or <a href="#render-typst" class="broken-link">Typst</a> and then using those engines to create a PDF.</p>
+<p>Myst uses <strong>templates</strong> to allow you to control the look and feel of the final PDF output. The <a href="https://github.com/myst-templates">MyST Templates organization</a> contains templates for rendering MyST documents into the structure of over 400 journals.</p>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>In addition to PDF, you can also render your documents as Beamer presentations or as <a class="reference internal" href="creating-word-documents.html">Microsoft Word</a> to share with other collaborators.</p>
+</div>
+<figure>
+<img src="../../_images/mystmd/docs/images/pdf-exports.png" alt="./images/pdf-exports.png" style="width: 100%" />
+<figcaption>
+<p>Export to over 400 journal templates from a MyST Markdown file, which uses <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> and can create print-ready, multi-column, professional PDF documents.</p>
+</figcaption>
+</figure>
+<a id="myst-documents-tutorial-card"></a>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'card'</p>
+<pre class="directive-error-source">:::{card} MyST Documents Quickstart Tutorial 📑
+:link: ./quickstart-myst-documents.md
+See the quickstart tutorial for getting started with exporting to Word documents, $\LaTeX$ and PDFs with various templates.
+:::</pre>
+</div>
+<h2 id="how-to-export-to-pdf">How to export to PDF</h2>
+<p>To create a new <code>pdf</code> export type for your MyST document, add an <code>exports</code> list to either your <a class="reference internal" href="frontmatter.html">document frontmatter</a> or your <code>myst.yml</code> configuration file.</p>
+<a id="export-frontmatter-pdf"></a>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">My PDF</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">exports</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">pdf</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">template</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">arxiv_two_column</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">output</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">exports/my-document.pdf</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<p>To build the exports, use the <code>myst build</code> command, which will work with your project structure if it exists and create a document in the output path that you specify.</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> build my-document.md<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>pdf</span></span></span></pre></div>
+</div>
+<p>Based on the <code>output</code> field in the export list in the <a class="reference internal" href="#export-frontmatter-pdf">frontmatter</a>, the PDF and a log file will be written to <code>exports/my-document.pdf</code> and any associated log files. If the output file is a folder, the document name will be used with a <code>.pdf</code> or <code>.tex</code> extension, as appropriate. Any necessary auxiliary files (e.g. for example <code>*.png</code> or <code>*.bib</code>) will be added to the base folder (<code>exports/</code> above).</p>
+<a id="render-latex"></a>
+<a id="rendering-pdfs-with-"></a>
+<h2 id="rendering-pdfs-with-latex">Rendering PDFs with <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span></h2>
+<details class="admonition danger dropdown">
+  <summary class="admonition-title">Danger</summary>
+<a id="pdf-exports-require--or-typst-to-be-installed"></a>
+<p class="rubric" id="pdf-exports-require-latex-or-typst-to-be-installed">PDF exports require <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> or Typst to be installed</p>
+<p>The default PDF renderer uses <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> to create PDFs, which means that to work locally you will need to <a class="reference internal" href="#install-latex">Install \LaTeX</a>. A warning will occur if MyST cannot find a <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> environment, as well as forcing the build process and reporting any errors.</p>
+<p>As an alternative, for faster PDF builds, you may use <a class="reference internal" href="#rendering-pdfs-with-typst">Typst</a> instead.</p>
+</details>
+<p>The rendering process for scientific PDFs uses <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> and makes use of the <a href="xref:jtex" class="broken-link"><code>jtex</code></a> templating library, to convert to <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> the <code>myst-to-tex</code> packages is used. The libraries work together for sharing information about <a class="reference internal" href="frontmatter.html">frontmatter</a> (e.g. title, keywords, authors, and affiliations).</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'mermaid'</p>
+<pre class="directive-error-source">```{mermaid}
+flowchart LR
+  A[Jupyter Notebook] --&gt; C
+  B[MyST Markdown] --&gt; C
+  C(mystmd) --&gt; D{AST}
+  D --&gt; E[jtex] --&gt; G[LaTeX]
+  D --&gt; F[myst-to-tex] --&gt; G
+  G --&gt; H[PDF]
+```</pre>
+</div>
+<p>To include the <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> source code as well as the included images, change the <code>format</code> to:</p>
+<dl class="simple myst">
+<dt><code>tex</code></dt>
+<dd><p>create a folder containing the <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> source code, referenced images, citation files, and any class files required by the template.</p>
+</dd>
+<dt><code>tex+pdf</code></dt>
+<dd><p>create a folder containing all the same outputs as <code>tex</code> as well as run the build process for the <code>pdf</code>.</p>
+</dd>
+<dt><code>pdf</code></dt>
+<dd><p>Run the above processes in a temporary folder, and only copy in the PDF export and any log files if there are problems.</p>
+</dd>
+</dl>
+<a id="install-"></a>
+<h3 id="install-latex">Install <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span></h3>
+<p>See the official documentation for installation instructions for <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> at:</p>
+<ul>
+<li><p><a href="https://www.latex-project.org/get/">https://www.latex-project.org/get/</a></p>
+</li>
+</ul>
+<p>Ensure that you download a full distribution with appropriate libraries installed.</p>
+<a id="rendering-pdfs-with-typst"></a>
+<h3 id="latex-export-gotchas">LaTeX export gotchas</h3>
+<p>By default, MyST-rendered PDFs will use the <code>\section</code> command as the top-level heading in LaTeX. This is standard for scientific papers and short reports. However, if you are writing a book or long document (e.g. with Jupyter Book), this may cause errors as LaTeX expects the <code>\chapter</code> or <code>\part</code> command to be top-level. MyST can accomodate for this difference by manually setting the <code>level</code> key to each file you wish to export, as per the table below:</p>
+<table>
+<thead>
+<tr>
+<th><p>Level</p>
+</th>
+<th><p>Corresponding LaTeX command</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>-1</p>
+</td>
+<td><p><code>\part</code></p>
+</td>
+</tr>
+<tr>
+<td><p>0</p>
+</td>
+<td><p><code>\chapter</code></p>
+</td>
+</tr>
+<tr>
+<td><p>1</p>
+</td>
+<td><p><code>\section</code></p>
+</td>
+</tr>
+<tr>
+<td><p>2</p>
+</td>
+<td><p><code>\subsection</code></p>
+</td>
+</tr>
+<tr>
+<td><p>3</p>
+</td>
+<td><p><code>\subsubsection</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>For instance, assuming you had the following directory structure:</p>
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python">.</span>
+<span class="hl-source hl-python">├── <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">chapter</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">one</span></span></span>
+<span class="hl-source hl-python">│  ├── <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">index</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">md</span></span></span>
+<span class="hl-source hl-python">│  ├── <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">section</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">one</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">md</span></span></span>
+<span class="hl-source hl-python">│  └── <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">section</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">two</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">md</span></span></span>
+<span class="hl-source hl-python">├── <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">chapter</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">two</span></span></span>
+<span class="hl-source hl-python">│  ├── <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">index</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">md</span></span></span>
+<span class="hl-source hl-python">│  ├── <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">section</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">one</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">md</span></span></span>
+<span class="hl-source hl-python">│  └── <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">section</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">two</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">md</span></span></span>
+<span class="hl-source hl-python">├── <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">index</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">md</span></span></span>
+<span class="hl-source hl-python">└── <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myst</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">yml</span></span></span></pre></div>
+</div>
+<p>And the following table of contents in your <code>myst.yml</code>:</p>
+<div class="highlight-yml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">toc</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">index.md</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">chapter-one/index.md</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">chapter-one/section-one.md</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">chapter-one/section-two.md</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">chapter-two/index.md</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">children</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">chapter-two/section-one.md</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">chapter-two/section-two.md</span></span>
+<span class="hl-source hl-yaml"><span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> ... rest of your config</span></span></pre></div>
+</div>
+<p>By default, MyST will assign <code>chapter-one/index.md</code> with the <code>\section</code> command in LaTeX, instead of the <code>\chapter</code> command. To be able to change this behavior, you will need to set the <code>level</code> key for every page, as follows:</p>
+<div class="highlight-yml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">exports</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">pdf</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">template</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">plain_latex_book</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">output</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">my_book.pdf</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">articles</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">index.md</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">level</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">0</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">chapter-one/index.md</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">level</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">0</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">chapter-one/section-one.md</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">level</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">1</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">chapter-one/section-two.md</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">level</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">1</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">chapter-two/index.md</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">level</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">0</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">chapter-two/section-one.md</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">level</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">1</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">chapter-two/section-two.md</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">level</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">1</span></span></pre></div>
+</div>
+<p>This will render the chapters using the <code>\chapter</code> command, ensuring it is consistent with LaTeX’s book rendering.</p>
+<h2 id="rendering-pdfs-with-typst-1">Rendering PDFs with Typst</h2>
+<p><a href="https://typst.app">Typst</a> is a markup-based typesetting language. It is <strong>significantly faster and simpler than using <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span></strong> with results of equal or better quality.</p>
+<a id="typst-install"></a>
+<h3 id="how-to-install-typst">How to install Typst</h3>
+<p>Follow <a href="https://github.com/typst/typst?tab=readme-ov-file#installation">the Typst installation instructions</a> for several options to install Typst.
+We <strong>strongly recommend using the latest releases of Typst</strong>. If you get a confusing Typst error, a good first step is to upgrade your version of Typst.</p>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>Do not use <code>npm</code> to install Typst
+The version of Typst on <code>npm</code> (or similar community-managed installation services) is often out-of-date, and we recommend <a href="https://github.com/typst/typst?tab=readme-ov-file#installation">following the Typst instructions directly</a>.</p>
+</div>
+<h3 id="how-to-render-pdfs-with-typst">How to render PDFs with Typst</h3>
+<p>To render Typst PDFs locally, you must first <a class="reference internal" href="#typst-install">install Typst</a>.</p>
+<p>Then add Typst to your export targets. Add <code>format: typst</code> and select a Typst template. Below is an example that also defines the output PDF to generate:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">My PDF</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">exports</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">typst</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">template</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">lapreprint-typst</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">output</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">exports/my-document.pdf</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<p>Finally, build the PDF output with Typst using the following command:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> build article.md<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>typst</span></span></span></pre></div>
+</div>
+<p>You can use <a class="reference internal" href="frontmatter.html">document frontmatter</a> to control various aspects of your Typst outputs.
+The Typst templates use the <a href="xref:jtex" class="broken-link">MyST templating library</a> and support the same configuration as <a class="reference internal" href="#render-latex"><span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span></a>.</p>
+<h2 id="choosing-a-template">Choosing a Template</h2>
+<p>There are currently 422 journals supported[^journals] and it is straight forward to add new personal templates, or contribute them back to the community.</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^journals]: As of September 15, 2022.
+
+    This is the total number of _journals_ that can be created from MyST, which is a higher number than the number of _templates_, as some templates support many different journal exports. As we add more templates we will probably switch this number to templates, which is closer to 15, but that doesn't sound as impressive out of the gate. 🚀</pre>
+</div>
+<p>Templates exist for both <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> and Typst builds. To list all of the public templates, use the <code>myst templates</code> command:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> templates list<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>pdf</span><span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>tag</span> two-column</span></span>
+<span class="hl-source hl-shell hl-bash"></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span> arXiv <span class="hl-punctuation hl-definition hl-compound hl-begin hl-shell">(</span><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">Two</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> Column</span><span class="hl-punctuation hl-definition hl-compound hl-end hl-shell">)</span><span class="hl-meta hl-function-call hl-arguments hl-shell">       arxiv_two_column</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span> Description: <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">A</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> two column arXiv compatible template</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span> Tags: <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">paper,</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> two-column, preprint, arxiv, bioarxiv, eartharxiv</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span> ...</span></pre></div>
+</div>
+<p>Once you have found a template, you can list detailed information about the parts and options that the template exposes using:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> templates list arxiv_two_column<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>tex</span></span></span>
+<span class="hl-source hl-shell hl-bash"></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span> ID: <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">public/arxiv_two_column</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span> Version: <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">1.0.0</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span> Author: <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">Brenhin</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> Keller</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span> Description: <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">A</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> two column arXiv compatible template</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span> Tags: <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">paper,</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> two-column, preprint, arxiv, bioarxiv, eartharxiv</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span> Parts</span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span> abstract <span class="hl-punctuation hl-definition hl-compound hl-begin hl-shell">(</span><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">required</span></span><span class="hl-punctuation hl-definition hl-compound hl-end hl-shell">)</span><span class="hl-meta hl-function-call hl-arguments hl-shell"> - Keep it short — abstracts longer than 1920 characters will not be accepted ...</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span> Options</span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span> line_numbers <span class="hl-punctuation hl-definition hl-compound hl-begin hl-shell">(</span><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">boolean</span></span><span class="hl-punctuation hl-definition hl-compound hl-end hl-shell">)</span><span class="hl-meta hl-function-call hl-arguments hl-shell"> - Turn line numbers on in the PDF</span></span></pre></div>
+</div>
+<p>There are two ways to provide information to a template, through <code>parts</code> and <code>options</code>.</p>
+<h2 id="template-parts">Template <code>parts</code></h2>
+<p>The <code>parts</code> of a template are things like <code>abstract</code>, <code>acknowledgments</code> or <code>data_availability</code>, see <a class="reference internal" href="document-parts.html"><span class="doc">Document Parts</span></a> for more information. These parts are usually written pieces of a document, but are placed specifically in a template. For example, an abstract usually has a place in templates, with a box or other typographic choices applied. These parts can be marked as <code>required</code>, and will raise error in the PDF export process, however, myst will always try to complete the build.</p>
+<p>A <code>part</code> of a template can be defined using the <a class="reference internal" href="document-parts.html#parts-frontmatter">page frontmatter</a> or <a class="reference internal" href="document-parts.html#parts-blocks">metadata on a block</a>. An example of using the frontmatter is:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">abstract</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-keyword hl-control hl-flow hl-block-scalar hl-literal hl-yaml">|</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-block hl-yaml">  MyST (Markedly Structured Text) is designed to create publication-quality documents</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-block hl-yaml">  written entirely in Markdown. The markup and publishing build system is fantastic,</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-block hl-yaml">  MyST seamlessly exports to any PDF template, while collecting metadata to make your</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-block hl-yaml">  writing process as easy as possible.</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-block hl-yaml"></span><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<h3 id="template-options">Template <code>options</code></h3>
+<p>Template authors should choose to use <a class="reference internal" href="frontmatter.html">standard frontmatter</a> properties where possible, however, all templates can also expose custom options through their <a href="xref:jtex#template-yml" class="broken-link">xref:jtex#template-yml</a>. Include options for the build in the exports list. For example, to turn on <code>line_numbers</code> in the template, add the option to the dictionary.</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="linenos">1</span><span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="linenos">2</span><span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">My PDF</span></span>
+<span class="linenos">3</span><span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">exports</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="linenos">4</span><span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">pdf</span></span>
+<span class="linenos">5</span><span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">template</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">arxiv_two_column</span></span>
+<span class="linenos">6</span><span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">output</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">exports/my-document.pdf</span></span>
+<span class="hll"><span class="linenos">7</span><span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">line_numbers</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-language hl-boolean hl-yaml">true</span></span>
+</span><span class="linenos">8</span><span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<p>Any unrecognized, or malformed entries will be logged as errors as well as required options that are not provided.</p>
+<h3 id="use-extend-to-set-options">Use <code>extend</code> to set options</h3>
+<p>Using <a class="reference internal" href="configuration.html#composing-myst-yml"><code>extend</code> configuration</a> you can create an <code>export.yml</code> file which is referred to in the <code>myst.yml</code> file. For example, this configuration tells <code>myst.yml</code> to look for an <code>export.yml</code> file for configuration:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">extends</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">export.yml</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<p>And the <code>export.yml</code> file defines the export configuration to use in the project:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">version</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">1</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">project</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml"></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">downloads</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">id</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">output-pdf1</span></span>
+<span class="hl-source hl-yaml"></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">exports</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">id</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">output-pdf1</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">typst</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">template</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">https://github.com/myst-templates/plain_typst_book</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">output</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">book.pdf</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> additional options</span></span>
+<span class="hl-source hl-yaml"></span>
+<span class="hl-source hl-yaml">      <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span>### Cover picture</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">cover</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Cover.PNG</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span>Coverposition:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> coverwidth:</span></span>
+<span class="hl-source hl-yaml"></span>
+<span class="hl-source hl-yaml">      <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span>### Logo at top of position</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">logo</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">logo.svg</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">logo_width</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">10</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span>      </span></pre></div>
+</div>
+<h2 id="creating-a-template">Creating a Template</h2>
+<p>The export list can also point to local templates, for <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> these are built using <a href="/jtex" class="broken-link"><code>jtex</code></a>, and you can learn more about how to create a template for: <a href="/jtex/create-a-latex-template" class="broken-link">any <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> document</a> and <a href="/jtex/create-a-beamer-template" class="broken-link">Beamer presentations</a>.</p>
+<p>To make use of the template locally, validate it using <code>jtex check</code> and then point to the template folder in your export:</p>
+<div class="highlight-yaml notranslate">
+<div class="code-block-caption"><span class="caption-text">The template can be a path to a <code>jtex</code> template, which contains a <code>template.yml</code> and <code>template.tex</code> as well as any other <code>cls</code> or <code>def</code> files.</span></div>
+<div class="highlight hl-code"><pre>
+<span class="linenos">1</span><span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="linenos">2</span><span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">My PDF</span></span>
+<span class="linenos">3</span><span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">exports</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="linenos">4</span><span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">pdf</span></span>
+<span class="hll"><span class="linenos">5</span><span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">template</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">../templates/my-template</span></span>
+</span><span class="linenos">6</span><span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">output</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">exports/my-document.pdf</span></span>
+<span class="linenos">7</span><span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<p>Please consider <a href="/jtex/contribute-a-template" class="broken-link">contributing your template</a> to the growing list of templates so that other people can benefit and improve your work!</p>
+<h2 id="excluding-content-from-specific-exports">Excluding Content from Specific Exports</h2>
+<p>If you have a <a class="reference internal" href="blocks.html">block</a> or notebook cell that you do not want to render to your <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> output, add the <code>no-tex</code> tag to the cell. Similarly, to exclude a cell from Typst, use <code>no-typst</code>. To exclude a cell from both formats, use <code>no-pdf</code>.</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">+++{&quot;no-pdf&quot;: true}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This will not be in the pdf</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">+++</span></span></pre></div>
+</div>
+<h2 id="including-content-with-specific-exports">Including Content with Specific Exports</h2>
+<p>If you need to inject some <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span>- or Typst-specific content into their respective exports, you may use the <code>{raw:latex}</code> or <code>{raw:typst}</code> role and directive. For example, to insert a new page in Typst with two columns:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{raw:typst}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">#set page(columns: 2, margin: (x: 1.5cm, y: 2cm),);</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<p>The content in these directives and roles will be included exactly as written in their respective exports, and will be ignored in all other contexts.</p>
+<h2 id="multi-article-exports">Multi-Article Exports</h2>
+<p>Sometimes you may want to combine multiple MyST documents into a single export, for example a thesis or a book. MyST makes this possible with multi-article exports for PDFs built with either <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> or Typst.</p>
+<p>For perform a multi-article export, add multiple <code>articles</code> to the export frontmatter:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">My PDF</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">exports</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">pdf</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">template</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">plain_latex_book</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">output</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">exports/my-thesis.pdf</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">articles</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">introduction.md</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">project-one.md</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">project-two.md</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">conclusions.md</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<p>As an alternative to listing articles in MyST frontmatter, you may specify a table of contents using the <a class="reference internal" href="table-of-contents.html#toc-format">Jupyter Book V1 format</a>:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">My PDF</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">exports</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">pdf</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">template</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">plain_latex_book</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">output</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">exports/my-thesis.pdf</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">toc</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">thesis_toc.yml</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<p>By default if no <code>articles</code> are given, exports defined in page frontmatter will produce a single-article export from of that page, and exports defined in the <code>myst.yml</code> project configuration will produce a multi-article export based on the project structure.</p>
+<h2 id="custom-frontmatter-for-exports">Custom Frontmatter for Exports</h2>
+<p>Export frontmatter may differ from page or project frontmatter. For example, you may with to give your export its own title, which does not match the project title. To do so, add the alternative frontmatter to your export:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">My Interactive Research!</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">exports</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">pdf</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">My Static Research as a PDF</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">output</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">exports/my-document.pdf</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<p>You may redefine <a class="reference internal" href="frontmatter.html">any frontmatter fields</a>. These redefined fields will replace the values found in page frontmatter and <code>myst.yml</code> project configuration.</p>
+<p>Further, for <a class="reference internal" href="#multi-article-exports">Multi-Article Exports</a>, you may redefine frontmatter for every specific page. To do so, you must use a list of article objects (as opposed to a <code>_toc.yml</code> file or a list of article names):</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">My PDF</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">exports</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">format</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">pdf</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">My Thesis</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">date</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">10 May 2023</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">template</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">plain_latex_book</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">output</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">exports/my-thesis.pdf</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">articles</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">introduction.md</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Introduction to This Thesis</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">project-one.md</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">project-two.md</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">conclusions.md</span></span>
+<span class="hl-source hl-yaml">        <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Summary of this Thesis</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="documents-exports.html">&larr; Exporting overview</a>
+        <a class="next" href="creating-word-documents.html">Microsoft Word &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

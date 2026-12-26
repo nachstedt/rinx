@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>47. The parser records the syntax an editor folds and colours — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 47. Syntax for editors"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="047-syntax-table.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="047-syntax-table.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="047-syntax-table.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="047-syntax-table.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="047-syntax-table.html#amendment-beside-the-document-not-in-it">Amendment: beside the document, not in it</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="046-rename.html">&larr; 46. Rename rewrites every place or none</a>
+        <a class="next" href="048-preview-scroll-sync.html">48. The preview scrolls with the editor, as Markdown’s does &rarr;</a>
+      </nav>
+      
+      <h1 id="the-parser-records-the-syntax-an-editor-folds-and-colours">47. The parser records the syntax an editor folds and colours</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>Roadmap #33 lets an editor fold sections, directives and the other blocks
+an author collapses, and colour roles, references, directives, options and
+substitutions by kind. To answer both, the server has to know where each
+block ends and exactly which characters each name takes. The parsed document
+held little of that:</p>
+<ul>
+<li><p>A block recorded at most its first line: a heading its title line, a
+directive its marker line (ADR-045). An admonition, an unknown directive, a
+comment, a literal block and a table recorded nothing, and no block
+recorded where it ends. The outline (#28) worked out a directive’s extent
+again from the text, by docutils’ indentation rule.</p>
+</li>
+<li><p>An inline node’s span covers the whole construct, <code>:ref:`Title &lt;x&gt;`</code>.
+Nothing records a role’s name, a directive’s name or an option’s name.</p>
+</li>
+<li><p>A <code>|substitution|</code> is replaced by its definition before <code>parse()</code> returns,
+so no position of the reference survives at all.</p>
+</li>
+</ul>
+<p>The step’s wording proposed “spans plus light lexing”: the server would lex
+what the spans do not cover. That is a second reader of the grammar, one that
+can disagree with the parser about what is a role (a <code>:name:</code> inside a
+literal), where a directive’s block ends (a blank line, a dedent, an
+<code>.. include::</code> splice) and where a line really is once a Jinja pass has moved
+it. It would also have to be written again for every syntax rinx reads: a
+MyST front end is planned, and its directives and roles are spelled
+differently.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="the-parser-records-a-syntax-table-beside-the-nodes">The parser records a syntax table beside the nodes</h3>
+<p><code>rinx_ast::SyntaxTable</code> holds two lists, filled while the document is parsed:</p>
+<ul>
+<li><p><strong>Blocks</strong> (<code>SyntaxBlock</code>): a heading with its adornment lines and level,
+a directive’s marker and its whole block, a comment, a literal or doctest
+block from the line introducing it, and a table. Each runs from its first
+written line to its last non-blank one.</p>
+</li>
+<li><p><strong>Tokens</strong> (<code>SyntaxToken</code>): a directive’s name with its <code>::</code>, an option’s
+<code>:name:</code>, a role’s <code>:name:</code> before or after its text, what a reference leads
+to (a role’s target, a hyperlink’s name or address, a <code>.. _name:</code> label),
+and a <code>|substitution|</code>. A label and a substitution’s definition carry the
+<code>Declaration</code> modifier.</p>
+</li>
+</ul>
+<p>Each entry is recorded where the parser already reads the construct, by a
+<code>SyntaxRecorder</code> the parse context borrows, as it borrows the document’s
+roles. A directive is recorded where its marker is recognized, before it is
+routed, so an unknown or malformed one folds like any other. An option is
+recorded by the reader every directive is split by. A role is recorded by the
+inline scan, which knows which node its match made, so only a match that
+leads somewhere gets a reference token, and an inline literal none. A
+substitution reference is recorded when it is scanned, before it is resolved
+away. Every position goes through <code>ParseCtx::position</code>, so a nested block, an
+included fragment (its <code>FileId</code>) and a Jinja-rendered line are placed exactly
+as a diagnostic is.</p>
+<h3 id="it-is-never-serialized-amended-below">It is never serialized (amended below)</h3>
+<p><code>Document::syntax</code> is <code>#[serde(skip)]</code>, as <code>include_sites</code> is: only the
+process that parsed the document reads it, and a <code>.ast</code> must not change when a
+line moves (ADR-045). A test checks that a serialized document holds none of
+it.</p>
+<h3 id="the-server-only-reads-it">The server only reads it</h3>
+<p><code>textDocument/foldingRange</code> folds each section from its title line to the
+last written line before the next heading at its level or above, and each
+directive, comment, literal block and table over its own lines. Comments
+fold with the <code>comment</code> kind. Lists and paragraphs do not fold, since folding
+them is noise. A client’s <code>rangeLimit</code> keeps the longest ranges.</p>
+<p><code>textDocument/semanticTokens/full</code> and <code>…/range</code> colour the tokens. A token
+running over several lines is sent once per line, since not every client
+takes <code>multilineTokenSupport</code>. Where two tokens claim the same characters,
+the first is kept: a Jinja pass can map two rendered lines onto one written
+one (issue #321). Neither request answers for a block or token in another
+file: a fragment is coloured when it is opened itself.</p>
+<h3 id="the-legend-names-what-the-text-is">The legend names what the text is</h3>
+<p>The token types are rinx’s own: <code>directive</code>, <code>option</code>, <code>role</code>, <code>reference</code>
+and <code>substitution</code>, plus the standard <code>declaration</code> modifier. Standard names
+(<code>macro</code>, <code>function</code>, <code>property</code>, …) would colour in every theme with no
+setup, but they would misdescribe the text, and a theme could not tell a role
+from a Python function. So the names stay honest, and each editor gets a
+fallback:</p>
+<ul>
+<li><p>The VS Code extension contributes each type with a standard <code>superType</code>
+(<code>macro</code>, <code>property</code>, <code>function</code>, <code>string</code>, <code>variable</code>) and a TextMate scope.
+It also turns semantic highlighting on for reStructuredText, which most
+themes leave off.</p>
+</li>
+<li><p>The Neovim snippet links each <code>@lsp.type.&lt;kind&gt;</code> group to a standard one,
+as a default a colour scheme overrides.</p>
+</li>
+</ul>
+<h3 id="no-delta">No delta</h3>
+<p>Only <code>full</code> and <code>range</code> are announced. Measured on CPython’s 556 documents
+with a release build, colouring the largest documents from their latest parse
+takes under a millisecond: <code>builtins/stdtypes.rst</code>, 2595 tokens, 0.4 ms;
+<code>library/os.rst</code>, 3730 tokens, 0.8 ms. The time after an edit is the parse’s,
+which a delta would not save. <code>rinx lsp --check &lt;folder&gt; --semantic-tokens &lt;document&gt;</code> times both.</p>
+<h3 id="what-recording-costs">What recording costs</h3>
+<p>Recording costs nothing measurable. On the same corpus, <code>rinx lsp --check</code>
+over every document takes 11.8 to 12.0 s with or without it. With all 556
+documents open, the server holds 7 MB more (403 MB against 396 MB, 1.7%).</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>A future MyST reader colours and folds by filling the same table from its
+own syntax, with no lexer in the server.</p>
+</li>
+<li><p>Any parser change to where a construct is read moves its colouring with it,
+for free. A construct the parser reads but records nothing for, such as
+an unknown directive’s options, is not coloured.</p>
+</li>
+<li><p>The outline reads a directive’s extent from the table too, rather than
+working it out again from the text by indentation.</p>
+</li>
+</ul>
+<h2 id="amendment-beside-the-document-not-in-it">Amendment: beside the document, not in it</h2>
+<p>The table, and the include sites with it, have left <code>Document</code> for
+<code>rinx_ast::SourceMap</code>, which the parser returns beside the document
+(<code>rinx_parser::parse</code>, yielding a <code>Parsed</code>). A skipped field
+made the document a build phase read back from a <code>.ast</code> differ from the one
+the editor parsed, and nothing but a convention kept build code from reading
+it. A <code>SourceMap</code> has no serde impl, so a build phase cannot hold one: code
+reading the table there does not compile, and a <code>Document</code> now reads back
+from its <code>.ast</code> exactly as it was parsed, which
+<code>crates/worker/tests/integration/ast_round_trip.rs</code> checks over <code>examples/</code>
+and <code>docs/</code>. The reason given above for leaving the table out, that a <code>.ast</code>
+must not change when a line moves, does not hold on its own: heading, target
+and inline spans already move it. The reason that does is that no later phase
+reads the table.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="046-rename.html">&larr; 46. Rename rewrites every place or none</a>
+        <a class="next" href="048-preview-scroll-sync.html">48. The preview scrolls with the editor, as Markdown’s does &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

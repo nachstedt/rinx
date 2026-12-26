@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math and Equations — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="math.html">Math and Equations</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Math and Equations"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="math.html#inline-math">Inline Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="math.html#equations">Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="math.html#referencing-equations">Referencing Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="math.html#customizing-numbering">Customizing Numbering</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="math.html#math-macros">Math Macros</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="figures.html">&larr; Images, Figures and Videos</a>
+        <a class="next" href="tables.html">Tables &rarr;</a>
+      </nav>
+      
+      <h1 id="math-and-equations">Math and Equations</h1>
+<p>There are several ways to make writing math in your documents as familiar as possible.
+Math can either be (1) inline or (2) displayed as an equation block.[^katex]
+In addition to the usual MyST syntax, you can also use “dollar math”, which is derived from <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span>
+and surrounds inline math with single dollar signs (<code>$</code>), and equation blocks with two dollar signs (<code>$$</code>).
+The details of using inline math and equations are below.</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^katex]: The default MyST themes use [KaTeX](https://github.com/KaTeX/KaTeX) to render math in websites. This is similar to [MathJax](https://www.mathjax.org/), which was used by Jupyter Book 1, but has a few differences. Almost all math should work the exact same way, but if you were using more custom LaTeX or MathJax workflows, you may need to investigate how to port them to KaTeX. See [the KaTeX documentation](https://katex.org/docs/).</pre>
+</div>
+<p>For example, here is an example of a cross-product, which we reference in the docs below!</p>
+<div class="math notranslate nohighlight" id="equation-cross">
+<span class="eqno">(1)<a class="headerlink" href="#equation-cross" title="Permalink to this equation">¶</a></span><math display="block"><semantics><mtable displaystyle="true" scriptlevel="0"><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mi>𝐮</mi><mo lspace="0.2222em" rspace="0.2222em">×</mo><mi>𝐯</mi><mo>=</mo><mrow><mo>|</mo><mtable displaystyle="false" scriptlevel="0"><mtr><mtd style="text-align: left;justify-items: start;padding-left: 0.5em;"><msub><mi>u</mi><mn>2</mn></msub></mtd><mtd style="text-align: left;justify-items: start;padding-right: 0.5em;"><msub><mi>u</mi><mn>3</mn></msub></mtd></mtr><mtr><mtd style="text-align: left;justify-items: start;padding-left: 0.5em;"><msub><mi>v</mi><mn>2</mn></msub></mtd><mtd style="text-align: left;justify-items: start;padding-right: 0.5em;"><msub><mi>v</mi><mn>3</mn></msub></mtd></mtr></mtable><mo rspace="0.1667em">|</mo></mrow><mi>𝐢</mi><mo>+</mo><mrow><mo>|</mo><mtable displaystyle="false" scriptlevel="0"><mtr><mtd style="text-align: left;justify-items: start;padding-left: 0.5em;"><msub><mi>u</mi><mn>3</mn></msub></mtd><mtd style="text-align: left;justify-items: start;padding-right: 0.5em;"><msub><mi>u</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd style="text-align: left;justify-items: start;padding-left: 0.5em;"><msub><mi>v</mi><mn>3</mn></msub></mtd><mtd style="text-align: left;justify-items: start;padding-right: 0.5em;"><msub><mi>v</mi><mn>1</mn></msub></mtd></mtr></mtable><mo rspace="0.1667em">|</mo></mrow><mi>𝐣</mi><mo>+</mo><mrow><mo>|</mo><mtable displaystyle="false" scriptlevel="0"><mtr><mtd style="text-align: left;justify-items: start;padding-left: 0.5em;"><msub><mi>u</mi><mn>1</mn></msub></mtd><mtd style="text-align: left;justify-items: start;padding-right: 0.5em;"><msub><mi>u</mi><mn>2</mn></msub></mtd></mtr><mtr><mtd style="text-align: left;justify-items: start;padding-left: 0.5em;"><msub><mi>v</mi><mn>1</mn></msub></mtd><mtd style="text-align: left;justify-items: start;padding-right: 0.5em;"><msub><mi>v</mi><mn>2</mn></msub></mtd></mtr></mtable><mo rspace="0.1667em">|</mo></mrow><mi>𝐤</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\mathbf{u} \times \mathbf{v}=\left|\begin{array}{ll}u_{2} &amp; u_{3} \\ v_{2} &amp; v_{3}\end{array}\right| \mathbf{i}+\left|\begin{array}{ll}u_{3} &amp; u_{1} \\ v_{3} &amp; v_{1}\end{array}\right| \mathbf{j}+\left|\begin{array}{ll}u_{1} &amp; u_{2} \\ v_{1} &amp; v_{2}\end{array}\right| \mathbf{k}\end{aligned}</annotation></semantics></math>
+</div>
+<h2 id="inline-math">Inline Math</h2>
+<p>There are two ways to write inline math; (1) with a <code>math</code> role or (2) by wrapping it in single dollar signs.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">This math is a role, {math}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>e=mc^2<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>, while this math is wrapped in dollar signs, $Ax=b$.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>This math is a role, <span class="math notranslate nohighlight"><math><semantics><mrow><mi>e</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">e=mc^2</annotation></semantics></math></span>, while this math is wrapped in dollar signs, <span class="math notranslate nohighlight"><math><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax=b</annotation></semantics></math></span>.</p>
+</div>
+</div>
+<p>The output of these is the same (which you can see by looking at the AST and <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> outputs in the demo above).
+Using a <code>math</code> role is much less likely to collide with your writing if it includes dollars (e.g. $2.99).</p>
+<p>Occasionally, dollar signs that you do not intend to wrap math need to be escaped.
+These can be preceded by a backslash, that is <code>\$2.99</code>, and the <code>\</code> will not be displayed in your output.
+If using <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> as an output, these dollar-signs will also be properly escaped again!</p>
+<h2 id="equations">Equations</h2>
+<p>There are three ways to create an equation block:
+(1) a <code>math</code> directive (rather than a role for inline math);
+(2) wrap the equation in two dollar-signs, <code>$$</code>; or
+(3) use a <code>\begin{equation}</code> statement directly (i.e. using AMS math).</p>
+<h3 id="math-directives">Math directives</h3>
+<p>The math directive takes no arguments and the body of the directive is the <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> style math.
+You can have an optional <code>label</code> parameter, which will label this equation for later cross-referencing, see <a class="reference internal" href="#referencing-equations">Referencing Equations</a> below for more on that!</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{math}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:label: my-equation</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">w_{t+1} = (1 + r_{t+1}) s(w_t) + y_{t+1}</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">See <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#my-equation</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span> for more information!</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="math notranslate nohighlight" id="equation-my-equation">
+<span class="eqno">(2)<a class="headerlink" href="#equation-my-equation" title="Permalink to this equation">¶</a></span><math display="block"><semantics><mrow><msub><mi>w</mi><mrow><mi>t</mi><mo lspace="0" rspace="0">+</mo><mn>1</mn></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>r</mi><mrow><mi>t</mi><mo lspace="0" rspace="0">+</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mi>s</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>y</mi><mrow><mi>t</mi><mo lspace="0" rspace="0">+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">w_{t+1} = (1 + r_{t+1}) s(w_t) + y_{t+1}</annotation></semantics></math>
+</div>
+<p>See <a class="reference internal" href="#equation-my-equation"><span class="eqno">(2)</span></a> for more information!</p>
+</div>
+</div>
+<a id="dollar-math"></a>
+<h3 id="dollar-math-equations">Dollar math equations</h3>
+<p>You can also create equations by wrapping content with two dollar signs (<code>$$</code>).
+In this syntax, you can use the <code>\label{label-name}</code> command to add a label.
+This can be quite convenient if your equations are small, the entire syntax can fit on a single line.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">$$</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">\label{maxwell}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">\begin{aligned}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">\nabla \times \vec{e}+\frac{\partial \vec{b}}{\partial t}<span class="hl-meta hl-other hl-valid-ampersand hl-markdown">&amp;</span>=0 <span class="hl-constant hl-character hl-escape hl-markdown">\\</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">\nabla \times \vec{h}-\vec{j}<span class="hl-meta hl-other hl-valid-ampersand hl-markdown">&amp;</span>=\vec{s}<span class="hl-constant hl-character hl-escape hl-markdown">\_</span>{e}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">\end{aligned}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">$$</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">$$ \label{one-liner} Ax=b $$</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">See <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#maxwell</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span> for enlightenment and <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#one-liner</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span> to do things on one line!</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="math notranslate nohighlight">
+<math display="block"><semantics><mtable displaystyle="true" scriptlevel="0"><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mtable displaystyle="true" scriptlevel="0"><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mo>∇</mo><mo lspace="0.2222em" rspace="0.2222em">×</mo><mover accent="true"><mi>e</mi><mo stretchy="false">⃗</mo></mover><mo>+</mo><mfrac><mrow><mo lspace="0" rspace="0">𝜕</mo><mover accent="true"><mi>b</mi><mo stretchy="false">⃗</mo></mover></mrow><mrow><mo lspace="0" rspace="0">𝜕</mo><mi>t</mi></mrow></mfrac></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><mn>0</mn></mtd></mtr><mtr><mtd style="text-align: right;justify-items: end;padding-right: 0;"><mo>∇</mo><mo lspace="0.2222em" rspace="0.2222em">×</mo><mover accent="true"><mi>h</mi><mo stretchy="false">⃗</mo></mover><mo>−</mo><mover accent="true"><mi>j</mi><mo stretchy="false">⃗</mo></mover></mtd><mtd style="text-align: left;justify-items: start;padding-left: 0;"><mo>=</mo><mover accent="true"><mi>s</mi><mo stretchy="false">⃗</mo></mover><mi>_</mi><mi>e</mi></mtd></mtr></mtable></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\label{maxwell}
+\begin{aligned}
+\nabla \times \vec{e}+\frac{\partial \vec{b}}{\partial t}&amp;=0 \\
+\nabla \times \vec{h}-\vec{j}&amp;=\vec{s}\_{e}
+\end{aligned}\end{aligned}</annotation></semantics></math>
+</div>
+<div class="math notranslate nohighlight">
+<math display="block"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex"> \label{one-liner} Ax=b </annotation></semantics></math>
+</div>
+<p>See <a href="#maxwell" class="broken-link">#maxwell</a> for enlightenment and <a href="#one-liner" class="broken-link">#one-liner</a> to do things on one line!</p>
+</div>
+</div>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p class="rubric" id="using-ams-math-environments">Using AMS Math Environments</p>
+<p>In addition to a <code>math</code> directive and dollar-math syntax, you can also use AMS math, which is specifically using <a href="http://anorien.csc.warwick.ac.uk/mirrors/CTAN/macros/latex/required/amsmath/amsldoc.pdf">AMS Version 2.1</a>.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">\begin{equation}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">\label{matrix}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Ax = b</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">\end{equation}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">The general matrix equation is shown in <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Equation %s</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#matrix</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="math notranslate nohighlight amsmath" id="equation-0">
+<span class="eqno">(3)<a class="headerlink" href="#equation-0" title="Permalink to this equation">¶</a></span><math display="block"><semantics><mtable displaystyle="true" scriptlevel="0" style="width: 100%"><mtr><mtd style="width: 50%"></mtd><mtd><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mtd><mtd style="width: 50%"></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{equation}
+\label{matrix}
+Ax = b
+\end{equation}</annotation></semantics></math>
+</div>
+<p>The general matrix equation is shown in <a href="#matrix" class="broken-link">Equation %s</a>.</p>
+</div>
+</div>
+<p>You can label your equation with the standard <code>\label{my-equation}</code> that you would do in <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span>.
+The equation cross-referencing and numbering will work with the rest of your content.</p>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>The label implementation does not yet work for <code>sub-equations</code> and may not work if you have more than one label.</p>
+</div>
+<a id="ams-environments"></a>
+<p class="rubric" id="supported-ams-environments">Supported AMS Environments</p>
+<dl class="simple myst">
+<dt>equation</dt>
+<dd><p>basic equation environment, similar to a math directive or dollar-math</p>
+</dd>
+<dt>multline</dt>
+<dd><p>variation equation, used for equations that don’t fit on a single line</p>
+</dd>
+<dt>gather</dt>
+<dd><p>a group of consecutive equations when there is no alignment desired among them</p>
+</dd>
+<dt>align</dt>
+<dd><p>used for two or more equations when vertical alignment is desired</p>
+</dd>
+<dd><p>Note that <code>aligned</code> (i.e. with the <code>ed</code>) is <strong>not</strong> an AMS environment and only works inside of <code>\begin{equation}</code> or a math environment.</p>
+</dd>
+<dt>alignat</dt>
+<dd><p>allows the horizontal space between equations to be explicitly specified.</p>
+</dd>
+<dt>flalign</dt>
+<dd><p>stretches the space between the equation columns to the maximum possible width</p>
+</dd>
+<dt>matrix, pmatrix, bmatrix, Bmatrix, vmatrix, Vmatrix</dt>
+<dd><p>The pmatrix, bmatrix, Bmatrix, vmatrix and Vmatrix have (respectively)
+<code>()</code>,<code>[]</code>,<code>{}</code>,<code>||</code>,and <code>‖‖</code> delimiters built in.</p>
+</dd>
+<dt>eqnarray</dt>
+<dd><p>eqnarray is another supported math environment, it is not part of amsmath, and it is better to use
+align or equation+split instead</p>
+</dd>
+</dl>
+</details>
+<h2 id="referencing-equations">Referencing Equations</h2>
+<p>As you have seen above, any equation can be labelled and cross-referenced in other parts of your document.
+For example, the start of this document had <a class="reference internal" href="#equation-cross">Equation %s</a>, which can be referenced here with a link and inline-preview.
+There are a few different ways to reference equations, with more details in <a class="reference internal" href="cross-references.html"><span class="doc">Cross-references</span></a>.</p>
+<h3 id="labelling-equations">Labelling equations</h3>
+<p>The examples above all show how to label an equation in the interactive demos.
+With a directive, you can use the <code>label</code> option;
+with dollar-math and AMS math, you can use the <code>\label{}</code> syntax that is native to <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span>.</p>
+<p>For example, a directive can be labelled as follows:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{math}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:label: my_label</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">my_math</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<p>To reference equations you can use a markdown link with the target, for example:<br />
+<code>[](#cross)</code> will create: <a class="reference internal" href="#equation-cross"><span class="eqno">(1)</span></a></p>
+<details class="admonition note dropdown">
+  <summary class="admonition-title">Note</summary>
+<p class="rubric" id="coming-from-sphinx-how-to-use-eq-and-numref-roles">Coming from Sphinx? How to use <code>eq</code> and <code>numref</code> roles.</p>
+<p>We recommend using markdown links, as the syntax is consistent across all references and citations. You can also have markup inside of the text link and dynamically insert enumeration. However, if you are familiar with roles in Sphinx, you can also use the <code>eq</code> and <code>numref</code> roles to cross-reference equations.</p>
+<p>The <code>eq</code> role can be used for referencing math, and by default inserts the number in parenthesis,
+for example, <a class="reference internal" href="math.html#equation-cross"><span class="eqno">(1)</span></a>. The label should be the first and only entry in the body of the role.
+The <code>numref</code> directive should be used if you want to refer to your equation with text or a non-standard format.
+As with other references you can use the <code>%s</code> or <code>{number}</code> to fill in the equation number (see <a class="reference internal" href="cross-references.html"><span class="doc">Cross-references</span></a>).
+Note that <code>{name}</code> does not work for equations as there is no text content to fill in.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{math}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:label: my_label</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">w_{t+1} = (1 + r_{t+1}) s(w_t) + y_{t+1}</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"> <span class="hl-meta hl-paragraph hl-list hl-markdown">Reference using <span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>eq<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>: {eq}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>my_label<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> Reference using <span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>numref<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>: {numref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>my_label<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> Reference using <span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>%s<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span> <span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>numref<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>: {numref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>Eq. %s &lt;my_label&gt;<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> Reference using <span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>{number}<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span> in <span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>numref<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>: {numref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>Equation {number} &lt;my_label&gt;<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="math notranslate nohighlight" id="equation-my-label">
+<span class="eqno">(4)<a class="headerlink" href="#equation-my-label" title="Permalink to this equation">¶</a></span><math display="block"><semantics><mrow><msub><mi>w</mi><mrow><mi>t</mi><mo lspace="0" rspace="0">+</mo><mn>1</mn></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>r</mi><mrow><mi>t</mi><mo lspace="0" rspace="0">+</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mi>s</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>y</mi><mrow><mi>t</mi><mo lspace="0" rspace="0">+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">w_{t+1} = (1 + r_{t+1}) s(w_t) + y_{t+1}</annotation></semantics></math>
+</div>
+<ul>
+<li><p>Reference using <code>eq</code>: <a class="reference internal" href="math.html#equation-my-label"><span class="eqno">(4)</span></a></p>
+</li>
+<li><p>Reference using <code>numref</code>: <a href="#" class="broken-link">my_label</a></p>
+</li>
+<li><p>Reference using <code>%s</code> <code>numref</code>: <a href="#" class="broken-link">Eq. %s</a></p>
+</li>
+<li><p>Reference using <code>{number}</code> in <code>numref</code>: <a href="#" class="broken-link">Equation {number}</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>If you are using Jupyter Book or Sphinx, there are the following limitations:
+(1) the <code>label</code> analysis of the source is not yet implemented;
+(2) you can not reference equations using the {myst:role}`numref` role; and
+(3) labels must not have spaces or start with a number (this is good practice anyways!).</p>
+</div>
+</details>
+<h2 id="customizing-numbering">Customizing Numbering</h2>
+<p>To change the reference format for math, you can use the frontmatter under the <code>numbering</code> field <a class="reference internal" href="cross-references.html#numbering">see numbering</a>.
+To override numbering for a specific equation you can use the {myst:directive}`math.enumerated` option on the math directive.</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{math}</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:enumerated: false</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Ax = b</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<h2 id="math-macros">Math Macros</h2>
+<p>Macros allow you to create reusable math components that can simplify the writing of a document.
+These macros can be defined for a single document through the frontmatter, or shared in project frontmatter.
+These macros are used throughout HTML and <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> exports and are written declaratively so that they can be easily parsed. Macros are the same as <code>\newcommand</code> or <code>\renewcommand</code> in <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span>, and use the <code>math</code> object in the frontmatter.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-meta hl-separator hl-thematic-break hl-markdown"><span class="hl-punctuation hl-definition hl-thematic-break hl-markdown">---</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-1 hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">#</span> </span><span class="hl-markup hl-heading hl-1 hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">Math frontmatter:</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">math:</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">  # Note the &#39;single quotes&#39;</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">  &#39;\dobs&#39;: &#39;\mathbf{d}<span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">_</span>\text{obs}&#39;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-italic hl-markdown">  &#39;\dpred&#39;: &#39;\mathbf{d}<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">_</span></span>\text{pred}\left( #1 \right)&#39;</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">  &#39;\mref&#39;: &#39;\mathbf{m}<span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">_</span>\text{ref}&#39;</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-italic hl-markdown">---</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-italic hl-markdown"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">The residual is the predicted data for the model, $\dpred{m}$, minus the observed data, $\dobs$. You can also calculate the predicted data for the reference model $\dpred{\mref}$.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<hr />
+<p class="rubric" id="math-frontmatter">Math frontmatter:</p>
+<p>math:</p>
+<p class="rubric" id="note-the-single-quotes">Note the ‘single quotes’</p>
+<a id="dobs-mathbfdtextobsdpred-mathbfdtextpredleft-1-rightmref-mathbfm_textref"></a>
+<p class="rubric" id="dobs-mathbf-d-text-obs-dpred-mathbf-d-text-pred-left-1-right-mref-mathbf-m-text-ref">‘\dobs’: ‘\mathbf{d}<em>\text{obs}’ ‘\dpred’: ‘\mathbf{d}</em>\text{pred}\left( #1 \right)’ ‘\mref’: ‘\mathbf{m}_\text{ref}’</p>
+<p>The residual is the predicted data for the model, <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\dpred&quot;."><code>\dpred{m}</code></span></span>, minus the observed data, <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\dobs&quot;."><code>\dobs</code></span></span>. You can also calculate the predicted data for the reference model <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\dpred&quot;."><code>\dpred{\mref}</code></span></span>.</p>
+</div>
+</div>
+<p>The <code>math</code> macros are parsed as <code>yaml</code> in the frontmatter and can easily be shared or inherited through project to page frontmatter. These are also inserted into any <span class="math notranslate nohighlight"><span class="math-error" title="0: Unknown command &quot;\LaTeX&quot;."><code>\LaTeX</code></span></span> outputs for creating professional PDF documents.</p>
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<p>When using the YAML syntax for the <code>math</code> macros, use <strong>single quotes</strong> around the strings. The single quote yaml syntax means you do not have to text-escape the strings, otherwise backslashes <code>\f</code>, <code>\n</code>, <code>\b</code>, <code>\r</code>, <code>\t</code> and other symbols have to be escaped which is difficult to remember and leads to all sorts of strange errors.</p>
+</div>
+<p>The <code>key</code> is the command that you are defining, in the demo above <code>\dobs</code>, <code>\dpred</code>, and <code>\mref</code>; the command should include the leading <code>\</code>. The value of the entry should be the macro definition. If the definition contains <code>#1</code> then there will be one required argument for the macro that should be supplied in braces when you use it (e.g. <code>\dpred{m}</code>). The macros can be nested as in the example where <code>\dpred{\mref}</code> uses two macros.</p>
+<p>In the macro in the example above, <code>\mathbf{d}_\text{pred}\left( #1 \right)</code>, the <code>#1</code> is the first and only required argument, and is placed in between left and right brackets. The numbering for arguments starts at one, and other arguments can be added with <code>#2</code>, <code>#3</code>, etc. and then input in a command using <code>\command{arg1}{arg2}</code>.</p>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>In the future the information collected in the math macro will expand to include alt text, color, or interaction information (e.g. hover, substitution) to improve accessibility and interactivity.</p>
+</div>
+<a id="typst-math"></a>
+<h3 id="typst-specific-math-content">Typst-specific Math Content</h3>
+<p>When exporting to Typst format, you can provide Typst-specific math content using the <code>typst</code> option. This allows you to use native Typst syntax instead of relying on <a href="https://github.com/continuous-foundation/tex-to-typst"><code>tex-to-typst</code></a> conversion, which may give incorrect results.</p>
+<p>Example with typst argument in a math block:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{math}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:typst: root(3, x)</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">\sqrt[3]{x}</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="math notranslate nohighlight">
+<math display="block"><semantics><mroot><mi>x</mi><mn>3</mn></mroot><annotation encoding="application/x-tex">\sqrt[3]{x}</annotation></semantics></math>
+</div>
+</div>
+</div>
+<p>When the <code>typst</code> option is provided, it will be used directly in Typst output instead of converting the LaTeX content.</p>
+<p>For inline math, you can also use the <code>typst</code> option with the math role:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{math typst=&quot;typst&quot;}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>latex<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>{math typst=“typst”}<code>latex</code></p>
+</div>
+</div>
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<p>Improve the Math Conversion
+If your LaTeX math does not convert automatically to typst, please open an <a href="https://github.com/continuous-foundation/tex-to-typst/issues/new">issue here</a>.</p>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="figures.html">&larr; Images, Figures and Videos</a>
+        <a class="next" href="tables.html">Tables &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

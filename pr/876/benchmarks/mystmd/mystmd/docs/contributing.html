@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contribution Guide — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 current has-children">
+            <a href="contributing.html">Contribution Guide</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Contribution Guide"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="contributing.html#developer-guide">Developer guide</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contributing.html#our-team-compass">Our team compass</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contributing.html#code-of-conduct">Code of conduct</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contributing.html#ai-policy">AI policy</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contributing.html#where-we-work">Where we work</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contributing.html#what-should-i-work-on">What should I work on?</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contributing.html#where-we-communicate">Where we communicate</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contributing.html#relevant-github-repositories">Relevant GitHub repositories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contributing.html#contribution-workflow">Contribution workflow</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contributing.html#how-our-team-is-structured">How our team is structured</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="contributing.html#how-we-make-decisions">How we make decisions</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="background.html">&larr; History and background</a>
+        <a class="next" href="developer.html">Developer Guide &rarr;</a>
+      </nav>
+      
+      <h1 id="contribution-guide">Contribution Guide</h1>
+<p>This page contains pointers and links to help you contribute to this project.</p>
+<h2 id="developer-guide">Developer guide</h2>
+<p>Technical detail about project architecture and contributing code is given in the <a class="reference internal" href="developer.html">developer guide</a></p>
+<h2 id="our-team-compass">Our team compass</h2>
+<p>The <a href="https://compass.jupyterbook.org">Jupyter Book Team Compass</a> is a source of truth for our team structure and policy.
+It also has a lot of information about how to contribute.</p>
+<h2 id="code-of-conduct">Code of conduct</h2>
+<p>We expect all contributors to this project to <a href="https://compass.jupyterbook.org/code-of-conduct">Code of Conduct</a>.</p>
+<h2 id="ai-policy">AI policy</h2>
+<p>It is important for us that contributions are correct, that the author
+understands their submission, and to prioritize human interactions in
+GitHub communications.  With this in mind, please:</p>
+<ul>
+<li><p>Follow our <a class="reference internal" href="#contributing-workflow">contribution workflow</a> especially if you’re using an LLM to generate code.</p>
+</li>
+<li><p>Carefully review (with your own eyes) and test any LLM-generated code before submitting.</p>
+</li>
+<li><p>Write PR descriptions by hand (fine to use some AI text below yours, if clearly delineated, or to use an LLM for a grammar check).</p>
+</li>
+<li><p>Respond to questions in person (do not paste LLM feedback).</p>
+</li>
+<li><p>Disclose the tool used. This is not punitive (some team members use LLMs too): it better informs the review process.</p>
+</li>
+</ul>
+<p>As a rule of thumb: the more effort and thoughtfulness you put into your contribution, the more likely maintainers are to review, discuss, and iterate.</p>
+<h2 id="where-we-work">Where we work</h2>
+<p>We do most of our work in GitHub repositories in <a href="https://github.com/jupyter-book">the <code>jupyter-book/</code> GitHub organization</a>.</p>
+<h2 id="what-should-i-work-on">What should I work on?</h2>
+<p>Our <a href="https://github.com/orgs/jupyter-book/projects/1/views/1">roadmap</a> provides a big picture overview of project initiatives.
+<a href="https://github.com/orgs/jupyter-book/projects/1/views/7">Current priorities</a> track work items that we would like to complete soon.
+You will see these divided into two lists: “Priority” items (important and urgent) and “Side Quest” items (important, not urgent).
+If you are unsure what to work on, we recommend you pick an item from one of these two lists.
+These items are most likely to get an enthusiastic response, and will likely be reviewed quickly.</p>
+<h2 id="where-we-communicate">Where we communicate</h2>
+<ul>
+<li><p>For chat and real-time conversations: <a href="https://discord.mystmd.org">The MyST community Discord server</a>.</p>
+</li>
+<li><p>For discussions around work and development: Issues in the <code>mystmd</code> repositories.</p>
+</li>
+<li><p>For general discussions and questions: <a href="https://github.com/jupyter-book/mystmd/discussions">the <code>mystmd</code> community forum</a>.</p>
+</li>
+</ul>
+<h2 id="relevant-github-repositories">Relevant GitHub repositories</h2>
+<p>The <code>mystmd</code> project covers a <em>subset</em> of the <a href="https://github.com/jupyter-book"><code>jupyter-book/</code> GitHub organization</a>.
+It focuses on the JavaScript-based MyST Markdown engine and ecosystem, as well as the markdown syntax that MyST uses.</p>
+<p>Below is a list of relevant repositories and a brief description of each.</p>
+<ul>
+<li><p><a href="https://github.com/jupyter-book/mystmd">mystmd</a>: The MyST document engine and functionality not related to specific renderers.</p>
+</li>
+<li><p><a href="https://github.com/jupyter-book/myst-theme">myst-theme</a>: The web components and themes that are used for either the book or article themes for MyST.</p>
+</li>
+<li><p><a href="https://github.com/jupyter-book/myst-spec">myst-spec</a>: Questions about the markdown syntax for MyST and standardization efforts for MyST functionality.</p>
+</li>
+<li><p><a href="https://github.com/jupyter-book/jupyterlab-myst">jupyterlab-myst</a>: Questions about the JupyterLab extension for MyST.</p>
+</li>
+<li><p><a href="https://github.com/myst-templates">MyST Templates</a>: Repositories that contain templates for rendering MyST documents into various outputs like LaTeX, JATS, Typst, and Docx.</p>
+</li>
+</ul>
+<blockquote>
+<p>[!NOTE]
+There are many repositories with similar functionality in the <code>executablebooks/</code> organization. Many of these are based around the <a href="https://www.sphinx-doc.org">Sphinx documentation ecosystem</a>. For example, the <a href="https://github.com/executablebooks/myst-nb">MyST-NB repository</a> is a Sphinx extension for Jupyter notebooks, and the <a href="https://github.com/executablebooks/myst-parser">MyST Parser repository</a> is a MyST markdown parser for Sphinx.</p>
+</blockquote>
+<a id="contributing-workflow"></a>
+<h2 id="contribution-workflow">Contribution workflow</h2>
+<p>Generally speaking, our contribution workflow looks something like this:</p>
+<ul>
+<li><p><strong>Conduct free-form conversation and brainstorming in our forum</strong>. We have <a href="https://github.com/jupyter-book/mystmd/discussions">a community forum</a> for general discussion that does not necessarily require a change to our code or documentation. If you have a specific enhancement or bug you would like to propose for resolution, see the next steps.</p>
+</li>
+<li><p><strong>Search open issues to see if your idea is already discussed</strong>. Use <a href="https://github.com/search?q=org:jupyter-book%20&amp;type=code">a GitHub search in the <code>jupyter-book/</code> organization</a> to see if you should add to an existing issue or create a new one. If you don’t think an issue exists that covers your idea or bug, go ahead and open one.</p>
+</li>
+<li><p><strong>Discuss and propose changes in issues</strong>. Issues are a way for us to agree on a problem to solve, and align on a way to solve it. They should invite broad feedback and be as explicit as possible when making formal proposals.</p>
+</li>
+<li><p><strong>Make a pull request to implement an idea</strong>. We use Pull Requests to formally propose changes to our code or documentation. These generally point to an issue and ideally will close it.</p>
+</li>
+<li><p><strong>Iterate on the pull request and merge</strong>. Pull Requests should have discussion and feedback from at least one core team member, and ideally from many. Once the PR is ready to merge, a core team member may decide to do so. See <a href="https://compass.jupyterbook.org/team">our decision-making guide for formal details</a>.</p>
+</li>
+</ul>
+<p>This describes the high-level process that is usually followed.
+In practice, we recommend attempting a contribution to get a feel for how it works in practice.</p>
+<h2 id="how-our-team-is-structured">How our team is structured</h2>
+<p>Our <a href="https://compass.jupyterbook.org/team">Team page</a> lists all of the teams in the <code>jupyter-book/</code> organization and their members.
+In addition, <a href="https://compass.jupyterbook.org/team">our Governance page</a> describes the responsibilities and authority that team members have.</p>
+<h2 id="how-we-make-decisions">How we make decisions</h2>
+<p>Our <a href="https://compass.jupyterbook.org/team">governance page</a> describes our formal decision-making processes.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="background.html">&larr; History and background</a>
+        <a class="next" href="developer.html">Developer Guide &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
