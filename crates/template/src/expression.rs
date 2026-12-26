@@ -2,6 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use minijinja::value::ValueKind;
 use minijinja::{Environment, Value};
 
 use crate::error::TemplateErrorKind;
@@ -47,6 +48,40 @@ impl TemplateValue {
     pub fn mapping(pairs: Vec<(Self, Self)>) -> Self {
         let pairs = pairs.into_iter().map(|(key, value)| (key.0, value.0));
         Self(Value::from_pairs(pairs))
+    }
+
+    /// Whether it is Python's `None`.
+    #[must_use]
+    pub fn is_none(&self) -> bool {
+        self.0.is_none()
+    }
+
+    /// The text it is, or `None` when it is something else.
+    #[must_use]
+    pub fn as_text(&self) -> Option<&str> {
+        self.0.as_str()
+    }
+
+    /// The items of the list it is, or `None` when it is something else.
+    #[must_use]
+    pub fn items(&self) -> Option<Vec<Self>> {
+        let is_list = self.0.kind() == ValueKind::Seq;
+        is_list.then(|| self.0.try_iter().into_iter().flatten().map(Self).collect())
+    }
+
+    /// The keys and values of the mapping it is, or `None` when it is something
+    /// else.
+    #[must_use]
+    pub fn pairs(&self) -> Option<Vec<(Self, Self)>> {
+        if self.0.kind() != ValueKind::Map {
+            return None;
+        }
+        let keys = self.0.try_iter().into_iter().flatten();
+        let pairs = keys.map(|key| {
+            let value = self.0.get_item(&key).unwrap_or_default();
+            (Self(key), Self(value))
+        });
+        Some(pairs.collect())
     }
 }
 
@@ -265,6 +300,25 @@ mod tests {
         };
         let values = values.map(|(name, value)| (name.to_string(), value));
         ExpressionEvaluator::new(&values.into(), &page)
+    }
+
+    #[test]
+    fn test_a_value_gives_back_what_it_was_made_of() {
+        // Given
+        let (one, two) = (TemplateValue::from("1"), TemplateValue::from("2"));
+        let list = TemplateValue::list(vec![one.clone(), two.clone()]);
+        let mapping = TemplateValue::mapping(vec![(one.clone(), two.clone())]);
+
+        // When / Then
+        assert_eq!(one.as_text(), Some("1"));
+        assert_eq!(list.items(), Some(vec![one.clone(), two.clone()]));
+        assert_eq!(mapping.pairs(), Some(vec![(one.clone(), two)]));
+        assert!(TemplateValue::none().is_none() && !one.is_none());
+        assert_eq!((list.as_text(), list.pairs()), (None, None));
+        assert_eq!(
+            (mapping.items(), one.items(), one.pairs()),
+            (None, None, None)
+        );
     }
 
     #[test]

@@ -62,7 +62,8 @@ fn lowered(text: String, refusal: &RoleRefusal, span: Option<Span>) -> InlineNod
         | RoleRefusal::UnclosedStartString(_)
         | RoleRefusal::FootnoteReference
         | RoleRefusal::ImageWithoutAddress
-        | RoleRefusal::LinkTotalExceeded => InlineNode::Text(text),
+        | RoleRefusal::LinkTotalExceeded
+        | RoleRefusal::RefusedAddress => InlineNode::Text(text),
         RoleRefusal::IndexEntry { title, .. } => InlineNode::IndexReference {
             title: title.clone(),
             entries: Vec::new(),
@@ -163,6 +164,11 @@ pub(crate) fn refusal_diagnostic(
              this one is shown as written",
             span,
         ),
+        RoleRefusal::RefusedAddress => Diagnostic::at(
+            DiagnosticCode::LinkRefusedDestination,
+            REFUSED_ADDRESS,
+            span,
+        ),
     }
 }
 
@@ -171,6 +177,10 @@ pub(crate) fn refusal_diagnostic(
 fn written_role<'s>(source: &'s str, name: &'s str) -> &'s str {
     source.split_once('`').map_or(name, |(role, _)| role)
 }
+
+/// What a link is reported with that would lead where none may.
+pub(crate) const REFUSED_ADDRESS: &str = "no link may lead to a script, a local file or a page \
+                                          made of data; shown as written";
 
 /// What a footnote and a reference to one are reported with.
 pub(crate) const UNSUPPORTED_FOOTNOTE: &str =

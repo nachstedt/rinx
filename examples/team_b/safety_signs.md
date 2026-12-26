@@ -1,6 +1,14 @@
 ---
 myst:
   enable_extensions: [attrs_block, attrs_inline, colon_fence, deflist, html_admonition, html_image]
+  links_external_new_tab: true
+  url_schemes:
+    https: null
+    law: "https://example.org/laws/{{path}}#{{fragment}}"
+    sign:
+      url: https://example.org/signs/{{path}}?colour={{query}}
+      title: Sign {{path}}
+      classes: [sign]
 ---
 
 # Safety signs
@@ -17,12 +25,17 @@ and classes, also [one with *markup* in it]{.note .wide}, and code a language:
 A link may be more than its address:
 
 - [The regulations](https://example.org/rules){.official title="In force since May"
-  target=_blank rel="noopener"} open in a tab of their own,
+  target=_self rel="noopener"} open in the same tab,
 - <https://example.org>{title="The authority"} has a title,
 - [the list of machines](machines.csv){.download} has a class.
 
 With the class `external`, a link leads to its address as written, whatever that names
 here: [the first page](index.html){.external}.
+
+This page sets `links_external_new_tab`, so all other addresses open in a tab of their
+own. Its `url_schemes` make short addresses of long ones: [the law on
+machines](law:machines#section-3) leads to the page of the law, and <sign:P010?red>
+shows the title that all signs have, as does [](sign:W001?yellow).
 
 So may an image: ![The machines](snippets/machines.svg){#machine-plan width="60%"
 align=center title="Every machine has a red button"}

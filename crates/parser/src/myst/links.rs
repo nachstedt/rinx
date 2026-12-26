@@ -4,91 +4,20 @@
 //! what stands for a page, a file or a label is not looked up here.
 
 use rinx_ast::{
-    AdvisoryTitle, AssetUri, Diagnostic, DiagnosticCode, FragmentedPath, HyperlinkTarget,
-    ImageAlign, ImageOptions, InlineNode, InventoryFilter, Length, LengthOrPercentage, LinkAddress,
-    LinkAttributes, MarkdownLink, MarkdownTarget, RoleRefusal, Span, TokenKind, TokenModifiers,
-    inline_nodes, inline_plain_text,
+    AdvisoryTitle, AssetUri, Diagnostic, DiagnosticCode, HyperlinkTarget, ImageAlign, ImageOptions,
+    InlineNode, Length, LengthOrPercentage, LinkAddress, LinkAttributes, MarkdownLink,
+    MarkdownTarget, RoleRefusal, Span, TokenKind, TokenModifiers, inline_nodes, inline_plain_text,
 };
 use rinx_markdown::{
     Autolink, Link, LinkTarget, ZeroBasedSpan, normalize_link, normalize_link_text,
 };
 
+use super::address_parts::AddressParts;
 use super::attributes::Attributes;
+use super::destination::{Destination, project_target};
 use super::inlines::{InlineText, Lowered};
-use crate::blocks::refusal_diagnostic;
-
-/// The schemes of the addresses that `[text](address)` leads to as written:
-/// MyST-Parser's default `url_schemes`. As there, their case counts.
-const URL_SCHEMES: [&str; 4] = ["http", "https", "mailto", "ftp"];
-
-/// Whether `destination` starts with one of [`URL_SCHEMES`].
-fn has_url_scheme(destination: &str) -> bool {
-    destination
-        .split_once(':')
-        .is_some_and(|(scheme, _)| URL_SCHEMES.contains(&scheme))
-}
-
-/// Where the destination of a link leads.
-#[derive(Debug, PartialEq, Eq)]
-enum Destination {
-    /// To an address, whatever the project has.
-    Address(LinkAddress),
-    /// To something that the index has to find.
-    Project(MarkdownTarget),
-}
-
-impl Destination {
-    /// The address `destination`. One that no link may lead to names a path,
-    /// which nothing has: it is reported as such, and linked nowhere.
-    fn address(destination: &str) -> Self {
-        LinkAddress::new(&normalize_link(destination)).map_or_else(
-            || Self::Project(MarkdownTarget::Path(FragmentedPath::new(destination))),
-            Self::Address,
-        )
-    }
-}
-
-/// What `destination` names in this project or in an inventory, or `None` for
-/// an address to be linked as written, by MyST-Parser's order (`render_link`).
-///
-/// `is_autolink` is whether it stands for itself, mostly in angle brackets, where an unknown
-/// scheme makes it an address: `<tel:123>`.
-fn project_target(destination: &str, is_autolink: bool) -> Option<MarkdownTarget> {
-    if !destination.starts_with('#') && has_url_scheme(destination) {
-        return None;
-    }
-    let destination = readable(destination);
-    if let Some(name) = destination.strip_prefix('#') {
-        return Some(MarkdownTarget::Name(name.to_string()));
-    }
-    let target = match destination.split_once(':') {
-        Some(("inv", filter)) => {
-            let (parts, name) = filter.split_once('#').unwrap_or((filter, ""));
-            MarkdownTarget::Inventory(InventoryFilter::new(parts, name))
-        }
-        Some(("path", path)) => MarkdownTarget::File(path.to_string()),
-        Some(("project", path)) => path.strip_prefix('#').map_or_else(
-            || MarkdownTarget::Document(FragmentedPath::new(path)),
-            |name| MarkdownTarget::Name(name.to_string()),
-        ),
-        _ if is_autolink => return None,
-        _ => MarkdownTarget::Path(FragmentedPath::new(&destination)),
-    };
-    Some(target)
-}
-
-/// `destination` with its percent-encoding undone, as the names of pages and
-/// labels are written — but not where that would make it one no link may lead
-/// to, `java%73cript:`.
-fn readable(destination: &str) -> String {
-    let normalized = normalize_link(destination);
-    let readable = normalize_link_text(&normalized);
-    if LinkAddress::new(&readable).is_some() {
-        readable
-    } else {
-        normalized
-    }
-}
+use crate::blocks::{REFUSED_ADDRESS, refusal_diagnostic};
+use crate::parser_config::{AddressConversion, AddressTab};
 
 /// The report of a destination written at `span` that no link may lead to.
 ///
@@ -97,10 +26,19 @@ fn readable(destination: &str) -> String {
 pub(super) fn refused_destination(span: Option<Span>) -> Diagnostic {
     Diagnostic::at(
         DiagnosticCode::LinkRefusedDestination,
-        "no link may lead to a script, a local file or a page made of data; \
-         shown as written",
+        REFUSED_ADDRESS,
         span,
     )
+}
+
+/// What a link shows besides where it leads.
+struct Shown<'a> {
+    /// Its text, with none for an autolink into the project.
+    text: Vec<InlineNode>,
+    /// Whether it is an autolink, whose text is its destination.
+    is_autolink: bool,
+    title: Option<AdvisoryTitle>,
+    attributes: Attributes<'a>,
 }
 
 impl InlineText<'_> {
@@ -112,23 +50,13 @@ impl InlineText<'_> {
         }
         self.record_destination(&link.target);
         self.attributed(&link.attributes, |mut attributes| {
-            let text = self.nodes(&link.content);
-            let title = title(&mut attributes, || advisory_title(&link.target));
-            let destination = self.destination(link.target.destination(), false, &attributes);
-            Lowered::Node(match destination {
-                Destination::Project(target) => {
-                    self.markdown_link(target, text, title, attributes, written)
-                }
-                Destination::Address(uri) => InlineNode::Hyperlink {
-                    text,
-                    target: HyperlinkTarget::Uri {
-                        uri,
-                        title,
-                        attributes: address_attributes(attributes),
-                    },
-                    span: self.span(written),
-                },
-            })
+            let shown = Shown {
+                text: self.nodes(&link.content),
+                is_autolink: false,
+                title: title(&mut attributes, || advisory_title(&link.target)),
+                attributes,
+            };
+            Lowered::Node(self.link_to(link.target.destination(), shown, written))
         })
     }
 
@@ -136,58 +64,155 @@ impl InlineText<'_> {
     /// no text of its own, so it shows the title of what it reaches.
     pub(super) fn autolink(&self, autolink: &Autolink, written: ZeroBasedSpan) -> Lowered<'static> {
         self.attributed(&autolink.attributes, |mut attributes| {
-            let title = title(&mut attributes, || None);
-            let destination = self.destination(&autolink.destination(), true, &attributes);
-            Lowered::Node(match destination {
-                Destination::Project(target) => {
-                    self.markdown_link(target, Vec::new(), title, attributes, written)
-                }
-                Destination::Address(uri) => InlineNode::Hyperlink {
-                    text: vec![InlineNode::Text(autolink.text().into_owned())],
-                    target: HyperlinkTarget::Autolink {
-                        uri,
-                        title,
-                        attributes: address_attributes(attributes),
-                    },
-                    span: self.span(written),
-                },
-            })
+            let shown = Shown {
+                text: vec![InlineNode::Text(autolink.text().into_owned())],
+                is_autolink: true,
+                title: title(&mut attributes, || None),
+                attributes,
+            };
+            Lowered::Node(self.link_to(&autolink.destination(), shown, written))
         })
     }
 
-    /// Where `destination` leads: to its [`project_target`], unless the library
-    /// says that every link leads to its address as written, or the class
-    /// `external` among `attributes` does of this one.
+    /// The link to `destination` written at `written`, which has what `shown`
+    /// says.
+    fn link_to(
+        &self,
+        destination: &str,
+        mut shown: Shown<'_>,
+        written: ZeroBasedSpan,
+    ) -> InlineNode {
+        match self.destination(destination, shown.is_autolink, &shown.attributes) {
+            Destination::Project(target) => {
+                if shown.is_autolink {
+                    shown.text.clear();
+                }
+                self.markdown_link(target, shown, written)
+            }
+            Destination::Address(uri) => self.hyperlink(uri, &[], shown, written),
+            Destination::Converted(conversion) => {
+                match self.converted(conversion, destination, &mut shown) {
+                    Ok(uri) => self.hyperlink(uri, &conversion.classes, shown, written),
+                    Err(refusal) => self.refused(written, refusal),
+                }
+            }
+        }
+    }
+
+    /// Where `destination` leads: to its [`project_target`], unless it has one of
+    /// the schemes of an address, or the library says that every link leads to its
+    /// address as written, or the class `external` among `attributes` does of this
+    /// one.
     fn destination(
         &self,
         destination: &str,
         is_autolink: bool,
         attributes: &Attributes<'_>,
-    ) -> Destination {
-        let is_external = self.ctx.myst_config().all_links_external
-            || attributes.classes.iter().any(|class| class == "external");
-        let target = (!is_external).then(|| project_target(destination, is_autolink));
-        target
-            .flatten()
+    ) -> Destination<'_> {
+        let config = self.ctx.myst_config();
+        let is_external =
+            config.all_links_external || attributes.classes.iter().any(|class| class == "external");
+        if is_external {
+            return Destination::address(destination);
+        }
+        // `#` is in no scheme, so `#https://a.org` has none.
+        match config.url_schemes.conversion(destination) {
+            Some(conversion) if *conversion == AddressConversion::default() => {
+                return Destination::address(destination);
+            }
+            Some(conversion) => return Destination::Converted(conversion),
+            None => {}
+        }
+        project_target(destination, is_autolink)
             .map(|target| self.ctx.markdown_inclusion().link_target(target))
             .map_or_else(|| Destination::address(destination), Destination::Project)
+    }
+
+    /// The address that `conversion` makes of `destination`. What it says to show
+    /// replaces the text of `shown` if that is not the author's own.
+    ///
+    /// Its templates may take in the destination any number of times, so what
+    /// they give is counted before it is made.
+    fn converted(
+        &self,
+        conversion: &AddressConversion,
+        destination: &str,
+        shown: &mut Shown<'_>,
+    ) -> Result<LinkAddress, RoleRefusal> {
+        let destination = normalize_link_text(&normalize_link(destination));
+        let parts = AddressParts::of(&destination);
+        let fill = |template: &Option<String>| {
+            let Some(template) = template else {
+                return Ok(None);
+            };
+            let is_affordable = self.state.spend_on_path(template.len())
+                && self
+                    .state
+                    .spend_on_path(parts.fill(template).map(str::len).sum());
+            is_affordable
+                .then(|| Some(parts.fill(template).collect::<String>()))
+                .ok_or(RoleRefusal::LinkTotalExceeded)
+        };
+        if !self.state.spend_on_path(conversion.length_of_classes) {
+            return Err(RoleRefusal::LinkTotalExceeded);
+        }
+        let url = fill(&conversion.url)?;
+        let url = normalize_link(url.as_deref().unwrap_or(&destination));
+        let uri = LinkAddress::new(&url).ok_or(RoleRefusal::RefusedAddress)?;
+        if (shown.is_autolink || shown.text.is_empty())
+            && let Some(text) = fill(&conversion.title)?
+        {
+            shown.text = vec![InlineNode::Text(text)];
+            shown.is_autolink = false;
+        }
+        Ok(uri)
+    }
+
+    /// The link to the address `uri` written at `written`, with `classes` besides
+    /// its own.
+    fn hyperlink(
+        &self,
+        uri: LinkAddress,
+        classes: &[String],
+        shown: Shown<'_>,
+        written: ZeroBasedSpan,
+    ) -> InlineNode {
+        let title = shown.title;
+        let tab = self.ctx.myst_config().address_tab;
+        let attributes = address_attributes(shown.attributes, classes, tab);
+        InlineNode::Hyperlink {
+            text: shown.text,
+            target: if shown.is_autolink {
+                HyperlinkTarget::Autolink {
+                    uri,
+                    title,
+                    attributes,
+                }
+            } else {
+                HyperlinkTarget::Uri {
+                    uri,
+                    title,
+                    attributes,
+                }
+            },
+            span: self.span(written),
+        }
     }
 
     /// The link to `target` written at `written`.
     fn markdown_link(
         &self,
         target: MarkdownTarget,
-        text: Vec<InlineNode>,
-        title: Option<AdvisoryTitle>,
-        mut attributes: Attributes<'_>,
+        shown: Shown<'_>,
         written: ZeroBasedSpan,
     ) -> InlineNode {
+        let mut attributes = shown.attributes;
         let classes = std::mem::take(&mut attributes.classes);
         attributes.finish("a link into the project");
         InlineNode::MarkdownLink(Box::new(MarkdownLink {
-            text,
+            text: shown.text,
             target,
-            title,
+            title: shown.title,
             classes,
             span: self.span(written),
         }))
@@ -331,14 +356,26 @@ fn title(
         .map_or_else(written, |title| AdvisoryTitle::new(title.value.as_str()))
 }
 
-/// What `attributes` say of a link to an address.
-fn address_attributes(mut attributes: Attributes<'_>) -> Option<Box<LinkAttributes>> {
-    let mut value = |name| Some(attributes.take(&[name])?.value.clone());
-    let (target, rel) = (value("target"), value("rel"));
-    let classes = std::mem::take(&mut attributes.classes);
+/// What `attributes` say of a link to an address, which also has `classes` and is
+/// opened in `tab` unless they say otherwise.
+fn address_attributes(
+    mut attributes: Attributes<'_>,
+    classes: &[String],
+    tab: AddressTab,
+) -> Option<Box<LinkAttributes>> {
+    let mut value = |name, of_new_tab: &str| {
+        let written = attributes
+            .take(&[name])
+            .map(|written| written.value.clone());
+        written.or_else(|| (tab == AddressTab::New).then(|| of_new_tab.to_string()))
+    };
+    let target = value("target", "_blank");
+    let rel = value("rel", "noreferrer noopener");
+    let mut own = std::mem::take(&mut attributes.classes);
     attributes.finish("a link");
+    own.extend_from_slice(classes);
     let own = LinkAttributes {
-        classes,
+        classes: own,
         target,
         rel,
     };
@@ -357,7 +394,7 @@ mod tests {
     use super::*;
     use crate::myst::test_support::{extended_inlines, inlines, reported, text};
     use crate::{ParseCtx, load_parser_config, parse};
-    use rinx_ast::Node;
+    use rinx_ast::{FragmentedPath, Node};
 
     /// The hyperlink to `uri` showing `content`, without its place.
     fn hyperlink(content: Vec<InlineNode>, uri: &str, title: Option<&str>) -> InlineNode {
@@ -392,18 +429,6 @@ mod tests {
     }
 
     #[test]
-    fn test_has_url_scheme_compares_what_stands_before_the_first_colon() {
-        // Given
-        let destinations = ["https://e.org", "HTTPS://e.org", "https", "a:https:", ""];
-
-        // When / Then
-        assert_eq!(
-            destinations.map(has_url_scheme),
-            [true, false, false, false, false]
-        );
-    }
-
-    #[test]
     fn test_an_address_makes_a_hyperlink() {
         // Given / When / Then
         assert_eq!(
@@ -426,52 +451,6 @@ mod tests {
                 hyperlink(vec![text("b")], "ftp://e.org", Some("t"))
             ]
         );
-    }
-
-    #[test]
-    fn test_project_target_tells_what_a_destination_names() {
-        // Given
-        let name = |name: &str| Some(MarkdownTarget::Name(name.to_string()));
-        let document = |path| Some(MarkdownTarget::Document(FragmentedPath::new(path)));
-        let path = |path| Some(MarkdownTarget::Path(FragmentedPath::new(path)));
-        let file = |path: &str| Some(MarkdownTarget::File(path.to_string()));
-        let listing =
-            |parts, name| Some(MarkdownTarget::Inventory(InventoryFilter::new(parts, name)));
-        let cases = [
-            ("https://e.org#a", None),
-            ("#https://e.org", name("https://e.org")),
-            ("#", name("")),
-            ("#a%20b#c", name("a b#c")),
-            ("#ü", name("ü")),
-            ("project:#a", name("a")),
-            ("project:a.md", document("a.md")),
-            ("project:a.md#b", document("a.md#b")),
-            ("path:a%20b.txt#c", file("a b.txt#c")),
-            ("inv:#a", listing("", "a")),
-            ("inv:key:py:function#a.*", listing("key:py:function", "a.*")),
-            ("inv:key", listing("key", "")),
-            ("a.md#b", path("a.md#b")),
-            ("", path("")),
-            ("HTTPS://e.org", path("HTTPS://e.org")),
-            ("tel:123", path("tel:123")),
-        ];
-
-        // When / Then
-        for (destination, target) in cases {
-            assert_eq!(project_target(destination, false), target, "{destination}");
-        }
-    }
-
-    #[test]
-    fn test_project_target_takes_an_unknown_scheme_in_an_autolink_for_an_address() {
-        // Given
-        let cases = [("tel:123", false), ("inv:#a", true), ("project:#a", true)];
-
-        // When / Then
-        for (destination, is_target) in cases {
-            let target = project_target(destination, true);
-            assert_eq!(target.is_some(), is_target, "{destination}");
-        }
     }
 
     #[test]
@@ -516,22 +495,6 @@ mod tests {
 
             // Then
             assert_eq!(is_link, LinkAddress::new(written).is_some(), "{written}");
-        }
-    }
-
-    #[test]
-    fn test_readable_keeps_an_encoding_that_hides_a_script() {
-        // Given
-        let cases = [
-            ("a%20b", "a b"),
-            ("a b", "a b"),
-            ("%C3%BC", "ü"),
-            ("java%73cript:x", "java%73cript:x"),
-        ];
-
-        // When / Then
-        for (destination, expected) in cases {
-            assert_eq!(readable(destination), expected);
         }
     }
 

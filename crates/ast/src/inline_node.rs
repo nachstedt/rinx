@@ -74,6 +74,9 @@ pub enum RoleRefusal {
     /// A Markdown link or image that repeats more of its definition than may be
     /// added to a document, lowered to its source text.
     LinkTotalExceeded,
+    /// A Markdown link whose address `url_schemes` makes one that no link may
+    /// lead to, lowered to its source text.
+    RefusedAddress,
 }
 
 /// Why the parser refused a `:numref:` — see [`RoleRefusal::NumberReference`].

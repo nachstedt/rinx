@@ -25,7 +25,8 @@ incompatible ways.
   `<inv:python#dict>`. `{include}` has MyST-Parser's `:heading-offset:`,
   `:relative-images:` and `:relative-docs:`. The `[myst]` table of a `rinx_parser.toml` takes
   MyST-Parser's `heading_anchors`, `heading_slug_func`,
-  `heading_anchors_html_ids`, `all_links_external`, `disable_syntax`,
+  `heading_anchors_html_ids`, `all_links_external`, `links_external_new_tab`,
+  `url_schemes` (`wiki = "https://wiki.example.org/{{path}}"`), `disable_syntax`,
   `number_code_blocks` and `title_to_header`, and a page sets its own under `myst:`
   in its front matter. `enable_extensions` turns on `alert` (`> [!NOTE]`),
   `colon_fence` (`:::{note}`, with `colon_fence_exact_match`), `deflist`,

@@ -310,3 +310,13 @@
 "\\displaystyle x\\displaystyle x"
 "(((((((("
 "\\def\\a{\\hat\\a}\\a"
+
+# Addresses with schemes of their own.
+"<ab:"
+"](ab:"
+"<cd:?"
+"#javascript>"
+"javascript:"
+"{{path}}"
+"url_schemes: {ab: '{{path}}'}"
+"links_external_new_tab: true"

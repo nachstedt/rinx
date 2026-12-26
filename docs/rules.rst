@@ -225,7 +225,15 @@ they have in a ``conf.py``. They apply to the library's Markdown documents:
 ``all_links_external``
    Set to ``true``, every link leads to its address as written, whatever that
    names in the project. The default is ``false``.
-
+``links_external_new_tab``
+   Set to ``true``, a link to an address opens in a tab of its own, with
+   ``target="_blank"`` and ``rel="noreferrer noopener"``. The attributes of a link
+   (see :ref:`markdown-attributes`) may say otherwise. The default is ``false``.
+``url_schemes``
+   The schemes of the addresses that ``[text](address)`` leads to. The default is
+   ``["http", "https", "mailto", "ftp"]``, which your own list replaces. A table
+   instead of a list says what becomes of an address. See
+   :ref:`markdown-url-schemes`.
 ``title_to_header``
    Set to ``true``, the ``title`` in the front matter of a page is also its first
    heading. It may hold markup. The default is ``false``.
@@ -364,6 +372,43 @@ the Markdown it includes. Only its ``substitutions`` are added to the library's.
 effect, and neither has one of the page for Markdown that is included in
 reStructuredText. The former is reported as ``front-matter.invalid-setting``, as
 is what is wrong in those of a page, whose other settings apply.
+
+.. _markdown-url-schemes:
+
+.. rubric:: Schemes of your own
+
+With ``url_schemes`` a short address in Markdown can stand for a long one, such as
+one of an issue tracker:
+
+.. code-block:: toml
+
+   [myst.url_schemes]
+   https = {}
+   wiki = "https://en.wikipedia.org/wiki/{{path}}#{{fragment}}"
+
+   [myst.url_schemes.issue]
+   url = "https://issues.example.org/{{path}}"
+   title = "Issue {{path}}"
+   classes = ["issue"]
+
+``[Rust](wiki:Rust#History)`` then leads to
+``https://en.wikipedia.org/wiki/Rust#History``, and ``<issue:12>`` shows
+"Issue 12".
+
+- A template on its own is the ``url``. With ``{}``, or ``null`` in front matter,
+  the address stays as written.
+- ``title`` is what a link shows that has no text of its own: ``<issue:12>`` or
+  ``[](issue:12)``.
+- ``classes`` are for a stylesheet.
+- In a template stand ``{{uri}}``, the address as a whole, and its parts
+  ``{{scheme}}``, ``{{netloc}}``, ``{{path}}``, ``{{params}}``, ``{{query}}`` and
+  ``{{fragment}}``.
+- The table replaces the schemes above, so list ``https`` if you use it.
+
+No link leads to ``javascript:``, ``vbscript:``, ``data:`` or ``file:``. These are
+refused as schemes, and a link that a template makes one of them is reported and
+shown as written. Pictures in ``data:``, such as ``data:image/png;``, are the
+exception, as they are without this setting.
 
 .. _markdown-attributes:
 

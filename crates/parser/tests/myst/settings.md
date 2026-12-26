@@ -237,3 +237,73 @@ My paragraph
                         <paragraph>
                             2
 .
+
+[url_schemes] --myst-url-schemes="{'ab': null, 'cd': '{{path}}', 'ef': {'url': 'https://{{path}}#{{fragment}}', 'title': 'My {{query}}', 'classes': ['xyz']}}"
+.
+<ab:xyz> <cd:xyz> <ef:xyz?text#other>
+.
+<document source="<string>">
+    <paragraph>
+        <reference refuri="ab:xyz">
+            ab:xyz
+
+        <reference refuri="xyz">
+            cd:xyz
+
+        <reference classes="xyz" refuri="https://xyz#other">
+            My text
+.
+
+[url_schemes_list] --myst-url-schemes=ab
+.
+[](ab:c) [](http:c)
+.
+<document source="<string>">
+    <paragraph>
+        <reference refuri="ab:c">
+
+        <problematic ids="problematic-1" refid="system-message-1">
+    <section classes="system-messages">
+        <title>
+            Docutils System Messages
+        <system_message backrefs="problematic-1" ids="system-message-1" level="3" line="1" source="<string>" type="ERROR">
+            <paragraph>
+                Unknown target name: "http:c".
+
+<string>:1: (ERROR/3) Unknown target name: "http:c".
+.
+
+[links-external-new-tab] --myst-links-external-new-tab="true"
+.
+[text](https://example.com)
+.
+<document source="<string>">
+    <paragraph>
+        <reference refuri="https://example.com" rel="noreferrer noopener" target="_blank">
+            text
+.
+
+[links-external-new-tab-authored] --myst-links-external-new-tab="true" --myst-enable-extensions=attrs_inline
+.
+[a](https://example.com){target=_self rel=nofollow}
+
+[a](https://example.com){target=_self}
+
+[a](https://example.com){rel=nofollow}
+
+<https://example.com>{rel=nofollow}
+.
+<document source="<string>">
+    <paragraph>
+        <reference refuri="https://example.com" rel="nofollow" target="_self">
+            a
+    <paragraph>
+        <reference refuri="https://example.com" rel="noreferrer noopener" target="_self">
+            a
+    <paragraph>
+        <reference refuri="https://example.com" rel="nofollow" target="_blank">
+            a
+    <paragraph>
+        <reference refuri="https://example.com" rel="nofollow" target="_blank">
+            https://example.com
+.

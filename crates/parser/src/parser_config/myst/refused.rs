@@ -25,8 +25,6 @@ pub(super) const SETTINGS: &[(&str, Refusal)] = &[
         "gfm_only",
         Refusal::Never("a page could use nothing of rinx without directives and roles"),
     ),
-    ("links_external_new_tab", Refusal::Step(17)),
-    ("url_schemes", Refusal::Step(17)),
     (
         "ref_domains",
         Refusal::Never(
@@ -123,7 +121,7 @@ mod tests {
 
         // When / Then
         assert_eq!(
-            refused("url_schemes").as_deref(),
+            refused("fence_as_directive").as_deref(),
             Some("is not supported by rinx yet (step 17 of docs/dev/myst-roadmap.md)")
         );
         assert_eq!(

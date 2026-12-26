@@ -8,11 +8,13 @@
 //! inline scan. What nothing gives a meaning yet is shown as written and
 //! reported.
 
+mod address_parts;
 mod attributes;
 mod block_attributes;
 mod blocks;
 mod code;
 mod containers;
+mod destination;
 mod directives;
 mod front_matter;
 mod headings;
@@ -43,6 +45,8 @@ mod directive_position_tests;
 mod front_matter_pipeline_tests;
 #[cfg(test)]
 mod inline_pipeline_tests;
+#[cfg(test)]
+mod link_setting_pipeline_tests;
 #[cfg(test)]
 mod noqa_pipeline_tests;
 #[cfg(test)]
