@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Working with MyST Markdown — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Working with MyST Markdown"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="quickstart-myst-markdown.html#overview">Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="quickstart-myst-markdown.html#typography">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="quickstart-myst-markdown.html#directives-and-roles">Directives and Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="quickstart-myst-markdown.html#frontmatter">Frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="quickstart-myst-markdown.html#links-cross-references">Links &amp; Cross-References</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="quickstart-myst-markdown.html#citations">Citations</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="quickstart-myst-markdown.html#whats-next">What’s Next?</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="quickstart-static-exports.html">&larr; Export Static Documents</a>
+        <a class="next" href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces &rarr;</a>
+      </nav>
+      
+      <h1 id="working-with-myst-markdown">Working with MyST Markdown</h1>
+<div class="admonition important">
+  <p class="admonition-title">Important</p>
+<p>Objective</p>
+<p>The goal of this quickstart guide is to showcase the most used features of the MyST authoring experience. The MyST syntax can be used in Markdown files or Markdown cells in Jupyter Notebooks to add figures, tables, equations, cross-references, hover-links and citations.</p>
+</div>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>During this how to guide, you can make changes and experiment with MyST syntax in the editors included directly on the page.</p>
+</div>
+<h2 id="overview">Overview</h2>
+<p>{abbr}`MyST (Markedly Structured Text)` is designed to create publication-quality documents written entirely in Markdown. The extensions and design of MyST is inspired by the <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a href="https://docutils.sourceforge.io/rst.html">reStructuredText</a> (RST) ecosystems and is a superset of <a class="reference internal" href="commonmark.html">CommonMark</a>.</p>
+<p>MyST allows you to directly create “directives” and “roles” that extend Markdown to support technical and scientific documents. Directives are block-level extension points, like <a class="reference internal" href="admonitions.html">callout panels</a>, <a class="reference internal" href="dropdowns-cards-and-tabs.html">tabs</a>, <a class="reference internal" href="figures.html">figures</a> or <a class="reference download internal" download="" href="../../_downloads/mystmd/docs/interactive-notebooks.ipynb">embedded charts</a>; and roles are inline extension points, for components like <a class="reference internal" href="cross-references.html">cross-references</a>, <a class="reference internal" href="external-references.html">external references</a>, <a class="reference internal" href="citations.html">citations</a>, or <a class="reference internal" href="math.html">inline math</a>. MyST also supports rich information about linking to other documents in common services (like Wikipedia or a DOI link), these allow for rich-previews of the links as well as easy ways to include citations.</p>
+<h2 id="typography">Typography</h2>
+<p>MyST is built on CommonMark Markdown, to learn more about that standard form of Markdown as well as a <a href="https://commonmark.org/help/tutorial/">tutorial</a> visit <a href="https://commonmark.org/">commonmark.org</a>.
+CommonMark allows for headings, bold, italic, lists, links, images, code, breaks and quotes (<a class="reference internal" href="commonmark.html">see more</a>) – but overall is designed to be very simple to read and write as text!
+MyST adds various typography extensions to the markup including <a class="reference internal" href="typography.html#footnotes">footnotes</a>, <a class="reference internal" href="math.html#inline-math">inline math</a>, and <a class="reference internal" href="typography.html#definition-lists">definition lists</a>, try the demo below to get an idea of the markup.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-block-level hl-markdown"><span class="hl-markup hl-heading hl-markdown"><span class="hl-punctuation hl-definition hl-heading hl-begin hl-markdown">###</span> </span><span class="hl-markup hl-heading hl-markdown"><span class="hl-entity hl-name hl-section hl-markdown">Heading Level 3</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Try changing the number of <span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>#<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>s to $n$<span class="hl-meta hl-link hl-reference hl-footnote hl-markdown-extra"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[^</span><span class="hl-meta hl-link hl-reference hl-literal hl-footnote-id hl-markdown">math</span><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span> to change the <span class="hl-markup hl-bold hl-markdown"><span class="hl-punctuation hl-definition hl-bold hl-begin hl-markdown">**</span>depth<span class="hl-punctuation hl-definition hl-bold hl-end hl-markdown">**</span></span> of the <span class="hl-markup hl-italic hl-markdown"><span class="hl-punctuation hl-definition hl-italic hl-begin hl-markdown">_</span>heading<span class="hl-punctuation hl-definition hl-italic hl-end hl-markdown">_</span></span>.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-numbered hl-bullet hl-markdown">1<span class="hl-punctuation hl-definition hl-list_item hl-markdown">.</span></span><span class="hl-markup hl-list hl-numbered hl-markdown"> <span class="hl-meta hl-paragraph hl-list hl-markdown">Learn about <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">Markdown</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">https://en.wikipedia.org/wiki/Markdown</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-numbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown">   </span><span class="hl-markup hl-list hl-unnumbered hl-bullet hl-markdown"><span class="hl-punctuation hl-definition hl-list_item hl-markdown">-</span></span><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"> Go through a <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">tutorial</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">https://commonmark.org/help/tutorial/</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-unnumbered hl-markdown"><span class="hl-meta hl-paragraph hl-list hl-markdown"></span></span><span class="hl-markup hl-list hl-numbered hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-markup hl-list hl-numbered hl-markdown"></span><span class="hl-meta hl-link hl-reference hl-def hl-footnote hl-markdown-extra"><span class="hl-punctuation hl-definition hl-constant hl-begin hl-markdown">[</span><span class="hl-entity hl-name hl-reference hl-link hl-markdown">^math</span><span class="hl-punctuation hl-definition hl-constant hl-end hl-markdown">]</span><span class="hl-punctuation hl-separator hl-key-value hl-markdown">:</span> Where $n \in \mathbb{N}$ with $n \leq 6$, or between an H1 and an H6!</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p class="rubric" id="heading-level-3">Heading Level 3</p>
+<p>Try changing the number of <code>#</code>s to <span class="math notranslate nohighlight"><math><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></span>[^math] to change the <strong>depth</strong> of the <em>heading</em>.</p>
+<ol class="arabic period">
+<li><p>Learn about <a href="https://en.wikipedia.org/wiki/Markdown">Markdown</a></p>
+<ul>
+<li><p>Go through a <a href="https://commonmark.org/help/tutorial/">tutorial</a></p>
+</li>
+</ul>
+</li>
+</ol>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^math]: Where $n \in \mathbb{N}$ with $n \leq 6$, or between an H1 and an H6!</pre>
+</div>
+</div>
+</div>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>See <a class="reference internal" href="typography.html"><span class="doc">Typography</span></a> to learn in depth about all typographical elements. The <a class="reference internal" href="commonmark.html"><span class="doc">CommonMark</span></a> page also includes demos and examples of all CommonMark syntax.</p>
+</div>
+<h2 id="directives-and-roles">Directives and Roles</h2>
+<p>Directives are multi-line containers that include an identifier, arguments, options, and content. Examples include <a class="reference internal" href="admonitions.html">admonitions</a>, <a class="reference internal" href="figures.html">figures</a>, and <a class="reference internal" href="math.html">equations</a>. At its simplest, you can use directives using a “fence” (either <a class="reference internal" href="syntax-overview.html#example-fence">back-ticks or colons</a>) and the name of the directive enclosed in braces (<code>{name}</code>).</p>
+<p>For example, try editing the following {myst:directive}`figure` directive, you can center the figure with an <code>:align: center</code> option or change the <code>colons</code> for <code>backticks</code>.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{figure} <span class="hl-markup hl-underline hl-link hl-markdown-gfm">https://github.com</span><span class="hl-markup hl-underline hl-link hl-markdown-gfm">/rowanc1/pics/blob/main/banff-tall</span><span class="hl-markup hl-underline hl-link hl-markdown-gfm">.</span><span class="hl-markup hl-underline hl-link hl-markdown-gfm">png</span><span class="hl-markup hl-underline hl-link hl-markdown-gfm">?</span><span class="hl-markup hl-underline hl-link hl-markdown-gfm">raw=true</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:align: right</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:width: 40%</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">The picture would look better if it is <span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>:align: center<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>-ed!</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<figure class="align-right">
+<img src="https://github.com/rowanc1/pics/blob/main/banff-tall.png?raw=true" alt="https://github.com/rowanc1/pics/blob/main/banff-tall.png?raw=true" style="width: 40%" />
+<figcaption>
+<p>The picture would look better if it is <code>:align: center</code>-ed!</p>
+</figcaption>
+</figure>
+</div>
+</div>
+<p>Roles are very similar to directives, but they are written entirely in one line. There are a number of roles included in MyST, including abbreviations, subscript, and superscript, as well as inline <a class="reference internal" href="math.html"><span class="doc">Math and Equations</span></a>. The syntax of a role is:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Some content {rolename}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>and here is my role&#39;s content!<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+<p>Of course, roles will only work if <code>rolename</code> is a valid role name! The <code>abbr</code> role creates inline abbreviations, for example, <code>{abbr}`MyST (Markedly Structured Text)`</code> will become {abbr}`MyST (Markedly Structured Text)`! When you hover over[^1] the abbreviation you will see the <code>title</code> appear!</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^1]: Abbreviations are also great structured data for screen-readers!</pre>
+</div>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>See <a class="reference internal" href="syntax-overview.html"><span class="doc">MyST Syntax Overview</span></a> to learn in depth about directives and roles, including options, and how to nest directives.</p>
+</div>
+<h2 id="frontmatter">Frontmatter</h2>
+<p>Frontmatter allows you to specify metadata about your page including the <code>title</code>, <code>thumbnail</code>, <code>authors</code>, and scientific identifiers like a <code>doi</code>.
+Adding frontmatter ensures that these properties are available to downstream tools or build processes like building <a class="reference internal" href="creating-pdf-documents.html"><span class="doc">Create a PDF</span></a>.
+For example:</p>
+<div class="highlight-yaml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">title</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">My First Article</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">thumbnail</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">./thumbnails/nice-image.png</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">date</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-other hl-timestamp hl-yaml">2022<span class="hl-punctuation hl-separator hl-date hl-yaml">-</span>05<span class="hl-punctuation hl-separator hl-date hl-yaml">-</span>11</span></span>
+<span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">authors</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">name</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">Mason Moniker</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">affiliations</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
+<span class="hl-source hl-yaml">      <span class="hl-punctuation hl-definition hl-block hl-sequence hl-item hl-yaml">-</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">University of Europe</span></span>
+<span class="hl-source hl-yaml"><span class="hl-entity hl-other hl-document hl-begin hl-yaml">---</span></span></pre></div>
+</div>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>See <a class="reference internal" href="frontmatter.html"><span class="doc">Content frontmatter options</span></a> for all options, how to use frontmatter in various tools like JupyterLab, and how to reuse frontmatter across your pages in a project.</p>
+</div>
+<a id="links--cross-references"></a>
+<h2 id="links-cross-references">Links &amp; Cross-References</h2>
+<p>As you have seen in the links in MyST (e.g. <a class="reference internal" href="frontmatter.html"><span class="doc">Content frontmatter options</span></a>), there is information that is pulled forward into your reading context on hover or click. We believe it is important to provide as much possible context when you are reading on elements like links to other pages, cross-references to figures, tables and equations as well as traditional academic citations[^contextual-information] (<strong>👈 see the footnote!</strong>). Additionally, all of these have fallbacks in static PDF or Word documents.</p>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^contextual-information]:
+    For example, in [](doi:10.1145/3411764.3445648) the authors showed you can speed up comprehension of a paper by 26% when showing information in context, rather than requiring researchers to scroll back and forth to find figures and equations.
+
+    Imagine if all of science was ⚡️ 26% faster ⚡️[^3]!! (**👈💥**)\
+    Designing the user-experience of scientific communication is _really_ important.</pre>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^3]:
+    Just as an example of having lots of helpful information at your fingertips, it would be nice to see the video of that article, _right_? Well here it is:
+
+    :::{iframe} https://www.youtube.com/embed/yYcQf-Yq8B0
+    :::
+
+    Can't do that in a PDF! [^4] (**👈💥**)</pre>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">footnotes are not supported by rinx yet; shown as written</p>
+<pre class="directive-error-source">[^4]:
+    I mean, now that you are down the rabbit-hole, we can get you back on track with a demo of [referencing equations](#example-equation-targets) (**👈💥**)
+
+    Or maybe you want to explore an [💥 interactive figure 💥](#fig-altair-horsepower).</pre>
+</div>
+<figure>
+<img src="../../_images/mystmd/docs/videos/links.mp4" alt="./videos/links.mp4" class="framed" />
+<figcaption>
+<p>Try clicking the footnote above, you can nest information and interactive figures for the interested reader! You can help with reading comprehension by around 26% by providing information when the reader needs it!!</p>
+</figcaption>
+</figure>
+<p>To link to a document, for example <a class="reference internal" href="frontmatter.html"><span class="doc">Content frontmatter options</span></a>, is done through a simple Markdown link <code>[](./frontmatter.md)</code>, you can put your own content in between the square brackets, but if you leave it out the link contents will be filled in with the title of the page. If you define the frontmatter on that page (i.e. the description and tooltip), you will also see that information when you hover over the link. This also works for links to Wikipedia (e.g. <a href="https://en.wikipedia.org/wiki/New_Forest_pony">Ponies 🐴</a>) as well as Github code (e.g. <a href="https://github.com/jupyter-book/mystmd/blob/main/README.md"></a>).</p>
+<p>To create a cross-reference, you need to label a “target”, like a figure, section, equation or table (or anything!!). To be referenceable, these elements can add the <code>label</code> option in many directives. To then reference the figure, use the link syntax again pointing to the label as the target <code>[](#my-fig)</code>. If you leave the title blank the default will fill in with an enumerated “Figure 1”.</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{figure} https://github.com/rowanc1/pics/blob/main/mountains.png?raw=true</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:label: my-fig</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:align: center</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">My **bold** mountain 🏔🚠.</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Check out <span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">#my-fig</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span>!!</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<figure class="align-center">
+<img src="https://github.com/rowanc1/pics/blob/main/mountains.png?raw=true" alt="https://github.com/rowanc1/pics/blob/main/mountains.png?raw=true" />
+<figcaption>
+<p>My <strong>bold</strong> mountain 🏔🚠.</p>
+</figcaption>
+</figure>
+<p>Check out <a href="#my-fig" class="broken-link">#my-fig</a>!!</p>
+</div>
+</div>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>See <a class="reference internal" href="cross-references.html"><span class="doc">Cross-references</span></a> for in depth information for using links for internal and external references. For links to external sites like Wikipedia or GitHub, see <a class="reference internal" href="external-references.html"><span class="doc">External References</span></a>.</p>
+</div>
+<h2 id="citations">Citations</h2>
+<p>Citations are at the heart of technical writing, and are well handled by MyST!</p>
+<blockquote>
+<p>If I have seen further it is by standing on the shoulders of Giants.</p>
+<ul>
+<li><p>Newton making a <a href="https://en.wikipedia.org/wiki/Standing_on_the_shoulders_of_giants#Early_modern_and_modern_references">sarcastic remark</a> directed at Hooke’s appearance?!</p>
+</li>
+</ul>
+</blockquote>
+<p>The easiest way to create a citation is just link to a DOI as any other link! For example:<br />
+<code>[](https://doi.org/10.5281/zenodo.6476040)</code> will create:<br />
+<a href="https://doi.org/10.5281/zenodo.6476040"></a>.</p>
+<p>If you already have a citation list locally as a BiBTeX file (<code>*.bib</code>), then you can reference the keys inside it using a similar syntax to LaTeX, but adapted to roles: <code>{cite:p}`myst2023,jupyterbook2021`</code>. The <code>cite:p</code> will create a parenthetical citation, or a textual citation using <code>cite:t</code>, the <code>cite</code> role can also be used, and will adapt to the citation style of the document. The citations will show up inline in your documents, and also automatically create a references section at the bottom of your page!</p>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>See <a class="reference internal" href="citations.html"><span class="doc">Citations and Bibliography</span></a> for more information about using citations and references sections, and how to have control over the bibliography sources.</p>
+</div>
+<h2 id="whats-next">What’s Next?</h2>
+<p>We hope the above sections in this overview should have given you a sense of the types of things that MyST can do! Once you write a document in MyST, you can use the command line tools to translate that into a <a class="reference internal" href="creating-pdf-documents.html">scientific PDF article</a>, or a <a class="reference internal" href="creating-word-documents.html">Word Document</a> or a <a class="reference internal" href="quickstart-myst-documents.html">website</a> like this site!</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'mermaid'</p>
+<pre class="directive-error-source">```{mermaid}
+flowchart LR
+  A[Jupyter Notebook] --&gt; D
+  B[Markdown] --&gt; D
+  D{MyST}
+  D &lt;--&gt; E[LaTeX]
+  E --&gt; F[PDF]
+  D --&gt; G[Word]
+  D --&gt; H[React]
+  D --&gt; I[HTML]
+  D &lt;--&gt; J[JATS]
+```</pre>
+</div>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>You might also want to explore tools and extensions, like the <a href="https://github.com/jupyter-book/jupyterlab-myst">JupyterLab MyST extension</a>, <a href="https://marketplace.visualstudio.com/items?itemName=ExecutableBookProject.myst-highlight">VSCode extension</a> or <a href="https://curvenote.com/for/writing">Curvenote</a> to make your rendering and writing of MyST easier.</p>
+</div>
+<p>{embed}`#quickstart-cards`</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="quickstart-static-exports.html">&larr; Export Static Documents</a>
+        <a class="next" href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

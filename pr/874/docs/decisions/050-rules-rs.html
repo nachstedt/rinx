@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>50. rules_rs builds the Cargo workspace — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 50. Building with rules_rs"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="050-rules-rs.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="050-rules-rs.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="050-rules-rs.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="050-rules-rs.html#alternatives">Alternatives</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="050-rules-rs.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="049-init-from-sphinx.html">&larr; 49. rinx init --from-sphinx writes what the documents use</a>
+        <a class="next" href="051-case-sensitive-object-names.html">51. Domain object names keep their case &rarr;</a>
+      </nav>
+      
+      <h1 id="rules-rs-builds-the-cargo-workspace">50. rules_rs builds the Cargo workspace</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>rinx’s rules build the <code>rinx</code> binary from source in every build using them:
+<code>rinx_library</code> and <code>rinx_site</code> default to <code>Label("//:rinx")</code>, a
+<code>rust_binary</code>. Until 0.2.0 that went through rules_rust’s crate_universe,
+which keeps a lockfile of its own, <code>Cargo.bazel.lock</code>, beside <code>Cargo.lock</code>.
+It had to be checked in, since crate_universe refuses to repin across a
+module boundary, and every Cargo change needed <code>CARGO_BAZEL_REPIN=1</code>, which
+Dependabot cannot run.</p>
+<p>The review of rinx 0.1.0 in the Bazel Central Registry
+(bazelbuild/bazel-central-registry#10748) suggested rules_rs instead, and
+pointed out that Bazel is moving towards ignoring toolchains a non-root
+module registers (<code>--incompatible_restrict_non_root_registrations</code>). rinx
+registered <code>@rust_toolchains//:all</code> for every build depending on it.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="rules-rs-from-cargo-lock-alone">rules_rs, from <code>Cargo.lock</code> alone</h3>
+<p><code>crate.from_cargo</code> reads <code>Cargo.toml</code> and <code>Cargo.lock</code> directly, so
+<code>Cargo.bazel.lock</code> is gone and a Cargo change needs no Bazel step beyond the
+<code>MODULE.bazel.lock</code> update the next build writes. The <code>BUILD.bazel</code> files load
+rules_rs’s <code>rust_library</code>/<code>rust_binary</code>, which re-export rules_rust’s.</p>
+<h3 id="declare-a-version-register-nothing">Declare a version, register nothing</h3>
+<p><code>MODULE.bazel</code> declares <code>toolchains.toolchain(edition = "2024", version = "1.98.1")</code>, the <code>rust-version</code> Cargo.toml asks for (rules_rs’s default is
+older), and registers no toolchain. rules_rs registers its default toolchains
+for every build depending on it (hermeticbuild/rules_rs#325) and, across
+modules, picks the highest version any of them declares. A root module’s own
+declaration overrides that, so a user writing Rust keeps control of theirs.
+A depending build needs no C toolchain of its own beyond the one Bazel
+detects, which <code>e2e/smoke</code> checks on Linux and macOS.</p>
+<h3 id="a-hub-named-for-rinx-holding-only-external-crates">A hub named for rinx, holding only external crates</h3>
+<p>The hub is <code>rinx_crates</code>, not <code>crates</code>: rules_rs merges hubs of the same name
+across modules, and a depending build may have a <code>crates</code> hub of its own.
+Each <code>all_crate_deps</code> passes <code>cargo_only = True</code>. Unlike crate_universe’s,
+rules_rs’s version also returns the workspace’s own crates, labelled by
+package directory (<code>//crates/inventory</code>), while rinx’s targets are named
+after their crates (<code>//crates/inventory:rinx_inventory</code>). The internal
+dependencies stay listed explicitly in each <code>BUILD.bazel</code>, as before.</p>
+<h2 id="alternatives">Alternatives</h2>
+<ul>
+<li><p><strong>Keep crate_universe</strong>, with only the toolchain registration made a dev
+dependency. That answers the registration point but keeps the second
+lockfile and the repin step.</p>
+</li>
+<li><p><strong>Ship prebuilt binaries</strong> behind a <code>rinx_toolchain_type</code>, the pattern
+protobuf and rules_img use, with the source build a toolchain a user can
+register instead. A depending build would then need no Rust at all and
+would not compile some 300 crates. It needs release-time builds for every
+platform and checksums in the published module, so it is left for a later
+release.</p>
+</li>
+</ul>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>Bazel 8.7 or later is required (rules_rs’s <code>bazel_compatibility</code>).</p>
+</li>
+<li><p>Crates resolve for the four triples <code>MODULE.bazel</code> lists, now including
+<code>aarch64-unknown-linux-gnu</code>. Windows stays out, as <code>.bcr/presubmit.yml</code>
+says.</p>
+</li>
+<li><p>A new Rust version is a one-line change of the declared version, with
+<code>Cargo.toml</code>’s <code>rust-version</code> beside it.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="049-init-from-sphinx.html">&larr; 49. rinx init --from-sphinx writes what the documents use</a>
+        <a class="next" href="051-case-sensitive-object-names.html">51. Domain object names keep their case &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

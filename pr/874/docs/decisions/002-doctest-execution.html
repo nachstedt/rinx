@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADR-002: Doctest Execution — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 2. Doctests"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="002-doctest-execution.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="002-doctest-execution.html#decision-drivers">Decision Drivers</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="002-doctest-execution.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="002-doctest-execution.html#options-considered">Options Considered</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="002-doctest-execution.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="001-template-system.html">&larr; ADR-001: HTML Template System</a>
+        <a class="next" href="003-diagnostics.html">ADR-003: Diagnostic Positions and Per-Block Suppression &rarr;</a>
+      </nav>
+      
+      <h1 id="adr-002-doctest-execution">ADR-002: Doctest Execution</h1>
+<p><strong>Status:</strong> Accepted
+<strong>Date:</strong> 2026-08-23</p>
+<h2 id="context">Context</h2>
+<p><code>sphinx.ext.doctest</code> gives five directives — <code>doctest</code>, <code>testcode</code>, <code>testoutput</code>,
+<code>testsetup</code>, <code>testcleanup</code> — plus docutils’ implicit doctest block (a text block
+starting with <code>&gt;&gt;&gt; </code>). Together they were the largest cluster of unsupported
+directives in the CPython benchmark corpus.</p>
+<p>They are unusual among the constructs rinx implements, because they have
+two halves with completely different requirements:</p>
+<ul>
+<li><p><strong>Rendering</strong> is pure. The directive carries its content literally in the
+<code>.rst</code>; turning it into a <code>&lt;pre class="language-pycon"&gt;</code> needs nothing but the
+AST.</p>
+</li>
+<li><p><strong>Execution</strong> asserts that <em>CPython</em> produces the stated output. CPython is the
+system under test, not an implementation detail.</p>
+</li>
+</ul>
+<p>ADR-001 rejected a Python runtime on the render path, and that objection still
+stands. But documentation whose examples are never run rots silently, which is
+the entire reason <code>make doctest</code> exists.</p>
+<h2 id="decision-drivers">Decision Drivers</h2>
+<ul>
+<li><p><strong>ADR-001’s boundary holds:</strong> <code>bazel build //examples:site</code> must stay buildable
+with no Python toolchain registered.</p>
+</li>
+<li><p><strong>A broken example must not block publishing.</strong> A failing doctest is a bug in
+the documented code or the example, not a reason to stop shipping the site.</p>
+</li>
+<li><p><strong>Prose edits must be cheap.</strong> Documentation changes constantly, and almost
+none of those changes affect what the examples do. Re-running an interpreter
+over a whole corpus because someone fixed a typo is the failure mode to avoid.</p>
+</li>
+<li><p><strong>No second oracle.</strong> <code>doctest.OutputChecker</code> — <code>ELLIPSIS</code>,
+<code>NORMALIZE_WHITESPACE</code>, <code>&lt;BLANKLINE&gt;</code>, <code>IGNORE_EXCEPTION_DETAIL</code>, exception
+matching — must not be reimplemented.</p>
+</li>
+</ul>
+<h2 id="decision">Decision</h2>
+<p>Split the two halves across Bazel’s build/test line.</p>
+<p><strong>Rendering happens in the normal pipeline.</strong> <code>rinx_library</code> parses these
+directives and <code>rinx_site</code> renders them, exactly like any other block. No
+interpreter is involved.</p>
+<p><strong>Execution is <code>rinx_doctest_tests</code></strong>, an opt-in macro emitting one stock
+<code>py_test</code> per <code>rinx_library</code>. The Python toolchain is a dependency of
+those test targets only; <code>tests/test_doctest_isolation.sh</code> turns that from a
+design intention into a checked invariant.</p>
+<p><strong><code>scripts/doctest_runner.py</code> drives CPython’s stdlib <code>doctest</code></strong> rather than
+reimplementing its comparison semantics, the same way PlantUML diagrams are
+compiled by <code>plantuml.jar</code> — rinx does not own that language either. It
+reproduces Sphinx’s own deviations from the stdlib: <code>doctest_default_flags</code>, one
+namespace per group, a failed setup skipping its group, <code>:pyversion:</code> compared
+against the <em>running</em> interpreter, <code>:skipif:</code> evaluated in a context built from
+global setup then global cleanup, and <code>DONT_ACCEPT_BLANKLINE</code> forced on for
+<code>testcode</code>/<code>testoutput</code> pairs.</p>
+<h3 id="the-cache-firewall">The cache firewall</h3>
+<p>Between the two halves sits an <code>extract_doctests</code> build action, declared per
+document by <code>rinx_library</code> (<code>crates/worker/src/doctest_plan.rs</code>). It
+projects the AST down to a <code>.doctests.json</code> plan holding <strong>only what changes how
+the code runs</strong> — never <code>:hide:</code>, never the trim tri-state, never line numbers.</p>
+<p>A prose edit therefore re-runs that cheap AST walk but leaves its bytes
+identical, so Bazel’s test-result cache stops the cascade and no interpreter
+starts. <code>tests/test_doctest_cache_firewall.sh</code> asserts both directions, and
+<code>doctest_plan.rs</code>’s own test asserts <strong>byte</strong> equality of plans across
+presentation-only differences, not merely structural equality.</p>
+<p>The plans live in a non-default output group (<code>doctest_plans</code>), so building a
+site never produces them.</p>
+<h3 id="one-test-target-per-library">One test target per library</h3>
+<p><code>rinx_library</code> is the unit of ownership everywhere else in this ruleset,
+mirroring <code>cc_library</code>, and the doctest macro follows it. Someone who wants finer
+granularity splits the library — which is what they would do for any other reason
+too. <code>examples/BUILD.bazel</code> demonstrates this: the one document with executable
+content lives in its own <code>doctest_docs</code> library.</p>
+<h2 id="options-considered">Options Considered</h2>
+<h3 id="running-doctests-during-the-site-build">Running doctests during the site build</h3>
+<p><strong>Rejected because:</strong> it puts a Python runtime back on the render path, in direct
+conflict with ADR-001, and it makes a broken example block publication of the
+documentation that describes it.</p>
+<h3 id="a-cached-build-action-with-the-test-target-inspecting-its-result">A cached build action, with the test target inspecting its result</h3>
+<p><strong>Rejected because</strong> it is worse in three ways: <code>bazel build //...</code> builds test
+targets’ runfiles, so a wildcard build in CI would have executed every doctest;
+build actions have no timeout, so one <code>input()</code> call hangs the build with no
+<code>--test_timeout</code> to stop it; and <code>--cache_test_results=no</code> would have become a
+silent no-op, reporting PASSED from a stale file.</p>
+<p>None of it was needed for the caching win — Bazel already caches test results on
+the test’s runfiles, and the plan file is what those runfiles contain.</p>
+<h3 id="a-custom-rule-test-true-instead-of-a-macro-over-py-test">A custom <code>rule(test = True)</code> instead of a macro over <code>py_test</code></h3>
+<p><strong>Rejected because</strong> it would have to hand-roll a launcher that rebuilds
+<code>PYTHONPATH</code> from each dependency’s <code>PyInfo.imports</code> and merges runfiles —
+reimplementing rules_python’s bootstrap, for no gain. Stock <code>py_test</code> targets get
+all of that, plus test timeouts, <code>--runs_per_test</code>, <code>--flaky_test_attempts</code>,
+JUnit XML and <code>--cache_test_results</code>, behaving exactly as they do everywhere
+else.</p>
+<h3 id="one-test-target-per-document">One test target per document</h3>
+<p>The original design. Bazel macros cannot read a target’s providers at loading
+time, so the macro could not learn the document list from the library it points
+at.</p>
+<p><strong>Rejected because</strong> the workarounds cost more than the granularity was worth:
+the <code>.rst</code> list had to be repeated in the BUILD file — once for the library and
+once for the tests — and the two sides were connected by a <code>_doctest_plan_key</code>
+naming convention duplicated in <code>rules/library.bzl</code> and <code>rules/doctest.bzl</code>, with
+a per-document output group for every source. Neither duplication had any purpose
+beyond addressing a single document’s plan by label.</p>
+<h3 id="reimplementing-doctest-comparison-semantics-in-rust">Reimplementing <code>doctest</code> comparison semantics in Rust</h3>
+<p><strong>Rejected because</strong> it would not remove the interpreter dependency — the code
+still has to be executed — and would only add a second, silently divergent
+oracle.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p><strong>Doctests are opt-in.</strong> A <code>rinx_library</code> without a matching
+<code>rinx_doctest_tests</code> target has its examples rendered but never run.
+This is deliberate: adding a Python toolchain requirement must be the user’s
+choice.</p>
+</li>
+<li><p><strong>A code edit in one document re-runs its library’s other documents.</strong> The
+granularity of the test-result cache is the library. Split the library if that
+becomes expensive.</p>
+</li>
+<li><p><strong>A library’s documents share one interpreter.</strong> Process-global side effects
+(<code>sys.modules</code>, <code>os.chdir</code>, monkeypatching) can leak between documents of the
+same library. Per-<em>group</em> namespaces are unaffected — each group still gets a
+fresh namespace. This moves <em>closer</em> to Sphinx, whose <code>make doctest</code> runs a
+whole project in one process.</p>
+</li>
+<li><p><strong><code>doctest</code>’s hard-coded compile mode has to be patched.</strong> <code>doctest</code> compiles
+every example with <code>compile(..., "single", ...)</code>, which rejects the
+multi-statement code a <code>testcode</code> block normally holds. The runner replaces the
+<code>compile</code> that <code>doctest</code>’s module globals resolve — the same workaround Sphinx
+uses. It is the only way to keep doctest’s comparison and failure reporting
+while executing block code.</p>
+</li>
+<li><p><strong>Autodoc stays out of scope, and this is not a contradiction.</strong> The rule is
+not “Sphinx extensions are out of scope”: <code>sphinx.ext.doctest</code> is in scope
+precisely because its parse/render half is pure. <code>automodule</code> has to import
+user modules to generate documentation <em>content</em>, which puts an interpreter
+back on the render path.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="001-template-system.html">&larr; ADR-001: HTML Template System</a>
+        <a class="next" href="003-diagnostics.html">ADR-003: Diagnostic Positions and Per-Block Suppression &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14. Flowcharts of the entity graph — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 14. Entity flowcharts"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="014-entity-flow.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="014-entity-flow.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="014-entity-flow.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="014-entity-flow.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="013-source-templating.html">&larr; 13. Templated sources: rendering an .rst as Jinja before parsing it</a>
+        <a class="next" href="015-builder-conditionals.html">15. .. if-builder::: conditional content, spliced rather than wrapped &rarr;</a>
+      </nav>
+      
+      <h1 id="flowcharts-of-the-entity-graph">14. Flowcharts of the entity graph</h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>ADR-011 gave the entity model a way to <em>list</em> the graph and ADR-012 a way to
+<em>draw</em> it — but only by writing a template. sphinx-needs’ own corpus draws the
+graph far more often without one: after <code>needtable</code> and <code>needuml</code> were covered,
+<code>needflow: 12</code> was the largest remaining construct in useblocks’ demo, and
+every one of those twelve is the same sentence — <em>show me these needs and the
+links between them</em>.</p>
+<p>ADR-012 closed by saying <code>needflow</code> “is the same question with a different
+presentation” and would reuse both the filter language and the diagram
+expander. This is that increment, and the interesting part is which of the two
+it turned out to reuse.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="entity-flow-is-a-question-not-a-template">1. <code>.. entity-flow::</code> is a question, not a template</h3>
+<p>The directive parses to <code>Directive::EntityFlow</code>, a sibling of
+<code>Directive::EntityTable</code> rather than of <code>Directive::Uml</code>. Both carry a filter,
+a handful of presentation options and no content at all; what separates them is
+how the answer is drawn — rows, or a picture a build action compiles.</p>
+<p><code>.. needflow::</code> is the reserved alias, following the <code>entity-table</code>/<code>needtable</code>
+and <code>entity-diagram</code>/<code>needuml</code> precedent: our name is primary, a migrating
+project keeps its documents, and a diagnostic quotes the name the author wrote.
+Both names join <code>BUILTIN_DIRECTIVE_NAMES</code>, so an entity schema can no longer
+declare a section by either.</p>
+<p><strong>Lowering it to a <code>Uml</code> node holding generated Jinja was considered and
+rejected.</strong> It would have been less code — <code>{% for id in filter(...) %}{{ flow(id) }}{% endfor %}</code> is nearly the whole feature — and it would have been
+wrong in three ways that all have the same shape: the author would be diagnosed
+about text they never wrote. The filter would be re-parsed at <em>render</em> time
+from a string synthesized at parse time, so a syntax error would lose the
+column it breaks at, which is the entire reason <code>rinx_filter</code> is parsed
+by the parser (ADR-011). Every failure would report as <code>uml.template-error</code>
+against a line of generated template. And <code>:relations:</code> needs to ask the schema
+what it declares, which the template surface cannot do.</p>
+<h3 id="the-diagnostic-family-is-entity-flow">2. The diagnostic family is <code>entity-flow.*</code></h3>
+<p>For ADR-012 §2’s reason, applied the other way round. That ADR named the
+diagram family <code>uml.*</code> because one node covers plain PlantUML too, and
+<code>entity-diagram.invalid-align</code> on a <code>.. plantuml::</code> names an entity that is not
+there. Here the opposite holds: a flowchart has no template, so
+<code>uml.empty-result</code> on one names a construct that is not there. A code names the
+construct.</p>
+<p>The consequence is a second error type, <code>FlowError</code>, with two variants — a
+filter that matched nothing, and a <code>:config:</code> naming no preamble. Only two,
+because everything else a flowchart can get wrong was already checked while
+parsing, where the option line’s own position was still in hand.</p>
+<h3 id="everything-after-the-text-exists-is-shared-deliberately">3. Everything <em>after</em> the text exists is shared, deliberately</h3>
+<p>This is the constraint the whole change is organized around: there must be one
+population of diagram hashes. A flowchart’s text therefore goes through the
+identical path a written diagram’s does — <code>@startuml</code> wrapping, the <code>:config:</code>
+preamble, the refusal to compile an empty picture, the hash, the <code>.puml</code> file,
+the per-document compile action, <code>validate_images</code>. Three pieces moved to make
+that literal rather than parallel:</p>
+<ul>
+<li><p><code>crates/uml/src/assemble.rs</code> — the wrap/preamble/refuse/hash step, shared by
+<code>expand</code> and <code>build_flow</code>. <code>AssemblyError</code> is deliberately small and mapped
+onto each caller’s own error type, which is what lets §2 hold.</p>
+</li>
+<li><p><code>crates/uml/src/node.rs</code> — the <code>rectangle</code> a single entity is drawn as,
+shared by the template function <code>flow(id)</code> and the generated picture. An
+entity should look the same and land on the same anchor whichever drew it.</p>
+</li>
+<li><p><code>crates/renderer/src/blocks/diagram_figure.rs</code> — the <code>&lt;img&gt;</code>, wrapper,
+caption and <code>:debug:</code> block. A reader should not be able to tell a generated
+picture from a written one, and a page already styled for one needs no new
+rule for the other.</p>
+</li>
+</ul>
+<p>No Bazel rule changed. Compilation was already a site action over
+<code>diagram_ast_files</code>, and a flowchart is simply another diagram in a document of
+a library that set <code>diagrams = True</code> — including the opt-in, which
+<code>cmd_parse</code> now enforces for it under <code>entity-flow.diagrams-disabled</code>.</p>
+<p>Sharing <code>node.rs</code> fixed a latent bug in <code>flow(id)</code> on the way: an entity id may
+carry <code>-</code>, <code>.</code> and <code>:</code>, and an unquoted <code>REQ-1</code> is read by PlantUML as a
+subtraction. Aliases are now quoted when they need it. The example site has
+such an id (<code>REQ_req-4444f5cf</code>), which is how it surfaced.</p>
+<h3 id="defaults-that-follow-this-build-s-schema-not-sphinx-needs-vocabulary">4. Defaults that follow this build’s schema, not sphinx-needs’ vocabulary</h3>
+<p>Three places where matching sphinx-needs exactly would have been wrong here:</p>
+<ul>
+<li><p><strong><code>:relations:</code> defaults to every relation the schema declares</strong>, where
+sphinx-needs’ <code>:link_types:</code> defaults to <code>links</code>. A schema here names its own
+relations and <code>links</code> may well not be one of them, so that default would
+routinely draw an edgeless picture. <code>:link_types:</code> is accepted as the
+sphinx-needs spelling of the option.</p>
+</li>
+<li><p><strong>An edge whose target the filter excluded is not drawn.</strong> A filter selects a
+subgraph; drawing the edge would make PlantUML invent an unlabelled box for
+every entity the author filtered <em>out</em>.</p>
+</li>
+<li><p><strong><code>:direction:</code> accepts <code>TB</code> and <code>LR</code> only.</strong> PlantUML has two layout
+directions; <code>RL</code> and <code>BT</code> are graphviz’ spellings. An author writing one is
+not making a typo, so the diagnostic says what PlantUML can do rather than
+offering a list.</p>
+</li>
+</ul>
+<h3 id="what-is-refused-by-name">5. What is refused by name</h3>
+<p><code>:show_filters:</code>, <code>:show_legend:</code>, <code>:highlight:</code>, <code>:border_color:</code>,
+<code>:filter-func:</code>, <code>:engine:</code>, the <code>:root_id:</code> family, and the legacy <code>:tags:</code>,
+<code>:status:</code> and <code>:types:</code> filters are each reported as
+<code>entity-flow.unsupported-option</code> with what to write instead. Silence is the one
+behaviour that cannot be right: an author who asked for a legend and received a
+picture without one has no way to find out why.</p>
+<p>The <code>:root_id:</code>/<code>:root_direction:</code>/<code>:root_depth:</code> family is the most likely of
+these to be implemented later — it is a bounded walk over the same relation
+edges this already follows — and is refused rather than approximated meanwhile.</p>
+<h3 id="config-gained-sphinx-needs-two-built-in-preambles">6. <code>:config:</code> gained sphinx-needs’ two built-in preambles</h3>
+<p><code>needs_flow_configs</code> ships <code>lefttoright</code> and <code>toptobottom</code>, so a sphinx-needs
+document may write <code>:config: toptobottom</code> against a <code>conf.py</code> that never
+mentions either — and half of the demo corpus’s <code>.. needflow::</code> directives do.
+Refusing those as “no preamble named <code>toptobottom</code> is declared” would be a true
+statement about <em>our</em> config and useless to the author, so both names resolve
+with nothing declared, and a <code>[uml_configs]</code> entry of the same name redefines
+one. This applies to every diagram directive’s <code>:config:</code>, not only a
+flowchart’s.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p><code>needflow</code> joins <code>needtable</code>, <code>needuml</code> and <code>needarch</code> as supported;
+<code>needpie</code>, <code>needbar</code> and <code>needsequence</code> remain unimplemented, and each is now
+a presentation problem alone. (All three have since been answered, by
+ADR-017, ADR-021 and ADR-020.)</p>
+</li>
+<li><p>A flowchart is linear in the size of the project per directive, since it
+builds a <code>Snapshot</code> like every templated diagram does. A project with
+thousands of entities and many flowcharts would want that snapshot hoisted
+per document — the same note ADR-012 already carries.</p>
+</li>
+<li><p><code>:name:</code> registers as an ordinary <code>:ref:</code> target, so a flowchart is
+linkable like a table or a figure.</p>
+</li>
+<li><p>A flowchart’s content depends on the entity graph rather than on any
+document’s text, which gives the cache firewall a third case worth asserting:
+editing an entity in a document the flowchart never mentions must recompile
+it. <code>tests/test_diagram_cache_firewall.sh</code> covers it.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="013-source-templating.html">&larr; 13. Templated sources: rendering an .rst as Jinja before parsing it</a>
+        <a class="next" href="015-builder-conditionals.html">15. .. if-builder::: conditional content, spliced rather than wrapped &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

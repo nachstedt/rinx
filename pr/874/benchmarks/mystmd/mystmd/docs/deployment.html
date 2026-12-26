@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Host your MyST Site — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Host your MyST Site"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="deployment.html#static-websites">Static Websites</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="deployment.html#application-websites">Application Websites</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="website-downloads.html">&larr; Downloads, Links and Static Files</a>
+        <a class="next" href="deployment-github-pages.html">Deploy to GitHub Pages &rarr;</a>
+      </nav>
+      
+      <h1 id="host-your-myst-site">Host your MyST Site</h1>
+<p>There are two different ways to host MyST websites online.</p>
+<ul>
+<li><p><strong>As a static website</strong>. An HTML file is generated for each page at once. The collection of HTML files and website assets can be served from static site hosts (like <a href="https://docs.github.com/en/pages">GitHub Pages</a>, <a href="https://netlify.com">Netlify</a>, and <a href="https://readthedocs.org">ReadTheDocs</a>).</p>
+</li>
+<li><p><strong>As an application</strong>. A MyST <em>server</em> is run that dynamically generates pages when a user visits them. Your site can be served by a hosting provider that supports applications (like <a href="https://curvenote.com">Curvenote</a> or <a href="https://vercel.com">Vercel</a>)</p>
+</li>
+</ul>
+<p>The high-level differences between these approaches are outlined in <a href="#deployment-comparison" class="broken-link">#deployment-comparison</a>.</p>
+<table>
+<caption>High-Level Comparison of MyST Site Deployment Types</caption>
+<thead>
+<tr>
+<th class="text-center"><p>Deployment Type</p>
+</th>
+<th class="text-center"><p>High Performance</p>
+</th>
+<th class="text-center"><p>Seamless Updates</p>
+</th>
+<th class="text-center"><p>Static Hosting</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="text-center"><p>Static website</p>
+</td>
+<td class="text-center"><p>❌</p>
+</td>
+<td class="text-center"><p>❌</p>
+</td>
+<td class="text-center"><p>✅</p>
+</td>
+</tr>
+<tr>
+<td class="text-center"><p>MyST server</p>
+</td>
+<td class="text-center"><p>✅</p>
+</td>
+<td class="text-center"><p>✅</p>
+</td>
+<td class="text-center"><p>❌</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>MyST was designed to be deployed as an application
+Deploying MyST as an application has many benefits. For example, <a class="reference internal" href="accessibility-and-performance.html">performance enhancements</a> (like pre-fetching for instant page-transitions, loading indicators, and smaller network payloads) and easier upgrades as new MyST versions are released.</p>
+<p>The <a class="reference internal" href="website-templates.html#default-web-themes">default themes</a> for MyST are designed to be MyST applications rather than static sites, but the core functionality is equally shared between the two options.</p>
+</div>
+<p>The choice between static hosts and application-based hosts often comes down to the type of website hosting that is available, and the amount of complexity that you’re willing to deal with in deploying your site.
+The sections below share a few considerations to help you make a decision.</p>
+<h2 id="static-websites">Static Websites</h2>
+<h3 id="creating-static-html">Creating Static HTML</h3>
+<p>To create a static HTML export of your MyST site, build it as HTML:</p>
+<div class="highlight-bash notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> build<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>html</span></span></span></pre></div>
+</div>
+<p>After the build process, you can see the folder in <code>_build/html</code>, which has all assets for your static website. You can verify that the site is working correctly by starting a static web-server, for example,</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">npx</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> serve _build/html</span></span></pre></div>
+</div>
+<p>which will serve a static version of the site.</p>
+<details class="admonition danger dropdown">
+  <summary class="admonition-title">Danger</summary>
+<p>Static sites should have an <code>index.html</code></p>
+<p>A static site needs an <code>index.html</code> at its root.
+MyST generates one automatically when your site has a single project built at the root URL, which is the default.</p>
+<p>If a root <code>index.html</code> is <em>not</em> generated, your project is being built under a nested URL instead of at the root.
+You’re probably using the <a class="reference internal" href="configuration.html#multiple-projects-deprecated">deprecated <code>projects:</code> configuration</a>, and should remove it.</p>
+</details>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>Ignore the <code>_build</code> folder in Git</p>
+<p>If you are using Git, add the <code>_build</code> folder to your <code>.gitignore</code> so that it is not tracked. This folder contains auto-generated assets that can easily be re-built – for example in a Continuous Integration system like GitHub Actions.</p>
+</details>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>Static HTML generates folder-based HTML files</p>
+<p>When you generate static HTML using MyST, routes to documents (e.g. <code>/folder/mydoc</code>) must be rendered into static HTML files. MyST will turn routes into HTML paths like so:</p>
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myfolder</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mydoc</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">index</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">html</span></span></span></pre></div>
+</div>
+<p>When the browser sends a request to the route <code>/folder/mydoc</code>, the server interprets that as request for the HTML file <code>/myfolder/mydoc/index.html</code>, and returns that.</p>
+<p>Some SSGs instead return HTML files like <code>/myfolder/mydoc.html</code>, and this can trigger different behavior depending on the hosting platform you’re using. However, <code>/myfolder/mydoc/index.html</code> is generally a safer bet, which is why it is the default.</p>
+<p>See <a href="https://github.com/slorber/trailing-slash-guide">the trailing slash and hosting provider guide</a> for more information about the impact of this behavior across hosting providers.</p>
+<p><em>Inspired from the <a href="https://docusaurus.io/docs/advanced/routing#routes-become-html-files">excellent Docusaurus documentation</a></em></p>
+</details>
+<a id="deploy-base-url"></a>
+<h3 id="custom-domains-and-the-base-url">Custom domains and the base URL</h3>
+<p>When deploying static HTML to the web, you may have to specify a Base URL so that links resolve properly.
+This happens when you serve your MyST site from a <em>subfolder</em> of a parent URL.
+For example:</p>
+<ul>
+<li><p><code>mysite.org/</code>: <strong>Does not</strong> require a <code>BASE_URL</code> to be set, because the root site is where your MyST site lives.</p>
+</li>
+<li><p><code>mysite.org/docs/</code>: <strong>Does</strong> require a <code>BASE_URL</code> to be set, because your MyST HTML files will be in <code>docs/</code>, not the root.</p>
+</li>
+</ul>
+<p>If MyST detects an environment variable called <code>BASE_URL</code> it will prepend it to all links.</p>
+<p>In the following examples we first define a <code>BASE_URL</code> parameter and then build the MyST HTML assets.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'tab-set'</p>
+<pre class="directive-error-source">::::{tab-set}
+:::{tab-item} Bash
+```bash
+export BASE_URL="/repository_name"
+myst build --html
+```
+:::
+:::{tab-item} Powershell
+```powershell
+$env:BASE_URL = "/folder1/folder2" 
+myst build --html
+```
+:::
+:::{tab-item} Fish
+```fish
+set -x BASE_URL "/folder1/folder2"
+myst build --html
+```
+:::
+:::{tab-item} CMD
+```cmd
+set BASE_URL=/folder1/folder2
+myst build --html
+```
+:::
+::::</pre>
+</div>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>Set <code>BASE_URL</code> in your CI/CD
+You can set environment variables in many CI/CD services like GitHub Actions and Netlify.
+This can be a useful way to ensure the <code>BASE_URL</code> is set before your site is deployed.</p>
+</div>
+<h3 id="services-for-static-web-hosting">Services for Static Web Hosting</h3>
+<p>The contents of the <code>_build/html</code> can be served from any static web server. The following articles outline the process of deploying your static site to well-known website providers:</p>
+<a id="static-web-services-dropdown"></a>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'toc'</p>
+<pre class="directive-error-source">:::{toc}
+:context: children
+:::</pre>
+</div>
+<h2 id="application-websites">Application Websites</h2>
+<h3 id="creating-structured-site-data">Creating Structured Site Data</h3>
+<p>MyST servers consume <em>structured data</em> that represents a MyST website. These data can be built using the <code>myst build</code> command,</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> build<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>site</span></span></span></pre></div>
+</div>
+<p>which populates the <code>_build/site</code> directory with information about your website including the metadata, cross-references, static images, and <a href="https://mystmd.org/spec">MyST AST</a>.</p>
+<h3 id="serving-on-a-network-interface">Serving on a Network Interface</h3>
+<p><code>myst start</code> only listens on <code>localhost</code>, so the site is not reachable from other machines.
+To serve it to your network (for example, from a container or a remote server), set the <code>HOST</code> environment variable and pass <code>--keep-host</code>:</p>
+<div class="highlight-shell notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-shell hl-bash"><span class="hl-variable hl-other hl-readwrite hl-assignment hl-shell">HOST</span><span class="hl-keyword hl-operator hl-assignment hl-shell">=</span><span class="hl-string hl-unquoted hl-shell">0.0.0.0</span> <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">myst</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> start<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>keep-host</span></span></span></pre></div>
+</div>
+<p>Without <code>--keep-host</code>, MyST resets <code>HOST</code> to <code>localhost</code> and prints a warning.</p>
+<h3 id="deploying-to-a-myst-aware-server">Deploying to a MyST-Aware Server</h3>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>At present, only <a href="https://curvenote.com/">Curvenote</a> provides out-of-the-box support for deployment of MyST websites:</p>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'card'</p>
+<pre class="directive-error-source">:::{card} Curvenote
+:link: ./deployment-curvenote.md
+Deploy to Curvenote as a dynamic site with a managed MyST theme.
+:::</pre>
+</div>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="website-downloads.html">&larr; Downloads, Links and Static Files</a>
+        <a class="next" href="deployment-github-pages.html">Deploy to GitHub Pages &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

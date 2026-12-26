@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embed &amp; Include Content — mystmd (2026-12-08)</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">mystmd (2026-12-08)</h2>
+        
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="installing.html">Install the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Tutorials</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="quickstart.html">Get Started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-documents.html">Scientific Articles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-executable-documents.html">Executable Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-static-exports.html">Export Static Documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-myst-markdown.html">Working with MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="quickstart-jupyter-lab-myst.html">MyST with Jupyter Interfaces</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Configuration and setup</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="configuration.html">Configuration and content frontmatter</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="frontmatter.html">Content frontmatter options</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="settings.html">Project settings</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="table-of-contents.html">Table of Contents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="document-parts.html">Document Parts</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="authorship.html">Authorship and attribution</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Authoring</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="typography.html">Typography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="admonitions.html">Callouts &amp; Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="figures.html">Images, Figures and Videos</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="math.html">Math and Equations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="tables.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="code.html">Code and Code-blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="cross-references.html">Cross-references</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="external-references.html">External References</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="embed.html">Embed &amp; Include Content</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Embed &amp; Include Content"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="embed.html#the-myst-directive-embed-directive">The {myst:directive}`embed` directive</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="embed.html#the-myst-directive-include-directive">The {myst:directive}`include` directive</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="embed.html#embed-vs-include">{embed} vs. {include}</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="citations.html">Citations and Bibliography</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="proofs-and-theorems.html">Proofs, Theorems and Algorithms</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="exercises.html">Exercises and Solutions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="blocks.html">Blocks and Comments</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagrams.html">Diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="asides.html">Asides, Margin Content, and Sidebars</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="dropdowns-cards-and-tabs.html">Dropdowns, Grids, Tabs and Cards</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossaries-and-terms.html">Glossaries, Terms, Index Pages, and Abbreviations</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="writing-in-latex.html">Writing in LaTeX</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="inline-options.html">Inline Options</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Executable Content</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="execute-notebooks.html">Execute Notebooks at Build Time</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebooks-with-markdown.html">Executable Markdown Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="reuse-jupyter-outputs.html">Embed and Reuse Jupyter Outputs</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="in-page-execution.html">In-Page Execution</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-launch-buttons.html">Launch Jupyter sessions</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="notebook-configuration.html">Add metadata to notebooks</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="md-vs-ipynb.html">How to choose between .ipynb and .md when writing Jupyter notebooks</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Websites</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="website-templates.html">Website Themes &amp; Templates</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-navigation.html">Web Navigation, Structure, and Menus</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-metadata.html">Exposing MyST and Document Metadata</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="seo-and-social.html">Search Engines and Social</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-style.html">Styles and CSS Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="accessibility-and-performance.html">Accessibility and Performance</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="analytics.html">Adding Analytics to your MyST Website</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-downloads.html">Downloads, Links and Static Files</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="deployment.html">Host your MyST Site</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="website-landing-pages.html">Landing Pages</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Document exports</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="documents-exports.html">Exporting overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-pdf-documents.html">Create a PDF</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-word-documents.html">Microsoft Word</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-jats-xml.html">Working with JATS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="creating-citation-cff.html">Exporting CITATION.cff</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="plugins.html">Plugins</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="install-node.html">Install NodeJS</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="update-myst.html">Update the MyST Markdown Command Line Interface</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="commonmark.html">CommonMark</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax-overview.html">MyST Syntax Overview</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="directives.html">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="roles.html">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="glossary.html">Glossary &amp; Index</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="versions.html">MyST Content Versions</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">About MyST</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="overview.html">Overview of the MyST stack</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="guiding-principles.html">Guiding principles of MyST</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="background.html">History and background</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Contribute</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="contributing.html">Contribution Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer.html">Developer Guide</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="theme-developer.html">Develop a MyST Web Theme</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-templates.html">Contribute a LaTeX, Word or Typst Template</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-docs.html">Contribute to the MyST documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-build-locally.html">Installing &amp; Building MyST Locally</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="contribute-add-feature.html">Adding a New MyST Feature</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="developer-api.html">MyST engine internals</a>
+            
+          </li>
+        
+        </ul>
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="cite.html">Cite MyST Markdown</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="external-references.html">&larr; External References</a>
+        <a class="next" href="citations.html">Citations and Bibliography &rarr;</a>
+      </nav>
+      
+      <a id="embed--include-content"></a>
+<h1 id="embed-include-content">Embed &amp; Include Content</h1>
+<p>You can <a class="reference internal" href="#docs-embed">embed</a> <strong>labeled content</strong> (paragraphs, figures, notebook outputs, etc) across pages, allowing you to avoid re-writing the same information twice. You can also <a class="reference internal" href="#docs-include">include files</a> that are not in your project.</p>
+<div class="admonition seealso">
+  <p class="admonition-title">See also</p>
+<p>Creating a Label
+Embedding content requires a label to be present.
+To attach labels to blocks of content, see <a class="reference internal" href="cross-references.html"><span class="doc">Cross-references</span></a>.
+To attach labels to Jupyter Notebook content, see <a class="reference internal" href="reuse-jupyter-outputs.html"><span class="doc">Embed and Reuse Jupyter Outputs</span></a></p>
+<p>For the examples below, we are defining a figure with a label:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{figure} <span class="hl-markup hl-underline hl-link hl-markdown-gfm">https://github.com</span><span class="hl-markup hl-underline hl-link hl-markdown-gfm">/rowanc1/pics/blob/main/mountains</span><span class="hl-markup hl-underline hl-link hl-markdown-gfm">.</span><span class="hl-markup hl-underline hl-link hl-markdown-gfm">png</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:label: myLabel</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Here&#39;s a cool figure.</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+<figure>
+<img src="https://github.com/rowanc1/pics/blob/main/mountains.png" alt="https://github.com/rowanc1/pics/blob/main/mountains.png" />
+<figcaption>
+<p>Here’s a cool figure.</p>
+</figcaption>
+</figure>
+</div>
+<a id="docs-embed"></a>
+<a id="the--directive"></a>
+<h2 id="the-myst-directive-embed-directive">The {myst:directive}`embed` directive</h2>
+<p>The {myst:directive}`embed` directive allows you to insert snippets of content at the time a page is rendered.</p>
+<p>See {myst:directive}`the {embed} directive documentation &lt;embed&gt;` for details about all the arguments you can give to <code>{embed}</code>.</p>
+<p>The {myst:directive}`embed` directive can be used like so:</p>
+<div class="highlight-myst notranslate">
+<div class="highlight hl-code"><pre>
+```{embed} #myLabel
+```</pre></div>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'embed'</p>
+<pre class="directive-error-source">```{embed} #myLabel
+
+```</pre>
+</div>
+<p>Note that this works for any labeled item in your MyST document, including from other pages.
+For example, the following references the admonitions list in <a class="reference internal" href="admonitions.html"><span class="doc">Callouts &amp; Admonitions</span></a>.</p>
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python">```<span class="hl-meta hl-set hl-python"><span class="hl-punctuation hl-section hl-set hl-begin hl-python">{</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">embed</span></span><span class="hl-punctuation hl-section hl-set hl-end hl-python">}</span></span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>admonitions-list</span></span>
+<span class="hl-source hl-python">```</span></pre></div>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'embed'</p>
+<pre class="directive-error-source">```{embed} #admonitions-list
+
+```</pre>
+</div>
+<a id="embed-image-short-hand"></a>
+<h3 id="the-embed-short-hand">The <code>![](#embed)</code> short-hand</h3>
+<p>The embedding shorthand lets you embed content using the Markdown image syntax (see more about <a class="reference internal" href="figures.html">images</a>).
+This <strong>removes the input cell</strong> if you are <a class="reference internal" href="reuse-jupyter-outputs.html">embedding from a Jupyter notebook</a>.</p>
+<p>It can be used like so:</p>
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{embed}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>#myLabel<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+<p>{embed}`#myLabel`</p>
+<h3 id="embed-images-into-figures">Embed images into figures</h3>
+<p>If you have a labeled image in your documentation, you can embed it as a Figure so that it contains figure metadata (like a caption, or adding alt-text).
+To do so, use a <strong>label attached to an image</strong> instead of a filepath.</p>
+<p>For example, we’ll define an image with a label below:</p>
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">nice</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sunset</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span></span>
+<span class="hl-source hl-python">!<span class="hl-meta hl-sequence hl-list hl-empty hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">https</span></span>:<span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">github</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">com</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">rowanc1</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pics</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">blob</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sunset</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">png</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+<a id="nice-sunset"></a>
+<p><img src="https://github.com/rowanc1/pics/blob/main/sunset.png" alt="" /></p>
+<p>And embed it into a figure next with a new <code>label</code>:</p>
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python">```<span class="hl-meta hl-set hl-python"><span class="hl-punctuation hl-section hl-set hl-begin hl-python">{</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">embed</span></span><span class="hl-punctuation hl-section hl-set hl-end hl-python">}</span></span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>nice-sunset</span></span>
+<span class="hl-source hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">label</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sunset</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">figure</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Here</span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">s a nice sunset with a caption!</span></span></span>
+<span class="hl-source hl-python">```</span></pre></div>
+</div>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'embed'</p>
+<pre class="directive-error-source">```{embed} #nice-sunset
+:label: sunset-figure
+Here's a nice sunset with a caption!
+```</pre>
+</div>
+<p>The new label can be referred to in this context, i.e. <code>[@sunset-figure]</code>: [@sunset-figure], which refers to the new figure rather than the original image. This allows you to scroll to embedded content on the page, rather than jumping to the original document. Note that this is especially useful with <a class="reference internal" href="reuse-jupyter-outputs.html">embedding Jupyter Notebook outputs</a>. For example:</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'embed'</p>
+<pre class="directive-error-source">```{embed} #img:altair-horsepower
+This figure has been included from a Jupyter Notebook and can be referred to in cross-references through a different label. See [](./reuse-jupyter-outputs.md) for more information.
+```</pre>
+</div>
+<h3 id="embed-notebook-content-and-outputs">Embed notebook content and outputs</h3>
+<p>You can embed notebook content (for example, images generated by running a cell).
+For instructions on how to embed notebook content, see <a class="reference internal" href="reuse-jupyter-outputs.html"><span class="doc">Embed and Reuse Jupyter Outputs</span></a>.</p>
+<h3 id="embed-from-external-myst-projects">Embed from External MyST Projects</h3>
+<p>You can embed content from an <strong>external site</strong>, allowing you to re-use snippets of text, figures and tables, etc from other MyST projects. This is similar to <a class="reference internal" href="external-references.html#myst-xref">external cross-references</a>, which allow you to hover over a link and see the content on a different MyST site.</p>
+<p>First, add <code>references</code> to your <code>myst.yml</code>:</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'embed'</p>
+<pre class="directive-error-source">:::{embed} #myst-xref-config
+:::</pre>
+</div>
+<p>You can then refer to content in these sites in two ways:</p>
+<ol class="arabic period">
+<li><p>The <a class="reference internal" href="#embed-image-short-hand">embed short hand</a>:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-begin hl-markdown">![</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-image hl-end hl-markdown">]</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-image hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-image hl-markdown">xref:spec#admonition</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+</li>
+<li><p>The {myst:directive}`Embed directive &lt;embed&gt;`:</p>
+<div class="highlight-md notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::{embed} xref:spec#admonition</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">:::</span></span></pre></div>
+</div>
+</li>
+</ol>
+<p>When you build your MyST project, the content that your <code>#label</code> points to will be embedded in-place of the directive.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:example'</p>
+<pre class="directive-error-source">:::{proof:example} Embedding from the MyST Spec
+
+The following content is embedded from `![](xref:spec#admonition)`:
+
+![](xref:spec#admonition)
+
+:::</pre>
+</div>
+<a id="docs-include"></a>
+<a id="the--directive-1"></a>
+<h2 id="the-myst-directive-include-directive">The {myst:directive}`include` directive</h2>
+<p>You can include multiple files into your MyST document as if they were all written in the same file.
+This allows you to store content in separate files, and then weave them together at build time.
+To do so, use the {myst:directive}`include` directive.</p>
+<p>This is also helpful for including content snippets, such as a table or an equation, that you want to keep in a different file on disk, but present as if it were one document. In addition to Markdown, MyST will also parse <code>.ipynb</code>, <code>.tex</code>, and <code>.html</code>.</p>
+<p>See {myst:directive}`the {include} directive documentation &lt;include&gt;` for details about all the arguments you can give to <code>{include}</code>.</p>
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'proof:example'</p>
+<pre class="directive-error-source">:::{proof:example} Equation Bank
+:label: eg:equation-bank
+It is common practice to keep complex equations out of the main document so that they can be shared between slides, papers, and different renderings of a document. The `equations` folder in our documentation has a `curl.tex` file:
+
+```{literalinclude} equations/curl.tex
+:filename: equations/curl.tex
+```
+
+We can `include` that content in this document using:
+
+````markdown
+```{include} equations/curl.tex
+
+```
+````
+
+which includes the content with the LaTeX parser:
+
+```{include} equations/curl.tex
+
+```
+
+You will notice that there is no difference visually in the content, it is as if the content were include directly in line in the source document.
+:::</pre>
+</div>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>Relative Paths in Markdown vs LaTeX
+The {myst:directive}`argument &lt;include.arg&gt;` of the include directive is the file path and is <strong>relative</strong> to the file from which it was referenced. When working in markdown, recursive includes follow that same pattern. In LaTeX, however, recursive includes are relative to the original source file. This difference is only apparent when you have nested imports and a non-flat folder structure. MyST will also give you helpful warnings if it cannot find the file you are referencing.</p>
+</div>
+<p>By default the file will be parsed using MyST, you can also set the file to be {myst:directive}`include.literal`, which will show as a code-block; this is the same as using the {myst:directive}`literalinclude` directive which is documented in <a class="reference internal" href="code.html#docs-literalinclude">Including Code Files</a>.</p>
+<details class="admonition note dropdown">
+  <summary class="admonition-title">Note</summary>
+<p>Auto Reload &amp; Circular Dependencies</p>
+<p>If you are working with the auto-reload (e.g. <code>myst start</code>), the file dependencies are auto-reloaded.
+Circular dependencies are not allowed and MyST will issue a warning and not render the recursion.</p>
+</details>
+<details class="admonition tip dropdown">
+  <summary class="admonition-title">Tip</summary>
+<p>Math and abbreviation frontmatter from included files</p>
+<p>When including a file that has frontmatter, only some of that frontmatter is used. For example, the <code>math</code> macros and <code>abbreviations</code> are brought up to the top level and will overwrite any macros or abbreviations that already exist.</p>
+<p>For LaTeX, the commands like <code>\newcommand</code> and <code>\renewcommand</code> are shared in the same way that math macros are shared for markdown files.</p>
+</details>
+<h2 id="embed-vs-include"><code>{embed}</code> vs. <code>{include}</code></h2>
+<p>The {myst:directive}`include` directive is very similar to {myst:directive}`embed`, with a few key differences.</p>
+<dl class="simple myst">
+<dt><code>{include}</code> and <code>{literalinclude}</code></dt>
+<dd><p>parses source files (e.g. text files on your filesystem) and inserts them into the document structure as if you had written the content in your target source file. These files are not listed in your project table of contents, and generally only contain snippets.</p>
+</dd>
+<dt><code>{embed}</code></dt>
+<dd><p>Pulls any labelled MyST content or outputs already parsed in your project.</p>
+</dd>
+</dl>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="external-references.html">&larr; External References</a>
+        <a class="next" href="citations.html">Citations and Bibliography &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
