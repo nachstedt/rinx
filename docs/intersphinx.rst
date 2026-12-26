@@ -6,8 +6,8 @@ Linking between documentation sites
 Every ``rinx_site`` writes an ``objects.inv``, Sphinx's inventory of the
 targets it defines, and can link into other sites through theirs — Sphinx's
 intersphinx, with one difference: an inventory is a **pinned build input**,
-never downloaded while building. See ``docs/decisions/023-inventories.md`` for
-why.
+never downloaded while building. See
+:doc:`decisions/023-inventories` for why.
 
 Linking into another site
 -------------------------

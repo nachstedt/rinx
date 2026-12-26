@@ -1,9 +1,9 @@
 """rinx's own documentation site, built by rinx.
 
 Deployed to GitHub Pages by .github/workflows/pages.yml, together with the
-small multi-team project under examples/. The architecture decision records (decisions/)
-and the developer notes (dev/) stay Markdown for GitHub to render, and the site
-links to them there.
+small multi-team project under examples/. The architecture decision records
+(decisions/) are pages, too. The developer notes (dev/) are not: they stay
+Markdown for GitHub to render.
 """
 
 load("//:defs.bzl", "rinx_library", "rinx_site")
@@ -31,6 +31,7 @@ rinx_library(
         "//examples/team_a:BUILD.bazel",
     ],
     deps = [
+        "//docs/decisions",
         "//docs/entities:docs",
         "//docs/features",
     ],

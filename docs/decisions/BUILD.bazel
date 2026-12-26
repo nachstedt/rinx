@@ -1,0 +1,16 @@
+"""The architecture decision records, as pages of rinx's documentation.
+
+They are read on GitHub as well, so they are plain Markdown, and a link to
+another record is relative and ends in `.md`.
+"""
+
+load("//:defs.bzl", "rinx_library")
+
+rinx_library(
+    name = "decisions",
+    # A new record needs no entry here or in `index.md`, whose toctree ends in a
+    # pattern. An entry of its own there gives it a short name in the sidebar.
+    srcs = glob(["*.md"]),
+    parse_config = "rinx_parser.toml",
+    visibility = ["//docs:__pkg__"],
+)

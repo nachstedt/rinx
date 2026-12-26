@@ -86,9 +86,8 @@ Where to go
 
       .. rubric:: `GitHub <https://github.com/nachstedt/rinx>`__
 
-      The source, the issues, and the `decisions
-      <https://github.com/nachstedt/rinx/tree/main/docs/decisions>`__ that made
-      rinx what it is.
+      The source and the issues. The :ref:`decisions <decisions>` that made rinx
+      what it is are here.
 
 .. toctree::
    :hidden:
@@ -124,6 +123,12 @@ Where to go
 
    compatibility
    diagnostics
+
+.. toctree::
+   :hidden:
+   :caption: Development
+
+   decisions/index
 
 Why rinx
 ========
