@@ -170,7 +170,7 @@ mod tests {
             inlines,
             Some(vec![
                 InlineNode::Text("one ".to_string()),
-                InlineNode::Emphasis("two\nthree".to_string()),
+                InlineNode::Emphasis(vec![InlineNode::Text("two\nthree".to_string())]),
             ])
         );
     }
@@ -207,7 +207,7 @@ mod tests {
             title,
             Some(vec![
                 InlineNode::Text("A ".to_string()),
-                InlineNode::Emphasis("wrapped\ntitle".to_string()),
+                InlineNode::Emphasis(vec![InlineNode::Text("wrapped\ntitle".to_string())]),
             ])
         );
     }

@@ -3,6 +3,7 @@
 //! cases live in [`super::scope_tests`].
 
 use super::*;
+use crate::link::LinkState;
 use rinx_ast::TargetSearchOrder;
 use rinx_index::ProjectIndex;
 
@@ -21,7 +22,7 @@ fn test_render_inline_domain_object_reference_resolved_py_domain() {
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Function),
             name: "greet",
@@ -62,7 +63,7 @@ fn test_render_inline_domain_object_reference_resolved_c_domain() {
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::C(rinx_ast::CObjectType::Function),
             name: "add",
@@ -103,7 +104,7 @@ fn test_render_inline_domain_object_reference_keeps_call_parens_in_the_text_only
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::C(rinx_ast::CObjectType::Function),
             name: "Py_TYPE",
@@ -144,7 +145,7 @@ fn test_render_inline_domain_object_reference_resolved_c_macro() {
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::C(rinx_ast::CObjectType::Macro),
             name: "MAX",
@@ -184,7 +185,7 @@ fn test_render_inline_domain_object_reference_resolves_exc_role_to_class_definit
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Exception),
             name: "Fault",
@@ -226,7 +227,7 @@ fn test_render_inline_domain_object_reference_resolves_c_func_role_to_macro_defi
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::C(rinx_ast::CObjectType::Function),
             name: "Py_VISIT",
@@ -277,7 +278,7 @@ fn test_render_inline_domain_object_reference_resolves_c_macro_role_to_function_
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::C(rinx_ast::CObjectType::Macro),
             name: "Py_REFCNT",
@@ -318,7 +319,7 @@ fn test_render_inline_domain_object_reference_does_not_alias_unrelated_object_ty
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Exception),
             name: "Fault",
@@ -352,7 +353,7 @@ fn test_render_inline_domain_object_reference_broken_link_for_c_macro() {
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::C(rinx_ast::CObjectType::Macro),
             name: "MISSING",
@@ -402,7 +403,7 @@ fn test_render_inline_domain_object_reference_resolved_py_module() {
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Module),
             name: "greetings",
@@ -445,7 +446,7 @@ fn test_render_inline_domain_object_reference_resolved_py_data_via_data_and_cons
     let mut broken_links = Vec::new();
     let mut object_type_mismatches = Vec::new();
     render_inline_domain_object_reference(
-        &mut data_html,
+        &mut LinkWriter::new(&mut data_html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Data),
             name: "DEFAULT_TIMEOUT",
@@ -465,7 +466,7 @@ fn test_render_inline_domain_object_reference_resolved_py_data_via_data_and_cons
     );
     let mut const_html = String::new();
     render_inline_domain_object_reference(
-        &mut const_html,
+        &mut LinkWriter::new(&mut const_html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Data),
             name: "DEFAULT_TIMEOUT",
@@ -501,7 +502,7 @@ fn test_render_inline_domain_object_reference_broken_link_when_missing() {
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Function),
             name: "missing",
@@ -551,7 +552,7 @@ fn test_render_inline_domain_object_reference_missed_by_case_names_the_spelling(
 
     // When
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::C(rinx_ast::CObjectType::Function),
             name: "pyobject_malloc",
@@ -589,7 +590,7 @@ fn test_render_inline_domain_object_reference_missed_by_case_names_the_spelling(
 fn render_module_reference(index: &ProjectIndex, name: &str) -> String {
     let mut html = String::new();
     render_inline_domain_object_reference(
-        &mut html,
+        &mut LinkWriter::new(&mut html, LinkState::Outside),
         DomainObjectRef {
             object_type: ObjectType::Py(rinx_ast::PyObjectType::Module),
             name,

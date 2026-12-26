@@ -48,7 +48,7 @@ mod tests {
         Rubric {
             title: vec![
                 InlineNode::Text("Pears & ".to_string()),
-                InlineNode::Strong("apples".to_string()),
+                InlineNode::Strong(vec![InlineNode::Text("apples".to_string())]),
             ],
             heading_level: None,
             classes: Vec::new(),

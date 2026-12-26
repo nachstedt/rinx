@@ -13,6 +13,7 @@ use rinx_ast::{AssetUri, ImageAlign, ImageLoading, ImageOptions, ImageTarget};
 
 use crate::RenderCtx;
 use crate::image_error::ImageError;
+use crate::link::render_link;
 use crate::{BrokenLink, BrokenLinkKind};
 
 use crate::asset_href::{AssetDir, relative_asset_href};
@@ -175,18 +176,19 @@ pub(crate) fn render_linked_image(
         return;
     };
 
-    match target_href(&target, options, ctx) {
-        Ok(href) => {
-            let href_attr = html_escape::encode_double_quoted_attribute(&href);
-            let _ = write!(html, "<a href=\"{href_attr}\">");
-        }
-        Err(fallback) => {
-            let href_attr = html_escape::encode_double_quoted_attribute(&fallback);
-            let _ = write!(html, "<a href=\"{href_attr}\" class=\"broken-link\">");
-        }
-    }
-    render_image_element(html, options, extra_classes, ctx);
-    let _ = write!(html, "</a>");
+    let (href, class) = match target_href(&target, options, ctx) {
+        Ok(href) => (href, ""),
+        Err(fallback) => (fallback, " class=\"broken-link\""),
+    };
+    let href_attr = html_escape::encode_double_quoted_attribute(&href);
+    render_link(
+        html,
+        &format!("href=\"{href_attr}\"{class}"),
+        ctx,
+        |html, ctx| {
+            render_image_element(html, options, extra_classes, ctx);
+        },
+    );
 }
 
 /// Renders a `.. image::` directive.

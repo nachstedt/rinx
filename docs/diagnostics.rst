@@ -508,6 +508,17 @@ directives inside each other, each ``.. include::`` around them counting as
 one. The blocks below that are shown as written, and the lines of a line block
 at its deepest level.
 
+inline
+------
+
+inline.depth-exceeded
+~~~~~~~~~~~~~~~~~~~~~
+
+Emphasis and links nested more than 20 deep inside each other. The markup below
+that has no effect: its text is shown and references in it still work, but a
+link there leads nowhere. Only Markdown can nest them: reStructuredText has no
+markup inside emphasis or a link.
+
 directive
 ---------
 
@@ -1429,7 +1440,8 @@ substitution.depth-exceeded
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A chain of more than 32 ``replace`` substitutions, each holding a reference to
-the next. The reference below that is shown as written.
+the next. Emphasis and links around the references, which only Markdown can
+write, count towards the 32. The reference below that is shown as written.
 
 substitution.total-exceeded
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~

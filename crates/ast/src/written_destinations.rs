@@ -118,7 +118,7 @@ mod tests {
             external("python", "https://python.org"),
             alias("docs", "install"),
             Node::paragraph(vec![InlineNode::Hyperlink {
-                text: "Guide".to_string(),
+                text: vec![InlineNode::Text("Guide".to_string())],
                 target: HyperlinkTarget::embedded(LinkDestination::Name(TargetName::new(
                     "install",
                 ))),

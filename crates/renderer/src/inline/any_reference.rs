@@ -6,8 +6,6 @@
 //! with an extra `any` class where that role's markup has a class list, as
 //! Sphinx adds one.
 
-use std::fmt::Write as _;
-
 use rinx_ast::{InventorySelector, Span};
 use rinx_index::{ProjectIndex, relative_doc_href};
 use rinx_scope::Scope;
@@ -23,6 +21,7 @@ use super::reference::{
     write_special_page_link,
 };
 use super::term_reference::{term_href, term_reference_target};
+use crate::link::LinkWriter;
 use crate::resolution::{AnyHit, AnyResolution, AnyResolver, unresolved_kind};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 
@@ -51,7 +50,7 @@ pub(super) struct AnyRef<'a> {
 /// Sphinx does: which hit comes first is an accident of search order the
 /// reader cannot see.
 pub(super) fn render_inline_any_reference(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     reference: AnyRef<'_>,
     resolver: &AnyResolver<'_, '_>,
     scope: &Scope,
@@ -71,8 +70,8 @@ pub(super) fn render_inline_any_reference(
         html.push_str(&literal);
         return;
     }
-    let mut report = |html: &mut String, kind| {
-        let _ = write!(html, "<a href=\"#\" class=\"broken-link\">{literal}</a>");
+    let mut report = |html: &mut LinkWriter<'_>, kind| {
+        html.write_link(format_args!("href=\"#\" class=\"broken-link\""), &literal);
         broken_links.push(BrokenLink {
             kind,
             target: target.to_string(),
@@ -233,7 +232,7 @@ fn hit_href(hit: &AnyHit<'_>, index: &ProjectIndex, doc_path: &str) -> String {
 
 /// Writes the link to the one target an `:any:` resolved to.
 fn write_hit(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     hit: &AnyHit<'_>,
     title: Option<&str>,
     target: &str,
@@ -287,15 +286,16 @@ fn write_hit(
         } => module_title_attribute(index, *object_type, qualified_name),
         _ => String::new(),
     };
-    let _ = write!(
-        html,
-        "<a class=\"reference internal\" href=\"{href_attr}\"{title_attr}>{inner}</a>"
+    html.write_link(
+        format_args!("class=\"reference internal\" href=\"{href_attr}\"{title_attr}"),
+        inner,
     );
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::link::LinkState;
     use crate::resolution::{DomainObjectResolver, OptionResolver};
     use rinx_ast::{CObjectType, ObjectName, ObjectType, PyObjectType, TargetName, TermName};
     use rinx_index::{EquationLocation, TermLocation};
@@ -312,7 +312,7 @@ mod tests {
         let mut html = String::new();
         let mut broken_links = Vec::new();
         render_inline_any_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             written,
             &AnyResolver {
                 index,

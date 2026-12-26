@@ -5,12 +5,11 @@
 //! dispatched differently: `:math:` needs nothing but the LaTeX, while `:eq:`
 //! must resolve against the project index like any other cross-reference.
 
-use std::fmt::Write as _;
-
 use math_core::MathDisplay;
 use rinx_ast::Span;
 use rinx_index::{EquationLocation, ProjectIndex};
 
+use crate::link::LinkWriter;
 use crate::math::{MathError, MathRenderer};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 use rinx_index::relative_doc_href;
@@ -49,7 +48,7 @@ pub(super) fn render_inline_math(
 /// deliberately left out). Either way the author asked for a number that
 /// doesn't exist, so `(?)` stands in and a [`BrokenLink`] is reported.
 pub(super) fn render_equation_reference(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     label: &str,
     span: Option<Span>,
     index: &ProjectIndex,
@@ -60,7 +59,10 @@ pub(super) fn render_equation_reference(
     if let Some(location) = index.equations.get(&target_name) {
         write_equation_link(html, location, doc_path);
     } else {
-        html.push_str("<a href=\"#\" class=\"broken-link\"><span class=\"eqno\">(?)</span></a>");
+        html.write_link(
+            format_args!("href=\"#\" class=\"broken-link\""),
+            "<span class=\"eqno\">(?)</span>",
+        );
         broken_links.push(BrokenLink {
             kind: BrokenLinkKind::EquationReference
                 .unless_contested(index.ambiguous_definitions.equations.get(&target_name)),
@@ -105,20 +107,23 @@ pub(super) fn equation_href(location: &EquationLocation, doc_path: &str) -> Stri
 
 /// Writes a link to the equation at `location`, showing its number — what
 /// every reference that resolved to an equation renders as.
-pub(super) fn write_equation_link(html: &mut String, location: &EquationLocation, doc_path: &str) {
+pub(super) fn write_equation_link(
+    html: &mut LinkWriter<'_>,
+    location: &EquationLocation,
+    doc_path: &str,
+) {
     let href = equation_href(location, doc_path);
     let href_attr = html_escape::encode_double_quoted_attribute(&href);
-    let _ = write!(
-        html,
-        "<a class=\"reference internal\" href=\"{href_attr}\">\
-         <span class=\"eqno\">({})</span></a>",
-        location.number
+    html.write_link(
+        format_args!("class=\"reference internal\" href=\"{href_attr}\""),
+        format_args!("<span class=\"eqno\">({})</span>", location.number),
     );
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::link::LinkState;
     use rinx_ast::Position;
     use rinx_index::EquationLocation;
 
@@ -176,7 +181,14 @@ mod tests {
         let mut broken = Vec::new();
 
         // When
-        render_equation_reference(&mut html, "euler", None, &index, "math.rst", &mut broken);
+        render_equation_reference(
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
+            "euler",
+            None,
+            &index,
+            "math.rst",
+            &mut broken,
+        );
 
         // Then
         assert_eq!(
@@ -220,7 +232,7 @@ mod tests {
 
         // When referenced from a nested page
         render_equation_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             "euler",
             None,
             &index,
@@ -244,7 +256,14 @@ mod tests {
         let span = Some(Span::new(Position::new(9, 1), Position::new(9, 5)));
 
         // When
-        render_equation_reference(&mut html, "missing", span, &index, "math.rst", &mut broken);
+        render_equation_reference(
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
+            "missing",
+            span,
+            &index,
+            "math.rst",
+            &mut broken,
+        );
 
         // Then a placeholder is shown and the reference is reported
         assert!(html.contains("class=\"broken-link\""), "{html}");

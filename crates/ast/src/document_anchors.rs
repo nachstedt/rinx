@@ -28,6 +28,7 @@ use crate::anchor_naming::entity_anchor;
 use crate::chained_targets::ChainedTargets;
 use crate::directive::Directive;
 use crate::explicit_target::{ExplicitTargetKind, explicit_targets_among};
+use crate::inline_children::inline_nodes;
 use crate::inline_lists::for_each_inline_list;
 use crate::inline_node::{InlineNode, written_name};
 use crate::node::Node;
@@ -200,7 +201,7 @@ impl DocumentAnchors {
             }
         });
         for_each_inline_list(nodes, &mut |inlines| {
-            for inline in inlines {
+            for inline in inline_nodes(inlines) {
                 if let InlineNode::RegistryReference { index_id, .. }
                 | InlineNode::IndexReference { index_id, .. } = inline
                 {

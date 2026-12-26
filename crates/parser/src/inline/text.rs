@@ -2,7 +2,7 @@
 //! match among every role and markup candidate, and stripping escape
 //! markers off the nodes on the way out.
 
-use rinx_ast::{Domain, InlineNode, Named, RoleRefusal, inline_plain_text};
+use rinx_ast::{Domain, InlineNode, Named, RoleRefusal, inline_nodes, inline_plain_text};
 
 use super::dispatch::handle_role;
 use super::escapes::{EscapedText, unescape, unescape_keeping_backslashes};
@@ -73,9 +73,7 @@ pub(crate) fn parse_titling_inline_text(
 
 /// Whether what `nodes` show depends on a substitution's definition.
 pub(crate) fn has_substitution(nodes: &[InlineNode]) -> bool {
-    nodes
-        .iter()
-        .any(|node| matches!(node, InlineNode::SubstitutionReference { .. }))
+    inline_nodes(nodes).any(|node| matches!(node, InlineNode::SubstitutionReference { .. }))
 }
 
 /// The scanned nodes as the document holds them: their prose set in smart
@@ -293,12 +291,21 @@ struct RoleMatch {
 pub(super) fn unescape_node(mut node: InlineNode) -> InlineNode {
     match &mut node {
         InlineNode::Literal(content) => *content = unescape_keeping_backslashes(content),
+        // A hyperlink's target was unescaped while it was read, since only
+        // the escaped form shows whether a trailing underscore makes it an
+        // alias (see `link_destination`), so only the text is left.
+        InlineNode::Emphasis(content)
+        | InlineNode::Strong(content)
+        | InlineNode::Hyperlink { text: content, .. } => {
+            *content = std::mem::take(content)
+                .into_iter()
+                .map(unescape_node)
+                .collect();
+        }
         // A refusal shows the source as it is written. Its own fields were
         // unescaped before it was refused.
         InlineNode::RefusedRole { text, .. } => *text = unescape_keeping_backslashes(text),
         InlineNode::Text(text)
-        | InlineNode::Emphasis(text)
-        | InlineNode::Strong(text)
         | InlineNode::Program(text)
         | InlineNode::Script { text, .. }
         | InlineNode::TitleReference(text)
@@ -309,10 +316,7 @@ pub(super) fn unescape_node(mut node: InlineNode) -> InlineNode {
         // single backslash.
         | InlineNode::Code { text, .. }
         | InlineNode::AnonymousReference { text, .. }
-        // A hyperlink's target was unescaped while it was read, since only
-        // the escaped form shows whether a trailing underscore makes it an
-        // alias (see `link_destination`), so only the text is left.
-        | InlineNode::Hyperlink { text, .. }
+        // As for a named hyperlink, only the text is left.
         | InlineNode::AnonymousHyperlink { text, .. }
         // A `:numref:` title was unescaped before it was parsed into a format
         // (see `roles::numref`), so only the label is left.
@@ -533,7 +537,9 @@ mod tests {
             Some((
                 0,
                 3,
-                Candidate::Markup(InlineMarkup::Node(InlineNode::Emphasis("a".to_string())))
+                Candidate::Markup(InlineMarkup::Node(InlineNode::Emphasis(vec![
+                    InlineNode::Text("a".to_string())
+                ])))
             ))
         );
         assert!(matches!(
@@ -564,5 +570,41 @@ mod tests {
             matches!(second, Some((1, 11, Candidate::Role(_)))),
             "{second:?}"
         );
+    }
+
+    #[test]
+    fn test_nested_content_is_searched_and_unescaped() {
+        // Given
+        let nested = |text: &str| {
+            InlineNode::Emphasis(vec![InlineNode::Strong(vec![
+                InlineNode::Text(text.to_string()),
+                InlineNode::SubstitutionReference {
+                    name: "x".to_string(),
+                    span: None,
+                },
+            ])])
+        };
+
+        // When / Then
+        assert!(has_substitution(&[nested("a")]));
+        assert_eq!(unescape_node(nested("a\u{0}*b")), nested("a*b"));
+    }
+
+    #[test]
+    fn test_emphasis_and_links_hold_one_text_whatever_is_written_in_them() {
+        // Given
+        let raw = r"**a ``b``** *a\*b* `c |d| <e>`_";
+
+        // When
+        let nodes =
+            parse_inline_text_mapped(raw, Domain::Py, &SourceMap::none(), &ParseCtx::default());
+
+        // Then
+        let held: Vec<&[InlineNode]> = nodes
+            .iter()
+            .filter_map(|node| node.children().map(Vec::as_slice))
+            .collect();
+        let text = |text: &str| [InlineNode::Text(text.to_string())];
+        assert_eq!(held, [text("a ``b``"), text("a*b"), text("c |d|")]);
     }
 }

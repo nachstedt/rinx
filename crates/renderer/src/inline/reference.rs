@@ -1,12 +1,11 @@
 //! Named `:ref:` reference rendering.
 
-use std::fmt::Write as _;
-
 use rinx_ast::{EntityId, InventorySelector, Span, TargetName};
 use rinx_index::relative_doc_href;
 use rinx_index::{ProjectIndex, SpecialPage};
 
 use super::external_link::write_external_link;
+use crate::link::LinkWriter;
 use crate::resolution::{ExternalHit, LABEL_ENTRY_TYPE, resolve_external, unresolved_kind};
 use crate::{BrokenLink, BrokenLinkKind, Destination, ReferenceTarget};
 
@@ -102,7 +101,7 @@ fn resolve_label<'a>(
 /// inventories before it is reported broken; one found there shows the
 /// title that inventory gives it.
 pub(super) fn render_inline_reference(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     reference: LabelRef<'_>,
     index: &ProjectIndex,
     doc_path: &str,
@@ -123,7 +122,7 @@ pub(super) fn render_inline_reference(
                 html_escape::encode_text(label_link_text(index, title, &name, target));
             let href = label_href(index, &name, target_path, doc_path);
             let href_attr = html_escape::encode_double_quoted_attribute(&href);
-            let _ = write!(html, "<a href=\"{href_attr}\">{display_escaped}</a>");
+            html.write_link(format_args!("href=\"{href_attr}\""), display_escaped);
         }
         LabelResolution::SpecialPage(page) => {
             write_special_page_link(html, page, title, doc_path);
@@ -137,9 +136,9 @@ pub(super) fn render_inline_reference(
             let display_escaped =
                 html_escape::encode_text(label_link_text(index, title, &name, target));
             let target_escaped = html_escape::encode_text(target);
-            let _ = write!(
-                html,
-                "<a href=\"#{target_escaped}\" class=\"broken-link\">{display_escaped}</a>"
+            html.write_link(
+                format_args!("href=\"#{target_escaped}\" class=\"broken-link\""),
+                display_escaped,
             );
             broken_links.push(BrokenLink {
                 kind,
@@ -222,17 +221,18 @@ pub(super) fn special_page_target(page: SpecialPage) -> ReferenceTarget {
 /// one was written, else by the title Sphinx gives the page. The page lives
 /// at the site root, so the href climbs out of `doc_path`'s directory.
 pub(super) fn write_special_page_link(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     page: SpecialPage,
     title: Option<&str>,
     doc_path: &str,
 ) {
     let href = crate::css_relative_path(doc_path, page.path);
-    let _ = write!(
-        html,
-        "<a href=\"{}\">{}</a>",
-        html_escape::encode_double_quoted_attribute(&href),
-        html_escape::encode_text(title.unwrap_or(page.title))
+    html.write_link(
+        format_args!(
+            "href=\"{}\"",
+            html_escape::encode_double_quoted_attribute(&href)
+        ),
+        html_escape::encode_text(title.unwrap_or(page.title)),
     );
 }
 
@@ -268,6 +268,7 @@ pub(super) fn label_href(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::link::LinkState;
 
     #[test]
     fn test_render_inline_reference_shows_the_section_title_for_a_bare_label() {
@@ -284,7 +285,7 @@ mod tests {
 
         // When
         render_inline_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             LabelRef {
                 title: None,
                 target: "install",
@@ -315,7 +316,7 @@ mod tests {
 
         // When
         render_inline_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             LabelRef {
                 title: Some("the setup"),
                 target: "install",
@@ -346,7 +347,7 @@ mod tests {
 
         // When
         render_inline_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             LabelRef {
                 title: None,
                 target: "REQ_001",
@@ -379,7 +380,7 @@ mod tests {
         let mut html = String::new();
         let mut broken_links = Vec::new();
         render_inline_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             LabelRef {
                 title,
                 target,
@@ -529,7 +530,7 @@ mod tests {
 
         // When
         render_inline_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             LabelRef {
                 title: None,
                 target: "cmp",
@@ -557,7 +558,7 @@ mod tests {
 
         // When
         render_inline_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             LabelRef {
                 title: None,
                 target: "my-section",
@@ -583,7 +584,7 @@ mod tests {
 
         // When
         render_inline_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             LabelRef {
                 title: None,
                 target: "missing",
@@ -622,7 +623,7 @@ mod tests {
 
         // When
         render_inline_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             LabelRef {
                 title: None,
                 target: "target-a",
@@ -655,7 +656,7 @@ mod tests {
 
         // When
         render_inline_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             LabelRef {
                 title: Some("GenericAlias"),
                 target: "types-genericalias",
@@ -685,7 +686,7 @@ mod tests {
 
         // When
         render_inline_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             LabelRef {
                 title: Some("GenericAlias"),
                 target: "types-genericalias",
@@ -723,7 +724,7 @@ mod tests {
         let mut html = String::new();
         let mut broken_links = Vec::new();
         render_inline_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             LabelRef {
                 title,
                 target,

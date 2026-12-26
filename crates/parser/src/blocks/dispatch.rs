@@ -264,6 +264,8 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
 
     let mut index_id_counter = 0;
     super::index_ids::assign_index_ids(&mut nodes, &mut index_id_counter);
+    // Before the passes that recurse into inline content, this one included.
+    crate::nesting::limit_inline_texts(&mut nodes, &mut diagnostics);
     // Runs after the whole document is parsed, and after index ids are
     // assigned, because a substitution reference may be written before its
     // definition — nothing before this point could have resolved it yet.

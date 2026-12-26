@@ -2,15 +2,15 @@
 
 use rinx_ast::{LinkDestination, Span};
 use rinx_index::DocumentHyperlinkTargets;
-use std::fmt::Write as _;
 
+use crate::link::LinkWriter;
 use crate::{BrokenLink, BrokenLinkKind};
 
 /// Renders an anonymous `__` reference to `destination`, the one of the
 /// anonymous target it is paired with. Without one, the document has fewer
 /// targets than references, and the text is written as a broken link.
 pub(super) fn render_inline_anonymous_reference(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     text: &str,
     span: Option<Span>,
     destination: Option<&LinkDestination>,
@@ -39,7 +39,7 @@ pub(super) fn render_inline_anonymous_reference(
 /// Renders an anonymous hyperlink (`` `text <destination>`__ ``), which
 /// carries its destination and so consumes no anonymous target.
 pub(super) fn render_inline_anonymous_hyperlink(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     text: &str,
     destination: &LinkDestination,
     span: Option<Span>,
@@ -60,7 +60,7 @@ pub(super) fn render_inline_anonymous_hyperlink(
 /// reported as a broken hyperlink when the name it aliases is not there, or
 /// as an ambiguous one when the document defines that name twice.
 fn render_destination(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     text: &str,
     destination: &LinkDestination,
     span: Option<Span>,
@@ -70,7 +70,7 @@ fn render_destination(
     if let Some(href) = document_targets.destination_href(destination) {
         let text_escaped = html_escape::encode_text(text);
         let href_attr = html_escape::encode_double_quoted_attribute(href);
-        let _ = write!(html, "<a href=\"{href_attr}\">{text_escaped}</a>");
+        html.write_link(format_args!("href=\"{href_attr}\""), text_escaped);
         return;
     }
     write_broken_link(html, text);
@@ -84,17 +84,18 @@ fn render_destination(
     broken_links.push(BrokenLink { kind, target, span });
 }
 
-fn write_broken_link(html: &mut String, text: &str) {
+fn write_broken_link(html: &mut LinkWriter<'_>, text: &str) {
     let text_escaped = html_escape::encode_text(text);
-    let _ = write!(
-        html,
-        "<a href=\"#\" class=\"broken-link\">{text_escaped}</a>"
+    html.write_link(
+        format_args!("href=\"#\" class=\"broken-link\""),
+        text_escaped,
     );
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::link::LinkState;
 
     #[test]
     fn test_render_inline_anonymous_hyperlink_reports_an_alias_of_a_duplicate_as_ambiguous() {
@@ -116,7 +117,7 @@ mod tests {
 
         // When
         render_inline_anonymous_hyperlink(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             "the docs",
             &LinkDestination::Name(rinx_ast::TargetName::new("docs")),
             Some(span),
@@ -141,7 +142,7 @@ mod tests {
 
         // When
         render_inline_anonymous_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             "link text",
             None,
             Some(&destination),
@@ -162,7 +163,7 @@ mod tests {
 
         // When
         render_inline_anonymous_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             "broken",
             None,
             None,

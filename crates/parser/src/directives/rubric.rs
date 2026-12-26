@@ -127,7 +127,7 @@ mod tests {
             rubric.title,
             vec![
                 InlineNode::Text("Before ".to_string()),
-                InlineNode::Emphasis("you".to_string()),
+                InlineNode::Emphasis(vec![InlineNode::Text("you".to_string())]),
                 InlineNode::Text("\nclimb".to_string()),
             ]
         );

@@ -245,10 +245,22 @@ pub(super) fn inline_markup_at(
     let found = match start_string {
         StartString::Literal => try_match_inline(text, from, i, 2, &closes.literal)
             .map(|(close, content)| (close + 2, InlineMarkup::Node(InlineNode::Literal(content)))),
-        StartString::Strong => try_match_inline(text, from, i, 2, &closes.strong)
-            .map(|(close, content)| (close + 2, InlineMarkup::Node(InlineNode::Strong(content)))),
-        StartString::Emphasis => try_match_inline(text, from, i, 1, &closes.emphasis)
-            .map(|(close, content)| (close + 1, InlineMarkup::Node(InlineNode::Emphasis(content)))),
+        StartString::Strong => {
+            try_match_inline(text, from, i, 2, &closes.strong).map(|(close, content)| {
+                (
+                    close + 2,
+                    InlineMarkup::Node(InlineNode::Strong(one_text(content))),
+                )
+            })
+        }
+        StartString::Emphasis => {
+            try_match_inline(text, from, i, 1, &closes.emphasis).map(|(close, content)| {
+                (
+                    close + 1,
+                    InlineMarkup::Node(InlineNode::Emphasis(one_text(content))),
+                )
+            })
+        }
         StartString::InternalTarget => try_match_inline(text, from, i, 2, &closes.target)
             .map(|(close, content)| (close + 1, InlineMarkup::Node(internal_target(content)))),
         StartString::Substitution => match_substitution(text, from, i, &closes.substitution),
@@ -266,6 +278,12 @@ pub(super) fn inline_markup_at(
         (i + marker_len, InlineMarkup::Node(node))
     });
     Some((i, end, markup))
+}
+
+/// `text` as the content of emphasis or of a link, in which reStructuredText
+/// reads no further markup: one text, even an empty one.
+pub(super) fn one_text(text: String) -> Vec<InlineNode> {
+    vec![InlineNode::Text(text)]
 }
 
 /// The inline internal target with `text` between its backquotes, still
@@ -702,7 +720,9 @@ mod tests {
             Some((
                 2,
                 5,
-                InlineMarkup::Node(InlineNode::Emphasis("b".to_string()))
+                InlineMarkup::Node(InlineNode::Emphasis(vec![InlineNode::Text(
+                    "b".to_string()
+                )]))
             ))
         );
         assert!(matches!(
@@ -724,7 +744,9 @@ mod tests {
             Some((
                 4,
                 7,
-                InlineMarkup::Node(InlineNode::Emphasis("x".to_string()))
+                InlineMarkup::Node(InlineNode::Emphasis(vec![InlineNode::Text(
+                    "x".to_string()
+                )]))
             ))
         );
     }
@@ -763,6 +785,17 @@ mod tests {
                 panic!("{text}: {found:?}");
             };
             assert_eq!((start, end), (2, found_end), "{text}");
+        }
+    }
+
+    #[test]
+    fn test_one_text_holds_a_text_even_when_it_is_empty() {
+        // Given / When / Then
+        for text in ["a *b*", ""] {
+            assert_eq!(
+                one_text(text.to_string()),
+                [InlineNode::Text(text.to_string())]
+            );
         }
     }
 }

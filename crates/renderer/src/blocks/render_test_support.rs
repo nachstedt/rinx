@@ -19,7 +19,7 @@ use crate::{EmbeddedAssets, RenderCtx};
 /// handing one back would mean handing back its ten owners too. Anything a
 /// test needs to assert on afterwards — `highlight_errors`, say — is readable
 /// inside the closure and returned from it.
-pub(super) fn with_ctx<R>(body: impl FnOnce(&mut RenderCtx<'_>) -> R) -> R {
+pub(crate) fn with_ctx<R>(body: impl FnOnce(&mut RenderCtx<'_>) -> R) -> R {
     with_highlight_language(ResolvedLanguage::default(), body)
 }
 
@@ -89,6 +89,7 @@ fn with_ctx_over<R>(
         hyperlink_targets: &rinx_index::DocumentHyperlinkTargets::default(),
         original_doc_path: doc_path,
         copied: None,
+        links: crate::link::LinkState::Outside,
         broken_links: &mut Vec::new(),
         object_type_mismatches: &mut Vec::new(),
         math_errors: &mut Vec::new(),

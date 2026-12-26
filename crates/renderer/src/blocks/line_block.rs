@@ -119,9 +119,9 @@ mod tests {
         let doc = Document::new(
             "guide.rst".to_string(),
             vec![Node::LineBlock {
-                items: vec![LineBlockItem::Line(vec![InlineNode::Emphasis(
-                    "stressed".to_string(),
-                )])],
+                items: vec![LineBlockItem::Line(vec![InlineNode::Emphasis(vec![
+                    InlineNode::Text("stressed".to_string()),
+                ])])],
                 block: None,
             }],
         );

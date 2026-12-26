@@ -220,8 +220,15 @@ of a fence starts at its real depth and not at zero. markdown-it drops the text
 beyond its limit of 20 silently.
 
 Inline content can now nest as well, and every later phase recurses into it.
-The lowering limits it: markup deeper than the limit keeps its text, loses its
-effect and is reported. New containers join
+The parser limits it to 20 levels: what is deeper keeps its text, loses its
+effect and is reported as `inline.depth-exceeded`. The limit is rinx's own and
+a deliberate deviation. markdown-it's `maxNesting` of 20 counts the link texts
+and image descriptions inside each other, but not emphasis, which it nests
+without end. A substitution's markup counts on top of the markup around its
+reference, and both count towards the length of a chain of substitutions, so
+that the two limits do not multiply on the stack. The lowering stops at 20
+levels too, so its own recursion is bounded. A container refuses to be read
+from an `.ast` that nests deeper. New containers join
 `crates/worker/tests/integration/nesting_depth.rs`.
 
 ### 6. Heading levels
@@ -382,6 +389,12 @@ written; `project:`, `path:` and `inv:`, which no browser can follow, leave
 only the text. For a path that names no document, the message mentions
 `downloads`.
 
+A reference inside a link's text shows its title and is reported when it leads
+nowhere, but is no link of its own: the outer one stays. MyST-Parser writes an
+`<a>` inside the other, which HTML forbids and browsers take apart. Whatever
+renders inline content writes its links through the renderer's `link.rs`, which
+knows whether one is open.
+
 Slugs follow `slugs.py`, with its three presets. They are computed while
 parsing, from the heading's text before smart typography, and numbered within
 the document. Only text and code directly in the heading count, not what stands
@@ -529,8 +542,9 @@ added.
 
 - Every directive and role works in `.md` when it works in `.rst`. A new one
   needs no Markdown code, and fails a test if it has no MyST spelling.
-- The `.ast` of an RST document changes shape once, for nested inline content.
-  Its HTML does not.
+- The `.ast` of an RST document does not change for nested inline content, and
+  neither does its HTML: content that is one text, all that RST writes in
+  emphasis or a link, is stored as a string, and only other content as a list.
 - A YAML reader is needed for front matter. `serde_yaml` is deprecated;
   `saphyr` and `serde-saphyr` are maintained under MIT or Apache-2.0. PyYAML
   reads YAML 1.1, where `yes` is a boolean, and aliases can expand

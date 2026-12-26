@@ -4,14 +4,16 @@
 
 use super::test_support::{paragraph, text, title};
 use crate::parse_document;
-use rinx_ast::{DiagnosticCode, HyperlinkTarget, InlineNode, LinkDestination, TargetName};
+use rinx_ast::{
+    DiagnosticCode, HyperlinkTarget, InlineNode, LinkDestination, TargetName, inline_plain_text,
+};
 
 /// What each named hyperlink reference of the paragraph shows and leads to.
 fn links(input: &str) -> Vec<(String, HyperlinkTarget)> {
     paragraph(input)
         .into_iter()
         .filter_map(|node| match node {
-            InlineNode::Hyperlink { text, target, .. } => Some((text, target)),
+            InlineNode::Hyperlink { text, target, .. } => Some((inline_plain_text(&text), target)),
             _ => None,
         })
         .collect()
@@ -41,7 +43,7 @@ fn test_parse_reports_a_role_whose_backquote_a_letter_follows() {
             text("See :title:"),
             text("`"),
             text("spam`s and "),
-            InlineNode::Emphasis("c".to_string()),
+            InlineNode::Emphasis(vec![InlineNode::Text("c".to_string())]),
             text("."),
         ]
     );

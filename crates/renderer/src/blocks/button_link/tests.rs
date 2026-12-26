@@ -263,3 +263,31 @@ fn test_the_corpus_shape_renders_a_shadowed_primary_button() {
         "{html}"
     );
 }
+
+#[test]
+fn test_a_reference_in_emphasis_in_the_label_loses_its_link() {
+    // Given
+    let mut link = button();
+    link.label = vec![InlineNode::Strong(vec![
+        InlineNode::Text("PEP: ".to_string()),
+        InlineNode::Hyperlink {
+            text: vec![InlineNode::Emphasis(vec![InlineNode::Text(
+                "eight".to_string(),
+            )])],
+            target: rinx_ast::HyperlinkTarget::embedded(rinx_ast::LinkDestination::Uri(
+                "https://peps.python.org/pep-0008".to_string(),
+            )),
+            span: None,
+        },
+    ])];
+
+    // When
+    let html = render(&link);
+
+    // Then
+    assert!(
+        html.contains("<span><strong>PEP: <em>eight</em></strong></span></a>"),
+        "{html}"
+    );
+    assert_eq!(html.matches("<a ").count(), 1, "{html}");
+}

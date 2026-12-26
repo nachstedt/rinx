@@ -11,6 +11,7 @@
 
 use rinx_ast::{
     ChildMut, Directive, InlineNode, Node, for_each_child_mut, for_each_inline_list_mut,
+    for_each_inline_node_mut,
 };
 
 /// Walks `nodes` mutably, in document order, assigning `format!("index-{n}")`
@@ -56,14 +57,14 @@ pub(super) fn assign_index_ids(nodes: &mut [Node], counter: &mut usize) {
 /// refused still gets the anchor Sphinx gives it.
 pub(super) fn assign_inline_index_ids(nodes: &mut [Node], counter: &mut usize) {
     for_each_inline_list_mut(nodes, &mut |list| {
-        for node in list.iter_mut() {
+        for_each_inline_node_mut(list, &mut |node| {
             if let InlineNode::RegistryReference { index_id, .. }
             | InlineNode::IndexReference { index_id, .. } = node
             {
                 *index_id = format!("index-{counter}");
                 *counter += 1;
             }
-        }
+        });
     });
 }
 
@@ -414,5 +415,26 @@ mod tests {
             .collect();
         assert_eq!(ids, vec!["index-3", "index-4", "index-5"]);
         assert_eq!(counter, 6);
+    }
+
+    #[test]
+    fn test_assign_inline_index_ids_numbers_nested_roles_in_document_order() {
+        // Given — one inside emphasis, one after it
+        let role = |id: &str| InlineNode::IndexReference {
+            title: "x".to_string(),
+            entries: Vec::new(),
+            index_id: id.to_string(),
+            span: None,
+        };
+        let paragraph = |first: &str, second: &str| {
+            Node::paragraph(vec![InlineNode::Emphasis(vec![role(first)]), role(second)])
+        };
+        let mut nodes = vec![paragraph("", "")];
+
+        // When
+        assign_inline_index_ids(&mut nodes, &mut 3);
+
+        // Then
+        assert_eq!(nodes, [paragraph("index-3", "index-4")]);
     }
 }

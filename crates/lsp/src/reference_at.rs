@@ -9,12 +9,13 @@
 
 use rinx_ast::{
     Child, Directive, Document, InlineNode, Node, Position, Span, TocEntry, for_each_child,
-    walk_nodes,
+    inline_nodes, walk_nodes,
 };
 
 /// The inline node carrying a span that contains `position` in `document` —
 /// a reference, or one of the few other nodes with a span (`:math:`,
-/// `:code:`). `None` when the cursor is on plain text.
+/// `:code:`). The innermost one, where a link's text holds another reference.
+/// `None` when the cursor is on plain text.
 ///
 /// Only spans in the document's own text count: one in an `.. include::`d
 /// fragment counts lines in that file, not in this one.
@@ -26,9 +27,10 @@ pub fn reference_at(document: &Document, position: Position) -> Option<&InlineNo
             if let Child::Inline(inlines) = child
                 && found.is_none()
             {
-                found = inlines
-                    .iter()
-                    .find(|inline| inline.span().is_some_and(|span| holds(span, position)));
+                // A link comes before the reference written in its text.
+                found = inline_nodes(inlines)
+                    .filter(|inline| inline.span().is_some_and(|span| holds(span, position)))
+                    .last();
             }
         });
     });
@@ -195,5 +197,38 @@ mod tests {
 
         // When / Then
         assert_eq!(reference_at(&document, Position::new(1, 6)), None);
+    }
+
+    #[test]
+    fn test_reference_at_finds_the_innermost_reference_of_nested_markup() {
+        // Given — as Markdown writes it: [see **{ref}`x`**](https://e.example)
+        let on_line = |start, end| Some(Span::new(Position::new(1, start), Position::new(1, end)));
+        let reference = InlineNode::Reference {
+            display: None,
+            target: "x".to_string(),
+            span: on_line(8, 16),
+            inventory: rinx_ast::InventorySelector::Any,
+        };
+        let link = InlineNode::Hyperlink {
+            text: vec![
+                InlineNode::Text("see ".to_string()),
+                InlineNode::Strong(vec![reference.clone()]),
+            ],
+            target: rinx_ast::HyperlinkTarget::embedded(rinx_ast::LinkDestination::Uri(
+                "https://e.example".to_string(),
+            )),
+            span: on_line(1, 38),
+        };
+        let document = Document::new(
+            "index.md".to_string(),
+            vec![Node::paragraph(vec![link.clone()])],
+        );
+
+        // When / Then
+        let at = |column| reference_at(&document, Position::new(1, column));
+        assert_eq!(at(3), Some(&link));
+        assert_eq!(at(8), Some(&reference));
+        assert_eq!(at(20), Some(&link));
+        assert_eq!(at(40), None);
     }
 }

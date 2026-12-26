@@ -4,26 +4,26 @@
 //! Nothing here consults the project index, for the reason
 //! [`super::registry_reference`] gives.
 
-use std::fmt::Write as _;
-
 use rinx_ast::DocutilsRfcNumber;
 
 use crate::config::RfcBaseUrl;
+use crate::link::LinkWriter;
 
 /// Renders an `:rfc-reference:` as docutils' `rfc_reference_role` does under
 /// Sphinx 9.1's HTML builder: an `<a class="reference external">` showing
 /// `RFC ` and the number as `int()` reads it, linking the page `rfc%d.html`
 /// and any section below `base_url`.
 pub(super) fn render_inline_docutils_rfc_reference(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     number: &DocutilsRfcNumber,
     base_url: &RfcBaseUrl,
 ) {
     let href = format!("{}{}", base_url.as_str(), number.page_path());
-    let _ = write!(
-        html,
-        "<a class=\"reference external\" href=\"{}\">{}</a>",
-        html_escape::encode_double_quoted_attribute(&href),
+    html.write_link(
+        format_args!(
+            "class=\"reference external\" href=\"{}\"",
+            html_escape::encode_double_quoted_attribute(&href)
+        ),
         html_escape::encode_text(&number.display_text()),
     );
 }
@@ -31,11 +31,16 @@ pub(super) fn render_inline_docutils_rfc_reference(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::link::LinkState;
 
     fn render(number: &str, base_url: &RfcBaseUrl) -> String {
         let number = DocutilsRfcNumber::parse(number).unwrap();
         let mut html = String::new();
-        render_inline_docutils_rfc_reference(&mut html, &number, base_url);
+        render_inline_docutils_rfc_reference(
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
+            &number,
+            base_url,
+        );
         html
     }
 

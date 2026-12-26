@@ -11,6 +11,7 @@ use rinx_ast::{HyperlinkTarget, InlineNode, LinkDestination, TargetName};
 
 use super::escapes::{is_escaped_at, unescape};
 use super::link_destination::read_embedded_destination;
+use super::markup::one_text;
 
 /// How many underscores follow a phrase reference's closing backquote.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -38,12 +39,12 @@ pub(super) fn phrase_reference(phrase: &str, suffix: ReferenceSuffix) -> InlineN
     });
     match (suffix, embedded) {
         (ReferenceSuffix::Named, Some((text, destination))) => InlineNode::Hyperlink {
-            text,
+            text: one_text(text),
             target: HyperlinkTarget::embedded(destination),
             span: None,
         },
         (ReferenceSuffix::Named, None) => InlineNode::Hyperlink {
-            text: phrase.to_string(),
+            text: one_text(phrase.to_string()),
             target: HyperlinkTarget::Reference(TargetName::new(&unescape(phrase))),
             span: None,
         },
@@ -98,7 +99,7 @@ mod tests {
         assert_eq!(
             phrase_reference(phrase, ReferenceSuffix::Named),
             InlineNode::Hyperlink {
-                text: "Rust".to_string(),
+                text: vec![InlineNode::Text("Rust".to_string())],
                 target: HyperlinkTarget::embedded(uri("https://rust-lang.org")),
                 span: None,
             }
@@ -119,7 +120,7 @@ mod tests {
         assert_eq!(
             phrase_reference("my target", ReferenceSuffix::Named),
             InlineNode::Hyperlink {
-                text: "my target".to_string(),
+                text: vec![InlineNode::Text("my target".to_string())],
                 target: HyperlinkTarget::Reference(TargetName::new("my target")),
                 span: None,
             }

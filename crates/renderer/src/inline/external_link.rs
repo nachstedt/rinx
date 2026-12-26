@@ -2,30 +2,30 @@
 //! renders as — one shape for every role, so an intersphinx link reads the
 //! same whichever role found it.
 
-use std::fmt::Write as _;
-
+use crate::link::LinkWriter;
 use crate::resolution::ExternalHit;
 
 /// Writes `inner_html` (already escaped) as a link to `hit`, carrying
 /// Sphinx's `reference external` classes and its `(in Project vX)` tooltip,
 /// so a stylesheet written for Sphinx's intersphinx links applies unchanged.
 pub(super) fn write_external_link(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     hit: &ExternalHit<'_>,
     doc_path: &str,
     inner_html: &str,
 ) {
     let href = html_escape::encode_double_quoted_attribute(&hit.href(doc_path)).into_owned();
     let tooltip = html_escape::encode_double_quoted_attribute(&hit.tooltip()).into_owned();
-    let _ = write!(
-        html,
-        "<a class=\"reference external\" href=\"{href}\" title=\"{tooltip}\">{inner_html}</a>"
+    html.write_link(
+        format_args!("class=\"reference external\" href=\"{href}\" title=\"{tooltip}\""),
+        inner_html,
     );
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::link::LinkState;
     use crate::resolution::resolve_external;
 
     #[test]
@@ -42,7 +42,12 @@ mod tests {
         let mut html = String::new();
 
         // When
-        write_external_link(&mut html, &hit, "index.rst", "<code>dict</code>");
+        write_external_link(
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
+            &hit,
+            "index.rst",
+            "<code>dict</code>",
+        );
 
         // Then
         assert_eq!(

@@ -329,7 +329,7 @@ fn test_parse_heading_resolves_strong_emphasis() {
             1,
             vec![
                 InlineNode::Text("A ".to_string()),
-                InlineNode::Strong("Bold".to_string()),
+                InlineNode::Strong(vec![InlineNode::Text("Bold".to_string())]),
                 InlineNode::Text(" Heading".to_string()),
             ],
             Some(Span::new(Position::new(1, 1), Position::new(1, 19)))

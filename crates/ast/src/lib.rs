@@ -45,6 +45,7 @@ mod chart_value;
 mod children;
 mod code_block;
 mod code_language;
+mod container_content;
 mod contents;
 mod definition_list_item;
 mod definition_place;
@@ -77,7 +78,9 @@ mod hashed_content;
 mod image;
 mod include_site;
 mod index_entry;
+mod inline_children;
 mod inline_lists;
+mod inline_nesting;
 mod inline_node;
 mod inventory_selector;
 mod label_rotation;
@@ -179,7 +182,9 @@ pub use image::{
 };
 pub use include_site::IncludeSite;
 pub use index_entry::{IndexEntry, IndexEntryType, InvalidIndexEntry, split_single_index_value};
+pub use inline_children::{InlineNodes, for_each_inline_node_mut, inline_nodes};
 pub use inline_lists::{for_each_inline_list, for_each_inline_list_mut};
+pub use inline_nesting::{InlineTooDeep, MAX_INLINE_NESTING, limit_inline_nesting};
 pub use inline_node::{
     InlineNode, NumberReferenceRefusal, RoleRefusal, inline_plain_text, written_name,
 };

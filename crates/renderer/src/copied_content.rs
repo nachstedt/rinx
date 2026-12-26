@@ -294,7 +294,7 @@ mod tests {
     fn test_render_justification_leads_a_fragment_to_the_page_it_is_written_on() {
         // Given
         let link = Node::paragraph(vec![InlineNode::Hyperlink {
-            text: "label".to_string(),
+            text: vec![InlineNode::Text("label".to_string())],
             target: HyperlinkTarget::embedded(LinkDestination::Uri("#label".to_string())),
             span: None,
         }]);
@@ -317,7 +317,7 @@ mod tests {
     fn test_render_justification_does_not_link_a_target_of_the_page() {
         // Given — a name the document of the update leaves undefined
         let link = Node::paragraph(vec![InlineNode::Hyperlink {
-            text: "own".to_string(),
+            text: vec![InlineNode::Text("own".to_string())],
             target: HyperlinkTarget::Reference(TargetName::new("own")),
             span: None,
         }]);

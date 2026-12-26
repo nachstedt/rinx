@@ -12,11 +12,16 @@ use super::escapes::{MARKER, unescape};
 
 /// Sets the prose among `nodes`, a whole text block still holding its escape
 /// markers.
+pub(super) fn typeset_nodes(nodes: &mut [InlineNode]) {
+    typeset_nodes_after(nodes, ' ');
+}
+
+/// Sets the prose among `nodes`, a text block or the content of one of its
+/// nodes, `before` being the character shown ahead of them.
 ///
 /// A quote's direction depends on the character before it, which may stand in
 /// the node before: in ``"``a``"`` the second quote closes.
-pub(super) fn typeset_nodes(nodes: &mut [InlineNode]) {
-    let mut before = ' ';
+fn typeset_nodes_after(nodes: &mut [InlineNode], mut before: char) {
     for node in nodes {
         // As written: a dash ending one node is a hyphen to the next.
         let last = inline_plain_text(std::slice::from_ref(node))
@@ -35,9 +40,10 @@ pub(super) fn typeset_nodes(nodes: &mut [InlineNode]) {
 /// `:download:`, `:program:`) stays as written.
 fn typeset_node(node: &mut InlineNode, before: char) {
     match node {
+        InlineNode::Emphasis(content) | InlineNode::Strong(content) => {
+            typeset_nodes_after(content, before);
+        }
         InlineNode::Text(text)
-        | InlineNode::Emphasis(text)
-        | InlineNode::Strong(text)
         | InlineNode::Script { text, .. }
         | InlineNode::TitleReference(text)
         | InlineNode::InternalTarget { text, .. }
@@ -61,13 +67,13 @@ fn typeset_node(node: &mut InlineNode, before: char) {
             display, target, ..
         } if display != target => typeset(display, before),
         InlineNode::Hyperlink { text, target, .. } => match target {
-            HyperlinkTarget::Reference(_) => typeset(text, before),
+            HyperlinkTarget::Reference(_) => typeset_nodes_after(text, before),
             HyperlinkTarget::Embedded { name, destination } => {
-                if !shows_uri(text, destination) {
-                    let written = TargetName::new(&unescape(text));
-                    typeset(text, before);
+                if !shows_uri(&inline_plain_text(text), destination) {
+                    let written = named_by(text);
+                    typeset_nodes_after(text, before);
                     // The text names a target too.
-                    *name = (TargetName::new(&unescape(text)) != written).then_some(written);
+                    *name = (named_by(text) != written).then_some(written);
                 }
             }
         },
@@ -76,6 +82,11 @@ fn typeset_node(node: &mut InlineNode, before: char) {
         }
         _ => {}
     }
+}
+
+/// The target a link showing `content`, still escaped, names.
+fn named_by(content: &[InlineNode]) -> TargetName {
+    TargetName::new(&unescape(&inline_plain_text(content)))
 }
 
 /// Whether `text` is the URI it links to. Sphinx sets it like prose, showing
@@ -544,12 +555,14 @@ mod tests {
             classes: Vec::new(),
         };
         let anonymous = |text| InlineNode::AnonymousReference { text, span: None };
+        let emphasis = |text| InlineNode::Emphasis(vec![InlineNode::Text(text)]);
+        let strong = |text| InlineNode::Strong(vec![InlineNode::Text(text)]);
 
         // When / Then
         for prose in [
             InlineNode::Text,
-            InlineNode::Emphasis,
-            InlineNode::Strong,
+            emphasis,
+            strong,
             InlineNode::TitleReference,
             script,
             anonymous,
@@ -569,7 +582,7 @@ mod tests {
     fn test_typeset_node_keeps_the_name_of_an_embedded_target() {
         // Given
         let link = |text: &str, name: Option<&str>| InlineNode::Hyperlink {
-            text: text.to_string(),
+            text: vec![InlineNode::Text(text.to_string())],
             target: HyperlinkTarget::Embedded {
                 name: name.map(TargetName::new),
                 destination: LinkDestination::Uri("https://e.com/a--b".to_string()),
@@ -589,5 +602,36 @@ mod tests {
             typeset_node(&mut node, ' ');
             assert_eq!(node, set);
         }
+    }
+
+    #[test]
+    fn test_typeset_nodes_after_carries_the_context_into_nested_content() {
+        // Given — `"*it's **"a"***"`, the last quote closing after nested markup
+        let text = |text: &str| InlineNode::Text(text.to_string());
+        let markup = |first: &str, second: &str| {
+            vec![InlineNode::Emphasis(vec![
+                text(first),
+                InlineNode::Strong(vec![InlineNode::Literal("it's".to_string()), text(second)]),
+            ])]
+        };
+        let mut nodes = markup("\"it's", "\"--");
+
+        // When
+        typeset_nodes_after(&mut nodes, ' ');
+
+        // Then
+        assert_eq!(nodes, markup("“it’s", "”–"));
+    }
+
+    #[test]
+    fn test_named_by_joins_the_text_of_nested_content() {
+        // Given
+        let content = [
+            InlineNode::Text("a\u{0}*".to_string()),
+            InlineNode::Strong(vec![InlineNode::Text(" B".to_string())]),
+        ];
+
+        // When / Then
+        assert_eq!(named_by(&content), TargetName::new("a* b"));
     }
 }

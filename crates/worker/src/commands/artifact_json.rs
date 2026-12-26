@@ -16,7 +16,7 @@ use serde::de::DeserializeOwned;
 /// How deeply an artefact's objects and arrays may nest.
 ///
 /// More than the deepest tree the parser builds: 33 levels of blocks, each
-/// up to ten of JSON. The integration tests in `nesting_depth.rs` compare
+/// up to ten of JSON, around 20 of inline content, each up to three. The integration tests in `nesting_depth.rs` compare
 /// the two.
 const MAX_JSON_NESTING: usize = 512;
 

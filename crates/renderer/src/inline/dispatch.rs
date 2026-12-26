@@ -17,7 +17,7 @@ use super::domain_object_reference::{
     DomainObjectDiagnostics, DomainObjectRef, render_inline_domain_object_reference,
 };
 use super::download_reference::{DownloadRef, render_inline_download_reference};
-use super::hyperlink::render_inline_hyperlink;
+use super::hyperlink::hyperlink_attributes;
 use super::index_reference::render_inline_index_reference;
 use super::internal_target::render_internal_target;
 use super::math::{render_equation_reference, render_inline_math};
@@ -31,6 +31,7 @@ use super::term_reference::render_inline_term_reference;
 use super::RefText;
 use crate::RenderCtx;
 use crate::blocks::render_linked_image;
+use crate::link::{LinkWriter, render_link};
 use crate::resolution::AnyResolver;
 
 /// Renders `inlines`, one text with inline markup, in order.
@@ -60,8 +61,12 @@ pub(crate) fn render_inline(
         rinx_ast::InlineNode::Text(text) => {
             let _ = write!(html, "{}", html_escape::encode_text(text));
         }
-        rinx_ast::InlineNode::Emphasis(text) => render_plain_element(html, "em", text),
-        rinx_ast::InlineNode::Strong(text) => render_plain_element(html, "strong", text),
+        rinx_ast::InlineNode::Emphasis(content) => {
+            render_container(html, "em", content, ctx);
+        }
+        rinx_ast::InlineNode::Strong(content) => {
+            render_container(html, "strong", content, ctx);
+        }
         rinx_ast::InlineNode::Literal(text) => render_plain_element(html, "code", text),
         rinx_ast::InlineNode::Program(text) => {
             let _ = write!(
@@ -122,7 +127,7 @@ pub(crate) fn render_inline(
             ..
         } => {
             render_inline_download_reference(
-                html,
+                &mut LinkWriter::new(html, ctx.links),
                 DownloadRef {
                     title: display.as_deref(),
                     target,
@@ -178,6 +183,18 @@ pub(crate) fn render_inline(
     }
 }
 
+/// Renders `content` inside the element `tag`, which has no attributes.
+fn render_container(
+    html: &mut String,
+    tag: &str,
+    content: &[rinx_ast::InlineNode],
+    ctx: &mut RenderCtx<'_>,
+) {
+    let _ = write!(html, "<{tag}>");
+    render_inlines(html, content, ctx);
+    let _ = write!(html, "</{tag}>");
+}
+
 /// Renders `text` as the element `tag`, which has no attributes.
 fn render_plain_element(html: &mut String, tag: &str, text: &str) {
     let _ = write!(html, "<{tag}>{}</{tag}>", html_escape::encode_text(text));
@@ -195,16 +212,24 @@ fn render_registry_role(html: &mut String, inline: &rinx_ast::InlineNode, ctx: &
             index_id,
             ..
         } => render_inline_registry_reference(
-            html,
+            &mut LinkWriter::new(html, ctx.links),
             RegistryRef::new(display.as_deref(), target, ctx.index_anchor(index_id)),
             registry_base_url(target.registry(), ctx.pep_base_url, ctx.rfc_base_url),
         ),
         // The same, without the anchor: docutils' roles make no index entry.
         rinx_ast::InlineNode::DocutilsPepReference { number, .. } => {
-            render_inline_docutils_pep_reference(html, number, ctx.pep_base_url);
+            render_inline_docutils_pep_reference(
+                &mut LinkWriter::new(html, ctx.links),
+                number,
+                ctx.pep_base_url,
+            );
         }
         rinx_ast::InlineNode::DocutilsRfcReference { number, .. } => {
-            render_inline_docutils_rfc_reference(html, number, ctx.rfc_base_url);
+            render_inline_docutils_rfc_reference(
+                &mut LinkWriter::new(html, ctx.links),
+                number,
+                ctx.rfc_base_url,
+            );
         }
         _ => unreachable!("render_inline routes only registry roles here"),
     }
@@ -265,9 +290,7 @@ fn render_hyperlink_reference(
 ) {
     match inline {
         rinx_ast::InlineNode::Hyperlink { text, target, span } => {
-            render_inline_hyperlink(
-                html,
-                text,
+            let attributes = hyperlink_attributes(
                 &match target {
                     HyperlinkTarget::Reference(_) => target.clone(),
                     HyperlinkTarget::Embedded { destination, .. } => {
@@ -278,10 +301,13 @@ fn render_hyperlink_reference(
                 ctx.hyperlink_targets,
                 ctx.broken_links,
             );
+            render_link(html, &attributes, ctx, |html, ctx| {
+                render_inlines(html, text, ctx);
+            });
         }
         rinx_ast::InlineNode::AnonymousReference { text, span } => {
             render_inline_anonymous_reference(
-                html,
+                &mut LinkWriter::new(html, ctx.links),
                 text,
                 *span,
                 ctx.anonymous_links.destination_of(inline),
@@ -291,7 +317,7 @@ fn render_hyperlink_reference(
         }
         rinx_ast::InlineNode::AnonymousHyperlink { text, target, span } => {
             render_inline_anonymous_hyperlink(
-                html,
+                &mut LinkWriter::new(html, ctx.links),
                 text,
                 &page_destination(target, ctx),
                 *span,
@@ -327,7 +353,7 @@ fn render_cross_reference(
             inventory,
         } => {
             render_inline_reference(
-                html,
+                &mut LinkWriter::new(html, ctx.links),
                 LabelRef {
                     title: display.as_deref(),
                     target,
@@ -355,7 +381,7 @@ fn render_cross_reference(
             inventory,
         } => {
             render_inline_any_reference(
-                html,
+                &mut LinkWriter::new(html, ctx.links),
                 AnyRef {
                     title: display.as_deref(),
                     target,
@@ -426,7 +452,7 @@ fn render_indexed_cross_reference(
             inventory,
         } => {
             render_inline_doc_reference(
-                html,
+                &mut LinkWriter::new(html, ctx.links),
                 DocRef {
                     title: display.as_deref(),
                     target,
@@ -447,7 +473,7 @@ fn render_indexed_cross_reference(
             inventory,
         } => {
             render_inline_term_reference(
-                html,
+                &mut LinkWriter::new(html, ctx.links),
                 RefText {
                     display,
                     target: term,
@@ -466,7 +492,7 @@ fn render_indexed_cross_reference(
             inventory,
         } => {
             render_inline_option_reference(
-                html,
+                &mut LinkWriter::new(html, ctx.links),
                 RefText {
                     display,
                     target,
@@ -486,7 +512,7 @@ fn render_indexed_cross_reference(
             span,
         } => {
             super::entity_reference::render_inline_entity_reference(
-                html,
+                &mut LinkWriter::new(html, ctx.links),
                 role,
                 RefText {
                     display,
@@ -503,7 +529,7 @@ fn render_indexed_cross_reference(
         }
         rinx_ast::InlineNode::EquationReference { label, span } => {
             render_equation_reference(
-                html,
+                &mut LinkWriter::new(html, ctx.links),
                 label,
                 *span,
                 ctx.index,
@@ -534,7 +560,7 @@ fn render_domain_object(html: &mut String, inline: &rinx_ast::InlineNode, ctx: &
         unreachable!("render_cross_reference routes only domain-object roles here")
     };
     render_inline_domain_object_reference(
-        html,
+        &mut LinkWriter::new(html, ctx.links),
         DomainObjectRef {
             object_type: *object_type,
             name,

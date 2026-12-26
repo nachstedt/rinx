@@ -4,38 +4,43 @@
 //! Nothing here consults the project index, for the reason
 //! [`super::registry_reference`] gives.
 
-use std::fmt::Write as _;
-
 use rinx_ast::DocutilsPepNumber;
 
 use crate::config::PepBaseUrl;
+use crate::link::LinkWriter;
 
 /// Renders a `:pep-reference:` as docutils' `pep_reference_role` does under
 /// Sphinx 9.1's HTML builder: an `<a class="reference external">` showing
 /// `PEP ` and the number as written, linking the page `pep-%04d` — no
 /// trailing slash, unlike `:pep:` — below `base_url`.
 pub(super) fn render_inline_docutils_pep_reference(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     number: &DocutilsPepNumber,
     base_url: &PepBaseUrl,
 ) {
     let href = format!("{}{}", base_url.as_str(), number.page_path());
-    let _ = write!(
-        html,
-        "<a class=\"reference external\" href=\"{}\">PEP {}</a>",
-        html_escape::encode_double_quoted_attribute(&href),
-        html_escape::encode_text(number.as_written()),
+    html.write_link(
+        format_args!(
+            "class=\"reference external\" href=\"{}\"",
+            html_escape::encode_double_quoted_attribute(&href)
+        ),
+        format_args!("PEP {}", html_escape::encode_text(number.as_written())),
     );
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::link::LinkState;
 
     fn render(number: &str, base_url: &PepBaseUrl) -> String {
         let number = DocutilsPepNumber::parse(number).unwrap();
         let mut html = String::new();
-        render_inline_docutils_pep_reference(&mut html, &number, base_url);
+        render_inline_docutils_pep_reference(
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
+            &number,
+            base_url,
+        );
         html
     }
 

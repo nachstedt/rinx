@@ -156,7 +156,7 @@ mod tests {
         let mut figure = figure("logo.png");
         figure.caption = Some(vec![
             InlineNode::Text("The ".to_string()),
-            InlineNode::Strong("project".to_string()),
+            InlineNode::Strong(vec![InlineNode::Text("project".to_string())]),
             InlineNode::Text(" logo.".to_string()),
         ]);
 

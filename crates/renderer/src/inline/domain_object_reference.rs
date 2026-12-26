@@ -11,6 +11,7 @@ use rinx_ast::{InventorySelector, ObjectName, ObjectType};
 use rinx_index::DefinitionKey;
 
 use super::external_link::write_external_link;
+use crate::link::LinkWriter;
 use crate::resolution::{DomainObjectResolution, DomainObjectResolver, unresolved_kind};
 use crate::{BrokenLink, BrokenLinkKind, ObjectTypeMismatch, ReferenceTarget};
 
@@ -59,7 +60,7 @@ pub(super) struct DomainObjectDiagnostics<'a> {
 /// and no broken-link fallback, matching Sphinx's "suppress cross-reference"
 /// semantics.
 pub(super) fn render_inline_domain_object_reference(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     obj_ref: DomainObjectRef<'_>,
     resolver: &DomainObjectResolver<'_>,
     doc_path: &str,
@@ -88,7 +89,7 @@ pub(super) fn render_inline_domain_object_reference(
     }
 
     let mut render_unresolved = |kind| {
-        let _ = write!(html, "<a href=\"#\" class=\"broken-link\">{literal}</a>");
+        html.write_link(format_args!("href=\"#\" class=\"broken-link\""), &literal);
         diagnostics.broken_links.push(BrokenLink {
             kind,
             target: name.to_string(),
@@ -114,9 +115,9 @@ pub(super) fn render_inline_domain_object_reference(
             let href_attr = html_escape::encode_double_quoted_attribute(&href);
             let title_attr =
                 module_title_attribute(resolver.index(), matched_type, &qualified_name);
-            let _ = write!(
-                html,
-                "<a class=\"reference internal\" href=\"{href_attr}\"{title_attr}>{literal}</a>"
+            html.write_link(
+                format_args!("class=\"reference internal\" href=\"{href_attr}\"{title_attr}"),
+                &literal,
             );
         }
         DomainObjectResolution::External(hit) => {

@@ -11,7 +11,9 @@
 //! (`crate::blocks::substitutions::resolve_substitutions`) that runs once
 //! parsing finishes, since a `|name|` may be written before its definition.
 
-use rinx_ast::{Diagnostic, DiagnosticCode, Directive, InlineNode, SubstitutionKind};
+use rinx_ast::{
+    Diagnostic, DiagnosticCode, Directive, InlineNode, SubstitutionKind, for_each_inline_node_mut,
+};
 
 use crate::diagnostics::Diagnostics;
 use crate::directives::error_node::{malformed_directive, malformed_node};
@@ -22,6 +24,7 @@ use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::{DirectiveOptions, OptionLine, report_unknown_options};
 use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
 use crate::inline::{SourceMap, parse_inline_text_mapped};
+use crate::nesting::limit_inlines;
 
 use super::unicode::{UNICODE_SPEC, parse_unicode_kind};
 
@@ -148,6 +151,7 @@ fn parse_replace_kind(
     }
     let ctx = &invocation.ctx;
     let mut inlines = parse_inline_text_mapped(&text, ctx.default_domain, &SourceMap::none(), ctx);
+    limit_inlines(&mut inlines, invocation.span, diagnostics);
     if flatten_internal_targets(&mut inlines) {
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::SubstitutionMalformed,
@@ -162,12 +166,12 @@ fn parse_replace_kind(
 /// whether there was one: every use of the substitution would define it again.
 fn flatten_internal_targets(inlines: &mut [InlineNode]) -> bool {
     let mut found = false;
-    for inline in inlines {
+    for_each_inline_node_mut(inlines, &mut |inline| {
         if let InlineNode::InternalTarget { text, .. } = inline {
             *inline = InlineNode::Text(std::mem::take(text));
             found = true;
         }
-    }
+    });
     found
 }
 
@@ -314,7 +318,9 @@ mod tests {
         };
         assert_eq!(
             definition.kind,
-            SubstitutionKind::Replace(vec![InlineNode::Emphasis("Python".to_string())])
+            SubstitutionKind::Replace(vec![InlineNode::Emphasis(vec![InlineNode::Text(
+                "Python".to_string()
+            )])])
         );
     }
 
@@ -476,7 +482,7 @@ mod tests {
     fn test_flatten_internal_targets_keeps_the_text_of_each() {
         // Given
         let mut inlines = vec![
-            InlineNode::Emphasis("a".to_string()),
+            InlineNode::Emphasis(vec![InlineNode::Text("a".to_string())]),
             InlineNode::InternalTarget {
                 text: "Spot".to_string(),
                 name: rinx_ast::TargetName::new("spot").into(),
@@ -491,11 +497,28 @@ mod tests {
         assert_eq!(
             inlines,
             [
-                InlineNode::Emphasis("a".to_string()),
+                InlineNode::Emphasis(vec![InlineNode::Text("a".to_string())]),
                 InlineNode::Text("Spot".to_string())
             ]
         );
         assert!(!flatten_internal_targets(&mut inlines));
+    }
+
+    #[test]
+    fn test_flatten_internal_targets_reaches_nested_content() {
+        // Given
+        let strong = |held| [InlineNode::Strong(vec![held])];
+        let mut inlines = strong(InlineNode::InternalTarget {
+            text: "a".to_string(),
+            name: rinx_ast::TargetName::new("a").into(),
+        });
+
+        // When
+        let found = flatten_internal_targets(&mut inlines);
+
+        // Then
+        assert!(found);
+        assert_eq!(inlines, strong(InlineNode::Text("a".to_string())));
     }
 
     #[test]

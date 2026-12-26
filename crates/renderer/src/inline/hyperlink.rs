@@ -1,26 +1,21 @@
 //! Named hyperlink rendering.
 
-use std::fmt::Write as _;
-
 use rinx_ast::{HyperlinkTarget, LinkDestination, NonEmptyVector, Span, TargetName};
 use rinx_index::{DocumentHyperlinkTargets, ProjectIndex};
 
 use super::reference::label_reference_target;
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 
-/// Renders a named hyperlink: to the destination written in it
-/// (`` `text <destination>`_ ``), or to the target its name stands for in this
-/// document — see [`DocumentHyperlinkTargets`]. A name that leads nowhere is
-/// a broken link.
-pub(super) fn render_inline_hyperlink(
-    html: &mut String,
-    text: &str,
+/// The attributes of a named hyperlink's `<a>`, escaped: it leads to the
+/// destination written in it (`` `text <destination>`_ ``), or to the target
+/// its name stands for in this document — see [`DocumentHyperlinkTargets`]. A
+/// name that leads nowhere is a broken link, and reported.
+pub(super) fn hyperlink_attributes(
     target: &HyperlinkTarget,
     span: Option<Span>,
     document_targets: &DocumentHyperlinkTargets,
     broken_links: &mut Vec<BrokenLink>,
-) {
-    let text_escaped = html_escape::encode_text(text);
+) -> String {
     let href = match target {
         HyperlinkTarget::Reference(name) => document_targets.href(name),
         HyperlinkTarget::Embedded { destination, .. } => {
@@ -29,13 +24,8 @@ pub(super) fn render_inline_hyperlink(
     };
     if let Some(href) = href {
         let href_attr = html_escape::encode_double_quoted_attribute(href);
-        let _ = write!(html, "<a href=\"{href_attr}\">{text_escaped}</a>");
-        return;
+        return format!("href=\"{href_attr}\"");
     }
-    let _ = write!(
-        html,
-        "<a href=\"#\" class=\"broken-link\">{text_escaped}</a>"
-    );
     let (kind, missing) = match target {
         HyperlinkTarget::Reference(name)
         | HyperlinkTarget::Embedded {
@@ -55,6 +45,7 @@ pub(super) fn render_inline_hyperlink(
         target: missing,
         span,
     });
+    "href=\"#\" class=\"broken-link\"".to_string()
 }
 
 /// Where a named reference passing through `chain` in the page at
@@ -99,21 +90,13 @@ mod tests {
         let doc = Document::new("page.rst".to_string(), nodes);
         let anchors = rinx_ast::DocumentAnchors::of(&doc.nodes);
         let document_targets = DocumentHyperlinkTargets::collect(&doc, index, &anchors);
-        let mut html = String::new();
         let mut broken_links = Vec::new();
-        render_inline_hyperlink(
-            &mut html,
-            display,
-            target,
-            None,
-            &document_targets,
-            &mut broken_links,
-        );
-        (html, broken_links)
+        let attributes = hyperlink_attributes(target, None, &document_targets, &mut broken_links);
+        (format!("<a {attributes}>{display}</a>"), broken_links)
     }
 
     #[test]
-    fn test_render_inline_hyperlink_direct_http_uri() {
+    fn test_hyperlink_attributes_direct_http_uri() {
         // When
         let (html, _) = render(
             "Click here",
@@ -127,7 +110,7 @@ mod tests {
     }
 
     #[test]
-    fn test_render_inline_hyperlink_direct_mailto_uri() {
+    fn test_hyperlink_attributes_direct_mailto_uri() {
         // When
         let (html, _) = render(
             "Email us",
@@ -143,7 +126,7 @@ mod tests {
     }
 
     #[test]
-    fn test_render_inline_hyperlink_reports_a_name_given_two_urls_as_ambiguous() {
+    fn test_hyperlink_attributes_reports_a_name_given_two_urls_as_ambiguous() {
         // Given
         let external = |uri: &str| Node::Target {
             name: TargetName::new("ext").into(),
@@ -171,7 +154,7 @@ mod tests {
     }
 
     #[test]
-    fn test_render_inline_hyperlink_documents_own_external_target() {
+    fn test_hyperlink_attributes_documents_own_external_target() {
         // Given
         let nodes = vec![Node::Target {
             name: TargetName::new("Python").into(),
@@ -194,7 +177,7 @@ mod tests {
     }
 
     #[test]
-    fn test_render_inline_hyperlink_label_of_this_document() {
+    fn test_hyperlink_attributes_label_of_this_document() {
         // Given
         let mut index = ProjectIndex::default();
         index
@@ -215,7 +198,7 @@ mod tests {
     }
 
     #[test]
-    fn test_render_inline_hyperlink_section_title_of_this_document() {
+    fn test_hyperlink_attributes_section_title_of_this_document() {
         // Given
         let nodes = vec![Node::Heading {
             name: None,
@@ -237,7 +220,7 @@ mod tests {
     }
 
     #[test]
-    fn test_render_inline_hyperlink_breaks_on_a_label_of_another_document() {
+    fn test_hyperlink_attributes_breaks_on_a_label_of_another_document() {
         // Given — CPython's `hashlib.rst` writes `constants`_ for a label in
         // another document; docutils, and so Sphinx, reports it unknown.
         let mut index = ProjectIndex::default();
@@ -259,7 +242,7 @@ mod tests {
     }
 
     #[test]
-    fn test_render_inline_hyperlink_broken_link_when_not_found() {
+    fn test_hyperlink_attributes_broken_link_when_not_found() {
         // When
         let (html, broken_links) = render(
             "No target",

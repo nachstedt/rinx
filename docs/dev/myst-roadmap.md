@@ -30,8 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1, #2, #3, #4.
-- **Next: #5, nested inline content.**
+- **Done:** #1, #2, #3, #4, #5.
+- **Next: #6, the blocks of `rinx_markdown`.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -62,7 +62,7 @@ Steps 2 to 5 leave the HTML of both sites byte-identical.
   over ``:name:`text` `` in every handler in `inline/roles/`
 - `resolve_role` looks a name up in the role table, the schema and the document
 
-### 4. Directives without RST spelling ✅ (this pull request)
+### 4. Directives without RST spelling ✅ (PR #740)
 
 - `directives/rst_block/` reads an RST block; `dispatch.rs` and `shape.rs`
   resolve, check and interpret an invocation whatever it was read from
@@ -72,10 +72,18 @@ Steps 2 to 5 leave the HTML of both sites byte-identical.
   block as written, which the error blocks show. Theirs is the one HTML that
   changes, where a directive is not indented by three spaces
 
-### 5. Nested inline content
+### 5. Nested inline content ✅ (this pull request)
 
-- `Emphasis`, `Strong` and `Hyperlink` hold `Vec<InlineNode>`
-- A limit on how deep inline content nests
+- `Emphasis`, `Strong` and `Hyperlink` hold `Vec<InlineNode>`. The `.ast`
+  stores a lone text as a string, as before, so RST's does not change
+- `inline_nodes` and `for_each_inline_node_mut` walk into it; every phase uses
+  one of them
+- `limit_inline_nesting`: 20 levels, a limit of rinx's own, reported as
+  `inline.depth-exceeded`. A substitution's markup counts on top of what is
+  around its reference, and an `.ast` that nests deeper is refused
+- A link's text is drawn without links of its own: the outer link stays.
+  `RenderCtx::links` says whether one is open, and `link.rs` in the renderer
+  is the one place that writes an `<a>` for inline content
 
 ---
 
@@ -119,6 +127,13 @@ written and reported, never dropped.
 - One type for heading levels in both formats
 - Headings, lists, code, quotes, tables, links to URLs, images
 - New nodes: raw HTML, hard line breaks, link and image titles, cell alignment
+- A link target kind that names nothing: `HyperlinkTarget::Embedded` makes the
+  link's text a target, as RST does
+- `for_each_image` in the analyzer must see `InlineNode::InlineImage`, so that
+  `![a](x.png)` is checked, bundled and embedded
+- Broken references inside a link keep the `broken-link` class, which they lose
+  with their `<a>`
+- #741, nested `<a>` in headings, is fixed first
 - `rinx parse` and `rinx_library` accept `.md`; `rst_prolog` and `rst_epilog`
   do not apply to it; `rinx_library` fails on `a.rst` beside `a.md`
   (`fail()` in `library.bzl`)

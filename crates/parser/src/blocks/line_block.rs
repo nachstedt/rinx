@@ -492,7 +492,7 @@ mod tests {
             node,
             Node::LineBlock {
                 items: vec![LineBlockItem::Line(vec![
-                    InlineNode::Emphasis("Emphasis".to_string()),
+                    InlineNode::Emphasis(vec![InlineNode::Text("Emphasis".to_string())]),
                     InlineNode::Text(" in a line.".to_string()),
                 ])],
                 block: None

@@ -333,6 +333,11 @@ diagnostic_codes! {
     /// as one. The blocks below that are shown as written, and the lines of a
     /// line block at its deepest level.
     BlockDepthExceeded => "block.depth-exceeded",
+    /// Emphasis and links nested more than 20 deep inside each other. The
+    /// markup below that has no effect: its text is shown and references in it
+    /// still work, but a link there leads nowhere. Only Markdown can nest them:
+    /// reStructuredText has no markup inside emphasis or a link.
+    InlineDepthExceeded => "inline.depth-exceeded",
 
     // --- Directives, generally ---------------------------------------------
     /// A directive name this build does not recognize. Its body is never
@@ -848,7 +853,9 @@ diagnostic_codes! {
     /// or through a chain of other substitutions.
     SubstitutionCircularReference => "substitution.circular-reference",
     /// A chain of more than 32 `replace` substitutions, each holding a
-    /// reference to the next. The reference below that is shown as written.
+    /// reference to the next. Emphasis and links around the references, which
+    /// only Markdown can write, count towards the 32. The reference below that
+    /// is shown as written.
     SubstitutionDepthExceeded => "substitution.depth-exceeded",
     /// The content put in place of a document's substitution references adds
     /// up to more than 16 MiB, counted as it is stored in the `.ast` file and

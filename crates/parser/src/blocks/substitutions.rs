@@ -30,13 +30,14 @@ use std::rc::Rc;
 
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Directive, InlineNode, Node, Span, SubstitutionKind, TrimSides,
-    walk_nodes,
+    limit_inline_nesting, walk_nodes,
 };
 
 use crate::diagnostics::Diagnostics;
 use crate::directives::normalized_substitution_name;
 use crate::expansion_budget::ExpansionBudget;
-use crate::nesting::MAX_NESTING;
+use crate::inline::has_substitution;
+use crate::nesting::{MAX_NESTING, report_inline_too_deep};
 
 use rinx_ast::for_each_inline_list_mut;
 
@@ -144,12 +145,15 @@ struct Expansion {
     nodes: Vec<InlineNode>,
     /// What one use counts for, see [`serialized_size`].
     size: usize,
+    /// Whether markup was taken away for nesting too deeply, in this
+    /// definition or in one it uses.
+    cut: bool,
 }
 
 impl Expansion {
-    fn new(nodes: Vec<InlineNode>) -> Self {
+    fn new(nodes: Vec<InlineNode>, cut: bool) -> Self {
         let size = serialized_size(&nodes);
-        Self { nodes, size }
+        Self { nodes, size, cut }
     }
 }
 
@@ -180,8 +184,9 @@ fn serialized_size(nodes: &[InlineNode]) -> usize {
 /// How far resolving a document's references has come.
 #[derive(Default)]
 struct Progress {
-    /// The definitions resolved so far.
-    expansions: HashMap<String, Rc<Expansion>>,
+    /// The definitions resolved so far, by how many containers their
+    /// references stand in: the deeper, the less markup of their own they keep.
+    expansions: HashMap<usize, HashMap<String, Rc<Expansion>>>,
     /// Every definition currently being resolved somewhere up the call stack;
     /// a name already in it means a definition was reached while resolving
     /// itself — directly or through a chain of other `replace` substitutions,
@@ -190,6 +195,10 @@ struct Progress {
     /// What the uses replaced so far have added, those inside definitions
     /// included: their results are kept too.
     budget: ExpansionBudget,
+    /// Whether markup was taken away from the definition being resolved. It
+    /// is reported at the reference in the document's own text that led there,
+    /// once however many definitions of a chain lose some.
+    cut: bool,
 }
 
 /// A reference that is not replaced, as it was written.
@@ -197,18 +206,28 @@ fn reference_as_text(name: &str) -> InlineNode {
     InlineNode::Text(format!("|{name}|"))
 }
 
-/// The content a resolved substitution definition contributes at its point
-/// of reference, or `None` for one reported and not replaced; memoized and cycle-checked so a `replace` chain referencing
-/// itself degrades instead of recursing forever, and one longer than
-/// [`MAX_NESTING`] instead of overflowing the stack.
+/// The content a resolved substitution definition contributes at a reference
+/// standing in `around` containers, or `None` for one reported and not
+/// replaced; memoized and cycle-checked so a `replace` chain referencing
+/// itself degrades instead of recursing forever.
+///
+/// The definitions being resolved and the containers around the reference,
+/// all of which are open on the stack, share one limit, [`MAX_NESTING`]. The
+/// containers a definition adds are cut before they are followed, so that a
+/// chain has no more of them open than one text may hold.
 fn resolve_definition(
     exact_name: &str,
     defs: &Definitions,
     progress: &mut Progress,
     diagnostics: &mut Diagnostics,
     ref_span: Option<Span>,
+    around: usize,
 ) -> Option<Rc<Expansion>> {
-    if let Some(expansion) = progress.expansions.get(exact_name) {
+    if let Some(expansion) = progress
+        .expansions
+        .get(&around)
+        .and_then(|resolved| resolved.get(exact_name))
+    {
         return Some(Rc::clone(expansion));
     }
     if !progress.visiting.insert(exact_name.to_string()) {
@@ -220,7 +239,7 @@ fn resolve_definition(
         return None;
     }
 
-    if progress.visiting.len() > MAX_NESTING {
+    if progress.visiting.len() + around > MAX_NESTING {
         progress.visiting.remove(exact_name);
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::SubstitutionDepthExceeded,
@@ -233,22 +252,29 @@ fn resolve_definition(
         return None;
     }
 
+    // What the definitions this one uses lose counts as its own.
+    let cut_before = std::mem::take(&mut progress.cut);
     let nodes = match defs
         .exact
         .get(exact_name)
         .expect("resolve_definition is only ever called with a name just looked up")
     {
         SubstitutionKind::Replace(nodes) => {
-            resolve_inline_nodes(nodes, defs, progress, diagnostics)
+            let mut nodes = nodes.clone();
+            progress.cut = limit_inline_nesting(&mut nodes, around).is_some();
+            resolve_inline_nodes(nodes, defs, progress, diagnostics, around)
         }
         SubstitutionKind::Unicode { text, .. } => vec![InlineNode::Text(text.clone())],
         SubstitutionKind::Image(options) => vec![InlineNode::InlineImage(options.clone())],
     };
 
     progress.visiting.remove(exact_name);
-    let expansion = Rc::new(Expansion::new(nodes));
+    let cut = std::mem::replace(&mut progress.cut, cut_before);
+    let expansion = Rc::new(Expansion::new(nodes, cut));
     progress
         .expansions
+        .entry(around)
+        .or_default()
         .insert(exact_name.to_string(), Rc::clone(&expansion));
     Some(expansion)
 }
@@ -262,13 +288,18 @@ fn resolve_definition(
 /// [`resolve_definition`] for a `replace` substitution's own content, so a
 /// `unicode` reference written inside a `replace` definition is trimmed
 /// against that definition's own surrounding text, exactly as if it had been
-/// written directly in a document.
+/// written directly in a document. A node's own content is a list of its own
+/// here, too, one container further in than the `around` the list stands in.
 fn resolve_inline_nodes(
-    nodes: &[InlineNode],
+    nodes: Vec<InlineNode>,
     defs: &Definitions,
     progress: &mut Progress,
     diagnostics: &mut Diagnostics,
+    around: usize,
 ) -> Vec<InlineNode> {
+    if !has_substitution(&nodes) {
+        return nodes;
+    }
     let mut out: Vec<InlineNode> = Vec::with_capacity(nodes.len());
     let mut pending_rtrim = false;
 
@@ -277,25 +308,35 @@ fn resolve_inline_nodes(
         pending_rtrim = false;
 
         let InlineNode::SubstitutionReference { name, span } = node else {
-            let mut node = node.clone();
+            let mut node = node;
             if ltrim_next {
                 rtrim_start_of(&mut node);
+            }
+            if let Some(content) = node.children_mut() {
+                *content = resolve_inline_nodes(
+                    std::mem::take(content),
+                    defs,
+                    progress,
+                    diagnostics,
+                    around + 1,
+                );
             }
             out.push(node);
             continue;
         };
 
-        let Some(exact_name) = defs.resolve_name(name) else {
+        let Some(exact_name) = defs.resolve_name(&name) else {
             diagnostics.push(Diagnostic::at(
                 DiagnosticCode::SubstitutionUndefined,
                 format!("no substitution definition found for '|{name}|'"),
-                *span,
+                span,
             ));
-            out.push(reference_as_text(name));
+            out.push(reference_as_text(&name));
             continue;
         };
 
-        let Some(expansion) = resolve_definition(exact_name, defs, progress, diagnostics, *span)
+        let Some(expansion) =
+            resolve_definition(exact_name, defs, progress, diagnostics, span, around)
         else {
             out.push(reference_as_text(exact_name));
             continue;
@@ -306,10 +347,18 @@ fn resolve_inline_nodes(
                 format!(
                     "substitutions add up to too much content; '{exact_name}' was not replaced"
                 ),
-                *span,
+                span,
             ));
             out.push(reference_as_text(exact_name));
             continue;
+        }
+
+        if expansion.cut {
+            if progress.visiting.is_empty() {
+                report_inline_too_deep(span, diagnostics);
+            } else {
+                progress.cut = true;
+            }
         }
 
         let trim = trim_sides_of(defs, exact_name);
@@ -330,6 +379,6 @@ pub(super) fn resolve_substitutions(nodes: &mut [Node], diagnostics: &mut Diagno
     let defs = collect_definitions(nodes, diagnostics);
     let mut progress = Progress::default();
     for_each_inline_list_mut(nodes, &mut |list| {
-        *list = resolve_inline_nodes(list, &defs, &mut progress, diagnostics);
+        *list = resolve_inline_nodes(std::mem::take(list), &defs, &mut progress, diagnostics, 0);
     });
 }

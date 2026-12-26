@@ -19,6 +19,7 @@ use std::marker::PhantomData;
 
 use rinx_ast::{
     Child, Directive, DomainObjectBody, EntityUpdate, InlineNode, Node, for_each_child,
+    inline_nodes,
 };
 
 use crate::{DefinitionNames, Scope};
@@ -181,7 +182,7 @@ impl Walk {
     /// Records the current scope for every reference in `inlines` that
     /// resolves against one.
     fn inlines(&mut self, inlines: &[InlineNode]) {
-        for inline in inlines {
+        for inline in inline_nodes(inlines) {
             if matches!(
                 inline,
                 InlineNode::DomainObjectReference { .. }

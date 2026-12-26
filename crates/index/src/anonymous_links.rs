@@ -17,6 +17,7 @@ use std::collections::HashMap;
 
 use rinx_ast::{
     AnchorIdAllocator, ChainedTargets, Child, InlineNode, LinkDestination, Node, for_each_child,
+    inline_nodes,
 };
 
 /// Where each anonymous reference of a node tree leads, and the anchor of
@@ -102,8 +103,7 @@ impl<'a> Written<'a> {
             for_each_child(node, &mut |child| match child {
                 Child::Nodes(nodes) => self.collect(nodes, chained),
                 Child::Inline(inlines) => self.references.extend(
-                    inlines
-                        .iter()
+                    inline_nodes(inlines)
                         .filter(|inline| matches!(inline, InlineNode::AnonymousReference { .. }))
                         .map(address),
                 ),
@@ -285,6 +285,35 @@ mod tests {
         assert_eq!(
             destinations(&links, &nodes[0]),
             [None, Some("https://a.example")]
+        );
+    }
+
+    #[test]
+    fn test_of_pairs_a_reference_inside_nested_markup_in_written_order() {
+        // Given
+        let nodes = vec![
+            Node::paragraph(vec![
+                InlineNode::Strong(vec![InlineNode::Emphasis(vec![reference("a")])]),
+                reference("b"),
+            ]),
+            target("https://a.example"),
+            target("https://b.example"),
+        ];
+
+        // When
+        let links = links_of(&nodes);
+
+        // Then
+        let Node::Paragraph { content, .. } = &nodes[0] else {
+            unreachable!()
+        };
+        let found: Vec<_> = inline_nodes(content)
+            .filter_map(|inline| links.destination_of(inline))
+            .collect();
+        let uri = |uri: &str| LinkDestination::Uri(uri.to_string());
+        assert_eq!(
+            found,
+            [&uri("https://a.example"), &uri("https://b.example")]
         );
     }
 }

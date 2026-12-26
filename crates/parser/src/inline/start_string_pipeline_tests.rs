@@ -10,7 +10,7 @@
 
 use super::test_support::{paragraph, text, title};
 use crate::parse_document;
-use rinx_ast::{DiagnosticCode, InlineNode, Node};
+use rinx_ast::{DiagnosticCode, InlineNode, Node, inline_plain_text};
 
 #[test]
 fn test_parse_reads_a_role_glued_to_a_word_as_text_and_the_default_role() {
@@ -177,7 +177,10 @@ fn test_parse_reads_markup_right_after_an_unclosed_start_string() {
     // Then
     assert_eq!(
         inlines,
-        vec![text("|"), InlineNode::Emphasis("x".to_string())]
+        vec![
+            text("|"),
+            InlineNode::Emphasis(vec![InlineNode::Text("x".to_string())])
+        ]
     );
     assert_eq!(
         diagnostics,
@@ -193,7 +196,7 @@ fn test_parse_reads_a_reference_right_after_an_unclosed_emphasis() {
     // Then
     assert_eq!(inlines.first(), Some(&text("*")));
     assert!(
-        matches!(inlines.get(1), Some(InlineNode::Hyperlink { text, .. }) if text == "foo"),
+        matches!(inlines.get(1), Some(InlineNode::Hyperlink { text, .. }) if inline_plain_text(text) == "foo"),
         "{inlines:?}"
     );
 }
@@ -211,7 +214,7 @@ fn test_parse_reads_text_after_an_unclosed_start_string_from_its_start() {
             text("x "),
             text("**"),
             text("b "),
-            InlineNode::Emphasis("c".to_string())
+            InlineNode::Emphasis(vec![InlineNode::Text("c".to_string())])
         ]
     );
     assert_eq!(diagnostics, vec![(DiagnosticCode::StrongUnclosed, 3, 5)]);
@@ -229,7 +232,7 @@ fn test_parse_reports_the_backquote_of_an_unclosed_role() {
             text(":title:"),
             text("`"),
             text("x "),
-            InlineNode::Emphasis("y".to_string())
+            InlineNode::Emphasis(vec![InlineNode::Text("y".to_string())])
         ]
     );
     assert_eq!(
@@ -242,7 +245,10 @@ fn test_parse_reports_the_backquote_of_an_unclosed_role() {
 fn test_parse_reads_a_role_right_after_markup() {
     // Given — emphasis, a literal and a reference, each followed by a role
     for (input, first) in [
-        ("x *a*:title:`y`", InlineNode::Emphasis("a".to_string())),
+        (
+            "x *a*:title:`y`",
+            InlineNode::Emphasis(vec![InlineNode::Text("a".to_string())]),
+        ),
         ("x ``a``:title:`y`", InlineNode::Literal("a".to_string())),
     ] {
         // When
@@ -289,7 +295,10 @@ fn test_parse_reads_markup_after_a_quoted_start_string() {
     // Then
     assert_eq!(
         inlines,
-        vec![text("x (*) and "), InlineNode::Emphasis("a".to_string())]
+        vec![
+            text("x (*) and "),
+            InlineNode::Emphasis(vec![InlineNode::Text("a".to_string())])
+        ]
     );
     assert!(diagnostics.is_empty(), "{diagnostics:?}");
 }

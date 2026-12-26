@@ -16,6 +16,7 @@ use rinx_ast::{
     Diagnostic, DiagnosticCode, DiagnosticSubject, DocutilsPepNumber, DocutilsRfcNumber,
     IndexEntryType, InlineNode, Node, NumberFormat, NumberReferenceRefusal, Registry,
     RegistryTarget, RoleRefusal, Span, StartString, for_each_inline_list_mut,
+    for_each_inline_node_mut,
 };
 
 use crate::diagnostics::Diagnostics;
@@ -25,7 +26,7 @@ use crate::inline::meant_role_question;
 /// node its refusal says it is shown as.
 pub(super) fn report_refused_roles(nodes: &mut [Node], diagnostics: &mut Diagnostics) {
     for_each_inline_list_mut(nodes, &mut |list| {
-        for node in list.iter_mut() {
+        for_each_inline_node_mut(list, &mut |node| {
             if let InlineNode::RefusedRole {
                 text,
                 refusal,
@@ -35,7 +36,7 @@ pub(super) fn report_refused_roles(nodes: &mut [Node], diagnostics: &mut Diagnos
                 diagnostics.push(refusal_diagnostic(text, refusal, *span));
                 *node = lowered(std::mem::take(text), refusal, *span);
             }
-        }
+        });
     });
 }
 
@@ -682,5 +683,26 @@ mod tests {
             unclosed_start_string_message(StartString::Substitution),
             "inline substitution reference start-string without end-string"
         );
+    }
+
+    #[test]
+    fn test_reports_a_refused_role_inside_nested_markup() {
+        // Given
+        let refused = refused("x", NumberReferenceRefusal::External, None);
+        let mut nodes = vec![Node::paragraph(vec![InlineNode::Strong(vec![
+            InlineNode::Emphasis(vec![refused]),
+        ])])];
+        let mut diagnostics = Diagnostics::default();
+
+        // When
+        report_refused_roles(&mut nodes, &mut diagnostics);
+
+        // Then
+        assert_eq!(diagnostics.entries().len(), 1);
+        for_each_inline_list_mut(&mut nodes, &mut |list| {
+            for_each_inline_node_mut(list, &mut |node| {
+                assert!(!matches!(node, InlineNode::RefusedRole { .. }));
+            });
+        });
     }
 }

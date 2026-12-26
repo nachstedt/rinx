@@ -377,3 +377,37 @@ fn test_resolves_a_reference_inside_a_heading() {
         ]
     );
 }
+
+#[test]
+fn test_resolves_a_reference_inside_nested_markup() {
+    // Given — a trimming definition acts on the neighbours inside the markup
+    let text = |text: &str| InlineNode::Text(text.to_string());
+    let trim = TrimSides {
+        ltrim: true,
+        rtrim: true,
+    };
+    let mut nodes = vec![
+        unicode_def("dash", "-", trim),
+        replace_def("bold", vec![InlineNode::Strong(vec![reference("dash")])]),
+        Node::paragraph(vec![
+            text("a "),
+            InlineNode::Emphasis(vec![text("b "), reference("dash"), text(" c")]),
+            reference("bold"),
+        ]),
+    ];
+    let mut diagnostics = Diagnostics::default();
+
+    // When
+    resolve_substitutions(&mut nodes, &mut diagnostics);
+
+    // Then
+    assert_eq!(
+        nodes[2],
+        Node::paragraph(vec![
+            text("a "),
+            InlineNode::Emphasis(vec![text("b"), text("-"), text("c")]),
+            InlineNode::Strong(vec![text("-")]),
+        ])
+    );
+    assert!(diagnostics.entries().is_empty());
+}

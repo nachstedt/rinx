@@ -15,6 +15,7 @@ use rinx_index::{NumrefSubject, ProjectIndex, join_number};
 
 use super::reference::label_href;
 use crate::RenderCtx;
+use crate::link::LinkWriter;
 use crate::numbering::Numbering;
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 
@@ -55,7 +56,7 @@ pub(super) fn render_number_reference_node(
         return;
     };
     render_inline_number_reference(
-        html,
+        &mut LinkWriter::new(html, ctx.links),
         NumRef {
             title: title.as_ref(),
             target,
@@ -71,7 +72,7 @@ pub(super) fn render_number_reference_node(
 
 /// Renders a `:numref:`.
 pub(super) fn render_inline_number_reference(
-    html: &mut String,
+    html: &mut LinkWriter<'_>,
     reference: NumRef<'_>,
     index: &ProjectIndex,
     numbering: &Numbering<'_>,
@@ -85,12 +86,15 @@ pub(super) fn render_inline_number_reference(
     match resolve(reference, index, numbering) {
         Ok(resolved) => {
             let href = label_href(index, &resolved.label, resolved.doc_path, doc_path);
-            let _ = write!(
-                html,
-                "<a class=\"reference internal\" href=\"{}\">\
-                 <span class=\"std std-numref\">{}</span></a>",
-                html_escape::encode_double_quoted_attribute(&href),
-                html_escape::encode_text(&resolved.text)
+            html.write_link(
+                format_args!(
+                    "class=\"reference internal\" href=\"{}\"",
+                    html_escape::encode_double_quoted_attribute(&href)
+                ),
+                format_args!(
+                    "<span class=\"std std-numref\">{}</span>",
+                    html_escape::encode_text(&resolved.text)
+                ),
             );
         }
         Err(kind) => {
@@ -99,10 +103,9 @@ pub(super) fn render_inline_number_reference(
                 kind,
                 BrokenLinkKind::NumberReference | BrokenLinkKind::AmbiguousTarget { .. }
             ) {
-                let _ = write!(
-                    html,
-                    "<a href=\"#\" class=\"broken-link\">{}</a>",
-                    html_escape::encode_text(text)
+                html.write_link(
+                    format_args!("href=\"#\" class=\"broken-link\""),
+                    html_escape::encode_text(text),
                 );
             } else {
                 write_unlinked(html, text);
@@ -197,6 +200,7 @@ fn write_unlinked(html: &mut String, text: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::link::LinkState;
     use rinx_ast::{
         AssetUri, Directive, Document, Figure, ImageOptions, InlineNode, Node, SectionId,
     };
@@ -269,7 +273,7 @@ mod tests {
         let mut html = String::new();
         let mut broken = Vec::new();
         render_inline_number_reference(
-            &mut html,
+            &mut LinkWriter::new(&mut html, LinkState::Outside),
             reference,
             index,
             &numbering,
