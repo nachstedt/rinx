@@ -9,6 +9,7 @@ use lsp_server::Message;
 use serde_json::{Value, json};
 
 use super::support::{Findings, editor_findings, parse_warning, repository_root};
+use crate::ast_round_trip::ALL_EXTENSIONS;
 use crate::lsp_client::Server;
 
 /// Every document, in either format, under `examples/` and `docs/`, plus this
@@ -62,8 +63,9 @@ fn included_first(documents: Vec<PathBuf>) -> Vec<PathBuf> {
 /// What `rinx parse` warns about in `document` and the files it includes,
 /// read off the `warning: path:line:column: code: message` lines it prints —
 /// with ` (included from …)` after the position for an included file, whose
-/// path is absolute because `document`'s is.
-fn build_findings(document: &Path, scratch: &Path) -> Findings {
+/// path is absolute because `document`'s is. Markdown is read with the
+/// extensions that `config` turns on.
+fn build_findings(document: &Path, config: &Path, scratch: &Path) -> Findings {
     let output = Command::new(env!("CARGO_BIN_EXE_rinx"))
         .arg("parse")
         .arg("--input")
@@ -73,6 +75,8 @@ fn build_findings(document: &Path, scratch: &Path) -> Findings {
         // So a diagram is parsed rather than refused: the server has no
         // library to ask whether diagrams are enabled.
         .arg("--diagrams")
+        .arg("--parse-config")
+        .arg(config)
         .output()
         .expect("rinx parse runs");
     let mut findings = Findings::new();
@@ -139,7 +143,11 @@ fn test_the_editor_reports_what_the_build_reports() {
     let scratch = std::env::temp_dir().join(format!("rinx_lsp_parity_{}", std::process::id()));
     let project = scratch.join("project");
     std::fs::create_dir_all(&project).expect("a scratch directory");
-    std::fs::write(project.join("conf.py"), "extensions = ['myst_parser']\n").expect("conf.py");
+    let config = scratch.join("parser.toml");
+    std::fs::write(&config, ALL_EXTENSIONS).expect("the configuration");
+    let settings = ALL_EXTENSIONS.replace("[myst]\n", "myst_");
+    let conf = format!("extensions = ['myst_parser']\n{settings}");
+    std::fs::write(project.join("conf.py"), conf).expect("conf.py");
     let linked = project.join("repository");
     std::os::unix::fs::symlink(&root, &linked).expect("a link to the repository");
     let encodings = json!({ "positionEncodings": ["utf-32"] });
@@ -171,7 +179,7 @@ fn test_the_editor_reports_what_the_build_reports() {
             (&mut without_project, document.clone())
         };
         let editor = opened_findings(server, &document);
-        let build = build_findings(&document, &scratch);
+        let build = build_findings(&document, &config, &scratch);
 
         // Then — collected, so one run lists every document that disagrees
         if build != editor {

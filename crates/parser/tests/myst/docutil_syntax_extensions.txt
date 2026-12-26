@@ -1,3 +1,63 @@
+[dollarmath] --myst-enable-extensions=dollarmath
+.
+$foo$
+
+a $foo
+bar$ b
+
+$$foo$$
+
+$$
+a = 1
+$$
+
+$$
+b = 2
+$$ (label)
+.
+<document source="<string>">
+    <paragraph>
+        <math>
+            foo
+    <paragraph>
+        a
+        <math>
+            foo
+            bar
+         b
+    <math_block nowrap="False" number="True" xml:space="preserve">
+        foo
+    <math_block nowrap="False" number="True" xml:space="preserve">
+        a = 1
+    <math_block ids="label" names="label" nowrap="False" number="True" xml:space="preserve">
+        b = 2
+.
+
+[amsmath] --myst-enable-extensions=amsmath
+.
+\begin{equation} a \end{equation}
+
+\begin{equation}
+a
+\end{equation}
+
+\begin{equation*}
+a
+\end{equation*}
+.
+<document source="<string>">
+    <math_block classes="amsmath" nowrap="True" numbered="True" xml:space="preserve">
+        \begin{equation} a \end{equation}
+    <math_block classes="amsmath" nowrap="True" numbered="True" xml:space="preserve">
+        \begin{equation}
+        a
+        \end{equation}
+    <math_block classes="amsmath" nowrap="True" xml:space="preserve">
+        \begin{equation*}
+        a
+        \end{equation*}
+.
+
 [deflist] --myst-enable-extensions=deflist
 .
 term
@@ -13,6 +73,20 @@ term
                     definition
 .
 
+[fieldlist] --myst-enable-extensions=fieldlist
+.
+:name: value
+.
+<document source="<string>">
+    <docinfo>
+        <field classes="name">
+            <field_name>
+                name
+            <field_body>
+                <paragraph>
+                    value
+.
+
 [colon_fence] --myst-enable-extensions=colon_fence
 .
 :::{note}
@@ -23,6 +97,15 @@ content
     <note>
         <paragraph>
             content
+.
+
+[replacements] --myst-enable-extensions=replacements
+.
+(c) (C) (r) (R) (tm) (TM) (p) (P) +- ...
+.
+<document source="<string>">
+    <paragraph>
+        © © ® ® ™ ™ (p) (P) ± …
 .
 
 [strikethrough] --myst-enable-extensions=strikethrough
@@ -199,39 +282,23 @@ content
                 "other code"
 .
 
-[dollarmath] --myst-enable-extensions=dollarmath
+[gfm_autolink] --myst-enable-extensions=gfm_autolink
 .
-$foo$
+Visit www.example.com for info.
 
-a $foo
-bar$ b
-
-$$foo$$
-
-$$
-a = 1
-$$
-
-$$
-b = 2
-$$ (label)
+Contact user@example.com for help.
 .
 <document source="<string>">
     <paragraph>
-        <math>
-            foo
+        Visit
+        <reference refuri="http://www.example.com">
+            www.example.com
+         for info.
     <paragraph>
-        a
-        <math>
-            foo
-            bar
-         b
-    <math_block nowrap="False" number="True" xml:space="preserve">
-        foo
-    <math_block nowrap="False" number="True" xml:space="preserve">
-        a = 1
-    <math_block ids="label" names="label" nowrap="False" number="True" xml:space="preserve">
-        b = 2
+        Contact
+        <reference refuri="mailto:user@example.com">
+            user@example.com
+         for help.
 .
 
 [dollarmath-blank-lines] --myst-enable-extensions=dollarmath
@@ -259,57 +326,4 @@ $$ (label)
 
               f(x) & = & x^2 + 2xy + y^2
            \end{eqnarray}
-.
-
-[amsmath] --myst-enable-extensions=amsmath
-.
-\begin{equation} a \end{equation}
-
-\begin{equation}
-a
-\end{equation}
-
-\begin{equation*}
-a
-\end{equation*}
-.
-<document source="<string>">
-    <math_block classes="amsmath" nowrap="True" numbered="True" xml:space="preserve">
-        \begin{equation} a \end{equation}
-    <math_block classes="amsmath" nowrap="True" numbered="True" xml:space="preserve">
-        \begin{equation}
-        a
-        \end{equation}
-    <math_block classes="amsmath" nowrap="True" xml:space="preserve">
-        \begin{equation*}
-        a
-        \end{equation*}
-.
-
-[replacements] --myst-enable-extensions=replacements
-.
-(c) (C) (r) (R) (tm) (TM) (p) (P) +- ...
-.
-<document source="<string>">
-    <paragraph>
-        © © ® ® ™ ™ (p) (P) ± …
-.
-
-[gfm_autolink] --myst-enable-extensions=gfm_autolink
-.
-Visit www.example.com for info.
-
-Contact user@example.com for help.
-.
-<document source="<string>">
-    <paragraph>
-        Visit
-        <reference refuri="http://www.example.com">
-            www.example.com
-         for info.
-    <paragraph>
-        Contact
-        <reference refuri="mailto:user@example.com">
-            user@example.com
-         for help.
 .

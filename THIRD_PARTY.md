@@ -182,7 +182,7 @@ crate leaves them out.
 ## Test data of MyST-Parser
 
 The files in `crates/parser/tests/myst/`, but for its `README.md`, are test
-fixtures, unchanged but for the cases left out of `syntax_extensions.md`, of
+fixtures, unchanged, of
 [MyST-Parser](https://github.com/executablebooks/MyST-Parser) 5.2.1 (MIT,
 Copyright (c) 2020 ExecutableBookProject). They are test data only: no binary
 contains them, and the published crate leaves them out.
