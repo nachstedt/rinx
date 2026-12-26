@@ -40,7 +40,8 @@ incompatible ways.
   With `attrs_inline`, `[text]{#name .class}` and `![](a.png){width="50%"}` give texts,
   code, links and images a name, classes and options. With `html_image` and
   `html_admonition`, `<img>` and `<div class="admonition">` are read like their Markdown. With `attrs_block`, a line
-  `{#name .class}` does the same for the block below it.
+  `{#name .class}` does the same for the block below it, and `{.glossary}` makes a
+  list of definitions a glossary.
   With `substitution`, `{{ name }}` stands for a value of `substitutions`, in the
   `[myst]` table or in the front matter, or for a Jinja expression using some.
 - `:parser:` of `.. include::` and `{include}`, so that a page can include a file

@@ -12,11 +12,15 @@ use rinx_markdown::{Attribute, Block, BlockKind, ZeroBasedSpan};
 
 use super::attributes::{Attributes, refuse_attributes};
 use super::blocks::Lowering;
+use super::glossary::{glossary_of, names_other_class};
 use super::inlines::read_markdown_text;
 use super::places::span;
 use crate::context::ParseCtx;
 use crate::directives::{emphasized_lines, read_fence_marker};
 use crate::inline::{SourceMap, shown_nodes};
+
+/// What a glossary is called in a message about its attributes.
+const GLOSSARY: &str = "a glossary";
 
 /// The lines of the attributes that `blocks` start with and of the block below,
 /// which they are for.
@@ -77,8 +81,19 @@ impl Lowering<'_, '_> {
             refuse_attributes(given, "what became of this paragraph", &place, self.state);
             return;
         };
-        let mut own = Attributes::new(given, &place, self.state);
-        let element = set_attributes(node, &mut own, ctx);
+        let mut own = Attributes::new(given.clone(), &place, self.state);
+        let element = if let Some(glossary) = glossary_of(node, &own.classes) {
+            *node = glossary;
+            refuse_attributes(
+                given.filter(|it| names_other_class(it)),
+                GLOSSARY,
+                &place,
+                self.state,
+            );
+            GLOSSARY
+        } else {
+            set_attributes(node, &mut own, ctx)
+        };
         if let Some(name) = own.target(ctx) {
             nodes.insert(0, target_at(name, attributes, ctx));
         }

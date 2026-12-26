@@ -1058,6 +1058,8 @@ MyST-Parser's ``myst_enable_extensions``:
      - - An attribute that changes nothing is reported, such as ``{foo=1}`` behind a
          link, or one above a formula or a directive in braces.
        - A wrong entry of ``emphasize-lines`` leaves out only itself.
+       - Several definitions of one term in a list with the class ``glossary`` become
+         one.
    * - ``attrs_inline``
      - ✅ ℹ️
      - - An attribute that changes nothing is reported, such as ``{foo=1}`` behind a
