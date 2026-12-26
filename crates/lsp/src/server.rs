@@ -27,6 +27,7 @@ mod handlers;
 mod inventories;
 mod markdown_completions;
 mod missed_changes;
+mod option_values;
 mod projects;
 mod renames;
 mod run;
@@ -47,6 +48,8 @@ mod markdown_completion_tests;
 mod markdown_link_tests;
 #[cfg(test)]
 mod markdown_project_tests;
+#[cfg(test)]
+mod markdown_rename_tests;
 #[cfg(test)]
 mod migrate_tests;
 #[cfg(test)]

@@ -3,7 +3,7 @@
 use std::cell::RefCell;
 use std::collections::{BTreeMap, HashSet};
 
-use rinx_ast::{Diagnostic, DiagnosticCode, Position};
+use rinx_ast::{Diagnostic, DiagnosticCode, Position, Span};
 use rinx_markdown::{LinkDefinition, LinkDefinitions, LinkLabel, normalize_link};
 
 use super::slugs::SlugNumbers;
@@ -21,6 +21,9 @@ const CELL_COST: usize = 64;
 #[derive(Debug, Default)]
 pub(crate) struct MarkdownState {
     definitions: RefCell<LinkDefinitions>,
+    /// Where the destination of each of them stands. That of a definition left
+    /// behind is replaced by the next one with its label.
+    destinations: RefCell<BTreeMap<LinkLabel, Span>>,
     links: RefCell<ExpansionBudget>,
     /// What a link through a definition costs, by its label: measured once, or
     /// each of many links would go through a long address again.
@@ -47,9 +50,28 @@ type ReportKey = (
 );
 
 impl MarkdownState {
-    /// Enters `definition`, or gives it back when its label is defined already.
-    pub(super) fn enter(&self, definition: LinkDefinition) -> Option<LinkDefinition> {
-        self.definitions.borrow_mut().enter(definition)
+    /// Enters `definition`, whose destination stands at `destination`, or gives it
+    /// back when its label is defined already.
+    pub(super) fn enter(
+        &self,
+        definition: LinkDefinition,
+        destination: Option<Span>,
+    ) -> Option<LinkDefinition> {
+        let label = definition.label.clone();
+        let repeated = self.definitions.borrow_mut().enter(definition);
+        if repeated.is_none() {
+            let mut destinations = self.destinations.borrow_mut();
+            match destination {
+                Some(place) => destinations.insert(label, place),
+                None => destinations.remove(&label),
+            };
+        }
+        repeated
+    }
+
+    /// Where the destination of the definition of `label` stands.
+    pub(super) fn destination_place(&self, label: &LinkLabel) -> Option<Span> {
+        self.destinations.borrow().get(label).copied()
     }
 
     /// The link definitions as they stand. What is entered later is not in it.
@@ -91,9 +113,11 @@ impl MarkdownState {
     /// below it.
     pub(crate) fn with_own_definitions<T>(&self, read: impl FnOnce() -> T) -> T {
         let definitions = self.definitions.take();
+        let destinations = self.destinations.take();
         let link_costs = self.link_costs.take();
         let result = read();
         self.definitions.replace(definitions);
+        self.destinations.replace(destinations);
         self.link_costs.replace(link_costs);
         result
     }
@@ -189,12 +213,12 @@ mod tests {
     fn test_definitions_do_not_change_once_taken() {
         // Given
         let state = MarkdownState::default();
-        assert_eq!(state.enter(definition("[a]: /1\n")), None);
+        assert_eq!(state.enter(definition("[a]: /1\n"), None), None);
         let taken = state.definitions();
 
         // When
-        let entered = state.enter(definition("[b]: /2\n"));
-        let refused = state.enter(definition("[A]: /3\n"));
+        let entered = state.enter(definition("[b]: /2\n"), None);
+        let refused = state.enter(definition("[A]: /3\n"), None);
 
         // Then
         assert_eq!(entered, None);
@@ -211,14 +235,14 @@ mod tests {
     fn test_with_own_definitions_keeps_those_of_two_texts_apart() {
         // Given
         let state = MarkdownState::default();
-        let _ = state.enter(definition("[a]: /1\n"));
+        let _ = state.enter(definition("[a]: /1\n"), None);
         assert!(state.spend_on_link(&definition("[a]: /1\n")));
         let a = LinkLabel::new("a").expect("a label");
 
         // When
         let (before, refused) = state.with_own_definitions(|| {
             let before = state.definitions().get(&a).is_some();
-            let refused = state.enter(definition("[a]: /2\n"));
+            let refused = state.enter(definition("[a]: /2\n"), None);
             assert!(state.spend_on_link(&definition("[a]: /longer\n")));
             assert_eq!(state.link_costs.borrow()[&a], "/longer".len());
             (before, refused)

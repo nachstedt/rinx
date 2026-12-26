@@ -39,6 +39,8 @@ struct Shown<'a> {
     is_autolink: bool,
     title: Option<AdvisoryTitle>,
     attributes: Attributes<'a>,
+    /// Where its destination is written.
+    place: Option<Span>,
 }
 
 impl InlineText<'_> {
@@ -49,12 +51,21 @@ impl InlineText<'_> {
             return Lowered::Node(self.refused(written, RoleRefusal::LinkTotalExceeded));
         }
         self.record_destination(&link.target);
+        let place = match &link.target {
+            LinkTarget::Inline { destination, .. } => destination
+                .as_ref()
+                .and_then(|destination| self.span(destination.span)),
+            LinkTarget::Reference { definition, .. } => {
+                self.state.destination_place(&definition.label)
+            }
+        };
         self.attributed(&link.attributes, |mut attributes| {
             let shown = Shown {
                 text: self.nodes(&link.content),
                 is_autolink: false,
                 title: title(&mut attributes, || advisory_title(&link.target)),
                 attributes,
+                place,
             };
             Lowered::Node(self.link_to(link.target.destination(), shown, written))
         })
@@ -69,9 +80,20 @@ impl InlineText<'_> {
                 is_autolink: true,
                 title: title(&mut attributes, || None),
                 attributes,
+                place: self.address_place(autolink, written),
             };
             Lowered::Node(self.link_to(&autolink.destination(), shown, written))
         })
+    }
+
+    /// Where the address of `autolink`, written at `written`, stands between its
+    /// brackets.
+    fn address_place(&self, autolink: &Autolink, written: ZeroBasedSpan) -> Option<Span> {
+        if !self.source(written).starts_with('<') {
+            return None;
+        }
+        let start = self.offset_of(written.start) + "<".len();
+        self.span_of_bytes(start..start + autolink.address.len())
     }
 
     /// The link to `destination` written at `written`, which has what `shown`
@@ -86,7 +108,11 @@ impl InlineText<'_> {
             Destination::Project(target) => {
                 if shown.is_autolink {
                     shown.text.clear();
+                    let (kind, modifiers) = (TokenKind::Reference, TokenModifiers::NONE);
+                    self.ctx.record_token(kind, modifiers, shown.place);
                 }
+                self.ctx
+                    .record_link_destination(self.span(written), shown.place);
                 self.markdown_link(target, shown, written)
             }
             Destination::Address(uri) => self.hyperlink(uri, &[], shown, written),

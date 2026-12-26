@@ -15,7 +15,8 @@ use std::path::{Path, PathBuf};
 
 use lsp_types::{CodeDescription, NumberOrString, Range, Uri};
 use rinx_ast::{
-    Diagnostic, DiagnosticCode, Document, SourceMap, Span, retain_reportable, section_slug,
+    Diagnostic, DiagnosticCode, Document, SourceFormat, SourceMap, Span, retain_reportable,
+    section_slug,
 };
 use rinx_parser::{ParseCtx, Parsed, PrefixParse, RejectParseFiles, SplicedText};
 
@@ -58,6 +59,14 @@ pub struct ParsedSource {
     pub reads: FileReads,
     /// The text with the protocol's line endings, which positions count in.
     pub text: String,
+}
+
+impl ParsedSource {
+    /// Whether the document is written in Markdown.
+    #[must_use]
+    pub fn is_markdown(&self) -> bool {
+        SourceFormat::of_path(&self.document.path) == Some(SourceFormat::Markdown)
+    }
 }
 
 /// Parses `text`, the content of the document at `uri`. A file a directive

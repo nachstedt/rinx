@@ -81,7 +81,8 @@ pub(crate) fn parse_markdown_blocks(
             TokenModifiers::NONE.with(TokenModifier::Declaration),
             span(definition.label_span, ctx),
         );
-        if let Some(repeated) = state.enter(definition) {
+        let destination = span(definition.destination_span, ctx);
+        if let Some(repeated) = state.enter(definition, destination) {
             // A substitution used twice defines the same twice.
             let counts = state.definitions();
             let is_same = counts.get(&repeated.label).is_some_and(|counted| {

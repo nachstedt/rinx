@@ -10,6 +10,8 @@
 //! holds nothing but what it read from a `.ast`, cannot have one: code that
 //! needs it there does not compile.
 
+use std::collections::BTreeMap;
+
 use crate::block_id::BlockId;
 use crate::include_site::IncludeSite;
 use crate::named::NameId;
@@ -51,6 +53,10 @@ pub struct SourceMap {
     /// the parser resolved them — an enclosing block after the blocks nested
     /// in it.
     suppression_sites: Vec<SuppressionSite>,
+    /// Where the destination of each link of Markdown into the project stands,
+    /// by the place of the link: between its own parentheses or brackets, or in
+    /// the link definition it names.
+    link_destinations: BTreeMap<Span, Span>,
 }
 
 impl SourceMap {
@@ -113,6 +119,19 @@ impl SourceMap {
             .and_then(|site| site.directive)
     }
 
+    /// Records that the link at `link` has its destination written at
+    /// `destination`.
+    pub fn record_link_destination(&mut self, link: Span, destination: Span) {
+        self.link_destinations.insert(link, destination);
+    }
+
+    /// Where the destination of the link at `link` is written, its angle
+    /// brackets included — `None` when no such link was recorded.
+    #[must_use]
+    pub fn link_destination(&self, link: Span) -> Option<Span> {
+        self.link_destinations.get(&link).copied()
+    }
+
     /// Records that a `.. noqa:` written before a block would cover `site`.
     pub fn record_suppression_site(&mut self, site: SuppressionSite) {
         self.suppression_sites.push(site);
@@ -143,6 +162,20 @@ mod tests {
         assert_eq!(map.name_span(NameId::new(0)), None);
         assert_eq!(map.block_lines(BlockId::new(0)), None);
         assert!(map.suppression_sites().is_empty());
+    }
+
+    #[test]
+    fn test_a_link_destination_is_found_by_the_place_of_its_link() {
+        // Given
+        let at = |line| Span::new(Position::new(line, 1), Position::new(line, 9));
+        let mut map = SourceMap::default();
+
+        // When
+        map.record_link_destination(at(1), at(7));
+
+        // Then
+        assert_eq!(map.link_destination(at(1)), Some(at(7)));
+        assert_eq!(map.link_destination(at(7)), None);
     }
 
     #[test]

@@ -629,7 +629,7 @@ mod tests {
             column: 6,
         };
         let options = CheckOptions {
-            renames: vec![(at.clone(), "setup".to_string()), (at, "a:b".to_string())],
+            renames: vec![(at.clone(), "setup".to_string()), (at, "a<b".to_string())],
             ..CheckOptions::default()
         };
 
@@ -647,7 +647,7 @@ mod tests {
             refused
                 .refusal
                 .as_deref()
-                .is_some_and(|why| why.contains("colon"))
+                .is_some_and(|why| why.contains("angle bracket"))
         );
     }
 

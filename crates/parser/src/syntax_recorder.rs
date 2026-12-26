@@ -66,6 +66,12 @@ impl SyntaxRecorder {
         self.map.borrow_mut().record_suppression_site(site);
     }
 
+    /// Records where the destination of the link at `link` is written.
+    pub(crate) fn link_destination(&self, link: Span, destination: Span) {
+        let mut map = self.map.borrow_mut();
+        map.record_link_destination(link, destination);
+    }
+
     /// What was recorded.
     pub(crate) fn into_source_map(self) -> SourceMap {
         self.map.into_inner()

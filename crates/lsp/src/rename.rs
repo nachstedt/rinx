@@ -13,9 +13,12 @@
 use std::fmt;
 use std::path::PathBuf;
 
-use rinx_ast::{EntityId, Position, TargetName};
+use rinx_ast::{
+    EntityId, MarkdownTarget, Position, SyntaxTable, TargetName, entity_anchor, section_slug,
+};
 use rinx_index::{DefinitionKey, NameRange};
 
+use crate::completion::written_destination;
 use crate::project::{UseForm, relation_id_columns};
 
 /// A definition a rename may rewrite: a label, an equation or an entity.
@@ -71,17 +74,36 @@ impl Renamed {
     pub fn is_named_by(&self, written: &str) -> bool {
         let label = TargetName::new(written);
         match self {
-            Self::Label(name) | Self::Equation(name) => label == *name,
+            Self::Label(name) => label == *name,
+            // Markdown writes `$$ (my label)` for the equation `my-label`.
+            Self::Equation(name) => {
+                let words: Vec<&str> = written.split_whitespace().collect();
+                label == *name || TargetName::new(&words.join("-")) == *name
+            }
             Self::Entity(id) => written == id.as_str() || label == TargetName::new(id.as_str()),
+        }
+    }
+
+    /// Whether `id` is what a page calls this definition by, which a link of
+    /// Markdown may write in place of the name: `page.md#my-label` for `my
+    /// label`.
+    #[must_use]
+    pub fn has_id(&self, id: &str) -> bool {
+        match self {
+            Self::Label(name) => section_slug(name.as_str()) == id,
+            Self::Equation(_) => false,
+            Self::Entity(entity) => entity_anchor(entity.as_str()) == id,
         }
     }
 
     /// `new`, trimmed, when it can stand where this definition's name does,
     /// and the definition it would then be.
     ///
-    /// A label may not hold what would end the construct it is written in: a
-    /// backquote or an angle bracket ends a role's target, and a colon the
-    /// `.. _name:` it is defined by. An entity's id must be an id.
+    /// A label may not hold what would end the target of a role: a backquote, an
+    /// angle bracket, or a backslash, which escapes what follows it, nor start
+    /// with the sign by which a role shows something else. Whether the
+    /// constructs that define and use it can hold the rest is for a parse to
+    /// say ([`reads_as_before`]). An entity's id must be an id.
     ///
     /// # Errors
     ///
@@ -102,10 +124,13 @@ impl Renamed {
             Self::Entity(_) => {
                 Self::Entity(EntityId::new(new).map_err(|_| invalid("it is no entity id"))?)
             }
-            Self::Label(_) | Self::Equation(_) if new.contains(['`', '<', '>', ':']) => {
+            Self::Label(_) | Self::Equation(_) if new.contains(['`', '<', '>', '\\']) => {
                 return Err(invalid(
-                    "a label cannot hold a backquote, an angle bracket or a colon",
+                    "a label cannot hold a backquote, an angle bracket or a backslash",
                 ));
+            }
+            Self::Label(_) | Self::Equation(_) if new.starts_with(['!', '~']) => {
+                return Err(invalid("a label cannot start with `!` or `~`"));
             }
             Self::Label(_) => Self::Label(TargetName::new(new)),
             Self::Equation(_) => Self::Equation(TargetName::new(new)),
@@ -121,29 +146,91 @@ pub struct NamePlace {
     pub start: Position,
     /// Just past its last character.
     pub end: Position,
-    /// The name as written there.
+    /// The name as written there, without what escapes or encodes it.
     pub written: String,
-    /// Whether it is a bare named reference, `name_`, where a name that is
-    /// not a simple reference name must gain backquotes.
-    pub bare_reference: bool,
+    pub form: NameForm,
+}
+
+/// What a name has to be written as where it stands.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NameForm {
+    /// As it is.
+    Plain,
+    /// A bare named reference, `name_`, where a name that is not a simple
+    /// reference name must gain backquotes.
+    BareReference,
+    /// The end of a link's destination, where some characters are
+    /// percent-encoded: more of them outside of angle brackets.
+    Destination { angled: bool },
+    /// A link's whole destination, `[text](name)`. The name gains the `#` that
+    /// tells a label from a file.
+    BareDestination { angled: bool },
 }
 
 impl NamePlace {
     /// What replaces the name here when the definition is renamed to `new`.
     #[must_use]
     pub fn replacement(&self, new: &str) -> String {
-        if self.bare_reference && !rinx_parser::is_simple_reference_name(new) {
-            format!("`{new}`")
-        } else {
-            new.to_string()
+        match self.form {
+            NameForm::BareReference if !rinx_parser::is_simple_reference_name(new) => {
+                format!("`{new}`")
+            }
+            NameForm::Plain | NameForm::BareReference => new.to_string(),
+            NameForm::Destination { angled } => written_destination(new, angled),
+            NameForm::BareDestination { angled } => {
+                format!("#{}", written_destination(new, angled))
+            }
         }
     }
+}
+
+/// `text` with each of `places` in it written as [`NamePlace::replacement`] says
+/// for `new`.
+#[must_use]
+pub fn with_new_name(text: &str, places: &[&NamePlace], new: &str) -> String {
+    let mut starts = vec![0];
+    starts.extend(text.match_indices('\n').map(|(at, _)| at + 1));
+    let offset = |at: Position| {
+        let start = starts
+            .get((at.line as usize).saturating_sub(1))
+            .copied()
+            .unwrap_or(text.len());
+        let mut characters = text[start..].char_indices();
+        characters
+            .nth((at.column as usize).saturating_sub(1))
+            .map_or(text.len(), |(found, _)| start + found)
+    };
+    let mut ranges: Vec<_> = places
+        .iter()
+        .map(|place| (offset(place.start)..offset(place.end), *place))
+        .collect();
+    ranges.sort_by_key(|(range, _)| std::cmp::Reverse(range.start));
+    let mut renamed = text.to_string();
+    for (range, place) in ranges {
+        renamed.replace_range(range, &place.replacement(new));
+    }
+    renamed
+}
+
+/// Whether the parse `after` of a text in which names were replaced found the
+/// markup that `before` found in the text as it was: a name can hold what ends or
+/// opens some, `}` in `{#name}` or `$` in a line of Markdown.
+#[must_use]
+pub fn reads_as_before(before: &SyntaxTable, after: &SyntaxTable) -> bool {
+    // Not the lines: a name wrapped over two becomes one on one.
+    let markup = |syntax: &SyntaxTable| {
+        let tokens = syntax.tokens.iter();
+        let markup = tokens.map(|token| (token.kind, token.modifiers.bits()));
+        markup.collect::<Vec<_>>()
+    };
+    markup(before) == markup(after)
 }
 
 /// Where the name stands in a use written as `form` from `start` to `end` of
 /// `text` — `None` for a `.. toctree::` entry, which names a document, for an
 /// anonymous reference, which writes no name, and where the text holds no such
-/// construct there.
+/// construct there. For a link, it is its destination that goes from `start` to
+/// `end`.
 #[must_use]
 pub fn use_name_place(
     form: &UseForm,
@@ -156,6 +243,7 @@ pub fn use_name_place(
         UseForm::Named(_) => named_reference(&chars_between(text, start, end)),
         UseForm::RelationId(id) => relation_id(text, start.line, id),
         UseForm::Name => whole(&chars_between(text, start, end)),
+        UseForm::Link(_) => link_destination(&chars_between(text, start, end)),
         UseForm::TocEntry | UseForm::Anonymous => None,
     }
 }
@@ -195,7 +283,7 @@ fn chars_between(text: &str, start: Position, end: Position) -> Vec<(Position, c
 fn place(
     chars: &[(Position, char)],
     range: std::ops::Range<usize>,
-    bare_reference: bool,
+    form: NameForm,
 ) -> Option<NamePlace> {
     let (first, _) = chars.get(range.start)?;
     let (last, _) = chars.get(range.end.checked_sub(1)?)?;
@@ -203,13 +291,13 @@ fn place(
         start: *first,
         end: Position::new(last.line, last.column + 1),
         written: chars[range].iter().map(|(_, c)| c).collect(),
-        bare_reference,
+        form,
     })
 }
 
 /// The whole of `chars`, which is exactly a name.
 fn whole(chars: &[(Position, char)]) -> Option<NamePlace> {
-    place(chars, 0..chars.len(), false)
+    place(chars, 0..chars.len(), NameForm::Plain)
 }
 
 /// The target of the role `chars` hold: inside its backquotes, after any
@@ -227,7 +315,7 @@ fn role_target(chars: &[(Position, char)]) -> Option<NamePlace> {
     if start < end && matches!(chars[start].1, '!' | '~') {
         start += 1;
     }
-    place(chars, start..end, false)
+    place(chars, start..end, NameForm::Plain)
 }
 
 /// The name a named reference `chars` hold is written as: in `name_`, in
@@ -249,14 +337,14 @@ fn named_reference(chars: &[(Position, char)]) -> Option<NamePlace> {
         end -= 1;
     }
     if !(chars[start].1 == '`' && chars[end - 1].1 == '`' && end - start >= 2) {
-        return place(chars, start..end, true);
+        return place(chars, start..end, NameForm::BareReference);
     }
     let (start, end) = (start + 1, end - 1);
     // An embedded alias closes the backquoted text: `text <alias>`.
     let closing = end - blanks_before(&chars[start..end]);
     let opening = chars[start..end].iter().rposition(|(_, c)| *c == '<');
     let Some(opening) = opening.filter(|_| chars[closing - 1].1 == '>') else {
-        return place(chars, start..end, false);
+        return place(chars, start..end, NameForm::Plain);
     };
     let alias_start = start + opening + 1;
     let alias_start = alias_start + blanks(&chars[alias_start..closing - 1]);
@@ -266,7 +354,32 @@ fn named_reference(chars: &[(Position, char)]) -> Option<NamePlace> {
     if alias_end <= alias_start || chars[alias_end - 1].1 != '_' {
         return None;
     }
-    place(chars, alias_start..alias_end - 1, false)
+    place(chars, alias_start..alias_end - 1, NameForm::Plain)
+}
+
+/// The name at the end of the link destination that `chars` are, brackets
+/// included: behind its `#`, or all of a destination without one.
+fn link_destination(chars: &[(Position, char)]) -> Option<NamePlace> {
+    let text: String = chars.iter().map(|(_, c)| c).collect();
+    let name = match rinx_parser::written_link_target(&text)? {
+        MarkdownTarget::Name(name) => name,
+        MarkdownTarget::Document(path) | MarkdownTarget::Path(path) => {
+            path.fragment.unwrap_or(path.path)
+        }
+        MarkdownTarget::File(_) | MarkdownTarget::Inventory(_) => return None,
+    };
+    let angled = text.starts_with('<') && text.ends_with('>');
+    let brackets = usize::from(angled);
+    let within = brackets..chars.len().checked_sub(brackets)?;
+    let hash = chars.iter().position(|(_, c)| *c == '#');
+    let (range, form) = match hash {
+        Some(hash) => (hash + 1..within.end, NameForm::Destination { angled }),
+        None => (within, NameForm::BareDestination { angled }),
+    };
+    Some(NamePlace {
+        written: name,
+        ..place(chars, range, form)?
+    })
 }
 
 /// How many blanks `chars` opens with.
@@ -294,7 +407,7 @@ fn relation_id(text: &str, line: u32, id: &EntityId) -> Option<NamePlace> {
         start: at(columns.start)?,
         end: at(columns.end)?,
         written: id.as_str().to_string(),
-        bare_reference: false,
+        form: NameForm::Plain,
     })
 }
 
@@ -339,6 +452,8 @@ pub enum RenameRefusal {
     },
     /// A new name that cannot stand where the old one does.
     InvalidName { name: String, reason: &'static str },
+    /// A new name that the text of a file cannot hold where the old one stands.
+    Unwritable { path: PathBuf, name: String },
     /// A new name the project already defines.
     Taken { name: String },
     /// A new entity id its type's pattern refuses.
@@ -390,6 +505,12 @@ impl fmt::Display for RenameRefusal {
                 path.display()
             ),
             Self::InvalidName { name, reason } => write!(f, "'{name}': {reason}"),
+            Self::Unwritable { path, name } => write!(
+                f,
+                "'{name}' would not be read as a name in {}; choose one of letters, digits, \
+                 `-` and `_`",
+                path.display()
+            ),
             Self::Taken { name } => write!(f, "'{name}' is already defined in this project"),
             Self::IdPattern { id, pattern } => {
                 write!(f, "'{id}' does not match its type's id pattern '{pattern}'")

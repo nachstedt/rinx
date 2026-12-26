@@ -62,14 +62,12 @@ use super::conf_runs::{ConfExecution, ConfRunEvent, ConfRuns};
 use super::handlers::publish_diagnostics;
 use super::inventories::InventoryFetches;
 use super::missed_changes::WatchStart;
+use super::option_values::entity_line;
 use super::projects::ProjectId;
 use super::renames::EditShape;
 use super::scan::ScanEvent;
 use crate::code_action::{MIGRATE_KIND, NoqaFix, dependency_fixes, migrate_action, noqa_fixes};
-use crate::completion::{
-    DirectiveContext, DirectiveVocabulary, ItemStyle, TextFormat, directive_at,
-    identity_marker_line, relation_target_at,
-};
+use crate::completion::{DirectiveVocabulary, ItemStyle, TextFormat, relation_target_at};
 use crate::definition::{line_link, reference_definition, site_location, target_location};
 use crate::diagnostics::{ParsedSource, Placement, diagnose_source, parse_source, shown_findings};
 use crate::document_symbol::{DocumentSymbols, FlatSymbol, OutlineShape, document_symbols};
@@ -597,13 +595,9 @@ impl ServerState {
         position: lsp_types::Position,
     ) -> Option<(Range, ReferenceTarget, ProjectId)> {
         let text = &self.documents.get(uri)?.text;
-        let lines: Vec<&str> = text.lines().collect();
-        let line_index = position.line as usize;
-        let line = *lines.get(line_index)?;
+        let line = text.lines().nth(position.line as usize)?;
         let cursor = char_index_of(line, position.character, self.encoding);
-        let Some(DirectiveContext::Value(value)) = directive_at(&lines, line_index, cursor) else {
-            return None;
-        };
+        let (value, format) = self.option_value_at(uri, position.line, cursor)?;
         let tracked = self.tracked.get(uri)?;
         let id = tracked.project?;
         let project = self.projects.get_mut(&id)?;
@@ -616,7 +610,7 @@ impl ServerState {
             domain,
             schema: &schema,
             index,
-            format: rinx_ast::SourceFormat::Rst,
+            format,
             files: &|_| Vec::new(),
         };
         let (characters, entity) = relation_target_at(&value, &vocabulary)?;
@@ -650,7 +644,7 @@ impl ServerState {
                 .parse_settings(Some(&tracked.parsed.document.path))
                 .schema,
         );
-        let marker = identity_marker_line(&lines, line_index)?;
+        let marker = entity_line(&tracked.parsed, &lines, line_index)?;
         let entity = entity_marked_at(&tracked.parsed.document, u32::try_from(marker + 1).ok()?)?;
         let text = declared_entity_markdown(entity, project.project_index(), &schema);
         let indent = line.chars().take_while(|c| c.is_whitespace()).count();
@@ -1012,12 +1006,8 @@ impl ServerState {
         position: lsp_types::Position,
     ) -> Option<(Vec<UseTarget>, ProjectId)> {
         let text = &self.documents.get(uri)?.text;
-        let lines: Vec<&str> = text.lines().collect();
-        let line_index = position.line as usize;
-        let end = lines.get(line_index)?.chars().count();
-        let Some(DirectiveContext::Value(value)) = directive_at(&lines, line_index, end) else {
-            return None;
-        };
+        let end = text.lines().nth(position.line as usize)?.chars().count();
+        let (value, _) = self.option_value_at(uri, position.line, end)?;
         let tracked = self.tracked.get(uri)?;
         let id = tracked.project?;
         let doc_path = tracked.parsed.document.path.clone();

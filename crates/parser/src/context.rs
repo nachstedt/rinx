@@ -620,6 +620,17 @@ impl<'a> ParseCtx<'a> {
         }
     }
 
+    /// Records that the link at `link` has its destination written at
+    /// `destination`, when this parse records its syntax and both came from the
+    /// source.
+    pub(crate) fn record_link_destination(&self, link: Option<Span>, destination: Option<Span>) {
+        if let (Some(syntax), Some(link), Some(destination), false) =
+            (self.syntax, link, destination, self.is_substituted())
+        {
+            syntax.link_destination(link, destination);
+        }
+    }
+
     /// Records a use of the ignored role `name` at `span`, when this parse
     /// records its syntax and the role came from the source.
     pub(crate) fn record_ignored_role(&self, name: &str, span: Option<Span>) {

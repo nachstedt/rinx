@@ -5,7 +5,8 @@ use html_escape::NAMED_ENTITIES;
 
 /// `text` with every escaped punctuation character and every entity replaced
 /// by the character it stands for. Anything else that starts like one stays.
-pub(crate) fn unescape_all(text: &str) -> String {
+#[must_use]
+pub fn unescape_all(text: &str) -> String {
     let mut unescaped = String::with_capacity(text.len());
     let mut rest = text;
     while let Some(at) = rest.find(['\\', '&']) {
