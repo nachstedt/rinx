@@ -6,7 +6,7 @@ use super::quoted_lines::{Layers, Surroundings};
 use super::rule::{Interrupted, Rule};
 use crate::characters::{is_space, tab_width};
 use crate::definitions::LinkDefinition;
-use crate::text::{Slice, Text, TextLine};
+use crate::text::{Slice, Text, TextLine, ZeroBasedSpan};
 
 /// The state of reading one text.
 #[derive(Debug)]
@@ -31,6 +31,8 @@ pub(super) struct State<'a> {
     pub(super) nesting_left: usize,
     /// The link definitions read so far.
     pub(super) definitions: Vec<LinkDefinition>,
+    /// The destinations of what would be one if a link might lead there.
+    pub(super) refused_destinations: Vec<ZeroBasedSpan>,
 }
 
 impl<'a> State<'a> {
@@ -61,6 +63,7 @@ impl<'a> State<'a> {
             list_indent: None,
             nesting_left,
             definitions: Vec::new(),
+            refused_destinations: Vec::new(),
         }
     }
 

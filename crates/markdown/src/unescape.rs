@@ -1,5 +1,5 @@
-//! Backslash escapes and HTML entities in link destinations and titles
-//! (markdown-it's `unescapeAll`).
+//! Backslash escapes and HTML entities: in link destinations and titles
+//! (markdown-it's `unescapeAll`), and one by one in text.
 
 use html_escape::NAMED_ENTITIES;
 
@@ -27,7 +27,7 @@ pub(crate) fn unescape_all(text: &str) -> String {
 }
 
 /// The punctuation character that `text` starts with a backslash before.
-fn escaped_character(text: &str) -> Option<char> {
+pub(crate) fn escaped_character(text: &str) -> Option<char> {
     text.strip_prefix('\\')?
         .chars()
         .next()
@@ -44,6 +44,31 @@ fn push_entity(text: &str, output: &mut String) -> Option<usize> {
         output.push_str(named_characters(name)?);
     }
     Some(name.len() + 2)
+}
+
+/// The length of the entity that `text` starts with, and what it stands for:
+/// markdown-it's `entity` rule. Unlike in a destination, a number may have only
+/// 7 digits, or 6 hexadecimal ones, and U+FFFD stands for an invalid one.
+pub(crate) fn text_entity(text: &str) -> Option<(usize, String)> {
+    let name = entity_name(text)?;
+    let characters = match name.strip_prefix('#') {
+        Some(number) if is_text_number(number) => numbered_character(number)
+            .unwrap_or(char::REPLACEMENT_CHARACTER)
+            .to_string(),
+        Some(_) => return None,
+        None => named_characters(name)?.to_string(),
+    };
+    Some((name.len() + 2, characters))
+}
+
+/// Whether `number` is one of a [`text_entity`].
+fn is_text_number(number: &str) -> bool {
+    match number.strip_prefix(['x', 'X']) {
+        Some(digits) => {
+            (1..=6).contains(&digits.len()) && digits.bytes().all(|it| it.is_ascii_hexdigit())
+        }
+        None => (1..=7).contains(&number.len()) && number.bytes().all(|it| it.is_ascii_digit()),
+    }
 }
 
 /// The name between `&` and `;` at the start of `text`: a letter or `#`, then
@@ -142,6 +167,34 @@ mod tests {
         assert_eq!(length, Some(5));
         assert_eq!(output, "\u{2267}\u{338}");
         assert_eq!(push_entity("&nope;", &mut output), None);
+    }
+
+    #[test]
+    fn test_text_entity_replaces_an_invalid_number() {
+        // Given
+        let entity = |text| text_entity(text).map(|(length, found)| (&text[length..], found));
+
+        // When / Then
+        assert_eq!(entity("&amp;;"), Some((";", "&".to_string())));
+        assert_eq!(entity("&#X41;a"), Some(("a", "A".to_string())));
+        for invalid in ["&#0;", "&#xD800;", "&#9999999;", "&#xffffff;"] {
+            assert_eq!(entity(invalid), Some(("", "\u{fffd}".to_string())));
+        }
+        for text in ["&nope;", "&#12345678;", "&#x1234567;", "&#x;", "&#a;", "&"] {
+            assert_eq!(entity(text), None, "{text}");
+        }
+    }
+
+    #[test]
+    fn test_is_text_number_limits_the_digits() {
+        // Given / When / Then
+        assert!(
+            ["0", "1234567", "x0", "XabCDef"]
+                .into_iter()
+                .all(is_text_number)
+        );
+        let other = ["", "12345678", "x", "x1234567", "a", "xg"];
+        assert!(!other.into_iter().any(is_text_number));
     }
 
     #[test]

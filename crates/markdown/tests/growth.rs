@@ -3,7 +3,7 @@
 
 use std::time::{Duration, Instant};
 
-use rinx_markdown::{BlockKind, Options, parse};
+use rinx_markdown::{BlockKind, LinkDefinitions, Options, parse, parse_inline};
 
 /// The longer text is this many times as long as the shorter one.
 const FACTOR: u32 = 8;
@@ -35,6 +35,24 @@ fn shortest_times(texts: &[String; 2], limit: u32, read: impl Fn(&str)) -> [Dura
 fn read_blocks(text: &str) {
     let document = parse(text, &Options { nesting_left: 32 });
     assert!(!document.blocks.is_empty() || !document.definitions.is_empty());
+}
+
+/// Reads the markup within the paragraph `text` is, with a definition of `a`.
+fn read_inlines(text: &str) {
+    let options = Options { nesting_left: 20 };
+    let mut definitions = LinkDefinitions::default();
+    for definition in parse("[a]: /u", &options).definitions {
+        definitions.enter(definition);
+    }
+    let document = parse(text, &options);
+    let [block] = &document.blocks[..] else {
+        panic!("one paragraph: {document:?}");
+    };
+    let BlockKind::Paragraph(paragraph) = &block.kind else {
+        panic!("a paragraph: {block:?}");
+    };
+    let inlines = parse_inline(paragraph, &definitions, &options);
+    assert!(!inlines.nodes.is_empty());
 }
 
 /// Reads the paragraph `text` is, and finds where each of its characters
@@ -136,4 +154,96 @@ fn test_time_to_find_positions_grows_with_the_length_of_a_line() {
 
     // Then — 64 times as long if each were counted from the start of the line
     assert!(long < short * LIMIT, "{short:?}, and {long:?}");
+}
+
+/// Asserts that `read` takes time in proportion to the length of the text that
+/// `write` gives for a length.
+fn assert_inlines_grow_with_length(name: &str, write: impl Fn(usize) -> String) {
+    const LENGTH: usize = 2000;
+    // Given — an `x` in front keeps the text from being another block
+    let texts = [LENGTH, LENGTH * FACTOR as usize].map(|length| "x".to_string() + &write(length));
+
+    // When
+    let [short, long] = shortest_times(&texts, LIMIT, read_inlines);
+
+    // Then
+    assert!(
+        long < short * LIMIT,
+        "{name:?}: {short:?}, and {long:?} for {FACTOR} times the text"
+    );
+}
+
+#[test]
+fn test_time_to_read_repeated_markup_grows_with_its_length() {
+    // Many of these take markdown-it quadratic time
+    let repeated = [
+        "a *b* ",
+        "[",
+        "![",
+        "]",
+        "[]",
+        "[a",
+        "[a][",
+        "[a](",
+        "[a](b \"",
+        "[a](b (",
+        "[a](<b",
+        "[a](file:b \"",
+        "<file:b>",
+        "[x][y]",
+        "[a](b)",
+        "*a _b ",
+        "*a **a ",
+        "a* b_ ",
+        "*_",
+        "a**b",
+        "*",
+        "<",
+        "<a ",
+        "<a b='",
+        "<a b='\" c=\"",
+        "<!--",
+        "<?",
+        "<!A",
+        "<![CDATA[",
+        "<ab:",
+        "&",
+        "&amp;",
+        "\\",
+        "`a``b```",
+        "a  \n",
+        "é*",
+    ];
+    for piece in repeated {
+        assert_inlines_grow_with_length(piece, |length| piece.repeat(length / piece.len()));
+    }
+}
+
+#[test]
+fn test_time_to_read_nested_markup_grows_with_its_depth() {
+    let nested = [
+        ("[", "]"),
+        ("[", "](u)"),
+        ("![", "](u)"),
+        ("[a][", "]"),
+        ("*a ", "b*"),
+        ("*a **", "b** c*"),
+        // One long run that ends them all
+        ("*a ", "*"),
+    ];
+    for (open, close) in nested {
+        assert_inlines_grow_with_length(open, |length| {
+            let depth = length / (open.len() + close.len());
+            open.repeat(depth) + "x" + &close.repeat(depth)
+        });
+    }
+}
+
+#[test]
+fn test_time_to_read_backticks_grows_with_their_number() {
+    // Given — runs of 1, 2, 3 ... backticks, none of which has a partner
+    assert_inlines_grow_with_length("backticks", |length| {
+        let runs = (1..).take_while(|run| run * (run + 1) / 2 < length);
+        runs.map(|run| "`".repeat(run) + " ").collect()
+    });
 }

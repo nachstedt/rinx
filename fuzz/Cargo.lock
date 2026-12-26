@@ -879,6 +879,7 @@ version = "0.2.1"
 dependencies = [
  "html-escape",
  "regex",
+ "unicode-general-category",
 ]
 
 [[package]]

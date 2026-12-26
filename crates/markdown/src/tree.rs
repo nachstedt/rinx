@@ -1,13 +1,13 @@
 //! The syntax tree of a document's blocks.
 //!
 //! It borrows from the text it was read from and exists only while one
-//! document is parsed. Inline markup is not read yet: a paragraph or heading
-//! holds its text as written.
+//! document is parsed. A paragraph or heading holds its text as written, whose
+//! markup [`crate::parse_inline`] reads.
 
 use std::ops::Range;
 
 use crate::definitions::LinkDefinition;
-use crate::text::{Slice, Text, ZeroBasedPosition};
+use crate::text::{Slice, Text, ZeroBasedPosition, ZeroBasedSpan};
 
 /// What [`crate::parse`] reads from a text.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -19,6 +19,12 @@ pub struct Document<'a> {
     /// [`LinkDefinitions::enter`](crate::LinkDefinitions::enter) decides which
     /// counts.
     pub definitions: Vec<LinkDefinition>,
+    /// The destination of each link definition that is none because no link may
+    /// lead there, such as `javascript:x`, with its angle brackets if it has
+    /// any. The definition is the start of a paragraph, whose text may have the
+    /// same place among its
+    /// [`Inlines::refused_destinations`](crate::Inlines::refused_destinations).
+    pub refused_destinations: Vec<ZeroBasedSpan>,
 }
 
 /// One block and where it stands.

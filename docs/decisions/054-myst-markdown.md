@@ -74,6 +74,14 @@ What the crate offers, so that the lowering can rely on it:
 - `parse` reads blocks, `parse_inline` a single run of text. Both take the
   enabled syntax and the nesting left, `parse_inline` also the link definitions
   known by then.
+- Each piece of inline markup has its span, a link also those of its text,
+  destination, title and label. Emphasis and links deeper than allowed leave
+  their content, and the place of the first is returned to be reported. A
+  destination that markdown-it refuses (`javascript:`, `file:`) makes no link:
+  the text stays as written, and the place of the destination is returned to be
+  reported, for a link definition too.
+- A reference shares its definition with the table (`Rc`), so that a directive's
+  definitions can be entered while the inlines around it are still in use.
 - A block carries its line range and the column it starts at. The text of a
   leaf block, a fence's content included, is a list of lines, each with its
   line number and the number of characters stripped in front of it. Where the
@@ -88,6 +96,8 @@ What the crate offers, so that the lowering can rely on it:
   quote, then a line without `>`, over and over), as each looks for its end
   before its content is read. Here the next quote uses what the last one found,
   and lines below a deep quote are looked at once, not once per level.
+  Brackets are read once as well, and judged as they close, where markdown-it
+  looks for the end of each one it opens.
 
 ### 2. The lowering builds what the interpreters already read
 

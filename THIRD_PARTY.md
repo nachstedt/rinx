@@ -119,8 +119,8 @@ are data derived from the site's own pages.
 
 ## markdown-it and markdown-it-py
 
-`crates/markdown` is a Rust port of the block rules, link helpers and character
-tables of [markdown-it-py](https://github.com/executablebooks/markdown-it-py)
+`crates/markdown` is a Rust port of the rules, helpers and character tables of
+[markdown-it-py](https://github.com/executablebooks/markdown-it-py)
 4.4 (MIT, Copyright (c) 2020 ExecutableBookProject), itself a port of
 [markdown-it](https://github.com/markdown-it/markdown-it) (MIT, Copyright (c)
 2014 Vitaly Puzrin, Alex Kocharin). Both notices are in

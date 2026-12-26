@@ -1,5 +1,7 @@
 //! The character classes of the grammar (markdown-it's `common/utils.py`).
 
+use unicode_general_category::{GeneralCategory, get_general_category};
+
 /// The characters trimmed from the text of headings and paragraphs: ASCII
 /// whitespace only, since a no-break or ideographic space is text.
 pub(crate) const ASCII_TRIM: [char; 4] = [' ', '\t', '\n', '\r'];
@@ -31,6 +33,36 @@ pub(crate) const fn is_label_space(character: char) -> bool {
 /// destination.
 pub(crate) fn is_stripped_by_python(character: char) -> bool {
     character.is_whitespace() || matches!(character, '\u{1c}'..='\u{1f}')
+}
+
+/// Whether `character` is whitespace beside a run of `*` or `_`
+/// (`isWhiteSpace`).
+pub(crate) const fn is_whitespace(character: char) -> bool {
+    is_label_space(character) && !matches!(character, '\u{2028}' | '\u{2029}')
+}
+
+/// Whether `character` is punctuation beside a run of `*` or `_`: of one of
+/// Unicode's categories for punctuation or symbols (`isPunctChar`, which
+/// includes `isMdAsciiPunct`).
+pub(crate) fn is_punctuation(character: char) -> bool {
+    use GeneralCategory as Category;
+    if character.is_ascii() {
+        return character.is_ascii_punctuation();
+    }
+    matches!(
+        get_general_category(character),
+        Category::ConnectorPunctuation
+            | Category::DashPunctuation
+            | Category::OpenPunctuation
+            | Category::ClosePunctuation
+            | Category::InitialPunctuation
+            | Category::FinalPunctuation
+            | Category::OtherPunctuation
+            | Category::MathSymbol
+            | Category::CurrencySymbol
+            | Category::ModifierSymbol
+            | Category::OtherSymbol
+    )
 }
 
 /// How many columns a tab takes at `column`: up to the next multiple of 4.
@@ -71,6 +103,28 @@ mod tests {
         // When / Then
         assert!(stripped.into_iter().all(is_stripped_by_python));
         assert!(!kept.into_iter().any(is_stripped_by_python));
+    }
+
+    #[test]
+    fn test_is_whitespace_leaves_out_line_separators() {
+        // Given / When / Then
+        assert!(
+            [' ', '\n', '\u{a0}', '\u{3000}']
+                .into_iter()
+                .all(is_whitespace)
+        );
+        assert!(!['a', '\u{2028}', '\u{200b}'].into_iter().any(is_whitespace));
+    }
+
+    #[test]
+    fn test_is_punctuation_includes_symbols() {
+        // Given
+        let punctuation = ['!', '$', '~', '_', '«', '—', '€', '©', '¨', '∞', '（', '。'];
+        let other = ['a', '1', ' ', '\n', 'é', '\u{301}', '\u{a0}'];
+
+        // When / Then
+        assert!(punctuation.into_iter().all(is_punctuation));
+        assert!(!other.into_iter().any(is_punctuation));
     }
 
     #[test]

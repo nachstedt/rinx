@@ -1,35 +1,63 @@
 //! Reading a link's destination and title, which a link definition and an
 //! inline link write alike (markdown-it's `helpers`).
 
+use crate::characters::is_stripped_by_python;
 use crate::unescape::unescape_all;
 
 /// How many parentheses may be open at once in a destination.
 const MAX_OPEN_PARENTHESES: usize = 32;
 
-/// A destination read by [`parse_link_destination`].
+/// What [`parse_link_destination`] reads.
 #[derive(Debug, PartialEq, Eq)]
-pub(crate) struct LinkDestination {
+pub(crate) struct ScannedDestination {
     /// The byte after its last one, the closing `>` included.
     pub(crate) end: usize,
-    /// The destination, unescaped.
+    /// The destination, unescaped and without the whitespace around it.
     pub(crate) destination: String,
+    /// Whether a link may lead there.
+    pub(crate) is_allowed: bool,
 }
 
 /// Reads the destination at byte `start` of `text`: `<...>`, or everything up
 /// to a space, a control character or a closing parenthesis that none opened.
-pub(crate) fn parse_link_destination(text: &str, start: usize) -> Option<LinkDestination> {
-    if text.as_bytes().get(start) == Some(&b'<') {
+pub(crate) fn parse_link_destination(text: &str, start: usize) -> Option<ScannedDestination> {
+    let (written, end) = if text.as_bytes().get(start) == Some(&b'<') {
         let close = bracketed_destination_end(text, start + 1)?;
-        return Some(LinkDestination {
-            end: close + 1,
-            destination: unescape_all(&text[start + 1..close]),
-        });
-    }
-    let end = bare_destination_end(text, start)?;
-    Some(LinkDestination {
+        (start + 1..close, close + 1)
+    } else {
+        let end = bare_destination_end(text, start)?;
+        (start..end, end)
+    };
+    // markdown-it trims it while normalizing the URL.
+    let destination = trimmed_destination(&unescape_all(&text[written])).to_string();
+    Some(ScannedDestination {
         end,
-        destination: unescape_all(&text[start..end]),
+        is_allowed: is_allowed(&destination),
+        destination,
     })
+}
+
+/// `destination` without the whitespace around it, as markdown-it's
+/// `normalizeLink` leaves it.
+pub(crate) fn trimmed_destination(destination: &str) -> &str {
+    destination.trim_matches(is_stripped_by_python)
+}
+
+/// Whether a link may lead to `destination`: not to a script, a local file or
+/// data other than an image (markdown-it's `validateLink`).
+///
+/// It is judged as written. markdown-it judges the normalized URL, from which
+/// an empty user name is gone: `data:@image/png;x` is an image to it.
+pub(crate) fn is_allowed(destination: &str) -> bool {
+    let destination = destination.to_lowercase();
+    let is_among = |starts: &[&str]| starts.iter().any(|start| destination.starts_with(start));
+    let images = [
+        "data:image/gif;",
+        "data:image/png;",
+        "data:image/jpeg;",
+        "data:image/webp;",
+    ];
+    !is_among(&["vbscript:", "javascript:", "file:", "data:"]) || is_among(&images)
 }
 
 /// The byte of the `>` closing a destination whose text starts at `start`.
@@ -179,6 +207,41 @@ mod tests {
         assert_eq!(destination("(a"), None);
         assert_eq!(destination(" a"), None);
         assert_eq!(destination(""), None);
+    }
+
+    #[test]
+    fn test_parse_link_destination_judges_it_trimmed_and_unescaped() {
+        // Given
+        let is_allowed = |text| parse_link_destination(text, 0).map(|found| found.is_allowed);
+
+        // When / Then
+        assert_eq!(destination("< a\u{a0}>"), Some(("a".to_string(), "")));
+        assert_eq!(is_allowed("< a\u{a0}>"), Some(true));
+        assert_eq!(is_allowed("< &#74;avascript:x>"), Some(false));
+        assert_eq!(is_allowed("file:///x"), Some(false));
+    }
+
+    #[test]
+    fn test_trimmed_destination_keeps_what_python_does_not_strip() {
+        // Given / When / Then
+        assert_eq!(trimmed_destination("\u{1c} a b\u{200b}\n"), "a b\u{200b}");
+    }
+
+    #[test]
+    fn test_is_allowed_refuses_scripts_files_and_data() {
+        // Given
+        let refused = [
+            "JavaScript:x",
+            "vbscript:x",
+            "file:///x",
+            "data:text/html,x",
+            "data:@image/png;x",
+        ];
+        let allowed = ["/x", "http://x", "data:image/PNG;base64,x", "myfile:x"];
+
+        // When / Then
+        assert!(!refused.into_iter().any(is_allowed));
+        assert!(allowed.into_iter().all(is_allowed));
     }
 
     #[test]

@@ -92,7 +92,7 @@ Steps 2 to 5 leave the HTML of both sites byte-identical.
 Each step fuzzes for 10 minutes and tests that long pathological inputs parse
 in linear time.
 
-### 6. Blocks ✅ (this pull request and the one before)
+### 6. Blocks ✅ (PR #744 and PR #745)
 
 - The crate, its `BUILD.bazel` and publishing metadata
 - All CommonMark block rules, with positions through nested quotes and lists,
@@ -102,14 +102,15 @@ in linear time.
 - `THIRD_PARTY.md`: the ported code (MIT) and the examples (CC-BY-SA, not in
   the published crate)
 
-### 7. Inlines
+### 7. Inlines 🔶 (this pull request and the next)
 
-- All CommonMark inline rules
-- The CommonMark suite, through an HTML writer in the tests
+- All CommonMark inline rules, with the place of each node, its markers,
+  destination and label
+- The CommonMark suite, through an HTML writer in the tests, and
+  `normalize_link`, the form in which a page writes a destination
 - Property tests against `pulldown-cmark`; the `markdown` fuzz target reads
   inlines too
-- A growth test with one long line of many inlines, the place of each looked up
-  through `Text::positions`
+- Growth tests with repeated and nested markup on one long line
 
 ### 8. What MyST always enables
 
@@ -117,7 +118,12 @@ in linear time.
 - Footnotes, recognised in order to be refused
 - A table cell with `\|` is a `Text` of several slices of one source line, which
   `Text` must join without a newline; `Text::lines` is then no longer one entry
-  per line
+  per line. The end of a node before the `\|` needs a lookup of its own:
+  `TextPositions::at` gives the start of the next slice, behind the backslash.
+  `span()` in `inlines/build.rs` asks for it, and `tests/slices` gets the case
+  `| *b*\|c |`
+- No link may stand around a footnote reference, so `link::close` sets
+  `holds_link` for one
 - `Options` can turn front matter off, for nested content: a directive's
   content may start with `---`
 
@@ -139,6 +145,12 @@ written and reported, never dropped.
   `rinx_ast`, which counts from 1
 - Headings, lists, code, quotes, tables, links to URLs, images
 - New nodes: raw HTML, hard line breaks, link and image titles, cell alignment
+- A destination no link may lead to (`javascript:`, `file:`) becomes a
+  diagnostic, from `refused_destinations` of the grammar's `Document` and
+  `Inlines`. That of a link definition can be in both, at the same place
+- A limit on what references to one long destination add to the `.ast`: the
+  grammar shares the definition, but each node gets a copy, so that 1,000
+  references to 1 MB would make 1 GB
 - A link target kind that names nothing: `HyperlinkTarget::Embedded` makes the
   link's text a target, as RST does
 - `for_each_image` in the analyzer must see `InlineNode::InlineImage`, so that

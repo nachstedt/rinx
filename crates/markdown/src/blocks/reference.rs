@@ -5,9 +5,8 @@
 
 use super::rule::Interrupted;
 use super::state::State;
-use crate::characters::is_stripped_by_python;
 use crate::definitions::{LinkDefinition, LinkLabel, LinkTitle};
-use crate::link_syntax::{LinkDestination, TitleScan, parse_link_destination, parse_link_title};
+use crate::link_syntax::{ScannedDestination, TitleScan, parse_link_destination, parse_link_title};
 use crate::text::{Slice, Text, ZeroBasedSpan};
 
 /// The most characters of a label.
@@ -19,16 +18,23 @@ pub(super) fn read(state: &mut State, start: usize) -> bool {
     if state.first_byte(start) != Some(b'[') || state.is_code(start) {
         return false;
     }
-    let Some(definition) = definition_at(state, start) else {
-        return false;
-    };
-    state.line = definition.lines.end;
-    state.definitions.push(definition);
-    true
+    match definition_at(state, start) {
+        Some(Ok(definition)) => {
+            state.line = definition.lines.end;
+            state.definitions.push(definition);
+            true
+        }
+        Some(Err(refused)) => {
+            state.refused_destinations.push(refused);
+            false
+        }
+        None => false,
+    }
 }
 
-/// The definition at line `start`.
-fn definition_at(state: &State, start: usize) -> Option<LinkDefinition> {
+/// The definition at line `start`, or the place of its destination if no link
+/// may lead there.
+fn definition_at(state: &State, start: usize) -> Option<Result<LinkDefinition, ZeroBasedSpan>> {
     let mut lines = DefinitionLines::new(state, start);
     let label_end = lines.label_end()?;
     if lines.byte(label_end + 1) != Some(b':') {
@@ -36,13 +42,11 @@ fn definition_at(state: &State, start: usize) -> Option<LinkDefinition> {
     }
     let label = LinkLabel::new(&lines.joined[1..label_end])?;
     let destination_start = lines.skip_spaces(label_end + 2);
-    let LinkDestination { end, destination } =
-        parse_link_destination(&lines.joined, destination_start)?;
-    // markdown-it trims it while normalizing the URL.
-    let destination = destination.trim_matches(is_stripped_by_python);
-    if !is_allowed(destination) {
-        return None;
-    }
+    let ScannedDestination {
+        end,
+        destination,
+        is_allowed,
+    } = parse_link_destination(&lines.joined, destination_start)?;
 
     let end_without_title = lines.next;
     let title_start = lines.skip_spaces(end);
@@ -67,6 +71,10 @@ fn definition_at(state: &State, start: usize) -> Option<LinkDefinition> {
             end: positions.at(end)?,
         })
     };
+    let destination_span = span(destination_start, end)?;
+    if !is_allowed {
+        return Some(Err(destination_span));
+    }
     let title = match title {
         Some((text, title_end)) if !text.is_empty() => Some(LinkTitle {
             text,
@@ -74,28 +82,14 @@ fn definition_at(state: &State, start: usize) -> Option<LinkDefinition> {
         }),
         _ => None,
     };
-    Some(LinkDefinition {
+    Some(Ok(LinkDefinition {
         lines: start..end_line,
         label,
         label_span: span(1, label_end)?,
-        destination: destination.to_string(),
-        destination_span: span(destination_start, end)?,
+        destination,
+        destination_span,
         title,
-    })
-}
-
-/// Whether a link may lead to `destination`: not to a script, a local file or
-/// data other than an image (markdown-it's `validateLink`).
-fn is_allowed(destination: &str) -> bool {
-    let destination = destination.to_lowercase();
-    let is_among = |starts: &[&str]| starts.iter().any(|start| destination.starts_with(start));
-    let images = [
-        "data:image/gif;",
-        "data:image/png;",
-        "data:image/jpeg;",
-        "data:image/webp;",
-    ];
-    !is_among(&["vbscript:", "javascript:", "file:", "data:"]) || is_among(&images)
+    }))
 }
 
 /// The lines of a definition that have been looked at so far.
@@ -219,11 +213,12 @@ impl<'s, 'a> DefinitionLines<'s, 'a> {
 mod tests {
     use super::*;
     use crate::blocks::test_support::{outline, state};
+    use crate::blocks::{Options, parse};
     use crate::text::ZeroBasedPosition;
 
     /// The definition on the first line of `text`.
     fn definition(text: &str) -> Option<LinkDefinition> {
-        definition_at(&state(text), 0)
+        definition_at(&state(text), 0)?.ok()
     }
 
     /// The destination and title of the definition on the first line of
@@ -317,26 +312,31 @@ mod tests {
     }
 
     #[test]
+    fn test_read_notes_a_refused_destination() {
+        // Given
+        let cases = [
+            ("> [a]:\n> <file:x> 't'", Some(span((1, 2), (1, 10)))),
+            ("[a]: file:x", Some(span((0, 5), (0, 11)))),
+            ("[a]: file:x y", None),
+            ("[a]: /x", None),
+        ];
+
+        for (text, expected) in cases {
+            // When
+            let document = parse(text, &Options { nesting_left: 1 });
+
+            // Then
+            let refused = document.refused_destinations;
+            assert_eq!(refused, Vec::from_iter(expected), "{text}");
+            assert_eq!(document.blocks.is_empty(), text == "[a]: /x");
+        }
+    }
+
+    #[test]
     fn test_definition_at_trims_the_destination() {
         // Given / When / Then
         assert_eq!(parts("[a]: < u\u{1c}>").expect("one").0, "u");
         assert_eq!(parts("[a]: u\\\n").expect("one").0, "u\\");
-    }
-
-    #[test]
-    fn test_is_allowed_refuses_scripts_files_and_data() {
-        // Given
-        let refused = [
-            "JavaScript:x",
-            "vbscript:x",
-            "file:///x",
-            "data:text/html,x",
-        ];
-        let allowed = ["/x", "http://x", "data:image/PNG;base64,x", "myfile:x"];
-
-        // When / Then
-        assert!(!refused.into_iter().any(is_allowed));
-        assert!(allowed.into_iter().all(is_allowed));
     }
 
     #[test]
