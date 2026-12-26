@@ -1,6 +1,6 @@
 //! The text of markup without the markup.
 
-use rinx_markdown::{Inline, InlineKind, normalize_link_text};
+use rinx_markdown::{Inline, InlineKind};
 
 /// The text of `inlines` without their markup, for an `alt` attribute.
 pub fn of(inlines: &[Inline]) -> String {
@@ -16,7 +16,7 @@ pub fn of(inlines: &[Inline]) -> String {
         | InlineKind::Strong(content)
         | InlineKind::Strikethrough(content) => of(content),
         InlineKind::Link(link) | InlineKind::Image(link) => of(&link.content),
-        InlineKind::Autolink(autolink) => normalize_link_text(&autolink.address),
+        InlineKind::Autolink(autolink) => autolink.text().into_owned(),
         InlineKind::SoftBreak | InlineKind::HardBreak => "\n".to_string(),
     };
     inlines.iter().map(text).collect()

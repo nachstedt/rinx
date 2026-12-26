@@ -32,8 +32,9 @@ incompatible ways.
   `strikethrough` (`~~old~~`, with `strikethrough_single_tilde`), `tasklist`
   (`- [ ] todo`, with `enable_checkboxes`), `dollarmath` (`$x^2$` and
   `$$x^2$$ (label)`, with the `dmath_*` settings), `amsmath`
-  (`\begin{align}` without a fence), `replacements` (`(c)`, `+-`, `...`) and
-  `smartquotes`.
+  (`\begin{align}` without a fence), `replacements` (`(c)`, `+-`, `...`),
+  `smartquotes`, and `linkify` (with `linkify_fuzzy_links`) and `gfm_autolink`,
+  which link `https://example.org` and `example.org` without angle brackets.
 - `:parser:` of `.. include::` and `{include}`, so that a page can include a file
   of the other format: `:parser: myst` or `:parser: rst`.
   `include.unknown-parser` reports a name that is neither.

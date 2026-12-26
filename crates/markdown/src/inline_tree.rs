@@ -5,6 +5,7 @@ use std::rc::Rc;
 
 use crate::definitions::{LinkDefinition, LinkTitle};
 use crate::text::ZeroBasedSpan;
+use crate::url::normalize_link_text;
 
 /// What [`crate::parse_inline`] reads from a text.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -192,12 +193,12 @@ impl LinkTarget {
     }
 }
 
-/// An address between angle brackets.
+/// An address between angle brackets, or on its own where the syntax has that.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Autolink {
     /// Whether it is a URL or an email address.
     pub kind: AutolinkKind,
-    /// The address as written between the brackets.
+    /// The address as written, without the brackets.
     pub address: String,
 }
 
@@ -208,6 +209,8 @@ pub enum AutolinkKind {
     Url,
     /// An email address, without `mailto:`.
     Email,
+    /// A page on the web, without `http://`. Never between brackets.
+    Host,
 }
 
 impl Autolink {
@@ -217,6 +220,21 @@ impl Autolink {
         match self.kind {
             AutolinkKind::Url => Cow::Borrowed(&self.address),
             AutolinkKind::Email => Cow::Owned(format!("mailto:{}", self.address)),
+            AutolinkKind::Host => Cow::Owned(format!("http://{}", self.address)),
+        }
+    }
+
+    /// What it shows: the address, readable.
+    #[must_use]
+    pub fn text(&self) -> Cow<'_, str> {
+        match self.kind {
+            AutolinkKind::Url => Cow::Owned(normalize_link_text(&self.address)),
+            AutolinkKind::Email => Cow::Borrowed(&self.address),
+            AutolinkKind::Host => {
+                let text = normalize_link_text(&self.destination());
+                let host = text.strip_prefix("http://").map(str::to_string);
+                Cow::Owned(host.unwrap_or(text))
+            }
         }
     }
 }
@@ -286,7 +304,7 @@ mod tests {
     }
 
     #[test]
-    fn test_destination_of_an_email_address_has_a_scheme() {
+    fn test_destination_of_an_autolink_has_a_scheme() {
         // Given
         let autolink = |kind, address: &str| Autolink {
             kind,
@@ -297,6 +315,10 @@ mod tests {
         let url = autolink(AutolinkKind::Url, "x:y");
         let email = autolink(AutolinkKind::Email, "a@b");
         assert_eq!(url.destination(), "x:y");
+        let host = autolink(AutolinkKind::Host, "xn--p1ai.de/%20");
         assert_eq!(email.destination(), "mailto:a@b");
+        assert_eq!(host.destination(), "http://xn--p1ai.de/%20");
+        assert_eq!((url.text(), email.text()), ("x:y".into(), "a@b".into()));
+        assert_eq!(host.text(), "рф.de/ ");
     }
 }

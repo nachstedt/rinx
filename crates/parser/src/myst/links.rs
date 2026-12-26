@@ -9,7 +9,7 @@ use rinx_ast::{
     RoleRefusal, Span, TokenKind, TokenModifiers, inline_nodes, inline_plain_text,
 };
 use rinx_markdown::{
-    Autolink, AutolinkKind, Link, LinkTarget, ZeroBasedSpan, normalize_link, normalize_link_text,
+    Autolink, Link, LinkTarget, ZeroBasedSpan, normalize_link, normalize_link_text,
 };
 
 use super::inlines::InlineText;
@@ -49,7 +49,7 @@ impl Destination {
 /// What `destination` names in this project or in an inventory, or `None` for
 /// an address to be linked as written, by MyST-Parser's order (`render_link`).
 ///
-/// `is_autolink` is whether it was written in angle brackets, where an unknown
+/// `is_autolink` is whether it stands for itself, mostly in angle brackets, where an unknown
 /// scheme makes it an address: `<tel:123>`.
 fn project_target(destination: &str, is_autolink: bool) -> Option<MarkdownTarget> {
     if !destination.starts_with('#') && has_url_scheme(destination) {
@@ -127,7 +127,7 @@ impl InlineText<'_> {
         match self.destination(&autolink.destination(), true) {
             Destination::Project(target) => self.markdown_link(target, Vec::new(), None, written),
             Destination::Address(uri) => InlineNode::Hyperlink {
-                text: vec![InlineNode::Text(autolink_text(autolink))],
+                text: vec![InlineNode::Text(autolink.text().into_owned())],
                 target: HyperlinkTarget::Autolink { uri },
                 span: self.span(written),
             },
@@ -254,14 +254,6 @@ fn image_uri(destination: &str) -> AssetUri {
     }
 }
 
-/// What `autolink` shows: its address, readable.
-pub(super) fn autolink_text(autolink: &Autolink) -> String {
-    match autolink.kind {
-        AutolinkKind::Url => normalize_link_text(&autolink.address),
-        AutolinkKind::Email => autolink.address.clone(),
-    }
-}
-
 /// The title `target` is given.
 fn advisory_title(target: &LinkTarget) -> Option<AdvisoryTitle> {
     target
@@ -272,7 +264,7 @@ fn advisory_title(target: &LinkTarget) -> Option<AdvisoryTitle> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::myst::test_support::{inlines, reported, text};
+    use crate::myst::test_support::{extended_inlines, inlines, reported, text};
     use crate::{ParseCtx, load_parser_config, parse};
     use rinx_ast::Node;
 
@@ -526,6 +518,14 @@ mod tests {
             [autolink("a@b.org", "mailto:a@b.org")]
         );
         assert_eq!(inlines("<foo:bar>"), [autolink("foo:bar", "foo:bar")]);
+        for (source, shown, uri) in [
+            ("e.org/a--ü", "e.org/a--ü", "http://e.org/a--%C3%BC"),
+            ("a@e.org", "a@e.org", "mailto:a@e.org"),
+            ("//e.org", "//e.org", "//e.org"),
+            ("xmpp:a@e.org", "xmpp:a@e.org", "xmpp:a@e.org"),
+        ] {
+            assert_eq!(extended_inlines(source), [autolink(shown, uri)]);
+        }
     }
 
     #[test]
