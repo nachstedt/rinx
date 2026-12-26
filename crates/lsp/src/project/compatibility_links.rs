@@ -359,6 +359,22 @@ mod tests {
         assert_eq!(missing, Vec::<String>::new());
     }
 
+    /// Whether `pages` names `construct`, given as reStructuredText writes it:
+    /// that way, or by its bare name in a literal, which fits Markdown too.
+    fn is_named_in(pages: &str, construct: &str) -> bool {
+        let name = construct.trim_start_matches(".. ").trim_matches(':');
+        pages.contains(construct) || pages.contains(&format!("``{name}``"))
+    }
+
+    #[test]
+    fn test_a_construct_is_named_as_it_is_written_or_by_its_bare_name() {
+        // Given / When / Then
+        assert!(is_named_in("write ``.. note::`` here", ".. note::"));
+        assert!(is_named_in("the ``note`` directive", ".. note::"));
+        assert!(is_named_in("the ``py:func`` role", ":py:func:"));
+        assert!(!is_named_in("a note, or ``notes``", ".. note::"));
+    }
+
     #[test]
     fn test_every_implemented_construct_is_explained_on_a_page() {
         // Given
@@ -367,7 +383,7 @@ mod tests {
         // When
         let missing: Vec<String> = implemented_constructs()
             .into_iter()
-            .filter(|construct| !pages.contains(construct))
+            .filter(|construct| !is_named_in(&pages, construct))
             .collect();
 
         // Then

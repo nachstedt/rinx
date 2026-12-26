@@ -6,17 +6,25 @@ use std::path::Path;
 
 use super::test_support::*;
 use lsp_types::{CodeAction, Range, TextEdit};
-use rinx_ast::Span;
+use rinx_ast::{DiagnosticCode, Span};
 
 /// How many places of one page are asked about, spread evenly over it. Asking at
 /// all of them takes minutes.
 const PLACES_PER_PAGE: usize = 6;
 
 /// The codes of what the parser finds in `text`, the page called `page`.
-fn found_in(page: &str, text: &str) -> Vec<rinx_ast::DiagnosticCode> {
+fn found_in(page: &str, text: &str) -> Vec<DiagnosticCode> {
     let document = rinx_parser::parse(page, text, &rinx_parser::ParseCtx::default()).document;
     let kept = rinx_ast::retain_reportable(&document.diagnostics, &document.suppressions);
     kept.map(|found| found.code).collect()
+}
+
+/// `codes` without the one about the two sources of an example. A rename changes
+/// a name in the reStructuredText of a `.. markup-example::` and not in its
+/// Markdown, and the parser then rightly says that they differ (ADR-055).
+fn without_differing_examples(codes: Vec<DiagnosticCode>) -> Vec<DiagnosticCode> {
+    let differ = DiagnosticCode::MarkupExampleResultsDiffer;
+    codes.into_iter().filter(|code| *code != differ).collect()
 }
 
 /// The edits `edit` makes to the page at `uri`.
@@ -70,7 +78,8 @@ fn ask_everything(
         if let Ok(edit @ Some(_)) = renamed {
             let after = edited(text, edits_of(edit, &uri));
             assert_ne!(after, text);
-            assert_eq!(found_in(page, &after), found, "{}: {at:?}", file.display());
+            let left = without_differing_examples(found_in(page, &after));
+            assert_eq!(left, found, "{}: {at:?}", file.display());
         }
         let actions: Vec<CodeAction> = state.code_actions(&uri, *range, None);
         for action in actions {
@@ -86,6 +95,22 @@ fn ask_everything(
         }
     }
     places.len()
+}
+
+#[test]
+fn test_only_the_code_about_differing_examples_is_left_out() {
+    // Given
+    let text = ".. markup-example::\n\n   .. rst-example::\n\n      a\n\n   \
+                .. myst-example::\n\n      b\n\n.. nonsense::\n";
+    let found = found_in("page.rst", text);
+    assert_eq!(found.len(), 2, "{found:?}");
+
+    // When
+    let left = without_differing_examples(found);
+
+    // Then
+    assert_eq!(left.len(), 1, "{left:?}");
+    assert!(!left.contains(&DiagnosticCode::MarkupExampleResultsDiffer));
 }
 
 #[test]
